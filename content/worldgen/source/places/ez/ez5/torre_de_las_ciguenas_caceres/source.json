@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.torre_de_las_ciguenas_caceres",
+  "kind": "static-structure",
+  "title": "Torre de las Cigüeñas, Cáceres",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "ciguenas-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.torre_de_las_ciguenas_caceres",
+        "output": "assets/places/ez/ez5/torre_de_las_ciguenas_caceres/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21b753752512b41c59edc99a7f6e5dbe0207978d463d0e63370a57081c56228f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "torre_de_las_ciguenas_caceres",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brussels_hotel_solvay",
+  "kind": "static-structure",
+  "title": "Hôtel Solvay, Brussels",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brussels_hotel_solvay",
+        "output": "assets/places/u1/u15/brussels_hotel_solvay/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fe12d81d4b7b643bc2aba9290263ae61effa7be09916b304f91ff7c561b4a578"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brussels_hotel_solvay",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

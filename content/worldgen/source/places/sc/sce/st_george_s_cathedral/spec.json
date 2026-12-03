@@ -1,0 +1,392 @@
+{
+  "id": "st_george_s_cathedral",
+  "planId": "st_george_s_cathedral",
+  "title": "St. George's Cathedral",
+  "assetId": "molen.worldgen.structure.st_george_s_cathedral",
+  "category": "cathedral",
+  "mapFeatureId": "way/40162508",
+  "wikidataId": "Q641447",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 38.751344,
+    "latitude": 9.036802
+  },
+  "visualBrief": "Addis Ababa’s octagonal cathedral has banded gray masonry, inset lancet windows, low slate roofs and a silver central cupola on an arched drum.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sc/sce/st_george_s_cathedral/models/saint-george-addis-octagon-and-silver-dome-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.truechristianity.info/churches/st_georges_cathedral_addis_ababa.php",
+    "https://www.openstreetmap.org/way/40162508"
+  ],
+  "geographicProposal": {
+    "id": "st-george-s-cathedral",
+    "title": "St. George's Cathedral",
+    "asset": "molen.worldgen.structure.st_george_s_cathedral",
+    "anchor": [
+      38.751344,
+      9.036802
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2486.89725,
+    "bounds": [
+      38.751183007891385,
+      9.036642433941806,
+      38.75150529211475,
+      9.036961566112092
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q641447",
+      "names": [
+        "St. George's Cathedral",
+        "St George’s Cathedral",
+        "Church of Saint George",
+        "ቅዱስ ጊዮርጊስ ቤተ ክርስቲያን"
+      ],
+      "maxDistance": 70.5
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -15.699111,
+          -6.456531
+        ],
+        [
+          -6.662228,
+          -15.729447
+        ],
+        [
+          6.28844,
+          -15.762843
+        ],
+        [
+          15.556192,
+          -6.556719
+        ],
+        [
+          15.732093,
+          6.478794
+        ],
+        [
+          6.695209,
+          15.729441
+        ],
+        [
+          -6.244464,
+          15.762837
+        ],
+        [
+          -15.512217,
+          6.590113
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/40162508",
+    "note": "The steered octagonal walls and roof axis follow the surveyed footprint exactly. The foreground stair reaches local sidewalk grade.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1b83ec5c8dcfcba6a910112c67e79af0d6cadf81ae15997abdb7a67a252de702"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "ashlar": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.9
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "glazing": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.74
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.89
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_stainless",
+        "roughness": 0.74
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/sc/sce/st_george_s_cathedral/models/saint-george-addis-octagon-and-silver-dome-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.89
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_stainless",
+            "roughness": 0.74
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.89
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_stainless",
+            "roughness": 0.74
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.89
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_stainless",
+            "roughness": 0.74
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 2488.387659,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.019239,
+        10.390409,
+        0.006956
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "octagonal-cathedral-and-silver-dome",
+      "position": [
+        -42,
+        22.490409,
+        43
+      ],
+      "lookAt": [
+        0,
+        9.490409,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "stone-arches-and-entry-steps",
+      "position": [
+        9,
+        6.490409,
+        27
+      ],
+      "lookAt": [
+        0,
+        7.490409,
+        0
+      ],
+      "fov": 65
+    },
+    {
+      "name": "octagonal-roof-and-drum",
+      "position": [
+        31,
+        29.490409,
+        -29
+      ],
+      "lookAt": [
+        0,
+        11.490409,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The photograph sets estimated roof and drum heights. Stained-glass imagery, inscriptions and historic interiors remain outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.736522674560547,
+      -3.312359094619751,
+      -16.80364990234375
+    ],
+    "max": [
+      16.769142150878906,
+      23.220409393310547,
+      16.802724838256836
+    ]
+  },
+  "size": [
+    33.50566482543945,
+    26.532768487930298,
+    33.606374740600586
+  ],
+  "mesh": {
+    "triangles": 3044,
+    "vertices": 5878,
+    "materials": 7,
+    "bytes": 252440,
+    "sha256": "sha256:263bc48b0fab641751f98676511e1dfd6366455d593454968a930038c774f8d4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

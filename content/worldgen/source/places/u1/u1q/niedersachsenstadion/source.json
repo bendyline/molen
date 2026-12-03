@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.niedersachsenstadion",
+  "kind": "static-structure",
+  "title": "Niedersachsenstadion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.niedersachsenstadion",
+        "output": "assets/places/u1/u1q/niedersachsenstadion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b395cc9201d6166fccf24351d411892489770bfc903b2cebea5d42f942613a91"
+      }
+    ],
+    "generators": [
+      {
+        "id": "niedersachsenstadion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "niedersachsen-model",
+        "path": "models/niedersachsen-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

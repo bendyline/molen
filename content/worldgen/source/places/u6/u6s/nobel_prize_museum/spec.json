@@ -1,0 +1,425 @@
+{
+  "id": "nobel_prize_museum",
+  "planId": "nobel_prize_museum",
+  "title": "Nobel Prize Museum",
+  "assetId": "molen.worldgen.structure.nobel_prize_museum",
+  "category": "museum",
+  "mapFeatureId": "node/304603727",
+  "wikidataId": "Q1968711",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.0708309,
+    "latitude": 59.3252155
+  },
+  "visualBrief": "Stockholm’s former stock exchange at Stortorget, now the Nobel Prize Museum, with a rusticated lower level, peach upper facade, a classical three-arch portico and green copper cupola.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6s/nobel_prize_museum/models/nobel-museum-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Stockholm_Nobel_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nobelmuseet,_flygfoto_2014-09-20.jpg",
+    "https://www.openstreetmap.org/relation/255059"
+  ],
+  "geographicProposal": {
+    "id": "nobel-prize-museum",
+    "title": "Nobel Prize Museum",
+    "asset": "molen.worldgen.structure.nobel_prize_museum",
+    "anchor": [
+      18.0708309,
+      59.3252155
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 29.056779,
+    "bounds": [
+      18.07011518329984,
+      59.325109835359775,
+      18.071225916699408,
+      59.32556126279898
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1968711",
+      "names": [
+        "Nobel Prize Museum",
+        "Nobel Museum",
+        "Nobelprismuseet",
+        "Nobelmuseet",
+        "Börshuset Stockholm"
+      ],
+      "maxDistance": 74
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          19.047784,
+          -2.148467
+        ],
+        [
+          4.389963,
+          1.647528
+        ],
+        [
+          4.855652,
+          2.972229
+        ],
+        [
+          -2.91907,
+          5.076165
+        ],
+        [
+          -10.370082,
+          7.024253
+        ],
+        [
+          -10.852807,
+          5.543707
+        ],
+        [
+          -25.567419,
+          9.762707
+        ],
+        [
+          -27.532397,
+          8.872153
+        ],
+        [
+          -38.646444,
+          -20.538502
+        ],
+        [
+          -37.527656,
+          -22.141512
+        ],
+        [
+          -29.349717,
+          -24.490367
+        ],
+        [
+          4.270702,
+          -34.24203
+        ],
+        [
+          12.590619,
+          -36.490705
+        ],
+        [
+          14.47041,
+          -35.577877
+        ],
+        [
+          17.190711,
+          -21.128498
+        ],
+        [
+          20.433491,
+          -4.207879
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/relation/255059",
+    "note": "The museum POI provides the identity and the separate Börshuset building relation provides the envelope. PMTiles roof parts determine the cupola position and mapped crest height.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b3a9f18f0fc1e54fc3c3c80c53a6b3b201d2f9e925916d9cde6ab0d2eb18bf33"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stucco": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.84,
+        "metallic": 0.08
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.81
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.67
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.87
+      }
+    },
+    "errorMeters": 0.63,
+    "module": "content/worldgen/source/places/u6/u6s/nobel_prize_museum/models/nobel-museum-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.84,
+            "metallic": 0.08
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.67
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.205
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.84,
+            "metallic": 0.08
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.67
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.075
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.84,
+            "metallic": 0.08
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.67
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -9,
+        11,
+        -13
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stortorget-front-and-copper-roof",
+      "position": [
+        27,
+        52,
+        49
+      ],
+      "lookAt": [
+        -9,
+        11,
+        -13
+      ],
+      "fov": 57
+    },
+    {
+      "name": "three-arched-entrances",
+      "position": [
+        -0.7,
+        5.8,
+        37
+      ],
+      "lookAt": [
+        -6,
+        11,
+        4
+      ],
+      "fov": 61
+    },
+    {
+      "name": "roof-courts-and-lantern",
+      "position": [
+        -52,
+        52,
+        -54
+      ],
+      "lookAt": [
+        -9,
+        16,
+        -14
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "The exterior uses simplified stone ornaments and roof fixtures. The internal galleries are outside the model scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -38.979881286621094,
+      -1.2386560440063477,
+      -36.827537536621094
+    ],
+    "max": [
+      20.770769119262695,
+      29.35247230529785,
+      10.099218368530273
+    ]
+  },
+  "size": [
+    59.75065040588379,
+    30.5911283493042,
+    46.92675590515137
+  ],
+  "mesh": {
+    "triangles": 10442,
+    "vertices": 20512,
+    "materials": 7,
+    "bytes": 867944,
+    "sha256": "sha256:98f6d67c95d37fb8a2018d7766f38cd90b384442c5d033572b2e17cd701e26e0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

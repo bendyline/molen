@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.giant_wild_goose_pagoda",
+  "kind": "static-structure",
+  "title": "Giant Wild Goose Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.giant_wild_goose_pagoda",
+        "output": "assets/places/wq/wqj/giant_wild_goose_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7d1b1edb474e73c1c5f83d13a0a0a1c6b493a380c62c8c1a80f8417f6def3567"
+      }
+    ],
+    "generators": [
+      {
+        "id": "giant_wild_goose_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "wild-goose-pagoda-model",
+        "path": "models/wild-goose-pagoda-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "id": "chiquitos_san_jose_mission_church",
+  "planId": "chiquitos_san_jose_mission_church",
+  "title": "San José de Chiquitos Mission Church",
+  "assetId": "molen.worldgen.structure.chiquitos_san_jose_mission_church",
+  "category": "religious",
+  "mapFeatureId": "way/217999487",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -60.7413479,
+    "latitude": -17.84535535
+  },
+  "visualBrief": "San José de Chiquitos’s stone nave faces the plaza with a curved Baroque crest, brick pilasters, and three deeply framed windows and doorway.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6s/6su/chiquitos_san_jose_mission_church/models/san-jose.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/529/",
+    "https://whc.unesco.org/en/list/529/maps/",
+    "https://www.openstreetmap.org/way/217999487"
+  ],
+  "geographicProposal": {
+    "id": "chiquitos-san-jose-mission-church",
+    "title": "San José de Chiquitos Mission Church",
+    "asset": "molen.worldgen.structure.chiquitos_san_jose_mission_church",
+    "anchor": [
+      -60.7413479,
+      -17.84535535
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 301.06,
+    "bounds": [
+      -60.74166597440807,
+      -17.845487766714484,
+      -60.741029825591916,
+      -17.845222933359103
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "San José de Chiquitos Mission Church",
+        "Iglesia de San José de Chiquitos",
+        "San José de Chiquitos Mission Church"
+      ],
+      "maxDistance": 22
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -31.704305508174002,
+          -11.994671501917765
+        ],
+        [
+          -31.386414744891226,
+          12.740519817452878
+        ],
+        [
+          15.131600356660783,
+          12.139394189463928
+        ],
+        [
+          31.704305510036647,
+          11.927887027151883
+        ],
+        [
+          31.460589257068932,
+          -12.74051162530668
+        ],
+        [
+          15.523665631189942,
+          -12.74051162530668
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -31.586876896210015,
+            -11.968353042844683
+          ],
+          [
+            31.509184062480927,
+            -12.821002515032887
+          ],
+          [
+            31.793400553055108,
+            11.905832183081657
+          ],
+          [
+            -31.30266040470451,
+            12.758481657598168
+          ]
+        ],
+        [
+          [
+            -31.586876896210015,
+            -11.968353042844683
+          ],
+          [
+            31.509184062480927,
+            -12.821002515032887
+          ],
+          [
+            31.793400553055108,
+            11.905832183081657
+          ],
+          [
+            -31.30266040470451,
+            12.758481657598168
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the two equivalent PMTiles outlines of the west-facing stone church. Preserve the independent monastery buildings, courtyards, museum POI, street and central plaza."
+    },
+    "source": "https://www.openstreetmap.org/way/217999487",
+    "note": "This exact west-facing building placement is scoped to the principal standing nave.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ff96d81cc0a3ed135ae10806f3a839fb1d2965904843ba45fae08ae7bd610b2e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "ashlar": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.88
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.87
+      }
+    },
+    "errorMeters": 0.69,
+    "module": "content/worldgen/source/places/6s/6su/chiquitos_san_jose_mission_church/models/san-jose.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.88
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.88
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.087
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.88
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.1,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -13.998843968904673,
+        6.77,
+        0.17990979478968583
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-brick-facade-and-tile-nave",
+      "position": [
+        -64.57055962505315,
+        19,
+        33.83257054537027
+      ],
+      "lookAt": [
+        -4.973885732496,
+        6.5,
+        2.064088350839841
+      ],
+      "fov": 54
+    },
+    {
+      "name": "curved-crest-and-four-finials",
+      "position": [
+        -58.9933290567218,
+        5.5,
+        0.8981797177312941
+      ],
+      "lookAt": [
+        -31.543786088238598,
+        8.23,
+        0.49540062718245853
+      ],
+      "fov": 53
+    },
+    {
+      "name": "recessed-door-and-perforated-wood-screen",
+      "position": [
+        -44.11587826595355,
+        3.2,
+        -8.733801281433378
+      ],
+      "lookAt": [
+        -31.559078420795718,
+        5.2,
+        -0.6945011101744387
+      ],
+      "fov": 53
+    },
+    {
+      "name": "stone-nave-and-south-eaves",
+      "position": [
+        44.44370410176813,
+        17,
+        -43.574730816316915
+      ],
+      "lookAt": [
+        7.980063361360918,
+        4.7,
+        -1.6026817365481782
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The church’s crest, ornaments and materials are original medium-fi reconstructions from exterior photos. The separate tower, chapel, monastery and interior remain independent from this nave model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -32.38436508178711,
+      -3.309999942779541,
+      -12.95466423034668
+    ],
+    "max": [
+      31.77890396118164,
+      17.6299991607666,
+      12.941864013671875
+    ]
+  },
+  "size": [
+    64.16326904296875,
+    20.939999103546143,
+    25.896528244018555
+  ],
+  "mesh": {
+    "triangles": 12835,
+    "vertices": 26011,
+    "materials": 6,
+    "bytes": 1094260,
+    "sha256": "sha256:2066d5c40d41bd984e130c2c6d0a2b289fb585f7313a13605524d6457d0dbbbe"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

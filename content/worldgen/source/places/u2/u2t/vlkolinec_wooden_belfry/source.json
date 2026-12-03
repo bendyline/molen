@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vlkolinec_wooden_belfry",
+  "kind": "static-structure",
+  "title": "Vlkolínec wooden belfry",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vlkolinec_wooden_belfry",
+        "output": "assets/places/u2/u2t/vlkolinec_wooden_belfry/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c15519008e7615af4aff225e90a761bc4410e27b04e8ce1e35351362fba54772"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vlkolinec_wooden_belfry",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "belfry",
+        "path": "models/belfry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "preview.png",
+      "site-preview.png",
+      "placement-report.json",
+      "QA-REVIEW.md",
+      "qa.json"
+    ]
+  }
+}

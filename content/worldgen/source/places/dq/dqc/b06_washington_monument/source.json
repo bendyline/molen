@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b06_washington_monument",
         "output": "assets/places/dq/dqc/b06_washington_monument/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:8ab5134436848770afbb815f4aed50b042474cda3b96eca023acbd7a3c26a717"
+        "sha256": "sha256:4ed2bb33f159a42d40bd1733272e8e7d9b3c1568c51c47fb7f36e9f41054a1a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b06_washington_monument",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kobe_mosque",
+  "kind": "static-structure",
+  "title": "Kobe Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kobe_mosque",
+        "output": "assets/places/xn/xn0/kobe_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5267e35b50f2ade55a42c54dbdc85c38335fc14d63d10162792252547e03022"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kobe_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "kobe-muslim-mosque-portal-and-minarets-model",
+        "path": "models/kobe-muslim-mosque-portal-and-minarets-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

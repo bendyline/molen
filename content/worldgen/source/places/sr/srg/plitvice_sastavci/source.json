@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.plitvice_sastavci",
+  "kind": "static-structure",
+  "title": "Sastavci cascades, Plitvice Lakes",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.plitvice_sastavci",
+        "output": "assets/places/sr/srg/plitvice_sastavci/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81a933034ce3349866facdffd6cb58bd655210ea73dfa6dffa95a36aaf49b57b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "plitvice_sastavci",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "sastavci-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.congonhas_gethsemane_chapel",
+  "kind": "static-structure",
+  "title": "Garden of Gethsemane Chapel, Congonhas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.congonhas_gethsemane_chapel",
+        "output": "assets/places/7h/7h2/congonhas_gethsemane_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2704239874c9632aa26add29b24a8be79aa9e3c4c44eff4de8f2b0b8ab38985a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "congonhas_gethsemane_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chapel",
+        "path": "models/chapel.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/chapel-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

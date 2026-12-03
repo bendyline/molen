@@ -1,0 +1,409 @@
+{
+  "id": "engelsberg_west_manor_wing",
+  "planId": "engelsberg_west_manor_wing",
+  "title": "Söderhielm Manor Wing, Engelsberg",
+  "assetId": "molen.worldgen.structure.engelsberg_west_manor_wing",
+  "category": "manor",
+  "mapFeatureId": "way/296092418",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.010117679834366,
+    "latitude": 59.97071745357394
+  },
+  "visualBrief": "The late-eighteenth-century west wing has two visible rows of white-framed garden windows, red horizontal logs and a black standing-seam mansard. Four gabled dormers and two white stacks break its roof. The lower west door uses a slag-stone stair while paired doors open to the covered timber court landing.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6e/engelsberg_west_manor_wing/models/soderhielms-wing.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/556/",
+    "https://fagersta.se/turism/sevardheter-och-kultur/engelsbergs-bruk/herrgarden-och-flyglarna",
+    "https://www.engelsberg.se/content/vard-och-underhallsplan.pdf",
+    "https://www.openstreetmap.org/way/296092418",
+    "https://www.openstreetmap.org/way/296092418"
+  ],
+  "geographicProposal": {
+    "id": "engelsberg-west-manor-wing",
+    "title": "Söderhielm Manor Wing, Engelsberg",
+    "asset": "molen.worldgen.structure.engelsberg_west_manor_wing",
+    "anchor": [
+      16.010117679834366,
+      59.97071745357394
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        16.010117679834366,
+        59.97071745357394
+      ],
+      "modelHeight": 0,
+      "basis": "Stock Terrarium gives 97.254 metres at the footprint center. The solid foundation reaches through the local range and both stair bases tie into the native ground."
+    },
+    "bounds": [
+      16.009937776636633,
+      59.97063103156539,
+      16.010314276920948,
+      59.97080387558249
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Söderhielm Manor Wing, Engelsberg",
+        "Söderhielmska flygeln",
+        "Västra flygen",
+        "Västra flygeln",
+        "Engelsberg West Manor Wing"
+      ],
+      "maxDistance": 12
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.902228816237766,
+          7.620599230285734
+        ],
+        [
+          -5.902228816237766,
+          -7.620599230285734
+        ],
+        [
+          5.902228816237766,
+          -7.620599230285734
+        ],
+        [
+          5.902228816237766,
+          7.620599230285734
+        ]
+      ],
+      "basis": "Replace only the independent west manor wing polygon. Keep the manor, opposite wing, slag towers, estate routes and waterways.",
+      "minimumCoverage": 0.985
+    },
+    "source": "https://www.openstreetmap.org/way/296092418",
+    "note": "Place the west manor wing on its mapped wall outline with the paired court doors on its east face and the lower garden stair to the west.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:73e64516f68e7512ec16bc2d1fc31330702ccd8dd3aab1f190d58d1abe0a8698"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "log": {
+        "slot": "wall",
+        "graph": "wood_log",
+        "roughness": 0.97
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.89
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.94,
+        "metallic": 0.03
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.87
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.72,
+        "alphaMode": "OPAQUE"
+      }
+    },
+    "errorMeters": 0.88,
+    "module": "content/worldgen/source/places/u6/u6e/engelsberg_west_manor_wing/models/soderhielms-wing.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "log": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.94,
+            "metallic": 0.03
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.72,
+            "alphaMode": "OPAQUE"
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "log": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.94,
+            "metallic": 0.03
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.72,
+            "alphaMode": "OPAQUE"
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "log": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.94,
+            "metallic": 0.03
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.72,
+            "alphaMode": "OPAQUE"
+          }
+        },
+        "errorMeters": 0.038
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.03,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden-windows-and-mansard",
+      "position": [
+        -26,
+        10.2,
+        23
+      ],
+      "lookAt": [
+        0,
+        4.32,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "court-landing-and-paired-doors",
+      "position": [
+        21.5,
+        8.9,
+        14.3
+      ],
+      "lookAt": [
+        0,
+        3.9,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "gleaming-roof-seams-and-dormers",
+      "position": [
+        -20,
+        10.4,
+        -12
+      ],
+      "lookAt": [
+        -1.8,
+        6.46,
+        -0.3
+      ],
+      "fov": 50
+    },
+    {
+      "name": "lower-door-and-slag-stone-steps",
+      "position": [
+        -14,
+        2.78,
+        1.9
+      ],
+      "lookAt": [
+        -5.85,
+        1.75,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The exact archived wall outline and its orientation set the footprint. The exterior window and dormer proportions follow photographs and House 3 in the owner’s maintenance plan.",
+    "The stock elevation raster resolves the manor court and garden as nearly level at this footprint. The two entry stairs and raised landing bridge that grade at model scale. The cellar interior and finer terrace-grade changes are outside the exterior model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.482228755950928,
+      -0.7900000214576721,
+      -7.936408519744873
+    ],
+    "max": [
+      8.952228546142578,
+      8.949999809265137,
+      7.936408519744873
+    ]
+  },
+  "size": [
+    16.434457302093506,
+    9.739999830722809,
+    15.872817039489746
+  ],
+  "mesh": {
+    "triangles": 4740,
+    "vertices": 9484,
+    "materials": 7,
+    "bytes": 402612,
+    "sha256": "sha256:f54b2d77ff5e7096d307fc2820506e6fa75440a6aa8cd0e834ffbde2fbae3dae"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_log",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

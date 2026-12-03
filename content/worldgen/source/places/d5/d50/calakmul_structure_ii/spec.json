@@ -1,0 +1,392 @@
+{
+  "id": "calakmul_structure_ii",
+  "planId": "calakmul_structure_ii",
+  "title": "Structure II, Calakmul",
+  "assetId": "molen.worldgen.structure.calakmul_structure_ii",
+  "category": "pyramid",
+  "mapFeatureId": "way/90913058",
+  "wikidataId": "Q137397517",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -89.81049656868,
+    "latitude": 18.10507618888
+  },
+  "visualBrief": "Calakmul’s great north plaza stair rises over broad limestone terraces to ruined chambers and a setback summit above the forest canopy.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d5/d50/calakmul_structure_ii/models/pyramid.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1061/",
+    "https://lugares.inah.gob.mx/en/node/4376",
+    "https://www.wikidata.org/wiki/Q137397517",
+    "https://www.openstreetmap.org/way/90913058"
+  ],
+  "geographicProposal": {
+    "id": "calakmul-structure-ii",
+    "title": "Structure II, Calakmul",
+    "asset": "molen.worldgen.structure.calakmul_structure_ii",
+    "anchor": [
+      -89.81049656868,
+      18.10507618888
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 258.9,
+    "bounds": [
+      -89.81086952245673,
+      18.104612077493886,
+      -89.81012629711196,
+      18.10554030026629
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q137397517",
+      "names": [
+        "Structure II, Calakmul",
+        "Estructura II",
+        "Estructura II de Calakmul",
+        "Calakmul Structure II"
+      ],
+      "maxDistance": 26
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -20.223196482285857,
+          -49.60526603856124
+        ],
+        [
+          8.376668827608228,
+          -43.827770630596206
+        ],
+        [
+          37.145826715976,
+          -38.451027885545045
+        ],
+        [
+          20.03669530712068,
+          49.547004560474306
+        ],
+        [
+          -37.33232789300382,
+          38.3928167228587
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -20.149715024977922,
+            -49.664790604496375
+          ],
+          [
+            37.17764326184988,
+            -38.31283846637234
+          ],
+          [
+            20.149715058505535,
+            49.66479058400728
+          ],
+          [
+            -37.46144203096628,
+            38.31283844751306
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the archived Structure II building. Keep other structures, the surrounding plaza, forest terrain and visitor paths."
+    },
+    "source": "https://www.openstreetmap.org/way/90913058",
+    "note": "Use the exact native pyramid footprint and north-facing stair. Keep the surrounding host terrain and separate structures intact.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1f37c34f34f3b15ede1cf5b16ebe47b3c6a90e34636d81732822b7a95c82b1b2"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.99
+      },
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "treads": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.96
+      },
+      "ruins": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98
+      },
+      "carving": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.12,
+    "module": "content/worldgen/source/places/d5/d50/calakmul_structure_ii/models/pyramid.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "treads": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "ruins": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "carving": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "treads": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "ruins": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "carving": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.135
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "treads": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "ruins": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "carving": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.038
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0.04,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.1908552352399358,
+        15,
+        -0.9816181941984922
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-grand-stair-and-setback-summit",
+      "position": [
+        97.04241335415315,
+        64,
+        -79.94854601805888
+      ],
+      "lookAt": [
+        0.3817104704798716,
+        13,
+        -1.9632363883969843
+      ],
+      "fov": 47
+    },
+    {
+      "name": "grand-plaza-stair-flanking-ranges-and-portals",
+      "position": [
+        55.35125156409192,
+        11.7,
+        -64.62382649061111
+      ],
+      "lookAt": [
+        3.449065243318251,
+        14.5,
+        -15.11965439245666
+      ],
+      "fov": 53
+    },
+    {
+      "name": "open-crest-chambers-and-second-ascent",
+      "position": [
+        35.63793940762915,
+        39,
+        -10.389286538456485
+      ],
+      "lookAt": [
+        -0.6298222762917881,
+        25.1,
+        3.239340040855024
+      ],
+      "fov": 53
+    },
+    {
+      "name": "weathered-summit-and-pyramid-rear",
+      "position": [
+        -66.91247264123508,
+        54,
+        66.45089167976579
+      ],
+      "lookAt": [
+        -1.2104828092608884,
+        23,
+        11.989359089145836
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The model follows the native outline of the exposed core. Terrace heights, low sanctuary chambers and damaged crowns use photographed proportions.",
+    "The wider buried platform, neighboring structures, Great Plaza, contemporary forest and ceremonial tomb interiors are outside this exterior scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -37.33232879638672,
+      -1.7200000286102295,
+      -49.60526657104492
+    ],
+    "max": [
+      37.14582824707031,
+      46.24800109863281,
+      49.54700469970703
+    ]
+  },
+  "size": [
+    74.47815704345703,
+    47.96800112724304,
+    99.15227127075195
+  ],
+  "mesh": {
+    "triangles": 28396,
+    "vertices": 57326,
+    "materials": 6,
+    "bytes": 2408400,
+    "sha256": "sha256:02b5a4167aae3c7240da6f8ae0e7c898d97c22b2a5300873fa0020c7fee57236"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

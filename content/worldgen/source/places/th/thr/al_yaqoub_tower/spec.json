@@ -1,0 +1,337 @@
+{
+  "id": "al_yaqoub_tower",
+  "planId": "al_yaqoub_tower",
+  "title": "Al Yaqoub Tower",
+  "assetId": "molen.worldgen.structure.al_yaqoub_tower",
+  "category": "skyscraper",
+  "mapFeatureId": "way/238284900",
+  "wikidataId": "Q1808295",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 55.279805,
+    "latitude": 25.216386
+  },
+  "visualBrief": "The original 295 m Al Yaqoub Tower with limestone-toned pilasters, recessed blue-gray glazing, an ornamental disc and a tiered pointed finial.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/th/thr/al_yaqoub_tower/models/al-yaqoub-tower-original-stone-crown-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.skyscrapercenter.com/dubai/al-yaqoub-tower/389",
+    "https://www.skyscrapercenter.com/building/ahs-tower/49947",
+    "https://www.openstreetmap.org/way/238284900"
+  ],
+  "geographicProposal": {
+    "id": "al-yaqoub-tower",
+    "title": "Al Yaqoub Tower",
+    "asset": "molen.worldgen.structure.al_yaqoub_tower",
+    "anchor": [
+      55.279805,
+      25.216386
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 9.163038,
+    "bounds": [
+      55.27952074126034,
+      25.216171034736615,
+      55.280033158734376,
+      25.216634865503718
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "appearance": {
+      "kind": "historical",
+      "currentWorldEligible": false,
+      "representedDate": "Pre-renovation Al Yaqoub Tower",
+      "validFrom": "2013-01-01",
+      "validUntil": "2025-01-01"
+    },
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1808295",
+      "names": [
+        "Al Yaqoub Tower",
+        "Original Al Yaqoub Tower",
+        "Al Yaqoub Tower (before redevelopment)"
+      ],
+      "maxDistance": 75
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.895768,
+          -25.703695
+        ],
+        [
+          -26.628075,
+          3.239397
+        ],
+        [
+          2.255934,
+          21.929922
+        ],
+        [
+          11.511305,
+          7.625383
+        ],
+        [
+          20.978169,
+          -7.01313
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/238284900",
+    "note": "The native footprint is now labeled AHS Tower and retains the original landmark’s Wikidata identity and 295 m height. The original exterior appears only when the viewer has a date in the historical window.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b33a99fdff55c01350ee5b9a35492496c083b0e91a966099fd34737aee0c6230"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.88
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_travertine",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.49
+      },
+      "inset": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.86
+      }
+    },
+    "errorMeters": 2.62,
+    "module": "content/worldgen/source/places/th/thr/al_yaqoub_tower/models/al-yaqoub-tower-original-stone-crown-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.49
+          },
+          "inset": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.71
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.49
+          },
+          "inset": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.49
+          },
+          "inset": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.058
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 11.024756,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -2.820725,
+        134.861718,
+        -1.885638
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "original-limestone-tower-and-crown",
+      "position": [
+        -140.423275,
+        155.861718,
+        -350.618398
+      ],
+      "lookAt": [
+        -2.820725,
+        140.861718,
+        -1.885638
+      ],
+      "fov": 57
+    },
+    {
+      "name": "decorative-dial-and-pinnacles",
+      "position": [
+        -41.529712,
+        281.861718,
+        -94.835164
+      ],
+      "lookAt": [
+        -2.820725,
+        269.861718,
+        -1.885638
+      ],
+      "fov": 56
+    },
+    {
+      "name": "sheikh-zayed-road-podium",
+      "position": [
+        -43.360092,
+        14.861718,
+        -66.240589
+      ],
+      "lookAt": [
+        -2.820725,
+        32.861718,
+        -1.885638
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "The photographed original facade is represented. Exact ornamental spacing and interior structure are approximate. The redeveloped facade is outside this historical model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -26.628074645996094,
+      1.211717963218689,
+      -25.70369529724121
+    ],
+    "max": [
+      20.978168487548828,
+      296.8617248535156,
+      21.929922103881836
+    ]
+  },
+  "size": [
+    47.60624313354492,
+    295.65000689029694,
+    47.63361740112305
+  ],
+  "mesh": {
+    "triangles": 29369,
+    "vertices": 58751,
+    "materials": 5,
+    "bytes": 2470868,
+    "sha256": "sha256:5ec1c8b5fc4bf60a8488952de2c916dd69708788a2fe3b4d7277525275ab74b7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

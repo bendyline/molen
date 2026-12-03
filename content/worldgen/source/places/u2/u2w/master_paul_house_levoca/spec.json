@@ -1,0 +1,353 @@
+{
+  "id": "master_paul_house_levoca",
+  "planId": "master_paul_house_levoca",
+  "title": "Master Paul’s House, Levoča",
+  "assetId": "molen.worldgen.structure.master_paul_house_levoca",
+  "category": "museum",
+  "collectionId": "levoca_spis_castle_and_the_associated_cultural_monuments",
+  "mapFeatureId": "node/4590631629",
+  "wikidataId": "Q111784597",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.5898357,
+    "latitude": 49.0258859
+  },
+  "visualBrief": "Master Paul’s House on Levoča’s square, with a pointed carriage portal, three carved upper window surrounds and a tiled hip roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2w/master_paul_house_levoca/models/master-paul-house-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://miribord.com/sk/dom-majstra-pavla-v-levoci/799",
+    "https://dromedar.zoznam.sk/cl/1000031/2765171/Levoca-patri-k-najkrajsich-mestam-Slovenska--zbohatla-vdaka-specialnej-vysade",
+    "https://whc.unesco.org/en/list/620/",
+    "https://www.openstreetmap.org/node/4590631629"
+  ],
+  "geographicProposal": {
+    "id": "master-paul-house-levoca",
+    "title": "Master Paul’s House, Levoča",
+    "asset": "molen.worldgen.structure.master_paul_house_levoca",
+    "anchor": [
+      20.5898357,
+      49.0258859
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 575.627023,
+    "bounds": [
+      20.58971320055612,
+      49.025787234747774,
+      20.590075899437455,
+      49.02596566554433
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q111784597",
+      "names": [
+        "Master Paul’s House, Levoča",
+        "Dom Majstra Pavla",
+        "House of Master Paul",
+        "Master Paul’s House"
+      ],
+      "maxDistance": 33
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.27014,
+          -6.879549
+        ],
+        [
+          15.533164,
+          0.734709
+        ],
+        [
+          12.365216,
+          6.044645
+        ],
+        [
+          11.168111,
+          8.983476
+        ],
+        [
+          -6.941748,
+          2.103938
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/node/4590631629",
+    "note": "The museum node identifies the house at number 20. The facing edge of the address building establishes the square-facing portal, and the attached neighboring houses remain in the procedural layer.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:173557111b51587839cb6fe976567c3a1b7f757819c62b179ebe9577e0784031"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.95
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.74
+      }
+    },
+    "errorMeters": 0.32,
+    "module": "content/worldgen/source/places/u2/u2w/master_paul_house_levoca/models/master-paul-house-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.74
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.74
+          }
+        },
+        "errorMeters": 0.049
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.74
+          }
+        },
+        "errorMeters": 0.022
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -2.718487,
+        4.5,
+        -1.436252
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "renaissance-front-and-carriage-door",
+      "position": [
+        -26.065057,
+        5.82,
+        -10.578433
+      ],
+      "lookAt": [
+        -2.718487,
+        4.5,
+        -1.436252
+      ],
+      "fov": 52
+    },
+    {
+      "name": "carved-pediments-and-corner-quoins",
+      "position": [
+        -13.702863,
+        6.8,
+        -11.089454
+      ],
+      "lookAt": [
+        -5.292179,
+        5.04,
+        -2.196456
+      ],
+      "fov": 62
+    },
+    {
+      "name": "street-roof-and-skylights",
+      "position": [
+        -28.991222,
+        15.7,
+        -3.445288
+      ],
+      "lookAt": [
+        1.971534,
+        6.71,
+        -0.091968
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "Exterior. Fine stucco ornament is simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.1225762367248535,
+      -1.8292709589004517,
+      -6.975039958953857
+    ],
+    "max": [
+      15.533164024353027,
+      13.154214859008789,
+      8.983475685119629
+    ]
+  },
+  "size": [
+    22.65574026107788,
+    14.98348581790924,
+    15.958515644073486
+  ],
+  "mesh": {
+    "triangles": 1129,
+    "vertices": 2217,
+    "materials": 6,
+    "bytes": 97076,
+    "sha256": "sha256:f067bd5cbb25838399935456c14a171c07b184d3d313a08a081603e25078e603"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

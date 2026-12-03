@@ -1,0 +1,389 @@
+{
+  "id": "national_museum_of_afghanistan",
+  "planId": "national_museum_of_afghanistan",
+  "title": "National Museum of Afghanistan",
+  "assetId": "molen.worldgen.structure.national_museum_of_afghanistan",
+  "category": "museum",
+  "mapFeatureId": "way/199569676",
+  "wikidataId": "Q715467",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 69.12,
+    "latitude": 34.4675
+  },
+  "visualBrief": "The National Museum of Afghanistan in Kabul, with pebbled walls, rows of tall windows, and a pale balustrade above the bowed entrance bay.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tw/tw1/national_museum_of_afghanistan/models/kabul-museum-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:National_Museum,_Kabul_(9610614596).jpg",
+    "https://www.openstreetmap.org/way/199569676"
+  ],
+  "geographicProposal": {
+    "id": "national-museum-of-afghanistan",
+    "title": "National Museum of Afghanistan",
+    "asset": "molen.worldgen.structure.national_museum_of_afghanistan",
+    "anchor": [
+      69.12,
+      34.4675
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1819.863282,
+    "bounds": [
+      69.11956600806512,
+      34.46688793947621,
+      69.12044199194072,
+      34.46742376681655
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q715467",
+      "names": [
+        "National Museum of Afghanistan",
+        "Kabul Museum",
+        "موزه کابل"
+      ],
+      "maxDistance": 95
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -111.903767,
+          -77.823782
+        ],
+        [
+          58.195833,
+          -118.188655
+        ],
+        [
+          140.914495,
+          -68.96268
+        ],
+        [
+          66.813698,
+          55.102985
+        ],
+        [
+          -41.428164,
+          81.741543
+        ],
+        [
+          -73.256448,
+          89.567231
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -37.830503,
+            47.143685
+          ],
+          [
+            -11.169268,
+            40.909823
+          ],
+          [
+            -17.474352,
+            13.948322
+          ],
+          [
+            -2.707423,
+            10.48629
+          ],
+          [
+            3.597661,
+            37.425537
+          ],
+          [
+            34.12271,
+            30.289984
+          ],
+          [
+            38.56472,
+            49.314404
+          ],
+          [
+            -33.388494,
+            66.134674
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/199569676",
+    "note": "The named museum grounds identify the site. The historic building uses its own mapped T-shaped footprint, leaving adjacent outbuildings in the procedural layer. The front faces the south garden identified by the reference photograph’s position.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b1c7e02f3d460cf584ba9a028122855b7bccd1bdb130af7e712043a2d51978e6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.97
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.72
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.89
+      }
+    },
+    "errorMeters": 0.7,
+    "module": "content/worldgen/source/places/tw/tw1/national_museum_of_afghanistan/models/kabul-museum-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.97
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 0.26
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.97
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.97
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 0.033
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.931155,
+        5,
+        50.389279
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "museum-from-the-south-garden",
+      "position": [
+        8.527148,
+        16,
+        126.667066
+      ],
+      "lookAt": [
+        0.931155,
+        5,
+        50.389279
+      ],
+      "fov": 54
+    },
+    {
+      "name": "arched-bow-and-pebbled-walls",
+      "position": [
+        -15.989324,
+        5,
+        79.002167
+      ],
+      "lookAt": [
+        0.580272,
+        6,
+        57.660928
+      ],
+      "fov": 64
+    },
+    {
+      "name": "t-shaped-plan-and-flat-roofs",
+      "position": [
+        65.946111,
+        41,
+        82.405766
+      ],
+      "lookAt": [
+        -2.779198,
+        4,
+        38.933569
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "Exterior based on the restored building in the 2013 photograph. Roof heights and fenestration away from the photographed elevation are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -38.06419372558594,
+      -0.7515940070152283,
+      10.252625465393066
+    ],
+    "max": [
+      38.79843521118164,
+      12.451559066772461,
+      66.36837005615234
+    ]
+  },
+  "size": [
+    76.86262893676758,
+    13.20315307378769,
+    56.11574459075928
+  ],
+  "mesh": {
+    "triangles": 9907,
+    "vertices": 19845,
+    "materials": 6,
+    "bytes": 837048,
+    "sha256": "sha256:111ba1832785a6657084aa61af4f8427b9ad6684be9edce3014a2dcab70f6b1a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

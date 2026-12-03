@@ -1,0 +1,81 @@
+{
+  "format": "molen/scene@3",
+  "name": "Madara Rider cliff relief",
+  "seed": "madara_rider_cliff_relief",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -234.84051416022112,
+      98,
+      59.11795758450212
+    ],
+    "lookAt": [
+      15.65036161174089,
+      36,
+      -3.3265870530841566
+    ],
+    "fov": 44
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.madara_rider_cliff_relief",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#888888",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              -0.5,
+              0.69,
+              0.44
+            ],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

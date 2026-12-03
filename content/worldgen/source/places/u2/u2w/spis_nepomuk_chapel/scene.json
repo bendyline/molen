@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Chapel of Saint John of Nepomuk, Pažica",
+  "seed": "spis_nepomuk_chapel",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-6.076425, 8.71, 21.416021],
+    "lookAt": [0, 5.5, 0.000476],
+    "fov": 52
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.spis_nepomuk_chapel",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.52, 0.76, 0.4],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.626141, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [462, 1.18, 462] },
+          "materialRef": "palette:#a0aa85",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

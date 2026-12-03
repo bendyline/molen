@@ -11,7 +11,12 @@ import {
 } from '@bendyline/molen-terrain/kernel';
 import { expect, it } from 'vitest';
 import { loadEarthContent } from '../src/client/content';
-import { createEarthSiteGrading, readEarthSiteGrades } from '../src/client/site-grades';
+import { composeEarthGroundGrading } from '../src/client/ground-grading';
+import {
+  createEarthSiteGrading,
+  createEarthSiteGradingStages,
+  readEarthSiteGrades,
+} from '../src/client/site-grades';
 
 it('grades the mapped embankment consistently across tile joins and keeps the surrounding terrain', async () => {
   const path = 'terrain/site-grades.json';
@@ -212,6 +217,62 @@ it('samples a rotated survey grid in both dimensions and blends into the host te
   expect(result.sampleHeight(5, -5)).toBeCloseTo(55, 4);
   expect(result.sampleHeight(20, 0)).toBeCloseTo(40, 4);
   expect(result.sampleHeight(40, 0)).toBeCloseTo(20, 4);
+});
+
+it('feeds an opted-in site to the reference sampler and preserves finished grades after roads', async () => {
+  const site = {
+    anchor: [0, 0],
+    heading: 0,
+    bounds: [-10, -10, 10, 10],
+    elevation: 30,
+    blend: 20,
+  };
+  const grades = readEarthSiteGrades({
+    format: 'molen/earth-site-grades@1',
+    sites: [
+      { ...site, beforeRoads: true },
+      { ...site, elevation: 51 },
+    ],
+  });
+  const { beforeRoads, afterRoads, correctReferenceGround } = createEarthSiteGradingStages(grades, {
+    coordinateSpace: { kind: 'geospatial' },
+    features: { profile: 'protomaps-basemap@1' },
+  } as TerrainPackageDescriptor);
+  const origin: [number, number] = [-25, -25];
+  const heightfield = new Heightfield(new Float32Array(121).fill(0.8), 11, 11, {
+    origin,
+    worldSize: [50, 50],
+    height: { min: 0, max: 100 },
+  });
+  const context = {
+    origin,
+    tileSize: 50,
+    heightfield,
+    signal: new AbortController().signal,
+    pyramid: {},
+  } as TerrainPyramidTileLayerContext;
+  const correct = correctReferenceGround?.(context.pyramid, [-25, -25, 25, 25]);
+  expect(correct?.(0, 0, 80)).toBe(30);
+  expect(correct?.(20, 0, 80)).toBe(55);
+  expect(correct?.(30, 0, 80)).toBe(80);
+  expect(correctReferenceGround?.(context.pyramid, [80, 80, 120, 120])).toBeUndefined();
+  const grading = composeEarthGroundGrading(
+    {
+      transformHeightfield: ({ heightfield: corrected }) => {
+        expect(corrected.sampleHeight(0, 0)).toBeCloseTo(30, 4);
+        expect(corrected.sampleHeight(20, 0)).toBeCloseTo(55, 4);
+        return corrected;
+      },
+      gradeTile: async (tile) => tile,
+      dispose() {},
+    },
+    undefined,
+    afterRoads,
+    beforeRoads,
+  );
+  const result = await grading?.(context, { load: async () => undefined });
+  expect(result?.sampleHeight(0, 0)).toBeCloseTo(51, 4);
+  expect(heightfield.sampleHeight(0, 0)).toBeCloseTo(80, 4);
 });
 
 it.each([

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_temple_of_the_dioscuri",
+  "kind": "static-structure",
+  "title": "Temple of the Dioscuri, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "foundation-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_temple_of_the_dioscuri",
+        "output": "assets/places/sq/sq9/agrigento_temple_of_the_dioscuri/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bd8b8b600bfaa6e83a016f923c9d9ba81632b9dfc1f6c028f55ba10568817087"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_temple_of_the_dioscuri",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

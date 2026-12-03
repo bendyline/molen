@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.porte_narbonnaise_carcassonne",
+  "kind": "static-structure",
+  "title": "Porte Narbonnaise, Carcassonne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.porte_narbonnaise_carcassonne",
+        "output": "assets/places/sp/sp9/porte_narbonnaise_carcassonne/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d513f1f6fcf4829bcef5a6a48c1e73485c80f5d357ee43e7e21bf0d05b361f4a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "porte_narbonnaise_carcassonne",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

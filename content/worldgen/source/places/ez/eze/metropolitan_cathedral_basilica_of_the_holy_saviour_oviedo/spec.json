@@ -37,13 +37,38 @@
       35185055210916,
       52776560850864
     ],
-    "towerHeightMeters": 80
+    "towerHeightMeters": 80,
+    "camaraSanta": {
+      "unescoId": "312",
+      "componentId": "312-004",
+      "wikidataId": "Q1149782",
+      "mappedLabel": "node/11750708998",
+      "archiveLabel": 17603936753414,
+      "sourceFrame": "cathedral architecture coordinates before placement rotation",
+      "footprint": {
+        "x0": 27.89,
+        "x1": 39.55,
+        "z0": 18.42,
+        "z1": 24.16,
+        "eave": 8.4,
+        "roof": 10.55
+      },
+      "heritageCoordinate": [
+        -5.842766666667,
+        43.36242222222
+      ],
+      "registeredAsset": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo"
+    }
   },
   "referencePages": [
     "https://www.openstreetmap.org/way/33705786",
     "https://megaconstrucciones.net/images/edificios-religiosos/foto2/oviedo-catedral-32.jpg",
     "https://3.bp.blogspot.com/-iAK7HaTiZys/UE8j2-6zSII/AAAAAAAAAzg/sxkatoKjO_k/s1600/Catedral%2Bde%2BSan%2BSalvador%2Bde%2BOviedo.JPG",
-    "https://www.ovetus.com/img/ciudad/cascoantiguo.jpg"
+    "https://www.ovetus.com/img/ciudad/cascoantiguo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Exterior_de_la_C%C3%A1mara_Santa_and_la_cripta_de_Santa_Leocadia,_kathedraal_van_Oviedo.jpg",
+    "https://whc.unesco.org/en/list/312/maps/",
+    "https://www.google.com/maps/@43.362455,-5.84282,21z/data=!3m1!1e3",
+    "https://www.catedraldeoviedo.es/la-camara-santa-de-la-catedral-de-oviedo"
   ],
   "geographicProposal": {
     "status": "preview-proposal",
@@ -1404,7 +1429,8 @@
   ],
   "limitations": [
     "The cathedral, single tower and connected museum cloister use mapped building outlines. Smaller roofs and facade ornament are exterior photo reconstructions.",
-    "The portico is open to the recessed doors. The model depicts the Cámara Santa exterior and the cloister arcade. Interior rooms, relics and carved figures use exterior viewing scale or are outside the model scope."
+    "The portico is open to the recessed doors. The model depicts the Cámara Santa exterior and the cloister arcade. Interior rooms, relics and carved figures use exterior viewing scale or are outside the model scope.",
+    "The attached Cámara Santa is fitted to its two photographed roof ranges. Its small carved tracery is interpreted at exterior scale, and the interior relics are outside this scope."
   ],
   "qaCameras": [
     {
@@ -1520,16 +1546,73 @@
         1,
         0.54
       ]
+    },
+    {
+      "name": "camara-santa-exterior-arcade",
+      "position": [
+        45.048431645368325,
+        3.25,
+        4.824811529228653
+      ],
+      "lookAt": [
+        37.69342526437624,
+        3.25,
+        13.888689349210873
+      ],
+      "fov": 65,
+      "lightDirection": [
+        0.26,
+        1,
+        -0.66
+      ]
+    },
+    {
+      "name": "camara-santa-stacked-apse-windows",
+      "position": [
+        46.79978317832333,
+        4.5,
+        14.073744862755074
+      ],
+      "lookAt": [
+        41.37022420077686,
+        3.65,
+        15.71383306445173
+      ],
+      "fov": 62,
+      "lightDirection": [
+        0.26,
+        1,
+        -0.66
+      ]
+    },
+    {
+      "name": "camara-santa-stepped-roofs",
+      "position": [
+        50.72504522533,
+        15.2,
+        9.508406117127429
+      ],
+      "lookAt": [
+        35.535379157075376,
+        4.8,
+        15.84453622429174
+      ],
+      "fov": 62,
+      "lightDirection": [
+        0.26,
+        1,
+        -0.66
+      ]
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 27688,
-    "vertices": 69336,
+    "triangles": 28247,
+    "vertices": 70797,
     "materials": 7,
-    "bytes": 2832720,
-    "sha256": "sha256:5cf44713b4ba344d9dab2aff31a469909a837561497fef5502af1d3130663ccb"
+    "bytes": 2892024,
+    "sha256": "sha256:5f6e83f9124581dbed7cd8755966fc30b611497928ccb6d760732901c6272f5e"
   }
 }

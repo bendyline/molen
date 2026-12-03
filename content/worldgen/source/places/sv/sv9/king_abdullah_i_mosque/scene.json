@@ -1,63 +1,24 @@
 {
   "format": "molen/scene@3",
-  "name": "King Abdullah I Mosque exterior preview",
+  "name": "King Abdullah I Mosque",
   "seed": "king_abdullah_i_mosque",
   "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [113, 96.21167, 139],
+    "lookAt": [-26, 15.21167, 51],
+    "fov": 53
+  },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": {
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ]
-        },
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.king_abdullah_i_mosque",
-          "shadows": {
-            "cast": true,
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "grade",
-      "components": {
-        "transform": {
-          "pos": [
-            0,
-            -0.13,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            111,
-            0.2,
-            100
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#b4b2a8",
-          "shadows": {
-            "receive": true
-          }
+          "shadows": { "cast": true, "receive": true }
         }
       }
     },
@@ -65,44 +26,32 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": {
-            "sky": "#c4dcec",
-            "ground": "#8a8074",
-            "intensity": 1.4
-          },
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
           "sun": {
-            "direction": [
-              -8,
-              14,
-              9
-            ],
-            "color": "#fff6e7",
-            "intensity": 3,
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
             "castShadow": true
           },
-          "background": "#c4dcec",
-          "toneMapping": "neutral",
-          "exposure": 1.03,
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
           "shadows": "high"
         }
       }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.38832999999999995, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [472, 1.18, 472] },
+          "materialRef": "palette:#aaa493",
+          "shadows": { "receive": true }
+        }
+      }
     }
-  ],
-  "camera": {
-    "mode": "fixed",
-    "position": [
-      78,
-      47,
-      104
-    ],
-    "lookAt": [
-      0,
-      18,
-      0
-    ],
-    "fov": 46
-  },
-  "physics": {
-    "engine": "none"
-  }
+  ]
 }

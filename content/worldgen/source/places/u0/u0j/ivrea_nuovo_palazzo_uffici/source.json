@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ivrea_nuovo_palazzo_uffici",
+  "kind": "static-structure",
+  "title": "Nuovo Palazzo Uffici Olivetti",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ivrea_nuovo_palazzo_uffici",
+        "output": "assets/places/u0/u0j/ivrea_nuovo_palazzo_uffici/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a50410010be2b6c9c3c0b048630acb9b096d5068fb7f22888d8bd79a929459d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ivrea_nuovo_palazzo_uffici",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "nuovo-palazzo",
+        "path": "models/nuovo-palazzo.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

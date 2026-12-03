@@ -1,0 +1,152 @@
+{
+  "id": "breche_de_roland",
+  "planId": "breche_de_roland",
+  "title": "Brèche de Roland",
+  "assetId": "molen.worldgen.structure.breche_de_roland",
+  "category": "natural-rock-formation",
+  "mapFeatureId": "node/2191612631",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": { "longitude": -0.03397, "latitude": 42.69108 },
+  "visualBrief": "Two asymmetric limestone escarpments frame the narrow Brèche de Roland opening above the Sarradets approach. Pale buff west strata, cooler east slabs and darker fractures meet the retained gray scree and hiking saddle.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ez/ezx/breche_de_roland/models/roland-limestone.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/773/",
+    "https://www.ecrins-parcnational.fr/sites/ecrins/files/article/12522/exposenatlegendes.pdf#page=29",
+    "https://www.openstreetmap.org/node/2191612631",
+    "https://commons.wikimedia.org/wiki/File:Br%C3%A8che_de_Roland_depuis_le_refuge_des_Sarradets.jpg",
+    "https://commons.wikimedia.org/wiki/File:Photo_de_la_br%C3%A8che_de_Roland%2C_depuis_le_c%C3%B4t%C3%A9_sud.jpg",
+    "https://www.openstreetmap.org/node/2191612631"
+  ],
+  "geographicProposal": {
+    "id": "breche-de-roland",
+    "title": "Brèche de Roland",
+    "asset": "molen.worldgen.structure.breche_de_roland",
+    "anchor": [-0.03397, 42.69108],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2780,
+    "bounds": [-0.037000967057015624, 42.69072067677903, -0.031085692639291583, 42.69187051108614],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": ["Brèche de Roland", "Brecha de Rolando", "Roland’s Breach"],
+      "maxDistance": 70
+    },
+    "source": "https://www.openstreetmap.org/node/2191612631",
+    "note": "Model only the two limestone shoulders flanking the mapped mountain crossing. Keep the saddle, hiking alignments, neighboring cliffs and snow cover stock.",
+    "reviewSurface": "ground",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d02f4588da5f9fcb2aedd5774dc8d55feab18443799702d0a18e468cd488a8be"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "strata": { "slot": "wall", "graph": "stone_limestone_raw", "roughness": 0.99 },
+      "fissure": { "slot": "foundation", "graph": "stone_limestone_raw", "roughness": 0.98 },
+      "scree": { "slot": "roof", "graph": "earth_rammed", "roughness": 0.99 }
+    },
+    "errorMeters": 3.4,
+    "module": "content/worldgen/source/places/ez/ezx/breche_de_roland/models/roland-limestone.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "strata": { "slot": "wall", "graph": "stone_limestone_raw", "roughness": 0.99 },
+          "fissure": { "slot": "foundation", "graph": "stone_limestone_raw", "roughness": 0.98 },
+          "scree": { "slot": "roof", "graph": "earth_rammed", "roughness": 0.99 }
+        },
+        "errorMeters": 1.55
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "strata": { "slot": "wall", "graph": "stone_limestone_raw", "roughness": 0.99 },
+          "fissure": { "slot": "foundation", "graph": "stone_limestone_raw", "roughness": 0.98 },
+          "scree": { "slot": "roof", "graph": "earth_rammed", "roughness": 0.99 }
+        },
+        "errorMeters": 0.52
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "strata": { "slot": "wall", "graph": "stone_limestone_raw", "roughness": 0.99 },
+          "fissure": { "slot": "foundation", "graph": "stone_limestone_raw", "roughness": 0.98 },
+          "scree": { "slot": "roof", "graph": "earth_rammed", "roughness": 0.99 }
+        },
+        "errorMeters": 0.18
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -250,
+    "scale": 1,
+    "focus": { "center": [22, 37, 0] },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-refuge-slot-and-crest",
+      "position": [64.72, -192.8, -533.8],
+      "lookAt": [18, 36, 0],
+      "fov": 38
+    },
+    {
+      "name": "northern-limestone-strata-and-scree",
+      "position": [23, -38, -180],
+      "lookAt": [16, 38, 0],
+      "fov": 52
+    },
+    {
+      "name": "south-reverse-and-cleared-pass",
+      "position": [14, -37.8, 148],
+      "lookAt": [21, 20, 4],
+      "fov": 51
+    },
+    {
+      "name": "overhead-hiking-saddle-and-rock",
+      "position": [-56, 180, -107],
+      "lookAt": [22, 2, 2],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The mapped eastern cliff and trail passage constrain orientation, width and contact. Upper cliff shapes and elevations are estimates from ordinary photographs. Stock terrain under the mapped hiking route is retained.",
+    "This model covers only the immediate exposed rock shoulders framing the pass. Nearby glaciers, trails, refuge, other peaks, the main amphitheatre and Grande Cascade remain independently scoped."
+  ],
+  "importOptions": { "optimize": false },
+  "actualBounds": {
+    "min": [-234.27272033691406, -21.579490661621094, -71],
+    "max": [234, 98.34060668945312, 41.400001525878906]
+  },
+  "size": [468.27272033691406, 119.92009735107422, 112.4000015258789],
+  "mesh": {
+    "triangles": 6635,
+    "vertices": 19905,
+    "materials": 3,
+    "bytes": 798652,
+    "sha256": "sha256:3e799ab2d86d67cb0dfd47dd3d8ade2acc202f9dc4c63f4f5d0a7bc7f6253082"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    { "ref": "matgraph:molen.worldgen.material.earth_rammed", "slot": "roof", "uv": "repeats" },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

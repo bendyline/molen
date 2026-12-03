@@ -1,0 +1,356 @@
+{
+  "id": "jardins_de_la_berbie",
+  "planId": "jardins_de_la_berbie",
+  "title": "Jardins de la Berbie, Albi",
+  "assetId": "molen.worldgen.structure.jardins_de_la_berbie",
+  "category": "historic",
+  "mapFeatureId": "way/34627210",
+  "wikidataId": "Q139679460",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.14269285,
+    "latitude": 43.9296368
+  },
+  "visualBrief": "The former parade ground above the Tarn is now a formal parterre. Two fan-shaped beds surround a circular rosette, with clipped green hedges and pale gravel set on the mapped terrace below the palace.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/spc/jardins_de_la_berbie/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1337/",
+    "https://commons.wikimedia.org/wiki/File:(Albi)_Palais_de_la_Berbie_-_Jardin_ancienne_place_d%27arme.jpg",
+    "https://commons.wikimedia.org/wiki/File:Albi_-_Palais_de_la_Berbie.jpg",
+    "https://www.wikidata.org/wiki/Q139679460",
+    "https://www.openstreetmap.org/way/34627210"
+  ],
+  "geographicProposal": {
+    "id": "jardins-de-la-berbie",
+    "title": "Jardins de la Berbie, Albi",
+    "asset": "molen.worldgen.structure.jardins_de_la_berbie",
+    "anchor": [
+      2.14269285,
+      43.9296368
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 156.663,
+    "bounds": [
+      2.1422741679558905,
+      43.92948850841263,
+      2.143053623012572,
+      43.9298134976097
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q139679460",
+      "names": [
+        "Jardins de la Berbie, Albi",
+        "Jardins de la Berbie",
+        "Jardin de la Berbie",
+        "Berbie Gardens"
+      ],
+      "maxDistance": 34
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -29.968377586860345,
+          -12.424217001105411
+        ],
+        [
+          26.636062261719225,
+          -17.67005329559046
+        ],
+        [
+          26.92369383602251,
+          4.831097621050869
+        ],
+        [
+          20.149643784010784,
+          11.927485920237991
+        ],
+        [
+          -8.987363904721242,
+          12.895376382413726
+        ],
+        [
+          -27.373011572112357,
+          14.507882770170255
+        ],
+        [
+          -30.491009270245915,
+          9.992344003374665
+        ],
+        [
+          -31.56634458917095,
+          -0.007090678239710879
+        ],
+        [
+          -31.459226631181522,
+          -10.54393511778024
+        ]
+      ],
+      "minHeight": -0.12,
+      "preservePaving": true,
+      "basis": "Cap the Terrarium interpolation only inside the mapped and photographed flat deck. Preserve existing paving and all ground outside this deck."
+    },
+    "source": "https://www.openstreetmap.org/way/34627210",
+    "note": "Place the exact mapped lower parterre, adjusting ground only beneath the photographed deck. Preserve surrounding palace, courtyard, roadway, retaining wall and Tarn.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2e048fbc51d79377b8b9a28c201eef1ed15513ea28d0a952a0b72cb24a800195"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "gravel": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.99
+      },
+      "retaining": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.99
+      },
+      "tessera": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "grass": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      },
+      "topiary": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 1.16,
+    "module": "content/worldgen/source/places/sp/spc/jardins_de_la_berbie/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "gravel": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99
+          },
+          "retaining": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.99
+          },
+          "tessera": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "grass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "topiary": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "gravel": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99
+          },
+          "retaining": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.99
+          },
+          "tessera": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "grass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "topiary": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.125
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "gravel": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99
+          },
+          "retaining": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.99
+          },
+          "tessera": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "grass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "topiary": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 156.663,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.0922799144103479,
+        0.3,
+        0.9957331055038889
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "formal-deck-and-two-fan-beds",
+      "position": [
+        11.63771546743509,
+        47,
+        28.045740829919648
+      ],
+      "lookAt": [
+        -0.2768397432310437,
+        0,
+        -2.987199316511667
+      ],
+      "fov": 55
+    },
+    {
+      "name": "western-clipped-fan-and-terrace-edge",
+      "position": [
+        -24.293508193929963,
+        5.1,
+        8.779263046033975
+      ],
+      "lookAt": [
+        -14.493942963516533,
+        0.21,
+        -4.682479831278464
+      ],
+      "fov": 58
+    },
+    {
+      "name": "central-rosette-and-gravel",
+      "position": [
+        3.006545269521605,
+        11,
+        10.768504331722083
+      ],
+      "lookAt": [
+        -0.0922799144103479,
+        0.17,
+        -0.9957331055038889
+      ],
+      "fov": 52
+    },
+    {
+      "name": "mapped-parterre-and-curtain-join",
+      "position": [
+        -0.1845598288206958,
+        63,
+        -1.9914662110077779
+      ],
+      "lookAt": [
+        -0.0922799144103479,
+        0.02,
+        -0.9957331055038889
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The authored footprint covers the flat inner deck and clipped beds. Paths and slopes beyond that outline, the palace and the outer retaining curtain remain separate.",
+    "Terrarium mixes the deck with the high retaining edge. Native perimeter samples range from −14.494 to +4.047 m relative to the exact 156.663 m anchor. Photographs establish the deck as level, so 156.708 m is the flat review and viewer surface, with a terrain cap confined to the projected garden deck and no change to the Tarn or neighboring roads.",
+    "The main beds, ring and center are photograph-aligned. Hedges and seasonal planting are stylized within the observed shapes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -31.56634521484375,
+      -14.764139175415039,
+      -17.670053482055664
+    ],
+    "max": [
+      26.923694610595703,
+      0.5249999761581421,
+      14.507883071899414
+    ]
+  },
+  "size": [
+    58.49003982543945,
+    15.289139151573181,
+    32.17793655395508
+  ],
+  "mesh": {
+    "triangles": 9139,
+    "vertices": 18427,
+    "materials": 5,
+    "bytes": 776244,
+    "sha256": "sha256:6d63d11af7ec3fefa7a384fe082166bb7f81c3abfb91f01355856e68f3b2a7e2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

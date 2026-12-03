@@ -1,63 +1,24 @@
 {
   "format": "molen/scene@3",
-  "name": "I-90 Lacey V. Murrow Memorial Bridge asset preview",
-  "seed": "molen.worldgen.structure.c03_i_90_lacey_v_murrow_memorial_bridge",
+  "name": "I-90 Lacey V. Murrow Memorial Bridge",
+  "seed": "c03_i_90_lacey_v_murrow_memorial_bridge",
   "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [218.09436994783545, 500.874, 2164.6916469303756],
+    "lookAt": [9.127036755495283, 4.4079999999999995, 33.50262758964971],
+    "fov": 48
+  },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": {
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ]
-        },
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.c03_i_90_lacey_v_murrow_memorial_bridge",
-          "shadows": {
-            "cast": true,
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": {
-          "pos": [
-            0,
-            -0.14,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            2120,
-            0.2,
-            232
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#63899d",
-          "shadows": {
-            "receive": true
-          }
+          "shadows": { "cast": true, "receive": true }
         }
       }
     },
@@ -65,17 +26,9 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": {
-            "sky": "#dce5ed",
-            "ground": "#6c7473",
-            "intensity": 1.15
-          },
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
           "sun": {
-            "direction": [
-              -8,
-              14,
-              9
-            ],
+            "direction": [-0.56, 0.86, -0.42],
             "color": "#fff1d3",
             "intensity": 2.2,
             "castShadow": true
@@ -86,23 +39,19 @@
           "shadows": "high"
         }
       }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.6, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [660, 1.18, 660] },
+          "materialRef": "palette:#576f75",
+          "shadows": { "receive": true }
+        }
+      }
     }
-  ],
-  "camera": {
-    "mode": "fixed",
-    "position": [
-      161.6,
-      237.99999999999997,
-      969.5999999999999
-    ],
-    "lookAt": [
-      0,
-      49.3,
-      0
-    ],
-    "fov": 45
-  },
-  "physics": {
-    "engine": "none"
-  }
+  ]
 }

@@ -2,11 +2,14 @@
   "format": "molen/source-bundle@1",
   "id": "molen.worldgen.structure.b08_eiffel_tower_paris",
   "kind": "static-structure",
-  "title": "Eiffel Tower, Paris",
+  "title": "Eiffel Tower",
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b08_eiffel_tower_paris",
         "output": "assets/places/u0/u09/b08_eiffel_tower_paris/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:8296ecf25b20fcc9714b14443fc6e143e5bd49157d1a9d64dc2fea6648d975a7"
+        "sha256": "sha256:53c98d3711c0d59a71fbe7347cf0a741e13b6a805715e4a3102c9d4563737b78"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b08_eiffel_tower_paris",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "eiffel-tower",
+        "path": "models/eiffel-tower.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

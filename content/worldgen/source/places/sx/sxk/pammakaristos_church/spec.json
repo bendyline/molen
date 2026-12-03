@@ -1,0 +1,369 @@
+{
+  "id": "pammakaristos_church",
+  "planId": "pammakaristos_church",
+  "title": "Pammakaristos Church",
+  "assetId": "molen.worldgen.structure.pammakaristos_church",
+  "category": "church",
+  "mapFeatureId": "way/136456159",
+  "wikidataId": "Q1420984",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.946525,
+    "latitude": 41.029079
+  },
+  "visualBrief": "The Pammakaristos church and later Fethiye Mosque have linked Byzantine volumes, banded brick-and-stone facades, a rounded eastern apse, lead-coloured domes and a later stone minaret.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sx/sxk/pammakaristos_church/models/pammakaristos-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:Pammakaristos_Church",
+    "https://www.openstreetmap.org/way/136456159"
+  ],
+  "geographicProposal": {
+    "id": "pammakaristos-church",
+    "title": "Pammakaristos Church",
+    "asset": "molen.worldgen.structure.pammakaristos_church",
+    "anchor": [
+      28.946525,
+      41.029079
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 57.830732,
+    "bounds": [
+      28.94616748390612,
+      41.02893023495334,
+      28.94663291610239,
+      41.02923146528702
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1420984",
+      "names": [
+        "Pammakaristos Church",
+        "Fethiye Camii",
+        "Pammakaristos Monastery",
+        "Theotokos Pammakaristos"
+      ],
+      "maxDistance": 120
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          0.067181,
+          14.560575
+        ],
+        [
+          -28.023061,
+          10.84251
+        ],
+        [
+          -24.630398,
+          -14.972487
+        ],
+        [
+          -0.344305,
+          -11.644028
+        ],
+        [
+          3.518628,
+          -11.120826
+        ],
+        [
+          2.410134,
+          -4.942587
+        ],
+        [
+          2.124613,
+          -3.350717
+        ],
+        [
+          4.391987,
+          -2.827516
+        ],
+        [
+          5.651639,
+          -1.8813
+        ],
+        [
+          6.600577,
+          -0.467542
+        ],
+        [
+          7.06245,
+          1.068667
+        ],
+        [
+          6.785326,
+          2.749591
+        ],
+        [
+          5.727218,
+          4.096556
+        ],
+        [
+          4.391987,
+          5.287674
+        ],
+        [
+          2.880405,
+          5.799743
+        ],
+        [
+          1.385617,
+          6.267285
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/136456159",
+    "note": "The combined footprint follows its mapped corners and segmented eastern apse. The projection of the chapel, upper roofs and minaret position are derived from the exterior views and approximate.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ff5c442d4d318aa95037e70d5495be68485b45f9b7734ed632aaa063c1002898"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.85
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.91
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.79
+      }
+    },
+    "errorMeters": 1.05,
+    "module": "content/worldgen/source/places/sx/sxk/pammakaristos_church/models/pammakaristos-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        7.685688,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "brick-arcades-and-chapel-domes",
+      "position": [
+        -10.614025,
+        7.985688,
+        37.415883
+      ],
+      "lookAt": [
+        -10.204774,
+        8.835688,
+        4.970968
+      ],
+      "fov": 55
+    },
+    {
+      "name": "eastern-apse-and-banded-masonry",
+      "position": [
+        23.221876,
+        14.185688,
+        18.83816
+      ],
+      "lookAt": [
+        -1.572795,
+        9.125688,
+        0.905389
+      ],
+      "fov": 57
+    },
+    {
+      "name": "minaret-and-roof-levels",
+      "position": [
+        -48.639431,
+        28.185688,
+        -9.178843
+      ],
+      "lookAt": [
+        -15.429558,
+        10.485688,
+        -1.094644
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "The map provides a single outer way. The upper envelope, dome heights and minaret attachment follow estimated photo proportions."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -28.079639434814453,
+      -1.1633342504501343,
+      -15.0309419631958
+    ],
+    "max": [
+      7.2081732749938965,
+      24.90568733215332,
+      14.620392799377441
+    ]
+  },
+  "size": [
+    35.28781270980835,
+    26.069021582603455,
+    29.651334762573242
+  ],
+  "mesh": {
+    "triangles": 27045,
+    "vertices": 52737,
+    "materials": 5,
+    "bytes": 2226380,
+    "sha256": "sha256:7aa8e8ce37dcae1058b12b0a48de9281fb935bdd29c2963c283598424e3c4f0b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

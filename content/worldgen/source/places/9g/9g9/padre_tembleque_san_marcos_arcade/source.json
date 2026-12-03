@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
+  "kind": "static-structure",
+  "title": "Padre Tembleque Aqueduct — San Marcos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.padre_tembleque_san_marcos_arcade",
+        "output": "assets/places/9g/9g9/padre_tembleque_san_marcos_arcade/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:523427a87b1687832c101b16c33dbf1f4731941d9ced778ff9a5076808dc38c2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "padre_tembleque_san_marcos_arcade",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-marcos-arcade-model",
+        "path": "models/san-marcos-arcade-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

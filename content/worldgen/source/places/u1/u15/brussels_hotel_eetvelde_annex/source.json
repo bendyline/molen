@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brussels_hotel_eetvelde_annex",
+  "kind": "static-structure",
+  "title": "Hôtel van Eetvelde west wing and Maison Delhaye, Brussels",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brussels_hotel_eetvelde_annex",
+        "output": "assets/places/u1/u15/brussels_hotel_eetvelde_annex/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:34e72ac32e708201c4c1b2c01b8075daaf8211008256369f4731c7240e1fe275"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brussels_hotel_eetvelde_annex",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "eetvelde-annex",
+        "path": "models/eetvelde-annex.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

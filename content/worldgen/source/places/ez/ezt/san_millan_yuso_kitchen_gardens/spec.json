@@ -1,0 +1,261 @@
+{
+  "id": "san_millan_yuso_kitchen_gardens",
+  "planId": "san_millan_yuso_kitchen_gardens",
+  "title": "Yuso Monastic Kitchen Gardens",
+  "assetId": "molen.worldgen.structure.san_millan_yuso_kitchen_gardens",
+  "category": "landscape-wall",
+  "mapFeatureId": "way/845019211",
+  "quality": "medium-fi-boundary-wall",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.864562,
+    "latitude": 42.325669
+  },
+  "visualBrief": "The photo-confirmed south terrace wall and its orthophoto-visible east and short northeast returns define the meadow beside Yuso. The southern rubble panels, low dark coping and projecting ashlar buttresses follow the wall through the existing slope.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ez/ezt/san_millan_yuso_kitchen_gardens/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/805/maps/",
+    "https://www.boe.es/diario_boe/txt.php?id=BOE-A-1999-12691",
+    "https://www.sanmillandelacogolla.es/parada/muralla-del-monasterio/",
+    "https://www.openstreetmap.org/way/845019211",
+    "https://pnoa.ign.es/web/portal/pnoa-imagen/ortofotos-pnoa-maxima-actualidad"
+  ],
+  "geographicProposal": {
+    "id": "san-millan-yuso-kitchen-gardens",
+    "title": "Yuso Monastic Kitchen Gardens",
+    "asset": "molen.worldgen.structure.san_millan_yuso_kitchen_gardens",
+    "anchor": [
+      -2.864562,
+      42.325669
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 733.797,
+    "bounds": [
+      -2.86526560080979,
+      42.325115233538746,
+      -2.86389319919021,
+      42.326228366148506
+    ],
+    "minLevel": 15,
+    "replaceFootprint": false,
+    "status": "source-map-preview",
+    "source": "https://www.openstreetmap.org/way/845019211",
+    "note": "Overlay the surveyed retaining wall and its returns. Keep the stock terrain, existing garden and path semantics, river and separate monastery.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:fe816ccad271eb913c17cf08432ec5c40fe0cfdfe6bdfe04bfdc2df619fe9f8f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "dressed": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      },
+      "coping": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.23,
+    "module": "content/worldgen/source/places/ez/ezt/san_millan_yuso_kitchen_gardens/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "dressed": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "dressed": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.065
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "dressed": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.029
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 733.797,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -7,
+        0,
+        27
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-wall-and-buttresses",
+      "position": [
+        -48,
+        6.2,
+        84
+      ],
+      "lookAt": [
+        -4,
+        -0.2,
+        38
+      ],
+      "fov": 45
+    },
+    {
+      "name": "along-the-terrace-path",
+      "position": [
+        -53,
+        -0.18,
+        65
+      ],
+      "lookAt": [
+        12,
+        0.25,
+        48
+      ],
+      "fov": 48
+    },
+    {
+      "name": "east-corner-and-return",
+      "position": [
+        90,
+        12,
+        72
+      ],
+      "lookAt": [
+        33,
+        0.6,
+        19
+      ],
+      "fov": 50
+    },
+    {
+      "name": "garden-compartment-boundary",
+      "position": [
+        80,
+        98,
+        103
+      ],
+      "lookAt": [
+        0,
+        0,
+        -12
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The exact wall line uses one surveyed OSM feature, independently checked in the PNOA orthophoto. The heights, widths and individual buttress positions and projections are estimates from the ground photographs and imagery; the east and short northeast returns have limited vertical evidence.",
+    "The enclosure walls, riverfront, agricultural parcels and later farm buildings across the entire legally protected garden area remain distinct features. Both stock garden landuse polygons, the field track, the Cárdenas and monastery footprint are retained."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -56.09007263183594,
+      -4.062300205230713,
+      -60.862735748291016
+    ],
+    "max": [
+      53.71192932128906,
+      2.896399974822998,
+      60.163578033447266
+    ]
+  },
+  "size": [
+    109.802001953125,
+    6.958700180053711,
+    121.02631378173828
+  ],
+  "mesh": {
+    "triangles": 15464,
+    "vertices": 43506,
+    "materials": 3,
+    "bytes": 1754308,
+    "sha256": "sha256:ba7c295d336b798665f1e5d36a3c0179abefbceff30c732305e2e5b0b2e34dfe"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

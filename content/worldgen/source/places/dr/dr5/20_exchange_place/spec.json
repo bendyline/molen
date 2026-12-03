@@ -1,0 +1,376 @@
+{
+  "id": "20_exchange_place",
+  "planId": "20_exchange_place",
+  "title": "20 Exchange Place",
+  "assetId": "molen.worldgen.structure.20_exchange_place",
+  "category": "skyscraper",
+  "mapFeatureId": "way/155429480",
+  "wikidataId": "Q212831",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.009576,
+    "latitude": 40.705446
+  },
+  "visualBrief": "Seven native building parts form the stepped Art Deco tower, with a pale limestone frame, dark vertical window bays and a carved crown.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/20_exchange_place/models/exchange-place-art-deco-setbacks-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.skyscrapercenter.com/new-york-city/20-exchange-place/1169/",
+    "https://www.openstreetmap.org/way/155429480"
+  ],
+  "geographicProposal": {
+    "id": "20-exchange-place",
+    "title": "20 Exchange Place",
+    "asset": "molen.worldgen.structure.20_exchange_place",
+    "anchor": [
+      -74.009576,
+      40.705446
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 5.447132,
+    "bounds": [
+      -74.00994729998733,
+      40.705245335452084,
+      -74.00909460001155,
+      40.705725564720716
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q212831",
+      "names": [
+        "20 Exchange Place",
+        "20 Exchange Place",
+        "City Bank–Farmers Trust Building"
+      ],
+      "maxDistance": 121.5
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -21.763724,
+          -25.135984
+        ],
+        [
+          -29.333348,
+          10.998358
+        ],
+        [
+          -27.080182,
+          16.686773
+        ],
+        [
+          -25.628705,
+          20.338043
+        ],
+        [
+          2.07595,
+          15.840747
+        ],
+        [
+          5.130804,
+          15.33981
+        ],
+        [
+          8.481017,
+          14.805477
+        ],
+        [
+          38.624492,
+          9.907428
+        ],
+        [
+          38.21099,
+          1.736584
+        ],
+        [
+          37.822804,
+          -6.000123
+        ],
+        [
+          8.59916,
+          -18.54585
+        ],
+        [
+          -16.042202,
+          -29.121236
+        ],
+        [
+          -18.85233,
+          -27.162006
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/155429480",
+    "note": "The mapped base and six measured upper parts set the shape and height. The street-wall setbacks retain the narrow lower Manhattan parcel and leave adjoining buildings intact.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9fdbb810c0707f4aaa28e1b9c994b056f62441856df42c7dc563e97f0c68a77c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.93
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.67
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.93
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "clay_fired",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/dr/dr5/20_exchange_place/models/exchange-place-art-deco-setbacks-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.67
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.67
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.67
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 5.668254,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -5.540087125,
+        111.221122,
+        -5.517510166666668
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "exchange-place-silhouette",
+      "position": [
+        175,
+        99.221122,
+        172
+      ],
+      "lookAt": [
+        0,
+        101.221122,
+        0
+      ],
+      "fov": 61
+    },
+    {
+      "name": "limestone-and-street-wall",
+      "position": [
+        -49,
+        12.221122,
+        68
+      ],
+      "lookAt": [
+        3,
+        42.221122,
+        1
+      ],
+      "fov": 67
+    },
+    {
+      "name": "crown-and-stepped-window-bays",
+      "position": [
+        -66,
+        206.221122,
+        -75
+      ],
+      "lookAt": [
+        0,
+        202.221122,
+        0
+      ],
+      "fov": 65
+    }
+  ],
+  "limitations": [
+    "Facade sculpture, reliefs and interior banking rooms are outside scope. Ornament and the shaft’s sash spacing are photo-fitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29.5168514251709,
+      -1.678164005279541,
+      -29.29110336303711
+    ],
+    "max": [
+      38.81364440917969,
+      226.2211151123047,
+      20.523664474487305
+    ]
+  },
+  "size": [
+    68.33049583435059,
+    227.89927911758423,
+    49.814767837524414
+  ],
+  "mesh": {
+    "triangles": 4003,
+    "vertices": 8163,
+    "materials": 4,
+    "bytes": 344832,
+    "sha256": "sha256:f4428a424f7c01f3d67526efcf424ab01ec6e0560e3d2453f432289a2f241c87"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

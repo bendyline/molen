@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.firminy_maison_de_la_culture",
+  "kind": "static-structure",
+  "title": "Maison de la Culture Le Corbusier, Firminy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.firminy_maison_de_la_culture",
+        "output": "assets/places/u0/u05/firminy_maison_de_la_culture/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6b1c729bba92aa97646321e16378606af463429cceaf57a61cf767c35d6fd28"
+      }
+    ],
+    "generators": [
+      {
+        "id": "firminy_maison_de_la_culture",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "firminy-culture",
+        "path": "models/firminy-culture.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

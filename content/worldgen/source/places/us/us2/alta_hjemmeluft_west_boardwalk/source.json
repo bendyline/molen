@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alta_hjemmeluft_west_boardwalk",
+  "kind": "static-structure",
+  "title": "Hjemmeluft western boardwalk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "road-grades.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alta_hjemmeluft_west_boardwalk",
+        "output": "assets/places/us/us2/alta_hjemmeluft_west_boardwalk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7f325175a5180be9c46ac8b771299ca7e9e19b026fe7947a19203f173115c1a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alta_hjemmeluft_west_boardwalk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "source-review.json",
+      "qa.json",
+      "placement-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "preview.png"
+    ]
+  }
+}

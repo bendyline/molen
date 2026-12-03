@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sultan_sanjar_mausoleum",
+  "kind": "static-structure",
+  "title": "Sultan Sanjar Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sultan_sanjar_mausoleum",
+        "output": "assets/places/tq/tqs/sultan_sanjar_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7d150bdfee7b99102d4423f6563c904f5137fca520decf46aecb0c822dd3be1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sultan_sanjar_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,559 @@
+{
+  "id": "mesa_verde_mesa_top_sites_shelter",
+  "planId": "mesa_verde_mesa_top_sites_shelter",
+  "title": "Mesa Verde Mesa Top Sites Shelter",
+  "assetId": "molen.worldgen.structure.mesa_verde_mesa_top_sites_shelter",
+  "category": "archaeological-shelter",
+  "mapFeatureId": "relation/20296922",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -108.48380589247874,
+    "latitude": 37.163162748656
+  },
+  "visualBrief": "The extant protective exhibition at Mesa Top Sites on Chapin Mesa, including the surviving circular masonry, open west kiva and separate compact earth-cut chambers below a pale skylit conservation roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9w/9wd/mesa_verde_mesa_top_sites_shelter/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/27/",
+    "https://www.nps.gov/places/mesa-top-sites.htm",
+    "https://myhikes.org/trails/mesa-top-sites-trail",
+    "https://www.ourtimetoexplore.com/mesa-verde-national-park/",
+    "https://www.openstreetmap.org/relation/20296922",
+    "https://www.openstreetmap.org/relation/20296921"
+  ],
+  "geographicProposal": {
+    "id": "mesa-verde-mesa-top-sites-shelter",
+    "title": "Mesa Verde Mesa Top Sites Shelter",
+    "asset": "molen.worldgen.structure.mesa_verde_mesa_top_sites_shelter",
+    "anchor": [
+      -108.48380589247874,
+      37.163162748656
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2097.22443496494,
+    "bounds": [
+      -108.48401704472242,
+      37.16303003465934,
+      -108.48359475527758,
+      37.163295465514835
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Mesa Verde Mesa Top Sites Shelter",
+        "Mesa Top Sites",
+        "Three Villages covered pithouses"
+      ],
+      "maxDistance": 16
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -0.18696360190023578,
+          -8.17657018453859
+        ],
+        [
+          0.8864583514049146,
+          -8.621848592198972
+        ],
+        [
+          1.9687515612622428,
+          -9.067127023560387
+        ],
+        [
+          9.065756215527056,
+          -12.028229190282694
+        ],
+        [
+          10.87549240341095,
+          -12.774070877980357
+        ],
+        [
+          16.730521242486045,
+          1.2967223551783071
+        ],
+        [
+          -10.876826863536982,
+          12.773752259364786
+        ],
+        [
+          -16.73185570261208,
+          -1.285889830128187
+        ],
+        [
+          -4.959699232378686,
+          -6.1950815554830125
+        ],
+        [
+          -4.1701574647902815,
+          -6.517908322569445
+        ],
+        [
+          -2.2628374636572017,
+          -7.308277357938819
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Only OSM roof relation 20296922 matches archived building 52776578430170. The separately mapped east building 35185858483336 and outdoor village stay independent."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -16.499820466672567,
+          -1.1871076478454148
+        ],
+        [
+          10.78622830117693,
+          -12.530565790693164
+        ],
+        [
+          16.490586609221516,
+          1.1909463815654986
+        ],
+        [
+          -10.795462158627977,
+          12.534404524413247
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Open the exact sampled native terrain only beneath the conservation roof. Keep surrounding archaeological features, trail and terrain outside intact."
+    },
+    "source": "https://www.openstreetmap.org/relation/20296922",
+    "note": "Existing roof and archaeological exhibits only. The outside village remnant, independently mapped east building, roads and approach remain distinct.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:359b0401d0f90e42d4801461997e337740c88bc319b0c59f0ef6ea0ec24e49a2"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.64,
+        "metallic": 0.22
+      },
+      "siding": {
+        "slot": "wall",
+        "graph": "metal_corrugated",
+        "roughness": 0.87,
+        "metallic": 0.13
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.67,
+        "metallic": 0.21
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "earth": {
+        "slot": "foundation",
+        "graph": "plaster_lime",
+        "roughness": 0.99,
+        "metallic": 0
+      },
+      "sandstone": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#e6e5d8",
+        "name": "mesa-top-sites-polycarbonate",
+        "baseColorFactor": [
+          0.69,
+          0.71,
+          0.65,
+          0.44
+        ],
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "roughness": 0.51,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.41,
+    "module": "content/worldgen/source/places/9w/9wd/mesa_verde_mesa_top_sites_shelter/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.64,
+            "metallic": 0.22
+          },
+          "siding": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.87,
+            "metallic": 0.13
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.67,
+            "metallic": 0.21
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "sandstone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#e6e5d8",
+            "name": "mesa-top-sites-polycarbonate",
+            "baseColorFactor": [
+              0.69,
+              0.71,
+              0.65,
+              0.44
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.51,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.64,
+            "metallic": 0.22
+          },
+          "siding": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.87,
+            "metallic": 0.13
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.67,
+            "metallic": 0.21
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "sandstone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#e6e5d8",
+            "name": "mesa-top-sites-polycarbonate",
+            "baseColorFactor": [
+              0.69,
+              0.71,
+              0.65,
+              0.44
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.51,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.05
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.64,
+            "metallic": 0.22
+          },
+          "siding": {
+            "slot": "wall",
+            "graph": "metal_corrugated",
+            "roughness": 0.87,
+            "metallic": 0.13
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.67,
+            "metallic": 0.21
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "sandstone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#e6e5d8",
+            "name": "mesa-top-sites-polycarbonate",
+            "baseColorFactor": [
+              0.69,
+              0.71,
+              0.65,
+              0.44
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.51,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.02
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 2097.22443496494,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.12709614321972038,
+        1.45,
+        0.21528253616741033
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "pale-roof-and-ten-skylights",
+      "position": [
+        -25.833904340089237,
+        20,
+        -15.251537186366445
+      ],
+      "lookAt": [
+        0.2614518234226548,
+        1.42,
+        0.10790247461930115
+      ],
+      "fov": 57
+    },
+    {
+      "name": "north-visitor-aperture-and-corrugation",
+      "position": [
+        -9.116320877514276,
+        2.1,
+        -12.238100083681182
+      ],
+      "lookAt": [
+        -3.1667517784420394,
+        1.4,
+        -6.9140858523549
+      ],
+      "fov": 61
+    },
+    {
+      "name": "western-deep-kiva-bench-and-eight-pilasters",
+      "position": [
+        -9.721497389917827,
+        2.13,
+        5.687573164173
+      ],
+      "lookAt": [
+        -7.543852572278474,
+        -1.19,
+        2.8762455332824866
+      ],
+      "fov": 65
+    },
+    {
+      "name": "eastern-circular-masonry-and-interrupted-terraces",
+      "position": [
+        13.985538088827846,
+        2.08,
+        -2.099529558245258
+      ],
+      "lookAt": [
+        8.021631758010923,
+        -0.31,
+        -3.941246495573525
+      ],
+      "fov": 65
+    },
+    {
+      "name": "central-earth-cut-and-perimeter-rail",
+      "position": [
+        3.8717801795671885,
+        1.97,
+        -0.2991959911340205
+      ],
+      "lookAt": [
+        -0.20706638185200843,
+        -0.72,
+        -3.6501676007420154
+      ],
+      "fov": 66
+    },
+    {
+      "name": "daylight-roof-and-steel-ties",
+      "position": [
+        -1.6240475748374157,
+        1.13,
+        5.992542822096869
+      ],
+      "lookAt": [
+        2.6498253390137085,
+        2.88,
+        -4.567102546770861
+      ],
+      "fov": 66
+    }
+  ],
+  "limitations": [
+    "Three mapped visitor railing enclosures control the exhibition plan. Visible wall sections, the western deep kiva bench, pilasters and masonry heights are visually scaled within each enclosure.",
+    "Roof appears offset in ordinary aerial imagery. The native outline controls geographic fit. In-line north gaps follow the mapped access breaks, but the current rough portal and roof pitch heights are estimated.",
+    "Outside village walls and the local visitor route are independent. The substrate opening is bounded by the roof."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.77889633178711,
+      -1.7899999618530273,
+      -12.820525169372559
+    ],
+    "max": [
+      16.77756690979004,
+      3.959897518157959,
+      12.820152282714844
+    ]
+  },
+  "size": [
+    33.55646324157715,
+    5.749897480010986,
+    25.640677452087402
+  ],
+  "mesh": {
+    "triangles": 17567,
+    "vertices": 36175,
+    "materials": 8,
+    "bytes": 1517852,
+    "sha256": "sha256:9a720bb067183b9e56ff51c8a368527716230789204f4b7f1a376aebc134fcf8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

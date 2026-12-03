@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.verona_scaliger_bridge",
+  "kind": "static-structure",
+  "title": "Ponte Scaligero",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.verona_scaliger_bridge",
+        "output": "assets/places/u0/u0p/verona_scaliger_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:76388c334bd3fa70a79a449c31ffbcdb1b841bee5b9e1dd5127b2e95cf224bec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "verona_scaliger_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "scaliger-bridge",
+        "path": "models/scaliger-bridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "native-water.json",
+      "stock-water-fit.json",
+      "import-report.json",
+      "preview.png",
+      "draft-review.json",
+      "terrain-placement-review.json"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quseir_amra_east_enclosure",
+  "kind": "static-structure",
+  "title": "Eastern Enclosure at Quseir Amra",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quseir_amra_east_enclosure",
+        "output": "assets/places/sv/svd/quseir_amra_east_enclosure/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cf0ee2c0b89f70a4c102ed4793f6c17f950458e40fabe98e2d94b7d37c61f22a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quseir_amra_east_enclosure",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "enclosure",
+        "path": "models/enclosure.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "enclosure-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

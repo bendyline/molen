@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mavlono_tojiddin_mausoleum",
+  "kind": "static-structure",
+  "title": "Mausoleum of Mavlono Tojiddin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "tojiddin-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mavlono_tojiddin_mausoleum",
+        "output": "assets/places/tw/twc/mavlono_tojiddin_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9a06db4a4a281697cdebee2ecf6ffd2feb07e63a9370f168477dbe5aff1b3961"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mavlono_tojiddin_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

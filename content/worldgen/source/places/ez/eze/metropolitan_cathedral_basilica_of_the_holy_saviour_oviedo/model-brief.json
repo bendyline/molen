@@ -74,13 +74,14 @@
     }
   },
   "exportLabel": "Molen original Oviedo Cathedral master",
-  "expectedDraftMasterHash": "sha256:5cf44713b4ba344d9dab2aff31a469909a837561497fef5502af1d3130663ccb",
+  "expectedDraftMasterHash": "sha256:5f6e83f9124581dbed7cd8755966fc30b611497928ccb6d760732901c6272f5e",
   "visualBrief": "Oviedo Cathedral presents three recessed pointed portals and a rose window to the west plaza. The single southern tower rises to a perforated Gothic spire. A tiled nave, chapels and the Cámara Santa exterior connect to the open Museo Catedralicio cloister.",
   "heightPolicy": "The 240 m sea-level datum follows the standard viewer terrain. The tower uses the mapped 80 m height and the three landings follow separately sampled plaza grades.",
   "nativeAxes": "The local +X points east along the fitted precinct frame. A -0.134 rad adjustment in the asset frame follows the long wall edges. The three portals face Plaza de Alfonso II el Casto to the west, with the mapped tall tower on the south side.",
   "limitations": [
     "The cathedral, single tower and connected museum cloister use mapped building outlines. Smaller roofs and facade ornament are exterior photo reconstructions.",
-    "The portico is open to the recessed doors. The model depicts the Cámara Santa exterior and the cloister arcade. Interior rooms, relics and carved figures use exterior viewing scale or are outside the model scope."
+    "The portico is open to the recessed doors. The model depicts the Cámara Santa exterior and the cloister arcade. Interior rooms, relics and carved figures use exterior viewing scale or are outside the model scope.",
+    "The attached Cámara Santa is fitted to its two photographed roof ranges. Its small carved tracery is interpreted at exterior scale, and the interior relics are outside this scope."
   ],
   "references": [
     {
@@ -101,6 +102,29 @@
       "url": "https://www.ovetus.com/img/ciudad/cascoantiguo.jpg",
       "hash": "sha256:fe99d4753464a71c5d2bbe33af8f3c1f2a4e9dec2177089824ddebbe14ce2070",
       "observed": "old town"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_de_la_C%C3%A1mara_Santa_and_la_cripta_de_Santa_Leocadia,_kathedraal_van_Oviedo.jpg",
+      "author": "Coralma",
+      "license": "CC0-1.0",
+      "dateRead": "2026-11-29",
+      "hash": "sha256:ebb642d0fe8dd3df89fbece060b2df3907e11e88a43dcfae616f45058ae0cb12",
+      "observed": "Three semicircular blind arches, a limestone corbel course, tiled roof breaks and two vertically aligned stone windows are visible from the chapel court."
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/312/maps/",
+      "observed": "Serial component 312-004 supplies a geographic coordinate within the east chapel roof."
+    },
+    {
+      "url": "https://www.google.com/maps/@43.362455,-5.84282,21z/data=!3m1!1e3",
+      "provider": "Google Maps",
+      "license": "Reference only. The imagery was not redistributed.",
+      "dateRead": "2026-11-29",
+      "observed": "The two roof ranges straddle the UNESCO point along the north edge of the museum cloister and south of the cathedral chevet. The museum label in PMTiles is offset from the exterior and is kept as a separate marker."
+    },
+    {
+      "url": "https://www.catedraldeoviedo.es/la-camara-santa-de-la-catedral-de-oviedo",
+      "observed": "The lower openings belong to the Santa Leocadia crypt and the upper openings to the San Miguel chapel."
     }
   ],
   "cameras": [
@@ -236,6 +260,63 @@
         1,
         0.54
       ]
+    },
+    {
+      "name": "camara-santa-exterior-arcade",
+      "position": [
+        45.048431645368325,
+        3.25,
+        4.824811529228653
+      ],
+      "lookAt": [
+        37.69342526437624,
+        3.25,
+        13.888689349210873
+      ],
+      "fov": 65,
+      "lightDirection": [
+        0.26,
+        1,
+        -0.66
+      ]
+    },
+    {
+      "name": "camara-santa-stacked-apse-windows",
+      "position": [
+        46.79978317832333,
+        4.5,
+        14.073744862755074
+      ],
+      "lookAt": [
+        41.37022420077686,
+        3.65,
+        15.71383306445173
+      ],
+      "fov": 62,
+      "lightDirection": [
+        0.26,
+        1,
+        -0.66
+      ]
+    },
+    {
+      "name": "camara-santa-stepped-roofs",
+      "position": [
+        50.72504522533,
+        15.2,
+        9.508406117127429
+      ],
+      "lookAt": [
+        35.535379157075376,
+        4.8,
+        15.84453622429174
+      ],
+      "fov": 62,
+      "lightDirection": [
+        0.26,
+        1,
+        -0.66
+      ]
     }
   ],
   "materialMethod": "Seven shared graphs supply limestone, carved stone, weathered bases, terracotta, stained glass, timber and bronze tints. The rose, portal ribs and openwork spire are geometry. No images are embedded.",
@@ -247,7 +328,28 @@
       35185055210916,
       52776560850864
     ],
-    "towerHeightMeters": 80
+    "towerHeightMeters": 80,
+    "camaraSanta": {
+      "unescoId": "312",
+      "componentId": "312-004",
+      "wikidataId": "Q1149782",
+      "mappedLabel": "node/11750708998",
+      "archiveLabel": 17603936753414,
+      "sourceFrame": "cathedral architecture coordinates before placement rotation",
+      "footprint": {
+        "x0": 27.89,
+        "x1": 39.55,
+        "z0": 18.42,
+        "z1": 24.16,
+        "eave": 8.4,
+        "roof": 10.55
+      },
+      "heritageCoordinate": [
+        -5.842766666667,
+        43.36242222222
+      ],
+      "registeredAsset": "molen.worldgen.structure.metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo"
+    }
   },
   "mediumFiContext": {
     "groundY": 0,

@@ -1,0 +1,377 @@
+{
+  "id": "rialto_hole_in_the_wall",
+  "planId": "rialto_hole_in_the_wall",
+  "title": "Hole-in-the-Wall, Rialto Beach",
+  "assetId": "molen.worldgen.structure.rialto_hole_in_the_wall",
+  "category": "natural-feature",
+  "mapFeatureId": "node/267280215",
+  "wikidataId": "Q105425593",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -124.6511519444,
+    "latitude": 47.9416026363496
+  },
+  "visualBrief": "A narrow, wave-cut doorway passes through a dark rock spur north of Rialto Beach. Slanted grey stone layers and slick intertidal ledges frame a clear view through to the Pacific.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/c0/c0x/rialto_hole_in_the_wall/models/rialto-arch.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/151/maps",
+    "https://www.nps.gov/olym/planyourvisit/rialto-beach.htm",
+    "https://www.nps.gov/olym/planyourvisit/tidepool-activities.htm",
+    "https://build.protomaps.com/20261128.pmtiles",
+    "https://www.openstreetmap.org/node/267280215"
+  ],
+  "geographicProposal": {
+    "id": "rialto-hole-in-the-wall",
+    "title": "Hole-in-the-Wall, Rialto Beach",
+    "asset": "molen.worldgen.structure.rialto_hole_in_the_wall",
+    "anchor": [
+      -124.6511519444,
+      47.9416026363496
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -124.6513080571667,
+      47.94153725336015,
+      -124.65099222089215,
+      47.94173332428369
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q105425593",
+      "names": [
+        "Hole-in-the-Wall, Rialto Beach",
+        "Hole-in-the-Wall",
+        "Hole-in-the-Wall, Rialto Beach"
+      ],
+      "maxDistance": 62
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -9.858934064214811,
+          0.5077563935151295
+        ],
+        [
+          -7.547421119557461,
+          -3.2747193347071897
+        ],
+        [
+          0.7009192979268235,
+          -4.884151608364535
+        ],
+        [
+          5.0390774958422515,
+          -7.250419716694512
+        ],
+        [
+          8.04701771765506,
+          -12.063124071408804
+        ],
+        [
+          9.910830620806994,
+          -12.728771537978442
+        ],
+        [
+          9.910830620806994,
+          5.168209533701923
+        ],
+        [
+          9.187563804284139,
+          5.450161004546181
+        ],
+        [
+          1.540013830784826,
+          5.047658372707074
+        ],
+        [
+          -5.41121964428552,
+          3.8209701141450383
+        ],
+        [
+          -5.411219644285518,
+          3.691539131278273
+        ],
+        [
+          -6.721707958567469,
+          3.4358340947341186
+        ]
+      ],
+      "minHeight": -1.25,
+      "preservePaving": true,
+      "basis": "Replace the archived spur and clear the native vertical bank within 17 cm on its coast-facing edges. Keep the landward boundary fixed and preserve native route geometry."
+    },
+    "source": "https://www.openstreetmap.org/node/267280215",
+    "note": "Use the photo-located center of the two archived shoreline crossings for the real arch, preserving the map label and route identities. Do not replace the native ocean polygon.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0fdee7522e9e68607ebe8a28b003099c01c4e5cf7031b5fb165e42c4275dcc6b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "bedrock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96
+      },
+      "scour": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.89
+      },
+      "turf": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "name": "Saline moss and coastal heath",
+        "roughness": 0.96
+      },
+      "shingle": {
+        "slot": "trim",
+        "graph": "gravel",
+        "roughness": 0.95
+      },
+      "sea": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "name": "Pacific water inside the arch",
+        "roughness": 0.51
+      }
+    },
+    "errorMeters": 0.53,
+    "module": "content/worldgen/source/places/c0/c0x/rialto_hole_in_the_wall/models/rialto-arch.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "bedrock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "scour": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.89
+          },
+          "turf": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Saline moss and coastal heath",
+            "roughness": 0.96
+          },
+          "shingle": {
+            "slot": "trim",
+            "graph": "gravel",
+            "roughness": 0.95
+          },
+          "sea": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Pacific water inside the arch",
+            "roughness": 0.51
+          }
+        },
+        "errorMeters": 0.26
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "bedrock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "scour": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.89
+          },
+          "turf": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Saline moss and coastal heath",
+            "roughness": 0.96
+          },
+          "shingle": {
+            "slot": "trim",
+            "graph": "gravel",
+            "roughness": 0.95
+          },
+          "sea": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Pacific water inside the arch",
+            "roughness": 0.51
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "bedrock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "scour": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.89
+          },
+          "turf": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Saline moss and coastal heath",
+            "roughness": 0.96
+          },
+          "shingle": {
+            "slot": "trim",
+            "graph": "gravel",
+            "roughness": 0.95
+          },
+          "sea": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Pacific water inside the arch",
+            "roughness": 0.51
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.12,
+    "focus": {
+      "center": [
+        -1.4,
+        3,
+        -1.2
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rock-spur-from-the-north",
+      "position": [
+        -13.6,
+        7.8,
+        -19.1
+      ],
+      "lookAt": [
+        -0.3,
+        3.75,
+        -0.1
+      ],
+      "fov": 49
+    },
+    {
+      "name": "standing-at-the-wave-cut-opening",
+      "position": [
+        -0.24,
+        3.03,
+        -10.2
+      ],
+      "lookAt": [
+        0.25,
+        3.23,
+        2.5
+      ],
+      "fov": 48
+    },
+    {
+      "name": "low-south-mouth-and-sill",
+      "position": [
+        1,
+        3.18,
+        11.6
+      ],
+      "lookAt": [
+        -0.15,
+        3.64,
+        -4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "landward-join-and-ocean",
+      "position": [
+        -19.4,
+        17.4,
+        17.2
+      ],
+      "lookAt": [
+        0.5,
+        4,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The named map label marks the cliff east of the opening. The physical anchor uses the archival shore intersections along the photo sightline, with estimated six metre positional accuracy.",
+    "The opening and bedrock layering are reconstructed from photos. The native coastline and routes remain available outside the local terrain correction. The short under-arch water join is fixed to the default Molen ocean stage and the model does not simulate tides."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.641571998596191,
+      -1.25,
+      -12.54825496673584
+    ],
+    "max": [
+      9.9108304977417,
+      12.212661743164062,
+      5.27847146987915
+    ]
+  },
+  "size": [
+    19.55240249633789,
+    13.462661743164062,
+    17.82672643661499
+  ],
+  "mesh": {
+    "triangles": 6163,
+    "vertices": 18489,
+    "materials": 5,
+    "bytes": 742744,
+    "sha256": "sha256:7ef48e20c6633464b94724a1baedc0cbb249887050f08eab5d224327d9f16b6b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

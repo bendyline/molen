@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Citadel Gate of Samuel’s Fortress, Ohrid",
+  "seed": "samuil_fortress_citadel_gate_ohrid",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [16.342809341235466, 2.422, 22.47524520079874],
+    "lookAt": [0.058248789815469396, 6.79, 0.13931287982463525],
+    "fov": 48
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.samuil_fortress_citadel_gate_ohrid",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.14630643781469382, 0.81, 0.6247963078107738],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

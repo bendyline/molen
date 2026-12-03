@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uluru_cultural_centre_west_range",
+  "kind": "static-structure",
+  "title": "Uluṟu–Kata Tjuṯa Cultural Centre, West Range",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "roof-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uluru_cultural_centre_west_range",
+        "output": "assets/places/qg/qgm/uluru_cultural_centre_west_range/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bcd02c02459f8c101ba1fcff10c9a5323a88efe6ecd4e9181bddd45b8022c5c7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uluru_cultural_centre_west_range",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

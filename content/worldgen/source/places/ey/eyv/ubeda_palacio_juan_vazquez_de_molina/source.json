@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ubeda_palacio_juan_vazquez_de_molina",
+  "kind": "static-structure",
+  "title": "Palacio Juan Vázquez de Molina, Úbeda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ubeda_palacio_juan_vazquez_de_molina",
+        "output": "assets/places/ey/eyv/ubeda_palacio_juan_vazquez_de_molina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5526bff0e29f5fe4b179201c03a38e26b84a19729034154a1873dcda6391396c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ubeda_palacio_juan_vazquez_de_molina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cadenas",
+        "path": "models/cadenas.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

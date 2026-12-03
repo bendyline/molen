@@ -179,12 +179,27 @@ describe('road grading across tiles', () => {
     });
     const roads = (): TerrainSemanticTileSource =>
       featuresFor({
-        // A street across the tile, one along its edge in the neighbor, one out of reach.
+        // An authored rail cut, a street across the tile and two streets in the neighbor.
         '3/3': [
           way([
             [0.1, 0.2],
             [0.9, 0.7],
           ]),
+          way(
+            [
+              [0.2, 0.82],
+              [0.65, 0.82],
+            ],
+            {
+              class: 'rail',
+              subclass: 'narrow_gauge',
+              cutGroundToGrade: true,
+              bridgeApproachProfile: [
+                { point: [0.2, 0.82], elevation: 70.32, flatness: 1 },
+                { point: [0.65, 0.82], elevation: 70.32, flatness: 1 },
+              ],
+            },
+          ),
         ],
         '4/3': [
           way([
@@ -210,6 +225,7 @@ describe('road grading across tiles', () => {
     expect(expected).not.toBe(mainContext.heightfield);
     expect(graded).not.toBe(workerContext.heightfield);
     expect(graded.copySamples()).toEqual(expected.copySamples());
+    expect(graded.sampleHeight(3.4 * SIZE, 3.82 * SIZE)).toBeCloseTo(70, 3);
     expect(timings.filter((timing) => timing.stage === 'earthworks')).toHaveLength(1);
     // The mesh the stream asks for next came back with the field: no second trip.
     const meshes = timings.filter((timing) => timing.stage === 'mesh').length;
@@ -711,6 +727,66 @@ describe('road grading across tiles', () => {
     const ground = renderedGroundSampler(leveledEast, east.origin, SIZE, 65);
     for (let z = east.origin[1] + 40; z < east.origin[1] + SIZE - 40; z += 23)
       expect(Math.abs(ground(edge + 1.5, z) - ground(edge + 10.5, z))).toBeLessThan(0.05);
+    grading.dispose();
+  });
+
+  it('grades roads and bridge approaches using corrected reference ground only where it changes', async () => {
+    let earthworks = 0;
+    let separations = 0;
+    const heights: TerrainPyramidHeightSource = {
+      ...heightsFor(() => 24),
+      async gradeEarthworks({ heightfield }) {
+        earthworks++;
+        return heightfield;
+      },
+      async gradeSeparations() {
+        separations++;
+        return null;
+      },
+    };
+    const ways = [
+      way([
+        [0.15, 0.5],
+        [0.4, 0.5],
+      ]),
+      way(
+        [
+          [0.4, 0.5],
+          [0.7, 0.5],
+        ],
+        { bridge: true },
+      ),
+      way([
+        [0.7, 0.5],
+        [0.9, 0.5],
+      ]),
+    ];
+    const grading = createTerrainRoadGrading({
+      features: featuresFor({ '3/3': ways, '6/6': ways }),
+      heights,
+      correctReferenceGround: (_pyramid, [left, top, right, bottom]) =>
+        left <= 1400 && right >= 1400 && top <= 1400 && bottom >= 1400
+          ? (_x, _z, ground) => ground - 12
+          : undefined,
+    });
+    const near = await context(heights, { level: 3, x: 3, z: 3 });
+    const corrected = await grading.transformHeightfield(near, heights);
+    expect(corrected.sampleHeight(1300, 1400)).toBeCloseTo(12, 1);
+    const result = await grading.gradeTile(tileOf(ways), near);
+    const approach = result.transportation[1]?.bridgeApproachProfile;
+    expect(
+      approach?.some(
+        (sample) => sample.ground !== undefined && Math.abs(sample.ground - 12) < 0.01,
+      ),
+    ).toBe(true);
+    expect(earthworks).toBe(0);
+    expect(separations).toBe(0);
+
+    const far = await context(heights, { level: 3, x: 6, z: 6 });
+    expect(await grading.transformHeightfield(far, heights)).toBe(far.heightfield);
+    await grading.gradeTile(tileOf(ways), far);
+    expect(earthworks).toBe(1);
+    expect(separations).toBe(1);
     grading.dispose();
   });
 

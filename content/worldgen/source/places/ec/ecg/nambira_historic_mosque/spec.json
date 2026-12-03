@@ -1,0 +1,322 @@
+{
+  "id": "nambira_historic_mosque",
+  "planId": "nambira_historic_mosque",
+  "title": "Mosque of Nambira",
+  "assetId": "molen.worldgen.structure.nambira_historic_mosque",
+  "category": "religious",
+  "collectionId": "sudanese_style_mosques_in_northern_cote_d_ivoire",
+  "mapFeatureId": "way/1052867856",
+  "wikidataId": "Q108076655",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.904253,
+    "latitude": 10.12899
+  },
+  "visualBrief": "The restored plastered earthen hall has a tall projection and pointed buttresses around its timber entrance.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ec/ecg/nambira_historic_mosque/models/nambira-historic-mosque-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://iwh.icesco.org/sudanese-style-mosques/",
+    "https://whc.unesco.org/en/list/1648/maps",
+    "https://whc.unesco.org/document/198280",
+    "https://www.openstreetmap.org/way/1052867856"
+  ],
+  "geographicProposal": {
+    "id": "nambira-historic-mosque",
+    "title": "Mosque of Nambira",
+    "asset": "molen.worldgen.structure.nambira_historic_mosque",
+    "anchor": [
+      -5.904253,
+      10.12899
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 365.423439,
+    "bounds": [
+      -5.904318450751886,
+      10.128927033793255,
+      -5.904188249246737,
+      10.129053566208553
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q108076655",
+      "names": [
+        "Mosque of Nambira",
+        "Mosque of Nambira"
+      ],
+      "maxDistance": 30.75
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.008012,
+          5.009377
+        ],
+        [
+          -5.172388,
+          -4.90919
+        ],
+        [
+          4.931303,
+          -5.076169
+        ],
+        [
+          5.095679,
+          4.842398
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -5.008012,
+            5.009377
+          ],
+          [
+            -5.172388,
+            -4.90919
+          ],
+          [
+            4.931303,
+            -5.076169
+          ],
+          [
+            5.095679,
+            4.842398
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/1052867856",
+    "note": "The named native outline fixes footprint and heading. The exterior projections and roof heights are photograph-fitted.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:73daec95861afd4bee11569d147ec413c52b8daf3e9aec2ff5079e8b7d9e36a6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "adobe": {
+        "slot": "wall",
+        "graph": "earth_adobe",
+        "roughness": 0.98
+      },
+      "earth": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.96
+      },
+      "shade": {
+        "slot": "window",
+        "graph": "wood_vertical",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/ec/ecg/nambira_historic_mosque/models/nambira-historic-mosque-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 365.594458,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.1375189999999997,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "earthen-terrace-and-towers",
+      "position": [
+        15.58,
+        14.931019,
+        18.45
+      ],
+      "lookAt": [
+        0,
+        2.963019,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "entry-torons-and-contreforts",
+      "position": [
+        -6.5600000000000005,
+        3.371019,
+        14.76
+      ],
+      "lookAt": [
+        0,
+        2.404619,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "contrasting-tower-profile",
+      "position": [
+        -17.63,
+        11.651019,
+        -18.86
+      ],
+      "lookAt": [
+        0,
+        3.067719,
+        0
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "The external form is approximate where photographs show a partial elevation. Interiors, construction timbers within the walls and small earthen decoration are outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.7288432121276855,
+      -1.0282560586929321,
+      -5.5899128913879395
+    ],
+    "max": [
+      5.575148582458496,
+      6.591019153594971,
+      5.606610298156738
+    ]
+  },
+  "size": [
+    11.303991794586182,
+    7.619275212287903,
+    11.196523189544678
+  ],
+  "mesh": {
+    "triangles": 3176,
+    "vertices": 6146,
+    "materials": 4,
+    "bytes": 262260,
+    "sha256": "sha256:089883f65bee62797cf89b6c72396b4d07dfbd525f72165b633f94d233bff5d6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

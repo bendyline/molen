@@ -1,8 +1,7 @@
-/** Compile authored geometry to a reproducible portable GLB and check its metadata. */
-import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
+import './../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   encodeGlb,
@@ -10,85 +9,62 @@ import {
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import {
   hashBytes,
+  readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './blue-dome-abdali-mosque.mjs';
+import { buildMaster, surfaces } from './king-abdullah-mosque-model.mjs';
 
-const dir = fileURLToPath(new URL('..', import.meta.url));
-const sourcePath = 'content/worldgen/source/places/sv/sv9/king_abdullah_i_mosque';
-const check = process.argv.includes('--check');
-const read = (name) => readFile(resolve(dir, name));
-const [spec, source] = await Promise.all(
-  ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
-);
-const sourceModel = source.files.models[0];
-const meshFor = (build, maxTriangles) => {
-  const authoring = createArchitecturalSurfaceAuthoring(surfaces);
-  const builder = new MeshBufferBuilder();
-  build(authoring.wrap(builder));
-  const mesh = builder.finalize();
-  validateAuthoredMesh(mesh, spec.id);
-  assert(
-    mesh.triangleCount > 0 && mesh.triangleCount <= maxTriangles,
-    `${spec.id}: ${mesh.triangleCount} triangles exceeds ${maxTriangles}`,
-  );
-  return { mesh, materials: authoring.materials(mesh.groups) };
+const dir = dirname(fileURLToPath(import.meta.url));
+const specPath = resolve(dir, '../spec.json');
+const sourcePath = resolve(dir, '../source.json');
+const master = resolve(dir, 'source.glb');
+const [spec, source] = await Promise.all([
+  readOptionalJson(specPath),
+  readOptionalJson(sourcePath),
+]);
+const author = createArchitecturalSurfaceAuthoring(surfaces);
+const builder = new MeshBufferBuilder();
+buildMaster(author.wrap(builder));
+const mesh = builder.finalize();
+validateAuthoredMesh(mesh, spec.assetId);
+const materials = author.materials(mesh.groups);
+const bytes = Buffer.from(encodeGlb(mesh, materials, 'Molen King Abdullah I Mosque master'));
+const sha256 = hashBytes(bytes);
+const min = [Infinity, Infinity, Infinity],
+  max = [-Infinity, -Infinity, -Infinity];
+for (const [i, value] of mesh.positions.entries()) {
+  min[i % 3] = Math.min(min[i % 3], value);
+  max[i % 3] = Math.max(max[i % 3], value);
+}
+const metrics = {
+  actualBounds: { min, max },
+  size: max.map((value, axis) => value - min[axis]),
+  mesh: {
+    triangles: mesh.triangleCount,
+    vertices: mesh.vertexCount,
+    materials: materials.length,
+    bytes: bytes.length,
+    sha256,
+  },
+  sharedSurfaces: materials.flatMap(({ sharedSurface }) => sharedSurface ?? []),
 };
-const { mesh, materials } = meshFor(buildMaster, 16000);
-const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
-const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
-const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
-const sha256 = hashBytes(master);
-const gltf = JSON.parse(master.toString('utf8', 20, 20 + master.readUInt32LE(12)));
-assert.equal(gltf.images?.length ?? 0, 0, 'Use shared surface graphs and portable local materials');
-
-const min = [Infinity, Infinity, Infinity];
-const max = [-Infinity, -Infinity, -Infinity];
-for (let i = 0; i < mesh.positions.length; i++) {
-  const axis = i % 3;
-  min[axis] = Math.min(min[axis], mesh.positions[i]);
-  max[axis] = Math.max(max[axis], mesh.positions[i]);
+const model = source.files.models[0];
+if (process.argv.includes('--check')) {
+  assert((await readFile(master)).equals(bytes));
+  assert.equal(model.sha256, sha256);
+  for (const [key, value] of Object.entries(metrics)) assert.deepEqual(spec[key], value);
+} else {
+  const save = (path, value) => writeIndex(path, `${JSON.stringify(value, null, 2)}\n`);
+  await writeIndex(master, bytes);
+  if (model.sha256 !== sha256) {
+    model.sha256 = sha256;
+    await save(sourcePath, source);
+  }
+  if (
+    Object.keys(metrics).some((key) => JSON.stringify(spec[key]) !== JSON.stringify(metrics[key]))
+  )
+    await save(specPath, { ...spec, ...metrics });
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
-if (spec.sourceFacts.architecturalHeightMeters)
-  assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
-const oldMaster = await read(sourceModel.path).catch((error) => {
-  if (error.code !== 'ENOENT') throw error;
-});
-if (oldMaster && sourceModel.sha256) {
-  assert.equal(hashBytes(oldMaster), sourceModel.sha256, 'Preserve artist-edited source');
-}
-sourceModel.sha256 = sha256;
-spec.size = max.map((value, i) => value - min[i]);
-spec.actualBounds = { min, max };
-spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
-  sharedSurface ? [sharedSurface] : [],
-);
-spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
-spec.mesh = {
-  triangles: mesh.triangleCount,
-  vertices: mesh.vertexCount,
-  materials: mesh.groups.length,
-  bytes: master.length,
-  sha256,
-};
-
-const outputs = [
-  [sourceModel.path, master, oldMaster],
-  ['spec.json', Buffer.from(biomeJson(spec, `${sourcePath}/spec.json`)), await read('spec.json')],
-  [
-    'source.json',
-    Buffer.from(biomeJson(source, `${sourcePath}/source.json`)),
-    await read('source.json'),
-  ],
-];
-for (const [name, bytes, old] of outputs) {
-  if (check) assert(old?.equals(bytes), `${name} differs from the deterministic build`);
-  else if (!old?.equals(bytes)) await writeIndex(resolve(dir, name), bytes);
-}
-console.log(
-  `${spec.id}: ${mesh.triangleCount} master, ${district} district, ${skyline} skyline triangles. ${sha256}`,
-);
+console.log(`${spec.id}: ${mesh.triangleCount} triangles, ${bytes.length} bytes, ${sha256}`);

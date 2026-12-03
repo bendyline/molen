@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kotor_sea_gate",
+  "kind": "static-structure",
+  "title": "Sea Gate, Kotor",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kotor_sea_gate",
+        "output": "assets/places/sr/srt/kotor_sea_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ab7033944f23b284de15b6dc0a3233d46122a87ccf4fc82773b0c45b5fb2caf9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kotor_sea_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sea-gate",
+        "path": "models/sea-gate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

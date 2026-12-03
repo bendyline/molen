@@ -1,0 +1,43 @@
+{
+  "format": "molen/scene@3",
+  "name": "Eisinga Planetarium historic room",
+  "seed": "eisinga-planetarium-room",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-0.21, 1.24, -12.72],
+    "lookAt": [-0.94, 2.51, -9.36],
+    "fov": 82
+  },
+  "entities": [
+    {
+      "id": "planetarium-room",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.eisinga_planetarium_historic_room"
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#edf1f5", "ground": "#d5dadf", "intensity": 2.05 },
+          "sun": {
+            "color": "#ffffff",
+            "direction": [-0.02, 0.32, -0.94],
+            "intensity": 1.25,
+            "castShadow": false
+          },
+          "background": "#858d97",
+          "toneMapping": "neutral",
+          "exposure": 1.05,
+          "shadows": "off"
+        }
+      }
+    }
+  ]
+}

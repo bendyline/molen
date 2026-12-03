@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kulumbimbi_cathedral_ruins",
+  "kind": "static-structure",
+  "title": "Kulumbimbi Cathedral Ruins",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kulumbimbi_cathedral_ruins",
+        "output": "assets/places/kq/kqf/kulumbimbi_cathedral_ruins/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca1bac7d3060f86f33425d7de231b09aa7e200a768e0ed4f5f22660e099b0d74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kulumbimbi_cathedral_ruins",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

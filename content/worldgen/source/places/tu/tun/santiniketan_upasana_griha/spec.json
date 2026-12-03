@@ -1,0 +1,456 @@
+{
+  "id": "santiniketan_upasana_griha",
+  "planId": "santiniketan_upasana_griha",
+  "title": "Upasana Griha, Santiniketan",
+  "assetId": "molen.worldgen.structure.santiniketan_upasana_griha",
+  "category": "prayer-hall",
+  "mapFeatureId": "way/488455080",
+  "wikidataId": "Q90984709",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 87.68641960634291,
+    "latitude": 23.681843780060944
+  },
+  "visualBrief": "Santiniketan’s glass prayer hall has pale filigree frames, floral fanlights, softly tinted panes, marble steps and a low hipped roof of weathered clay tiles.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tu/tun/santiniketan_upasana_griha/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1375/",
+    "https://whc.unesco.org/document/186520",
+    "https://commons.wikimedia.org/wiki/File:Upasana_Griha_Front_View.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kanchmandir.jpg",
+    "https://www.openstreetmap.org/way/488455080"
+  ],
+  "geographicProposal": {
+    "id": "santiniketan-upasana-griha",
+    "title": "Upasana Griha, Santiniketan",
+    "asset": "molen.worldgen.structure.santiniketan_upasana_griha",
+    "anchor": [
+      87.68641960634291,
+      23.681843780060944
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 64.15235471068542,
+    "bounds": [
+      87.68631508162977,
+      23.681772033980003,
+      87.68652471837024,
+      23.68192356601493
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q90984709",
+      "names": [
+        "Upasana Griha, Santiniketan",
+        "Mandir",
+        "Upasana Griha",
+        "Upasana Mandir",
+        "Kanch Mandir",
+        "Santiniketan Glass House"
+      ],
+      "maxDistance": 10
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.850737268105149,
+          -6.836641898844391
+        ],
+        [
+          0.3524181954562664,
+          -4.37569526117295
+        ],
+        [
+          8.829012168571353,
+          -5.7428878378123045
+        ],
+        [
+          8.008696623146534,
+          6.0149683249183
+        ],
+        [
+          -8.671052813529968,
+          4.921214262954891
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Retire only the exact archived prayer hall extrusion. The surrounding campus buildings and paths remain in the host."
+    },
+    "source": "https://www.openstreetmap.org/way/488455080",
+    "note": "Glass prayer hall in the Ashram precinct of Santiniketan. Its footprint is aligned with the independently mapped Mandir way.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:579939f50a45118ad1de99aee27cba647f6599940ef15e2df2beb569eb2d261b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "foundation",
+        "graph": "stone_marble",
+        "roughness": 0.84
+      },
+      "brick": {
+        "slot": "foundation",
+        "graph": "brick_flemish",
+        "roughness": 0.93
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.84
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.92
+      },
+      "ridge": {
+        "slot": "roof",
+        "graph": "clay_fired",
+        "roughness": 0.94
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "upasana-tinted-prayer-hall-glass",
+        "roughness": 0.29,
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.61
+        ]
+      }
+    },
+    "errorMeters": 0.87,
+    "module": "content/worldgen/source/places/tu/tun/santiniketan_upasana_griha/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick_flemish",
+            "roughness": 0.93
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.84
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.92
+          },
+          "ridge": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "upasana-tinted-prayer-hall-glass",
+            "roughness": 0.29,
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.61
+            ]
+          }
+        },
+        "errorMeters": 0.28
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick_flemish",
+            "roughness": 0.93
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.84
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.92
+          },
+          "ridge": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "upasana-tinted-prayer-hall-glass",
+            "roughness": 0.29,
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.61
+            ]
+          }
+        },
+        "errorMeters": 0.106
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick_flemish",
+            "roughness": 0.93
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.84
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.92
+          },
+          "ridge": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "upasana-tinted-prayer-hall-glass",
+            "roughness": 0.29,
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.61
+            ]
+          }
+        },
+        "errorMeters": 0.034
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.03733512464877292,
+        3.2,
+        0.4993152902856206
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "prayer-hall-and-overhanging-tile-roof",
+      "position": [
+        -18.471468018855198,
+        7.4,
+        15.916284656498181
+      ],
+      "lookAt": [
+        -0.35222422621573735,
+        3.15,
+        0.8377600475420302
+      ],
+      "fov": 49
+    },
+    {
+      "name": "three-floral-fanlights-and-marble-steps",
+      "position": [
+        -16.290286481619148,
+        2.8,
+        -0.6003538362950938
+      ],
+      "lookAt": [
+        -6.31565138256781,
+        2.85,
+        0.11144293299589592
+      ],
+      "fov": 55
+    },
+    {
+      "name": "stained-panes-and-scrolled-frieze",
+      "position": [
+        -2.4356992273833917,
+        2.6,
+        8.258281048085687
+      ],
+      "lookAt": [
+        -1.3811541251168162,
+        2.87,
+        4.298298771952929
+      ],
+      "fov": 58
+    },
+    {
+      "name": "north-east-hip-and-lattice",
+      "position": [
+        13.914209719666156,
+        7.64,
+        -10.826345681907984
+      ],
+      "lookAt": [
+        1.750184105757469,
+        3.8,
+        -0.5260504985565229
+      ],
+      "fov": 47
+    },
+    {
+      "name": "terracotta-hips-and-tiled-eave",
+      "position": [
+        2.143502804456147,
+        10.1,
+        10.540014764275336
+      ],
+      "lookAt": [
+        -1.1743961242957375,
+        4.93,
+        1.1199538993664966
+      ],
+      "fov": 60
+    },
+    {
+      "name": "glass-and-shaded-hall-floor",
+      "position": [
+        -2.2533939314841014,
+        1.96,
+        6.967984656132632
+      ],
+      "lookAt": [
+        -1.269795852038686,
+        1.87,
+        2.175841626327356
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The mapped footprint isolates the prayer hall. The campus fencing, plantings, neighboring Santiniketan Griha and Chhatimtala remain independent.",
+    "Frame, fanlight and roof proportions reflect current exterior photographs. Pane tint, front stair counts and the simple ceiling visible through the glass are estimated.",
+    "The front and rear elevations use one set of shared fittings. The floor deck follows the Terrarium datum without opening or replacing the grounds."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.627735137939453,
+      -0.7127439975738525,
+      -4.9762749671936035
+    ],
+    "max": [
+      8.550212860107422,
+      7.179999828338623,
+      5.9446258544921875
+    ]
+  },
+  "size": [
+    17.177947998046875,
+    7.892743825912476,
+    10.920900821685791
+  ],
+  "mesh": {
+    "triangles": 29134,
+    "vertices": 58580,
+    "materials": 7,
+    "bytes": 2462700,
+    "sha256": "sha256:2617f4b89f00aeac53378332ea57fa9d4fd6162a01779d435d0e4368c2551b3a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

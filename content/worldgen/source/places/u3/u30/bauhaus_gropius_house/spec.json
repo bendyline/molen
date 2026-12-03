@@ -1,0 +1,364 @@
+{
+  "id": "bauhaus_gropius_house",
+  "planId": "bauhaus_gropius_house",
+  "title": "Gropius House, Dessau",
+  "assetId": "molen.worldgen.structure.bauhaus_gropius_house",
+  "category": "museum",
+  "mapFeatureId": "way/244884139",
+  "wikidataId": "Q60439096",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.222515630182526,
+    "latitude": 51.843087616658345
+  },
+  "visualBrief": "The 2014 Director’s House draws its white-concrete silhouette from the historic villa. Pale concrete wraps a high cantilever over the raised garden terrace. Opaque frosted panels, a shaded entrance and two flights of shallow exterior steps mark the main facades.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u30/bauhaus_gropius_house/models/gropius-house.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/729/",
+    "https://whc.unesco.org/document/159471",
+    "https://bauhaus-dessau.de/en/venues/masters-houses/",
+    "https://www.openstreetmap.org/way/244884139",
+    "https://www.openstreetmap.org/way/244884139"
+  ],
+  "geographicProposal": {
+    "id": "bauhaus-gropius-house",
+    "title": "Gropius House, Dessau",
+    "asset": "molen.worldgen.structure.bauhaus_gropius_house",
+    "anchor": [
+      12.222515630182526,
+      51.843087616658345
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        12.222515630182526,
+        51.843087616658345
+      ],
+      "modelHeight": 0,
+      "basis": "Stock Terrarium ground is 62.516 m at the mapped footprint centroid."
+    },
+    "bounds": [
+      12.22236556492217,
+      51.84298848418188,
+      12.222681217571422,
+      51.84317355508501
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q60439096",
+      "names": [
+        "Gropius House, Dessau",
+        "Direktorenhaus Gropius",
+        "Gropius House, Dessau",
+        "Haus Gropius",
+        "Meisterhaus Gropius"
+      ],
+      "maxDistance": 25
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.21393820096273,
+          -7.56672815233469
+        ],
+        [
+          5.3299670368433,
+          -6.644382178783417
+        ],
+        [
+          5.1454978422261775,
+          -5.722036204766482
+        ],
+        [
+          9.388289319816977,
+          -5.353097813203931
+        ],
+        [
+          8.650412540999241,
+          5.899523059371859
+        ],
+        [
+          -2.7866775286383927,
+          5.161646279972047
+        ],
+        [
+          -3.155615918105468,
+          9.035499370656908
+        ],
+        [
+          -8.320753368898295,
+          8.666560982353985
+        ]
+      ],
+      "basis": "Replace only way 244884139. Keep Feininger–Moholy-Nagy, Muche–Schlemmer and Kandinsky–Klee individually loadable.",
+      "minimumCoverage": 0.987
+    },
+    "source": "https://www.openstreetmap.org/way/244884139",
+    "note": "Place the standing 2014 Gropius reconstruction on its verified Ebertallee 59 footprint.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:27d56237fa399c8376a9a2b71c642967151b420e189659409fbbe300281af445"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93
+      },
+      "frost": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.54,
+    "module": "content/worldgen/source/places/u3/u30/bauhaus_gropius_house/models/gropius-house.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "frost": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "frost": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.091
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "frost": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.8,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "reconstructed-directors-house-from-ebertallee",
+      "position": [
+        -24,
+        5.7,
+        -24
+      ],
+      "lookAt": [
+        -0.3,
+        3.4,
+        -0.4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "cantilever-and-raised-terrace",
+      "position": [
+        -17,
+        4.2,
+        19
+      ],
+      "lookAt": [
+        -2.15,
+        3.45,
+        2.42
+      ],
+      "fov": 50
+    },
+    {
+      "name": "frosted-panels-and-north-entrance-recess",
+      "position": [
+        4,
+        3.3,
+        -19.6
+      ],
+      "lookAt": [
+        -0.6,
+        4,
+        -4.8
+      ],
+      "fov": 54
+    },
+    {
+      "name": "low-wing-and-stepped-flat-roofs",
+      "position": [
+        23,
+        14.4,
+        22
+      ],
+      "lookAt": [
+        -0.9,
+        3.9,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "The exact named footprint sets geographic orientation. The 2014 architectural interpretation is the standing subject, with photograph-based facade dimensions and no modeled private interior.",
+    "The perimeter building shell, its steps and raised terraces are local. Other Masters’ Houses, landscape and public walking routes are independent host features."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.039472579956055,
+      -0.21611763536930084,
+      -8.714088439941406
+    ],
+    "max": [
+      9.388289451599121,
+      7.5,
+      9.035499572753906
+    ]
+  },
+  "size": [
+    18.427762031555176,
+    7.716117635369301,
+    17.749588012695312
+  ],
+  "mesh": {
+    "triangles": 1027,
+    "vertices": 2071,
+    "materials": 4,
+    "bytes": 89776,
+    "sha256": "sha256:6051cc4994ca7977028fdaf33d3a95e5fad224a2c88702cad12ff4858808f94a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

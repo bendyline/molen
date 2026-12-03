@@ -1,0 +1,300 @@
+{
+  "id": "old_harry_rocks",
+  "planId": "old_harry_rocks",
+  "title": "Old Harry Rocks and Handfast Point",
+  "assetId": "molen.worldgen.structure.old_harry_rocks",
+  "category": "natural-rock-formation",
+  "mapFeatureId": "node/14383131",
+  "wikidataId": "Q571659",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.9233902,
+    "latitude": 50.6424216
+  },
+  "visualBrief": "The broad chalk block, detached Old Harry stack and low stump at Handfast Point, with pale broken rock, a dark wet foot and thin grass crowns.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcn/old_harry_rocks/models/chalk-stacks.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1029/maps/",
+    "https://geography.org.uk/geographers-projects/handfast-point-and-old-harry-rocks-dorset/",
+    "https://commons.wikimedia.org/wiki/File:Oldharryrocks.jpg",
+    "https://commons.wikimedia.org/wiki/File:Oldharryandwife.jpg",
+    "https://www.openstreetmap.org/node/14383131"
+  ],
+  "geographicProposal": {
+    "id": "old-harry-rocks",
+    "title": "Old Harry Rocks and Handfast Point",
+    "asset": "molen.worldgen.structure.old_harry_rocks",
+    "anchor": [
+      -1.9233902,
+      50.6424216
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -1.9237345259934604,
+      50.64201734206836,
+      -1.922135597090509,
+      50.64286779316655
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q571659",
+      "names": [
+        "Old Harry Rocks and Handfast Point",
+        "Old Harry Rocks",
+        "Handfast Point"
+      ],
+      "maxDistance": 4
+    },
+    "source": "https://www.openstreetmap.org/node/14383131",
+    "note": "The three standing volumes follow separate dry polygons in the archived ocean at the named Old Harry Rocks point. The stock shore and public path remain in place.",
+    "reviewSurface": "water",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c787e551011bc477b15823c24a3409f5a80461528cb759a67987a7a8c9c7faa0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "chalk": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.97
+      },
+      "wet": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.92
+      },
+      "turf": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      },
+      "wallJoint": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 1.7,
+    "module": "content/worldgen/source/places/gc/gcn/old_harry_rocks/models/chalk-stacks.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "chalk": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "turf": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wallJoint": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.76
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "chalk": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "turf": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wallJoint": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.29
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "chalk": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "turf": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wallJoint": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        29,
+        10,
+        -9
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "chalking-headland-and-stacks",
+      "position": [
+        -63,
+        48,
+        66
+      ],
+      "lookAt": [
+        22,
+        15,
+        -7
+      ],
+      "fov": 54
+    },
+    {
+      "name": "shore-and-separated-rocks",
+      "position": [
+        -38,
+        19,
+        -75
+      ],
+      "lookAt": [
+        43,
+        13,
+        2
+      ],
+      "fov": 59
+    },
+    {
+      "name": "detached-rock-and-stump",
+      "position": [
+        108,
+        7,
+        -2
+      ],
+      "lookAt": [
+        61,
+        12,
+        -30
+      ],
+      "fov": 52
+    },
+    {
+      "name": "water-gap-from-above",
+      "position": [
+        31,
+        62,
+        51
+      ],
+      "lookAt": [
+        61,
+        8,
+        -22
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The archived ocean gives the outline and spacing of the three formations. The Terrarium samples are at sea level or below on the detached footprints, so standing heights, undercuts and layers use exterior photo estimates.",
+    "The rendered open-water gaps represent the archived sea stage. The adjoining mainland coast and its paths remain separate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -22.30740737915039,
+      -1.2000000476837158,
+      -47.67052459716797
+    ],
+    "max": [
+      86.5676498413086,
+      31.004947662353516,
+      43.00226593017578
+    ]
+  },
+  "size": [
+    108.87505722045898,
+    32.20494771003723,
+    90.67279052734375
+  ],
+  "mesh": {
+    "triangles": 17719,
+    "vertices": 35861,
+    "materials": 4,
+    "bytes": 1506620,
+    "sha256": "sha256:f93196e544a01a94be499206dd9f7cae396e881d1703fd5f9a855fb429c71a3f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

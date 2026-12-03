@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baths_of_diocletian",
+  "kind": "static-structure",
+  "title": "Baths of Diocletian",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baths_of_diocletian",
+        "output": "assets/places/sr/sr2/baths_of_diocletian/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7339cab500d5a203461a42e11de4d691d59f28057a221a66849124b0984bcfa5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "baths_of_diocletian",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "baths-of-diocletian-model",
+        "path": "models/baths-of-diocletian-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_demetra_rock_sanctuary",
+  "kind": "static-structure",
+  "title": "Rock Sanctuary below San Biagio, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_demetra_rock_sanctuary",
+        "output": "assets/places/sq/sq9/agrigento_demetra_rock_sanctuary/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a23db26da7833ad11403e405da412e8ddf00d7253e2e340d3e2768c6885e01af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_demetra_rock_sanctuary",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

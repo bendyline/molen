@@ -1,0 +1,489 @@
+{
+  "id": "fort_george_brimstone_hill",
+  "planId": "fort_george_brimstone_hill",
+  "title": "Fort George Citadel, Brimstone Hill",
+  "assetId": "molen.worldgen.structure.fort_george_brimstone_hill",
+  "category": "historic",
+  "mapFeatureId": "relation/9330515",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -62.836093433333325,
+    "latitude": 17.347641844444443
+  },
+  "visualBrief": "Fort George crowns Brimstone Hill with polygonal basalt ramparts, a paved upper deck and an open courtyard of limestone-trimmed arches. The broad stair and short timber bridge lead to an arched entrance at the southeast approach.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/de/de5/fort_george_brimstone_hill/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/910/",
+    "https://whc.unesco.org/en/canopy/brimstone-hill-fortress/",
+    "https://www.openstreetmap.org/relation/9330515"
+  ],
+  "geographicProposal": {
+    "id": "fort-george-brimstone-hill",
+    "title": "Fort George Citadel, Brimstone Hill",
+    "asset": "molen.worldgen.structure.fort_george_brimstone_hill",
+    "anchor": [
+      -62.836093433333325,
+      17.347641844444443
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 223.279,
+    "bounds": [
+      -62.836402999688005,
+      17.347415059544687,
+      -62.835761857699524,
+      17.347937429475003
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Fort George Citadel, Brimstone Hill",
+        "Fort George Citadel",
+        "Fort George Citadel, Brimstone Hill",
+        "Citadel of Brimstone Hill",
+        "Fort George, St. Kitts"
+      ],
+      "maxDistance": 54
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -30.89325886964798,
+          -15.514432622119784
+        ],
+        [
+          -0.9681963287293911,
+          -22.924448110163212
+        ],
+        [
+          -2.108198710717261,
+          -30.04946299898438
+        ],
+        [
+          2.166810222901404,
+          -30.90446478780359
+        ],
+        [
+          4.4468149887397885,
+          -24.06445049191825
+        ],
+        [
+          20.4068483421579,
+          -28.054458829574287
+        ],
+        [
+          23.541854894720018,
+          -20.929443940054625
+        ],
+        [
+          31.806872168555856,
+          -24.919452279573306
+        ],
+        [
+          33.23187514580786,
+          -22.069446322508156
+        ],
+        [
+          26.106860254891217,
+          -17.509436792694032
+        ],
+        [
+          32.66187395527959,
+          -5.254411181434989
+        ],
+        [
+          26.676861446350813,
+          3.8656078767962754
+        ],
+        [
+          30.666869785636663,
+          7.570615621749312
+        ],
+        [
+          28.38686501979828,
+          11.275623366702348
+        ],
+        [
+          23.541854894720018,
+          6.715613837353885
+        ],
+        [
+          19.26684596017003,
+          12.700626341858879
+        ],
+        [
+          9.00682451762259,
+          14.125629322836176
+        ],
+        [
+          9.29182511381805,
+          18.970639446517453
+        ],
+        [
+          4.731815584003925,
+          23.245648381765932
+        ],
+        [
+          4.161814393475652,
+          14.695630512433127
+        ],
+        [
+          -10.943217176944017,
+          16.690634682541713
+        ],
+        [
+          -19.208234447985888,
+          5.290610857307911
+        ],
+        [
+          -24.623245765455067,
+          8.42561741056852
+        ],
+        [
+          -28.32825350947678,
+          2.4406049030367285
+        ],
+        [
+          -22.343241000548005,
+          -0.6944016513880342
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact polygon of the mapped Fort George citadel from OSM relation/9330515. Separately mapped approach works and nearby buildings were checked for clearance."
+    },
+    "source": "https://www.openstreetmap.org/relation/9330515",
+    "note": "UNESCO identifies Fort George as the citadel. The native polygon with courtyard, corresponding PMTiles footprint and visitor approach fit the current aerial and ground photographs. Separate park features remain native.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d2744d1bfbd8f0eb290a0a4ade2273b8413a6899ad39f0cb0d40126f1fdb2c81"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "basalt": {
+        "slot": "wall",
+        "graph": "stone_basalt",
+        "roughness": 0.97
+      },
+      "limestone": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.94
+      },
+      "flags": {
+        "slot": "foundation",
+        "graph": "stone_basalt",
+        "roughness": 0.94
+      },
+      "dark": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.97
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.85
+      },
+      "flag": {
+        "slot": "trim",
+        "graph": "fabric_canvas",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 0.82,
+    "module": "content/worldgen/source/places/de/de5/fort_george_brimstone_hill/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.97
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "flags": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.94
+          },
+          "dark": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "flag": {
+            "slot": "trim",
+            "graph": "fabric_canvas",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.29
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.97
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "flags": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.94
+          },
+          "dark": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "flag": {
+            "slot": "trim",
+            "graph": "fabric_canvas",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.97
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "flags": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.94
+          },
+          "dark": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "flag": {
+            "slot": "trim",
+            "graph": "fabric_canvas",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.032
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 223.279,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.15,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "hill-citadel-and-approach",
+      "position": [
+        45,
+        16,
+        58
+      ],
+      "lookAt": [
+        0,
+        3.2,
+        -0.2
+      ],
+      "fov": 55
+    },
+    {
+      "name": "limestone-arcades-and-courtyard",
+      "position": [
+        13,
+        8.9,
+        -7.2
+      ],
+      "lookAt": [
+        -5.3,
+        2.9,
+        -1
+      ],
+      "fov": 59
+    },
+    {
+      "name": "ascending-stairs-and-arched-gate",
+      "position": [
+        -12.9,
+        4.15,
+        25.8
+      ],
+      "lookAt": [
+        -13,
+        3.5,
+        13.7
+      ],
+      "fov": 57
+    },
+    {
+      "name": "upper-parapet-and-guard-platform",
+      "position": [
+        -8.2,
+        9.3,
+        -27.8
+      ],
+      "lookAt": [
+        -16.9,
+        6.9,
+        -8.9
+      ],
+      "fov": 55
+    },
+    {
+      "name": "polygonal-ramparts-and-courtyard-plan",
+      "position": [
+        33,
+        56,
+        42
+      ],
+      "lookAt": [
+        0,
+        3,
+        -2
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The citadel enclosure, present courtyard and terminal visitor approach are in scope. Separate lower bastions, magazines, barracks, the park road and larger natural peak are outside the model.",
+    "Native geometry fixes the perimeter and courtyard. The gallery arcades, flag platform, roof heights and locally modeled final stairs use photograph-based proportions. Terrain heights use the available Terrarium samples."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -30.870933532714844,
+      -5.464260578155518,
+      -31.012531280517578
+    ],
+    "max": [
+      33.36579132080078,
+      11.399999618530273,
+      23.209747314453125
+    ]
+  },
+  "size": [
+    64.23672485351562,
+    16.86426019668579,
+    54.2222785949707
+  ],
+  "mesh": {
+    "triangles": 6262,
+    "vertices": 12940,
+    "materials": 7,
+    "bytes": 545320,
+    "sha256": "sha256:7419b06c90161feab06d71b0c4cfb0323a8636ebea4a2f1dcbc636f012f1a869"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

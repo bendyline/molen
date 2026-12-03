@@ -1,63 +1,24 @@
 {
   "format": "molen/scene@3",
-  "name": "Mandalay Bay exterior preview",
+  "name": "Mandalay Bay",
   "seed": "mandalay_bay",
   "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [283, 195.045619, 322],
+    "lookAt": [-20, 54.045619, -35],
+    "fov": 62
+  },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": {
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ]
-        },
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.mandalay_bay",
-          "shadows": {
-            "cast": true,
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": {
-          "pos": [
-            0,
-            -0.12,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            622.3740081787109,
-            0.2,
-            545.2330017089844
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#a49a85",
-          "shadows": {
-            "receive": true
-          }
+          "shadows": { "cast": true, "receive": true }
         }
       }
     },
@@ -65,17 +26,9 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": {
-            "sky": "#dce5ed",
-            "ground": "#817764",
-            "intensity": 1.15
-          },
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
           "sun": {
-            "direction": [
-              -8,
-              14,
-              9
-            ],
+            "direction": [-0.46, 0.77, 0.44],
             "color": "#fff1d3",
             "intensity": 2.2,
             "castShadow": true
@@ -86,23 +39,19 @@
           "shadows": "high"
         }
       }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.554381, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [1380, 1.18, 1380] },
+          "materialRef": "palette:#aaa293",
+          "shadows": { "receive": true }
+        }
+      }
     }
-  ],
-  "camera": {
-    "mode": "fixed",
-    "position": [
-      460.4892543716431,
-      166.29554995298383,
-      565.9642127990722
-    ],
-    "lookAt": [
-      121.72400665283203,
-      63.89068997621536,
-      -73.21549987792969
-    ],
-    "fov": 40
-  },
-  "physics": {
-    "engine": "none"
-  }
+  ]
 }

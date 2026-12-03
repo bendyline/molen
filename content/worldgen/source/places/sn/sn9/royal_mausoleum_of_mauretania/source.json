@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_mausoleum_of_mauretania",
+  "kind": "static-structure",
+  "title": "Royal Mausoleum of Mauretania",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "mausoleum-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_mausoleum_of_mauretania",
+        "output": "assets/places/sn/sn9/royal_mausoleum_of_mauretania/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a1232208712a2a131efe7b81131c682890947ef49b40e65ca38cac4a4de9bc73"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_mausoleum_of_mauretania",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

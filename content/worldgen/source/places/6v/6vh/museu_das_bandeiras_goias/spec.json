@@ -1,0 +1,411 @@
+{
+  "id": "museu_das_bandeiras_goias",
+  "planId": "museu_das_bandeiras_goias",
+  "title": "Museu das Bandeiras, Goiás",
+  "assetId": "molen.worldgen.structure.museu_das_bandeiras_goias",
+  "category": "museum",
+  "mapFeatureId": "way/519456736",
+  "wikidataId": "Q17167644",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -50.14022948011427,
+    "latitude": -15.937799670109445
+  },
+  "visualBrief": "The former Casa de Câmara e Cadeia is now the Museu das Bandeiras. Its pale limework, ochre shutters, eight neat rows of pale balusters and weathered red hip face Praça Brasil Caiado in Goiás.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6v/6vh/museu_das_bandeiras_goias/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/993/",
+    "https://visite.museus.gov.br/instituicoes/museu-das-bandeiras/",
+    "https://commons.wikimedia.org/wiki/Category:Museu_das_Bandeiras",
+    "https://www.openstreetmap.org/way/519456736"
+  ],
+  "geographicProposal": {
+    "id": "goias-museu-das-bandeiras",
+    "title": "Museu das Bandeiras, Goiás",
+    "asset": "molen.worldgen.structure.museu_das_bandeiras_goias",
+    "anchor": [
+      -50.14022948011427,
+      -15.937799670109445
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 520.712,
+    "bounds": [
+      -50.14040728453235,
+      -15.937917766624977,
+      -50.140031915467645,
+      -15.937689833441647
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q17167644",
+      "names": [
+        "Museu das Bandeiras, Goiás",
+        "Museu das Bandeiras",
+        "MuBan",
+        "Casa de Câmara e Cadeia da Província de Goiás",
+        "Casa de Câmara e Cadeia de Goiás"
+      ],
+      "maxDistance": 24
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -17.032257777638733,
+          -4.070965588325635
+        ],
+        [
+          -14.302727327682078,
+          11.146411212161183
+        ],
+        [
+          6.281143479049206,
+          7.450602578697726
+        ],
+        [
+          5.489044446498156,
+          3.0980094610713422
+        ],
+        [
+          19.147400738671422,
+          0.6489804587326944
+        ],
+        [
+          17.199265278875828,
+          -10.226931459736079
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the standing museum outline. The public praça, curbs, lanes and separate courthouse grounds remain native."
+    },
+    "source": "https://www.openstreetmap.org/way/519456736",
+    "note": "Fit the exposed rubble foundation and short museum threshold steps to the local DEM. Preserve the mapped public routes and the praça grade.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:4ff46904464bbc892a6e10b256e03d49aff5c44606715d6d11c76b4d778981ef"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.92
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.83
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.95
+      },
+      "shadow": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.41,
+    "module": "content/worldgen/source/places/6v/6vh/museu_das_bandeiras_goias/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.158
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.048
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.015
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 520.712,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.8685016367140113,
+        4.3,
+        -2.797892940593883
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "praca-front-eight-shuttered-openings",
+      "position": [
+        -6.158161131652887,
+        3.32,
+        -41.871106403779194
+      ],
+      "lookAt": [
+        0.11627703304752979,
+        4.8,
+        -6.980793626199364
+      ],
+      "fov": 51
+    },
+    {
+      "name": "west-corner-hip-roof-and-masonry-base",
+      "position": [
+        -38.42466443148217,
+        8.22,
+        -23.266395580922907
+      ],
+      "lookAt": [
+        -2.936264722547114,
+        4.25,
+        -3.3329190627924516
+      ],
+      "fov": 49
+    },
+    {
+      "name": "recessed-ochre-museum-door-and-bars",
+      "position": [
+        -5.106774087960339,
+        1.83,
+        -15.571983124012718
+      ],
+      "lookAt": [
+        -0.4568984506567013,
+        3.14,
+        -7.060605059468169
+      ],
+      "fov": 55
+    },
+    {
+      "name": "white-balusters-and-arched-roof-lantern",
+      "position": [
+        6.43820772826047,
+        10.65,
+        -22.393067705157485
+      ],
+      "lookAt": [
+        -0.9440736110670654,
+        7.15,
+        -5.814707646725395
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-roof-valley-and-stepped-outline",
+      "position": [
+        26.962987272843804,
+        22.41,
+        18.855402868261997
+      ],
+      "lookAt": [
+        0.5784540168348271,
+        5.16,
+        1.5216408743220766
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The exterior is photo-scaled. Window bars, iron vane and grille profiles approximate the historic fabric.",
+    "The broad praça, paths and independent outbuildings remain in the host. Local DEM smoothing exposes more rubble at the low western corner than several frontal photos."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.591894149780273,
+      -2.408329963684082,
+      -10.780911445617676
+    ],
+    "max": [
+      19.729825973510742,
+      12.02299976348877,
+      11.685257911682129
+    ]
+  },
+  "size": [
+    37.321720123291016,
+    14.431329727172852,
+    22.466169357299805
+  ],
+  "mesh": {
+    "triangles": 6173,
+    "vertices": 12435,
+    "materials": 7,
+    "bytes": 525960,
+    "sha256": "sha256:bae33d85a0e22c1e03492c3acc20e92a0560cd1fc6993094158690f03872955b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

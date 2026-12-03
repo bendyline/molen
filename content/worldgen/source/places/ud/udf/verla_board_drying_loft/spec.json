@@ -1,0 +1,429 @@
+{
+  "id": "verla_board_drying_loft",
+  "planId": "verla_board_drying_loft",
+  "title": "Verla Board Drying Loft",
+  "assetId": "molen.worldgen.structure.verla_board_drying_loft",
+  "category": "industrial",
+  "mapFeatureId": "way/169072836",
+  "wikidataId": "Q55596067",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 26.640410378,
+    "latitude": 61.061891433
+  },
+  "visualBrief": "Verla’s red-brick board drying loft pairs a yellow-windowed Gothic Revival gable and thin spires with a low lean-to and a tall chimney on the former mill yard.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ud/udf/verla_board_drying_loft/models/loft.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/751/",
+    "https://www.verla.fi/en/worldheritagesite/mapofverla",
+    "https://www.openstreetmap.org/way/169072836"
+  ],
+  "geographicProposal": {
+    "id": "verla-board-drying-loft",
+    "title": "Verla Board Drying Loft",
+    "asset": "molen.worldgen.structure.verla_board_drying_loft",
+    "anchor": [
+      26.640410378,
+      61.061891433
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 88.1,
+    "bounds": [
+      26.640082669143613,
+      61.06173913638296,
+      26.64076733085638,
+      61.062036564270194
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q55596067",
+      "names": [
+        "Verla Board Drying Loft",
+        "Kuivaamo",
+        "Drying Shed",
+        "The Drying Loft"
+      ],
+      "maxDistance": 14
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          17.22675053193234,
+          5.814546167850494
+        ],
+        [
+          6.615629799896851,
+          14.953849451616406
+        ],
+        [
+          2.155727278906852,
+          9.777511280961335
+        ],
+        [
+          -2.9020607250276953,
+          14.141220518387854
+        ],
+        [
+          -15.651564670726657,
+          -0.6419795625843108
+        ],
+        [
+          -10.50220862030983,
+          -5.083630852401257
+        ],
+        [
+          0.011957709677517414,
+          -14.156194099225104
+        ],
+        [
+          0.3890026086010039,
+          -13.71091437432915
+        ],
+        [
+          2.6566583591047674,
+          -11.094897143077105
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only native Kuivaamo main polygon and its attached smaller wing, retaining the separately mapped gallery and main mill."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -16.737924712081238,
+          -0.7084323063640232
+        ],
+        [
+          -0.5058893681453442,
+          -14.715395881429679
+        ],
+        [
+          2.9255315350021567,
+          -10.807986178641602
+        ],
+        [
+          4.4048082070103245,
+          -11.343000690269507
+        ],
+        [
+          18.519561394621263,
+          5.060152739873944
+        ],
+        [
+          17.844207559863797,
+          6.13015143047052
+        ],
+        [
+          6.463553976621732,
+          15.932249370107707
+        ],
+        [
+          2.103114576274698,
+          10.88491658576495
+        ],
+        [
+          -3.0551607280240045,
+          15.116546990828953
+        ]
+      ],
+      "minHeight": 0.13,
+      "preservePaving": true,
+      "basis": "Cap coarse terrain below the loft and within its immediate wall clearance, retaining low ground, existing paving and the separately mapped gallery."
+    },
+    "source": "https://www.openstreetmap.org/way/169072836",
+    "note": "Place only the independently mapped Verla drying loft. Keep the separate gallery, factory, paths and river. Scope the ground cap to the loft and immediate wall clearance.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:23eb6d4645de71319062586ad87e9790fcdaf3c8f986d1f93e3cd1133a441696"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.96
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.72
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.8
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Dark blue historic panes",
+        "roughness": 0.54
+      }
+    },
+    "errorMeters": 0.76,
+    "module": "content/worldgen/source/places/ud/udf/verla_board_drying_loft/models/loft.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark blue historic panes",
+            "roughness": 0.54
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark blue historic panes",
+            "roughness": 0.54
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark blue historic panes",
+            "roughness": 0.54
+          }
+        },
+        "errorMeters": 0.028
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.4,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.5662473405545438,
+        8.3,
+        1.8184799334075201
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "three-spired-gable-and-loft-wing",
+      "position": [
+        7.70912918112305,
+        16.2,
+        48.79107835730583
+      ],
+      "lookAt": [
+        1.5662473405545438,
+        8.3,
+        1.8184799334075201
+      ],
+      "fov": 43
+    },
+    {
+      "name": "gable-date-corbels-yellow-muntins",
+      "position": [
+        22.81568335172962,
+        8.6,
+        24.957656003591516
+      ],
+      "lookAt": [
+        11.847547652561428,
+        9.2,
+        10.384392838307216
+      ],
+      "fov": 47
+    },
+    {
+      "name": "chimney-and-pressed-metal-roof",
+      "position": [
+        41.84466011690694,
+        18.8,
+        -9.644916780384275
+      ],
+      "lookAt": [
+        4.009704476859124,
+        8.7,
+        -1.473862275877873
+      ],
+      "fov": 46
+    },
+    {
+      "name": "northwest-loft-and-skillion-wing",
+      "position": [
+        -45.02460007247211,
+        24,
+        -4.77340426885721
+      ],
+      "lookAt": [
+        -0.6526030585643933,
+        7.7,
+        -0.7576999722531335
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The footprint and wing are map-derived. Upper elevations, window divisions, narrow brick relief and opposite gable details are estimates from photos and footprint proportions.",
+    "The nearby factory, gallery, mill owner’s residence, power plant, trails and waterways remain separate features."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15.651564598083496,
+      -0.8999999761581421,
+      -14.555338859558105
+    ],
+    "max": [
+      17.66073226928711,
+      17.402711868286133,
+      15.354330062866211
+    ]
+  },
+  "size": [
+    33.312296867370605,
+    18.302711844444275,
+    29.909668922424316
+  ],
+  "mesh": {
+    "triangles": 14529,
+    "vertices": 30221,
+    "materials": 6,
+    "bytes": 1266048,
+    "sha256": "sha256:dc5fa3469812ce9b56e86de7fa03a1998b7a591fb09b52fb12e54fc29825e891"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

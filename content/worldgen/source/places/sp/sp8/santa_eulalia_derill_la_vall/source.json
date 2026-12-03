@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.santa_eulalia_derill_la_vall",
+  "kind": "static-structure",
+  "title": "Santa Eulàlia d’Erill-la-Vall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.santa_eulalia_derill_la_vall",
+        "output": "assets/places/sp/sp8/santa_eulalia_derill_la_vall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c52e904b43c460467ddc7769061208cb585793ff28b3a2dbcf944d00f3afc7f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "santa_eulalia_derill_la_vall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "santa-eulalia-derill-la-vall-model",
+        "path": "models/santa-eulalia-derill-la-vall-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

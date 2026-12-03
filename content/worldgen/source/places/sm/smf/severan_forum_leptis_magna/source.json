@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.severan_forum_leptis_magna",
+  "kind": "static-structure",
+  "title": "Severan Forum, Leptis Magna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.severan_forum_leptis_magna",
+        "output": "assets/places/sm/smf/severan_forum_leptis_magna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1ae6cd01381b7874408f19b0c6d7780443ad89d7d5be64029942f45d3cef2383"
+      }
+    ],
+    "generators": [
+      {
+        "id": "severan_forum_leptis_magna",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "severan-forum-leptis-magna-ruins",
+        "path": "models/severan-forum-leptis-magna-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

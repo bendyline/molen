@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Temple of Apollo at Letoon",
+  "seed": "letoon_temple_of_apollo",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [30.82417678850795, 15, -7.929068375970013],
+    "lookAt": [0.42212561647726954, 0.25, -0.6795660114467801],
+    "fov": 47
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.letoon_temple_of_apollo",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#888888", "intensity": 1.15 },
+          "sun": {
+            "direction": [0.5476278090249059, 0.79, -0.14249134283380585],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-portable.terrain.json",
+    "heightmap": "terrain-portable.height.png"
+  }
+}

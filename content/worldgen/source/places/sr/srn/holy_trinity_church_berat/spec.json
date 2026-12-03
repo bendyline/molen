@@ -1,0 +1,382 @@
+{
+  "id": "holy_trinity_church_berat",
+  "planId": "holy_trinity_church_berat",
+  "title": "Holy Trinity Church, Berat",
+  "assetId": "molen.worldgen.structure.holy_trinity_church_berat",
+  "category": "church",
+  "mapFeatureId": "way/234350455",
+  "wikidataId": "Q15040990",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.944431483745575,
+    "latitude": 40.70787266681825
+  },
+  "visualBrief": "Holy Trinity Church in Berat sits on the steep Kalaja hillside. Paired brick gables and pale pierced windows frame two west doorways, with patterned pale stone and red brick below a small tiled Byzantine dome. The wall bases and short thresholds follow the local grade.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srn/holy_trinity_church_berat/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/569/maps/",
+    "https://akt.gov.al/en/atraksionet/kisha-e-shen-triadhes/",
+    "https://commons.wikimedia.org/wiki/Category:Church_of_the_Holy_Trinity,_Berat",
+    "https://www.openstreetmap.org/way/234350455"
+  ],
+  "geographicProposal": {
+    "id": "holy-trinity-church-berat",
+    "title": "Holy Trinity Church, Berat",
+    "asset": "molen.worldgen.structure.holy_trinity_church_berat",
+    "anchor": [
+      19.944431483745575,
+      40.70787266681825
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 198.381,
+    "bounds": [
+      19.944343099148302,
+      40.70780383423057,
+      19.944520400851697,
+      40.70791206601332
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q15040990",
+      "names": [
+        "Holy Trinity Church, Berat",
+        "Kisha e Shën Triadhës",
+        "Holy Trinity Church, Berat",
+        "Church of the Holy Trinity, Berat",
+        "Kisha e Shen Triadhes"
+      ],
+      "maxDistance": 16
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.458347775740549,
+          -2.040840738452971
+        ],
+        [
+          -5.222069346578792,
+          5.662466141860932
+        ],
+        [
+          5.503283616621047,
+          5.328507918864489
+        ],
+        [
+          5.410459948005155,
+          2.1336401412263513
+        ],
+        [
+          5.267005187924951,
+          -2.385931264143437
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Suppress the exact church polygon. The neighboring fortress ranges, walkways and lower retaining walls remain separate."
+    },
+    "source": "https://www.openstreetmap.org/way/234350455",
+    "note": "The model uses its native ground datum with embedded footings and fitted threshold steps. Retain PMTiles approaches and neighboring ranges.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:3e2c88cda42a6141bc33dee146816552fdacd4cac6e7b008f8b02c9feab68ee0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "coursing": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.97
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "rough": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      },
+      "dress": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.97
+      },
+      "recess": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.31,
+    "module": "content/worldgen/source/places/sr/srn/holy_trinity_church_berat/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "coursing": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "rough": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "dress": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.97
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "coursing": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "rough": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "dress": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.97
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.052
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "coursing": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "rough": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "dress": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.97
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.018
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 198.381,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.2612545471568434,
+        2.7,
+        1.2090269068924282
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-twin-brick-gables-and-drum",
+      "position": [
+        -17.97139488512137,
+        2,
+        1.1785439673739058
+      ],
+      "lookAt": [
+        -0.26578241767492305,
+        2.52,
+        1.379260565105402
+      ],
+      "fov": 44
+    },
+    {
+      "name": "south-cloisonne-and-tile-roof",
+      "position": [
+        -12.559135406836667,
+        4.8,
+        13.911078960049847
+      ],
+      "lookAt": [
+        -0.34994732481956625,
+        2.8,
+        1.5620617368886636
+      ],
+      "fov": 47
+    },
+    {
+      "name": "west-steps-and-pierced-brick-windows",
+      "position": [
+        -10.801102435598198,
+        -1.24,
+        3.2490284972149235
+      ],
+      "lookAt": [
+        -4.368189683561411,
+        0.88,
+        1.681344369374596
+      ],
+      "fov": 52
+    },
+    {
+      "name": "drum-and-crossing-vault-from-hill",
+      "position": [
+        -15.368496985215586,
+        12.2,
+        -11.21156993535782
+      ],
+      "lookAt": [
+        0.9189066559741628,
+        3.22,
+        -0.35973678934240483
+      ],
+      "fov": 45
+    },
+    {
+      "name": "east-roof-termination-and-slope",
+      "position": [
+        15.520155682773963,
+        10.6,
+        9.705914051878832
+      ],
+      "lookAt": [
+        1.9376075674310829,
+        3.1,
+        1.1382780480329928
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "Standing church and two fitted threshold steps only. Stone units, window recesses, roof rolls, crown and interior-access façade are medium-fi photographic estimates.",
+    "Terrarium gives a local terrain approximation. The broad existing terrace stairs, retaining walls and castle ranges are independent surroundings."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.260292053222656,
+      -4.260000228881836,
+      -2.4845967292785645
+    ],
+    "max": [
+      5.627501964569092,
+      7.573999881744385,
+      5.763958930969238
+    ]
+  },
+  "size": [
+    11.887794017791748,
+    11.83400011062622,
+    8.248555660247803
+  ],
+  "mesh": {
+    "triangles": 14828,
+    "vertices": 23654,
+    "materials": 6,
+    "bytes": 1033272,
+    "sha256": "sha256:d9e32e436fd492335ad8f752f6d7376005d6e69ea5fff6501eeeeec91c44c247"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

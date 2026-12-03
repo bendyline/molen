@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paris_maisons_la_roche_jeanneret",
+  "kind": "static-structure",
+  "title": "Maisons La Roche et Jeanneret, Paris",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paris_maisons_la_roche_jeanneret",
+        "output": "assets/places/u0/u09/paris_maisons_la_roche_jeanneret/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c51c1865b90b2e1f45d388b4d38d6149db227da4089d4996b2ec11e7ce179b2b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paris_maisons_la_roche_jeanneret",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "la-roche",
+        "path": "models/la-roche.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "id": "tour_cesar_provins_enclosure_and_access",
+  "planId": "tour_cesar_provins_enclosure_and_access",
+  "title": "Tour César outer enclosure and approach, Provins",
+  "assetId": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
+  "category": "landmark",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.290109895169735,
+    "latitude": 48.56137235369347
+  },
+  "visualBrief": "The pale limestone curtain follows the curved Tour César terrace, with a battered weathered exterior, pale caps and dark joints. The open stone spur occupies the mapped approach without a fictitious roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/873/",
+    "https://provins.net/wp-content/uploads/2024/02/planche-photos-provins-monuments-fr-gb.pdf#page=2",
+    "https://commons.wikimedia.org/wiki/File:0_Provins_-_Tour_C%C3%A9sar_(1).JPG",
+    "https://www.detoursenfrance.fr/patrimoine/patrimoine-francais/provins-cette-ville-de-foire-medievale-est-restee-remarquablement-intacte-1140068",
+    "https://www.openstreetmap.org/way/113120751",
+    "https://www.openstreetmap.org/way/1392023423",
+    "https://build.protomaps.com/20261130.pmtiles",
+    "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&FORMAT=image/jpeg&CRS=EPSG:3857&BBOX=366161.3582,6200668.5504,366345.3582,6200852.5504&WIDTH=1500&HEIGHT=1500"
+  ],
+  "geographicProposal": {
+    "id": "tour-cesar-provins-enclosure-and-access",
+    "title": "Tour César outer enclosure and approach, Provins",
+    "asset": "molen.worldgen.structure.tour_cesar_provins_enclosure_and_access",
+    "anchor": [
+      3.290109895169735,
+      48.56137235369347
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 132.1421215124359,
+    "bounds": [
+      3.2898628530803284,
+      48.561055502582484,
+      3.290370146924004,
+      48.56153796488723
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Tour César outer enclosure and approach, Provins",
+        "Pâté aux Anglais",
+        "Tour César outer curtain"
+      ],
+      "maxDistance": 19
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.717864,
+          19.044359
+        ],
+        [
+          -8.077181,
+          33.272053
+        ],
+        [
+          -11.041284,
+          32.086412
+        ],
+        [
+          -8.867608,
+          17.661111
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The independently tagged south approach ring corresponds to the unroofed masonry spur in the aerial and oblique photographs. Do not remove adjacent buildings or any of the seven keep owners."
+    },
+    "source": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&FORMAT=image/jpeg&CRS=EPSG:3857&BBOX=366161.3582,6200668.5504,366345.3582,6200852.5504&WIDTH=1500&HEIGHT=1500",
+    "note": "The attraction outline matches the standing curtain and the open stone approach occupies its own archived footprint. The adjacent authentic buildings, keep, paths and roads remain in place.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:8d54ed6a815a2e7df2d84ab45e910bbf28df476cff82b52ba9edcac5ab3a4cec"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "cap": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.96
+      },
+      "leaf": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "name": "creeping-ivy",
+        "roughness": 1,
+        "doubleSided": true
+      }
+    },
+    "errorMeters": 0.8,
+    "module": "content/worldgen/source/places/u0/u0d/tour_cesar_provins_enclosure_and_access/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "leaf": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "creeping-ivy",
+            "roughness": 1,
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "leaf": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "creeping-ivy",
+            "roughness": 1,
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "leaf": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "creeping-ivy",
+            "roughness": 1,
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        -0.7,
+        7
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stone-curtain-and-walled-approach",
+      "position": [
+        -42,
+        15,
+        42
+      ],
+      "lookAt": [
+        0,
+        -1,
+        6
+      ],
+      "fov": 49
+    },
+    {
+      "name": "weathered-masonry-at-the-western-foot",
+      "position": [
+        -39,
+        0,
+        -11
+      ],
+      "lookAt": [
+        -9,
+        -1,
+        -2
+      ],
+      "fov": 56
+    },
+    {
+      "name": "outer-loop-and-terrace",
+      "position": [
+        -24,
+        39,
+        34
+      ],
+      "lookAt": [
+        0,
+        -1,
+        8
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The curtain, buttress and approach heights are exterior estimates from daylight pictures and the relative stock Terrarium terrain. The local grading is a photo-guided correction confined to the immediate slope. Smaller apertures and surface ecology are simplified. This model does not include the historic keep or the walls beyond its immediate grounds."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.331417083740234,
+      -6.201000213623047,
+      -17.575031280517578
+    ],
+    "max": [
+      18.30148696899414,
+      0.7885000109672546,
+      33.27205276489258
+    ]
+  },
+  "size": [
+    35.632904052734375,
+    6.9895002245903015,
+    50.847084045410156
+  ],
+  "mesh": {
+    "triangles": 968,
+    "vertices": 2024,
+    "materials": 4,
+    "bytes": 87336,
+    "sha256": "sha256:a5fa0b58ed54063ea02964242c4609659e149a80b19fe7ac6948291da1c9a594"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

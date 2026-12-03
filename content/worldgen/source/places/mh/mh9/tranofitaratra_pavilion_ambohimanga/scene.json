@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Tranofitaratra Glass Pavilion, Ambohimanga",
+  "seed": "tranofitaratra_pavilion_ambohimanga",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-5.489662378920924, 6.6, -15.393064254671552],
+    "lookAt": [-0.3088252918989167, 3.23, -0.43099896860532905],
+    "fov": 47
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.tranofitaratra_pavilion_ambohimanga",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.51, 0.78, -0.43],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.8, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [208, 1.18, 208] },
+          "materialRef": "palette:#bd9a75",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

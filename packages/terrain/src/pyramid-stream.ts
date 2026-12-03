@@ -202,6 +202,8 @@ export interface TerrainPyramidTileLayerContext {
   /** Fixed-grid view of this address, useful for generic terrain mesh/decorator code. */
   descriptor: TerrainDescriptor;
   heightfield: Heightfield;
+  /** Sample the source at maximum detail before stream grading, even outside this layer's tile. */
+  sampleSourceHeight?: (x: number, z: number) => Promise<number | undefined>;
   /** Actual rendered grid vertices per edge, after the quality cap. */
   surfaceResolution?: number;
   /** Returned objects use tile-local X/Z coordinates and world-space Y heights. */
@@ -3823,6 +3825,21 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     return preparing < reserved && count >= limit - reserved;
   }
 
+  private async sampleSourceHeight(
+    x: number,
+    z: number,
+    signal: AbortSignal,
+  ): Promise<number | undefined> {
+    if (signal.aborted || !Number.isFinite(x) || !Number.isFinite(z)) return undefined;
+    const { coverage, maxLevel } = this.descriptor;
+    if (coverage && (x < coverage[0] || z < coverage[1] || x > coverage[2] || z > coverage[3]))
+      return undefined;
+    const address = terrainPyramidAddressAt(this.descriptor, maxLevel, x, z);
+    if (!address) return undefined;
+    const field = await this.source.load(address, signal);
+    return signal.aborted ? undefined : field?.sampleHeight(x, z);
+  }
+
   private startLayerLoad(tile: ResidentTile, layer: TerrainPyramidTileLayer): void {
     const tileKey = terrainPyramidTileKey(tile.address);
     const key = `${tileKey}:${layer.id}`;
@@ -3858,6 +3875,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
           pyramid: this.descriptor,
           descriptor: surfaceDescriptor(this.descriptor, tile.address),
           heightfield: tile.heightfield,
+          sampleSourceHeight: (x, z) => this.sampleSourceHeight(x, z, signal),
           surfaceResolution: tile.surfaceResolution,
           origin,
           tileSize,

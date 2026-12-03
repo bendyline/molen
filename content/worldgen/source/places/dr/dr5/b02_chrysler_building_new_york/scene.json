@@ -1,63 +1,24 @@
 {
   "format": "molen/scene@3",
-  "name": "Chrysler Building, New York asset preview",
-  "seed": "molen.worldgen.structure.b02_chrysler_building_new_york",
+  "name": "Chrysler Building, New York",
+  "seed": "b02_chrysler_building_new_york",
   "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-243.7456516441935, 172.26000000000002, 270.4844804621268],
+    "lookAt": [18.52795, 149.92999999999998, 4.941281],
+    "fov": 45
+  },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": {
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ]
-        },
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.b02_chrysler_building_new_york",
-          "shadows": {
-            "cast": true,
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": {
-          "pos": [
-            0,
-            -0.14,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            140,
-            0.2,
-            138
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#777b72",
-          "shadows": {
-            "receive": true
-          }
+          "shadows": { "cast": true, "receive": true }
         }
       }
     },
@@ -65,17 +26,9 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": {
-            "sky": "#dce5ed",
-            "ground": "#6c7473",
-            "intensity": 1.15
-          },
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
           "sun": {
-            "direction": [
-              -8,
-              14,
-              9
-            ],
+            "direction": [-0.58, 0.85, -0.46],
             "color": "#fff1d3",
             "intensity": 2.2,
             "castShadow": true
@@ -86,23 +39,19 @@
           "shadows": "high"
         }
       }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.62, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [676, 1.18, 676] },
+          "materialRef": "palette:#767b72",
+          "shadows": { "receive": true }
+        }
+      }
     }
-  ],
-  "camera": {
-    "mode": "fixed",
-    "position": [
-      267.00300000000004,
-      255.20000000000002,
-      430.65000000000003
-    ],
-    "lookAt": [
-      0,
-      146.74,
-      0
-    ],
-    "fov": 42
-  },
-  "physics": {
-    "engine": "none"
-  }
+  ]
 }

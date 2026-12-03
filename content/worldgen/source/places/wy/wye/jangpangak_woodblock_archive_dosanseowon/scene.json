@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Jangpangak Woodblock Archive, Dosanseowon",
+  "seed": "jangpangak_woodblock_archive_dosanseowon",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-0.24695595971319917, 2.04, 8.112569368206483],
+    "lookAt": [-0.003431138111698498, 2.11, 0.46671214607213557],
+    "fov": 59
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.jangpangak_woodblock_archive_dosanseowon",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.4861946475637908, 0.775, 0.4001434301351468],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.47, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [112, 1.18, 112] },
+          "materialRef": "palette:#a99f83",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

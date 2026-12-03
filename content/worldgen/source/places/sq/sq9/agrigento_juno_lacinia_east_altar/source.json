@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_juno_lacinia_east_altar",
+  "kind": "static-structure",
+  "title": "Eastern altar of the Temple of Juno, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_juno_lacinia_east_altar",
+        "output": "assets/places/sq/sq9/agrigento_juno_lacinia_east_altar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5673c869ff0a3176a329f86a66a4d277076fe7a25cbe1c9755869f0459ea000e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_juno_lacinia_east_altar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

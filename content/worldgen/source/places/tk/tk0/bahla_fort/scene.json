@@ -1,32 +1,19 @@
 {
   "format": "molen/scene@3",
-  "name": "Bahla Fort model review",
+  "name": "Bahla Fort",
   "seed": "bahla_fort",
   "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": { "mode": "fixed", "position": [107, 38, 102], "lookAt": [-3, 7, 0], "fov": 55 },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": {
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ]
-        },
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.bahla_fort",
-          "shadows": {
-            "cast": true,
-            "receive": true
-          }
+          "shadows": { "cast": true, "receive": true }
         }
       }
     },
@@ -34,48 +21,32 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": {
-            "sky": "#c4dcec",
-            "ground": "#7a7258",
-            "intensity": 2
-          },
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
           "sun": {
-            "direction": [
-              -36,
-              61,
-              48
-            ],
-            "color": "#fff1d8",
-            "intensity": 3.5,
+            "direction": [-0.69, 0.67, 0.43],
+            "color": "#fff1d3",
+            "intensity": 2.2,
             "castShadow": true
           },
-          "background": "#c4dcec",
-          "toneMapping": "neutral",
-          "exposure": 1,
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
           "shadows": "high"
         }
       }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -9.5, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [350, 1.18, 350] },
+          "materialRef": "palette:#9a856b",
+          "shadows": { "receive": true }
+        }
+      }
     }
-  ],
-  "camera": {
-    "mode": "fixed",
-    "position": [
-      -143,
-      81,
-      160
-    ],
-    "lookAt": [
-      0,
-      11,
-      0
-    ],
-    "fov": 43
-  },
-  "terrain": {
-    "descriptor": "terrain-review.terrain.json",
-    "heightmap": "terrain-review.height.png"
-  },
-  "physics": {
-    "engine": "none"
-  }
+  ]
 }

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bauhaus_haus_am_horn",
+  "kind": "static-structure",
+  "title": "Haus am Horn, Weimar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bauhaus_haus_am_horn",
+        "output": "assets/places/u3/u30/bauhaus_haus_am_horn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:522310f9e605efe3a38b4d606094440830d3fce48e073d5bb6536edcfacb01e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bauhaus_haus_am_horn",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "haus-am-horn",
+        "path": "models/haus-am-horn.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

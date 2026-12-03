@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.darjiu_fortified_church_belfry",
+  "kind": "static-structure",
+  "title": "Dârjiu Fortified Church Belfry",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.darjiu_fortified_church_belfry",
+        "output": "assets/places/u8/u81/darjiu_fortified_church_belfry/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef25d8717d1c8b50af1bc1ba398b4960cd410266115eaaff9910f92b2f5c4669"
+      }
+    ],
+    "generators": [
+      {
+        "id": "darjiu_fortified_church_belfry",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

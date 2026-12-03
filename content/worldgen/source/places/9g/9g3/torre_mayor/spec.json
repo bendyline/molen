@@ -1,0 +1,474 @@
+{
+  "id": "torre_mayor",
+  "planId": "torre_mayor",
+  "title": "Torre Mayor",
+  "assetId": "molen.worldgen.structure.torre_mayor",
+  "category": "skyscraper",
+  "mapFeatureId": "way/217330156",
+  "wikidataId": "Q844813",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -99.175176,
+    "latitude": 19.424208
+  },
+  "visualBrief": "Torre Mayor has a curved green-blue curtain wall, dark seismic brace bands and stone shoulders above its asymmetric podium.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9g/9g3/torre_mayor/models/torre-mayor-curved-curtain-wall-and-braces-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File%3ATorre_Mayor_CDMX_MX.jpg",
+    "https://www.openstreetmap.org/way/217330156"
+  ],
+  "geographicProposal": {
+    "id": "torre-mayor",
+    "title": "Torre Mayor",
+    "asset": "molen.worldgen.structure.torre_mayor",
+    "anchor": [
+      -99.175176,
+      19.424208
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2246.666151,
+    "bounds": [
+      -99.17580185062761,
+      19.423838735209007,
+      -99.17476074937066,
+      19.42481806551078
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q844813",
+      "names": [
+        "Torre Mayor",
+        "Torre Mayor",
+        "Torre Mayor de la Ciudad de México"
+      ],
+      "maxDistance": 135.7125
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -63.703948,
+          -29.800252
+        ],
+        [
+          -58.948198,
+          -20.015256
+        ],
+        [
+          -53.321086,
+          -8.460283
+        ],
+        [
+          -38.486927,
+          22.00785
+        ],
+        [
+          -30.172239,
+          39.106495
+        ],
+        [
+          -20.713232,
+          34.186183
+        ],
+        [
+          -21.017683,
+          21.37333
+        ],
+        [
+          -19.148978,
+          21.37333
+        ],
+        [
+          -15.925987,
+          21.095031
+        ],
+        [
+          -13.385388,
+          20.694281
+        ],
+        [
+          -10.099406,
+          20.126553
+        ],
+        [
+          -7.621797,
+          19.425241
+        ],
+        [
+          -1.952692,
+          17.566207
+        ],
+        [
+          4.304321,
+          14.805486
+        ],
+        [
+          9.301532,
+          11.955709
+        ],
+        [
+          12.713494,
+          9.417626
+        ],
+        [
+          16.020472,
+          6.590113
+        ],
+        [
+          17.973164,
+          4.886925
+        ],
+        [
+          19.684394,
+          3.295057
+        ],
+        [
+          22.088514,
+          0.8015
+        ],
+        [
+          23.106854,
+          -0.278299
+        ],
+        [
+          32.303403,
+          8.460279
+        ],
+        [
+          41.594437,
+          4.118821
+        ],
+        [
+          40.187658,
+          1.324702
+        ],
+        [
+          33.195762,
+          -12.590239
+        ],
+        [
+          27.463666,
+          -24.000498
+        ],
+        [
+          19.936354,
+          -38.984128
+        ],
+        [
+          17.826187,
+          -43.16975
+        ],
+        [
+          10.414357,
+          -57.919624
+        ],
+        [
+          6.403989,
+          -65.912391
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/217330156",
+    "note": "Native building parts position the podium, curved glass front and solid shaft. The highest glass section reaches the mapped 235 m elevation above grade.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c0dbaa88faa10ca5e552655976cb2df6ca9f472f2deec6a0a91a9ceab6dcbc25"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.56
+      },
+      "greenGlass": {
+        "slot": "window",
+        "graph": "window_grid_emerald",
+        "roughness": 0.54
+      },
+      "goldGlass": {
+        "slot": "window",
+        "graph": "window_grid_gold",
+        "roughness": 0.64
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.74
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 3.25,
+    "module": "content/worldgen/source/places/9g/9g3/torre_mayor/models/torre-mayor-curved-curtain-wall-and-braces-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.84
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.064
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 2246.8360979999998,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.173053,
+        112.96994699999999,
+        8.776997
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "reforma-curved-glass-facade",
+      "position": [
+        193.27894699999996,
+        120.019947,
+        -157.03900299999998
+      ],
+      "lookAt": [
+        -0.173053,
+        112.96994699999999,
+        8.776997
+      ],
+      "fov": 58
+    },
+    {
+      "name": "tower-podium-and-facade",
+      "position": [
+        -71.173053,
+        12.169947,
+        85.776997
+      ],
+      "lookAt": [
+        -0.173053,
+        47.169947,
+        8.776997
+      ],
+      "fov": 65
+    },
+    {
+      "name": "sloping-crown-and-glass-facets",
+      "position": [
+        92.826947,
+        211.669947,
+        -63.223003
+      ],
+      "lookAt": [
+        -0.173053,
+        199.919947,
+        8.776997
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Bracing rhythm and the slope of the upper crown are photo-fitted. Neighboring annexes remain host geometry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -63.806217193603516,
+      -3.5143051147460938,
+      -66.01309204101562
+    ],
+    "max": [
+      41.63207244873047,
+      235.16995239257812,
+      39.20691680908203
+    ]
+  },
+  "size": [
+    105.43828964233398,
+    238.68425750732422,
+    105.22000885009766
+  ],
+  "mesh": {
+    "triangles": 6386,
+    "vertices": 12968,
+    "materials": 6,
+    "bytes": 547368,
+    "sha256": "sha256:94efbcd0578bf8544a99dc76bed43e20f9883e0e58a3243b9f9feeadecdbd41c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid_emerald",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

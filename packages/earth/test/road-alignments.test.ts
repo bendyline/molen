@@ -1,5 +1,6 @@
 import {
   createTerrainPackageSemanticLayers,
+  type TerrainPyramidDescriptor,
   type TerrainPyramidTileLayerContext,
 } from '@bendyline/molen-terrain/client';
 import {
@@ -19,7 +20,7 @@ import alignmentCatalog from '../../../content/earth/terrain/road-alignments.jso
 import { createEarthRoadAlignments, readEarthRoadAlignments } from '../src/client/road-alignments';
 
 const alignments = readEarthRoadAlignments(alignmentCatalog);
-const edit = alignments[0];
+const edit = alignments.alignments[0];
 const [level, x, z] = edit.tile;
 const address = { level, x, z };
 const [west, north, east] = webMercatorTileBounds({ level, x, y: z });
@@ -75,6 +76,51 @@ function fixtureIndex() {
 }
 
 describe('Earth road alignments', () => {
+  it('matches both portal coordinates and resolves the geographic section in either direction', () => {
+    const row = {
+      from: [9.676643, 46.6805569],
+      to: [9.6758169, 46.6788381],
+      mouth: [9.6766431, 46.6805561],
+      inside: [9.6766986, 46.6804951],
+      elevation: 1056.35,
+      grade: 0.02,
+      width: 3.32,
+      springHeight: 3.67,
+      archRise: 1.66,
+      liningLength: 8,
+      transitionLength: 12,
+      liningFloorWidth: 3,
+      liningPlacement: 'landwasser-viaduct',
+    } as const;
+    const options = {
+      format: 'molen/earth-road-alignments@1',
+      alignments: [],
+      tunnelPortals: [row],
+    };
+    const alignment = createEarthRoadAlignments(readEarthRoadAlignments(options), descriptor);
+    assert(alignment?.tunnelPortalAt);
+    const pyramid = { metersPerUnit: 0.686 } as TerrainPyramidDescriptor;
+    const position = ([lon, lat]: readonly [number, number]): TerrainSemanticPoint => {
+      const [x, z] = wgs84ToWebMercator(lon, lat);
+      return [x * 0.686, z * 0.686];
+    };
+    const a = position(row.from),
+      b = position(row.to);
+    const portal = alignment.tunnelPortalAt(pyramid, a, b);
+    expect(portal?.end).toBe(0);
+    expect(portal?.width).toBeCloseTo(3.32, 2);
+    expect(portal?.liningPlacement).toBe(row.liningPlacement);
+    expect(portal?.mouth).toEqual(position(row.mouth));
+    expect(alignment.tunnelPortalAt(pyramid, b, a)).toEqual({ ...portal, end: 1 });
+    expect(alignment.tunnelPortalAt(pyramid, a, [b[0] + 2, b[1]])).toBeUndefined();
+    expect(() =>
+      readEarthRoadAlignments({
+        ...options,
+        tunnelPortals: [{ ...row, inside: row.mouth }],
+      }),
+    ).toThrow('Invalid Earth tunnel portal');
+  });
+
   it('keeps the junction, road direction and neighboring feature when moving the gate', () => {
     const alignment = createEarthRoadAlignments(alignments, descriptor);
     assert(alignment);
@@ -178,6 +224,95 @@ describe('Earth road alignments', () => {
         .flat()
         .some((p) => Math.hypot(p[0] - (u * 2 - dx), p[1] - (v * 2 - dz)) < 1e-7),
     ).toBe(true);
+  });
+
+  it('adjusts only the exact bridge line and preserves surveyed station heights when reversed', () => {
+    const featureId = edit.featureId;
+    const other: TerrainSemanticPoint[] = [start, [end[0] + 0.001, end[1]]];
+    const document = {
+      format: 'molen/earth-road-alignments@1',
+      alignments: [],
+      grades: [
+        {
+          tile: edit.tile,
+          featureId,
+          kind: 'bridge',
+          stations: [
+            { coordinate: edit.from[0], elevation: 14, flatness: 1 },
+            { coordinate: edit.from[1], elevation: 16, flatness: 0, ground: 15, anchor: 1 },
+          ],
+          surface: 'stone',
+        },
+      ],
+    };
+    const alignment = createEarthRoadAlignments(readEarthRoadAlignments(document), descriptor);
+    assert(alignment);
+    const source = createEmptyTerrainSemanticTile();
+    const bridge = { id: featureId, class: 'path', bridge: true, lines: [[end, start], other] };
+    const ground = { id: featureId, class: 'path', lines: [[end, start]] };
+    const surveyed = { ...bridge, lines: [[end, start]], deckElevation: 17 };
+    source.transportation = [bridge, ground, surveyed];
+    expect(alignment.transformFeatures(source, address, level + 1)).toBe(source);
+    const adjusted = alignment.transformFeatures(source, address, level).transportation;
+    expect(adjusted[0]).toMatchObject({
+      id: featureId,
+      lines: [[end, start]],
+      surface: 'stone',
+      bridge: true,
+      bridgeApproachProfile: [
+        { point: end, elevation: 16, flatness: 0, ground: 15, anchor: 1 },
+        { point: start, elevation: 14, flatness: 1 },
+      ],
+    });
+    expect(adjusted[1]).toEqual({ ...bridge, lines: [other] });
+    expect(adjusted[2]).toBe(ground);
+    expect(adjusted[3]).toBe(surveyed);
+    expect(source.transportation[0].lines).toEqual([[end, start], other]);
+  });
+
+  it('rejects invalid road grade stations', () => {
+    const document = {
+      format: 'molen/earth-road-alignments@1',
+      alignments: [],
+      grades: [
+        {
+          tile: edit.tile,
+          featureId: edit.featureId,
+          kind: 'bridge',
+          stations: [
+            { coordinate: edit.from[0], elevation: 14, flatness: 1, anchor: 1 },
+            { coordinate: edit.from[1], elevation: 16, flatness: 2 },
+          ],
+        },
+      ],
+    };
+    expect(() => readEarthRoadAlignments(document)).toThrow('Invalid Earth road grade');
+  });
+
+  it('opts an exact absolute ground line into terrain cutting', () => {
+    const grade = {
+      tile: edit.tile,
+      featureId: edit.featureId,
+      kind: 'ground',
+      cutGround: true,
+      stations: edit.from.map((coordinate) => ({ coordinate, elevation: 14, flatness: 1 })),
+    };
+    const document = { format: 'molen/earth-road-alignments@1', alignments: [], grades: [grade] };
+    const alignment = createEarthRoadAlignments(readEarthRoadAlignments(document), descriptor);
+    assert(alignment);
+    const source = createEmptyTerrainSemanticTile();
+    const rail = { id: edit.featureId, class: 'rail', lines: [[end, start]] };
+    const separate = {
+      ...rail,
+      lines: [[start, [end[0] + 0.001, end[1]] as TerrainSemanticPoint]],
+    };
+    source.transportation = [rail, separate];
+    const adjusted = alignment.transformFeatures(source, address, level).transportation;
+    expect(adjusted[0]).toMatchObject({ cutGroundToGrade: true });
+    expect(adjusted[1]).toBe(separate);
+    expect(() =>
+      readEarthRoadAlignments({ ...document, grades: [{ ...grade, kind: 'bridge' }] }),
+    ).toThrow('Invalid Earth road grade');
   });
 });
 

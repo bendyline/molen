@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spis_lower_gate",
+  "kind": "static-structure",
+  "title": "Lower Gate, Spišská Kapitula",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spis_lower_gate",
+        "output": "assets/places/u2/u2w/spis_lower_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:50ca25c6751e92898b3a7643da0be256b169feb1b18e4d6e6a9d0ac310915ed2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spis_lower_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "spis-lower-gate-model",
+        "path": "models/spis-lower-gate-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

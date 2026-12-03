@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Hokke Sōji-in East Pagoda",
+  "seed": "enryakuji_hokke_sojiin_east_pagoda",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-28.247878, 24.183738, -24.103039],
+    "lookAt": [-0.016920714285713734, 6.543738, 0.006358714285714329],
+    "fov": 60
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.enryakuji_hokke_sojiin_east_pagoda",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.51, 0.79, 0.43],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.41626199999999997, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [200, 1.18, 200] },
+          "materialRef": "palette:#8d8d70",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

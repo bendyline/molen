@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.spis_podhradie_nativity_church",
+  "kind": "static-structure",
+  "title": "Church of the Nativity of the Virgin Mary, Spišské Podhradie",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.spis_podhradie_nativity_church",
+        "output": "assets/places/u2/u2w/spis_podhradie_nativity_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b0a3cb2dd466464aebf606a47a89bada6326d55ac92c16d3753ea1f9c35b310c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "spis_podhradie_nativity_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "spis-podhradie-nativity-church-model",
+        "path": "models/spis-podhradie-nativity-church-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

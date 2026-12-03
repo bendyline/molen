@@ -1,0 +1,60 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mingujae_dormitory_oksanseowon",
+  "kind": "static-structure",
+  "title": "Mingujae Dormitory, Oksanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mingujae_dormitory_oksanseowon",
+        "output": "assets/places/wy/wy7/mingujae_dormitory_oksanseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:44b0139534c05154f32d7ee8b59b1d841f7b237ca3385109bced3eaea3ec9a42"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mingujae_dormitory_oksanseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      },
+      {
+        "id": "oksan-court-dormitory",
+        "path": "models/court-dormitory.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

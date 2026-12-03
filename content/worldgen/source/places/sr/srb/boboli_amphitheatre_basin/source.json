@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boboli_amphitheatre_basin",
+  "kind": "static-structure",
+  "title": "Boboli Amphitheatre Granite Basin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boboli_amphitheatre_basin",
+        "output": "assets/places/sr/srb/boboli_amphitheatre_basin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d8edfbba98d0755b60cc33b2d23fd3e0c8431e615d9a53bbb3d40d47abce179e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boboli_amphitheatre_basin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

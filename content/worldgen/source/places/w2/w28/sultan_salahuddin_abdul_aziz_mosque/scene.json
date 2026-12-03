@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Sultan Salahuddin Abdul Aziz Mosque",
+  "seed": "sultan_salahuddin_abdul_aziz_mosque",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [71.491566, 160.28, 288.252179],
+    "lookAt": [3.548709, 56.28, -14.418877],
+    "fov": 63
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.sultan_salahuddin_abdul_aziz_mosque",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.31999999999999995, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [852, 1.18, 852] },
+          "materialRef": "palette:#aaa293",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

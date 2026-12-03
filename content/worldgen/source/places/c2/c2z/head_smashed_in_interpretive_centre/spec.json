@@ -1,0 +1,336 @@
+{
+  "id": "head_smashed_in_interpretive_centre",
+  "planId": "head_smashed_in_interpretive_centre",
+  "title": "Head-Smashed-In Buffalo Jump Interpretive Centre",
+  "assetId": "molen.worldgen.structure.head_smashed_in_interpretive_centre",
+  "category": "museum",
+  "mapFeatureId": "way/226040063",
+  "wikidataId": "Q683110",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -113.65370033199075,
+    "latitude": 49.70570550127357
+  },
+  "visualBrief": "A prairie hillside interpretive centre with stepped earth-toned cast concrete, a shaded lower portal, dark upper glazing, and planted roof planes rising to the upper trail.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/c2/c2z/head_smashed_in_interpretive_centre/models/prairie-centre.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/158/",
+    "https://www.headsmashedin.ca/visit",
+    "https://www.csla-aapc.ca/mission-areas/head-smashed-buffalo-jump-interpretive-site",
+    "https://www.headsmashedin.ca/about/360-degree-views-videos-photos",
+    "https://www.openstreetmap.org/way/226040063"
+  ],
+  "geographicProposal": {
+    "id": "head-smashed-in-interpretive-centre",
+    "title": "Head-Smashed-In Buffalo Jump Interpretive Centre",
+    "asset": "molen.worldgen.structure.head_smashed_in_interpretive_centre",
+    "anchor": [
+      -113.65370033199075,
+      49.70570550127357
+    ],
+    "heading": -0.356,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1113.32,
+    "bounds": [
+      -113.65433647611852,
+      49.70538431169485,
+      -113.65315527063406,
+      49.7059480913559
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q683110",
+      "names": [
+        "Head-Smashed-In Buffalo Jump Interpretive Centre",
+        "Head Smashed In Buffalo Jump"
+      ],
+      "maxDistance": 55
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          33.010283,
+          -14.590345
+        ],
+        [
+          33.006896,
+          -2.867311
+        ],
+        [
+          32.996336,
+          23.501613
+        ],
+        [
+          13.16681,
+          25.364571
+        ],
+        [
+          -11.632553,
+          4.753176
+        ],
+        [
+          -45.927474,
+          3.550985
+        ],
+        [
+          -45.502365,
+          -9.516532
+        ],
+        [
+          -42.01155,
+          -9.650697
+        ],
+        [
+          -26.510707,
+          -10.22467
+        ],
+        [
+          -1.874388,
+          -14.528142
+        ],
+        [
+          9.325663,
+          -19.10847
+        ],
+        [
+          19.702133,
+          -20.223485
+        ],
+        [
+          19.671053,
+          -17.456651
+        ],
+        [
+          23.804061,
+          -17.722729
+        ],
+        [
+          24.014357,
+          -13.89366
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Substitute only the archived museum polygon, using its verified split-tile contour. Preserve paths, public plaza, hillside, and adjoining facilities."
+    },
+    "source": "https://www.openstreetmap.org/way/226040063",
+    "note": "Use the independently mapped interpretive centre footprint on the public hillside, meeting the lower plaza and upper trail. Retain both public path alignments and keep the neighboring historic cliff separately scoped.",
+    "reviewSurface": "ground",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1dc15d9322989f686d95192afa6ef2757d70770c8aa6147e6745b5a2cb3941c9"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.96
+      },
+      "earth": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.44,
+        "metallic": 0.13
+      }
+    },
+    "errorMeters": 0.94,
+    "module": "content/worldgen/source/places/c2/c2z/head_smashed_in_interpretive_centre/models/prairie-centre.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.44,
+            "metallic": 0.13
+          }
+        },
+        "errorMeters": 0.42
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.44,
+            "metallic": 0.13
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.44,
+            "metallic": 0.13
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -2,
+        9,
+        1
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "arrival-plaza-and-recessed-entrance",
+      "position": [
+        58,
+        6,
+        18
+      ],
+      "lookAt": [
+        14,
+        4,
+        1
+      ],
+      "fov": 57
+    },
+    {
+      "name": "east-roof-terraces-and-glazing",
+      "position": [
+        72,
+        15,
+        -33
+      ],
+      "lookAt": [
+        -3,
+        8,
+        2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "upper-trail-exit-and-prairie-roof",
+      "position": [
+        -59,
+        20,
+        -41
+      ],
+      "lookAt": [
+        -18,
+        13,
+        1
+      ],
+      "fov": 58
+    },
+    {
+      "name": "roof-steps-and-contour-fit",
+      "position": [
+        31,
+        54,
+        -37
+      ],
+      "lookAt": [
+        -4,
+        9,
+        3
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The work covers the public interpretive centre exterior and its integration with the hill. Interior floor divisions, exhibits and archaeological or cultural fabric are outside the modeled scope.",
+    "The two approach levels use the stock terrain at public mapped trail endpoints. Roof terraces, visible cladding and portal details are exterior estimates from daylight photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -45.92747497558594,
+      -2.200000047683716,
+      -20.223485946655273
+    ],
+    "max": [
+      34.599998474121094,
+      17.790000915527344,
+      25.36457061767578
+    ]
+  },
+  "size": [
+    80.52747344970703,
+    19.99000096321106,
+    45.588056564331055
+  ],
+  "mesh": {
+    "triangles": 1626,
+    "vertices": 3544,
+    "materials": 3,
+    "bytes": 149476,
+    "sha256": "sha256:ee000ecefd6404f789d003943d20163cfbf5660dda13fd34c99967b987031a1e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

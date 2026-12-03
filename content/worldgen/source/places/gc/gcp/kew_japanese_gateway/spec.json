@@ -1,0 +1,386 @@
+{
+  "id": "kew_japanese_gateway",
+  "planId": "kew_japanese_gateway",
+  "title": "Japanese Gateway (Chokushi-Mon), Royal Botanic Gardens, Kew",
+  "assetId": "molen.worldgen.structure.kew_japanese_gateway",
+  "category": "landmark",
+  "mapFeatureId": "way/118650969",
+  "wikidataId": "Q27082382",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.29746045,
+    "latitude": 51.471879125
+  },
+  "visualBrief": "The restored Japanese Gateway with six timber piers, a flared copper roof gabled on four faces, the carved wooden double gates, and pale bracket accents.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcp/kew_japanese_gateway/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1084/",
+    "https://historicengland.org.uk/listing/the-list/list-entry/1251790",
+    "https://www.kew.org/kew-gardens/whats-in-the-gardens/japanese-landscape",
+    "https://www.openstreetmap.org/way/118650969",
+    "https://build.protomaps.com/20261130.pmtiles",
+    "https://www.dbrlimited.com/projects/natural-history-museum-waterhouse-fa%C3%A7ade",
+    "https://commons.wikimedia.org/wiki/File:Chokushi-Mon_at_Kew_Gardens.jpg"
+  ],
+  "geographicProposal": {
+    "id": "kew-japanese-gateway",
+    "title": "Japanese Gateway (Chokushi-Mon), Royal Botanic Gardens, Kew",
+    "asset": "molen.worldgen.structure.kew_japanese_gateway",
+    "anchor": [
+      -0.29746045,
+      51.471879125
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 9.644599009006916,
+    "bounds": [
+      -0.2975736430632926,
+      51.471810434475366,
+      -0.2973472569367074,
+      51.47194786558054
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q27082382",
+      "names": [
+        "Japanese Gateway (Chokushi-Mon), Royal Botanic Gardens, Kew",
+        "Japanese Gateway",
+        "Chokushi-Mon",
+        "Gate of the Imperial Messenger"
+      ],
+      "maxDistance": 18
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          1.6607112605920393,
+          5.646678031880907
+        ],
+        [
+          -5.848893312358531,
+          0.6484359922771017
+        ],
+        [
+          -1.6607112605920393,
+          -5.65225029058541
+        ],
+        [
+          5.848893312358531,
+          -0.6428700992993871
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Archived replacement is scoped to exactly the four vertices of the named gate owner."
+    },
+    "source": "https://www.openstreetmap.org/way/118650969",
+    "note": "Replace only the single named gateway polygon. Garden paths, adjacent landscape, and Great Pagoda remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ec4188758254ca22fc563082fff7bc2e5315c9d1a6ed7df9b9c0a5a314ffe444"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.81,
+        "metallic": 0.26,
+        "tint": "multiply"
+      },
+      "timber": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.95,
+        "metallic": 0,
+        "tint": "multiply"
+      },
+      "joinery": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.83,
+        "metallic": 0,
+        "tint": "multiply"
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.72,
+        "metallic": 0.28,
+        "tint": "multiply"
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0,
+        "tint": "multiply"
+      }
+    },
+    "errorMeters": 0.28,
+    "module": "content/worldgen/source/places/gc/gcp/kew_japanese_gateway/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.81,
+            "metallic": 0.26,
+            "tint": "multiply"
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.95,
+            "metallic": 0,
+            "tint": "multiply"
+          },
+          "joinery": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83,
+            "metallic": 0,
+            "tint": "multiply"
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.72,
+            "metallic": 0.28,
+            "tint": "multiply"
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0,
+            "tint": "multiply"
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.81,
+            "metallic": 0.26,
+            "tint": "multiply"
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.95,
+            "metallic": 0,
+            "tint": "multiply"
+          },
+          "joinery": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83,
+            "metallic": 0,
+            "tint": "multiply"
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.72,
+            "metallic": 0.28,
+            "tint": "multiply"
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0,
+            "tint": "multiply"
+          }
+        },
+        "errorMeters": 0.055
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.81,
+            "metallic": 0.26,
+            "tint": "multiply"
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.95,
+            "metallic": 0,
+            "tint": "multiply"
+          },
+          "joinery": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83,
+            "metallic": 0,
+            "tint": "multiply"
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.72,
+            "metallic": 0.28,
+            "tint": "multiply"
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0,
+            "tint": "multiply"
+          }
+        },
+        "errorMeters": 0.019
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "four-gables-and-six-timber-piers",
+      "position": [
+        0.013570173144879405,
+        8.3,
+        18.027751269928284
+      ],
+      "lookAt": [
+        0,
+        2.85,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "curved-entrance-and-carved-double-doors",
+      "position": [
+        -5.331806122922086,
+        2.86,
+        9.544859531054954
+      ],
+      "lookAt": [
+        0,
+        3.26,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rear-crest-and-pointed-side-gable",
+      "position": [
+        -1.95418522232824,
+        7.5,
+        -16.916889788517096
+      ],
+      "lookAt": [
+        0,
+        2.8,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "carved-side-panel-and-cream-brackets",
+      "position": [
+        5.553764600130151,
+        3.95,
+        8.981965195119674
+      ],
+      "lookAt": [
+        0.9157143626412628,
+        3.9,
+        0.6094810957302174
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The mapped footprint sets the placement and exterior width. Roof height and relief depth are visually estimated from photos.",
+    "Simplified carpentry relief captures carved panel density and placement. The perimeter fence, formal path paving, garden and Great Pagoda remain outside this model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.815670013427734,
+      -0.2398499995470047,
+      -5.614323616027832
+    ],
+    "max": [
+      5.815670013427734,
+      7.059050559997559,
+      5.614323616027832
+    ]
+  },
+  "size": [
+    11.631340026855469,
+    7.298900559544563,
+    11.228647232055664
+  ],
+  "mesh": {
+    "triangles": 34322,
+    "vertices": 96706,
+    "materials": 5,
+    "bytes": 3896740,
+    "sha256": "sha256:826428a43ea9e857725778252cabf02d8c945a1f7d339d692244f425ca8193aa"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

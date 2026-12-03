@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.koh_ker_prasat_neang_khmau",
+  "kind": "static-structure",
+  "title": "Prasat Neang Khmau at Koh Ker",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.koh_ker_prasat_neang_khmau",
+        "output": "assets/places/w6/w66/koh_ker_prasat_neang_khmau/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ada6c5df176059edd8b8bee0a7e9ebdf2c10aa38a6a720db4a9d2c224739181c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "koh_ker_prasat_neang_khmau",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

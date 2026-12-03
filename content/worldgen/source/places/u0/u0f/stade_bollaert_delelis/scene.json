@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Stade Bollaert-Delelis",
+  "seed": "stade_bollaert_delelis",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [154.337632, 182.949963, -170.538139],
+    "lookAt": [3.0402, 18.949963, 2.635357],
+    "fov": 59
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.stade_bollaert_delelis",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.43, 0.79, 0.37],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -1.032842, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [794, 1.18, 794] },
+          "materialRef": "palette:#9b9b8f",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

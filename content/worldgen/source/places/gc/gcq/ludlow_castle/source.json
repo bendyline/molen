@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ludlow_castle",
+  "kind": "static-structure",
+  "title": "Ludlow Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ludlow_castle",
+        "output": "assets/places/gc/gcq/ludlow_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9725b3c26a65e0095b8f139edc20b201d70effa59460fa4c60792b61f67a4d99"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ludlow_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ludlow-castle-wards-and-round-chapel-model",
+        "path": "models/ludlow-castle-wards-and-round-chapel-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

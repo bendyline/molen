@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quseir_amra_bathhouse",
+  "kind": "static-structure",
+  "title": "Quseir Amra Bathhouse and Reception Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "bathhouse-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quseir_amra_bathhouse",
+        "output": "assets/places/sv/svd/quseir_amra_bathhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:60a8cebe97dfaae529781ccdcd175956cbea92c97d03621b5a47835a78654d0a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quseir_amra_bathhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

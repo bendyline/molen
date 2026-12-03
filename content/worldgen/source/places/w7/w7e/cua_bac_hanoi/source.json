@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cua_bac_hanoi",
+  "kind": "static-structure",
+  "title": "Cửa Bắc",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cua_bac_hanoi",
+        "output": "assets/places/w7/w7e/cua_bac_hanoi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:887947ed8e7c3edbb294decb7ca70b70c44c3aa4c0b9d23344c032d1de4d22e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cua_bac_hanoi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cua-bac-north-gate-and-pavilion-model",
+        "path": "models/cua-bac-north-gate-and-pavilion-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

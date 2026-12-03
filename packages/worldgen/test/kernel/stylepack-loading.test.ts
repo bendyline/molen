@@ -12,6 +12,8 @@ async function readJson(path: string): Promise<unknown> {
 }
 
 const delay = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
+/** One event-loop turn without a timer, which Windows rounds up to its ~16 ms clock tick. */
+const turn = (): Promise<void> => new Promise((done) => setImmediate(done));
 
 describe('style pack document loading', () => {
   it('resolves the default pack to the same hash as the one-at-a-time loader', async () => {
@@ -41,7 +43,9 @@ describe('style pack document loading', () => {
       reads.set(path, (reads.get(path) ?? 0) + 1);
       inFlight++;
       peak = Math.max(peak, inFlight);
-      await delay(2);
+      // Hold the slot while the other readers start. A timer here cost a tick per 16 documents,
+      // over 5 s on Windows once the pack passed 5,000.
+      await turn();
       inFlight--;
       return readJson(path);
     };

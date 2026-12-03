@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maison_des_artistes_plasticiens_grand_bassam",
+  "kind": "static-structure",
+  "title": "Maison des Artistes Plasticiens, Grand-Bassam",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maison_des_artistes_plasticiens_grand_bassam",
+        "output": "assets/places/eb/ebv/maison_des_artistes_plasticiens_grand_bassam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21e7df2bc1a85aed94205729587f24b8f40b8efae46c02be0d28cb35900b7993"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maison_des_artistes_plasticiens_grand_bassam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

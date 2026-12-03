@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_nicholas_so_usokhi_pskov",
+  "kind": "static-structure",
+  "title": "Church of St. Nicholas so Usokhi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_nicholas_so_usokhi_pskov",
+        "output": "assets/places/ud/udk/saint_nicholas_so_usokhi_pskov/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5801ac2f17409ec3188a0e60392ba738bfb27152b5c9106326eef90fa3cf642e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_nicholas_so_usokhi_pskov",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "saint-nicholas-so-usokhi-pskov-model",
+        "path": "models/saint-nicholas-so-usokhi-pskov-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

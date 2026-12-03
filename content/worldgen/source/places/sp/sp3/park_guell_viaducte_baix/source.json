@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.park_guell_viaducte_baix",
+  "kind": "static-structure",
+  "title": "Viaducte de Baix, Park Güell",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "viaduct-plan.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.park_guell_viaducte_baix",
+        "output": "assets/places/sp/sp3/park_guell_viaducte_baix/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e83d781b510af88db9da0f5300b2090bfa79624ac672ca109146951ffa4e293d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "park_guell_viaducte_baix",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "viaduct",
+        "path": "models/viaduct.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

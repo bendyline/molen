@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Royal Palace and Palatine Chapel, Palermo",
+  "seed": "royal_palace_and_palatine_chapel_palermo",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [122.45085458536586, 82.36107000000001, 68.22714070731708],
+    "lookAt": [0.0008545853658534774, 8.74307, 0.027140707317069523],
+    "fov": 58
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.royal_palace_and_palatine_chapel_palermo",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [0.6799999999999999, 0.77, -0.19],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.38893, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [620, 1.18, 620] },
+          "materialRef": "palette:#b4a490",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

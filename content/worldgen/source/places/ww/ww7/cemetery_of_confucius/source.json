@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cemetery_of_confucius",
+  "kind": "static-structure",
+  "title": "Cemetery of Confucius",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cemetery_of_confucius",
+        "output": "assets/places/ww/ww7/cemetery_of_confucius/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:26e837049ff224180db41ab9e6bd9d6268c527854bbe6b7cd6cc55aef18c3902"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cemetery_of_confucius",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "confucius-cemetery-model",
+        "path": "models/confucius-cemetery-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

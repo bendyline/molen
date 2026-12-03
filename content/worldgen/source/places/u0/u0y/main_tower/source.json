@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.main_tower",
+  "kind": "static-structure",
+  "title": "Main Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.main_tower",
+        "output": "assets/places/u0/u0y/main_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c000712a813c88f68839c9337faef24869b5901ac118db5ee8df29d7965149ce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "main_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "frankfurt-main-tower-and-mast-model",
+        "path": "models/frankfurt-main-tower-and-mast-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

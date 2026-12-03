@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.djemila_arch_of_caracalla",
+  "kind": "static-structure",
+  "title": "Arch of Caracalla, Djémila",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.djemila_arch_of_caracalla",
+        "output": "assets/places/sn/snk/djemila_arch_of_caracalla/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0906c6b4e01258f56b24aa75e55a5657ddcd86e17391e4965ec7a34da2f331cb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "djemila_arch_of_caracalla",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

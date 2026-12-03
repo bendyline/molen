@@ -52,6 +52,7 @@ import {
   assertTerrainSemanticTile,
   type TerrainBuildingFeature,
   type TerrainLandcoverFeature,
+  type TerrainLandcoverPaletteArea,
   type TerrainSemanticLine,
   type TerrainSemanticPoint,
   type TerrainSemanticPolygon,
@@ -673,12 +674,7 @@ export interface TerrainSemanticMeshOptions {
   forestClasses?: readonly string[];
   landcoverColors?: Readonly<Record<string, string>>;
   /** Optional world-space palettes, sampled per vertex. Half-open bounds meet across tiles. */
-  landcoverPaletteAreas?: ReadonlyArray<{
-    bounds: readonly [number, number, number, number];
-    colors: Readonly<Record<string, string>>;
-    /** This area's own ground detail, in place of `landcoverDetail`. */
-    detail?: Readonly<Record<string, readonly [number, number]>>;
-  }>;
+  landcoverPaletteAreas?: readonly TerrainLandcoverPaletteArea[];
   /**
    * Exact land-cover appearance to [brush, bare] ground detail, each 0..1, carried per vertex
    * as `landcoverDetail` for the ground material: dark shrub speckle, and lighter bare-soil
@@ -734,10 +730,9 @@ export interface TerrainSemanticMeshOptions {
    * Set 0 for bare elevation without a raised landcover surface. */
   shorelineGroundOffset?: number;
   /**
-   * Height of the sea, for projected-Earth terrain. Water whose floor reaches within 2 m of it is
-   * the sea (or a tidal river or harbor): it draws as one flat surface 1.5 m above sea level in
-   * every tile, over shoreline and shallow-water noise in the elevation, instead of a level
-   * sampled from the bathymetry (which differs tile to tile and lets noisy ground poke through).
+   * Height of the sea, for projected-Earth terrain. Mapped ocean and sea use this datum directly.
+   * Other water whose floor reaches within 2 m also uses it, to cover tidal rivers and harbors.
+   * The rendered surface sits 1.5 m plus waterOffset above the datum in every tile.
    * Omit for invented worlds without a sea.
    */
   seaLevel?: number;
@@ -1105,33 +1100,36 @@ function landcoverPainter(
   const urbanFrom = urban?.from ?? TERRAIN_URBAN_GROUND_COVERAGE.from;
   const urbanFull = Math.max(urbanFrom + 0.01, urban?.full ?? TERRAIN_URBAN_GROUND_COVERAGE.full);
   return (feature) => {
+    const appearance = landcoverAppearance(feature);
     const color = feature.cultivation
       ? new THREE.Color(feature.cultivation.color)
-      : landcoverColor(landcoverAppearance(feature), options);
-    const appearance = landcoverAppearance(feature);
-    const palettes = options.landcoverPaletteAreas?.map((area) => ({
-      bounds: area.bounds,
-      color: landcoverColor(appearance, {
-        landcoverColors: { ...options.landcoverColors, ...area.colors },
-      }),
-      detail: feature.cultivation
-        ? undefined
-        : (area.detail ?? options.landcoverDetail)?.[appearance],
-    }));
+      : landcoverColor(appearance, options);
+    const paint = (
+      areas: readonly TerrainLandcoverPaletteArea[] | undefined,
+      defaultDetail?: TerrainSemanticMeshOptions['landcoverDetail'],
+    ) =>
+      areas?.map((area) => ({
+        bounds: area.bounds,
+        color: landcoverColor(appearance, {
+          landcoverColors: { ...options.landcoverColors, ...area.colors },
+        }),
+        detail: feature.cultivation ? undefined : (area.detail ?? defaultDetail)?.[appearance],
+      }));
+    const palettes = paint(options.landcoverPaletteAreas, options.landcoverDetail);
+    const nativePalettes = paint(feature.landcoverPaletteAreas);
+    const areaAt = (areas: ReturnType<typeof paint>, x: number, z: number) => {
+      const worldX = context.origin[0] + x;
+      const worldZ = context.origin[1] + z;
+      return areas?.find(
+        ({ bounds: b }) => worldX >= b[0] && worldX < b[2] && worldZ >= b[1] && worldZ < b[3],
+      );
+    };
     const ownDetail = feature.cultivation ? undefined : options.landcoverDetail?.[appearance];
     const natural =
-      palettes === undefined || feature.cultivation !== undefined
+      (palettes === undefined && nativePalettes === undefined) || feature.cultivation !== undefined
         ? color
-        : (x: number, z: number): THREE.Color => {
-            const worldX = context.origin[0] + x,
-              worldZ = context.origin[1] + z;
-            return (
-              palettes.find(
-                ({ bounds: b }) =>
-                  worldX >= b[0] && worldX < b[2] && worldZ >= b[1] && worldZ < b[3],
-              )?.color ?? color
-            );
-          };
+        : (x: number, z: number): THREE.Color =>
+            areaAt(nativePalettes, x, z)?.color ?? areaAt(palettes, x, z)?.color ?? color;
     // Each feature paints into its own scratch color: both consumers copy it before the next
     // call for this feature, and the boundary blend reads two different features' colors.
     const paved = new THREE.Color();
@@ -1155,12 +1153,8 @@ function landcoverPainter(
     return {
       colorAt,
       detailAt(x, z) {
-        const worldX = context.origin[0] + x,
-          worldZ = context.origin[1] + z;
         const detail =
-          palettes?.find(
-            ({ bounds: b }) => worldX >= b[0] && worldX < b[2] && worldZ >= b[1] && worldZ < b[3],
-          )?.detail ?? ownDetail;
+          areaAt(nativePalettes, x, z)?.detail ?? areaAt(palettes, x, z)?.detail ?? ownDetail;
         if (detail === undefined) return [0, 0];
         const open = 1 - (pavedAt?.(x, z) ?? 0);
         return [detail[0] * open, detail[1] * open];
@@ -1346,8 +1340,12 @@ export function terrainWaterSurfaceHeight(
   offset: number,
   seaLevel?: number,
   elevation?: number,
+  waterClass?: TerrainWaterFeature['class'],
 ): number {
   if (elevation !== undefined && Number.isFinite(elevation)) return elevation;
+  // Coastal DEM artifacts can raise the entire floor of a mapped ocean tile above the sea band.
+  if (seaLevel !== undefined && (waterClass === 'ocean' || waterClass === 'sea'))
+    return seaLevel + SEA_MARGIN + offset;
   // Shoreline vertices often sample the bank, especially on coarse DEM tiles. Taking
   // their median can lift a whole lake above its bridges. Prefer interior water samples;
   // a lower quartile rejects bridge/shore contamination without trusting one low outlier.
@@ -1375,7 +1373,7 @@ export function terrainWaterSurfaceHeight(
   return low + offset;
 }
 
-/** Water whose lower quartile is within this of sea level is the sea. */
+/** Untyped water whose lower quartile is within this of sea level also uses the sea datum. */
 const SEA_BAND = 2;
 /** The sea's surface above the datum, clearing coastal elevation noise. */
 const SEA_MARGIN = 1.5;
@@ -1610,6 +1608,7 @@ function* waterMeshSteps(
         offset,
         options.seaLevel,
         elevation,
+        feature.class,
       );
       const body = waters.length;
       waters.push({

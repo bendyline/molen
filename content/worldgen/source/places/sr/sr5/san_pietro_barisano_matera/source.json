@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_pietro_barisano_matera",
+  "kind": "static-structure",
+  "title": "San Pietro Barisano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_pietro_barisano_matera",
+        "output": "assets/places/sr/sr5/san_pietro_barisano_matera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:57abf933f807a4a2640d8bc4ff606e403f6a5464c2fa89435e7a938f9d5e5aa0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_pietro_barisano_matera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-pietro-barisano-matera-limestone-model",
+        "path": "models/san-pietro-barisano-matera-limestone-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

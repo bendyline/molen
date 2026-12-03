@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bab_mansour_meknes",
+  "kind": "static-structure",
+  "title": "Bab Mansour",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bab_mansour_meknes",
+        "output": "assets/places/ey/eyh/bab_mansour_meknes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:98290b3955079b7564a996e1faa57ee883938e03dfcb70b11beed4dbf9de89de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bab_mansour_meknes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "gate",
+        "path": "models/gate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.helsinki_olympic_stadium",
+  "kind": "static-structure",
+  "title": "Helsinki Olympic Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.helsinki_olympic_stadium",
+        "output": "assets/places/ud/ud9/helsinki_olympic_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cdf47a9a3df7997b96b69c0064ff18ed9f54001b33e0b2fc25ca767878a29ca4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "helsinki_olympic_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "helsinki-olympic-model",
+        "path": "models/helsinki-olympic-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

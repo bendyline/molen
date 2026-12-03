@@ -1,0 +1,444 @@
+{
+  "id": "independence_hall_philadelphia",
+  "planId": "independence_hall_philadelphia",
+  "title": "Independence Hall",
+  "assetId": "molen.worldgen.structure.independence_hall_philadelphia",
+  "category": "civic-building",
+  "mapFeatureId": "way/25271595",
+  "wikidataId": "Q390028",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.1500228792,
+    "latitude": 39.9489026486
+  },
+  "visualBrief": "The Georgian Pennsylvania State House on Chestnut Street, with its nine-bay brick front, roof balustrade and 51.38 m bell tower. Two open arcades and the low state-house wings complete the mapped outline.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr4/independence_hall_philadelphia/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/78/",
+    "https://www.nps.gov/inde/learn/historyculture/places-independencehall-architecture.htm",
+    "https://www.nps.gov/places/steeple-of-independence-hall.htm",
+    "https://www.openstreetmap.org/way/25271595"
+  ],
+  "geographicProposal": {
+    "id": "independence-hall-philadelphia",
+    "title": "Independence Hall",
+    "asset": "molen.worldgen.structure.independence_hall_philadelphia",
+    "anchor": [
+      -75.1500228792,
+      39.9489026486
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 10.05,
+    "bounds": [
+      -75.1505326357819,
+      39.94874033499435,
+      -75.14950636419685,
+      39.94904706538072
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q390028",
+      "names": [
+        "Independence Hall",
+        "Pennsylvania State House"
+      ],
+      "maxDistance": 38
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          16.67355,
+          -3.22286
+        ],
+        [
+          27.16177,
+          -1.61985
+        ],
+        [
+          27.45193,
+          -3.28965
+        ],
+        [
+          42.07911,
+          -0.77383
+        ],
+        [
+          40.5174,
+          8.29871
+        ],
+        [
+          38.42658,
+          7.87569
+        ],
+        [
+          25.89022,
+          5.77176
+        ],
+        [
+          26.45346,
+          2.5101
+        ],
+        [
+          15.99937,
+          0.91823
+        ],
+        [
+          15.26545,
+          5.37101
+        ],
+        [
+          14.53153,
+          9.82378
+        ],
+        [
+          3.48861,
+          8.00928
+        ],
+        [
+          2.06344,
+          16.0688
+        ],
+        [
+          -3.09106,
+          15.30069
+        ],
+        [
+          -8.48452,
+          14.49919
+        ],
+        [
+          -7.17882,
+          6.32835
+        ],
+        [
+          -16.89045,
+          4.73649
+        ],
+        [
+          -16.13093,
+          0.11673
+        ],
+        [
+          -15.44822,
+          -4.04662
+        ],
+        [
+          -25.69749,
+          -5.78321
+        ],
+        [
+          -26.38874,
+          -1.85363
+        ],
+        [
+          -41.50235,
+          -4.44737
+        ],
+        [
+          -39.8553,
+          -14.07652
+        ],
+        [
+          -24.71608,
+          -11.48277
+        ],
+        [
+          -25.07451,
+          -9.45675
+        ],
+        [
+          -14.84231,
+          -7.7313
+        ],
+        [
+          -14.50095,
+          -9.80184
+        ],
+        [
+          16.90397,
+          -4.63661
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The OSM parent polygon includes the two wings, two arcades, and the south tower. Their synthetic footprints are replaced together. Congress Hall and Old City Hall remain separate."
+    },
+    "source": "https://www.openstreetmap.org/way/25271595",
+    "note": "Orthographic hall footprint follows OSM way 25271595. Bounding geometry includes its joined wings and the tower projecting into Independence Square, while Congress Hall and Old City Hall retain their separate mapped outlines.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:69b5625ffcc22099dd801d860ec644b5347ee188d7b186bf5be7f9c6b6a5f049"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.91
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.89
+      },
+      "painted": {
+        "slot": "trim",
+        "graph": "wood_painted_lap",
+        "roughness": 0.81
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.24
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.73
+      }
+    },
+    "errorMeters": 2.5,
+    "module": "content/worldgen/source/places/dr/dr4/independence_hall_philadelphia/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.89
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.81
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.89
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.81
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.89
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.81
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        18,
+        1
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southwest-overview",
+      "position": [
+        -51,
+        30,
+        79
+      ],
+      "lookAt": [
+        0,
+        16,
+        2
+      ],
+      "fov": 50
+    },
+    {
+      "name": "chestnut-street",
+      "position": [
+        18,
+        7,
+        -75
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "tower-and-arcade",
+      "position": [
+        -23,
+        13,
+        37
+      ],
+      "lookAt": [
+        1,
+        12,
+        6
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The exterior uses mapped plan dimensions and the NPS steeple height. Fine carpentry profiles, window muntins and clock markings are simplified at the medium-fi scale.",
+    "Congress Hall and Old City Hall use independent mapped footprints. The model includes the two state-house wings and connecting arcades joined to Independence Hall in the mapped parent polygon.",
+    "Terrarium is an approximate terrain reference. Production-world terrain may differ from the local rendered test."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -41.849510192871094,
+      -0.7599999904632568,
+      -14.37543773651123
+    ],
+    "max": [
+      42.397499084472656,
+      51.39054870605469,
+      16.71468162536621
+    ]
+  },
+  "size": [
+    84.24700927734375,
+    52.150548696517944,
+    31.09011936187744
+  ],
+  "mesh": {
+    "triangles": 17526,
+    "vertices": 34782,
+    "materials": 6,
+    "bytes": 1466200,
+    "sha256": "sha256:61830c90a4a2315b1a7b4ce03889fc54a474b520bbc099e7c21aacce5e6b5df3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

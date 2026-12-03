@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mohenjo_daro_stupa_and_citadel",
+  "kind": "static-structure",
+  "title": "Stupa and Citadel, Mohenjo-daro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mohenjo_daro_stupa_and_citadel",
+        "output": "assets/places/ts/tsb/mohenjo_daro_stupa_and_citadel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dcb77edf5e99a6a222b38f0242d29d3ca54ba4328f3b193e389e03cfbc4326b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mohenjo_daro_stupa_and_citadel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mohenjo-daro-stupa-and-citadel-brick-remains",
+        "path": "models/mohenjo-daro-stupa-and-citadel-brick-remains.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "id": "kizhi_transfiguration_church",
+  "planId": "kizhi_transfiguration_church",
+  "title": "Church of the Transfiguration at Kizhi",
+  "assetId": "molen.worldgen.structure.kizhi_transfiguration_church",
+  "category": "church",
+  "mapFeatureId": "way/79717101",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.22346425,
+    "latitude": 62.067755899999995
+  },
+  "visualBrief": "The restored 37 m timber church on Kizhi Island, with 22 aspen-shingled cupolas, curved bochka gables, three stepped octagons, projecting log corners and a double stair at the west porch.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ug/ug1/kizhi_transfiguration_church/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/544/",
+    "https://site.kizhi.karelia.ru/info/en/about/the-museum-on-kizhi-island/",
+    "https://commons.wikimedia.org/wiki/File:Церковь_Преображения_Господня._Кижи_Погост_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:DSC06609_2021_Кижи,_Церковь_Преображения_Господня.jpg",
+    "https://www.openstreetmap.org/way/79717101"
+  ],
+  "geographicProposal": {
+    "id": "kizhi-transfiguration-church",
+    "title": "Church of the Transfiguration at Kizhi",
+    "asset": "molen.worldgen.structure.kizhi_transfiguration_church",
+    "anchor": [
+      35.22346425,
+      62.067755899999995
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 54.52,
+    "bounds": [
+      35.22318234413097,
+      62.067616663422754,
+      35.22374999132303,
+      62.067894238276736
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Church of the Transfiguration at Kizhi",
+        "The Church of the Transfiguration of Our Saviour",
+        "Transfiguration Church of Kizhi",
+        "Церковь Спаса Преображения"
+      ],
+      "maxDistance": 30
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          12.053,
+          5.288
+        ],
+        [
+          8.627,
+          5.288
+        ],
+        [
+          8.627,
+          8.382
+        ],
+        [
+          5.666,
+          8.382
+        ],
+        [
+          5.666,
+          12.946
+        ],
+        [
+          -3.356,
+          12.946
+        ],
+        [
+          -3.356,
+          8.483
+        ],
+        [
+          -12.319,
+          8.483
+        ],
+        [
+          -12.324,
+          -8.594
+        ],
+        [
+          -4.56,
+          -8.605
+        ],
+        [
+          -4.56,
+          -12.946
+        ],
+        [
+          5.973,
+          -12.946
+        ],
+        [
+          5.973,
+          -8.438
+        ],
+        [
+          8.737,
+          -8.438
+        ],
+        [
+          8.742,
+          -4.965
+        ],
+        [
+          12.324,
+          -4.965
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The exact independently mapped Transfiguration Church footprint in OSM way 79717101, including the west porch steps."
+    },
+    "source": "https://www.openstreetmap.org/way/79717101",
+    "note": "The cross-shaped model follows the named Transfiguration Church outline. The five-sided altar apse faces east and the porch with flanking stairs faces west. The neighboring churches and bell tower remain separate mapped features.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a6ae0acb9e724de8ecabcc55aaba4601762baf9ff4b5217440339a9e4ab961ff"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "logs": {
+        "slot": "wall",
+        "graph": "wood_log",
+        "roughness": 0.93
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "shingle": {
+        "slot": "roof",
+        "graph": "shingle_cedar",
+        "roughness": 0.89
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68
+      }
+    },
+    "errorMeters": 1.4,
+    "module": "content/worldgen/source/places/ug/ug1/kizhi_transfiguration_church/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "logs": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.55
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "logs": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "logs": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 54.52,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        15.7,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southwest-overview",
+      "position": [
+        -42,
+        25,
+        43
+      ],
+      "lookAt": [
+        0,
+        16.2,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "east-cupola-terraces",
+      "position": [
+        39,
+        23,
+        -26
+      ],
+      "lookAt": [
+        1.1,
+        17,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "west-double-stair",
+      "position": [
+        -22,
+        4.9,
+        15.6
+      ],
+      "lookAt": [
+        -9,
+        5.2,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "aspen-crown-and-log-ends",
+      "position": [
+        18,
+        28,
+        22
+      ],
+      "lookAt": [
+        1,
+        23,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "Exterior only. Individual shingle and timber lengths, dome heights by tier, glazing and carpentry are designed at map and photograph scale. The bell tower and Intercession Church have their own placements.",
+    "The fold of the approach grade is estimated from Terrarium. The visual fixture includes sampled local relief and uses a flat plane when checking geographic mounting."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.460000038146973,
+      -2.180000066757202,
+      -13.170000076293945
+    ],
+    "max": [
+      12.44597339630127,
+      37,
+      13.069999694824219
+    ]
+  },
+  "size": [
+    24.905973434448242,
+    39.1800000667572,
+    26.239999771118164
+  ],
+  "mesh": {
+    "triangles": 33121,
+    "vertices": 66951,
+    "materials": 5,
+    "bytes": 2811068,
+    "sha256": "sha256:ddb8c56cd960e4c7e0c4b8415cc1c35ad27ce7252ecd91402e5879f6c1e01ff1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_log",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

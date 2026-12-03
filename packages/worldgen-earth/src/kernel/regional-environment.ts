@@ -111,14 +111,16 @@ export function createRegionalEnvironment(
     }
     return selected;
   };
-  const scatterUsesRegions = library.profiles.some(
-    (profile) => profile.scatter !== undefined && profile.match.regions !== undefined,
+  const scatterRegions = new Set(
+    library.profiles.flatMap((profile) =>
+      profile.scatter === undefined ? [] : (profile.match.regions ?? []),
+    ),
   );
   const shoreUsesRegions = library.profiles.some(
     (profile) => profile.shore !== undefined && profile.match.regions !== undefined,
   );
   const at = (x: number, z: number) => selectAt(x, z, true);
-  const scatterAt = (x: number, z: number) => selectAt(x, z, scatterUsesRegions).scatter;
+  const scatterAt = (x: number, z: number) => selectAt(x, z, scatterRegions.size > 0).scatter;
   const shoreAt = (x: number, z: number) => selectAt(x, z, shoreUsesRegions).shore;
   const agricultureUsesRegions = library.profiles.some(
     (profile) => profile.agriculture !== undefined && profile.match.regions !== undefined,
@@ -168,6 +170,9 @@ export function createRegionalEnvironment(
       const documents = new Map<string, ScatterDoc>();
       const shores = new Set<string>();
       const architecturalRegions = [undefined, ...(regions?.intersecting(bounds) ?? [])];
+      const usesRegions = architecturalRegions.some(
+        (region) => region !== undefined && scatterRegions.has(region.id),
+      );
       for (const ecoregion of ecology?.intersecting(bounds) ?? [undefined]) {
         for (const region of architecturalRegions) {
           const selection = library.select({
@@ -224,7 +229,7 @@ export function createRegionalEnvironment(
           const source = owner.get(rule.id);
           return shores.has(source ?? '')
             ? shoreAt(bounds[0] + x, bounds[1] + z)?.id === source
-            : scatterAt(bounds[0] + x, bounds[1] + z)?.id === source;
+            : selectAt(bounds[0] + x, bounds[1] + z, usesRegions).scatter?.id === source;
         },
         modelAt: (model, x, z) => modelAt(model, bounds[0] + x, bounds[1] + z),
         // Mountain forest gives out with height: no trees on the glaciers and summits.

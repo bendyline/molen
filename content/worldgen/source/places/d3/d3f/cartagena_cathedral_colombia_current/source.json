@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cartagena_cathedral_colombia_current",
+  "kind": "static-structure",
+  "title": "Cathedral of Saint Catherine of Alexandria, Cartagena",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cartagena_cathedral_colombia_current",
+        "output": "assets/places/d3/d3f/cartagena_cathedral_colombia_current/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:096b6878435555a6764f03cda14dd511cebc26e1e44ee4ab068a78f2ec11d4f3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cartagena_cathedral_colombia_current",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cathedral-current",
+        "path": "models/cathedral-current.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/cathedral-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "street-preview.webp"
+    ]
+  }
+}

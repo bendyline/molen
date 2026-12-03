@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.frida_kahlo_museum",
+  "kind": "static-structure",
+  "title": "Frida Kahlo Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.frida_kahlo_museum",
+        "output": "assets/places/9g/9g3/frida_kahlo_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aed669c984be1be7df22431c6e0dd6c52396ebc483d689e6f53d48290fde05a4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "frida_kahlo_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "casa-azul-model",
+        "path": "models/casa-azul-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

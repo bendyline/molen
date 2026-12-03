@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ca_d_oro",
+  "kind": "static-structure",
+  "title": "Ca' d'Oro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ca_d_oro",
+        "output": "assets/places/u2/u20/ca_d_oro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d35cafc6e8731f65cb3c7b7613d32435022ba39c399be8376b24d200daa59f8f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ca_d_oro",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ca-doro-model",
+        "path": "models/ca-doro-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

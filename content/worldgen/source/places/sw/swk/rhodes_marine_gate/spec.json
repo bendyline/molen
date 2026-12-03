@@ -1,0 +1,455 @@
+{
+  "id": "rhodes_marine_gate",
+  "planId": "rhodes_marine_gate",
+  "title": "Rhodes Marine Gate",
+  "assetId": "molen.worldgen.structure.rhodes_marine_gate",
+  "category": "fortification",
+  "mapFeatureId": "way/157524050",
+  "wikidataId": "Q134544759",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.22823017835617,
+    "latitude": 36.4440405606757
+  },
+  "visualBrief": "At Rhodes Marine Gate, two towering pale limestone drums frame the passage from the harbor to the medieval city. A projecting corbeled walk, battered footing, seaward crenellations and carved panel distinguish the standing gateway. The tunnel follows the mapped pedestrian route.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/swk/rhodes_marine_gate/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/493/",
+    "https://www.rhodes.gr/wp-content/uploads/2022/06/MAP_RODOS_ENG_2021-LR-mark.pdf",
+    "https://commons.wikimedia.org/wiki/Category:Marine_Gate_(Rhodes)",
+    "https://www.openstreetmap.org/way/157524050"
+  ],
+  "geographicProposal": {
+    "id": "rhodes-marine-gate",
+    "title": "Rhodes Marine Gate",
+    "asset": "molen.worldgen.structure.rhodes_marine_gate",
+    "anchor": [
+      28.22823017835617,
+      36.4440405606757
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 8.335,
+    "bounds": [
+      28.228102665999753,
+      36.443918834548136,
+      28.22837223400025,
+      36.44416196559226
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q134544759",
+      "names": [
+        "Rhodes Marine Gate",
+        "Θαλασσινή Πύλη",
+        "Thalassini (Marine) Gate",
+        "Marine-Tor",
+        "Marine Gate",
+        "Porta Marina",
+        "Sea Gate Rhodes"
+      ],
+      "maxDistance": 16
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          0.3601364539936185,
+          -11.514820583630353
+        ],
+        [
+          2.4645512248389423,
+          -11.269917380064726
+        ],
+        [
+          4.327182170469314,
+          -9.61125496448949
+        ],
+        [
+          4.63165069045499,
+          -7.429390790872276
+        ],
+        [
+          4.264497475232929,
+          -5.759597156196833
+        ],
+        [
+          1.1660825368016958,
+          -3.5888659097254276
+        ],
+        [
+          2.294407051987946,
+          -1.3402115544304252
+        ],
+        [
+          3.279452263377607,
+          0.6301435143686831
+        ],
+        [
+          5.858479727059603,
+          -0.5832389323040843
+        ],
+        [
+          8.89420996978879,
+          0.28505310975015163
+        ],
+        [
+          10.39864265685901,
+          2.0327688832767308
+        ],
+        [
+          10.721021090168506,
+          5.171977214515209
+        ],
+        [
+          7.810660237446427,
+          7.966094305273145
+        ],
+        [
+          5.4107319032773376,
+          10.237009525764734
+        ],
+        [
+          2.1600827048532665,
+          11.494918188080192
+        ],
+        [
+          -1.1980259721167386,
+          11.550577860325575
+        ],
+        [
+          -3.5173596972599626,
+          9.813995950389653
+        ],
+        [
+          -4.797918472439051,
+          7.35383765026927
+        ],
+        [
+          -3.624819174874574,
+          5.383484116755426
+        ],
+        [
+          -0.8935574511997402,
+          3.0235120598226786
+        ],
+        [
+          -1.798008054960519,
+          1.620886851567775
+        ],
+        [
+          -3.4188551758415997,
+          -0.8615376814268529
+        ],
+        [
+          -5.890423161443323,
+          -0.11569705000147223
+        ],
+        [
+          -7.806783846113831,
+          -0.6166347805410624
+        ],
+        [
+          -9.239576880820096,
+          -1.7298298408277333
+        ],
+        [
+          -9.418676010798663,
+          -3.956220390740782
+        ],
+        [
+          -8.988838099874556,
+          -6.249403254128993
+        ],
+        [
+          -6.4456304628401995,
+          -8.175232053734362
+        ],
+        [
+          -5.2277563833631575,
+          -8.843149656895548
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Suppress the exact separately mapped gate building. Other ranges of the medieval curtain wall remain independent."
+    },
+    "source": "https://www.openstreetmap.org/way/157524050",
+    "note": "The native footway remains open across the gate. Both attached wall ranges, harbor side and Hippokratous Square remain host context.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a368ad8be38e7877dfb5a0219edaf42f89fea12c108bd3ac9c3833470563d981"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.98
+      },
+      "footing": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "relief": {
+        "slot": "trim",
+        "graph": "stone_travertine",
+        "roughness": 0.94
+      },
+      "recess": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.38,
+    "module": "content/worldgen/source/places/sw/swk/rhodes_marine_gate/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "relief": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "relief": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.065
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "relief": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.023
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 8.335,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.5334139582099663,
+        9.4,
+        0.18833361141011565
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "seaward-twin-towers-and-relief",
+      "position": [
+        35.616544452478806,
+        6.1,
+        -15.920482444467615
+      ],
+      "lookAt": [
+        0.06470256502497199,
+        8.4,
+        0.13532766930376533
+      ],
+      "fov": 43
+    },
+    {
+      "name": "city-corbels-and-open-vault",
+      "position": [
+        -25.329177781780295,
+        5.5,
+        23.52706426435239
+      ],
+      "lookAt": [
+        0.15097265172493463,
+        9.2,
+        0.31576456170878575
+      ],
+      "fov": 48
+    },
+    {
+      "name": "pointed-carved-panel-and-round-portal",
+      "position": [
+        11.489032632561138,
+        3.05,
+        -4.717216251980112
+      ],
+      "lookAt": [
+        2.1695562131952433,
+        6.4,
+        -1.0262191957793008
+      ],
+      "fov": 50
+    },
+    {
+      "name": "inside-clear-pedestrian-route",
+      "position": [
+        -0.6589393320144527,
+        1.51,
+        0.9169230920444457
+      ],
+      "lookAt": [
+        4.112865712337115,
+        1.38,
+        -2.664739317884907
+      ],
+      "fov": 67
+    },
+    {
+      "name": "crown-and-connecting-parapet",
+      "position": [
+        26.357798262074926,
+        25,
+        1.8073380358306252
+      ],
+      "lookAt": [
+        0.31612970654123634,
+        10.65,
+        0.08162112865031816
+      ],
+      "fov": 43
+    }
+  ],
+  "limitations": [
+    "Extant gateway exterior and public passage. Individual blocks, historic sculpture, arrow slots, floor details and crown heights are medium-fi photographic estimates.",
+    "Historical walls outside the separate gate polygon and the independently mapped harbor and civic square remain separate. The existing approaches use host geometry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.953742027282715,
+      -0.9100000262260437,
+      -11.939791679382324
+    ],
+    "max": [
+      11.292450904846191,
+      18.420000076293945,
+      11.998931884765625
+    ]
+  },
+  "size": [
+    21.246192932128906,
+    19.33000010251999,
+    23.93872356414795
+  ],
+  "mesh": {
+    "triangles": 8934,
+    "vertices": 17934,
+    "materials": 5,
+    "bytes": 756156,
+    "sha256": "sha256:1cccb205421316dc6e33be729c5b4b2e8f530851251fc5d602c72f17a433c5bd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hakgujae_student_dormitory_sosuseowon",
+  "kind": "static-structure",
+  "title": "Hakgujae Student Dormitory, Sosuseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hakgujae_student_dormitory_sosuseowon",
+        "output": "assets/places/wy/wye/hakgujae_student_dormitory_sosuseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6fa6050b5f282d318d0b14b4265757deeb15679a3b560e2c97b7694c984753d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hakgujae_student_dormitory_sosuseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

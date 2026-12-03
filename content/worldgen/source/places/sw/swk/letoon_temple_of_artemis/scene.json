@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Temple of Artemis at Letoon",
+  "seed": "letoon_temple_of_artemis",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-5.287230871152298, 10, -22.001027015008503],
+    "lookAt": [0.057556260014546334, 0.44, -0.6683466742141669],
+    "fov": 47
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.letoon_temple_of_artemis",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#888888", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.1577635135470832, 0.8, -0.5656948592600779],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-portable.terrain.json",
+    "heightmap": "terrain-portable.height.png"
+  }
+}

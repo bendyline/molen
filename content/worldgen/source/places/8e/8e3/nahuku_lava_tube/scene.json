@@ -1,0 +1,44 @@
+{
+  "format": "molen/scene@3",
+  "name": "Nāhuku Lava Tube",
+  "seed": "nahuku_lava_tube",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-51, 2.3, 50.7],
+    "lookAt": [-40.68, 1.08, 44.88],
+    "fov": 55
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.nahuku_lava_tube",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.55 },
+          "sun": {
+            "direction": [-0.55, 0.63, -0.53],
+            "color": "#fff1d3",
+            "intensity": 1.75,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ]
+}

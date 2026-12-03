@@ -1,0 +1,96 @@
+{
+  "status": "reviewed-medium-fi-exterior",
+  "model": "auschwitz_i_block_11_memorial_courtyard",
+  "sourceHash": "sha256:75f6214ee2dae28756604b3a72d2caa22af65db11ea2acf8b8c8c217a736abcc",
+  "runtimeHash": "sha256:f7b6d26dd004a5dbf97a2f5e4f194b399159037970b7ceba115b5f51340baed0",
+  "levels": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:b95e76ce8690564afebd1b877226433f09a37a123df91311b9fb40ad614a9368",
+      "bytes": 33372,
+      "gzipBytes": 8163,
+      "triangles": 478,
+      "cpuBytes": 28356,
+      "gpuBytes": 28356,
+      "errorMeters": 0.2,
+      "drawCalls": 4
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:840ba8f4c5e4000c4add49e7d75663b9cde54f242f53116ede2e00c944f1842f",
+      "bytes": 64768,
+      "gzipBytes": 14755,
+      "triangles": 976,
+      "cpuBytes": 58560,
+      "gpuBytes": 58560,
+      "errorMeters": 0.1,
+      "drawCalls": 5
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:c1ae0fd46e244adb411423704a3ba2b9707e2b135db647f7db304f76456c95f1",
+      "bytes": 124176,
+      "gzipBytes": 29405,
+      "triangles": 2042,
+      "cpuBytes": 117948,
+      "gpuBytes": 117948,
+      "errorMeters": 0.04,
+      "drawCalls": 5
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:8eb00341359f75c342df03cc446f7026fa513aef2fea00c3e9b3021308c28519",
+      "bytes": 220276,
+      "gzipBytes": 56475,
+      "triangles": 3994,
+      "cpuBytes": 214044,
+      "gpuBytes": 214044,
+      "errorMeters": 0.02,
+      "drawCalls": 5
+    }
+  ],
+  "scope": "Preserved Auschwitz I Block 11 memorial courtyard: the two brick end closures, open northwest iron gate, dark reconstructed memorial panel on the southeast wall and low fine-gravel finish between the separately represented Blocks 10 and 11.",
+  "geographicReview": {
+    "status": "passed",
+    "placement": "content/earth/source/placements/u2/u2v/auschwitz-i-block-11-memorial-courtyard.json",
+    "placementHash": "sha256:0c7dacfb9c0fd8fd1bed6272356a8825f11020e35aa5d6ce9b8f076156ce3c1a",
+    "compiledPlacementHash": "sha256:cbb322e976bead92e0cd902bed94d9ea2166555ce41aa11f501a3bb76718fb15",
+    "notes": "Exact stock PMTiles court polygon 35184402034406 and memorial point 17592515873386 locate the 12.05 m southeast closure between independent Block 10 and Block 11 footprints. The existing canonical Block 11 is loaded as a companion; adding or failing the courtyard leaves all 22 remaining procedural buildings unchanged and never retires an additional shell. Native road geometry stays byte-identical; 167 nearby route probes and twelve gate rays per LOD remain clear. Fifteen surface probes verify the gravel finish at bare DEM +0.395 m: about 15 mm above the existing semantic area at +0.38 m and below the unchanged pedestrian path at approximately +0.428 m. This is an explicit renderer-surface offset, not a terrain-height claim. Stock terrain and water are unchanged; no road, ground, water or building cutout is installed. Model geometries dispose on unload while ground remains. The source gravel is trimmed behind the entry wall; the untouched native paved-area edge still produces a thin pale line outside the wall base. Stock Block 10 still has a generic procedural exterior; this courtyard asset does not claim to correct that independent building."
+  },
+  "daylight": {
+    "observationFile": "reference-observations.json",
+    "notes": "Compared the two unmodified Paweł Sawicki / Auschwitz-Birkenau State Museum daylight photographs with twelve native views and three portable views. Warm subdued rose-brown brick (#a59690) remains distinct from the cooler charcoal-gray memorial panel (#697375), dark gray-green iron (#4e5550), light neutral gray-beige gravel (#aaa69c) and restrained coping (#92918a). The panel keeps its broad dark joints and muted variation without becoming black or glossy. Gravel uses the same shared graph at a declared 0.25 m repeat, correcting initially oversized grains to approximately 10 mm. The hierarchy holds in the morning/afternoon native rigs and in district/skyline LODs; the portable fallback retains the tints without shared graph microtexture. Weathering is intentionally simplified for medium-fi, and transient flowers/flags are not reconstructed.",
+    "inspectedFrames": [
+      "shots/review/stock.png",
+      "shots/review/context.png",
+      "shots/review/map.png",
+      "shots/review/front.png",
+      "shots/review/court.png",
+      "shots/review/reverse.png",
+      "shots/review/steps.png",
+      "shots/review/skyline.png",
+      "shots/review/district.png",
+      "shots/review/street.png",
+      "shots/review/closeup.png",
+      "shots/review/afternoon.png",
+      "shots/review/portable-front.png",
+      "shots/review/portable-oblique.png",
+      "shots/review/portable-reverse.png"
+    ]
+  },
+  "preview": {
+    "path": "preview.png",
+    "hash": "sha256:58ea8b34f24f0559eb17a555f2bcb4e36215c48bc0468f122d229015076c2f17",
+    "origin": "sha256:3f2368554100c8d5b29ee56615fdb1a11cbb2617be73e2ddaccccdddaf37c2f2",
+    "resizedWidth": 1024
+  },
+  "limits": [
+    "Court position, 12.05 m southeast closure, both adjacent footprints and the memorial point come from the exact cached map. Wall and panel heights, gate details and masonry course sizes are medium-fi photograph estimates.",
+    "The 0.395 m gravel-finish offset follows the existing semantic paved-area renderer at DEM +0.38 m, below its unchanged path at approximately DEM +0.428 m. It is not claimed as bare-earth elevation; no terrain or road data is changed.",
+    "The model includes the two closure walls, open gate, reconstructed memorial panel and gravel finish. Both adjacent blocks remain independent. Floral tributes, temporary flags, historical punishment equipment and interiors are outside this preserved memorial exterior."
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "id": "ramiers_southwest_redoubt",
+  "planId": "ramiers_southwest_redoubt",
+  "title": "Ramiers Southwest Redoubt",
+  "assetId": "molen.worldgen.structure.ramiers_southwest_redoubt",
+  "category": "historic-fortification",
+  "mapFeatureId": "way/337807678",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -72.24482063084795,
+    "latitude": 19.563345985127583
+  },
+  "visualBrief": "The independently mapped southwest ruin in the lower Ramiers pair, with a wide grassed court, surviving west and north masonry ranges and a shallow perimeter trench following the grassy ridge.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d7/d7k/ramiers_southwest_redoubt/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/180/",
+    "https://whc.unesco.org/document/167679",
+    "https://www.openstreetmap.org/way/337807678"
+  ],
+  "geographicProposal": {
+    "id": "ramiers-southwest-redoubt",
+    "title": "Ramiers Southwest Redoubt",
+    "asset": "molen.worldgen.structure.ramiers_southwest_redoubt",
+    "anchor": [
+      -72.24482063084795,
+      19.563345985127583
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 857.0366570120065,
+    "bounds": [
+      -72.24496126700863,
+      19.563212034151444,
+      -72.24467993299136,
+      19.56347996593192
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Ramiers Southwest Redoubt",
+        "Fort des Ramiers",
+        "Fort"
+      ],
+      "maxDistance": 12
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -12.751780246963676,
+          9.582950009791684
+        ],
+        [
+          -9.363729124892599,
+          -12.914721168193376
+        ],
+        [
+          12.758251730281799,
+          -9.575134351756942
+        ],
+        [
+          9.35971128498376,
+          12.911400698300122
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the southwest quadrilateral way 337807678 and PMTiles building row 35184709896510. Preserve the separate southeast model, both northern redoubts, the nearby ruin and the marked ridge route."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -9.16164515291274,
+          -12.467247414409906
+        ],
+        [
+          11.385542307756817,
+          -9.365395152276253
+        ],
+        [
+          8.116506478077943,
+          12.289244183078093
+        ],
+        [
+          -12.430680982591614,
+          9.18739192094444
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "The grassed open court and its sunken margins use an inset native-grade replacement. Its eastern edge is pulled back to leave extra clearance to the nearby trail."
+    },
+    "source": "https://www.openstreetmap.org/way/337807678",
+    "note": "Open ruin and stone trench retaining ring follow the native slope. The cut is restricted inside the surveyed perimeter and restores the stock ground when the replacement unloads.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6c3fc63174144d8c55d284e937528bf2e0bec26f8ed08716e6b23659c3db40af"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "coarse": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "masonry": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "gravel": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.98,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.68,
+    "module": "content/worldgen/source/places/d7/d7k/ramiers_southwest_redoubt/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "coarse": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "masonry": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "gravel": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "coarse": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "masonry": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "gravel": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.132
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "coarse": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "masonry": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "gravel": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.051
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 857.0366570120065,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.007463552122554506,
+        -0.36,
+        0.049439815834142344
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "roofless-southwest-redoubt-and-open-court",
+      "position": [
+        -18.265178726617773,
+        17,
+        20.503249646939125
+      ],
+      "lookAt": [
+        0,
+        -0.7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west-wall-and-broken-north-returns",
+      "position": [
+        -16.99587750756101,
+        5.4,
+        -14.701705606764873
+      ],
+      "lookAt": [
+        -2.5185758226952704,
+        -0.8,
+        -3.4142020774018107
+      ],
+      "fov": 55
+    },
+    {
+      "name": "low-east-shoulder-and-grassed-court",
+      "position": [
+        17.369552471911234,
+        8.2,
+        -14.570471746842045
+      ],
+      "lookAt": [
+        2.156717884307002,
+        -0.56,
+        -0.8880134951172358
+      ],
+      "fov": 55
+    },
+    {
+      "name": "low-rubble-and-weathered-stone",
+      "position": [
+        -6.874889714147274,
+        1.5,
+        -3.3639101382635053
+      ],
+      "lookAt": [
+        -7.104306904226888,
+        -1.8,
+        -6.533668449696094
+      ],
+      "fov": 61
+    },
+    {
+      "name": "intact-northwest-return",
+      "position": [
+        -11.33168801223139,
+        11.2,
+        -17.386283294409168
+      ],
+      "lookAt": [
+        -3.208830054475937,
+        -0.5,
+        -5.541065753218595
+      ],
+      "fov": 52
+    },
+    {
+      "name": "survey-ring-and-open-south-half",
+      "position": [
+        1.4849981932770964,
+        22.6,
+        3.5615699299555748
+      ],
+      "lookAt": [
+        0,
+        -0.2,
+        0
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "Models the present surviving southwest redoubt of the lower Ramiers pair, inside its distinct surveyed nominal quadrilateral. Other redoubts, the nearby ruined residence, the path and the surrounding ridge remain independent.",
+    "The aerial supports the retaining ring, grassed court, near-continuous western masonry and shorter northern returns. Wall heights and angles of deterioration, scattered surviving masonry, trench depth and access details are modeled approximately from visible ruins.",
+    "The ordinary DEM changes by about 6.83 metres across the survey ring. The open grassed interior and lower perimeter strip follow the native grade inside a reversible inset opening. The path beside the northeast corner remains native.",
+    "Only surviving exterior masonry and the open excavation are in scope. Machinery, weapons, hypothetical rooms below ground, and the unreconciled northern offsets remain outside this asset."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.450456619262695,
+      -5.427454948425293,
+      -12.48702335357666
+    ],
+    "max": [
+      11.405318260192871,
+      2.7530839443206787,
+      12.309020042419434
+    ]
+  },
+  "size": [
+    23.855774879455566,
+    8.180538892745972,
+    24.796043395996094
+  ],
+  "mesh": {
+    "triangles": 6326,
+    "vertices": 13496,
+    "materials": 5,
+    "bytes": 565184,
+    "sha256": "sha256:d12fdda35b8a31c0801f92f4adbe72a8e12aaae9d9c76bf0dc5fcb6caf5a7a5c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

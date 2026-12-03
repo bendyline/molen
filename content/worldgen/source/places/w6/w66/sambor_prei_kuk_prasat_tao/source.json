@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sambor_prei_kuk_prasat_tao",
+  "kind": "static-structure",
+  "title": "Prasat Tao Lion Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sambor_prei_kuk_prasat_tao",
+        "output": "assets/places/w6/w66/sambor_prei_kuk_prasat_tao/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:25fc33a0636af3fb38b2d1ed508710f221a241d518d16a9c09ed5ed8a890466a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sambor_prei_kuk_prasat_tao",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

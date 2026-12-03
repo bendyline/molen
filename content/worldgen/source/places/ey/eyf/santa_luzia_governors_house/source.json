@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.santa_luzia_governors_house",
+  "kind": "static-structure",
+  "title": "Governor's House, Fort of Santa Luzia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.santa_luzia_governors_house",
+        "output": "assets/places/ey/eyf/santa_luzia_governors_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04396dbbd209fbd62fd254979a1fb74e131ec44cd8d035ff6b12628949ecae10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "santa_luzia_governors_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "governors-house",
+        "path": "models/governors-house.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

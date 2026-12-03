@@ -1,0 +1,499 @@
+{
+  "id": "ulugh_beg_observatory",
+  "planId": "ulugh_beg_observatory",
+  "title": "Ulugh Beg Observatory",
+  "assetId": "molen.worldgen.structure.ulugh_beg_observatory",
+  "category": "archaeological_site",
+  "mapFeatureId": "way/167457601",
+  "wikidataId": "Q608580",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 67.0055556,
+    "latitude": 39.6747222
+  },
+  "visualBrief": "The excavated meridian instrument under its low curved cover, the restored tiled screen, low circular masonry traces and the nearby rounded museum with a deep pointed portal.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tr/trp/ulugh_beg_observatory/models/ulugh-beg-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.archnet.org/sites/2465",
+    "https://web.astronomicalheritage.net/show-entity?identity=30&idsubentity=1",
+    "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_Museum_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Samarkand_observatory_ulugh_beg.jpg",
+    "https://www.openstreetmap.org/way/167457601"
+  ],
+  "geographicProposal": {
+    "id": "ulugh-beg-observatory",
+    "title": "Ulugh Beg Observatory",
+    "asset": "molen.worldgen.structure.ulugh_beg_observatory",
+    "anchor": [
+      67.0055556,
+      39.6747222
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 707.781999,
+    "bounds": [
+      67.005403657475,
+      39.67457003492751,
+      67.0059849305282,
+      39.67530326439687
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q608580",
+      "names": [
+        "Ulugh Beg Observatory",
+        "Ulug’bek rasadxonasi",
+        "Ulughbek Observatory",
+        "Ulugbek Observatory",
+        "Observatoire d’Oulough Beg"
+      ],
+      "maxDistance": 85
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          6.100454,
+          -19.881687
+        ],
+        [
+          10.744338,
+          -19.948479
+        ],
+        [
+          11.249854,
+          14.87227
+        ],
+        [
+          6.614537,
+          14.939061
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            6.100454,
+            -19.881687
+          ],
+          [
+            10.744338,
+            -19.948479
+          ],
+          [
+            11.249854,
+            14.87227
+          ],
+          [
+            6.614537,
+            14.939061
+          ]
+        ],
+        [
+          [
+            8.328147,
+            -53.656182
+          ],
+          [
+            -0.539787,
+            -49.648653
+          ],
+          [
+            -8.662302,
+            -45.986219
+          ],
+          [
+            -10.03319,
+            -48.936204
+          ],
+          [
+            -11.018516,
+            -53.656182
+          ],
+          [
+            -9.347746,
+            -58.654463
+          ],
+          [
+            -6.400336,
+            -61.604453
+          ],
+          [
+            -2.176285,
+            -62.684261
+          ],
+          [
+            2.441895,
+            -61.704641
+          ],
+          [
+            6.460312,
+            -58.465219
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          6.325402,
+          -19.694361
+        ],
+        [
+          10.524952,
+          -19.755845
+        ],
+        [
+          11.029921,
+          14.734938
+        ],
+        [
+          6.830371,
+          14.796422
+        ]
+      ],
+      "preservePaving": false,
+      "basis": "Expose the below-grade meridian arc inside the mapped shelter."
+    },
+    "source": "https://www.openstreetmap.org/way/167457601",
+    "note": "The mapped instrument shelter and museum establish orientation and scale. The mapped round site path bounds the interpretation of low foundations. A local terrain cutout exposes the modeled excavation under its cover.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1f55c123e703eccd0e0cbb4b10b28fe80eefe3f6ddbe53073f5965a5d1b422cb"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "clay": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.97
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.98
+      },
+      "ceramic": {
+        "slot": "trim",
+        "graph": "tile_ceramic",
+        "roughness": 0.79
+      },
+      "scale": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.85
+      },
+      "cistern": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.86
+      },
+      "timber": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.53
+      }
+    },
+    "errorMeters": 0.9,
+    "module": "content/worldgen/source/places/tr/trp/ulugh_beg_observatory/models/ulugh-beg-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "clay": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.97
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "ceramic": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.79
+          },
+          "scale": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "cistern": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.53
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "clay": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.97
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "ceramic": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.79
+          },
+          "scale": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "cistern": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.53
+          }
+        },
+        "errorMeters": 0.085
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "clay": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.97
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "ceramic": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.79
+          },
+          "scale": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.85
+          },
+          "cistern": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.53
+          }
+        },
+        "errorMeters": 0.028
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2,
+        -23
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "hilltop-ruins-and-museum",
+      "position": [
+        61,
+        46,
+        58
+      ],
+      "lookAt": [
+        0,
+        2,
+        -23
+      ],
+      "fov": 57
+    },
+    {
+      "name": "museum-tile-and-recessed-iwan",
+      "position": [
+        20,
+        5.8,
+        -27
+      ],
+      "lookAt": [
+        -1,
+        8,
+        -50
+      ],
+      "fov": 59
+    },
+    {
+      "name": "instrument-shelter-and-tiled-end",
+      "position": [
+        25,
+        3.5,
+        34
+      ],
+      "lookAt": [
+        9,
+        1.4,
+        6
+      ],
+      "fov": 60
+    },
+    {
+      "name": "remains-of-the-meridian-arc",
+      "position": [
+        8.612396,
+        2.980264,
+        -18.595083
+      ],
+      "lookAt": [
+        8.722396000000002,
+        -3.1597359999999997,
+        -2.215083
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "Photograph-based exterior and trench reconstruction. The extent and profile of the excavation and the low wall are approximate. The model represents the surviving site and modern shelter."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.018515586853027,
+      -7.829736232757568,
+      -62.684261322021484
+    ],
+    "max": [
+      34.7852668762207,
+      13.144695281982422,
+      15.18604850769043
+    ]
+  },
+  "size": [
+    45.80378246307373,
+    20.97443151473999,
+    77.87030982971191
+  ],
+  "mesh": {
+    "triangles": 6487,
+    "vertices": 12999,
+    "materials": 8,
+    "bytes": 550476,
+    "sha256": "sha256:75f9ef4621875f7e054eea94ba8255301f9ea5c9089b341b7e5d0154698d05a4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

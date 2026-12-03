@@ -1,6 +1,6 @@
-/** Generate the 85 planned Molen structure masters that are still catalog studies. The three
+/** Generate the planned Molen structure masters that are still catalog studies. The three
  * reference assets have their own hand-tuned generator in generate-site-structures.mjs, and the
- * placed Seattle landmarks A02–A12 and Toronto's CN Tower B07 have dedicated generators in
+ * named landmarks and bridge spans have dedicated generators in
  * their bundles' models/ folders. This script reads the 100-item design brief, emits one editable
  * source bundle per remaining entry, and never imports runtime assets.
  */
@@ -40,7 +40,52 @@ const dedicatedIds = new Set([
   'A10',
   'A11',
   'A12',
+  'A13',
+  'A14',
+  'A15',
+  'A16',
+  'A17',
+  'A18',
+  'A19',
+  'A20',
+  'B01',
+  'B02',
+  'B03',
+  'B04',
+  'B05',
+  'B06',
   'B07',
+  'B08',
+  'B09',
+  'B10',
+  'B11',
+  'B12',
+  'B13',
+  'B14',
+  'B15',
+  'B16',
+  'B17',
+  'B18',
+  'B19',
+  'B20',
+  'C03',
+  'C04',
+  'C05',
+  'C06',
+  'C07',
+  'C08',
+  'C09',
+  'C10',
+  'C11',
+  'C12',
+  'C13',
+  'C14',
+  'C15',
+  'C16',
+  'C17',
+  'C18',
+  'C19',
+  'C20',
 ]);
 const materials = {
   wall: { name: 'structure-cladding', roughness: 0.67, metallic: 0.16 },
@@ -219,9 +264,10 @@ const entries = [...plan.matchAll(/^\| ([A-E]\d{2}) \| ([^|]+) \| ([^|]+) \|$/gm
 );
 if (entries.length !== 100 || new Set(entries.map((e) => e.planId)).size !== 100)
   throw new Error(`Expected 100 distinct plan entries, found ${entries.length}`);
-const pending = entries.filter((e) => !referenceIds.has(e.planId) && !dedicatedIds.has(e.planId));
-if (pending.length !== 85)
-  throw new Error(`Expected 85 remaining entries, found ${pending.length}`);
+const excluded = new Set([...referenceIds, ...dedicatedIds]);
+const pending = entries.filter((e) => !excluded.has(e.planId));
+if (pending.length !== entries.length - excluded.size)
+  throw new Error('A reference or dedicated structure ID is missing from the plan');
 
 for (const entry of pending) {
   const key = `${entry.planId.toLowerCase()}_${slug(entry.title)}`;

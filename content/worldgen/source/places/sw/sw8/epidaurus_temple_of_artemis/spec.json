@@ -1,0 +1,251 @@
+{
+  "id": "epidaurus_temple_of_artemis",
+  "planId": "epidaurus_temple_of_artemis",
+  "title": "Temple of Artemis at Epidaurus",
+  "assetId": "molen.worldgen.structure.epidaurus_temple_of_artemis",
+  "category": "ruins",
+  "mapFeatureId": "way/150017963",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.07488054037094,
+    "latitude": 37.59834773748861
+  },
+  "visualBrief": "The extant Temple of Artemis with disconnected crepidoma and cella foundations, broad paving, and the worn eastern approach.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_temple_of_artemis/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.openstreetmap.org/way/150017963",
+    "https://commons.wikimedia.org/wiki/File:Epidauros_-_Temple_of_Artemis.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Asclepius_at_Epidaurus_-_Temple_of_Artemis_-_52042701515.jpg"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-temple-of-artemis",
+    "title": "Temple of Artemis at Epidaurus",
+    "asset": "molen.worldgen.structure.epidaurus_temple_of_artemis",
+    "anchor": [
+      23.07488054037094,
+      37.59834773748861
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 326.96559143066406,
+    "bounds": [
+      23.074760624067206,
+      37.598264834279775,
+      23.075001975932793,
+      37.59842876578789
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Temple of Artemis at Epidaurus",
+        "Ναός Αρτέμιδος",
+        "Temple of Artemis",
+        "Tempio di Artemide"
+      ],
+      "maxDistance": 15
+    },
+    "source": "https://www.openstreetmap.org/way/150017963",
+    "note": "The orientation, bounds and independent name use the exact OSM outline and Protomaps ruin POI. The archive carries no Temple of Artemis building shell. Stone beds use the sampled Terrarium grade.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a948c659a0700ae73a7d6d4ecdbdca0993b77bf20378f26ae55d64e64d0c6a3b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "exposed": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.46,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_temple_of_artemis/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.085
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.028
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 326.96559143066406,
+    "scale": 0.5,
+    "focus": {
+      "center": [
+        0,
+        0.39,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "open-cella-and-entrance",
+      "position": [
+        14,
+        10,
+        15
+      ],
+      "lookAt": [
+        0.3,
+        0.35,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "east-sill-and-broken-paving",
+      "position": [
+        9.8,
+        2.8,
+        6
+      ],
+      "lookAt": [
+        0.4,
+        0.13,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "weathered-crepidoma",
+      "position": [
+        -9.1,
+        3.5,
+        -7
+      ],
+      "lookAt": [
+        0.2,
+        0.1,
+        0.3
+      ],
+      "fov": 51
+    },
+    {
+      "name": "footprint-from-above",
+      "position": [
+        0.7,
+        19,
+        4
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "Individual block extents and heights are estimates from ordinary exterior photographs. The nearby mapped altars and Building E retain independent geometry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.575103282928467,
+      -0.5973638296127319,
+      -5.53537654876709
+    ],
+    "max": [
+      7.592094898223877,
+      1.0001775026321411,
+      6.305840492248535
+    ]
+  },
+  "size": [
+    15.167198181152344,
+    1.597541332244873,
+    11.841217041015625
+  ],
+  "mesh": {
+    "triangles": 3564,
+    "vertices": 6480,
+    "materials": 2,
+    "bytes": 278080,
+    "sha256": "sha256:1d2579762c7ea5cedb6e4bcbc8589ae7603d44249f489f1d33bbbd41d2b51ed5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

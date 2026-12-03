@@ -1,0 +1,342 @@
+{
+  "id": "d67_building_hanoi",
+  "planId": "d67_building_hanoi",
+  "title": "D67 Revolutionary House",
+  "assetId": "molen.worldgen.structure.d67_building_hanoi",
+  "category": "museum",
+  "collectionId": "central_sector_of_the_imperial_citadel_of_thang_long_hanoi",
+  "mapFeatureId": "way/185535416",
+  "wikidataId": "Q206219",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.8404623,
+    "latitude": 21.03730576
+  },
+  "visualBrief": "The public D67 building with a low teal parapet, pale walls and recessed colonnaded entrance on a stone plinth.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/w7/w7e/d67_building_hanoi/models/d67-revolutionary-house-and-portico-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://nhandan.vn/anh-di-tich-nha-va-ham-d67-noi-dai-tuong-vo-nguyen-giap-viet-buc-mat-dien-lich-su-post874437.html",
+    "https://www.openstreetmap.org/way/185535416"
+  ],
+  "geographicProposal": {
+    "id": "d67-building-hanoi",
+    "title": "D67 Revolutionary House",
+    "asset": "molen.worldgen.structure.d67_building_hanoi",
+    "anchor": [
+      105.8404623,
+      21.03730576
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 20.908688,
+    "bounds": [
+      105.84028605066662,
+      21.037230533956176,
+      105.84067894933422,
+      21.03741576596401
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q206219",
+      "names": [
+        "D67 Revolutionary House",
+        "Nhà D67",
+        "D67 House"
+      ],
+      "maxDistance": 63
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -15.138186,
+          -10.245849
+        ],
+        [
+          20.509801,
+          -6.861735
+        ],
+        [
+          19.314954,
+          5.806424
+        ],
+        [
+          8.686015,
+          4.793417
+        ],
+        [
+          8.540555,
+          6.374153
+        ],
+        [
+          -5.319665,
+          5.060583
+        ],
+        [
+          -5.143035,
+          3.190416
+        ],
+        [
+          -16.312253,
+          2.132881
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/185535416",
+    "note": "The modeled building footprint aligns with the named house way and its entrance to the long central approach of the citadel.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:dd6bd284993f3b789e1776c6001d841c77db5b2e77d4b45526571bb88687c3e8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plinth": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.86
+      },
+      "column": {
+        "slot": "trim",
+        "graph": "stone_travertine",
+        "roughness": 0.87
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.63
+      }
+    },
+    "errorMeters": 1.75,
+    "module": "content/worldgen/source/places/w7/w7e/d67_building_hanoi/models/d67-revolutionary-house-and-portico-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "column": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.63
+          }
+        },
+        "errorMeters": 0.51
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "column": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.63
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "column": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.63
+          }
+        },
+        "errorMeters": 0.043
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 20.392549000000002,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.0838610000000002,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "approach-and-stone-front",
+      "position": [
+        -24.111471,
+        7.483861,
+        30.398039
+      ],
+      "lookAt": [
+        1.918951,
+        1.383861,
+        -0.434922
+      ],
+      "fov": 57
+    },
+    {
+      "name": "center-stair-and-entry",
+      "position": [
+        6.081823,
+        2.283861,
+        19.201389
+      ],
+      "lookAt": [
+        1.431769,
+        1.383861,
+        4.697011
+      ],
+      "fov": 62
+    },
+    {
+      "name": "low-profile-and-rear-terrace",
+      "position": [
+        -22.822363,
+        12.483861,
+        -36.087716
+      ],
+      "lookAt": [
+        2.013458,
+        1.483861,
+        -1.430446
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The reviewed scope is the exterior and open covered approach. The underground museum chambers are outside this exterior model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.396873474121094,
+      -1.266139030456543,
+      -10.33046817779541
+    ],
+    "max": [
+      20.594425201416016,
+      3.9638609886169434,
+      7.403186798095703
+    ]
+  },
+  "size": [
+    36.99129867553711,
+    5.230000019073486,
+    17.733654975891113
+  ],
+  "mesh": {
+    "triangles": 954,
+    "vertices": 1942,
+    "materials": 5,
+    "bytes": 84732,
+    "sha256": "sha256:317eefa0b24678a7be196af31dc2b5918764d277b181ba40487060d2ddb1f47c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

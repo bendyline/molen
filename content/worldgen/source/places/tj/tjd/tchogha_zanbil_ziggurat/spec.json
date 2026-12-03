@@ -1,0 +1,296 @@
+{
+  "id": "tchogha_zanbil_ziggurat",
+  "planId": "tchogha_zanbil_ziggurat",
+  "title": "Tchogha Zanbil Ziggurat",
+  "assetId": "molen.worldgen.structure.tchogha_zanbil_ziggurat",
+  "category": "archaeological-landmark",
+  "mapFeatureId": "way/876442709",
+  "wikidataId": "Q4523",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 48.521626999999995,
+    "latitude": 32.008991775
+  },
+  "visualBrief": "Surviving fired-brick terraces and stairways frame the eroded adobe core of the Elamite ziggurat above its broad podium.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tj/tjd/tchogha_zanbil_ziggurat/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/113",
+    "https://whc.unesco.org/en/document/116578",
+    "https://commons.wikimedia.org/wiki/File:The_east_side_of_the_ziggurat,_Chogha_Zanbil,_Iran_(47780495562).jpg",
+    "https://commons.wikimedia.org/wiki/File:Tchogha_Zanbil.jpg",
+    "https://www.openstreetmap.org/way/876442709"
+  ],
+  "geographicProposal": {
+    "id": "tchogha-zanbil-ziggurat",
+    "title": "Tchogha Zanbil Ziggurat",
+    "asset": "molen.worldgen.structure.tchogha_zanbil_ziggurat",
+    "anchor": [
+      48.521626999999995,
+      32.008991775
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 82.02,
+    "bounds": [
+      48.520821564635966,
+      32.008308907832806,
+      48.522432435364024,
+      32.00967464216719
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q4523",
+      "names": [
+        "Tchogha Zanbil Ziggurat",
+        "Tchogha Zanbil",
+        "Chogha Zanbil",
+        "Dur Untash",
+        "چغازنبیل"
+      ],
+      "maxDistance": 82
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          74.02909,
+          0.92946
+        ],
+        [
+          -1.63646,
+          74.01684
+        ],
+        [
+          -74.02909,
+          -0.92946
+        ],
+        [
+          1.63646,
+          -74.01684
+        ]
+      ],
+      "minHeight": 0.19,
+      "preservePaving": true,
+      "basis": "Cap the terrain bulge only under the podium. Preserve the mapped approach and all adjacent ruins."
+    },
+    "source": "https://www.openstreetmap.org/way/876442709",
+    "note": "The native ruins square controls center and orientation. The paired archived point identifies the full site. The podium stays inside the enclosing precinct and keeps mapped nearby features independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0cac043b1a9d8c4ec8d383f379bd24a2a57e15cabe21b9dcf2c5bf82e49fac9e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "oldBrick": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.94
+      },
+      "firedBrick": {
+        "slot": "trim",
+        "graph": "brick_stack",
+        "roughness": 0.92
+      },
+      "earth": {
+        "slot": "roof",
+        "graph": "earth_adobe",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 2.55,
+    "module": "content/worldgen/source/places/tj/tjd/tchogha_zanbil_ziggurat/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "oldBrick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94
+          },
+          "firedBrick": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.92
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_adobe",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "oldBrick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94
+          },
+          "firedBrick": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.92
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_adobe",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.39
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "oldBrick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94
+          },
+          "firedBrick": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.92
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_adobe",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.13
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 85.92,
+    "scale": 0.94,
+    "focus": {
+      "center": [
+        0,
+        8,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "ziggurat-and-terraces",
+      "position": [
+        138,
+        83,
+        131
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "southwest-stairway",
+      "position": [
+        -74,
+        7,
+        67
+      ],
+      "lookAt": [
+        -34,
+        6,
+        33
+      ],
+      "fov": 44
+    },
+    {
+      "name": "northeast-stepped-brick",
+      "position": [
+        83,
+        18,
+        -66
+      ],
+      "lookAt": [
+        9,
+        9,
+        -8
+      ],
+      "fov": 53
+    },
+    {
+      "name": "eroded-adobe-summit",
+      "position": [
+        -68,
+        56,
+        -83
+      ],
+      "lookAt": [
+        -2,
+        16,
+        3
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The mapped ruin trace supplies the monument center and orientation. The 105 m podium and extant height are documented. Stair positions, facing breaks and the weathered upper contour are exterior interpretations.",
+    "The model depicts the present ruin. The adjacent temples, open court, and other precinct walls remain independent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -74.02909088134766,
+      -3.700000047683716,
+      -74.01683807373047
+    ],
+    "max": [
+      74.02909088134766,
+      25.510217666625977,
+      74.01683807373047
+    ]
+  },
+  "size": [
+    148.0581817626953,
+    29.210217714309692,
+    148.03367614746094
+  ],
+  "mesh": {
+    "triangles": 6336,
+    "vertices": 13428,
+    "materials": 3,
+    "bytes": 561896,
+    "sha256": "sha256:e29df1f1b0d29d3ab445d318396066ae657c3411f4bdcbb1d897344d63f08667"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

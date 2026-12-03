@@ -1,51 +1,471 @@
 {
   "id": "darul_aman_palace",
-  "assetId": "molen.worldgen.structure.darul_aman_palace",
-  "wikidataId": "Q902222",
+  "planId": "darul_aman_palace",
   "title": "Darul Aman Palace",
+  "assetId": "molen.worldgen.structure.darul_aman_palace",
   "category": "palace",
-  "collectionName": "Top 100 urban areas",
-  "quality": "medium-fi",
+  "mapFeatureId": "way/43633811",
+  "wikidataId": "Q902222",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 69.11941,
-    "latitude": 34.46502
+    "longitude": 69.119379,
+    "latitude": 34.465183
   },
-  "visualBrief": "A restored three-story pale neoclassical palace with four low slate domes and a grand stepped central portico.",
-  "size": [
-    114,
-    33,
-    70
+  "visualBrief": "Kabul’s restored Darul Aman Palace with four copper cupolas, a U-shaped court, pale pilasters and three tiers of recessed galleries.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tw/tw1/darul_aman_palace/models/darul-aman-palace-restored-courtyard-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.foxnews.com/world/taliban-run-tourism-institute-aims-attract-travelers-afghanistan",
+    "https://afg.gov.af/places/darul-aman-palace",
+    "https://www.openstreetmap.org/way/43633811"
   ],
+  "geographicProposal": {
+    "id": "darul-aman-palace",
+    "title": "Darul Aman Palace",
+    "asset": "molen.worldgen.structure.darul_aman_palace",
+    "anchor": [
+      69.119379,
+      34.465183
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1850.003276,
+    "bounds": [
+      69.11867930866283,
+      34.46455023974773,
+      69.12014729133773,
+      34.46548986497162
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q902222",
+      "names": [
+        "Darul Aman Palace",
+        "Darulaman Palace",
+        "کاخ دارالامان",
+        "د دارالامان ماڼۍ"
+      ],
+      "maxDistance": 187
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -44.320372,
+          68.438971
+        ],
+        [
+          -62.217395,
+          -4.408253
+        ],
+        [
+          -19.631658,
+          -14.794372
+        ],
+        [
+          -17.869489,
+          -20.104322
+        ],
+        [
+          -14.345152,
+          -24.846544
+        ],
+        [
+          -8.663995,
+          -28.442173
+        ],
+        [
+          -0.587389,
+          -29.510844
+        ],
+        [
+          4.075014,
+          -28.341986
+        ],
+        [
+          7.47086,
+          -26.505209
+        ],
+        [
+          11.65601,
+          -22.998635
+        ],
+        [
+          50.80919,
+          -32.160257
+        ],
+        [
+          68.513476,
+          39.941347
+        ],
+        [
+          44.228592,
+          45.896913
+        ],
+        [
+          32.976412,
+          0.077924
+        ],
+        [
+          -31.884235,
+          16.007729
+        ],
+        [
+          -20.448496,
+          62.572475
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -44.320372,
+          68.438971
+        ],
+        [
+          -62.217395,
+          -4.408253
+        ],
+        [
+          -19.631658,
+          -14.794372
+        ],
+        [
+          -17.869489,
+          -20.104322
+        ],
+        [
+          -14.345152,
+          -24.846544
+        ],
+        [
+          -8.663995,
+          -28.442173
+        ],
+        [
+          -0.587389,
+          -29.510844
+        ],
+        [
+          4.075014,
+          -28.341986
+        ],
+        [
+          7.47086,
+          -26.505209
+        ],
+        [
+          11.65601,
+          -22.998635
+        ],
+        [
+          50.80919,
+          -32.160257
+        ],
+        [
+          68.513476,
+          39.941347
+        ],
+        [
+          44.228592,
+          45.896913
+        ],
+        [
+          32.976412,
+          0.077924
+        ],
+        [
+          -31.884235,
+          16.007729
+        ],
+        [
+          -20.448496,
+          62.572475
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Seat the outer palace foundation against the hillside while retaining the open native courtyard and paths."
+    },
+    "source": "https://www.openstreetmap.org/way/43633811",
+    "note": "The corrected catalog coordinate and U-shaped plan use the mapped Darul Aman Palace. Its open court and all three gallery faces follow the native inner edges. The restored exterior is shown.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a2569e43c441e61b185ddeaca8ae7df84f01e8d6d091149571464e820a7113ff"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "steel": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.74,
+        "metallic": 0.18
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.67,
+        "metallic": 0.22
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.43
+      }
+    },
+    "errorMeters": 2.23,
+    "module": "content/worldgen/source/places/tw/tw1/darul_aman_palace/models/darul-aman-palace-restored-courtyard-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.74,
+            "metallic": 0.18
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.67,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 0.66
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.74,
+            "metallic": 0.18
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.67,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 0.189
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "steel": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.74,
+            "metallic": 0.18
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.67,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 0.054
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.734116,
+        13.787854,
+        7.936907
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "restored-palace-and-four-cupolas",
+      "position": [
+        153.825226,
+        46.787854,
+        111.416914
+      ],
+      "lookAt": [
+        0.972568,
+        13.787854,
+        8.908061
+      ],
+      "fov": 52
+    },
+    {
+      "name": "open-arcades-from-the-courtyard",
+      "position": [
+        10.272216,
+        6.187854,
+        46.783073
+      ],
+      "lookAt": [
+        0.257211,
+        9.787854,
+        5.994599
+      ],
+      "fov": 65
+    },
+    {
+      "name": "stone-plinth-and-rounded-north-front",
+      "position": [
+        -93.545829,
+        12.787854,
+        -65.706097
+      ],
+      "lookAt": [
+        -4.988745,
+        10.787854,
+        -15.370793
+      ],
+      "fov": 55
+    },
+    {
+      "name": "copper-cupolas-and-gray-roofs",
+      "position": [
+        -57.31839,
+        63.787854,
+        86.032404
+      ],
+      "lookAt": [
+        -12.367794,
+        17.787854,
+        9.094482
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Cupola heights, roof pitches and the ornamental spacing are estimated from exterior photographs. The open court and the exterior galleries are modeled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
   "actualBounds": {
     "min": [
-      -57,
-      0,
-      -37
+      -62.371803283691406,
+      -10.92994499206543,
+      -32.31519317626953
     ],
     "max": [
-      57,
-      33,
-      33
+      68.66789245605469,
+      32.027854919433594,
+      68.59337615966797
     ]
   },
-  "nativeAxes": {
-    "up": "+Y up",
-    "longitudinal": "+X west along the long main facade",
-    "front": "+Z north toward Darul Aman Avenue",
-    "origin": "Grade beneath the mapped palace building center"
-  },
-  "sourceFacts": {
-    "locality": "Darulaman, Kabul",
-    "period": "1920s construction, 2016–2019 restoration",
-    "stories": 3,
-    "publishedHeightMeters": 33,
-    "footprintType": "U-shaped",
-    "roofPavilions": 4
+  "size": [
+    131.0396957397461,
+    42.95779991149902,
+    100.9085693359375
+  ],
+  "mesh": {
+    "triangles": 31769,
+    "vertices": 62393,
+    "materials": 6,
+    "bytes": 2631244,
+    "sha256": "sha256:81da7d610e340149c149f2ad085ed3b0405aaa1ebdfc738fe6d7a266c0ce187b"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -62,179 +482,11 @@
       "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",
       "uv": "repeats"
-    }
-  ],
-  "referencePages": [
-    "https://afg.gov.af/places/darul-aman-palace",
-    "https://architect-atlas.com/buildings/darul-aman-palace/",
-    "https://www.kabul-reconstructions.net/mariam/texts/Lexicon_v4_imgs_e.pdf#page=9",
-    "https://www.bates.edu/news/2010/04/20/kabul-one-day-at-a-time/",
-    "https://commons.wikimedia.org/wiki/File%3ADarulaman_palace.jpg",
-    "https://mapcarta.com/30678416",
-    "https://whc.unesco.org/en/statesparties/af/"
-  ],
-  "geographicProposal": {
-    "status": "draft",
-    "anchor": [
-      69.11941,
-      34.46502
-    ],
-    "heading": 3.141592653589793,
-    "groundModelY": 0,
-    "source": "https://mapcarta.com/30678416",
-    "note": "OpenStreetMap way 43633811 identifies the palace. The documented northward facade and the avenue arrival establish the sign of model +Z. Exact wall polygon and terrain z15 22675/13038 are unavailable in the retained workspace. Hill and terrace contact remain unverified."
-  },
-  "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
-  "limitations": [
-    "Model represents the restored exterior. Historical damage and interior rooms are outside scope.",
-    "U-plan extent, projecting terraces and bay spacing are architectural interpretations. The published roof height provides vertical scale.",
-    "Native hillside flattening and stair tie-in still need review."
-  ],
-  "qaCameras": [
-    {
-      "name": "avenue-and-central-steps",
-      "position": [
-        4,
-        9,
-        77
-      ],
-      "lookAt": [
-        0,
-        15,
-        20
-      ],
-      "fov": 69
     },
     {
-      "name": "roof-pavilions-and-courtyard",
-      "position": [
-        -77,
-        76,
-        -95
-      ],
-      "lookAt": [
-        0,
-        14,
-        0
-      ],
-      "fov": 55
-    },
-    {
-      "name": "central-portico",
-      "position": [
-        28,
-        13,
-        63
-      ],
-      "lookAt": [
-        0,
-        15,
-        18
-      ],
-      "fov": 51
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
     }
-  ],
-  "runtimeLodOverlay": {
-    "level": "skyline",
-    "module": "content/worldgen/source/places/tw/tw1/darul_aman_palace/models/geometry.mjs",
-    "export": "buildSkyline",
-    "errorMeters": 5,
-    "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_ashlar",
-        "roughness": 0.87,
-        "metallic": 0
-      },
-      "plaster": {
-        "slot": "wall",
-        "graph": "plaster_lime",
-        "roughness": 0.82,
-        "metallic": 0
-      },
-      "trim": {
-        "slot": "trim",
-        "graph": "stone_limestone",
-        "roughness": 0.82,
-        "metallic": 0
-      },
-      "roof": {
-        "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.65,
-        "metallic": 0.19
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#5f695e",
-        "name": "Palace windows",
-        "roughness": 0.53,
-        "metallic": 0.13
-      },
-      "door": {
-        "slot": "door",
-        "localRef": "palette:#68523d",
-        "name": "Timber entrance",
-        "roughness": 0.73,
-        "metallic": 0
-      }
-    },
-    "authoredLevels": {
-      "district": {
-        "export": "buildDistrict",
-        "errorMeters": 2,
-        "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_ashlar",
-            "roughness": 0.87,
-            "metallic": 0
-          },
-          "plaster": {
-            "slot": "wall",
-            "graph": "plaster_lime",
-            "roughness": 0.82,
-            "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.82,
-            "metallic": 0
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.65,
-            "metallic": 0.19
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#5f695e",
-            "name": "Palace windows",
-            "roughness": 0.53,
-            "metallic": 0.13
-          },
-          "door": {
-            "slot": "door",
-            "localRef": "palette:#68523d",
-            "name": "Timber entrance",
-            "roughness": 0.73,
-            "metallic": 0
-          }
-        }
-      }
-    }
-  },
-  "importOptions": {
-    "optimize": false
-  },
-  "mesh": {
-    "triangles": 6796,
-    "vertices": 15608,
-    "materials": 6,
-    "bytes": 646968,
-    "sha256": "sha256:2af0b105c0fcad730bfb9a1babae87df93a7278431c0a620956d55ec73efd25d"
-  }
+  ]
 }

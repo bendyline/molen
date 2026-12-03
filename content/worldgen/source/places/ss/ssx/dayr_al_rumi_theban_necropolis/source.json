@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dayr_al_rumi_theban_necropolis",
+  "kind": "static-structure",
+  "title": "Dayr al-Rumi, Valley of the Queens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dayr_al_rumi_theban_necropolis",
+        "output": "assets/places/ss/ssx/dayr_al_rumi_theban_necropolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:73654697cc39d31d053f7207da404dce18449ca8662e559f6e6e3523573bd882"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dayr_al_rumi_theban_necropolis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "dayr-al-rumi-theban-necropolis-remains-model",
+        "path": "models/dayr-al-rumi-theban-necropolis-remains-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

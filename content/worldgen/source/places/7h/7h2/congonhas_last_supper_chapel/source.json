@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.congonhas_last_supper_chapel",
+  "kind": "static-structure",
+  "title": "Last Supper Chapel, Congonhas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.congonhas_last_supper_chapel",
+        "output": "assets/places/7h/7h2/congonhas_last_supper_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:645e01c54f24a8ee3ac9644d52a4a5ec85c8ef90e5bd3fc71c06bc0cfac64089"
+      }
+    ],
+    "generators": [
+      {
+        "id": "congonhas_last_supper_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chapel",
+        "path": "models/chapel.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/chapel-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

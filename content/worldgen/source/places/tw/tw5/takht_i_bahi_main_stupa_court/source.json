@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.takht_i_bahi_main_stupa_court",
+  "kind": "static-structure",
+  "title": "Main Stupa Court, Takht-i-Bahi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "court-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.takht_i_bahi_main_stupa_court",
+        "output": "assets/places/tw/tw5/takht_i_bahi_main_stupa_court/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d8abba38d8cb62a67ab7201d3aefc181737603852653c1ea9aeb29a2a8a00ffe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "takht_i_bahi_main_stupa_court",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

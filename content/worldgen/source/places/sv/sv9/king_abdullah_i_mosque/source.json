@@ -7,7 +7,9 @@
     "definitions": [
       "spec.json",
       "scene.json",
-      "site-reference.json"
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -15,28 +17,40 @@
         "assetId": "molen.worldgen.structure.king_abdullah_i_mosque",
         "output": "assets/places/sv/sv9/king_abdullah_i_mosque/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:90d060a60b0e9944f3f2182affb4de872c250680765dd180921ff42c6500ed91"
+        "sha256": "sha256:803fbb955aa61cb428db9dc0ce222aab2ca21f28d774abf12d9ae3c2499fe284"
       }
     ],
     "generators": [
       {
-        "id": "geometry",
-        "path": "models/blue-dome-abdali-mosque.mjs"
+        "id": "king_abdullah_i_mosque",
+        "path": "models/generate.mjs"
       },
       {
-        "id": "master",
-        "path": "models/generate.mjs"
+        "id": "king-abdullah-mosque-model",
+        "path": "models/king-abdullah-mosque-model.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
-      "README.md",
-      "reference-rights/sources.json",
-      "geometry-review.md",
       "preview.png",
-      "import-report.json"
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
     ]
   }
 }

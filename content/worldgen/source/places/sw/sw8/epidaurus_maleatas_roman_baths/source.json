@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
+  "kind": "static-structure",
+  "title": "Roman Baths of Apollo Maleatas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "foundation-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
+        "output": "assets/places/sw/sw8/epidaurus_maleatas_roman_baths/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6b10d83c9b1b1b33848ae604d63e46e32fda4e8ee275881f8a5830f03f797727"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_maleatas_roman_baths",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

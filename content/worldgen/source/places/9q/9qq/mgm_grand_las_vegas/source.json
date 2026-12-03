@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,24 +17,40 @@
         "assetId": "molen.worldgen.structure.mgm_grand_las_vegas",
         "output": "assets/places/9q/9qq/mgm_grand_las_vegas/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:453d04e2dc5486692257e95bb0a735e1fa8668ab25a829bbdd2c0923c76aab15"
+        "sha256": "sha256:d4ddec1289198ad79c8fb4f5dbf5117342b15b0d263a50690ff4c9623d3588f1"
       }
     ],
     "generators": [
       {
-        "id": "skyline",
-        "path": "models/skyline.mjs"
+        "id": "mgm_grand_las_vegas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mgm-grand-green-hotel-model",
+        "path": "models/mgm-grand-green-hotel-model.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
-      "README.md",
-      "reference-rights/sources.json",
-      "import-report.json",
       "preview.png",
-      "native-placement-review.json"
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
     ]
   }
 }

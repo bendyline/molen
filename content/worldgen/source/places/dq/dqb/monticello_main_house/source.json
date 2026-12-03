@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monticello_main_house",
+  "kind": "static-structure",
+  "title": "Monticello Main House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monticello_main_house",
+        "output": "assets/places/dq/dqb/monticello_main_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2cec1581f988e7ade05cb4379fa7301017ef46a217010f3175c4e6e1afe9e98c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monticello_main_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "monticello",
+        "path": "models/monticello.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

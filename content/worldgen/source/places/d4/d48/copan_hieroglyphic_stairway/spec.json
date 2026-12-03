@@ -1,0 +1,369 @@
+{
+  "id": "copan_hieroglyphic_stairway",
+  "planId": "copan_hieroglyphic_stairway",
+  "title": "Copán Hieroglyphic Stairway",
+  "assetId": "molen.worldgen.structure.copan_hieroglyphic_stairway",
+  "category": "archaeological-stairway",
+  "mapFeatureId": "way/384158422",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -89.14137176518418,
+    "latitude": 14.83822674562842
+  },
+  "visualBrief": "The steep carved limestone stair from Copán’s western plaza, with sculpted risers and seated figures under its cantilevered-looking but open, canvas conservation cover.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d4/d48/copan_hieroglyphic_stairway/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/129/",
+    "https://www.getty.edu/projects/maya-initiative/hieroglyphic-stairway-at-copan/",
+    "https://peabody.harvard.edu/cmhicurrent-researchhieriglyphic-stairway",
+    "https://whc.unesco.org/document/185724",
+    "https://www.openstreetmap.org/way/384158422"
+  ],
+  "geographicProposal": {
+    "id": "copan-hieroglyphic-stairway",
+    "title": "Copán Hieroglyphic Stairway",
+    "asset": "molen.worldgen.structure.copan_hieroglyphic_stairway",
+    "anchor": [
+      -89.14137176518418,
+      14.83822674562842
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 609.307604007058,
+    "bounds": [
+      -89.14149538610116,
+      14.838157933859385,
+      -89.14124831389886,
+      14.83829526615318
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Copán Hieroglyphic Stairway",
+        "Hieroglyphic Stairway",
+        "Escalinata de los Jeroglíficos"
+      ],
+      "maxDistance": 8
+    },
+    "source": "https://www.openstreetmap.org/way/384158422",
+    "note": "The model follows the true survey axis. Its local approach and crest do not modify native terrain or retire any current mapped road, building, ruin, or stela.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c6302fc16b253e6104c064d027255b225977be641738f0d8e786c136c06685c8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "support": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "steps": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "relief": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "fabric": {
+        "slot": "roof",
+        "graph": "fabric_canvas",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.81,
+        "metallic": 0.12
+      }
+    },
+    "errorMeters": 0.68,
+    "module": "content/worldgen/source/places/d4/d48/copan_hieroglyphic_stairway/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "support": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "steps": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "relief": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "fabric": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "support": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "steps": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "relief": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "fabric": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.104
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "support": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "steps": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "relief": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "fabric": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 609.307604007058,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.8,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-approach-under-the-cloth",
+      "position": [
+        -21.132011585213043,
+        4.8,
+        7.119556612768924
+      ],
+      "lookAt": [
+        -0.13733485986550192,
+        5.2,
+        -0.7025945746059551
+      ],
+      "fov": 55
+    },
+    {
+      "name": "inclined-tan-shelter-and-native-stair",
+      "position": [
+        6.232449022095942,
+        14.8,
+        -23.89134946349777
+      ],
+      "lookAt": [
+        0.3999347755738489,
+        6.15,
+        0.007223246271252231
+      ],
+      "fov": 52
+    },
+    {
+      "name": "west-stela-side-of-the-approach",
+      "position": [
+        -22.005441714400753,
+        1.68,
+        0.1026399245484384
+      ],
+      "lookAt": [
+        -4.649602928359555,
+        5.75,
+        -0.06397349912461474
+      ],
+      "fov": 55
+    },
+    {
+      "name": "carved-risers-and-ruler-fragments",
+      "position": [
+        -11.66108354573426,
+        1.91,
+        2.169776610484523
+      ],
+      "lookAt": [
+        -5.226733229823542,
+        2.89,
+        0.3256681505126997
+      ],
+      "fov": 48
+    },
+    {
+      "name": "stone-landing-and-canvas-seams",
+      "position": [
+        15.335613570047212,
+        18.3,
+        14.779342219130857
+      ],
+      "lookAt": [
+        6.791667938484178,
+        10.17,
+        0.5227299621851368
+      ],
+      "fov": 49
+    },
+    {
+      "name": "surveyed-shelter-and-stair-plan",
+      "position": [
+        -6.0351378649639935,
+        27.3,
+        1.8913251838004608
+      ],
+      "lookAt": [
+        0.019996738778692444,
+        5.47,
+        0.0003611623135626115
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "This present-state study covers the surveyed Hieroglyphic Stairway, its immediately supporting stone, narrow crest landing and cloth shelter. The separately mapped Stela M, Temple 26 beyond the crest, adjacent Temple 22A, the plaza, and the other ruins remain native.",
+    "Getty documents 63 stone steps and about ten metres of stair width. The source uses the mapped run and the photo-led rise of 12.42 metres. The archival Terrarium surface is effectively flat under the monument and sets the west approach datum only.",
+    "The riser relief is modeled as eroded stone carving. Its patterns and scarred ruler shapes represent details at medium-fi scale without a transcription of the Maya text. The weathering, missing fragments and pole locations are approximate.",
+    "The canvas follows the long photographed incline with sagged seams and an open underside. The conservation report records periodic replacement, so the exact existing seams and fixings are uncertain."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.208494186401367,
+      -1.71318519115448,
+      -5.588211536407471
+    ],
+    "max": [
+      11.292540550231934,
+      14.715459823608398,
+      5.5870747566223145
+    ]
+  },
+  "size": [
+    22.5010347366333,
+    16.42864501476288,
+    11.175286293029785
+  ],
+  "mesh": {
+    "triangles": 31737,
+    "vertices": 62357,
+    "materials": 5,
+    "bytes": 2629140,
+    "sha256": "sha256:38f9ea4c54dcf791b5419a0cdf22d04b5dab4921bcea0c43f8cf131b0702ccca"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

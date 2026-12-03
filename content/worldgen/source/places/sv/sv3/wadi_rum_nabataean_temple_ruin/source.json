@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wadi_rum_nabataean_temple_ruin",
+  "kind": "static-structure",
+  "title": "Nabataean Temple Ruin, Wadi Rum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wadi_rum_nabataean_temple_ruin",
+        "output": "assets/places/sv/sv3/wadi_rum_nabataean_temple_ruin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:60d9bceb551e1cb07a7c2740f4fba1b7d84fbd6c3cf1b89e5d48d7048791c079"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wadi_rum_nabataean_temple_ruin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple-ruin",
+        "path": "models/temple-ruin.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/site-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

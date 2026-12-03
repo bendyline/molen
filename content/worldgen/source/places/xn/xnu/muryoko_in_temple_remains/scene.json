@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Muryōkō-in Temple Remains",
+  "seed": "muryoko_in_temple_remains",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [65.6481101627907, 45.530637, 108.68136690697673],
+    "lookAt": [-12.351889837209304, -0.6693629999999999, 9.681366906976741],
+    "fov": 65
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.muryoko_in_temple_remains",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.45, 0.81, 0.42],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -1.069363, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [594, 1.18, 594] },
+          "materialRef": "palette:#a8a293",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

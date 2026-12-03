@@ -1,0 +1,450 @@
+{
+  "id": "villa_savoye_poissy",
+  "planId": "villa_savoye_poissy",
+  "title": "Villa Savoye, Poissy",
+  "assetId": "molen.worldgen.structure.villa_savoye_poissy",
+  "category": "modern-house",
+  "mapFeatureId": "way/38327851",
+  "wikidataId": "Q940746",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.0282810926364028,
+    "latitude": 48.92442908061162
+  },
+  "visualBrief": "Le Corbusier and Pierre Jeanneret’s pale villa rests on thin pilotis above its recessed green and curved-glass ground level. Long ribbon windows surround the elevated main plan. The open garden court, terrace ramp and curving white roof solarium carry the architectural promenade upward.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u09/villa_savoye_poissy/models/savoye.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1321/maps/",
+    "https://lecorbusier-worldheritage.org/en/villa-savoye-et-loge-du-jardinier/",
+    "https://www.villa-savoye.fr/decouvrir/histoire-de-la-villa-savoye",
+    "https://www.openstreetmap.org/way/38327851",
+    "https://www.fondationlecorbusier.fr/oeuvre-architecture/realisations-villa-savoye-et-loge-du-jardinier-poissy-france-1928-1931/",
+    "https://www.openstreetmap.org/way/38327851"
+  ],
+  "geographicProposal": {
+    "id": "villa-savoye-poissy",
+    "title": "Villa Savoye, Poissy",
+    "asset": "molen.worldgen.structure.villa_savoye_poissy",
+    "anchor": [
+      2.0282810926364028,
+      48.92442908061162
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        2.0282810926364028,
+        48.92442908061162
+      ],
+      "modelHeight": 0,
+      "basis": "Use 71.079 m stock Terrarium at the published anchor. Pilotis extend below measured corner heights and the existing contours stay in place."
+    },
+    "bounds": [
+      2.028065994280418,
+      48.92428422624298,
+      2.028496191007058,
+      48.92457393519886
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q940746",
+      "names": [
+        "Villa Savoye, Poissy",
+        "Villa Savoye",
+        "Les Heures claires",
+        "Villa Savoye Poissy"
+      ],
+      "maxDistance": 8
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.732918520603562,
+          -3.335149655584246
+        ],
+        [
+          1.3732924422365613,
+          -14.125300340820104
+        ],
+        [
+          13.732919593603583,
+          3.335125316865742
+        ],
+        [
+          -1.3732913691783324,
+          14.12527600582689
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -13.732918520603562,
+            -3.335149655584246
+          ],
+          [
+            1.3732924422365613,
+            -14.125300340820104
+          ],
+          [
+            13.732919593603583,
+            3.335125316865742
+          ],
+          [
+            -1.3732913691783324,
+            14.12527600582689
+          ]
+        ]
+      ],
+      "basis": "Replace only the exact mapped upper villa envelope 35184410416683. Preserve the gardener’s lodge and original park approach.",
+      "minimumCoverage": 0.985
+    },
+    "source": "https://www.openstreetmap.org/way/38327851",
+    "note": "Place the named villa at its precise independent OSM footprint and orientation. Preserve the lodge, parking and garden approach.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9f52e6884d282af3fe43685b98ce75d3f90132667f9ba6e5f0996a3eff4887dd"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "green": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "slab": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93
+      },
+      "terrace": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.96
+      },
+      "window": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.78
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.84
+      },
+      "clear": {
+        "slot": "window",
+        "localRef": "palette:#8fa4a3",
+        "name": "Villa Savoye curved entrance glass",
+        "baseColorFactor": [
+          0.68,
+          0.78,
+          0.75,
+          0.58
+        ],
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "roughness": 0.21
+      }
+    },
+    "errorMeters": 0.85,
+    "module": "content/worldgen/source/places/u0/u09/villa_savoye_poissy/models/savoye.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "green": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.78
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.84
+          },
+          "clear": {
+            "slot": "window",
+            "localRef": "palette:#8fa4a3",
+            "name": "Villa Savoye curved entrance glass",
+            "baseColorFactor": [
+              0.68,
+              0.78,
+              0.75,
+              0.58
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.21
+          }
+        },
+        "errorMeters": 0.37
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "green": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.78
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.84
+          },
+          "clear": {
+            "slot": "window",
+            "localRef": "palette:#8fa4a3",
+            "name": "Villa Savoye curved entrance glass",
+            "baseColorFactor": [
+              0.68,
+              0.78,
+              0.75,
+              0.58
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.21
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "green": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.78
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.84
+          },
+          "clear": {
+            "slot": "window",
+            "localRef": "palette:#8fa4a3",
+            "name": "Villa Savoye curved entrance glass",
+            "baseColorFactor": [
+              0.68,
+              0.78,
+              0.75,
+              0.58
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.21
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.37,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "arrival-and-floating-white-volume",
+      "position": [
+        40.91916883644468,
+        9.9,
+        12.5547449888293
+      ],
+      "lookAt": [
+        0.8137334710815395,
+        3.8,
+        1.1392268597788542
+      ],
+      "fov": 48
+    },
+    {
+      "name": "entrance-and-under-pilotis",
+      "position": [
+        -1.918086041246763,
+        2.06,
+        17.96026018570929
+      ],
+      "lookAt": [
+        1.6216545601984218,
+        2.06,
+        2.5283861428562817
+      ],
+      "fov": 54
+    },
+    {
+      "name": "terrace-ramp-and-roof-solarium",
+      "position": [
+        -4.533657914470989,
+        20,
+        31.5031100990768
+      ],
+      "lookAt": [
+        -1.3194106999269481,
+        5.45,
+        1.6797783797031918
+      ],
+      "fov": 47
+    },
+    {
+      "name": "garden-and-ribbon-windows",
+      "position": [
+        -32.54933884798835,
+        7.5,
+        -2.5574480559410375
+      ],
+      "lookAt": [
+        -0.8137334712706102,
+        3.9,
+        0.5812381936296711
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "This covers the main villa on its exact mapped upper outline. The gardener’s lodge, park walls, native paths and outbuildings retain independent scopes.",
+    "Nominal upper levels, pilotis dimensions and curvature are photo and plan interpretations of the restored exterior. Stock Terrarium stays active under the building.",
+    "The visible outdoor passage, garden court and ramp are built as geometry. Private furnishings and room-specific indoor detail are omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.732918739318848,
+      -0.7099999785423279,
+      -14.125300407409668
+    ],
+    "max": [
+      13.732919692993164,
+      8.319999694824219,
+      14.125275611877441
+    ]
+  },
+  "size": [
+    27.46583843231201,
+    9.029999673366547,
+    28.25057601928711
+  ],
+  "mesh": {
+    "triangles": 3352,
+    "vertices": 6748,
+    "materials": 6,
+    "bytes": 286912,
+    "sha256": "sha256:5442fb979f45b26623a2307308935cfb6ca4cb45419724bee0018695c77d9c89"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

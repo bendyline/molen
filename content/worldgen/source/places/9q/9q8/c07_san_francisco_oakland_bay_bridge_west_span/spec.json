@@ -1,13 +1,367 @@
 {
+  "id": "c07_san_francisco_oakland_bay_bridge_west_span",
   "planId": "C07",
-  "id": "molen.worldgen.structure.c07_san_francisco_oakland_bay_bridge_west_span",
   "title": "San Francisco–Oakland Bay Bridge, west span",
-  "visualBrief": "Suspension",
-  "size": [
-    2200,
-    170,
-    33
+  "assetId": "molen.worldgen.structure.c07_san_francisco_oakland_bay_bridge_west_span",
+  "category": "bridge",
+  "mapFeatureId": "way/8921938",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.3779,
+    "latitude": 37.7982
+  },
+  "visualBrief": "The paired double-deck suspension spans run to Yerba Buena Island with four broad gray truss portals and a shared central anchorage.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9q/9q8/c07_san_francisco_oakland_bay_bridge_west_span/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/8921938",
+    "https://www.openstreetmap.org/way/8921938"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "c07-san-francisco-oakland-bay-bridge-west-span",
+    "title": "San Francisco–Oakland Bay Bridge, west span",
+    "asset": "molen.worldgen.structure.c07_san_francisco_oakland_bay_bridge_west_span",
+    "anchor": [
+      -122.3779,
+      37.7982
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -122.39085795643634,
+      37.78611342630142,
+      -122.3671619345403,
+      37.80816808784723
+    ],
+    "minLevel": 12,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "San Francisco–Oakland Bay Bridge, west span"
+      ],
+      "maxDistance": 150
+    },
+    "replaceRoads": {
+      "length": 3191,
+      "width": 23,
+      "outline": [
+        [
+          -1137.805134,
+          1327.213633
+        ],
+        [
+          -1108.952063,
+          1294.60332
+        ],
+        [
+          923.798689,
+          -1107.649974
+        ],
+        [
+          942.539535,
+          -1091.791752
+        ],
+        [
+          -1090.216009,
+          1310.467202
+        ],
+        [
+          -1119.417724,
+          1343.480337
+        ]
+      ],
+      "deckHeight": 68,
+      "bridgeFeatureIds": [
+        8921938
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/8921938",
+    "note": "Deck geometry follows the public OpenStreetMap alignment and nearby Protomaps traces. Approximate elevations are recorded in the editable site profile.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:04988124281a4a050942ba28904399750ee2e5efdb90e7e286648a487b56ad98"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.34
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "paving": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.87
+      },
+      "stripe": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.11
+      }
+    },
+    "errorMeters": 10,
+    "module": "content/worldgen/source/places/9q/9q8/c07_san_francisco_oakland_bay_bridge_west_span/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 2.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.76
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.25
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -97.35669810793854,
+        68,
+        118.12840743775837
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        2366.209037948875,
+        780.99,
+        1702.2950989910335
+      ],
+      "lookAt": [
+        -97.35669810793854,
+        44.66,
+        118.12840743775837
+      ],
+      "fov": 48
+    },
+    {
+      "name": "span-detail",
+      "position": [
+        819.9864118682422,
+        101.94,
+        248.01556122214544
+      ],
+      "lookAt": [
+        -97.35669810793854,
+        49.28,
+        118.12840743775837
+      ],
+      "fov": 52
+    },
+    {
+      "name": "deck-level",
+      "position": [
+        -307.3166735014238,
+        77,
+        815.4781661639353
+      ],
+      "lookAt": [
+        -97.35669810793854,
+        69.45,
+        118.12840743775837
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Bridge architecture and alignment are modeled at landmark scale. Entry grades and clearance heights are approximate and the asset represents a fixed span."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1137.2247314453125,
+      -3,
+      -1107.1494140625
+    ],
+    "max": [
+      941.9479370117188,
+      155.3800048828125,
+      1342.966796875
+    ]
+  },
+  "size": [
+    2079.1726684570312,
+    158.3800048828125,
+    2450.1162109375
+  ],
+  "mesh": {
+    "triangles": 10444,
+    "vertices": 23072,
+    "materials": 4,
+    "bytes": 958752,
+    "sha256": "sha256:52ca5646d822a658481c93d8fb7bad4a0c9711a47f95564759d43ec09f2a73fc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
 }

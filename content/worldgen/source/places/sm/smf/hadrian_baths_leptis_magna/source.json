@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hadrian_baths_leptis_magna",
+  "kind": "static-structure",
+  "title": "Hadrian’s Baths, Leptis Magna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hadrian_baths_leptis_magna",
+        "output": "assets/places/sm/smf/hadrian_baths_leptis_magna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e8e7d9fd86fb76d26ec311ef638860c868b3188fa1822fe97b4c6459afc09ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hadrian_baths_leptis_magna",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hadrian-baths-leptis-magna-ruins",
+        "path": "models/hadrian-baths-leptis-magna-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

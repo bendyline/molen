@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quedlinburg_collegiate_church",
+  "kind": "static-structure",
+  "title": "Quedlinburg Collegiate Church of St Servatius",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quedlinburg_collegiate_church",
+        "output": "assets/places/u1/u1p/quedlinburg_collegiate_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8020ede1d21a3f1ddb2d50b82e7b71af1ccdc65d0c810d811838a17efc5255f6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quedlinburg_collegiate_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

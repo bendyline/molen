@@ -100,6 +100,8 @@ export const SHARED_MATERIAL_MEANS: Readonly<Record<string, readonly [number, nu
   tile_glazed: [0.67, 0.7, 0.66],
   tile_mosaic: [0.73, 0.76, 0.71],
   window_grid: [0.13, 0.17, 0.22],
+  window_grid_emerald: [0.05, 0.17, 0.1],
+  window_grid_gold: [0.38, 0.26, 0.08],
   window_punched: [0.32, 0.34, 0.36],
   window_sliding: [0.25, 0.28, 0.31],
   wood_board_batten: [0.68, 0.64, 0.58],

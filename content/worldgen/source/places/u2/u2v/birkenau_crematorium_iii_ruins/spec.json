@@ -1,0 +1,326 @@
+{
+  "id": "birkenau_crematorium_iii_ruins",
+  "planId": "birkenau_crematorium_iii_ruins",
+  "title": "Auschwitz II–Birkenau Crematorium III memorial ruins",
+  "assetId": "molen.worldgen.structure.birkenau_crematorium_iii_ruins",
+  "category": "landmark",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.169412553310394,
+    "latitude": 50.03554297018253
+  },
+  "visualBrief": "The model represents the preserved present-day memorial ruins of Crematorium III: recessed brick-lined rooms, the western stair, a low field of collapsed concrete slabs, scattered brick rubble and exposed column stubs.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2v/birkenau_crematorium_iii_ruins/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/31/",
+    "https://www.auschwitz.org/en/gallery/memorial/former-auschwitz-ii-birkenau-site/crematories-and-gas-chambers-ii-iii-iv-v,3.html",
+    "https://www.openstreetmap.org/way/42387095"
+  ],
+  "geographicProposal": {
+    "id": "birkenau-crematorium-iii-ruins",
+    "asset": "molen.worldgen.structure.birkenau_crematorium_iii_ruins",
+    "title": "Auschwitz II–Birkenau Crematorium III memorial ruins",
+    "anchor": [
+      19.169412553310394,
+      50.03554297018253
+    ],
+    "heading": -0.005290955923311504,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 237.91079711915916,
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "groundCutout": {
+      "outlines": [
+        [
+          [
+            -53.3,
+            0.57
+          ],
+          [
+            -0.55,
+            0.57
+          ],
+          [
+            -0.55,
+            8.14
+          ],
+          [
+            -53.3,
+            8.14
+          ]
+        ],
+        [
+          [
+            0.55,
+            -32.8
+          ],
+          [
+            11.48,
+            -32.8
+          ],
+          [
+            11.48,
+            -0.4
+          ],
+          [
+            0.55,
+            -0.4
+          ]
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Two bounded photographed recessed rooms inside the exact Crematorium III ruin boundary. The surrounding ground and furnace fragments remain above stock terrain. Public paving is preserved. Depth and fragment heights are photographic medium-fi estimates.",
+      "outline": [
+        [
+          -53.3,
+          0.57
+        ],
+        [
+          -0.55,
+          0.57
+        ],
+        [
+          -0.55,
+          8.14
+        ],
+        [
+          -53.3,
+          8.14
+        ]
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/42387095",
+    "note": "The mapped 0.1 m height describes a ruined boundary, not the remaining fragments. Below-ground room depth and fragment heights are estimated from ordinary daylight photographs; no original building or archaeological survey is reconstructed.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:65a2a8b938323dad2b584cc23c7c21965739ab606f261f162a85f4b768251b3f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.97
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.98
+      },
+      "debris": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 1
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.9,
+        "metallic": 0.3
+      }
+    },
+    "errorMeters": 0.5,
+    "module": "content/worldgen/source/places/u2/u2v/birkenau_crematorium_iii_ruins/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.97
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.98
+          },
+          "debris": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.97
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.98
+          },
+          "debris": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.97
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.98
+          },
+          "debris": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9,
+            "metallic": 0.3
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -10,
+        0,
+        2
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "whole-preserved-ruin",
+      "position": [
+        -70,
+        40,
+        -75
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "western-stair-and-room",
+      "position": [
+        -59,
+        6,
+        4
+      ],
+      "lookAt": [
+        -24,
+        0,
+        4
+      ],
+      "fov": 44
+    },
+    {
+      "name": "collapsed-slabs-and-column-stubs",
+      "position": [
+        60,
+        8,
+        23
+      ],
+      "lookAt": [
+        28,
+        0,
+        2
+      ],
+      "fov": 44
+    }
+  ],
+  "limitations": [
+    "The mapped 0.1 m height describes a ruined boundary, not the remaining fragments. Below-ground room depth and fragment heights are estimated from ordinary daylight photographs; no original building or archaeological survey is reconstructed.",
+    "Three ordinary Museum photographs establish the exposed western stair, broken brick walls, scattered low folded slabs and bare concrete column stubs. Fragment positions, cracks and rubble distributions are medium-fi approximations; individual archaeological fragments are not surveyed.",
+    "Stock Terrarium falls approximately 2.7 metres across the footprint. Perimeter contact and recessed floors follow sampled stock terrain, with bounded room openings. This is a visual fit, not a measured archaeological elevation model.",
+    "Warm muted red-brown masonry, darker gray-brown concrete and earth-colored debris use canonical shared surfaces. Individual staining, moss and conservation marks are simplified.",
+    "The model represents the preserved present-day Crematorium III memorial ruins. The International Memorial, southern Crematorium II, rails, public paths and woodland remain separate context."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -53.875,
+      -2.212822914123535,
+      -33.32500076293945
+    ],
+    "max": [
+      51.834999084472656,
+      2.2370121479034424,
+      23.485000610351562
+    ]
+  },
+  "size": [
+    105.70999908447266,
+    4.4498350620269775,
+    56.810001373291016
+  ],
+  "mesh": {
+    "triangles": 23456,
+    "vertices": 54364,
+    "materials": 4,
+    "bytes": 2241500,
+    "sha256": "sha256:a88d7f52cf4440b74067592664746fd26577ba10850a5c5baa2061c3a169a18c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

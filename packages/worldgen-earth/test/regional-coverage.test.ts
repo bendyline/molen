@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest';
 import { createEcologyResolver, type EcologyAtlasDoc } from '../src/kernel/ecology-atlas';
 import { mappedPropRequests } from '../src/kernel/mapped-props';
 import { projectWgs84 } from '../src/kernel/projection';
+import { createRegionResolver } from '../src/kernel/region';
+import type { RegionAtlasDoc } from '../src/kernel/region-atlas-types';
 import { createRegionalLibrary } from '../src/kernel/regional-content';
 import { regionalCatalogSchema } from '../src/kernel/regional-content-schema';
 import { createRegionalEnvironment } from '../src/kernel/regional-environment';
@@ -23,6 +25,29 @@ const geography = createEcologyResolver(atlas);
 const library = createRegionalLibrary([catalog]);
 
 describe('shipped global ecological coverage', () => {
+  it('uses the Scots pine palette in the mapped Stockholm cemetery', async () => {
+    const architecture = JSON.parse(
+      await readFile(new URL('../../../content/earth/world.atlas.json', import.meta.url), 'utf8'),
+    ) as RegionAtlasDoc;
+    const regions = createRegionResolver(architecture, { metersPerUnit: 1 });
+    const environment = createRegionalEnvironment({ atlas, catalogs: [catalog] }, 1, regions);
+    const [insideX, insideZ] = projectWgs84(18.1003, 59.2731);
+    const [outsideX, outsideZ] = projectWgs84(18.0917, 59.2728);
+    const model = 'molen.ecology.plant.scots_pine_woodland';
+    const crown = environment.library.plants[model];
+    expect(crown?.leafType).toBe('needleleaved');
+    expect(crown?.crownBase).toBeGreaterThan(0.5);
+    const inside = environment.scatterAt(insideX, insideZ);
+    expect(inside?.rules.find((rule) => rule.id === 'forest')?.populations[0]?.model).toBe(model);
+    expect(environment.scatterAt(outsideX, outsideZ)?.id).toBe('molen.ecology.scatter.temperate');
+    const mixed = environment.scatter([outsideX - 1, outsideZ - 100, insideX + 1, insideZ + 100]);
+    const pine = mixed?.doc.rules.find((rule) => rule.populations[0]?.model === model);
+    if (pine === undefined || mixed?.acceptsRule === undefined)
+      throw new Error('Missing pine rule');
+    expect(mixed.acceptsRule(pine, 1, 100)).toBe(false);
+    expect(mixed.acceptsRule(pine, insideX - outsideX + 1, insideZ - outsideZ + 100)).toBe(true);
+  });
+
   it('keeps Pacific evergreens green in autumn while deciduous trees change', () => {
     const environment = createRegionalEnvironment(
       { atlas, catalogs: [catalog], vegetationMonth: 10 },

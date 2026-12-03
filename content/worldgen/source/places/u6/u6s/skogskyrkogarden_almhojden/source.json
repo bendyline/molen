@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skogskyrkogarden_almhojden",
+  "kind": "static-structure",
+  "title": "Almhöjden, Skogskyrkogården",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skogskyrkogarden_almhojden",
+        "output": "assets/places/u6/u6s/skogskyrkogarden_almhojden/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0447cf48ef0eea294700648ed07557dd15153bf847d9f12eb7e6c28b21a3130"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skogskyrkogarden_almhojden",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "grove",
+        "path": "models/grove.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "grove-controls.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

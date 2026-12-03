@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tiya_archaeological_site",
+  "kind": "static-structure",
+  "title": "Tiya archaeological site",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tiya_archaeological_site",
+        "output": "assets/places/sc/sc7/tiya_archaeological_site/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:73d4c14ddf9381aed3623c26027994e884fb23074fe3045f3071e4c6649cc034"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tiya_archaeological_site",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "tiya-stelae-model",
+        "path": "models/tiya-stelae-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

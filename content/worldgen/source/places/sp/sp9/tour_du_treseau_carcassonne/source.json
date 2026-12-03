@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tour_du_treseau_carcassonne",
+  "kind": "static-structure",
+  "title": "Tour du Tréseau, Carcassonne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tour_du_treseau_carcassonne",
+        "output": "assets/places/sp/sp9/tour_du_treseau_carcassonne/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb1bb4184ca6834b83fb37b7c64c68b2dbf1d04345a6a3b4416638718e020360"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tour_du_treseau_carcassonne",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

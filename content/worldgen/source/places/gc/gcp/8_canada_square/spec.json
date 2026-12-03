@@ -1,0 +1,422 @@
+{
+  "id": "8_canada_square",
+  "planId": "8_canada_square",
+  "title": "8 Canada Square",
+  "assetId": "molen.worldgen.structure.8_canada_square",
+  "category": "skyscraper",
+  "mapFeatureId": "way/5986805",
+  "wikidataId": "Q572887",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.0174,
+    "latitude": 51.50545
+  },
+  "visualBrief": "Canary Wharf’s 8 Canada Square with rounded glass corners, pale horizontal spandrels, glazed lobby and its mapped roof screens.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcp/8_canada_square/models/canary-wharf-eight-canada-square-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:8-Canada-Square.jpg",
+    "https://commons.wikimedia.org/wiki/File:HSBC_Building_Canada_Square_-_geograph.org.uk_-_1899339.jpg",
+    "https://www.openstreetmap.org/way/5986805"
+  ],
+  "geographicProposal": {
+    "id": "8-canada-square",
+    "title": "8 Canada Square",
+    "asset": "molen.worldgen.structure.8_canada_square",
+    "anchor": [
+      -0.0174,
+      51.50545
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1.545396,
+    "bounds": [
+      -0.017964364310693374,
+      51.50511023855572,
+      -0.01691263569161124,
+      51.505760163843526
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q572887",
+      "names": [
+        "8 Canada Square",
+        "HSBC Tower",
+        "HSBC UK",
+        "8 Canada Square Canary Wharf"
+      ],
+      "maxDistance": 123
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -36.259313,
+          25.057955
+        ],
+        [
+          -37.104648,
+          22.67573
+        ],
+        [
+          -27.757464,
+          -30.501632
+        ],
+        [
+          -26.551823,
+          -31.781814
+        ],
+        [
+          -24.861153,
+          -32.52766
+        ],
+        [
+          29.184832,
+          -23.032055
+        ],
+        [
+          31.048726,
+          -22.019043
+        ],
+        [
+          31.769339,
+          -20.27132
+        ],
+        [
+          31.471393,
+          -18.568125
+        ],
+        [
+          22.449871,
+          33.217627
+        ],
+        [
+          21.431312,
+          35.143442
+        ],
+        [
+          19.165538,
+          35.822486
+        ],
+        [
+          -34.132119,
+          26.571893
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -36.259313,
+          25.057955
+        ],
+        [
+          -37.104648,
+          22.67573
+        ],
+        [
+          -27.757464,
+          -30.501632
+        ],
+        [
+          -26.551823,
+          -31.781814
+        ],
+        [
+          -24.861153,
+          -32.52766
+        ],
+        [
+          29.184832,
+          -23.032055
+        ],
+        [
+          31.048726,
+          -22.019043
+        ],
+        [
+          31.769339,
+          -20.27132
+        ],
+        [
+          31.471393,
+          -18.568125
+        ],
+        [
+          22.449871,
+          33.217627
+        ],
+        [
+          21.431312,
+          35.143442
+        ],
+        [
+          19.165538,
+          35.822486
+        ],
+        [
+          -34.132119,
+          26.571893
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Seat the glass tower in its mapped footprint and keep adjacent Canary Wharf buildings independent."
+    },
+    "source": "https://www.openstreetmap.org/way/5986805",
+    "note": "The shaft, four parapet faces and rooftop mechanical areas use the native building-part outlines and heights, with the main entrance facing Canada Square.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:dfb17d03fb53aea38079f535f0ca4f829a7ab715fa69d5328aba3763ca29985c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "glazing": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.41,
+        "metallic": 0.22
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.28
+      },
+      "screen": {
+        "slot": "wall",
+        "graph": "metal_standing_seam",
+        "roughness": 0.64,
+        "metallic": 0.24
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "concrete_panel",
+        "roughness": 0.91
+      }
+    },
+    "errorMeters": 1.62,
+    "module": "content/worldgen/source/places/gc/gcp/8_canada_square/models/canary-wharf-eight-canada-square-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.41,
+            "metallic": 0.22
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.28
+          },
+          "screen": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.64,
+            "metallic": 0.24
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.46
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.41,
+            "metallic": 0.22
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.28
+          },
+          "screen": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.64,
+            "metallic": 0.24
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.115
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.41,
+            "metallic": 0.22
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.28
+          },
+          "screen": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.64,
+            "metallic": 0.24
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.042
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.011193,
+        99.48055,
+        -0.016347
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "glass-shaft-and-rounded-corners",
+      "position": [
+        181.076101,
+        116.48055,
+        234.863179
+      ],
+      "lookAt": [
+        -0.011193,
+        101.48055,
+        -0.016347
+      ],
+      "fov": 57
+    },
+    {
+      "name": "four-metal-roof-screens-and-plant",
+      "position": [
+        80.180674,
+        240.48055,
+        -51.922652
+      ],
+      "lookAt": [
+        -0.011193,
+        184.48055,
+        -0.016347
+      ],
+      "fov": 56
+    },
+    {
+      "name": "aluminium-spandrels-and-curved-glazing",
+      "position": [
+        -80.841885,
+        93.48055,
+        49.747085
+      ],
+      "lookAt": [
+        -2.087726,
+        85.48055,
+        11.802621
+      ],
+      "fov": 57
+    },
+    {
+      "name": "canada-square-entrance-and-bays",
+      "position": [
+        -1.995411,
+        20.48055,
+        57.508107
+      ],
+      "lookAt": [
+        -3.405741,
+        8.48055,
+        30.862076
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "This exterior depicts the photographed glazed tower and its rooftop crown. Entry details, individual panel widths and rooftop grilles are approximations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -37.27207946777344,
+      1.0977319478988647,
+      -32.69509506225586
+    ],
+    "max": [
+      31.936796188354492,
+      201.9805450439453,
+      35.98998260498047
+    ]
+  },
+  "size": [
+    69.20887565612793,
+    200.88281309604645,
+    68.68507766723633
+  ],
+  "mesh": {
+    "triangles": 8179,
+    "vertices": 16401,
+    "materials": 4,
+    "bytes": 691512,
+    "sha256": "sha256:48d02e64575ff5217e6907c6a016fbe8f7618e6f77e039ff80ccd82695c81284"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

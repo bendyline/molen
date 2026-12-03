@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_santa_maria_novella",
+  "kind": "static-structure",
+  "title": "Basilica of Santa Maria Novella",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_santa_maria_novella",
+        "output": "assets/places/sp/spz/basilica_of_santa_maria_novella/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:84f20a5c870832eedffd5bcafe5d6ae411435ee1025ac12a64168c0ad7e8a278"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_santa_maria_novella",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "novella-basilica-model",
+        "path": "models/novella-basilica-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

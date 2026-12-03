@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_bom_jesus",
+  "kind": "static-structure",
+  "title": "Basilica of Bom Jesus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_bom_jesus",
+        "output": "assets/places/td/tdu/basilica_of_bom_jesus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cb8b3e1c12ecd9beb4a07730ff5cce84fca18ea845a769bef2aa64927420a887"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_bom_jesus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "old-goa-model",
+        "path": "models/old-goa-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

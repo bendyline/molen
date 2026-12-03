@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.qaleh_dokhtar_firuzabad",
+  "kind": "static-structure",
+  "title": "Qaleh Dokhtar, Firuzabad",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.qaleh_dokhtar_firuzabad",
+        "output": "assets/places/tj/tjj/qaleh_dokhtar_firuzabad/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3a7bae90fa95bd03065743bcacdcee1c236c4a7882ce096410a6ab1a94cdea19"
+      }
+    ],
+    "generators": [
+      {
+        "id": "qaleh_dokhtar_firuzabad",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "fortress",
+        "path": "models/fortress.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

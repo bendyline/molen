@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trinidad_parana_iglesia_mayor",
+  "kind": "static-structure",
+  "title": "Iglesia Mayor, La Santísima Trinidad de Paraná",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trinidad_parana_iglesia_mayor",
+        "output": "assets/places/6g/6g0/trinidad_parana_iglesia_mayor/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff97199f4af2e115ca217cf66981b5e1f68a86680048cbb342fba1e3eec9c7e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trinidad_parana_iglesia_mayor",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "format": "parts@1",
+  "name": "suburban-house",
+  "colors": {
+    "wall": "#e8dcc4",
+    "roof": "#8b4a3c",
+    "trim": "#ffffff",
+    "door": "#3f6e8c",
+    "glass": "#9cc4dd",
+    "brick": "#9e5b44",
+    "step": "#b0aaa0"
+  },
+  "parts": [
+    { "id": "walls", "shape": "box", "size": [10, 6, 8], "color": "wall" },
+    {
+      "id": "roof",
+      "shape": "wedge",
+      "ridge": "x",
+      "size": [10.8, 3.2, 8.8],
+      "color": "roof",
+      "on": "walls"
+    },
+    {
+      "id": "chimney",
+      "shape": "box",
+      "size": [0.9, 3.4, 0.9],
+      "color": "brick",
+      "on": "walls",
+      "offset": [3.4, 0, -1.6]
+    },
+    {
+      "id": "step",
+      "shape": "box",
+      "size": [1.6, 0.18, 0.8],
+      "color": "step",
+      "against": { "part": "walls", "side": "front" }
+    },
+    {
+      "id": "door",
+      "shape": "box",
+      "size": [1.0, 2.2, 0.08],
+      "color": "door",
+      "against": { "part": "walls", "side": "front" },
+      "offset": [0, 0.18, 0]
+    },
+    {
+      "id": "porch-roof",
+      "shape": "wedge",
+      "ridge": "x",
+      "size": [2.2, 0.5, 1.4],
+      "color": "roof",
+      "against": { "part": "walls", "side": "front" },
+      "offset": [0, 2.6, 0]
+    },
+    {
+      "id": "window-front",
+      "shape": "box",
+      "size": [1.3, 1.4, 0.08],
+      "color": "glass",
+      "against": { "part": "walls", "side": "front" },
+      "offset": [2.8, 0.9, 0],
+      "mirror": "x"
+    },
+    {
+      "id": "sill",
+      "shape": "box",
+      "size": [1.5, 0.08, 0.16],
+      "color": "trim",
+      "against": { "part": "walls", "side": "front" },
+      "offset": [2.8, 0.82, 0],
+      "mirror": "x"
+    },
+    {
+      "id": "window-upper",
+      "shape": "box",
+      "size": [1.3, 1.4, 0.08],
+      "color": "glass",
+      "against": { "part": "walls", "side": "front" },
+      "offset": [-3, 3.9, 0],
+      "repeat": { "count": 3, "step": [3, 0, 0] }
+    },
+    {
+      "id": "window-side",
+      "shape": "box",
+      "size": [0.08, 1.4, 1.3],
+      "color": "glass",
+      "against": { "part": "walls", "side": "right" },
+      "offset": [0, 0.9, -1.8],
+      "repeat": { "count": 2, "step": [0, 3, 0] },
+      "mirror": "x"
+    },
+    {
+      "id": "window-back",
+      "shape": "box",
+      "size": [1.3, 1.4, 0.08],
+      "color": "glass",
+      "against": { "part": "walls", "side": "back" },
+      "offset": [-2.5, 0.9, 0],
+      "repeat": { "count": 2, "step": [5, 0, 0] }
+    }
+  ]
+}

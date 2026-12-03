@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,15 +17,42 @@
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
         "output": "assets/places/gc/gcv/c13_forth_bridge_scotland/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:d6ca720229b5de06678b5d96333470f642e44f735a3c25adf4ebcc1dfccd493e"
+        "sha256": "sha256:91b3377d9407c3cbe9d2bc06bc41ac967dbea7851d8341761988eb6922fb0f17"
+      }
+    ],
+    "generators": [
+      {
+        "id": "c13_forth_bridge_scotland",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
-      "preview.png"
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "geographic-controls.json",
+      "review-water.json",
+      "detail-preview.webp"
     ]
   }
 }

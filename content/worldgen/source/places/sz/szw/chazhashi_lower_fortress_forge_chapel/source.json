@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chazhashi_lower_fortress_forge_chapel",
+  "kind": "static-structure",
+  "title": "St. George’s Forge Chapel at Chazhashi Lower Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chazhashi_lower_fortress_forge_chapel",
+        "output": "assets/places/sz/szw/chazhashi_lower_fortress_forge_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1577d52bfcf8d95cfa1d8f76a234765d0acd7dd974d0096862bf197863cb5c83"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chazhashi_lower_fortress_forge_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

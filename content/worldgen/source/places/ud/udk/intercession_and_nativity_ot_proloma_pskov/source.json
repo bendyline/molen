@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.intercession_and_nativity_ot_proloma_pskov",
+  "kind": "static-structure",
+  "title": "Church of the Intercession and Nativity at Prolom",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.intercession_and_nativity_ot_proloma_pskov",
+        "output": "assets/places/ud/udk/intercession_and_nativity_ot_proloma_pskov/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f19440dcb2d8ae360d1c6e1867fed3ba3e21bd59f305ce27f33a93c6774eebc6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "intercession_and_nativity_ot_proloma_pskov",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "intercession-and-nativity-ot-proloma-pskov-model",
+        "path": "models/intercession-and-nativity-ot-proloma-pskov-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

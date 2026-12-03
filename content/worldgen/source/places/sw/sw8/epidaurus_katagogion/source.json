@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_katagogion",
+  "kind": "static-structure",
+  "title": "Katagogion of Epidaurus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "guesthouse-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_katagogion",
+        "output": "assets/places/sw/sw8/epidaurus_katagogion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1cc30384e2abd962cda81f47aa89f14f0d29ce5a8d302e61280aff8dd7b571f8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_katagogion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

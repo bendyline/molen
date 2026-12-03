@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bodrum_mosque",
+  "kind": "static-structure",
+  "title": "Bodrum Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bodrum_mosque",
+        "output": "assets/places/sx/sxk/bodrum_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:412f56c95ede7ded7d1755d7619721f7b814f9cb7357735a32c0c8e9310ed883"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bodrum_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "bodrum-mosque-byzantine-brick-drum-and-minaret-model",
+        "path": "models/bodrum-mosque-byzantine-brick-drum-and-minaret-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

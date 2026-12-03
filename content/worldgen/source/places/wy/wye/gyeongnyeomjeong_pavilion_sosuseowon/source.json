@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gyeongnyeomjeong_pavilion_sosuseowon",
+  "kind": "static-structure",
+  "title": "Gyeongnyeomjeong Pavilion, Sosuseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gyeongnyeomjeong_pavilion_sosuseowon",
+        "output": "assets/places/wy/wye/gyeongnyeomjeong_pavilion_sosuseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:36a715ee0e1ddaf4d18b5d9177f32bef7d2478bcb661de73aea49a4b3960879f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gyeongnyeomjeong_pavilion_sosuseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

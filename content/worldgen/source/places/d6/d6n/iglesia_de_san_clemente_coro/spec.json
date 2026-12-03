@@ -1,0 +1,418 @@
+{
+  "id": "iglesia_de_san_clemente_coro",
+  "planId": "iglesia_de_san_clemente_coro",
+  "title": "Iglesia de San Clemente, Coro",
+  "assetId": "molen.worldgen.structure.iglesia_de_san_clemente_coro",
+  "category": "religious",
+  "mapFeatureId": "way/1194221626",
+  "wikidataId": "Q61657533",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -69.67891663312912,
+    "latitude": 11.40915796812645
+  },
+  "visualBrief": "Iglesia de San Clemente has an ochre lime-plastered front with white pilasters and a scalloped parapet. Paired dark windows and a carved rounded gate face the street, with warm terracotta roof planes over the broad crossing and narrow nave.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d6/d6n/iglesia_de_san_clemente_coro/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/658/maps/",
+    "https://whc.unesco.org/document/127205",
+    "https://iamvenezuela.org/2017/02/iglesia-de-san-clemente/",
+    "https://www.openstreetmap.org/way/1194221626"
+  ],
+  "geographicProposal": {
+    "id": "iglesia-de-san-clemente-coro",
+    "title": "Iglesia de San Clemente, Coro",
+    "asset": "molen.worldgen.structure.iglesia_de_san_clemente_coro",
+    "anchor": [
+      -69.67891663312912,
+      11.40915796812645
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 27.719,
+    "bounds": [
+      -69.67903542848441,
+      11.408977117928242,
+      -69.67879717151557,
+      11.409257266142463
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q61657533",
+      "names": [
+        "Iglesia de San Clemente, Coro",
+        "Iglesia de San Clemente",
+        "San Clemente Church Coro",
+        "Iglesia San Clemente de Coro"
+      ],
+      "maxDistance": 17
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -10.962921811267734,
+          -5.1910368448589
+        ],
+        [
+          -8.016688029281795,
+          9.336155750555918
+        ],
+        [
+          -1.6659174328669906,
+          8.055981958517805
+        ],
+        [
+          0.2982384208589792,
+          17.774169533746317
+        ],
+        [
+          6.649009017273784,
+          16.48286414076574
+        ],
+        [
+          4.684853163547814,
+          6.764676167629659
+        ],
+        [
+          11.035623759031296,
+          5.484502271749079
+        ],
+        [
+          8.089389976114035,
+          -9.053824046393856
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Suppress the exact named church polygon. Keep the cross pavilion, neighboring roofs, and adjacent street and paving."
+    },
+    "source": "https://www.openstreetmap.org/way/1194221626",
+    "note": "The modeled church preserves its directly mapped body geometry and terracotta front steps. The separate Cruz de San Clemente pavilion and pedestrian plaza remain as host context.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:4608306ac6b4c96438ebfae7c8107d7a4c6cdf0319f17506ae89bd2ab0c373d6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "earth": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.98
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "clay": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.95
+      },
+      "boards": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "rafters": {
+        "slot": "trim",
+        "graph": "wood_log",
+        "roughness": 0.91
+      },
+      "fitting": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.46,
+    "module": "content/worldgen/source/places/d6/d6n/iglesia_de_san_clemente_coro/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "boards": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "rafters": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.91
+          },
+          "fitting": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "boards": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "rafters": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.91
+          },
+          "fitting": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.059
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "boards": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "rafters": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.91
+          },
+          "fitting": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.024
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 27.719,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.730216449423628,
+        3.44,
+        6.995888152203684
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "ochre-baroque-street-front",
+      "position": [
+        14.5238884026171,
+        5.54,
+        29.711599850366934
+      ],
+      "lookAt": [
+        2.888823883814301,
+        3.35,
+        12.576974857584158
+      ],
+      "fov": 45
+    },
+    {
+      "name": "scalloped-front-and-paired-recesses",
+      "position": [
+        5.7434072938021705,
+        4.3,
+        27.609398266849276
+      ],
+      "lookAt": [
+        3.4589240639425274,
+        4.24,
+        17.113954666291463
+      ],
+      "fov": 47
+    },
+    {
+      "name": "timber-double-door-and-clay-steps",
+      "position": [
+        7.568791560638802,
+        1.99,
+        23.516664183331844
+      ],
+      "lookAt": [
+        3.623470249285935,
+        2.27,
+        17.019484814545347
+      ],
+      "fov": 49
+    },
+    {
+      "name": "long-nave-and-crossing-roof",
+      "position": [
+        -18.769801515256265,
+        14.5,
+        28.27887110685084
+      ],
+      "lookAt": [
+        0.5360967536126323,
+        3.2,
+        5.176388728714835
+      ],
+      "fov": 45
+    },
+    {
+      "name": "surveyed-cross-plan-and-tile-roof",
+      "position": [
+        19.17636015106991,
+        28,
+        -21.21950073296867
+      ],
+      "lookAt": [
+        1.3440139712934038,
+        3.1,
+        5.13552591707686
+      ],
+      "fov": 43
+    }
+  ],
+  "limitations": [
+    "Standing church exterior including the photographed closed door only. Side openings and the mixed-clay roof are photo estimates.",
+    "Historical cross pavilion, nearby buildings and plaza furniture are independent context. The source uses relative Terrarium grade and PMTiles identity."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.054224014282227,
+      -0.9269999861717224,
+      -9.157535552978516
+    ],
+    "max": [
+      11.113104820251465,
+      7.806000232696533,
+      18.132186889648438
+    ]
+  },
+  "size": [
+    22.16732883453369,
+    8.733000218868256,
+    27.289722442626953
+  ],
+  "mesh": {
+    "triangles": 2110,
+    "vertices": 4178,
+    "materials": 7,
+    "bytes": 179912,
+    "sha256": "sha256:b8a857a00a28055646884260e171e18d138fb559ea0e0859b11dbe00ee0ebd9a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_log",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

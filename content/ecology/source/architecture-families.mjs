@@ -165,7 +165,12 @@ export const architectureFamilies = [
     id: 'northern',
     title: 'Northern timber',
     roofForms: { gable: 6, 'half-hip': 1, hip: 0.5 },
-    regions: ['library.nordic', 'library.iceland', 'library.baltic'],
+    regions: [
+      'library.nordic',
+      'library.iceland',
+      'library.baltic',
+      'site.stockholm.skogskyrkogarden',
+    ],
     // Falu red, ochre yellow, white and grey boarding; dark tile and sheet above.
     walls: [
       {

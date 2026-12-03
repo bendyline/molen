@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.congonhas_bom_jesus_basilica",
+  "kind": "static-structure",
+  "title": "Basilica of Bom Jesus de Matozinhos, Congonhas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.congonhas_bom_jesus_basilica",
+        "output": "assets/places/7h/7h2/congonhas_bom_jesus_basilica/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80afeb88a05e1d63519c5a40a045f41250cb50f7f720c93d090df653fa395890"
+      }
+    ],
+    "generators": [
+      {
+        "id": "congonhas_bom_jesus_basilica",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "basilica",
+        "path": "models/basilica.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/congonhas-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

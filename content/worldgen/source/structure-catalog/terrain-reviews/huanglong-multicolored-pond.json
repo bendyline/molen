@@ -1,0 +1,70 @@
+{
+  "format": "molen/world-heritage-terrain-review@1",
+  "unescoId": "638",
+  "status": "reviewed",
+  "reviewedOn": "2026-11-29",
+  "scope": "The upper Multicolored Pond perimeter, modeled travertine pools and mineral shelves, and its native boardwalk and temple surroundings.",
+  "references": [
+    "https://whc.unesco.org/en/list/638/",
+    "https://www.openstreetmap.org/way/344950975",
+    "https://www.openstreetmap.org/way/361200396"
+  ],
+  "sources": {
+    "vectorArchive": "https://build.protomaps.com/20261128.pmtiles",
+    "terrain": "Mapzen Terrarium z15",
+    "placementReport": "content/worldgen/source/places/wm/wmc/huanglong_multicolored_pond/placement-report.json"
+  },
+  "authoredFeatures": [
+    {
+      "targetId": "huanglong_multicolored_pond",
+      "placementId": "huanglong-multicolored-pond",
+      "anchor": [
+        103.83302628993988,
+        32.72590662460368
+      ],
+      "review": "content/worldgen/source/places/wm/wmc/huanglong_multicolored_pond/placement-report.json",
+      "sourceHash": "sha256:99283c31c70f45f33b6efb091ace1e3537cb2552c427d900f5c7a2e91c2c514f"
+    }
+  ],
+  "views": [
+    {
+      "name": "Upper pond terraces and calcite shelves",
+      "frame": "medium-fi/upper-pond-overview.png",
+      "sha256": "sha256:ca8d6b5b0a05b27cabcd2c68428be2d9a69dc0fb1d2b71d78b8c059314485e98",
+      "renderer": "Molen medium-fi geographic fixture",
+      "cameraLocalMetres": [
+        -103,
+        76,
+        116
+      ],
+      "lookAtLocalMetres": [
+        8,
+        2.2,
+        -4
+      ],
+      "origin": [
+        103.83302628993988,
+        32.72590662460368
+      ]
+    },
+    {
+      "name": "Native pond boundary, temple and boardwalk",
+      "frame": "native-canonical-view.png",
+      "sha256": "sha256:3fecb5331daed65bdcfb961022e8922bd916afaccef7f538d6fc9a5e9280d669",
+      "renderer": "Archived Protomaps outer water and temple, public Terrarium z15, marked native boardwalk ribbons and the canonical close-up GLB with Molen cutout controllers.",
+      "origin": [
+        103.83302628993988,
+        32.72590662460368
+      ]
+    }
+  ],
+  "observations": [
+    "All 14 boundary probe pairs match the mapped wet and dry sides. The model replaces the flat water polygon and restores it upon unload.",
+    "The authored water falls more than 10.5 metres through 25 fitted stages. The positions and shapes of individual cells use photo references, with boundary grades from the native terrain.",
+    "All 42 outside trail and ground samples stay unchanged. The mapped temple remains independent from the pond."
+  ],
+  "openFidelityWork": [
+    "Scope the downstream Huanglong terraces and seasonal water states.",
+    "Review Huanglong Temple and other independently mapped structures within the wider property."
+  ]
+}

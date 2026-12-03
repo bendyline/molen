@@ -1,0 +1,413 @@
+{
+  "id": "perivleptos_belfry_ohrid",
+  "planId": "perivleptos_belfry_ohrid",
+  "title": "Perivleptos Belfry",
+  "assetId": "molen.worldgen.structure.perivleptos_belfry_ohrid",
+  "category": "tower",
+  "mapFeatureId": "way/1500252165",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.795498325,
+    "latitude": 41.114359975
+  },
+  "visualBrief": "The freestanding Perivleptos belfry pairs a square stone shaft with a bright octagonal bell stage, dark arched louvers and a curved standing-seam cap topped by a pale cross.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srq/perivleptos_belfry_ohrid/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/99/",
+    "https://www.openstreetmap.org/way/1500252165"
+  ],
+  "geographicProposal": {
+    "id": "perivleptos-belfry-ohrid",
+    "title": "Perivleptos Belfry",
+    "asset": "molen.worldgen.structure.perivleptos_belfry_ohrid",
+    "anchor": [
+      20.795498325,
+      41.114359975
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 745.066,
+    "bounds": [
+      20.79543715298806,
+      41.114313534054226,
+      20.795559547011937,
+      41.11440636595849
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Perivleptos Belfry",
+        "Perivleptos Belfry",
+        "Perivleptos Bell Tower",
+        "Камбанарија на Пресвета Богородица Перивлепта",
+        "Bell tower of Church of Holy Mother of God Perivleptos"
+      ],
+      "maxDistance": 10
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.130371225764975,
+          2.62435652455315
+        ],
+        [
+          -2.593616347294301,
+          -3.1642572106793523
+        ],
+        [
+          3.134564623236656,
+          -2.6299234433099627
+        ],
+        [
+          2.58942295005545,
+          3.1698218123055995
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the standalone bell tower’s exact native four-corner polygon. The separate church and compound stays intact."
+    },
+    "source": "https://www.openstreetmap.org/way/1500252165",
+    "note": "Freestanding belfry based on OSM way 1500252165 and the equivalent archival building ID. No rendering alterations to the neighboring church, approach or courtyard.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:cb0244fe97fb649467d9c33cd812f5e07b64e1f40d32ed17571b1acb0ddbba96"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.81,
+        "metallic": 0.25
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.82,
+        "metallic": 0.37
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.32,
+    "module": "content/worldgen/source/places/sr/srq/perivleptos_belfry_ohrid/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81,
+            "metallic": 0.25
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.82,
+            "metallic": 0.37
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81,
+            "metallic": 0.25
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.82,
+            "metallic": 0.37
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.046
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81,
+            "metallic": 0.25
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.82,
+            "metallic": 0.37
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.017
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 745.066,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        10,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stone-shaft-and-louvered-bell-stage",
+      "position": [
+        -20.512444246246957,
+        12,
+        15.140661512781072
+      ],
+      "lookAt": [
+        0,
+        9.4,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "plaster-stage-louvers-and-cornice",
+      "position": [
+        7.2491365783050625,
+        14.7,
+        11.531696270240541
+      ],
+      "lookAt": [
+        0,
+        13.4,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof-seams-and-pale-decorative-cross",
+      "position": [
+        -9.277508951192033,
+        22.4,
+        9.972854539225555
+      ],
+      "lookAt": [
+        0,
+        16.3,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "rear-arched-shaft-and-historic-cornice",
+      "position": [
+        14.445051781909758,
+        5.5,
+        -14.708517227033655
+      ],
+      "lookAt": [
+        0,
+        8.8,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "long-view-reading-from-the-courtyard",
+      "position": [
+        -40.273639465498746,
+        12,
+        22.316674577611742
+      ],
+      "lookAt": [
+        0,
+        9.45,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "Height, upper-level details and the representative bell are photograph-derived approximations.",
+    "The latest photo controls the curved roof profile. The independent church, cloister and gate are outside scope.",
+    "The Terrarium datum resolves the local ground slope at its archived resolution."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.2368037700653076,
+      -0.8600000143051147,
+      -3.2718420028686523
+    ],
+    "max": [
+      3.2411398887634277,
+      19.5,
+      3.2775957584381104
+    ]
+  },
+  "size": [
+    6.477943658828735,
+    20.360000014305115,
+    6.549437761306763
+  ],
+  "mesh": {
+    "triangles": 3410,
+    "vertices": 6980,
+    "materials": 7,
+    "bytes": 296520,
+    "sha256": "sha256:547f7e3087705a86c311d4d16d846f35c037dfa4d5d67623f88d357604e73b50"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sangdeoksa_shrine_dosanseowon",
+  "kind": "static-structure",
+  "title": "Sangdeoksa Shrine, Dosanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sangdeoksa_shrine_dosanseowon",
+        "output": "assets/places/wy/wye/sangdeoksa_shrine_dosanseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f6f730b8e7c6039c3446220c5e114aef815949c847ffbb10c9b1c01c1e4787c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sangdeoksa_shrine_dosanseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Portal de Ses Taules, Ibiza",
+  "seed": "ibiza_portal_de_ses_taules",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [7.727877662713156, 4.1, -13.52330975871436],
+    "lookAt": [0, 3.85, 0],
+    "fov": 55
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.ibiza_portal_de_ses_taules",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#8b8b8b", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.2201779428804084, 0.83, -0.6434451596437352],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

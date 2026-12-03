@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.targu_jiu_holy_apostles_church",
+  "kind": "static-structure",
+  "title": "Church of the Holy Apostles Peter and Paul, Târgu Jiu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.targu_jiu_holy_apostles_church",
+        "output": "assets/places/u8/u80/targu_jiu_holy_apostles_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c458f035b529b10718a04bfdefbc2c4d458f5b070782302c8d0dfa6a24572e8a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "targu_jiu_holy_apostles_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

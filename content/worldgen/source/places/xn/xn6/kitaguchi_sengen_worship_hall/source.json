@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kitaguchi_sengen_worship_hall",
+  "kind": "static-structure",
+  "title": "Kitaguchi Sengen Worship Hall and Sanctuary",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kitaguchi_sengen_worship_hall",
+        "output": "assets/places/xn/xn6/kitaguchi_sengen_worship_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fa0775cff7d4d597b08a95f4d3b95d0c245303650cccb4cc91c134f509411836"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kitaguchi_sengen_worship_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "shrine-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

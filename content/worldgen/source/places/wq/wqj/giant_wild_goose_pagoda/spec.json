@@ -1,0 +1,347 @@
+{
+  "id": "giant_wild_goose_pagoda",
+  "planId": "giant_wild_goose_pagoda",
+  "title": "Giant Wild Goose Pagoda",
+  "assetId": "molen.worldgen.structure.giant_wild_goose_pagoda",
+  "category": "religious",
+  "mapFeatureId": "way/92223044",
+  "wikidataId": "Q1047061",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 108.959335,
+    "latitude": 34.219769
+  },
+  "visualBrief": "The square, seven-storey brick pagoda at the Da Ci’en Temple with progressively narrower tiers, projecting brick eaves, arched openings and a curved cap beneath its finial.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wq/wqj/giant_wild_goose_pagoda/models/wild-goose-pagoda-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda,_Xi%27an.jpg",
+    "https://www.openstreetmap.org/way/92223044"
+  ],
+  "geographicProposal": {
+    "id": "giant-wild-goose-pagoda",
+    "title": "Giant Wild Goose Pagoda",
+    "asset": "molen.worldgen.structure.giant_wild_goose_pagoda",
+    "anchor": [
+      108.959335,
+      34.219769
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 430.072053,
+    "bounds": [
+      108.95925787234702,
+      34.21965933439286,
+      108.95959402765062,
+      34.219934265450625
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1047061",
+      "names": [
+        "Giant Wild Goose Pagoda",
+        "大雁塔",
+        "Big Wild Goose Pagoda",
+        "Great Wild Goose Pagoda",
+        "Dayan Pagoda"
+      ],
+      "maxDistance": 50
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.035058,
+          -16.397375
+        ],
+        [
+          21.843131,
+          -16.330584
+        ],
+        [
+          21.769492,
+          10.207992
+        ],
+        [
+          -5.099492,
+          10.1412
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/92223044",
+    "note": "The native exterior outline defines the base orientation. Seven mapped building-part widths and levels establish the tapered elevation. Adjacent temple buildings remain map-generated.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7760469cfb9e176f8a5d326357b4448cb6abb19b8b590eb7d607296f2740c335"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.97
+      },
+      "cornice": {
+        "slot": "trim",
+        "graph": "brick_longformat",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.94
+      },
+      "lattice": {
+        "slot": "window",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "shadow": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 1.125,
+    "module": "content/worldgen/source/places/wq/wqj/giant_wild_goose_pagoda/models/wild-goose-pagoda-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.97
+          },
+          "cornice": {
+            "slot": "trim",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "lattice": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.97
+          },
+          "cornice": {
+            "slot": "trim",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "lattice": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.093
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.97
+          },
+          "cornice": {
+            "slot": "trim",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "lattice": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        8.5,
+        27,
+        -3
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "seven-stepped-storeys",
+      "position": [
+        58,
+        46,
+        79
+      ],
+      "lookAt": [
+        8.5,
+        27,
+        -3
+      ],
+      "fov": 58
+    },
+    {
+      "name": "south-portal-and-brick-cornices",
+      "position": [
+        10.1,
+        5.3,
+        55
+      ],
+      "lookAt": [
+        8.5,
+        28,
+        -3
+      ],
+      "fov": 62
+    },
+    {
+      "name": "upper-eaves-and-finial",
+      "position": [
+        30,
+        68,
+        -25
+      ],
+      "lookAt": [
+        8.5,
+        53,
+        -3
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Roof profiles, window recesses and mouldings are photograph-based approximations. The model covers the pagoda exterior."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.151829242706299,
+      -0.7827699780464172,
+      -16.397375106811523
+    ],
+    "max": [
+      21.890865325927734,
+      64.06158447265625,
+      11.321950912475586
+    ]
+  },
+  "size": [
+    27.042694568634033,
+    64.84435445070267,
+    27.71932601928711
+  ],
+  "mesh": {
+    "triangles": 10544,
+    "vertices": 21106,
+    "materials": 6,
+    "bytes": 890092,
+    "sha256": "sha256:7d1b1edb474e73c1c5f83d13a0a0a1c6b493a380c62c8c1a80f8417f6def3567"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

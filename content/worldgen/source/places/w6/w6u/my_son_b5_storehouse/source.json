@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.my_son_b5_storehouse",
+  "kind": "static-structure",
+  "title": "Mỹ Sơn B5 Storehouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.my_son_b5_storehouse",
+        "output": "assets/places/w6/w6u/my_son_b5_storehouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:09bcd81f5b5abd40bcf787be15975e3704bcccea388a8229a90d66a2c64b98ed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "my_son_b5_storehouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

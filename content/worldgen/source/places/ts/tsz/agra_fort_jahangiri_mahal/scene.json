@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Jahangiri Mahal, Agra Fort",
+  "seed": "agra_fort_jahangiri_mahal",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-103.92959153109538, 22, -19.127527214622766],
+    "lookAt": [-34.428304509313136, 8.32, 3.2235600590613274],
+    "fov": 41
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.agra_fort_jahangiri_mahal",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.73, 0.7, 0.025],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-portable.terrain.json",
+    "heightmap": "terrain-portable.height.png"
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "id": "ghum_railway_station",
+  "planId": "ghum_railway_station",
+  "title": "Ghum Railway Station",
+  "assetId": "molen.worldgen.structure.ghum_railway_station",
+  "category": "railway-station",
+  "mapFeatureId": "way/480697415",
+  "wikidataId": "Q60181073",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 88.25374517604615,
+    "latitude": 27.008342427344346
+  },
+  "visualBrief": "A shallow green canopy shelters Ghum’s platform below a painted station sign. The adjoining red timber and brick museum wing has diamond window bars, feathered eaves and a shaded trackside veranda.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tu/tuy/ghum_railway_station/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/944/",
+    "https://whc.unesco.org/uploads/nominations/944ter.pdf",
+    "https://commons.wikimedia.org/wiki/File:2024-03-05_Ghum_railway_station.jpg",
+    "https://commons.wikimedia.org/wiki/File:2024-03-14_Ghum_railway_station.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ghum_Railway_Station_from_overbridge.jpg",
+    "https://www.openstreetmap.org/way/480697415"
+  ],
+  "geographicProposal": {
+    "id": "ghum-railway-station",
+    "title": "Ghum Railway Station",
+    "asset": "molen.worldgen.structure.ghum_railway_station",
+    "anchor": [
+      88.25374517604615,
+      27.008342427344346
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2259.6962693637006,
+    "bounds": [
+      88.25337673444747,
+      27.00821843429586,
+      88.25408196555253,
+      27.008458865830878
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q60181073",
+      "names": [
+        "Ghum Railway Station",
+        "Ghoom",
+        "Ghum",
+        "Ghum Railway Museum",
+        "Ghoom Railway Station"
+      ],
+      "maxDistance": 24
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -34.58616593852639,
+          -0.4899227390997112
+        ],
+        [
+          -32.72403366304934,
+          -5.544281771406531
+        ],
+        [
+          -10.378446355462074,
+          -10.864659702870995
+        ],
+        [
+          31.386520395055413,
+          -0.4899227390997112
+        ],
+        [
+          28.46031253412366,
+          9.352776432409883
+        ],
+        [
+          23.405953500419855,
+          8.02268194919452
+        ],
+        [
+          17.5535377766937,
+          11.746946499682963
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Retire only the mapped station building duplicate. Both narrow-gauge lines, platforms outside the building, surrounding roads and related points remain."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -34.239762156347005,
+          -0.5993984469039535
+        ],
+        [
+          17.461871051021497,
+          11.503607298607212
+        ],
+        [
+          23.124028571284693,
+          8.028357650174662
+        ],
+        [
+          28.25900101985395,
+          9.124832450482785
+        ],
+        [
+          31.069086850660714,
+          -0.36002550695977575
+        ],
+        [
+          -10.566475993722204,
+          -10.203820726653491
+        ],
+        [
+          -32.566704246954885,
+          -5.634636463418965
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Keep the open platform above incidental hillside interpolation. The outline is inset inside the mapped station and its two rail corridors."
+    },
+    "source": "https://www.openstreetmap.org/way/480697415",
+    "note": "Ghum’s historic station canopy and attached railway museum on the Darjeeling Himalayan Railway.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:79d59fe6b892bc357e09133d258b890fea4b81cd5ace06d8ec578f5324d48005"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.91
+      },
+      "timber": {
+        "slot": "wall",
+        "graph": "wood_board_batten",
+        "roughness": 0.92
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "plaster": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "ghum-window-and-sign-detail",
+        "roughness": 0.57
+      }
+    },
+    "errorMeters": 1.22,
+    "module": "content/worldgen/source/places/tu/tuy/ghum_railway_station/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.91
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "ghum-window-and-sign-detail",
+            "roughness": 0.57
+          }
+        },
+        "errorMeters": 0.41
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.91
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "ghum-window-and-sign-detail",
+            "roughness": 0.57
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.91
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "plaster": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "ghum-window-and-sign-detail",
+            "roughness": 0.57
+          }
+        },
+        "errorMeters": 0.044
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -1.9768097133717477,
+        3.68,
+        0.13897456338047487
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-canopy-and-museum-range",
+      "position": [
+        -53.855079497037416,
+        15.8,
+        25.070561441339155
+      ],
+      "lookAt": [
+        -3.5736635670323484,
+        4.18,
+        0.2478679518357927
+      ],
+      "fov": 58
+    },
+    {
+      "name": "built-1891-platform-entrance",
+      "position": [
+        -44.03303644374577,
+        3.5,
+        -5.392561679235421
+      ],
+      "lookAt": [
+        -29.58609821341956,
+        3.48,
+        -3.1403681331255315
+      ],
+      "fov": 61
+    },
+    {
+      "name": "covered-platform-iron-posts-and-arches",
+      "position": [
+        -30.41280990757499,
+        3.17,
+        3.506153346170737
+      ],
+      "lookAt": [
+        -18.273231239457388,
+        3.65,
+        -0.0915583933359283
+      ],
+      "fov": 62
+    },
+    {
+      "name": "east-annex-and-red-timber-museum",
+      "position": [
+        39.74748627471155,
+        7.4,
+        -6.248898658499858
+      ],
+      "lookAt": [
+        17.13281356343861,
+        3.75,
+        -1.1184427175520124
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rail-side-eaves-and-diamond-windows",
+      "position": [
+        1.730660143511506,
+        4.39,
+        13.125874395915648
+      ],
+      "lookAt": [
+        6.342369022211372,
+        4.74,
+        5.578355517627176
+      ],
+      "fov": 61
+    },
+    {
+      "name": "roof-plan-and-independent-track-corridors",
+      "position": [
+        0.08453359198876487,
+        63.9,
+        -0.3747021612678223
+      ],
+      "lookAt": [
+        -1.0735227737351485,
+        2.4,
+        -0.604714017062947
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The station model covers the historic canopy, attached museum range and its covered approach within the mapped footprint. The tracks, trains, railway museum exhibits and separate roadside buildings are host features.",
+    "Both main and siding rail lines remain. Terrarium height samples vary across the steep site. Graded stone footings and a localized ground opening give the building a clear platform and preserve the existing track corridors.",
+    "Exact date, station name and altitude numerals on the visible entry signs are represented. Letterforms, window spacing and museum exterior dimensions are based on current photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -34.23976135253906,
+      -3.517317295074463,
+      -10.203821182250977
+    ],
+    "max": [
+      31.0690860748291,
+      8.56522274017334,
+      11.503607749938965
+    ]
+  },
+  "size": [
+    65.30884742736816,
+    12.082540035247803,
+    21.70742893218994
+  ],
+  "mesh": {
+    "triangles": 6548,
+    "vertices": 13482,
+    "materials": 7,
+    "bytes": 568140,
+    "sha256": "sha256:2800f7b0fbb07b44fd92bd0372743468255cc0cb54090ae64a34e3f31d0887e8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_board_batten",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

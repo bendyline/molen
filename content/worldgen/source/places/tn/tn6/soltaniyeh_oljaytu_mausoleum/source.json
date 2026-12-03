@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.soltaniyeh_oljaytu_mausoleum",
+  "kind": "static-structure",
+  "title": "Mausoleum of Oljaytu, Soltaniyeh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "mausoleum-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.soltaniyeh_oljaytu_mausoleum",
+        "output": "assets/places/tn/tn6/soltaniyeh_oljaytu_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5121ffbbe837cf94bb4b5bd430baeac614e1e74a45a3808e4c3ecfab1e2a8098"
+      }
+    ],
+    "generators": [
+      {
+        "id": "soltaniyeh_oljaytu_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

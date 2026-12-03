@@ -1,0 +1,479 @@
+{
+  "id": "letoon_agora",
+  "planId": "letoon_agora",
+  "title": "Agora at Letoon",
+  "assetId": "molen.worldgen.structure.letoon_agora",
+  "category": "ruins",
+  "mapFeatureId": "way/1024659561",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 29.288802444934845,
+    "latitude": 36.33135011492405
+  },
+  "visualBrief": "The mapped Agora at Letoon retains interrupted lines of low limestone columns and base molds, a perpendicular return, and roofless cell walls. The bounded waterlogged excavation captures the documented wet-season view.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/swk/letoon_agora/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/484/",
+    "https://www.kulturportali.gov.tr/portal/xanthosletoon",
+    "https://www.openstreetmap.org/way/1024659561",
+    "https://followinghadrianphotography.com/2026/11/01/letoon/",
+    "https://www.arkadaslik-yachting.com/destinations/letoon.html"
+  ],
+  "geographicProposal": {
+    "id": "letoon-agora",
+    "title": "Agora at Letoon",
+    "asset": "molen.worldgen.structure.letoon_agora",
+    "anchor": [
+      29.288802444934845,
+      36.33135011492405
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 7.109417404780828,
+    "bounds": [
+      29.288405298347495,
+      36.331054536085894,
+      29.289196601652502,
+      36.331634364936484
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Agora at Letoon",
+        "Agora",
+        "Letoon Agora",
+        "Agora of Letoon",
+        "Letoon Portico",
+        "Letoon Stoa"
+      ],
+      "maxDistance": 36
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -15.662736953633422,
+          -26.64368735994977
+        ],
+        [
+          -9.408721975907387,
+          -23.51667986963896
+        ],
+        [
+          -2.1925508477619586,
+          -19.908594306133683
+        ],
+        [
+          4.302003167568926,
+          -16.05996970517548
+        ],
+        [
+          10.79655718289981,
+          -12.21134510307635
+        ],
+        [
+          17.291111198230695,
+          -8.843798575883078
+        ],
+        [
+          24.026204251166426,
+          -4.7546349374719465
+        ],
+        [
+          29.79914115368277,
+          -1.3870884114195945
+        ],
+        [
+          26.431594627214903,
+          4.866926566349718
+        ],
+        [
+          23.064048100747037,
+          10.39932443176025
+        ],
+        [
+          18.97488446146463,
+          16.65333940952956
+        ],
+        [
+          15.366798897391915,
+          22.185737274369636
+        ],
+        [
+          12.239791408528895,
+          23.14789342418134
+        ],
+        [
+          5.985776430802859,
+          21.94519823691671
+        ],
+        [
+          0.45337856589136455,
+          20.501964010487768
+        ],
+        [
+          -5.560097374229825,
+          17.61549555934127
+        ],
+        [
+          -11.573573314351014,
+          14.00740999526553
+        ],
+        [
+          -16.624893104052813,
+          10.639863469213177
+        ],
+        [
+          -21.91675193135946,
+          7.51285598004329
+        ],
+        [
+          -27.689688833875802,
+          4.145309453420477
+        ],
+        [
+          -31.057235360343668,
+          1.2588410034149
+        ],
+        [
+          -27.689688833875802,
+          -5.235713013518721
+        ],
+        [
+          -25.043759420222482,
+          -9.805954726835704
+        ],
+        [
+          -21.435673856149766,
+          -16.781586817534258
+        ],
+        [
+          -18.789744442496442,
+          -22.31398468237433
+        ]
+      ],
+      "preservePaving": true,
+      "minHeight": -1.91,
+      "basis": "The modeled excavation follows the aerially visible bank inside the Agora way and rejoins the native Terrarium at its surveyed perimeter. The independent visitor routes and nearby buildings stay in place."
+    },
+    "source": "https://www.openstreetmap.org/way/1024659561",
+    "note": "Add the mapped surviving portico and cell masonry. The bounded local bed represents wet-season standing water within the archaeological excavation and leaves the native water rows, mapped paths and other landmarks independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6dc7d549430e763ae34798fa5023fa86608d8b6e09f84639fdd62fc12f3be732"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "ashlar": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.93
+      },
+      "rim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "grade": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.98
+      },
+      "water": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "seasonal-standing-water",
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.9
+        ],
+        "roughness": 0.24,
+        "metallic": 0,
+        "doubleSided": true
+      }
+    },
+    "errorMeters": 0.85,
+    "module": "content/worldgen/source/places/sw/swk/letoon_agora/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "rim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "grade": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "seasonal-standing-water",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.9
+            ],
+            "roughness": 0.24,
+            "metallic": 0,
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 0.41
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "rim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "grade": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "seasonal-standing-water",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.9
+            ],
+            "roughness": 0.24,
+            "metallic": 0,
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 0.152
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "rim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "grade": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "seasonal-standing-water",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.9
+            ],
+            "roughness": 0.24,
+            "metallic": 0,
+            "doubleSided": true
+          }
+        },
+        "errorMeters": 0.051
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        -0.25,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "surviving-portico-and-wet-season-agora",
+      "position": [
+        45,
+        32,
+        45
+      ],
+      "lookAt": [
+        0,
+        -0.5,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "broken-column-moldings-over-the-pool",
+      "position": [
+        -27,
+        4.9,
+        11
+      ],
+      "lookAt": [
+        -5,
+        -0.21,
+        7
+      ],
+      "fov": 49
+    },
+    {
+      "name": "limestone-cell-walls-and-back-terrace",
+      "position": [
+        3,
+        12,
+        -40
+      ],
+      "lookAt": [
+        5,
+        -0.02,
+        -9
+      ],
+      "fov": 49
+    },
+    {
+      "name": "parallel-column-lines-and-open-court",
+      "position": [
+        2,
+        58,
+        10
+      ],
+      "lookAt": [
+        0,
+        -0.5,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "weathered-bases-buff-stone-and-silt",
+      "position": [
+        24,
+        5,
+        17
+      ],
+      "lookAt": [
+        12,
+        -0.1,
+        5
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The photographed rows, their spacing and the outer scope follow the registered aerial image. The height and shape of individual worn stones, the floor depth and the photo-observed water level remain approximate.",
+    "The shallow water is an observed wet-season snapshot inside the archaeological excavation. It represents neither a permanent regional water feature nor seasonal water dynamics.",
+    "The masonry beyond the eastern end, modern stone display grids, adjacent paths, temple precinct, theatre and spring basin are independent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -31.057235717773438,
+      -1.5199999809265137,
+      -26.643688201904297
+    ],
+    "max": [
+      29.79914093017578,
+      0.9399088025093079,
+      23.14789390563965
+    ]
+  },
+  "size": [
+    60.85637664794922,
+    2.4599087834358215,
+    49.791582107543945
+  ],
+  "mesh": {
+    "triangles": 24160,
+    "vertices": 71388,
+    "materials": 5,
+    "bytes": 2863204,
+    "sha256": "sha256:69b34af577a53412c66750cebf6336921b9b96d04c1c146670868216d8ebb33d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

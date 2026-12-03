@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hagia_sophia_trabzon",
+  "kind": "static-structure",
+  "title": "Hagia Sophia, Trabzon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hagia_sophia_trabzon",
+        "output": "assets/places/sz/szk/hagia_sophia_trabzon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:553d1efbc88ff33b1f6478f87a401837248b3a31d953e8c5a5670b9df7151f93"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hagia_sophia_trabzon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "trabzon-ayasofya-cross-and-belfry-model",
+        "path": "models/trabzon-ayasofya-cross-and-belfry-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

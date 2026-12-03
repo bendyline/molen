@@ -1,0 +1,99 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "candidateId": "cusco_cathedral",
+  "assetId": "molen.worldgen.structure.cusco_cathedral",
+  "placementId": "cusco-cathedral",
+  "placementHash": "sha256:37a4cc4a86715bdbacec3f7061ffcce0f2449901fd61d5c44dd472553ececfd2",
+  "runtimeShard": "structures/placements/cells/6m.json",
+  "anchor": [
+    -71.97785426000002,
+    -13.516251399999998
+  ],
+  "heading": 0,
+  "datum": "sea-level",
+  "elevation": 3407.7,
+  "mapIdentity": {
+    "name": "Cusco Cathedral",
+    "wikidataId": "Q2942242",
+    "featureIds": [
+      "way/448924553"
+    ]
+  },
+  "archive": "https://build.protomaps.com/20261128.pmtiles",
+  "tiles": [
+    {
+      "zoom": 15,
+      "x": 9832,
+      "y": 17625,
+      "hash": "sha256:fe4dda784aed0c5fac56b3a0a180212f329a2a11788657c8bc14f57df5b55a68"
+    }
+  ],
+  "terrain": [
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9832/17625.png",
+      "tile": {
+        "zoom": 15,
+        "x": 9832,
+        "y": 17625,
+        "hash": "sha256:452b675f17ac0b1838ae82e8d84a2806274b780b976bab73e237a8e81ffd108b"
+      }
+    }
+  ],
+  "sourceFrames": {
+    "buildings": [
+      {
+        "id": 448924553,
+        "pmBuildingId": 35184821013385,
+        "pmCoverage": 0.9974418469018389,
+        "areaM2": 4152.7711203839
+      },
+      {
+        "id": 554501326,
+        "pmBuildingId": 35184926590158,
+        "pmCoverage": 0.997852660943426,
+        "areaM2": 1194.4367251646
+      },
+      {
+        "id": 554501325,
+        "pmBuildingId": 35184926590157,
+        "pmCoverage": 0.9898756029698086,
+        "areaM2": 695.72874934005
+      }
+    ],
+    "overlap": [
+      {
+        "name": "Iglesia de El Triunfo",
+        "areaM2": 0
+      },
+      {
+        "name": "Templo de la Sagrada Familia",
+        "areaM2": 0
+      }
+    ]
+  },
+  "replacementTest": {
+    "removed": [
+      35184821013385
+    ],
+    "preservedChapels": [
+      35184926590157,
+      35184926590158
+    ],
+    "originalCount": 383,
+    "preservedCount": 382,
+    "minimumCoverage": 0.84
+  },
+  "mediumFiTerrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:27e03060c80479b7bb1fa8c780cd6e827508816b4350dc2f70cb267915a56cec"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:29d2802930a42f5f3be54b42972946fba7c4bac345e6621b4f74f320267a4009"
+    }
+  },
+  "groundRestoration": true,
+  "rendererUnloadPassed": true,
+  "notes": "The 47.47 m facade faces the Plaza de Armas at 231.21 degrees. The native cathedral outline matches 99.744 percent of its archived footprint by area against the native outline. The viewer replacement routine removed the main building only and kept both adjoining churches and 380 other archived buildings. The stair apron does not overlap either church."
+}

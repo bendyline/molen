@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.delphi_marmaria_sanctuary",
+  "kind": "static-structure",
+  "title": "Delphi Marmaria Sanctuary",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.delphi_marmaria_sanctuary",
+        "output": "assets/places/sw/swb/delphi_marmaria_sanctuary/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e5cb44280c0817414cdaf8cd3ad454b465c83cbfe6004a1770b936aa18c3b4b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "delphi_marmaria_sanctuary",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "delphi-marmaria-model",
+        "path": "models/delphi-marmaria-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

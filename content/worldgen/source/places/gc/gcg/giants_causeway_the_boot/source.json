@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.giants_causeway_the_boot",
+  "kind": "static-structure",
+  "title": "Giant’s Boot at Port Noffer",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.giants_causeway_the_boot",
+        "output": "assets/places/gc/gcg/giants_causeway_the_boot/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e7a3ad8943140c8e7d606a97e82f7614a84480ed4a0f60a380128f156afc8c68"
+      }
+    ],
+    "generators": [
+      {
+        "id": "giants_causeway_the_boot",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "boot-model",
+        "path": "models/boot-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "group-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

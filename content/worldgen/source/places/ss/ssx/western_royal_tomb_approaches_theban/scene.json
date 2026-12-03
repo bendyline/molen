@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Additional Royal Tomb Approaches, Valley of the Kings",
+  "seed": "western_royal_tomb_approaches_theban",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [132.16929151399628, 84.19, -21.234273726414088],
+    "lookAt": [0, 1.4700000000000002, 0],
+    "fov": 62
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.western_royal_tomb_approaches_theban",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.48, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [704, 1.18, 704] },
+          "materialRef": "palette:#b0a082",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

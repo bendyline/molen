@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_ancient_gymnasium_lower_room",
+  "kind": "static-structure",
+  "title": "Lower-terrace room of the Gymnasium, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_lower_room",
+        "output": "assets/places/sq/sq9/agrigento_ancient_gymnasium_lower_room/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:357b87f1ea708b9a0774a7ff850f3beddb9cbaaab12f0d5e93cf4a899ee29bee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_ancient_gymnasium_lower_room",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "room",
+        "path": "models/room.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

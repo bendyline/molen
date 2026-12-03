@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sulaiman_too_cave_museum_facade",
+  "kind": "static-structure",
+  "title": "Sulaiman-Too Cave Museum Façade",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "museum-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sulaiman_too_cave_museum_facade",
+        "output": "assets/places/tx/tx5/sulaiman_too_cave_museum_facade/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77855c26c86d15cf064035718f89569256cbd58c0a2018902d9819be0289b2fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sulaiman_too_cave_museum_facade",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

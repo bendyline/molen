@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.assumpcio_de_coll",
+  "kind": "static-structure",
+  "title": "Assumpció de Cóll",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.assumpcio_de_coll",
+        "output": "assets/places/sp/sp8/assumpcio_de_coll/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f7f45ae1e27ac8f48b49305db75f479ef94570ed2459017c8e5afa862e50b049"
+      }
+    ],
+    "generators": [
+      {
+        "id": "assumpcio_de_coll",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "assumpcio-de-coll-model",
+        "path": "models/assumpcio-de-coll-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

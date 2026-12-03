@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paquime_mound_of_the_cross",
+  "kind": "static-structure",
+  "title": "Mound of the Cross, Paquimé",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paquime_mound_of_the_cross",
+        "output": "assets/places/9t/9t7/paquime_mound_of_the_cross/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ef9dc6b17b7328675edbf01b5e2520eacfba74555ad77077bb97df0901b9568c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paquime_mound_of_the_cross",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mound",
+        "path": "models/mound.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "grades.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

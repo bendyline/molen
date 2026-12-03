@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uluru_cultural_centre_east_range",
+  "kind": "static-structure",
+  "title": "Uluṟu–Kata Tjuṯa Cultural Centre, East Range",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uluru_cultural_centre_east_range",
+        "output": "assets/places/qg/qgm/uluru_cultural_centre_east_range/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f00576beb6e59adfc0fb42f2b964252160d0ae76c5f0e4185ad026f188d701bb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uluru_cultural_centre_east_range",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

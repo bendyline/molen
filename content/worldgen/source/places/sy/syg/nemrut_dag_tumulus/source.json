@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nemrut_dag_tumulus",
+  "kind": "static-structure",
+  "title": "Nemrut Dağ Tumulus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nemrut_dag_tumulus",
+        "output": "assets/places/sy/syg/nemrut_dag_tumulus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8dd60298cfefa535bb94a1c238c47074fa74305a7924132d7385fde4a66cadc8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nemrut_dag_tumulus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "tumulus-model",
+        "path": "models/tumulus-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "group-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

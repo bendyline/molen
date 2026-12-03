@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bauhaus_dessau_balcony_house_mittelbreite_14",
+  "kind": "static-structure",
+  "title": "Balcony-access house at Mittelbreite 14, Dessau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bauhaus_dessau_balcony_house_mittelbreite_14",
+        "output": "assets/places/u3/u30/bauhaus_dessau_balcony_house_mittelbreite_14/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3430af081270384ea0c501e08595d7a3657594309d2828d12b3255b36c929f87"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bauhaus_dessau_balcony_house_mittelbreite_14",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mittelbreite-14",
+        "path": "models/mittelbreite-14.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "id": "prejmer_fortified_church",
+  "planId": "prejmer_fortified_church",
+  "title": "Fortified Church of Prejmer",
+  "assetId": "molen.worldgen.structure.prejmer_fortified_church",
+  "category": "church",
+  "mapFeatureId": "way/266834556",
+  "wikidataId": "Q16745669",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 25.773747162599218,
+    "latitude": 45.72200724763898
+  },
+  "visualBrief": "The Holy Cross Church at Prejmer combines a long west nave with three polygonal arms, aged lime walls, quatrefoil tracery and an octagonal clock tower above the crossing.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u8/u84/prejmer_fortified_church/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/596/maps/",
+    "https://kirchenburgen.org/en/location/tartlau-prejmer/",
+    "https://commons.wikimedia.org/wiki/Category:Fortified_church_in_Prejmer,_Bra%C8%99ov",
+    "https://www.openstreetmap.org/way/266834556"
+  ],
+  "geographicProposal": {
+    "id": "prejmer-fortified-church",
+    "title": "Fortified Church of Prejmer",
+    "asset": "molen.worldgen.structure.prejmer_fortified_church",
+    "anchor": [
+      25.773747162599218,
+      45.72200724763898
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 519.688,
+    "bounds": [
+      25.773478865481124,
+      45.72184843511562,
+      25.773993634518874,
+      45.722151465015
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q16745669",
+      "names": [
+        "Fortified Church of Prejmer",
+        "The Fortified Church of Prejmer",
+        "Holy Cross Church, Prejmer",
+        "Biserica fortificată din Prejmer",
+        "Kirchenburg Tartlau",
+        "Prázsmár"
+      ],
+      "maxDistance": 13
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -17.54550767526477,
+          -7.4976305326456245
+        ],
+        [
+          -18.851147006056653,
+          2.2984846569257136
+        ],
+        [
+          -9.19097029130365,
+          3.456207361255641
+        ],
+        [
+          -2.196473876721838,
+          4.268839644049371
+        ],
+        [
+          -2.7094036137101796,
+          7.775403603876345
+        ],
+        [
+          -2.9891834702492757,
+          10.870085448492734
+        ],
+        [
+          -1.0928977755605984,
+          15.211545588741249
+        ],
+        [
+          3.5856431595238925,
+          15.679087449998779
+        ],
+        [
+          6.119205193923108,
+          12.651197300638724
+        ],
+        [
+          6.53110331623418,
+          8.599167835879465
+        ],
+        [
+          6.9119147877266505,
+          4.8477009958188475
+        ],
+        [
+          13.028213319098894,
+          5.560145737310021
+        ],
+        [
+          16.649808129388102,
+          3.5786588009769753
+        ],
+        [
+          17.15496620360277,
+          -0.6180860019223955
+        ],
+        [
+          13.976356166443235,
+          -3.501260813142338
+        ],
+        [
+          7.82119932147871,
+          -4.2582333506800945
+        ],
+        [
+          8.24086910656346,
+          -7.653477819995125
+        ],
+        [
+          8.396302360104256,
+          -9.37892992688514
+        ],
+        [
+          6.880828136908049,
+          -13.419827443225982
+        ],
+        [
+          1.6893574648352154,
+          -14.054348540251432
+        ],
+        [
+          -0.968551172838404,
+          -10.77042356223932
+        ],
+        [
+          -1.341590981557198,
+          -7.954040444693766
+        ],
+        [
+          -1.6913158022310677,
+          -5.371428258963438
+        ],
+        [
+          -7.729897706694863,
+          -6.184060541757168
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the named roofed church polygon only. The circular enclosure and cellar ranges, courts and footpaths retain their independent footprints."
+    },
+    "source": "https://www.openstreetmap.org/way/266834556",
+    "note": "Use the court terrain for the church footing. The fortification rooms and courtyard remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:195063e864ceb63545a3141da170cc8431c1ab9fea5bc4b0ecfa8b81ba5da6b8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.98
+      },
+      "limestone": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.91
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.92
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.68
+      }
+    },
+    "errorMeters": 0.264,
+    "module": "content/worldgen/source/places/u8/u84/prejmer_fortified_church/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.91
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.081
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.91
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.039
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.91
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.012
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 519.688,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.6324007496395531,
+        10.218,
+        -0.051906568518168314
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "court-church-and-crossing-tower",
+      "position": [
+        -37.74616434748275,
+        15.615,
+        23.134015692326802
+      ],
+      "lookAt": [
+        -1.17882831076532,
+        11.435,
+        0.11728944427433599
+      ],
+      "fov": 53
+    },
+    {
+      "name": "polygonal-choir-and-lancets",
+      "position": [
+        30.376957065429643,
+        5.638,
+        -11.934415965812665
+      ],
+      "lookAt": [
+        11.314310768255858,
+        7.749,
+        0.7634604373047711
+      ],
+      "fov": 54
+    },
+    {
+      "name": "quatrefoils-and-dressed-stone",
+      "position": [
+        -12.766237844132773,
+        6.14,
+        19.099829666963846
+      ],
+      "lookAt": [
+        1.34847431601664,
+        7.39,
+        11.795543142180586
+      ],
+      "fov": 49
+    },
+    {
+      "name": "octagonal-clock-and-gallery",
+      "position": [
+        -11.913123627677031,
+        18.577,
+        -15.875029619867908
+      ],
+      "lookAt": [
+        2.686419722083568,
+        19.935,
+        -0.12014190276686759
+      ],
+      "fov": 47
+    },
+    {
+      "name": "fitted-four-arm-roof-plan",
+      "position": [
+        -18.892247569257556,
+        48.378,
+        -36.970976505657546
+      ],
+      "lookAt": [
+        -0.06940343395564946,
+        8.925,
+        -0.34216832605482905
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "Tracery, clock hands and worn masonry details are photo-scaled interpretations. The attached west and east shelter polygons, enclosure rooms, and courtyard walls remain independent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.011110305786133,
+      -0.9679999947547913,
+      -14.150925636291504
+    ],
+    "max": [
+      17.26571273803711,
+      28.80900001525879,
+      15.770183563232422
+    ]
+  },
+  "size": [
+    36.27682304382324,
+    29.77700001001358,
+    29.921109199523926
+  ],
+  "mesh": {
+    "triangles": 6882,
+    "vertices": 13634,
+    "materials": 7,
+    "bytes": 577636,
+    "sha256": "sha256:02d15a91ea65e5df27b35d457a7f27b1adda84eb2114fb0067443fe631c6c72d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

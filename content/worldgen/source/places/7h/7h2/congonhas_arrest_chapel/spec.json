@@ -1,0 +1,340 @@
+{
+  "id": "congonhas_arrest_chapel",
+  "planId": "congonhas_arrest_chapel",
+  "title": "Arrest Chapel, Congonhas",
+  "assetId": "molen.worldgen.structure.congonhas_arrest_chapel",
+  "category": "brazilian-baroque-passion-chapel",
+  "mapFeatureId": "way/197820771",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -43.86045015,
+    "latitude": -20.5065786
+  },
+  "visualBrief": "The chapel of the Arrest on the east side of the Congonhas garden. It has a rounded plaster dome, an open stone balustrade, corner finials, blue timber doors, and two oval openings above a short stone stair.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/7h/7h2/congonhas_arrest_chapel/models/arrest.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/334/",
+    "https://www.congonhas.mg.leg.br/congonhas/passos-da-paixao-de-cristo/passos-da-paixao-de-cristo",
+    "https://milapelomundo.weebly.com/congonhas.html",
+    "https://www.openstreetmap.org/way/197820771"
+  ],
+  "geographicProposal": {
+    "id": "congonhas-arrest-chapel",
+    "title": "Arrest Chapel, Congonhas",
+    "asset": "molen.worldgen.structure.congonhas_arrest_chapel",
+    "anchor": [
+      -43.86045015,
+      -20.5065786
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 931.5658065521958,
+    "bounds": [
+      -43.86052559718688,
+      -20.506646797043622,
+      -43.8603633390961,
+      -20.506510374278157
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Arrest Chapel, Congonhas",
+        "Passo da prisão",
+        "Capela da Prisão",
+        "Passo da Prisão de Cristo"
+      ],
+      "maxDistance": 7
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.069914883002639,
+          5.591635391581804
+        ],
+        [
+          -5.86653068754822,
+          -2.798212021589279
+        ],
+        [
+          3.0826398879289627,
+          -5.5948278261348605
+        ],
+        [
+          5.8792556915432215,
+          2.795019587967545
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Retire just the whole mapped Baroque chapel; keep the garden, paths, neighboring houses and the other chapel footprints."
+    },
+    "source": "https://www.openstreetmap.org/way/197820771",
+    "note": "Match the named archived chapel footprint, using the surrounding footway to retain the entrance side and the hillside grade.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:bd92f69c5ab3e23ee5c2573662e5c799066482bbe4f2229a91d2505f29e096da"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      },
+      "paintedWood": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.86
+      },
+      "recess": {
+        "slot": "trim",
+        "graph": "window_punched",
+        "roughness": 0.9
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.87
+      }
+    },
+    "errorMeters": 0.21,
+    "module": "content/worldgen/source/places/7h/7h2/congonhas_arrest_chapel/models/arrest.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "paintedWood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.86
+          },
+          "recess": {
+            "slot": "trim",
+            "graph": "window_punched",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "paintedWood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.86
+          },
+          "recess": {
+            "slot": "trim",
+            "graph": "window_punched",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.035
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "paintedWood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.86
+          },
+          "recess": {
+            "slot": "trim",
+            "graph": "window_punched",
+            "roughness": 0.9
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.012
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.5624482666839867,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stone-stairs-and-blue-portal",
+      "position": [
+        11.382427950138009,
+        4.9,
+        -17.03761526622541
+      ],
+      "lookAt": [
+        0.9532210428017658,
+        4,
+        -0.30227411989767533
+      ],
+      "fov": 48
+    },
+    {
+      "name": "eastern-entry-and-balustrade",
+      "position": [
+        16.67010991809915,
+        2.4,
+        6.25359379225197
+      ],
+      "lookAt": [
+        1.9064420856035316,
+        3,
+        -0.6045482397953507
+      ],
+      "fov": 51
+    },
+    {
+      "name": "cap-and-corner-finials",
+      "position": [
+        -8.883105563485397,
+        12,
+        16.97941210843222
+      ],
+      "lookAt": [
+        0,
+        3.8,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "front-portal-and-ovals",
+      "position": [
+        9.89817362611866,
+        2.85,
+        -2.530327818131264
+      ],
+      "lookAt": [
+        4.413413428172175,
+        2.46,
+        -1.3995291751262366
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The exterior dome, stone profile and door panel details follow the photograph. The chapel remains a closed exterior model and the Passion tableau is outside this scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.19621467590332,
+      -1.4206715822219849,
+      -5.999536514282227
+    ],
+    "max": [
+      7.05137300491333,
+      9,
+      5.999536514282227
+    ]
+  },
+  "size": [
+    13.24758768081665,
+    10.420671582221985,
+    11.999073028564453
+  ],
+  "mesh": {
+    "triangles": 3932,
+    "vertices": 7848,
+    "materials": 5,
+    "bytes": 333068,
+    "sha256": "sha256:91ead19e5ae2edbce3492b0eecbb709fd13deee6d750771e85ed35c395bea815"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

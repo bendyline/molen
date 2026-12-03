@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_stoa_of_kotys",
+  "kind": "static-structure",
+  "title": "Stoa of Kotys, Epidaurus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "foundation-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_stoa_of_kotys",
+        "output": "assets/places/sw/sw8/epidaurus_stoa_of_kotys/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c309f94bae88fee9f1b06a47e0fd0a8ba196ab8f46d1527a2678476786f452db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_stoa_of_kotys",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

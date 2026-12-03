@@ -1,0 +1,278 @@
+{
+  "id": "kerbatch_stone_circles",
+  "planId": "kerbatch_stone_circles",
+  "title": "Kerbatch Stone Circles",
+  "assetId": "molen.worldgen.structure.kerbatch_stone_circles",
+  "category": "archaeological-site",
+  "mapFeatureId": "way/498622054",
+  "wikidataId": "Q2946550",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -15.068060159683228,
+    "latitude": 13.7545509810802
+  },
+  "visualBrief": "The nine surveyed Kerbatch laterite stone circles, including their double ring and the distinctive restored bifid monolith. Irregular upright and fallen stones follow the historical site survey and individual terrain samples.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ed/edm/kerbatch_stone_circles/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1226/",
+    "https://whc.unesco.org/en/list/1226/maps",
+    "https://whc.unesco.org/uploads/nominations/1226.pdf#page=169",
+    "https://whc.unesco.org/document/160142",
+    "https://whc.unesco.org/document/160141",
+    "https://commons.wikimedia.org/wiki/File:Kerr_Batch_stone_circle1.jpg",
+    "https://whc.unesco.org/uploads/nominations/1226.pdf#page=34",
+    "https://www.openstreetmap.org/way/498622054"
+  ],
+  "geographicProposal": {
+    "id": "kerbatch-stone-circles",
+    "title": "Kerbatch Stone Circles",
+    "asset": "molen.worldgen.structure.kerbatch_stone_circles",
+    "anchor": [
+      -15.068060159683228,
+      13.7545509810802
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 20.81158447265625,
+    "bounds": [
+      -15.068622996733051,
+      13.754052135253927,
+      -15.067434603266996,
+      13.754894065798542
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q2946550",
+      "names": [
+        "Kerbatch Stone Circles",
+        "Kerbatch Stone Circles",
+        "Stone Circles of Kerr Batch",
+        "Cercles de Pierres de Kerr Batch"
+      ],
+      "maxDistance": 23
+    },
+    "source": "https://www.openstreetmap.org/way/498622054",
+    "note": "The exact named site fixes the compound anchor. The mapped site and survey anchor both the standing stone rings and restored V stone. Existing ground, museum, roads and quarry remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:fdb7d0841a8c59397fe56ef6f111907d33cecc242bedbbf8a49306ad249a51fe"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "laterite": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "weathered": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 1.85,
+    "module": "content/worldgen/source/places/ed/edm/kerbatch_stone_circles/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "laterite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.47
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "laterite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "laterite": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        2,
+        1.6,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "nine-rings-in-the-kerbatch-compound",
+      "position": [
+        -75,
+        66,
+        72
+      ],
+      "lookAt": [
+        3,
+        1.25,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "restored-bifid-stone-and-repair-seam",
+      "position": [
+        27.74085,
+        1.74376,
+        3.9901099999999996
+      ],
+      "lookAt": [
+        26.34085,
+        0.2537600000000001,
+        -1.80989
+      ],
+      "fov": 48
+    },
+    {
+      "name": "surveyed-double-ring-and-frontal-alignment",
+      "position": [
+        26.202199285714286,
+        3.67839,
+        2.021357857142857
+      ],
+      "lookAt": [
+        19.202199285714286,
+        0.57839,
+        -6.978642142857143
+      ],
+      "fov": 52
+    },
+    {
+      "name": "uneven-weathered-stone-rings",
+      "position": [
+        12.009472500000001,
+        2.71797,
+        -3.2260825
+      ],
+      "lookAt": [
+        7.109472500000001,
+        0.63797,
+        2.7739175
+      ],
+      "fov": 59
+    },
+    {
+      "name": "adjacent-surveyed-rings-and-scatter",
+      "position": [
+        46.18735727272727,
+        4.265479999999999,
+        34.759579090909085
+      ],
+      "lookAt": [
+        25.187357272727272,
+        0.16547999999999996,
+        23.75957909090909
+      ],
+      "fov": 51
+    },
+    {
+      "name": "site-plan-layout-and-independent-museum",
+      "position": [
+        4,
+        120,
+        0
+      ],
+      "lookAt": [
+        4,
+        0,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "Nomination map 12 identifies nine groups including the double ring. The four map corners register within 1.4 m and the mapped museum checks the near-field model within 3.5 m. Individual stone dimensions are survey-derived approximations.",
+    "Stone heights, small chips, lean and exact broken profiles are inferred from published photographs and the plan marks. Archaeological deposits, visitor-laid pebbles, trees, the separate museum and boundary fence are excluded."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -42.52452850341797,
+      -1.283139944076538,
+      -18.9254207611084
+    ],
+    "max": [
+      56.422584533691406,
+      3.3903322219848633,
+      43.112571716308594
+    ]
+  },
+  "size": [
+    98.94711303710938,
+    4.673472166061401,
+    62.03799247741699
+  ],
+  "mesh": {
+    "triangles": 20077,
+    "vertices": 60231,
+    "materials": 2,
+    "bytes": 2411280,
+    "sha256": "sha256:12000c0b6821151f8645339e548b299539e8257d000e338ad90203f8997dd761"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

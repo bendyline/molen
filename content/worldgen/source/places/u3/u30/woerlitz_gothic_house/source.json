@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.woerlitz_gothic_house",
+  "kind": "static-structure",
+  "title": "Gotisches Haus, Wörlitz",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.woerlitz_gothic_house",
+        "output": "assets/places/u3/u30/woerlitz_gothic_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2ced146078fc5a60d7cbd201a001aa92f575ed3932ec36e12098764112a037d3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "woerlitz_gothic_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

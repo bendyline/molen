@@ -1,0 +1,144 @@
+{
+  "format": "parts@1",
+  "name": "lighthouse",
+  "colors": {
+    "rock": "#7d7a74",
+    "white": "#f2f0eb",
+    "red": "#c0392b",
+    "glass": "#a8d4e6",
+    "dark": "#3c4248"
+  },
+  "parts": [
+    { "id": "rocks", "shape": "cylinder", "size": [9, 1.6, 8], "color": "rock", "segments": 9 },
+    {
+      "id": "band-1",
+      "shape": "lathe",
+      "profile": [[3.0, 0], [2.8, 4]],
+      "color": "white",
+      "on": "rocks",
+      "segments": 32
+    },
+    {
+      "id": "band-2",
+      "shape": "lathe",
+      "profile": [[2.8, 0], [2.6, 4]],
+      "color": "red",
+      "on": "band-1",
+      "segments": 32
+    },
+    {
+      "id": "band-3",
+      "shape": "lathe",
+      "profile": [[2.6, 0], [2.4, 4]],
+      "color": "white",
+      "on": "band-2",
+      "segments": 32
+    },
+    {
+      "id": "band-4",
+      "shape": "lathe",
+      "profile": [[2.4, 0], [2.2, 4]],
+      "color": "red",
+      "on": "band-3",
+      "segments": 32
+    },
+    {
+      "id": "band-5",
+      "shape": "lathe",
+      "profile": [[2.2, 0], [2.0, 4]],
+      "color": "white",
+      "on": "band-4",
+      "segments": 32
+    },
+    {
+      "id": "band-6",
+      "shape": "lathe",
+      "profile": [[2.0, 0], [1.8, 4]],
+      "color": "red",
+      "on": "band-5",
+      "segments": 32
+    },
+    {
+      "id": "gallery",
+      "shape": "cylinder",
+      "size": [4.8, 0.3, 4.8],
+      "color": "dark",
+      "on": "band-6",
+      "segments": 24
+    },
+    {
+      "id": "rail-post",
+      "shape": "box",
+      "size": [0.08, 1.0, 0.08],
+      "color": "dark",
+      "on": "gallery",
+      "offset": [1.6, 0, 1.6],
+      "mirror": ["x", "z"]
+    },
+    {
+      "id": "rail",
+      "shape": "torus",
+      "size": [4.6, 0.08, 4.6],
+      "color": "dark",
+      "on": "gallery",
+      "offset": [0, 0.9, 0]
+    },
+    {
+      "id": "lantern",
+      "shape": "cylinder",
+      "size": [2.6, 2.4, 2.6],
+      "color": "glass",
+      "on": "gallery",
+      "segments": 10
+    },
+    {
+      "id": "mullion",
+      "shape": "box",
+      "size": [0.1, 2.4, 0.1],
+      "color": "dark",
+      "on": "gallery",
+      "offset": [1.25, 0, 0],
+      "mirror": "x"
+    },
+    {
+      "id": "mullion-z",
+      "shape": "box",
+      "size": [0.1, 2.4, 0.1],
+      "color": "dark",
+      "on": "gallery",
+      "offset": [0, 0, 1.25],
+      "mirror": "z"
+    },
+    {
+      "id": "cap-ring",
+      "shape": "cylinder",
+      "size": [3.0, 0.25, 3.0],
+      "color": "dark",
+      "on": "lantern"
+    },
+    {
+      "id": "dome",
+      "shape": "sphere",
+      "size": [2.8, 2.0, 2.8],
+      "color": "red",
+      "on": "cap-ring",
+      "offset": [0, -1.0, 0]
+    },
+    {
+      "id": "vent",
+      "shape": "sphere",
+      "size": [0.5, 0.5, 0.5],
+      "color": "dark",
+      "on": "dome",
+      "offset": [0, -0.1, 0]
+    },
+    {
+      "id": "door",
+      "shape": "box",
+      "size": [1.2, 2.2, 0.3],
+      "color": "dark",
+      "against": { "part": "band-1", "side": "front" },
+      "offset": [0, 0, -0.2]
+    }
+  ]
+}

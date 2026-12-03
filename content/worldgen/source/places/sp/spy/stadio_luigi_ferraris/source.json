@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stadio_luigi_ferraris",
+  "kind": "static-structure",
+  "title": "Stadio Luigi Ferraris",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stadio_luigi_ferraris",
+        "output": "assets/places/sp/spy/stadio_luigi_ferraris/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07fa1570867bc3bf3092f69ca8b5e74653d704d0ede0e897734744227e1def38"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stadio_luigi_ferraris",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ferraris-model",
+        "path": "models/ferraris-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

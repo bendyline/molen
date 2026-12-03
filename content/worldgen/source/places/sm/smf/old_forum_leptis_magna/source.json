@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_forum_leptis_magna",
+  "kind": "static-structure",
+  "title": "Old Forum, Leptis Magna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_forum_leptis_magna",
+        "output": "assets/places/sm/smf/old_forum_leptis_magna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:43e446b808156c7bbcc5a8785026c6b8787bbe3c29acbe66fb6f7e9f0bc55c35"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_forum_leptis_magna",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "old-forum-leptis-magna-ruins",
+        "path": "models/old-forum-leptis-magna-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

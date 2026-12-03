@@ -1,0 +1,45 @@
+{
+  "format": "molen/matgraph@1",
+  "size": [256, 256],
+  "seed": 23,
+  "nodes": [
+    {
+      "id": "frame",
+      "type": "bricks",
+      "params": { "rows": 1, "cols": 2, "mortarWidth": 0.042, "offset": 0 }
+    },
+    {
+      "id": "panes",
+      "type": "ramp",
+      "input": "frame",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#799587" },
+          { "t": 0.5, "color": "#799587" },
+          { "t": 0.56, "color": "#326f51" },
+          { "t": 1, "color": "#326f51" }
+        ]
+      }
+    },
+    { "id": "sheen", "type": "gradient", "params": { "kind": "linear", "angleDeg": 55 } },
+    {
+      "id": "sheen-soft",
+      "type": "levels",
+      "input": "sheen",
+      "params": { "outMin": 0.9, "outMax": 1 }
+    },
+    {
+      "id": "out",
+      "type": "blend",
+      "inputs": { "a": "panes", "b": "sheen-soft" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "rough",
+      "type": "levels",
+      "input": "frame",
+      "params": { "outMin": 0.62, "outMax": 0.09 }
+    }
+  ],
+  "outputs": { "baseColor": "out", "roughness": "rough" }
+}

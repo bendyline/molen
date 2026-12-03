@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_apollo_cyrene",
+  "kind": "static-structure",
+  "title": "Temple of Apollo, Cyrene",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_apollo_cyrene",
+        "output": "assets/places/sm/smz/temple_of_apollo_cyrene/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b2e29d9c9506c3a8fc1556c52bf85f00e2c69e88ee2ed4217d1c7f9d8884bcb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_apollo_cyrene",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple-of-apollo-cyrene-ruins",
+        "path": "models/temple-of-apollo-cyrene-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

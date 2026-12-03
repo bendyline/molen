@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_hestiatorion",
+  "kind": "static-structure",
+  "title": "Hestiatorion and Gymnasium, Epidaurus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_hestiatorion",
+        "output": "assets/places/sw/sw8/epidaurus_hestiatorion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ebe588639c53b6702b43b649c452b0f57de4b2fe392b5a54370beeb72df38ac4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_hestiatorion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hestiatorion",
+        "path": "models/hestiatorion.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "source-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ateshgah_of_baku",
+  "kind": "static-structure",
+  "title": "Ateshgah of Baku",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ateshgah_of_baku",
+        "output": "assets/places/tp/tp5/ateshgah_of_baku/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b975736b87b3877989883eef323c4e2a2585a396d1cf99a077057be4ccd501f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ateshgah_of_baku",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ateshgah-fire-temple-open-pavilion-and-enclosure-model",
+        "path": "models/ateshgah-fire-temple-open-pavilion-and-enclosure-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

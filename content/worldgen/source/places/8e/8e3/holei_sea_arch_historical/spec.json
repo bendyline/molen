@@ -1,0 +1,255 @@
+{
+  "id": "holei_sea_arch_historical",
+  "planId": "holei_sea_arch_historical",
+  "title": "Hōlei Sea Arch, 2022 appearance",
+  "assetId": "molen.worldgen.structure.holei_sea_arch_historical",
+  "category": "natural-feature",
+  "mapFeatureId": "node/6064560431",
+  "wikidataId": "Q2860029",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -155.0979336,
+    "latitude": 19.2945157
+  },
+  "visualBrief": "The former Hōlei sea arch has a slender fractured offshore pier and a thick basalt span above open water. In the 2022 view, muted red bands cross the fitted volcanic cliffs between the opening and the shore.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/8e/8e3/holei_sea_arch_historical/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/409/",
+    "https://www.nps.gov/havo/learn/news/20261001-nr-holei-sea-arch_collapses.htm",
+    "https://build.protomaps.com/20261128.pmtiles",
+    "https://www.openstreetmap.org/node/6064560431/history"
+  ],
+  "appearance": {
+    "kind": "historical",
+    "currentWorldEligible": false,
+    "representedDate": "2022-07-18",
+    "validFrom": "2022-07-18",
+    "validUntil": "2026-09-24"
+  },
+  "geographicProposal": {
+    "id": "holei-sea-arch-historical",
+    "title": "Hōlei Sea Arch, 2022 appearance",
+    "asset": "molen.worldgen.structure.holei_sea_arch_historical",
+    "anchor": [
+      -155.0979336,
+      19.2945157
+    ],
+    "heading": -1.0995574287564276,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -155.09842,
+      19.29406,
+      -155.09755,
+      19.29493
+    ],
+    "minLevel": 14,
+    "status": "historical-proposal",
+    "replaceFootprint": false,
+    "appearance": {
+      "kind": "historical",
+      "currentWorldEligible": false,
+      "representedDate": "2022-07-18",
+      "validFrom": "2022-07-18",
+      "validUntil": "2026-09-24"
+    },
+    "mapIdentity": {
+      "names": [
+        "Hōlei Sea Arch",
+        "location of collapsed Hōlei Sea Arch"
+      ],
+      "wikidata": "Q2860029",
+      "maxDistance": 25
+    },
+    "source": "https://www.nps.gov/havo/learn/news/20261001-nr-holei-sea-arch_collapses.htm",
+    "note": "Reconstruct the 2022 basalt arch at the original OSM point. The old formation appears only on documented dates. The root tapers into the archived coast, with no ground or road edits.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:841ef01f04c0957c8e87f603bb95a7e3240e4947d164b0bcc24a67a403f3bcce"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "errorMeters": 1.4,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.93
+      },
+      "bed": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.87
+      }
+    },
+    "module": "content/worldgen/source/places/8e/8e3/holei_sea_arch_historical/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.7,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.93
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.87
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.31,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.93
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.87
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0.08,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.93
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.87
+          }
+        }
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -2.4,
+    "scale": 1.75,
+    "focus": {
+      "center": [
+        0,
+        12,
+        0
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "basalt-arch-from-east",
+      "position": [
+        30,
+        25,
+        45
+      ],
+      "lookAt": [
+        2,
+        12,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "offshore-pier",
+      "position": [
+        48,
+        21,
+        12
+      ],
+      "lookAt": [
+        8,
+        12,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "landward-root-and-layered-crown",
+      "position": [
+        -42,
+        34,
+        40
+      ],
+      "lookAt": [
+        -8,
+        13,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "opposite-face-and-water-opening",
+      "position": [
+        12,
+        20,
+        -47
+      ],
+      "lookAt": [
+        3,
+        12,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The 2022 photograph and mapped shoreline guide the shape and alignment. The exact cross-sections and seabed are interpreted.",
+    "Terrarium smooths the volcanic cliff. The tapered historical shoulder is fitted to the available elevation surface.",
+    "The National Park Service could not establish the collapse time between September 23 and 27, 2026. The dated appearance ends after the last confirmed day standing."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -36.804344177246094,
+      -1.399999976158142,
+      -11.798665046691895
+    ],
+    "max": [
+      23.67692756652832,
+      27.399999618530273,
+      12.91246509552002
+    ]
+  },
+  "size": [
+    60.481271743774414,
+    28.799999594688416,
+    24.711130142211914
+  ],
+  "mesh": {
+    "triangles": 6124,
+    "vertices": 18372,
+    "materials": 2,
+    "bytes": 736892,
+    "sha256": "sha256:93dbda0d5c749c27ad9d708a064a8e4ebba96428613cb3e4ad63e7e65a780c6b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

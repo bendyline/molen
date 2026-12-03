@@ -55,6 +55,10 @@ records work outside the release scope.
 next coverage pass. See [the authoring handoff](IMPORTANT-LANDMARKS.md) for the first targets,
 selection sources, and the cross-device claim workflow.
 
+[World Heritage coverage](WORLD-HERITAGE.md) compares UNESCO properties with current models
+and existing reservations. [The backlog](WORLD-HERITAGE.json) records the initial component
+targets and their claims.
+
 ## Selection method
 
 The pinned [Wikidata snapshot](wikidata-snapshot.json) contains only CC0 structured facts:
@@ -197,10 +201,18 @@ the runtime cannot recover omitted OSM fields from a stripped vector tile.
    repetition frequency, and whether a procedural style already conveys the structure.
    Use sitelinks only as a secondary signal.
 3. **Author bounded, individually reviewed batches.** Give each target a measured brief,
-   original editable source, GLB, sidecar, preview and near/far visual QA. Finish concrete
-   defects before expanding the queue. Measure frame cost and add levels of detail where
-   needed; long structures also need tile clipping and terrain/road continuity checks.
-   Keep site-specific art distinct from resizable procedural styles.
+   original editable source, GLB, sidecar, preview and near/far visual QA. Compare the
+   placed model's main materials and distinctive accents with the existing daylight photos
+   during that review. In its QA notes, describe the visible differences between materials and
+   why a muted palette fits when the reference supports it. Check the dominant colors at skyline
+   and district distances. Follow the
+   [medium-fi palette check](../../../../docs-src/guide/medium-fi.md#review-before-submitting)
+   when a portable preview and the placed view differ. For an already reviewed asset that looks
+   off in the gallery, use the [matched-camera color check](../../../ASSET-PACKS.md#fast-authoring-loop)
+   and compare the affected surfaces with the original photos. Finish concrete defects before
+   expanding the queue. Measure frame cost and add levels of detail where needed. Long
+   structures also need tile clipping and terrain/road continuity checks. Keep site-specific
+   art distinct from resizable procedural styles.
 4. **Segment delivery.** Keep candidate metadata outside runtime packs. The sample and docs
    staging path uses a small shared-style core and bounded geographic model archives with
    lazy member routing. Serve HTTP byte ranges and verify host fetch routing. Measure actual

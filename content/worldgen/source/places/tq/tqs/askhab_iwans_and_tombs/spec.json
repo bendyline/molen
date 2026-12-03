@@ -1,0 +1,410 @@
+{
+  "id": "askhab_iwans_and_tombs",
+  "planId": "askhab_iwans_and_tombs",
+  "title": "Askhab Iwans and Tombs",
+  "assetId": "molen.worldgen.structure.askhab_iwans_and_tombs",
+  "category": "other",
+  "mapFeatureId": "way/301782700",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 62.17147059738636,
+    "latitude": 37.653306753062395
+  },
+  "visualBrief": "The Askhab shrine in Ancient Merv pairs two cream brick iwans with deep pointed recesses and turquoise angular inlay. Two smaller pale domed tomb chambers stand in front, edged with blue tile belts and dark iron grilles.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tq/tqs/askhab_iwans_and_tombs/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/886/maps/",
+    "https://www.openstreetmap.org/way/301782700"
+  ],
+  "geographicProposal": {
+    "id": "askhab-iwans-and-tombs",
+    "title": "Askhab Iwans and Tombs",
+    "asset": "molen.worldgen.structure.askhab_iwans_and_tombs",
+    "anchor": [
+      62.17147059738636,
+      37.653306753062395
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 233.947,
+    "bounds": [
+      62.17130651367461,
+      37.653220397464565,
+      62.17163468109811,
+      37.653393108660225
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Askhab Iwans and Tombs",
+        "Askhab Mausoleum",
+        "Askhab Mausoleums",
+        "Askhab Iwans",
+        "Aivans of Askhabs",
+        "Timurid Iwans"
+      ],
+      "maxDistance": 18
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.966444782912731,
+          -3.5563175925053656
+        ],
+        [
+          -4.380031895823777,
+          9.646169151645154
+        ],
+        [
+          18.69346219021827,
+          6.874316600617021
+        ],
+        [
+          17.107049304060638,
+          -6.339306527283043
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Only the exact native building polygon way/301782700 is removed. The separate archaeological site polygon, plaza and access paths stay in the viewer."
+    },
+    "source": "https://www.openstreetmap.org/way/301782700",
+    "note": "Both standing portals and two individual tomb chambers are sited from current photos. The named archived building uses its separate exact map rectangle for suppression.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:fca7a177c9626c30dc23007734a5da031d28db9455e2d274a10cf49bd28c76f3"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.96
+      },
+      "coursed": {
+        "slot": "trim",
+        "graph": "brick_stack",
+        "roughness": 0.94
+      },
+      "blue": {
+        "slot": "trim",
+        "graph": "tile_glazed",
+        "roughness": 0.79
+      },
+      "mosaic": {
+        "slot": "wall",
+        "graph": "tile_mosaic",
+        "roughness": 0.86
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.93
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.2
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.48,
+    "module": "content/worldgen/source/places/tq/tqs/askhab_iwans_and_tombs/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          },
+          "coursed": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.94
+          },
+          "blue": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.79
+          },
+          "mosaic": {
+            "slot": "wall",
+            "graph": "tile_mosaic",
+            "roughness": 0.86
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.2
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          },
+          "coursed": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.94
+          },
+          "blue": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.79
+          },
+          "mosaic": {
+            "slot": "wall",
+            "graph": "tile_mosaic",
+            "roughness": 0.86
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.2
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.065
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          },
+          "coursed": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.94
+          },
+          "blue": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.79
+          },
+          "mosaic": {
+            "slot": "wall",
+            "graph": "tile_mosaic",
+            "roughness": 0.86
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.2
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.027
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 233.947,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.3,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "paired-iwans-and-domed-tombs",
+      "position": [
+        -10.440254924213797,
+        4.7,
+        30.463110102506434
+      ],
+      "lookAt": [
+        0,
+        5.25,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "east-chamber-and-vaulted-niche",
+      "position": [
+        17.159607765381008,
+        5.2,
+        17.074772658465346
+      ],
+      "lookAt": [
+        1.3699850474779456,
+        5.17,
+        -1.1718109786509303
+      ],
+      "fov": 49
+    },
+    {
+      "name": "blue-angular-brickwork-inside-west-iwan",
+      "position": [
+        -6.225034101217076,
+        2.98,
+        -0.5915660898703724
+      ],
+      "lookAt": [
+        -6.8384319104718285,
+        4.84,
+        -4.355266812244757
+      ],
+      "fov": 58
+    },
+    {
+      "name": "narrow-iron-grilles-and-blue-belt",
+      "position": [
+        6.82398288397331,
+        2.2,
+        8.426064182003323
+      ],
+      "lookAt": [
+        6.513360459908597,
+        2.13,
+        3.0749041479856363
+      ],
+      "fov": 56
+    },
+    {
+      "name": "four-standing-footprints-and-shrine-approach",
+      "position": [
+        19.264625771606898,
+        24,
+        17.82902672273333
+      ],
+      "lookAt": [
+        -0.07635326434431013,
+        4.1,
+        -0.6354291298201302
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The standing paired iwans and two lower tomb chambers. Surrounding pavers, paths, separate graves and wider site remain host-provided.",
+    "Individual footprints follow one clear oblique aerial. The exact archived rectangle supplies independent suppression geometry.",
+    "The model uses its own angular mosaic motifs derived from the photographed layout and reusable tiles. Ornament and dimensions are exterior approximations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.62143611907959,
+      -0.7099999785423279,
+      -7.601884841918945
+    ],
+    "max": [
+      10.630685806274414,
+      11.770000457763672,
+      5.313605785369873
+    ]
+  },
+  "size": [
+    22.252121925354004,
+    12.480000436306,
+    12.915490627288818
+  ],
+  "mesh": {
+    "triangles": 8568,
+    "vertices": 17178,
+    "materials": 7,
+    "bytes": 725536,
+    "sha256": "sha256:11713149dbe1664c422380bd8f65e91578d8132a1d32132c4fb9cb69ad710ef0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_mosaic",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "id": "spis_nepomuk_chapel",
+  "planId": "spis_nepomuk_chapel",
+  "title": "Chapel of Saint John of Nepomuk, Pažica",
+  "assetId": "molen.worldgen.structure.spis_nepomuk_chapel",
+  "category": "religious",
+  "collectionId": "levoca_spis_castle_and_the_associated_cultural_monuments",
+  "mapFeatureId": "way/68918456",
+  "wikidataId": "Q112100528",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.7317807,
+    "latitude": 49.00301664
+  },
+  "visualBrief": "The Baroque chapel at Pažica, with a curved leaded roof, small lantern and cross over a pale plaster shell.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2w/spis_nepomuk_chapel/models/spis-nepomuk-chapel-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://ks.kapitula.sk/product/sk/Odpustova-slavnost-na-Pazici",
+    "https://www.pamiatkynaslovensku.sk/spisske-podhradie-na-pazici-kaplnka-sv-jana-nepomuckeho-kaplnka-sv-rozalie-a-v-pozadi-spissky-hrad",
+    "https://www.openstreetmap.org/way/68918456"
+  ],
+  "geographicProposal": {
+    "id": "spis-nepomuk-chapel",
+    "title": "Chapel of Saint John of Nepomuk, Pažica",
+    "asset": "molen.worldgen.structure.spis_nepomuk_chapel",
+    "anchor": [
+      20.7317807,
+      49.00301664
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 515.81226,
+    "bounds": [
+      20.731668713147897,
+      49.002958534289924,
+      20.731865786852563,
+      49.00307696572129
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q112100528",
+      "names": [
+        "Chapel of Saint John of Nepomuk, Pažica",
+        "Kaplnka svätého Jána Nepomuckého",
+        "Kaplnka sv. Jána Nepomuckého na Pažici"
+      ],
+      "maxDistance": 58
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          1.898721,
+          -3.535508
+        ],
+        [
+          2.534062,
+          -2.433445
+        ],
+        [
+          3.556451,
+          -1.988166
+        ],
+        [
+          3.461515,
+          -0.730256
+        ],
+        [
+          4.2137,
+          1.485002
+        ],
+        [
+          2.650907,
+          3.199321
+        ],
+        [
+          2.512154,
+          3.956293
+        ],
+        [
+          1.438646,
+          3.511016
+        ],
+        [
+          0.021908,
+          4.468363
+        ],
+        [
+          -4.95128,
+          2.475745
+        ],
+        [
+          -6.178146,
+          0.661238
+        ],
+        [
+          -5.141152,
+          -3.524376
+        ],
+        [
+          -4.294031,
+          -2.823063
+        ],
+        [
+          -1.723455,
+          -4.715496
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/68918456",
+    "note": "The named chapel outline and photographed south entrance establish its position and orientation on the Pažica meadow.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:bf0717ad363d65516a00d69c7845c66856b5fc9abdf684ab1e0bfed821698092"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.91
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.74
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 0.33,
+    "module": "content/worldgen/source/places/u2/u2w/spis_nepomuk_chapel/models/spis-nepomuk-chapel-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.74
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.108
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.74
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.04
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.74
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.018
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.5,
+        0.000476
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "meadow-chapel-and-lantern",
+      "position": [
+        -6.076425,
+        8.71,
+        21.416021
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        0.000476
+      ],
+      "fov": 52
+    },
+    {
+      "name": "south-entry-and-leaded-dome",
+      "position": [
+        -13.127467,
+        3.96,
+        12.127168
+      ],
+      "lookAt": [
+        0,
+        5.8,
+        0.000476
+      ],
+      "fov": 58
+    },
+    {
+      "name": "drum-and-roof-seams",
+      "position": [
+        15.47671,
+        21,
+        -0.112156
+      ],
+      "lookAt": [
+        0,
+        6.65,
+        0.000476
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Exterior. The roof seam spacing, entrance height and lantern details are visual estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.365670204162598,
+      -1.1521259546279907,
+      -4.901042938232422
+    ],
+    "max": [
+      5.330784320831299,
+      12.233859062194824,
+      4.720476150512695
+    ]
+  },
+  "size": [
+    11.696454524993896,
+    13.385985016822815,
+    9.621519088745117
+  ],
+  "mesh": {
+    "triangles": 1353,
+    "vertices": 2693,
+    "materials": 6,
+    "bytes": 116932,
+    "sha256": "sha256:b2b54ae4d1c8020a0c86a573a7621db192b5cc8800ae6e53a270987d65e2e2e3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

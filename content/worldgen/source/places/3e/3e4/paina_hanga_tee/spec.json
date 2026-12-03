@@ -1,0 +1,222 @@
+{
+  "id": "paina_hanga_tee",
+  "planId": "paina_hanga_tee",
+  "title": "Paina Stone Circle at Hanga Te’e",
+  "assetId": "molen.worldgen.structure.paina_hanga_tee",
+  "category": "historic",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -109.36200320720673,
+    "latitude": -27.165694159513308
+  },
+  "visualBrief": "At Vaihū, a low ring of weathered basalt encloses an open grass center on the inland side of Ahu Hanga Te’e. The crests of partly buried stones and the larger blocks visible in the near arc define the Paina’s present profile.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/715/",
+    "https://mauhenuarapanui.com/producto/vaihu/",
+    "https://imaginarapanui.com/en/easter-island-sightseeing/easter-island-archaeology/ahu-hanga-tee-vaihu/",
+    "https://www.google.com/maps/@-27.1656942,-109.3620032,20z/data=!3m1!1e3"
+  ],
+  "geographicProposal": {
+    "id": "paina-hanga-tee",
+    "title": "Paina Stone Circle at Hanga Te’e",
+    "asset": "molen.worldgen.structure.paina_hanga_tee",
+    "anchor": [
+      -109.36200320720673,
+      -27.165694159513308
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 5.619,
+    "bounds": [
+      -109.36207920446166,
+      -27.16576438685408,
+      -109.36191986740461,
+      -27.165620012600947
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Paina Stone Circle at Hanga Te’e",
+        "Paina at Hanga Te’e",
+        "Paina of Vaihū",
+        "Paina Circle at Vaihu"
+      ],
+      "maxDistance": 9
+    },
+    "source": "https://www.google.com/maps/@-27.1656942,-109.3620032,20z/data=!3m1!1e3",
+    "note": "The park’s documented Paina ring is located by the independently visible aerial perimeter. The contemporaneous coast and separate Ahu Hanga Te’e asset remain unaffected.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:02afec1488714fee797eb209ad140500634b8e48f453dc20785f137b87901091"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "basalt": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 0.31,
+    "module": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.041
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.013
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 5.619,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.12,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stone-circle",
+      "position": [
+        2.12,
+        5.2,
+        -14
+      ],
+      "lookAt": [
+        0,
+        0.11,
+        0.16
+      ],
+      "fov": 54
+    },
+    {
+      "name": "low-stone-rim",
+      "position": [
+        2.7,
+        1.51,
+        -7.86
+      ],
+      "lookAt": [
+        0,
+        0.18,
+        -3.43
+      ],
+      "fov": 47
+    },
+    {
+      "name": "interior-stones",
+      "position": [
+        -6.97,
+        2.4,
+        -0.56
+      ],
+      "lookAt": [
+        -1.96,
+        0.26,
+        1.1
+      ],
+      "fov": 49
+    },
+    {
+      "name": "overhead-and-ground-fit",
+      "position": [
+        1.8,
+        14,
+        4.4
+      ],
+      "lookAt": [
+        0,
+        0.06,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The current stone circle is represented from aerial and ground views. Exact individual stone sizes, positions and burial depth are approximated.",
+    "The confirmed Paina lies inland of the separately authored Ahu Hanga Te’e coastal platform. A distinct native tagged feature was not found for this ring. Aerial imagery supplies the geographic anchor and plan.",
+    "Native terrain, sea surface and visitor routes are preserved. The visitor rail and modern interpretive village are outside this placement."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.387876987457275,
+      -0.436895489692688,
+      -6.015122413635254
+    ],
+    "max": [
+      6.057254791259766,
+      0.6414037942886353,
+      5.5966949462890625
+    ]
+  },
+  "size": [
+    11.445131778717041,
+    1.0782992839813232,
+    11.611817359924316
+  ],
+  "mesh": {
+    "triangles": 2457,
+    "vertices": 7371,
+    "materials": 1,
+    "bytes": 296384,
+    "sha256": "sha256:d1082c96f7af3ac552a50ba1e0d04020583c3c8830eaea667dcd26937400fb5d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

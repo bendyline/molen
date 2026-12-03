@@ -1,0 +1,401 @@
+{
+  "id": "calnic_siegfried_donjon",
+  "planId": "calnic_siegfried_donjon",
+  "title": "Siegfried Donjon, Câlnic",
+  "assetId": "molen.worldgen.structure.calnic_siegfried_donjon",
+  "category": "tower",
+  "mapFeatureId": "way/550908593",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.660331054749623,
+    "latitude": 45.88898576860499
+  },
+  "visualBrief": "The Siegfried Donjon is the stone tower house of Câlnic Citadel. Its steep clay hips, narrow openings and sheltered courtyard doorway fit the standing tower.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u8/u80/calnic_siegfried_donjon/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/596/maps/",
+    "https://ran.cimec.ro/sel.asp?descript=calnic-calnic-alba-cetatea-medievala-de-la-calnic-burgviertel-cod-sit-ran-4115.02&lang=EN",
+    "https://commons.wikimedia.org/wiki/Category:C%C3%A2lnic_fort",
+    "https://www.openstreetmap.org/way/550908593"
+  ],
+  "geographicProposal": {
+    "id": "calnic-siegfried-donjon",
+    "title": "Siegfried Donjon, Câlnic",
+    "asset": "molen.worldgen.structure.calnic_siegfried_donjon",
+    "anchor": [
+      23.660331054749623,
+      45.88898576860499
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 325.874,
+    "bounds": [
+      23.660254588227577,
+      45.88892563423564,
+      23.660406611772423,
+      45.8890452657701
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Siegfried Donjon, Câlnic",
+        "Siegfried Donjon",
+        "Donjonul Siegfried",
+        "Siegfried Tower",
+        "Donjonul Câlnic",
+        "Kelling Keep"
+      ],
+      "maxDistance": 13
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          2.769685846395389,
+          -4.623253744752212
+        ],
+        [
+          -3.9249338472957214,
+          -3.621378326980814
+        ],
+        [
+          -2.661944252369425,
+          4.694187635143176
+        ],
+        [
+          3.8544621857005956,
+          3.6143885744879998
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the separately mapped donjon polygon. The gate tower, chapel, courtyard well and enceinte retain their own geography."
+    },
+    "source": "https://www.openstreetmap.org/way/550908593",
+    "note": "Use stock courtyard ground and preserve all detached enclosure features and park routes.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e8458fe5adc10d8aa638acea5680fb902c2d3cc6d2e546ebbdae6ddcbc36d8ce"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.97
+      },
+      "mortar": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.97
+      },
+      "lintel": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.93
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.91
+      },
+      "oak": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.86
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.68
+      }
+    },
+    "errorMeters": 0.264,
+    "module": "content/worldgen/source/places/u8/u80/calnic_siegfried_donjon/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "mortar": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "lintel": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "oak": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.081
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "mortar": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "lintel": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "oak": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.039
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "mortar": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "lintel": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "oak": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.012
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 325.874,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.027359617697832402,
+        8.977,
+        -0.3922708902269304
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "siegfried-keep-in-the-inner-court",
+      "position": [
+        8.099507238546877,
+        11.045,
+        -30.287341522370806
+      ],
+      "lookAt": [
+        -0.11917454241298266,
+        8.885,
+        -0.2693277342582011
+      ],
+      "fov": 52
+    },
+    {
+      "name": "sheltered-stone-entry",
+      "position": [
+        -3.1325825202581368,
+        3.194,
+        -14.66891600472827
+      ],
+      "lookAt": [
+        -1.0437436623741183,
+        3.397,
+        -4.4677252788476
+      ],
+      "fov": 49
+    },
+    {
+      "name": "roof-and-north-wall-stone-band",
+      "position": [
+        12.87984067954669,
+        16.428,
+        -16.742683896839665
+      ],
+      "lookAt": [
+        0.46094216088387896,
+        13.45,
+        -0.14279469289753116
+      ],
+      "fov": 51
+    },
+    {
+      "name": "splayed-slits-and-changed-masonry",
+      "position": [
+        -13.886612291753679,
+        8.389,
+        19.76497771459699
+      ],
+      "lookAt": [
+        0.61177954283238,
+        8.203,
+        0.9529484723592373
+      ],
+      "fov": 50
+    },
+    {
+      "name": "native-keep-roof-fit",
+      "position": [
+        20.313614388715024,
+        28.26,
+        3.884250180741465
+      ],
+      "lookAt": [
+        -0.031119626888854737,
+        9.644,
+        -0.5322561120572488
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The entrance canopy, recess positions and roof elevation use photo scale. The chapel, bell tower, well and concentric walls remain outside the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.16341495513916,
+      -0.9850000143051147,
+      -6.453963279724121
+    ],
+    "max": [
+      4.095637798309326,
+      20.649999618530273,
+      4.938551425933838
+    ]
+  },
+  "size": [
+    8.259052753448486,
+    21.634999632835388,
+    11.392514705657959
+  ],
+  "mesh": {
+    "triangles": 1811,
+    "vertices": 3619,
+    "materials": 7,
+    "bytes": 156216,
+    "sha256": "sha256:4833b6d0cb80354e814d8ad4ccafc9252126cf49f1d9e22af95d475703a42f75"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

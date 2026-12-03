@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.university_of_virginia_hotel_c",
+  "kind": "static-structure",
+  "title": "Jefferson Hall (Hotel C), University of Virginia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.university_of_virginia_hotel_c",
+        "output": "assets/places/dq/dqb/university_of_virginia_hotel_c/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:13dab9cf957fe115939d15275744f770b17e29744922b724bf32b82a828cec8d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "university_of_virginia_hotel_c",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "uva-hotel-c",
+        "path": "models/uva-hotel-c.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

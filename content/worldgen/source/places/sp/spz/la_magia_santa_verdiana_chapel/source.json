@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.la_magia_santa_verdiana_chapel",
+  "kind": "static-structure",
+  "title": "Santa Verdiana Chapel at Villa La Magia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.la_magia_santa_verdiana_chapel",
+        "output": "assets/places/sp/spz/la_magia_santa_verdiana_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55aaf3f792a87c8b5cfe3ec8fbd02afbfd6211880bfe5d81cf704b0b858d61af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "la_magia_santa_verdiana_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

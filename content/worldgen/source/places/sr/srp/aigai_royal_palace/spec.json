@@ -1,0 +1,384 @@
+{
+  "id": "aigai_royal_palace",
+  "planId": "aigai_royal_palace",
+  "title": "Royal Palace of Aigai",
+  "assetId": "molen.worldgen.structure.aigai_royal_palace",
+  "category": "palace-ruins",
+  "mapFeatureId": "way/280939504",
+  "wikidataId": "Q38283026",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 22.322110533714294,
+    "latitude": 40.47768427799235
+  },
+  "visualBrief": "The excavated and partly restored Macedonian palace at Vergina, with an open peristyle court, restored Doric fragments, roofless eastern tholos and pale stone dining-room foundations and floor panels.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srp/aigai_royal_palace/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/780/",
+    "https://culturalegnatia.culture.gov.gr/en/route-stops/aigai/",
+    "https://www.primeminister.gr/2024/01/05/33323",
+    "https://www.ksl.com/article/50837149/greece-reopens-2400-year-old-palace-where-alexander-the-great-was-crowned",
+    "https://www.lefigaro.fr/histoire/sur-les-traces-d-alexandre-le-grand-et-de-son-palais-grec-20240824",
+    "https://www.openstreetmap.org/way/280939504"
+  ],
+  "geographicProposal": {
+    "id": "aigai-royal-palace",
+    "title": "Royal Palace of Aigai",
+    "asset": "molen.worldgen.structure.aigai_royal_palace",
+    "anchor": [
+      22.322110533714294,
+      40.47768427799235
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 187.2705078125,
+    "bounds": [
+      22.321225480600155,
+      40.47742213609065,
+      22.322996719399843,
+      40.478338864449015
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q38283026",
+      "names": [
+        "Royal Palace of Aigai",
+        "Aigai Palace",
+        "Palace of Aigai",
+        "Palace of Philip II",
+        "Ανάκτορο Αιγών",
+        "Royal Palace of Aigai"
+      ],
+      "maxDistance": 45
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -29.961279003198193,
+          -26.49653565796406
+        ],
+        [
+          -29.817329537094313,
+          -70.86877372136573
+        ],
+        [
+          73.03879788954863,
+          -70.51254798205443
+        ],
+        [
+          72.70009326338646,
+          27.181720342411445
+        ],
+        [
+          -72.94289609554643,
+          26.691916348285236
+        ],
+        [
+          -72.75660855094667,
+          -26.641251510436774
+        ]
+      ],
+      "minimumCoverage": 0.97,
+      "basis": "Replace the duplicate generic boxes entirely within the named archaeological palace perimeter. The distinct theatre and modern buildings remain."
+    },
+    "source": "https://www.openstreetmap.org/way/280939504",
+    "note": "Recreates the visible post-restoration ruins in the native palace footprint. The theatre, altar, paths, and terrain remain as host features.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:3e2b3067cb660caa1cbd490e500b32899abb8db7600428006ba1888acda7ab25"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 1
+      },
+      "cut": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "marble": {
+        "slot": "foundation",
+        "graph": "stone_marble",
+        "roughness": 0.91
+      },
+      "pavement": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 1
+      },
+      "mosaic": {
+        "slot": "foundation",
+        "graph": "tile_mosaic",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.48,
+    "module": "content/worldgen/source/places/sr/srp/aigai_royal_palace/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.91
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1
+          },
+          "mosaic": {
+            "slot": "foundation",
+            "graph": "tile_mosaic",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.58
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.91
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1
+          },
+          "mosaic": {
+            "slot": "foundation",
+            "graph": "tile_mosaic",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "marble": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.91
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1
+          },
+          "mosaic": {
+            "slot": "foundation",
+            "graph": "tile_mosaic",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.071
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -13,
+    "scale": 1,
+    "focus": {
+      "center": [
+        9,
+        -1.8,
+        -19
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "whole-reopened-palace-and-open-peristyle",
+      "position": [
+        92,
+        71,
+        75
+      ],
+      "lookAt": [
+        8,
+        -1,
+        -18
+      ],
+      "fov": 51
+    },
+    {
+      "name": "restored-propylon-and-open-eastern-approach",
+      "position": [
+        82,
+        3,
+        -9
+      ],
+      "lookAt": [
+        52,
+        0,
+        -18
+      ],
+      "fov": 59
+    },
+    {
+      "name": "restored-peristyle-drums-and-colonnade",
+      "position": [
+        33,
+        5,
+        -5
+      ],
+      "lookAt": [
+        10,
+        1,
+        2
+      ],
+      "fov": 59
+    },
+    {
+      "name": "western-dining-rooms-and-bounded-mosaic-floors",
+      "position": [
+        -34,
+        12,
+        10
+      ],
+      "lookAt": [
+        -12,
+        -2,
+        -18
+      ],
+      "fov": 55
+    },
+    {
+      "name": "circular-tholos-and-adjoining-foundation-rooms",
+      "position": [
+        60,
+        21,
+        3
+      ],
+      "lookAt": [
+        54,
+        0,
+        -12
+      ],
+      "fov": 53
+    },
+    {
+      "name": "mapped-peristyle-open-court-and-surrounding-rooms",
+      "position": [
+        7,
+        143,
+        -12
+      ],
+      "lookAt": [
+        7,
+        -2,
+        -17
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The model follows the modern restored state. The ancient roof and speculative height of lost columns are outside the scope.",
+    "Surviving and restored column bases use mapped archived positions. Fine floor mosaic patterns and the edges of individually restored structures are approximated from current photos.",
+    "Stone and paving conform to the lower-resolution Terrarium slope. The archive distinguishes the theatre, Dionysos altar, approach paths and independent modern shelters."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -71.2699966430664,
+      -8.330181121826172,
+      -63.900001525878906
+    ],
+    "max": [
+      70.97991180419922,
+      6.102260112762451,
+      26.110000610351562
+    ]
+  },
+  "size": [
+    142.24990844726562,
+    14.432441234588623,
+    90.01000213623047
+  ],
+  "mesh": {
+    "triangles": 27030,
+    "vertices": 50698,
+    "materials": 5,
+    "bytes": 2152892,
+    "sha256": "sha256:9432ac86536abbc7478ae3a4ee6ed6a73fd59ca43be8ee1224844603673155ee"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_mosaic",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

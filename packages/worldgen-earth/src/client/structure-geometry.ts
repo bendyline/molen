@@ -551,10 +551,14 @@ export function withoutStructureRoads(
     const clippedBridges: typeof transportation = [];
     transportation = input.flatMap((feature) => {
       if (feature.tunnel || (feature.bridge && !ownsBridge(feature))) return [feature];
-      if (!feature.bridge && /steps/.test(`${feature.class} ${feature.subclass ?? ''}`))
-        return [feature];
       const selectedApproach =
         !feature.bridge && feature.id !== undefined && approachIds?.has(feature.id);
+      if (
+        !feature.bridge &&
+        !selectedApproach &&
+        /steps/.test(`${feature.class} ${feature.subclass ?? ''}`)
+      )
+        return [feature];
       // A bridge sidewalk can turn along its bank immediately at the landing. Only a
       // shared endpoint of a covered bridge path authorizes that turn; nearby quay
       // walks, steps, road crossings and other layers are not proximity matches.
@@ -925,7 +929,7 @@ export function withoutStructureRoads(
     decks.some(
       (entry) =>
         entry.replaceRoads?.includeConnectedApproaches ||
-        entry.replaceRoads?.approachFeatureIds?.length,
+        (entry.replaceRoads?.deckProfile && entry.replaceRoads.approachFeatureIds?.length),
     )
   )
     result = gradeStructureApproaches(result, context);

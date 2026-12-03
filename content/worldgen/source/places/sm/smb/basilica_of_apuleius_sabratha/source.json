@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.basilica_of_apuleius_sabratha",
+  "kind": "static-structure",
+  "title": "Basilica of Apuleius, Sabratha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.basilica_of_apuleius_sabratha",
+        "output": "assets/places/sm/smb/basilica_of_apuleius_sabratha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c135f1f965e502bb04999e442350f0291981e6372cc59ab5c64b84e42959ad8a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "basilica_of_apuleius_sabratha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "basilica-of-apuleius-sabratha-masonry",
+        "path": "models/basilica-of-apuleius-sabratha-masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

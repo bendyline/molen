@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.balls_pyramid_lord_howe",
+  "kind": "static-structure",
+  "title": "Ball’s Pyramid, Lord Howe Island Group",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.balls_pyramid_lord_howe",
+        "output": "assets/places/rd/rd3/balls_pyramid_lord_howe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:84c2fbd2b6e84768bc2892c4188d310abf9b7a18ea13e6bc0edbae08472dc0bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "balls_pyramid_lord_howe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "balls-pyramid",
+        "path": "models/balls-pyramid.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

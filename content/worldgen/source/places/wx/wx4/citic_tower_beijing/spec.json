@@ -1,0 +1,433 @@
+{
+  "id": "citic_tower_beijing",
+  "planId": "citic_tower_beijing",
+  "title": "CITIC Tower, Beijing",
+  "assetId": "molen.worldgen.structure.citic_tower_beijing",
+  "category": "tower",
+  "mapFeatureId": "way/599547918",
+  "wikidataId": "Q197833",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.460236,
+    "latitude": 39.911501
+  },
+  "visualBrief": "Beijing’s CITIC Tower with its widening crown, narrow waist, aligned silver curtain-wall ribs and open flared lobby canopy.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wx/wx4/citic_tower_beijing/models/citic-tower-zun-profile-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/building/11116",
+    "https://www.kpf.com/project/citic-tower-china-zun",
+    "https://www.hgesch.de/project/citic-tower-beijing/",
+    "https://www.arup.com/en-us/projects/citic-tower-china-zun/",
+    "https://www.openstreetmap.org/way/599547918"
+  ],
+  "geographicProposal": {
+    "id": "citic-tower-beijing",
+    "title": "CITIC Tower, Beijing",
+    "asset": "molen.worldgen.structure.citic_tower_beijing",
+    "anchor": [
+      116.460236,
+      39.911501
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 52.008954,
+    "bounds": [
+      116.4597396769862,
+      39.91113633723173,
+      116.46073162301694,
+      39.911865764519696
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q197833",
+      "names": [
+        "CITIC Tower, Beijing",
+        "China Zun",
+        "Beijing CITIC Tower",
+        "中国尊"
+      ],
+      "maxDistance": 560
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -40.379086,
+          -38.271737
+        ],
+        [
+          -40.054619,
+          38.59437
+        ],
+        [
+          40.319316,
+          38.271545
+        ],
+        [
+          40.003387,
+          -38.605697
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -40.379086,
+          -38.271737
+        ],
+        [
+          -40.054619,
+          38.59437
+        ],
+        [
+          40.319316,
+          38.271545
+        ],
+        [
+          40.003387,
+          -38.605697
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Seat the tower’s plaza floor and recessed lobby on the mapped building footprint."
+    },
+    "source": "https://www.openstreetmap.org/way/599547918",
+    "note": "The foundation follows the mapped square and street grid. The 528-metre height and 78-, 54- and 69-metre widths use the architect’s published dimensions, with the 54-metre waist centered at the engineer’s 385-metre level.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:efebe38581b80ed21846727ebbaac97e2e64716196a202e6fc9cdd386aea4c99"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.31,
+        "metallic": 0.14
+      },
+      "lobby": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.24,
+        "metallic": 0.06,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.49
+        ],
+        "doubleSided": true
+      },
+      "rib": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.69,
+        "metallic": 0.21
+      },
+      "seam": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.74,
+        "metallic": 0.14
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.83
+      },
+      "pavement": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 6.52,
+    "module": "content/worldgen/source/places/wx/wx4/citic_tower_beijing/models/citic-tower-zun-profile-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.31,
+            "metallic": 0.14
+          },
+          "lobby": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.06,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.49
+            ],
+            "doubleSided": true
+          },
+          "rib": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.69,
+            "metallic": 0.21
+          },
+          "seam": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.14
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 1.52
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.31,
+            "metallic": 0.14
+          },
+          "lobby": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.06,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.49
+            ],
+            "doubleSided": true
+          },
+          "rib": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.69,
+            "metallic": 0.21
+          },
+          "seam": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.14
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.31,
+            "metallic": 0.14
+          },
+          "lobby": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.06,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.49
+            ],
+            "doubleSided": true
+          },
+          "rib": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.69,
+            "metallic": 0.21
+          },
+          "seam": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.14
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.084
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.027750500000001566,
+        259.604082,
+        -0.0028797499999999587
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "full-zun-silhouette",
+      "position": [
+        549.94395,
+        175.604082,
+        489.792106
+      ],
+      "lookAt": [
+        0.972241,
+        253.604082,
+        -0.006896
+      ],
+      "fov": 57
+    },
+    {
+      "name": "curved-canopy-and-entrance",
+      "position": [
+        -53.762226,
+        0.604082,
+        66.213479
+      ],
+      "lookAt": [
+        -1.003643,
+        12.604082,
+        6.001088
+      ],
+      "fov": 61
+    },
+    {
+      "name": "observation-deck-and-crown",
+      "position": [
+        95.417315,
+        510.604082,
+        110.614657
+      ],
+      "lookAt": [
+        -0.027751,
+        504.604082,
+        -0.00288
+      ],
+      "fov": 53
+    },
+    {
+      "name": "waist-and-vertical-curtain-wall",
+      "position": [
+        224.72531,
+        348.604082,
+        -310.90811
+      ],
+      "lookAt": [
+        -0.027751,
+        349.604082,
+        -0.00288
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Flare curvature, canopy scallops, mechanical glazing bands and crown details are based on exterior photographs. The model represents the public lobby shell and omits upper-floor interiors."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -40.379085540771484,
+      -7.473556995391846,
+      -39.23679733276367
+    ],
+    "max": [
+      40.31931686401367,
+      523.6040649414062,
+      39.23103713989258
+    ]
+  },
+  "size": [
+    80.69840240478516,
+    531.0776219367981,
+    78.46783447265625
+  ],
+  "mesh": {
+    "triangles": 16666,
+    "vertices": 43574,
+    "materials": 6,
+    "bytes": 1772456,
+    "sha256": "sha256:bee93683c2cce9f940100b8cdb28ea439beb4ebc3cb2751a576e2b8a1e33c8b6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

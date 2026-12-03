@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uva_west_lawn_rooms_vii_ix",
+  "kind": "static-structure",
+  "title": "UVA West Lawn Student Rooms VII–IX",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uva_west_lawn_rooms_vii_ix",
+        "output": "assets/places/dq/dqb/uva_west_lawn_rooms_vii_ix/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97e54cad2922c8dacee0f99bd4dc8cb11d9d1ffd988b02263bd3fe19bd329a0c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uva_west_lawn_rooms_vii_ix",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "west-lawn-rooms",
+        "path": "models/west-lawn-rooms.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

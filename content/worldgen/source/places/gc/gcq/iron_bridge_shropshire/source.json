@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iron_bridge_shropshire",
+  "kind": "static-structure",
+  "title": "The Iron Bridge, Shropshire",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iron_bridge_shropshire",
+        "output": "assets/places/gc/gcq/iron_bridge_shropshire/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:50ffd327dac6f3ce318323404bfe38a58e9709faad569f9fab15f4531b3a0b52"
+      }
+    ],
+    "generators": [
+      {
+        "id": "iron_bridge_shropshire",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "bridge",
+        "path": "models/bridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

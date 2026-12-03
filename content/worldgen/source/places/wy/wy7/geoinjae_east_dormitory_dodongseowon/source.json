@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.geoinjae_east_dormitory_dodongseowon",
+  "kind": "static-structure",
+  "title": "Geoinjae East Dormitory, Dodongseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.geoinjae_east_dormitory_dodongseowon",
+        "output": "assets/places/wy/wy7/geoinjae_east_dormitory_dodongseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c321588a0d5c1514ea9b6b6a96fe50d52b4f627369157b27d23c1e43ec78ee4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geoinjae_east_dormitory_dodongseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

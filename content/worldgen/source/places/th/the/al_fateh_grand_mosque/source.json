@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.al_fateh_grand_mosque",
+  "kind": "static-structure",
+  "title": "Al Fateh Grand Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.al_fateh_grand_mosque",
+        "output": "assets/places/th/the/al_fateh_grand_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:06c06cda5b6bb08664eb606c98e6c88d130313fcd21f6f0a941e370fa11f024f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "al_fateh_grand_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "al-fateh-model",
+        "path": "models/al-fateh-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

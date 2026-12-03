@@ -1,0 +1,61 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.madara_rider_cliff_relief",
+  "kind": "static-structure",
+  "title": "Madara Rider cliff relief",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "relief-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.madara_rider_cliff_relief",
+        "output": "assets/places/sx/sxe/madara_rider_cliff_relief/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:44226a3a76a0676d7ebedf59d351e8a3df14d1ac8f4e22f9e3d4e3e2bb509de5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "madara_rider_cliff_relief",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cliff-core",
+        "path": "models/cliff-core.mjs"
+      },
+      {
+        "id": "relief-for-cliff",
+        "path": "models/relief-for-cliff.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "preview.png",
+      "site-preview.png",
+      "placement-report.json",
+      "QA-REVIEW.md",
+      "qa.json"
+    ]
+  }
+}

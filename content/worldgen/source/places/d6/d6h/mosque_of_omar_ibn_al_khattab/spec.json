@@ -1,0 +1,378 @@
+{
+  "id": "mosque_of_omar_ibn_al_khattab",
+  "planId": "mosque_of_omar_ibn_al_khattab",
+  "title": "Mosque of Omar Ibn Al-Khattab",
+  "assetId": "molen.worldgen.structure.mosque_of_omar_ibn_al_khattab",
+  "category": "mosque",
+  "mapFeatureId": "way/395663319",
+  "wikidataId": "Q3091562",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -72.2344444,
+    "latitude": 11.3780556
+  },
+  "visualBrief": "Maicao’s mosque on Carrera 7, with a five-bay marble arcade, recessed blue stained-glass rosettes, a pale domed roof, a three-balcony minaret, and raised entrance stairs behind the iron gate.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d6/d6h/mosque_of_omar_ibn_al_khattab/models/maicao-mosque-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.aa.com.tr/en/pg/photo-gallery/omar-ibn-al-khattab-mosque-in-colombia/0",
+    "https://commons.wikimedia.org/wiki/File:Mezquita_Maicao_Colombia_Yuri_Romero_Picon.JPG",
+    "https://colombia.travel/es/riohacha/visita-la-mezquita-de-omar-ibn-al-jattab",
+    "https://www.openstreetmap.org/way/395663319"
+  ],
+  "geographicProposal": {
+    "id": "mosque-of-omar-ibn-al-khattab",
+    "title": "Mosque of Omar Ibn Al-Khattab",
+    "asset": "molen.worldgen.structure.mosque_of_omar_ibn_al_khattab",
+    "anchor": [
+      -72.2344444,
+      11.3780556
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 55.982688,
+    "bounds": [
+      -72.23453211902542,
+      11.377939388829889,
+      -72.23414407352449,
+      11.378250566018352
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q3091562",
+      "names": [
+        "Mosque of Omar Ibn Al-Khattab",
+        "Mezquita de Omar Ibn Al-Jattab",
+        "Mezquita de Maicao"
+      ],
+      "maxDistance": 120
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -0.272829,
+          -15.250774
+        ],
+        [
+          3.99422,
+          10.419503
+        ],
+        [
+          30.775141,
+          5.977856
+        ],
+        [
+          26.519005,
+          -19.703556
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/395663319",
+    "note": "The native OpenStreetMap footprint matches the mosque’s named Protomaps PMTiles feature. The entrance faces Carrera 7 at the west edge. The tower and the dome are fitted to street and drone photographs. The mask replaces the mosque building while retaining the street, terrain and adjacent city buildings.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:3ba8b0e6feac5fb86adfc58efc58363aedfaf37bcb279443bebb63ffc709e17b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.93
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "brass": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.45
+      },
+      "glass": {
+        "slot": "window",
+        "name": "maicao-stained-glass",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.43
+      }
+    },
+    "errorMeters": 0.63,
+    "module": "content/worldgen/source/places/d6/d6h/mosque_of_omar_ibn_al_khattab/models/maicao-mosque-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "brass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.45
+          },
+          "glass": {
+            "slot": "window",
+            "name": "maicao-stained-glass",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "brass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.45
+          },
+          "glass": {
+            "slot": "window",
+            "name": "maicao-stained-glass",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 0.077
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "brass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.45
+          },
+          "glass": {
+            "slot": "window",
+            "name": "maicao-stained-glass",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -1.65,
+    "scale": 1,
+    "focus": {
+      "center": [
+        7.777637,
+        11,
+        -3.410588
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "carrera-7-facade-dome-and-minaret",
+      "position": [
+        -28.401434,
+        15.5,
+        22.877714
+      ],
+      "lookAt": [
+        7.777637,
+        11,
+        -3.410588
+      ],
+      "fov": 55
+    },
+    {
+      "name": "five-pointed-marble-arches-and-stained-glass",
+      "position": [
+        -13.661437,
+        7.4,
+        -0.049617
+      ],
+      "lookAt": [
+        2.615227,
+        6.02,
+        -2.755209
+      ],
+      "fov": 76
+    },
+    {
+      "name": "main-gate-and-raised-entry",
+      "position": [
+        -9.71584,
+        2.9,
+        -0.097242
+      ],
+      "lookAt": [
+        2.549375,
+        3.08,
+        -2.541519
+      ],
+      "fov": 66
+    },
+    {
+      "name": "dome-and-three-minaret-galleries",
+      "position": [
+        -20.837669,
+        36,
+        19.592982
+      ],
+      "lookAt": [
+        12.002253,
+        14.2,
+        -2.3895
+      ],
+      "fov": 53
+    },
+    {
+      "name": "rear-roof-dome-and-arcade",
+      "position": [
+        40.973802,
+        17,
+        25.537894
+      ],
+      "lookAt": [
+        11.592314,
+        10,
+        -4.855661
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Exterior only. Rear and side details, gate tracery, and dome and balcony cross sections are photo-fit approximations. The model represents the pale dome finish seen in 2019."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.240783214569092,
+      -2.773916006088257,
+      -19.7681827545166
+    ],
+    "max": [
+      30.839784622192383,
+      30.82608413696289,
+      11.078964233398438
+    ]
+  },
+  "size": [
+    38.080567836761475,
+    33.60000014305115,
+    30.84714698791504
+  ],
+  "mesh": {
+    "triangles": 12601,
+    "vertices": 25165,
+    "materials": 5,
+    "bytes": 1060448,
+    "sha256": "sha256:9a2dff27a850531f9f820f28d0255b32eaecd51b8af0b610f5d954193229715d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ramesseum",
+  "kind": "static-structure",
+  "title": "Ramesseum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ramesseum",
+        "output": "assets/places/ss/ssx/ramesseum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:32b0e4f7bd0d36882449c1f4f3ce28195002a3d54875cb7968338adc2fc2e373"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ramesseum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ramesseum-model",
+        "path": "models/ramesseum-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

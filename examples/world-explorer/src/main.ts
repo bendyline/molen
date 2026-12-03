@@ -34,7 +34,7 @@ import {
   createEarthRecorder,
   createEarthRoadAlignments,
   createEarthRoadSigns,
-  createEarthSiteGrading,
+  createEarthSiteGradingStages,
   createEarthSky,
   createEarthTilePreloader,
   createEarthWorldgen,
@@ -85,6 +85,7 @@ import {
   SemanticTileBuffer,
   updateEarthFog,
   withEarthAirports,
+  withEarthLandcoverPatches,
 } from '@bendyline/molen-earth/client';
 import { weatherOf } from '@bendyline/molen-kernel/world';
 import { type AircraftSpec, snowCoverAt, validateByKind } from '@bendyline/molen-schema';
@@ -582,6 +583,7 @@ async function loadWorldgen(options: {
   /** Generate tiles in a Worker by default; `?worker=0` enables in-thread diagnostics. */
   worker: boolean;
   groundMaterial?: THREE.Material;
+  landcoverColors?: Readonly<Record<string, string>>;
   /** Land cover drawn as a texture on distant tiles: see `createEarthWorldgen`'s `farLandcover`. */
   farGroundMaterial?: THREE.Material;
   modelMaterial?: THREE.Material;
@@ -643,6 +645,7 @@ async function loadWorldgen(options: {
       : {},
     ...(materialStore !== undefined ? { materialStore } : {}),
     ...(options.groundMaterial ? { groundMaterial: options.groundMaterial } : {}),
+    ...(options.landcoverColors ? { landcoverColors: options.landcoverColors } : {}),
     // `?farGroundDepth=` and `?farGroundSize=` move where the texture starts and its resolution.
     ...(options.farGroundMaterial
       ? {
@@ -1092,6 +1095,10 @@ async function main(): Promise<void> {
   const space = loaded.descriptor.coordinateSpace;
   const frameLatitude = space.kind === 'geospatial' ? (space.bounds[1] + space.bounds[3]) / 2 : 0;
   const metersPerUnit = space.kind === 'geospatial' ? webMercatorScaleAtLatitude(frameLatitude) : 1;
+  const landcoverPatches =
+    space.kind === 'geospatial' && loaded.descriptor.landcover?.encoding === 'mvt'
+      ? content.landcoverPatches
+      : undefined;
   const useWorker = params.get('worker') !== '0';
   // Map overrides (the "Replace building" controls): one set, read by every tile as it is built.
   const explorerOverrides = createExplorerOverrides({ params, metersPerUnit });
@@ -1140,6 +1147,7 @@ async function main(): Promise<void> {
           ? params.get('compact') !== '0'
           : viewer.renderer.backend === 'webgl',
         worker: useWorker,
+        ...(landcoverPatches ? { landcoverColors: landcoverPatches.colors } : {}),
         ...(fieldMaterial ? { groundMaterial: fieldMaterial } : {}),
         ...(farGroundMaterial ? { farGroundMaterial } : {}),
         ...(scatterMaterial ? { modelMaterial: scatterMaterial } : {}),
@@ -1159,6 +1167,7 @@ async function main(): Promise<void> {
   );
   let realSemanticLayers: TerrainPyramidTileLayer[] = [];
   let roadGrading: TerrainRoadGrading | undefined;
+  const siteGrading = createEarthSiteGradingStages(content.siteGrades, loaded.descriptor);
   let provideTunnelHeights!: (source: TerrainPyramidHeightSource) => void;
   const tunnelHeightsReady = new Promise<TerrainPyramidHeightSource>((resolve) => {
     provideTunnelHeights = resolve;
@@ -1247,6 +1256,10 @@ async function main(): Promise<void> {
           heights: {
             load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
           },
+          ...(siteGrading.correctReferenceGround !== undefined
+            ? { correctReferenceGround: siteGrading.correctReferenceGround }
+            : {}),
+          ...(roadAlignments?.tunnelPortalAt ? { portalAt: roadAlignments.tunnelPortalAt } : {}),
         },
         // Level the ground under roads and stack bridges clear of what they cross, read with
         // each tile's neighbors. ?roadGrading=0 turns both off, ?earthworks=0 the leveling only.
@@ -1256,6 +1269,9 @@ async function main(): Promise<void> {
                 heights: {
                   load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
                 },
+                ...(siteGrading.correctReferenceGround !== undefined
+                  ? { correctReferenceGround: siteGrading.correctReferenceGround }
+                  : {}),
                 earthworks: params.get('earthworks') !== '0',
                 // The explorer draws monorail guideways itself: no embankments for them.
                 monorails: 'host' as const,
@@ -1290,18 +1306,29 @@ async function main(): Promise<void> {
           ? {
               landcoverLayer: {
                 renderer: withEarthAirports(
-                  explorerOverrides.wrap(
-                    wildlifeCover !== undefined
-                      ? observeSemanticTiles(
-                          observeSemanticTiles(worldgen.classification, wildlifeCover),
-                          audioTerrain.observer,
-                        )
-                      : observeSemanticTiles(worldgen.classification, audioTerrain.observer),
+                  withEarthLandcoverPatches(
+                    explorerOverrides.wrap(
+                      wildlifeCover !== undefined
+                        ? observeSemanticTiles(
+                            observeSemanticTiles(worldgen.classification, wildlifeCover),
+                            audioTerrain.observer,
+                          )
+                        : observeSemanticTiles(worldgen.classification, audioTerrain.observer),
+                    ),
+                    landcoverPatches,
+                    metersPerUnit,
                   ),
                   content.airports,
                 ),
               },
-              featuresLayer: { renderer: observeRoads(worldgen.humanFeatures) },
+              featuresLayer: {
+                renderer: withEarthLandcoverPatches(
+                  observeRoads(worldgen.humanFeatures),
+                  landcoverPatches,
+                  metersPerUnit,
+                  'features',
+                ),
+              },
             }
           : {
               landcoverLayer: {
@@ -1497,7 +1524,8 @@ async function main(): Promise<void> {
   const groundGrading = composeEarthGroundGrading(
     roadGrading,
     content.airports ? createAirportTerrainGrading(content.airports) : undefined,
-    createEarthSiteGrading(content.siteGrades, loaded.descriptor),
+    siteGrading.afterRoads,
+    siteGrading.beforeRoads,
   );
   const pyramidEarth: TerrainPackagePyramidStream | undefined = adaptive
     ? await createTerrainPackagePyramidStream(loaded.descriptor, {

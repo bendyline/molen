@@ -1,0 +1,391 @@
+{
+  "id": "auschwitz_i_memorial_gate_guardhouse",
+  "planId": "auschwitz_i_memorial_gate_guardhouse",
+  "title": "Auschwitz I memorial gate guardhouse",
+  "assetId": "molen.worldgen.structure.auschwitz_i_memorial_gate_guardhouse",
+  "category": "landmark",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.2033988237381,
+    "latitude": 50.02763373304337
+  },
+  "visualBrief": "The model represents the preserved present-day Auschwitz I timber guardhouse, with its low gable, integral gate-end wing, watch room, brick chimneys and framed windows.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2v/auschwitz_i_memorial_gate_guardhouse/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/31/",
+    "https://www.auschwitz.org/en/gallery/memorial/former-auschwitz-i-site/camp-blocks-and-buildings,2.html",
+    "https://lekcja.auschwitz.org/2021-zaloga-en/sco_4.html",
+    "https://commons.wikimedia.org/wiki/File:Arbeit_Mach_Frei_gate_Auschwitz_2012.jpg",
+    "https://www.openstreetmap.org/way/29945509",
+    "https://www.auschwitz.org/en/ministrys-support/"
+  ],
+  "geographicProposal": {
+    "id": "auschwitz-i-memorial-gate-guardhouse",
+    "title": "Auschwitz I memorial gate guardhouse",
+    "asset": "molen.worldgen.structure.auschwitz_i_memorial_gate_guardhouse",
+    "anchor": [
+      19.2033988237381,
+      50.02763373304337
+    ],
+    "heading": 2.4897235392431356,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 236.79649111515613,
+    "bounds": [
+      19.203227162361145,
+      50.02748296159665,
+      19.203570485115055,
+      50.02775865759783
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Wartownia",
+        "Guardhouse",
+        "Wachhäuschen / Blockfuhrerstube",
+        "Auschwitz I memorial gate guardhouse"
+      ],
+      "maxDistance": 6
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          4.929640861794993,
+          -13.775707841710421
+        ],
+        [
+          4.929640861794994,
+          13.731567790025997
+        ],
+        [
+          -4.929640861936245,
+          13.775707841525332
+        ],
+        [
+          -5.050022814259462,
+          -9.779027093353198
+        ],
+        [
+          -9.576384142014376,
+          -9.702785188824286
+        ],
+        [
+          -9.572371409975316,
+          -13.807809691942554
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "The exact parent polygon contains the main timber block, the gate-end skillion wing and the integral watch-room part. These four records belong to one mapped guardhouse; preserve all independent buildings and paths."
+    },
+    "source": "https://www.openstreetmap.org/way/29945509",
+    "note": "The preserved timber guardhouse beside the independently modeled Auschwitz I entry gate. The northeastern gable and northwestern long facade follow the mapped axis and ordinary Museum daylight photograph. Stock Terrarium supplies the datum.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6f312bc1e58601118f541b5e149b7e32399d2f87268bd6e3be7ef91aec17cc89"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "timber": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.93
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "footing": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.96
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "guardhouse-window-glass",
+        "roughness": 0.28,
+        "metallic": 0.12
+      }
+    },
+    "errorMeters": 0.45,
+    "module": "content/worldgen/source/places/u2/u2v/auschwitz_i_memorial_gate_guardhouse/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "guardhouse-window-glass",
+            "roughness": 0.28,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "guardhouse-window-glass",
+            "roughness": 0.28,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "guardhouse-window-glass",
+            "roughness": 0.28,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -1,
+        3,
+        0
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northeast-entrance-and-long-facade",
+      "position": [
+        25,
+        11,
+        32
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "gate-end-annex-and-watch-room",
+      "position": [
+        -18,
+        8,
+        -28
+      ],
+      "lookAt": [
+        -2,
+        3,
+        -7
+      ],
+      "fov": 45
+    },
+    {
+      "name": "visitor-side-timber-and-windows",
+      "position": [
+        24,
+        5,
+        2
+      ],
+      "lookAt": [
+        1,
+        2.1,
+        1
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "Exact source tags give one main storey with a gabled roof and four levels for the watch-room part, without numeric heights. PMTiles heights 5/8/14 m are derived values. Eaves, ridge, chimneys and watch-room elevation follow the ordinary daylight photographs and remain visual estimates.",
+    "The ordinary Museum daylight photograph shows the entrance gable and northwestern facade. Far-side openings and small fittings follow the same timber construction and remain exterior approximations.",
+    "The Museum lists roof conservation through December 2026. The model follows the photographed preserved envelope; temporary work scaffolding and the precise final roofing finish are outside this review.",
+    "The entrance gate is a separately reviewed asset. Other camp buildings, perimeter fences and interiors are outside this guardhouse model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.621383666992188,
+      -0.4000000059604645,
+      -14.130000114440918
+    ],
+    "max": [
+      5.394640922546387,
+      8.600000381469727,
+      14.09000015258789
+    ]
+  },
+  "size": [
+    15.016024589538574,
+    9.000000387430191,
+    28.22000026702881
+  ],
+  "mesh": {
+    "triangles": 6246,
+    "vertices": 12618,
+    "materials": 7,
+    "bytes": 533384,
+    "sha256": "sha256:8c962faec5bca7428246598d9cb20f1f0f1bbb45d040cd764501774eaaee9ab8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

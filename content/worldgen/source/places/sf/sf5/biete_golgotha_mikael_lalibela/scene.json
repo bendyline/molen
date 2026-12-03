@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Biete Golgotha Mikael",
+  "seed": "biete_golgotha_mikael_lalibela",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [25.534978136738854, 23.502562541866087, 20.797531617078143],
+    "lookAt": [4.3941262, -1.185181, -4.468364600000001],
+    "fov": 59
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.biete_golgotha_mikael_lalibela",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.54, 0.76, -0.36],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, 0.21481899999999998, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [206.25221401696444, 1.18, 206.25221401696444] },
+          "materialRef": "palette:#a89279",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

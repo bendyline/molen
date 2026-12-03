@@ -1,0 +1,383 @@
+{
+  "id": "levoca_kosicka_gate",
+  "planId": "levoca_kosicka_gate",
+  "title": "Košická Gate, Levoča",
+  "assetId": "molen.worldgen.structure.levoca_kosicka_gate",
+  "category": "gate",
+  "collectionId": "levoca_spis_castle_and_the_associated_cultural_monuments",
+  "mapFeatureId": "way/472318838",
+  "wikidataId": "Q56326534",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.593447,
+    "latitude": 49.027281
+  },
+  "visualBrief": "Levoča’s Košická Gate has a rose-plaster gatehouse, an open stone barrel vault and a steep dark hip topped with a vane.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2w/levoca_kosicka_gate/models/levoca-kosicka-gate-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.rein-weimar.de/Slowakei/Levoca/Levoca.htm",
+    "https://www.turistika.cz/vylety/levoca-nadherne-historicke-centrum/detail",
+    "https://www.openstreetmap.org/way/472318838"
+  ],
+  "geographicProposal": {
+    "id": "levoca-kosicka-gate",
+    "title": "Košická Gate, Levoča",
+    "asset": "molen.worldgen.structure.levoca_kosicka_gate",
+    "anchor": [
+      20.593447,
+      49.027281
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 573.322858,
+    "bounds": [
+      20.59333269979862,
+      49.02721183441565,
+      20.593547800214704,
+      49.027352365617226
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q56326534",
+      "names": [
+        "Košická Gate, Levoča",
+        "Košická brána",
+        "Kassai kapu"
+      ],
+      "maxDistance": 57
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          4.386828,
+          5.699555
+        ],
+        [
+          4.766387,
+          0.545465
+        ],
+        [
+          5.357624,
+          -5.309942
+        ],
+        [
+          1.781008,
+          -5.521449
+        ],
+        [
+          -5.189742,
+          -5.944464
+        ],
+        [
+          -5.795576,
+          0.256035
+        ],
+        [
+          -6.343017,
+          4.820132
+        ],
+        [
+          1.02189,
+          5.376729
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/472318838",
+    "note": "The modeled opening follows the PMTiles Košická road tunnel through the registered building footprint.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9b017c5dcc6589418e303008af989950de69456f645b3805371329685338702a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.95
+      },
+      "shingle": {
+        "slot": "roof",
+        "graph": "wood_painted_shingle",
+        "roughness": 0.93
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.78
+      }
+    },
+    "errorMeters": 0.43,
+    "module": "content/worldgen/source/places/u2/u2w/levoca_kosicka_gate/models/levoca-kosicka-gate-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.142
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.05
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.02
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.493816,
+        8.04201,
+        0.427445
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-road-and-gatehouse",
+      "position": [
+        30.686023,
+        7.44201,
+        -8.996866
+      ],
+      "lookAt": [
+        -0.493816,
+        8.04201,
+        0.427445
+      ],
+      "fov": 51
+    },
+    {
+      "name": "mapped-road-through-vault",
+      "position": [
+        14.508982,
+        2.74201,
+        0.415225
+      ],
+      "lookAt": [
+        -5.491663,
+        3.04201,
+        0.26488
+      ],
+      "fov": 56
+    },
+    {
+      "name": "steep-hip-and-vane",
+      "position": [
+        -19.879381,
+        22.04201,
+        21.072054
+      ],
+      "lookAt": [
+        -0.493816,
+        10.04201,
+        0.427445
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "Exterior and roadway passage. The connecting city walls and adjacent church are separate structures. Masonry course spacing and roof fixtures are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.76153564453125,
+      -1.317816972732544,
+      -6.336155414581299
+    ],
+    "max": [
+      5.711347579956055,
+      18.35201072692871,
+      6.076368808746338
+    ]
+  },
+  "size": [
+    12.472883224487305,
+    19.669827699661255,
+    12.412524223327637
+  ],
+  "mesh": {
+    "triangles": 483,
+    "vertices": 977,
+    "materials": 6,
+    "bytes": 44684,
+    "sha256": "sha256:47cb57c5ce4fd96c399460718d471d307956d447ab0a29bbd14d70590b7dac84"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_shingle",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

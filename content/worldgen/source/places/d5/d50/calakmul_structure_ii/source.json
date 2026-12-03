@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.calakmul_structure_ii",
+  "kind": "static-structure",
+  "title": "Structure II, Calakmul",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.calakmul_structure_ii",
+        "output": "assets/places/d5/d50/calakmul_structure_ii/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02b5a4167aae3c7240da6f8ae0e7c898d97c22b2a5300873fa0020c7fee57236"
+      }
+    ],
+    "generators": [
+      {
+        "id": "calakmul_structure_ii",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "pyramid",
+        "path": "models/pyramid.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

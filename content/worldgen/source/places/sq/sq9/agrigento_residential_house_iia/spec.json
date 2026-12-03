@@ -1,0 +1,264 @@
+{
+  "id": "agrigento_residential_house_iia",
+  "planId": "agrigento_residential_house_iia",
+  "title": "House IIA, Agrigento Insula II",
+  "assetId": "molen.worldgen.structure.agrigento_residential_house_iia",
+  "category": "landmark",
+  "mapFeatureId": "way/217850896",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.591944999999999,
+    "latitude": 37.29690875
+  },
+  "visualBrief": "House IIA preserves a low, open central peristyle, broad northern masonry courses and pale worn floors on the southern terrace of Agrigento’s Insula II.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_residential_house_iia/models/house-iia.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/831/",
+    "https://www.openstreetmap.org/way/217850896",
+    "https://site.unibo.it/pinxerunt-pittura-sicilia-ellenistica-romana/it/il-progetto-pinxerunt/mostra-archeologica-i-colori-di-agrigentum/i_colori_di_agrigentum_a_cura_di_valenti.pdf/@@download/file/I_colori_di_Agrigentum_a_cura_di_Valenti.pdf#page=24",
+    "https://map.sitr.regione.sicilia.it/gis/rest/services/ortofoto/ortofoto_2019_20cm_sicilia/ImageServer",
+    "https://www.roamintheempire.com/index.php/2025/04/16/agrigentum-part-iv/",
+    "https://www2.regione.sicilia.it/beniculturali/dirbenicult/musei/cartedelleareearcheologiche/ValleDeiTempliAgrigento.pdf#page=26"
+  ],
+  "geographicProposal": {
+    "id": "agrigento-residential-house-iia",
+    "title": "House IIA, Agrigento Insula II",
+    "asset": "molen.worldgen.structure.agrigento_residential_house_iia",
+    "anchor": [
+      13.591944999999999,
+      37.29690875
+    ],
+    "bounds": [
+      13.591686752947847,
+      37.29675799608522,
+      13.592110750258072,
+      37.2971207483264
+    ],
+    "heading": 0.18500490071139894,
+    "orientation": "fixed",
+    "minLevel": 15,
+    "datum": "sea-level",
+    "elevation": 134.27591,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/way/217850896",
+    "note": "The independently surveyed exposed peristyle and rooms of House IIA. Preserve Cardo II, Cardo III, the southern villa wall and the protective pavilion.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:cd2639307e6db3241f51c2fb9741c2e7f03685efcb8cc2edbd9d6f1d3b8d12c1"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "fill": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.44,
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_residential_house_iia/models/house-iia.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "fill": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "fill": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "fill": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -1.1,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.24,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "house-iia-from-cardo-ii",
+      "position": [
+        -30,
+        15,
+        -22
+      ],
+      "lookAt": [
+        -1,
+        0,
+        -4
+      ],
+      "fov": 49
+    },
+    {
+      "name": "exposed-peristyle-from-above",
+      "position": [
+        -1,
+        47,
+        -5
+      ],
+      "lookAt": [
+        -1,
+        0,
+        -4
+      ],
+      "fov": 49
+    },
+    {
+      "name": "calcarenite-and-pale-floor",
+      "position": [
+        -16,
+        2.45,
+        -12.2
+      ],
+      "lookAt": [
+        -11.78,
+        0.16,
+        -7.12
+      ],
+      "fov": 50
+    },
+    {
+      "name": "northern-ambitus-and-open-court",
+      "position": [
+        14,
+        8,
+        -19
+      ],
+      "lookAt": [
+        -3,
+        0,
+        -8
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "Aiosa and Milazzo identify House IIA separately from the uphill House IIB across the transverse ambitus. Its full southern extent is uncertain below Villa Giambertoni. This geometry follows the exposed orthophoto traces and visible walls north of that terrace.",
+    "The visible pale floor patches use the daylight visitor photo and orthophoto. The rhombus mosaic, additional covered floor and modern pavilion remain outside the authored geometry.",
+    "Low walls are exposed calcarenite and the court retains the stock ground. Individual joints, stone profile, cutoff heights, scattered fragments and surviving finish edges are approximated from daylight views.",
+    "Cardo II is in the mapped road set. The east-side Cardo III evidence is the regional orthophoto and guide circuit in this replay; the independent eastern street corridor remains empty."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -18.22726821899414,
+      -0.788206934928894,
+      -18.25738525390625
+    ],
+    "max": [
+      13.892498970031738,
+      1.375419020652771,
+      12.519445419311523
+    ]
+  },
+  "size": [
+    32.11976718902588,
+    2.163625955581665,
+    30.776830673217773
+  ],
+  "mesh": {
+    "triangles": 5728,
+    "vertices": 11192,
+    "materials": 3,
+    "bytes": 474160,
+    "sha256": "sha256:3d976aee9310bb83e9099d9b09c0876dc4d6e75d09ea2623726ccbf780e941f0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

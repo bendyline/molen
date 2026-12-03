@@ -7,17 +7,24 @@ import type {
 type Grading = NonNullable<TerrainPyramidStreamOptions['transformHeightfield']>;
 
 /**
- * Roads are leveled first, followed by bounded site corrections and airfields. A site keeps its
- * shared grade where ordinary roadway sampling picked up a building or other surface return.
+ * Provider surface corrections provide the ground for roads. A finished site grade is applied
+ * after roads, preserving its plaza or threshold height. Airfield grading runs last.
  */
 export function composeEarthGroundGrading(
   roads: TerrainRoadGrading | undefined,
   airports: Grading | undefined,
   sites?: Grading,
+  beforeRoads?: Grading,
 ): Grading | undefined {
-  if (!roads && !sites) return airports;
+  if (!roads && !sites && !beforeRoads) return airports;
   return async (context, source) => {
-    const leveled = roads ? await roads.transformHeightfield(context, source) : context.heightfield;
+    const ground = beforeRoads ? await beforeRoads(context, source) : context.heightfield;
+    const leveled = roads
+      ? await roads.transformHeightfield(
+          ground === context.heightfield ? context : { ...context, heightfield: ground },
+          source,
+        )
+      : ground;
     const graded = sites ? await sites({ ...context, heightfield: leveled }, source) : leveled;
     return airports ? airports({ ...context, heightfield: graded }, source) : graded;
   };

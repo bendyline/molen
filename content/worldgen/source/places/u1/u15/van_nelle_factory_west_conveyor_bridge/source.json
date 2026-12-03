@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.van_nelle_factory_west_conveyor_bridge",
+  "kind": "static-structure",
+  "title": "Van Nelle Factory West Conveyor Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.van_nelle_factory_west_conveyor_bridge",
+        "output": "assets/places/u1/u15/van_nelle_factory_west_conveyor_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc66cfe92896163e6da01c40d2f0aad2025a215730e7906fddbb81da5d2f7cd6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "van_nelle_factory_west_conveyor_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "QA-REVIEW.md",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

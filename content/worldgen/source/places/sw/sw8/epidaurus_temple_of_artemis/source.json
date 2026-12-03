@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_temple_of_artemis",
+  "kind": "static-structure",
+  "title": "Temple of Artemis at Epidaurus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_temple_of_artemis",
+        "output": "assets/places/sw/sw8/epidaurus_temple_of_artemis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d2579762c7ea5cedb6e4bcbc8589ae7603d44249f489f1d33bbbd41d2b51ed5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_temple_of_artemis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

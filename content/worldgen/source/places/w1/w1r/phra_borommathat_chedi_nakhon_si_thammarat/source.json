@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.phra_borommathat_chedi_nakhon_si_thammarat",
+  "kind": "static-structure",
+  "title": "Phra Borommathat Chedi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "chedi-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.phra_borommathat_chedi_nakhon_si_thammarat",
+        "output": "assets/places/w1/w1r/phra_borommathat_chedi_nakhon_si_thammarat/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d0c0da4179fe4bef65c52bb770cc4aabe90b52f24b75d564880f1473c0edcae5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "phra_borommathat_chedi_nakhon_si_thammarat",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

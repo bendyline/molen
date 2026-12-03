@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.roman_circus_leptis_magna",
+  "kind": "static-structure",
+  "title": "Roman Circus, Leptis Magna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.roman_circus_leptis_magna",
+        "output": "assets/places/sm/smf/roman_circus_leptis_magna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:482ca7c897a8683f9ca85543fc7693186c2dc8ce609a5d32ff70efb680b36c2b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "roman_circus_leptis_magna",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "roman-circus-leptis-magna-ruins",
+        "path": "models/roman-circus-leptis-magna-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

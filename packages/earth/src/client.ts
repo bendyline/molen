@@ -238,6 +238,10 @@ export {
   type EarthMooredBoat,
 } from './client/harbors';
 export {
+  type EarthLandcoverPatches,
+  withEarthLandcoverPatches,
+} from './client/landcover-patches';
+export {
   type EarthLocality,
   type EarthLocateOptions,
   type EarthLocation,
@@ -393,7 +397,11 @@ export {
   RIDE_EYE_HEIGHT,
   rideSeatId,
 } from './client/rides';
-export { createEarthRoadAlignments, type EarthRoadAlignments } from './client/road-alignments';
+export {
+  createEarthRoadAlignments,
+  type EarthRoadAlignmentDocument,
+  type EarthRoadAlignments,
+} from './client/road-alignments';
 export {
   createEarthRoadSigns,
   type EarthRoadSignContent,
@@ -407,7 +415,11 @@ export {
   type SailTrimTarget,
   sailTrimTarget,
 } from './client/sail-trim';
-export { createEarthSiteGrading, type EarthSiteGrades } from './client/site-grades';
+export {
+  createEarthSiteGrading,
+  createEarthSiteGradingStages,
+  type EarthSiteGrades,
+} from './client/site-grades';
 export {
   EarthSiteSurvey,
   type EarthSurveySources,

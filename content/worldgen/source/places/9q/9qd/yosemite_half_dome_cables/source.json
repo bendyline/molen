@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yosemite_half_dome_cables",
+  "kind": "static-structure",
+  "title": "Half Dome Cables",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yosemite_half_dome_cables",
+        "output": "assets/places/9q/9qd/yosemite_half_dome_cables/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52edff4384973be1b9f19fcc35ebf52e0a663e86405787692f61f8843ae5d43f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yosemite_half_dome_cables",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "half-dome-cables",
+        "path": "models/half-dome-cables.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

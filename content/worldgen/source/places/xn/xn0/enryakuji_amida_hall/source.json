@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.enryakuji_amida_hall",
+  "kind": "static-structure",
+  "title": "Amida Hall, Enryaku-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.enryakuji_amida_hall",
+        "output": "assets/places/xn/xn0/enryakuji_amida_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2b9084084c0bc5cd89b7b2af3344a8549a8ccd746d63ee0ce01b41d21d12264c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "enryakuji_amida_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "enryakuji-amida-hall-model",
+        "path": "models/enryakuji-amida-hall-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

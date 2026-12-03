@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bodruzal_saint_nicholas_wooden_church",
+  "kind": "static-structure",
+  "title": "Wooden Church of Saint Nicholas, Bodružal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bodruzal_saint_nicholas_wooden_church",
+        "output": "assets/places/u2/u2z/bodruzal_saint_nicholas_wooden_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0f59ed589931f9c245a073e90ae25a39c846b4e1dff4f9b0eca93ac337b42ec1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bodruzal_saint_nicholas_wooden_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

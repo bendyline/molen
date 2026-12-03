@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Palácio de São Paulo, Mozambique Island",
+  "seed": "palacio_de_sao_paulo_mozambique",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-34.59422785948525, 10.9, -66.92728361213327],
+    "lookAt": [-13.243296079032095, 3.7, -14.649681217738438],
+    "fov": 52
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.palacio_de_sao_paulo_mozambique",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.47, 0.7, -0.41],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -2.06, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [304, 1.18, 304] },
+          "materialRef": "palette:#b9a98f",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

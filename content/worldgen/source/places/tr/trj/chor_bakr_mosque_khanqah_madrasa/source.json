@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chor_bakr_mosque_khanqah_madrasa",
+  "kind": "static-structure",
+  "title": "Chor-Bakr Mosque, Khanqah and Madrasa",
+  "files": {
+    "definitions": [
+      "ensemble-plan.json",
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chor_bakr_mosque_khanqah_madrasa",
+        "output": "assets/places/tr/trj/chor_bakr_mosque_khanqah_madrasa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6fde36961ba3d4610ab92d0340badb9972b3f6c18cb556b36b072ecd743739a5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chor_bakr_mosque_khanqah_madrasa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

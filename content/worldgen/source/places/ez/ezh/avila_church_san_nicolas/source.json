@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.avila_church_san_nicolas",
+  "kind": "static-structure",
+  "title": "Church of San Nicolás, Ávila",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.avila_church_san_nicolas",
+        "output": "assets/places/ez/ezh/avila_church_san_nicolas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a2ef491a97d755381cdfd10da1655d2d6ab249cd4f68ba593940cd466ff339cb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "avila_church_san_nicolas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-nicolas",
+        "path": "models/san-nicolas.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "id": "grandmaster_s_palace",
+  "planId": "grandmaster_s_palace",
+  "title": "Grandmaster's Palace",
+  "assetId": "molen.worldgen.structure.grandmaster_s_palace",
+  "category": "palace",
+  "mapFeatureId": "relation/4434917",
+  "wikidataId": "Q1368885",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.5140556,
+    "latitude": 35.8988333
+  },
+  "visualBrief": "Valletta’s limestone Grandmaster’s Palace, the dark painted balconies on St George’s Square and its two open courtyards.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/models/valletta-grandmasters-palace-and-courtyards-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://heritagemalta.mt/mt/explore/grand-masters-palace/",
+    "https://heritagemalta.mt/news/open-for-a-day-the-grand-masters-palace/",
+    "https://www.exim.pl/blog/city-break-na-malcie",
+    "https://www.openstreetmap.org/relation/4434917"
+  ],
+  "geographicProposal": {
+    "id": "grandmaster-s-palace",
+    "title": "Grandmaster's Palace",
+    "asset": "molen.worldgen.structure.grandmaster_s_palace",
+    "anchor": [
+      14.5140556,
+      35.8988333
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 56.047139,
+    "bounds": [
+      14.513384820845099,
+      35.898022442789205,
+      14.514832879153822,
+      35.899186764781106
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1368885",
+      "names": [
+        "Grandmaster's Palace",
+        "Grand Master's Palace",
+        "Palazz tal-Gran Mastru"
+      ],
+      "maxDistance": 145
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -15.744512,
+          -21.429028
+        ],
+        [
+          -5.455573,
+          -28.742739
+        ],
+        [
+          -2.263386,
+          -31.225172
+        ],
+        [
+          5.699044,
+          -37.347768
+        ],
+        [
+          68.090955,
+          40.431146
+        ],
+        [
+          3.065942,
+          88.264782
+        ],
+        [
+          -58.487344,
+          10.942699
+        ],
+        [
+          -39.081738,
+          -4.241274
+        ],
+        [
+          -34.356581,
+          -7.491805
+        ],
+        [
+          -30.596293,
+          -10.085552
+        ],
+        [
+          -27.620527,
+          -12.133833
+        ],
+        [
+          -24.076659,
+          -15.017012
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/relation/4434917",
+    "note": "The palace uses its surveyed full outer ring and two named inner courtyard rings. The balcony facade faces St George’s Square.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f814def6f938b827382a9065f7091b4e331fdbd5b92cbcac63ba1d8adee63eea"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "carved": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.97
+      },
+      "patio": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_painted_lap",
+        "roughness": 0.9
+      },
+      "shadow": {
+        "slot": "door",
+        "localRef": "deep-window-and-loggia-shadow",
+        "roughness": 0.61
+      }
+    },
+    "errorMeters": 1.81,
+    "module": "content/worldgen/source/places/sq/sq6/grandmaster_s_palace/models/valletta-grandmasters-palace-and-courtyards-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "patio": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.9
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "deep-window-and-loggia-shadow",
+            "roughness": 0.61
+          }
+        },
+        "errorMeters": 0.53
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "patio": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.9
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "deep-window-and-loggia-shadow",
+            "roughness": 0.61
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "patio": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.9
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "deep-window-and-loggia-shadow",
+            "roughness": 0.61
+          }
+        },
+        "errorMeters": 0.048
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 55.231843,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -18.578552,
+        7.184704,
+        -2.814252
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "square-facing-portals-and-painted-balconies",
+      "position": [
+        -73.302747,
+        17.184704,
+        -85.532221
+      ],
+      "lookAt": [
+        -26.39415,
+        7.184704,
+        -13.202535
+      ],
+      "fov": 55
+    },
+    {
+      "name": "prince-alfred-courtyard-and-clock",
+      "position": [
+        -0.98733,
+        6.684704,
+        36.635394
+      ],
+      "lookAt": [
+        -23.966932,
+        12.084704,
+        44.913888
+      ],
+      "fov": 66
+    },
+    {
+      "name": "two-open-courtyards-and-limestone-ranges",
+      "position": [
+        -97.824384,
+        77.184704,
+        -33.295362
+      ],
+      "lookAt": [
+        -7.155754,
+        7.184704,
+        12.368623
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The dimensions of the balcony framing, the clock section and individual portal recesses are estimated from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -59.375518798828125,
+      -3.498600959777832,
+      -38.64779281616211
+    ],
+    "max": [
+      68.09095764160156,
+      20.784704208374023,
+      88.26478576660156
+    ]
+  },
+  "size": [
+    127.46647644042969,
+    24.283305168151855,
+    126.91257858276367
+  ],
+  "mesh": {
+    "triangles": 11308,
+    "vertices": 22582,
+    "materials": 6,
+    "bytes": 952428,
+    "sha256": "sha256:47dc56dc9a43f94768c662519184327496bfee820e39c8f084e98e4783fa7214"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grimeton_historic_antenna_tower",
+  "kind": "static-structure",
+  "title": "Grimeton Historic Antenna Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "tower-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grimeton_historic_antenna_tower",
+        "output": "assets/places/u6/u60/grimeton_historic_antenna_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:757e6f7a22f94c4f39495b3a00c61806b5f0d21a2380f72e8e50e7ef3dd13c11"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grimeton_historic_antenna_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "id": "enryakuji_kaidanin",
+  "planId": "enryakuji_kaidanin",
+  "title": "Kaidan-in, Enryaku-ji",
+  "assetId": "molen.worldgen.structure.enryakuji_kaidanin",
+  "category": "religious",
+  "collectionId": "enryaku_ji_temple",
+  "mapFeatureId": "way/70877013",
+  "wikidataId": "Q917195",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.83957,
+    "latitude": 35.069633
+  },
+  "visualBrief": "The ordination hall stands on a low stone platform behind deep eaves and a weathered vermilion veranda.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn0/enryakuji_kaidanin/models/enryakuji-kaidanin-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://ameblo.jp/tamagokuri/entry-12718364291.html",
+    "https://whc.unesco.org/en/list/688/maps",
+    "https://www.openstreetmap.org/way/70877013"
+  ],
+  "geographicProposal": {
+    "id": "enryakuji-kaidanin",
+    "title": "Kaidan-in, Enryaku-ji",
+    "asset": "molen.worldgen.structure.enryakuji_kaidanin",
+    "anchor": [
+      135.83957,
+      35.069633
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 702.899071,
+    "bounds": [
+      135.8394498484982,
+      35.06954863423982,
+      135.83968895150082,
+      35.06974736565972
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q917195",
+      "names": [
+        "Kaidan-in, Enryaku-ji",
+        "Kaidan-in, Enryaku-ji"
+      ],
+      "maxDistance": 37.5
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.946994,
+          -9.484426
+        ],
+        [
+          -7.671455,
+          7.391611
+        ],
+        [
+          0.373551,
+          6.779354
+        ],
+        [
+          8.837662,
+          6.133702
+        ],
+        [
+          7.562124,
+          -10.731205
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -8.946994,
+            -9.484426
+          ],
+          [
+            -7.671455,
+            7.391611
+          ],
+          [
+            0.373551,
+            6.779354
+          ],
+          [
+            8.837662,
+            6.133702
+          ],
+          [
+            7.562124,
+            -10.731205
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/70877013",
+    "note": "Named native footprints fix each landmark and its roof axis. Terrain samples establish the supports and stair landings.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:532ac60d00a303712f631ee508de527b8582043ca12f0cd71b725073c04f364b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wood": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      },
+      "paper": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.97
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.94
+      },
+      "dark": {
+        "slot": "door",
+        "graph": "wood_shou_sugi_ban",
+        "roughness": 0.98
+      },
+      "steel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.87
+      },
+      "patina": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/xn/xn0/enryakuji_kaidanin/models/enryakuji-kaidanin-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "paper": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "dark": {
+            "slot": "door",
+            "graph": "wood_shou_sugi_ban",
+            "roughness": 0.98
+          },
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "patina": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "paper": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "dark": {
+            "slot": "door",
+            "graph": "wood_shou_sugi_ban",
+            "roughness": 0.98
+          },
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "patina": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "paper": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "dark": {
+            "slot": "door",
+            "graph": "wood_shou_sugi_ban",
+            "roughness": 0.98
+          },
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "patina": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 703.0712880000001,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.03097759999999994,
+        4.698317,
+        0.017807200000000467
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "terrain-and-rooflines",
+      "position": [
+        -21.170145,
+        23.172217,
+        24.685852
+      ],
+      "lookAt": [
+        0.03097759999999994,
+        4.987217,
+        0.017807200000000467
+      ],
+      "fov": 60
+    },
+    {
+      "name": "timber-brackets-and-approach",
+      "position": [
+        -25.019656,
+        3.5722169999999998,
+        6.925467
+      ],
+      "lookAt": [
+        0.03097759999999994,
+        4.409417,
+        0.017807200000000467
+      ],
+      "fov": 60
+    },
+    {
+      "name": "secondary-halls-and-supports",
+      "position": [
+        24.185883,
+        14.672216999999998,
+        -25.374919
+      ],
+      "lookAt": [
+        0.03097759999999994,
+        4.987217,
+        0.017807200000000467
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "Exact timber ornament and interiors are outside scope. Roof heights, brackets and protected fabric are proportioned from the visible exterior."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.174891471862793,
+      -3.024707078933716,
+      -11.225650787353516
+    ],
+    "max": [
+      9.331782341003418,
+      9.802216529846191,
+      7.884972095489502
+    ]
+  },
+  "size": [
+    20.50667381286621,
+    12.826923608779907,
+    19.110622882843018
+  ],
+  "mesh": {
+    "triangles": 1524,
+    "vertices": 3054,
+    "materials": 5,
+    "bytes": 131592,
+    "sha256": "sha256:81128df3d20f34cf3f0426e5c451f7f3599e0e9d5abad382dcbb2a88b793c2c7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_shou_sugi_ban",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

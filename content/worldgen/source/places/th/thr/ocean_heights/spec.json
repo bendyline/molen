@@ -1,0 +1,370 @@
+{
+  "id": "ocean_heights",
+  "planId": "ocean_heights",
+  "title": "Ocean Heights",
+  "assetId": "molen.worldgen.structure.ocean_heights",
+  "category": "tower",
+  "mapFeatureId": "way/195527254",
+  "wikidataId": "Q134124",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 55.148777,
+    "latitude": 25.090666
+  },
+  "visualBrief": "Dubai Marina’s Ocean Heights with a twisting seaward facade, pale balcony slabs and tapered blue-glass roof fins.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/th/thr/ocean_heights/models/dubai-ocean-heights-twisting-balcony-tower-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.aedas.com/en/project/ocean-heights/",
+    "https://megaconstrucciones.net/?construccion=ocean-heights",
+    "https://www.openstreetmap.org/way/195527254"
+  ],
+  "geographicProposal": {
+    "id": "ocean-heights",
+    "title": "Ocean Heights",
+    "asset": "molen.worldgen.structure.ocean_heights",
+    "anchor": [
+      55.148777,
+      25.090666
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 3.040897,
+    "bounds": [
+      55.1484862617105,
+      25.090400835030472,
+      55.14906853828832,
+      25.090931365472677
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q134124",
+      "names": [
+        "Ocean Heights",
+        "Ocean Heights Dubai Marina",
+        "Ocean Heights Dubai"
+      ],
+      "maxDistance": 323
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.602961,
+          -27.54047
+        ],
+        [
+          -27.310824,
+          3.4843
+        ],
+        [
+          1.683613,
+          27.51815
+        ],
+        [
+          27.391476,
+          -3.506564
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -1.602961,
+          -27.54047
+        ],
+        [
+          -27.310824,
+          3.4843
+        ],
+        [
+          1.683613,
+          27.51815
+        ],
+        [
+          27.391476,
+          -3.506564
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Place the shared-width podium on the mapped Ocean Heights footprint."
+    },
+    "source": "https://www.openstreetmap.org/way/195527254",
+    "note": "The mapped parcel provides the ground position and orientation. The offset from the preceding catalog point is corrected with the native residential tower footprint. The turn follows the architect’s description of the ocean-facing elevation.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:cd32526af888b9c326eaa0d3c7e37c129dc2ec45693da0e55497c88e1cee0548"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.4,
+        "metallic": 0.18
+      },
+      "slab": {
+        "slot": "trim",
+        "graph": "concrete_panel",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71,
+        "metallic": 0.07
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 4.13,
+    "module": "content/worldgen/source/places/th/thr/ocean_heights/models/dubai-ocean-heights-twisting-balcony-tower-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.4,
+            "metallic": 0.18
+          },
+          "slab": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.07
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.85
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.4,
+            "metallic": 0.18
+          },
+          "slab": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.07
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.4,
+            "metallic": 0.18
+          },
+          "slab": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.07
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.053
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.040326,
+        149.018397,
+        -0.011146
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "twisting-seaward-balconies-and-crown",
+      "position": [
+        -445.163936,
+        156.018397,
+        -6.581156
+      ],
+      "lookAt": [
+        0.040326,
+        154.018397,
+        -0.011146
+      ],
+      "fov": 56
+    },
+    {
+      "name": "upper-glass-fin-and-balcony-turn",
+      "position": [
+        -122.150613,
+        279.018397,
+        -15.547376
+      ],
+      "lookAt": [
+        -0.597716,
+        281.018397,
+        0.758856
+      ],
+      "fov": 52
+    },
+    {
+      "name": "slab-depth-and-seaward-glazing",
+      "position": [
+        -20.549664,
+        163.018397,
+        -83.306118
+      ],
+      "lookAt": [
+        0.040326,
+        151.018397,
+        -0.011146
+      ],
+      "fov": 55
+    },
+    {
+      "name": "pale-podium-and-street-entrance",
+      "position": [
+        -75.267539,
+        12.018397,
+        -7.867705
+      ],
+      "lookAt": [
+        -2.269679,
+        19.018397,
+        -1.925271
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The degree of rotation, balcony projections and widths of the roof fins are photo-derived estimates. The adjacent tower and residential interiors remain outside this exterior model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -27.42786407470703,
+      -1.7114520072937012,
+      -27.657493591308594
+    ],
+    "max": [
+      27.508516311645508,
+      310.0184020996094,
+      27.635173797607422
+    ]
+  },
+  "size": [
+    54.93638038635254,
+    311.7298541069031,
+    55.292667388916016
+  ],
+  "mesh": {
+    "triangles": 7864,
+    "vertices": 16192,
+    "materials": 5,
+    "bytes": 680668,
+    "sha256": "sha256:0be2e8b2b4a00a82ac5983023f4d0e35b1825971bf065bb6b619ef7a020eed81"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

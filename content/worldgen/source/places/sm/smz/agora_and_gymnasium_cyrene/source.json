@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agora_and_gymnasium_cyrene",
+  "kind": "static-structure",
+  "title": "Agora and Gymnasium, Cyrene",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agora_and_gymnasium_cyrene",
+        "output": "assets/places/sm/smz/agora_and_gymnasium_cyrene/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cec5bb1ff68716a196eadf0b6456ff3d518255bb8bcb4531f18d4b6478b8c31a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agora_and_gymnasium_cyrene",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "agora-and-gymnasium-cyrene-ruins",
+        "path": "models/agora-and-gymnasium-cyrene-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

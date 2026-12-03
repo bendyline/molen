@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.metalist_stadium",
+  "kind": "static-structure",
+  "title": "Metalist Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.metalist_stadium",
+        "output": "assets/places/ub/ubc/metalist_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c8ecedb12affe4920f8ec1a1ae00dc219e80b3464f497fd9864cd68271ca3a13"
+      }
+    ],
+    "generators": [
+      {
+        "id": "metalist_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "metalist-stadium-model",
+        "path": "models/metalist-stadium-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

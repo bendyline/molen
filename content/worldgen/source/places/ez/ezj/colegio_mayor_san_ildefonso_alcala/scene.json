@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Colegio Mayor de San Ildefonso",
+  "seed": "colegio_mayor_san_ildefonso_alcala",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-50.52413817866021, 22, -55.35622332948347],
+    "lookAt": [4.757332343231239, 9, 3.3716151880138936],
+    "fov": 44
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.colegio_mayor_san_ildefonso_alcala",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#e7ecf2", "ground": "#a3a197", "intensity": 1.15 },
+          "sun": {
+            "direction": [-95, 168, -102],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

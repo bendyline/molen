@@ -1,0 +1,360 @@
+{
+  "id": "eldorado_business_tower",
+  "planId": "eldorado_business_tower",
+  "title": "Eldorado Business Tower",
+  "assetId": "molen.worldgen.structure.eldorado_business_tower",
+  "category": "skyscraper",
+  "mapFeatureId": "way/447318550",
+  "wikidataId": "Q751824",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -46.697672,
+    "latitude": -23.573369
+  },
+  "visualBrief": "The 141 m São Paulo tower has a white concrete window grid, large green-blue glazed cuts and a low glazed entry canopy.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6g/6gy/eldorado_business_tower/models/eldorado-sao-paulo-white-frame-and-glazed-entrance-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.schueco.com/py/arquitectos/referencias/eldorado-business-tower-2477",
+    "https://vitruvius.com.br/revistas/read/arquitextos/12.140/4126",
+    "https://www.openstreetmap.org/way/447318550"
+  ],
+  "geographicProposal": {
+    "id": "eldorado-business-tower",
+    "title": "Eldorado Business Tower",
+    "asset": "molen.worldgen.structure.eldorado_business_tower",
+    "anchor": [
+      -46.697672,
+      -23.573369
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 728.119092,
+    "bounds": [
+      -46.69797870212672,
+      -23.57365816768609,
+      -46.697356197869325,
+      -23.5730870328863
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q751824",
+      "names": [
+        "Eldorado Business Tower",
+        "Edifício Eldorado Business Tower"
+      ],
+      "maxDistance": 94
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -29.292737,
+          -0.96848
+        ],
+        [
+          -15.182025,
+          13.814755
+        ],
+        [
+          0.459134,
+          30.189877
+        ],
+        [
+          7.764463,
+          23.210132
+        ],
+        [
+          2.591555,
+          17.777733
+        ],
+        [
+          17.569521,
+          3.473169
+        ],
+        [
+          22.752631,
+          8.905562
+        ],
+        [
+          30.221208,
+          1.76998
+        ],
+        [
+          9.407142,
+          -20.026363
+        ],
+        [
+          0.469337,
+          -29.388316
+        ],
+        [
+          -6.99924,
+          -22.252749
+        ],
+        [
+          -1.703897,
+          -16.709046
+        ],
+        [
+          -16.692065,
+          -2.404501
+        ],
+        [
+          -21.977205,
+          -7.948209
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/447318550",
+    "note": "The exterior uses the named native perimeter and mapped tower height. The photo-derived upper profile follows its native surveyed orientation.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1294a91594b8d156dbb400496ba948428c0b907c2cb0ed3d4870a2dcbc5a6281"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.5
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.88
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless",
+        "roughness": 0.72
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 2.45,
+    "module": "content/worldgen/source/places/6g/6gy/eldorado_business_tower/models/eldorado-sao-paulo-white-frame-and-glazed-entrance-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.5
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.72
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.5
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.5
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.059
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 733.258902,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.043727,
+        71.40981,
+        -0.039747
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "tower-massing-and-crown",
+      "position": [
+        -40.891535,
+        82.68981,
+        212.429684
+      ],
+      "lookAt": [
+        -0.043727,
+        71.40981,
+        -0.039747
+      ],
+      "fov": 58
+    },
+    {
+      "name": "glazing-and-curved-corners",
+      "position": [
+        -17.522932,
+        101.01981,
+        65.374594
+      ],
+      "lookAt": [
+        -0.043727,
+        89.73981,
+        -0.039747
+      ],
+      "fov": 59
+    },
+    {
+      "name": "street-level-entrance-and-materials",
+      "position": [
+        -6.884328,
+        20.13981,
+        81.140338
+      ],
+      "lookAt": [
+        -0.043727,
+        25.13981,
+        -0.039747
+      ],
+      "fov": 68
+    }
+  ],
+  "limitations": [
+    "Glazing pattern, crown detail and entry finishes are interpreted from exterior photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29.495281219482422,
+      4.489809989929199,
+      -29.5816650390625
+    ],
+    "max": [
+      30.423707962036133,
+      146.1398162841797,
+      30.39232635498047
+    ]
+  },
+  "size": [
+    59.918989181518555,
+    141.6500062942505,
+    59.97399139404297
+  ],
+  "mesh": {
+    "triangles": 2858,
+    "vertices": 5728,
+    "materials": 4,
+    "bytes": 243408,
+    "sha256": "sha256:d4d97f16b2a22e763369543cb73e424fccff84ba35b0359721c0133189fa95f3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

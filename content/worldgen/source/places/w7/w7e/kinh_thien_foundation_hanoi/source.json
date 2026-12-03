@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kinh_thien_foundation_hanoi",
+  "kind": "static-structure",
+  "title": "Kính Thiên Palace Foundation",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kinh_thien_foundation_hanoi",
+        "output": "assets/places/w7/w7e/kinh_thien_foundation_hanoi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70fcce360849fdf4433af3c5f36d87c3a7536838aa372c19997ac64ba5adcb69"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kinh_thien_foundation_hanoi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "kinh-thien-dragon-steps-and-foundation-model",
+        "path": "models/kinh-thien-dragon-steps-and-foundation-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

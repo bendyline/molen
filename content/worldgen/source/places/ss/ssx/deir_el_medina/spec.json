@@ -1,0 +1,404 @@
+{
+  "id": "deir_el_medina",
+  "planId": "deir_el_medina",
+  "title": "Deir el-Medina",
+  "assetId": "molen.worldgen.structure.deir_el_medina",
+  "category": "landmark",
+  "collectionId": "theban_necropolis",
+  "mapFeatureId": "way/89828313",
+  "wikidataId": "Q750212",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.6013,
+    "latitude": 25.72845
+  },
+  "visualBrief": "The surviving workers’ village at Deir el-Medina, with its low room walls and bent central lane, and the Ptolemaic Temple of Hathor with its sandstone doorway and walled precinct.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ss/ssx/deir_el_medina/models/deir-el-medina-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/87/",
+    "https://commons.wikimedia.org/wiki/File:DeirMedinaTempleEntrance.jpg",
+    "https://commons.wikimedia.org/wiki/File:Egypt.Deir-al-Madinah.01.jpg",
+    "https://www.openstreetmap.org/way/89828313"
+  ],
+  "geographicProposal": {
+    "id": "deir-el-medina",
+    "title": "Deir el-Medina",
+    "asset": "molen.worldgen.structure.deir_el_medina",
+    "anchor": [
+      32.6013,
+      25.72845
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 107.270901,
+    "bounds": [
+      32.600035956528934,
+      25.727236244809003,
+      32.602546343472106,
+      25.7294520661621
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q750212",
+      "names": [
+        "Deir el-Medina",
+        "Dayr al-Madīnah",
+        "The Workers’ Village",
+        "Set Maat"
+      ],
+      "maxDistance": 90
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -39.281028,
+          105.07405
+        ],
+        [
+          0.551559,
+          118.966605
+        ],
+        [
+          12.84631,
+          114.458206
+        ],
+        [
+          44.395484,
+          25.625722
+        ],
+        [
+          79.665174,
+          -9.51782
+        ],
+        [
+          74.089414,
+          -17.499436
+        ],
+        [
+          49.108807,
+          -46.442573
+        ],
+        [
+          66.467872,
+          -59.26663
+        ],
+        [
+          58.675848,
+          -70.098069
+        ],
+        [
+          82.884273,
+          -87.196844
+        ],
+        [
+          122.987626,
+          -97.571893
+        ],
+        [
+          120.66105,
+          -108.904306
+        ],
+        [
+          73.678252,
+          -109.549964
+        ],
+        [
+          58.876415,
+          -88.298915
+        ],
+        [
+          -1.183345,
+          -102.770553
+        ],
+        [
+          -74.109471,
+          -91.850031
+        ],
+        [
+          -101.075691,
+          -78.647454
+        ],
+        [
+          -124.762643,
+          87.541358
+        ],
+        [
+          -109.008113,
+          109.894145
+        ],
+        [
+          -93.353866,
+          133.115178
+        ],
+        [
+          -61.81472,
+          131.18937
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            74.346513,
+            -56.555903
+          ],
+          [
+            79.188174,
+            -60.052659
+          ],
+          [
+            77.574287,
+            -62.473489
+          ],
+          [
+            85.643722,
+            -68.391075
+          ],
+          [
+            94.789082,
+            -55.479979
+          ],
+          [
+            86.450666,
+            -49.562393
+          ],
+          [
+            81.340023,
+            -46.065637
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The two PMTiles polygons for the standing Temple of Hathor and its ruined forecourt."
+    },
+    "source": "https://www.openstreetmap.org/way/89828313",
+    "note": "The village perimeter and winding lane follow mapped ruins. The roofless room layout is traced from aerial photographs. The standing sandstone temple and mudbrick enclosure occupy their mapped footprints.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:58673b9af253e9e4d9faa3c1ff8d5f5fb3ab50523417d1623e46982c0d9594d6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      },
+      "adobe": {
+        "slot": "wall",
+        "graph": "earth_adobe",
+        "roughness": 0.98
+      },
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.95
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 3.9,
+    "module": "content/worldgen/source/places/ss/ssx/deir_el_medina/models/deir-el-medina-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 1.18
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        32,
+        1.7,
+        27
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "village-lane-and-house-foundations",
+      "position": [
+        35,
+        65,
+        124
+      ],
+      "lookAt": [
+        5,
+        0,
+        41
+      ],
+      "fov": 59
+    },
+    {
+      "name": "hathor-enclosure-and-open-court",
+      "position": [
+        61,
+        41,
+        -13
+      ],
+      "lookAt": [
+        83,
+        5,
+        -51
+      ],
+      "fov": 58
+    },
+    {
+      "name": "hathor-temple-from-open-court",
+      "position": [
+        60.80642444756093,
+        8.233267999999999,
+        -47.95965741637556
+      ],
+      "lookAt": [
+        82.85920200000001,
+        6.603268,
+        -54.791568
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Room partitions are a representative aerial trace. Wall heights, eroded courses and temple interior details are exterior-based estimates. Nearby roofed tombs retain their own placement."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -38.10040283203125,
+      -2.15254807472229,
+      -87.67467498779297
+    ],
+    "max": [
+      114.39205169677734,
+      17.074453353881836,
+      116.84160614013672
+    ]
+  },
+  "size": [
+    152.4924545288086,
+    19.227001428604126,
+    204.5162811279297
+  ],
+  "mesh": {
+    "triangles": 8588,
+    "vertices": 17176,
+    "materials": 4,
+    "bytes": 724340,
+    "sha256": "sha256:56a3db13c2ebf1ad3db74dc9cafca96c409163f6fcc29871ad599a9be8cc0661"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

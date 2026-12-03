@@ -1,0 +1,53 @@
+{
+  "format": "molen/structure-placement-fit@1",
+  "candidateId": "essaouira_clock_tower",
+  "modelHash": "sha256:7efc7dac20e3a5ef0f3b59cb8cc00137d8f728d05a1e1c2461da2a7b93937404",
+  "methodology": "Native building way and z15 PMTiles/Terrarium locate the exact tower. Four authored levels were ray-probed at every clock face, roof, aperture and adjacent gate approaches.",
+  "detailChecks": {
+    "total": 1112,
+    "passed": 1112,
+    "levels": [
+      { "level": "Skyline", "triangles": 947, "groups": 6, "checks": 278, "failures": [] },
+      { "level": "District", "triangles": 2745, "groups": 6, "checks": 278, "failures": [] },
+      { "level": "Street", "triangles": 4269, "groups": 6, "checks": 278, "failures": [] },
+      { "level": "Closeup", "triangles": 4777, "groups": 6, "checks": 278, "failures": [] }
+    ]
+  },
+  "geographicFit": {
+    "origin": [-9.770728346257611, 31.51218999991569],
+    "northwestBearing": 315.9912465665889,
+    "datumMetres": 7.16,
+    "nativeWay": 103781602,
+    "archiveBuilding": 35184475870434,
+    "nativeMaskCoverage": 0.9907955532816531,
+    "formedFootprintCoverage": 0.9810727466023426,
+    "terrainContacts": [
+      {
+        "u": -2.651,
+        "v": -2.644,
+        "terrainMetres": -0.11431681189999995,
+        "foundationMetres": -0.818
+      },
+      { "u": 2.651, "v": -2.644, "terrainMetres": -0.05229188960000002, "foundationMetres": -0.818 },
+      { "u": 2.651, "v": 2.644, "terrainMetres": 0.2047131743999998, "foundationMetres": -0.818 },
+      { "u": -2.651, "v": 2.644, "terrainMetres": 0.14767363339999984, "foundationMetres": -0.818 }
+    ],
+    "clockFaces": 4,
+    "reportedHeightMetres": 15,
+    "archiveProceduralHeightMetres": 35
+  },
+  "retainedHost": {
+    "adjacentGate": 2031101333,
+    "adjacentGateFootprintClearanceMetres": 3.0831269900238523,
+    "adjacentCurtain": 102777940,
+    "routes": [
+      { "way": 28221926, "minimumClearanceMetres": 3.0831269900238523 },
+      { "way": 330157672, "minimumClearanceMetres": 3.081443703197599 },
+      { "way": 122096193, "minimumClearanceMetres": 2.154272176505141 }
+    ],
+    "roadReplacement": false,
+    "groundCutout": false,
+    "waterCutout": false
+  },
+  "limitation": "The known 15 metre height supersedes the speculative archive estimate. Clock-hand positions are representative and the adjoining gate remains a separate mapped feature."
+}

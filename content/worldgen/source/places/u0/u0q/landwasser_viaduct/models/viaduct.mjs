@@ -1,0 +1,560 @@
+import { quad4, rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import plan from '../site-controls.json' with { type: 'json' };
+
+export const surfaces = {
+  masonry: { slot: 'wall', graph: 'stone_limestone', roughness: 0.96 },
+  arch: { slot: 'trim', graph: 'stone_limestone_weathered', roughness: 0.95 },
+  ballast: { slot: 'trim', graph: 'stone_basalt_raw', roughness: 0.97 },
+  sleepers: { slot: 'door', graph: 'wood_plain', roughness: 0.93 },
+  metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.81 },
+  rock: { slot: 'trim', graph: 'stone_limestone_raw', roughness: 0.98 },
+};
+const tint = Object.fromEntries(
+  Object.entries({
+    masonry: 'b7bab5',
+    upper: 'cacdc5',
+    dark: '969b95',
+    damp: '858982',
+    arch: 'b9bab2',
+    lining: '6d6b66',
+    ballast: '8e8d86',
+    sleepers: '645b50',
+    rail: '545654',
+    guard: '705844',
+    mast: '747a70',
+  }).map(([key, value]) => [key, rgb(value)]),
+);
+
+const { span, stations, points, grade, pierFoundations, physicalWidth } = plan;
+const half = physicalWidth / 2;
+const spacing = span / 6;
+const pierHalf = 1.41;
+const openingHalf = spacing / 2 - pierHalf;
+const spring = -openingHalf - 2.32;
+
+function centerline(s) {
+  let i = 1;
+  while (i < stations.length - 1 && s > stations[i]) i++;
+  const t = (s - stations[i - 1]) / (stations[i] - stations[i - 1]);
+  return points[i - 1].map((p, j) => p + (points[i][j] - p) * t);
+}
+export function point(s, y, offset = 0) {
+  const [x, z] = centerline(s);
+  const before = centerline(s - 0.17),
+    after = centerline(s + 0.17);
+  const dx = after[0] - before[0],
+    dz = after[1] - before[1],
+    length = Math.hypot(dx, dz);
+  return [x - (dz * offset) / length, y + grade * s, z + (dx * offset) / length];
+}
+const row = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
+function railStations(stage, first, last) {
+  const selected = stations.filter((s, i) => s > first && s < last && (stage || i % 2 === 0));
+  return [first, ...selected, last];
+}
+
+function sides(out, material, a, b, y0a, y0b, y1a, y1b, west, east, color, at = point) {
+  for (const [offset, direction] of [
+    [east, 1],
+    [west, -1],
+  ]) {
+    const pa = at(a, y0a, offset),
+      pb = at(b, y0b, offset);
+    const qa = at(a, y1a, offset),
+      qb = at(b, y1b, offset);
+    if (direction > 0) quad4(out, material, pa, pb, qb, qa, color);
+    else quad4(out, material, pb, pa, qa, qb, color);
+  }
+}
+function deckSurface(out, material, a, b, ya, yb, west, east, color, upper = true, at = point) {
+  const p = at(a, ya, east),
+    q = at(b, yb, east);
+  const r = at(b, yb, west),
+    s = at(a, ya, west);
+  if (upper) quad4(out, material, p, q, r, s, color);
+  else quad4(out, material, s, r, q, p, color);
+}
+function endFace(out, material, s, lo, hi, west, east, color, westward = true, at = point) {
+  const a = at(s, lo, west),
+    b = at(s, lo, east),
+    c = at(s, hi, east),
+    d = at(s, hi, west);
+  if (westward) quad4(out, material, a, b, c, d, color);
+  else quad4(out, material, b, a, d, c, color);
+}
+function strip(
+  out,
+  material,
+  rows,
+  lo,
+  hi,
+  west,
+  east,
+  color,
+  { bottom = true, caps = true, at = point } = {},
+) {
+  for (let i = 1; i < rows.length; i++) {
+    const a = rows[i - 1],
+      b = rows[i];
+    sides(out, material, a, b, lo, lo, hi, hi, west, east, color, at);
+    deckSurface(out, material, a, b, hi, hi, west, east, color, true, at);
+    if (bottom) deckSurface(out, material, a, b, lo, lo, west, east, color, false, at);
+  }
+  if (caps) {
+    endFace(out, material, rows[0], lo, hi, west, east, color, true, at);
+    endFace(out, material, rows.at(-1), lo, hi, west, east, color, false, at);
+  }
+}
+
+function masonryArch(out, i, stage) {
+  const center = (i + 0.5) * spacing;
+  const a = center - openingHalf,
+    b = center + openingHalf;
+  const y = (s) =>
+    spring + Math.sqrt(Math.max(0, openingHalf * openingHalf - (s - center) * (s - center)));
+  const sections = row(a, b, [8, 12, 22, 30][stage]);
+  for (let j = 1; j < sections.length; j++) {
+    const a = sections[j - 1],
+      b = sections[j];
+    const ya = y(a),
+      yb = y(b);
+    sides(out, 'masonry', a, b, ya, yb, -0.56, -0.56, -half, half, tint.masonry);
+    deckSurface(out, 'arch', a, b, ya, yb, -half, half, tint.arch, false);
+  }
+  if (!stage) return;
+  const ring = row(Math.PI, 0, stage === 3 ? 24 : stage === 2 ? 18 : 12);
+  const p = (theta, outer, side) => {
+    const radius = openingHalf + (outer ? 0.68 : 0.015);
+    return point(
+      center + radius * Math.cos(theta),
+      spring + radius * Math.sin(theta),
+      side * (half + 0.028),
+    );
+  };
+  for (const side of [-1, 1]) {
+    for (let j = 1; j < ring.length; j++) {
+      const a = ring[j - 1],
+        b = ring[j],
+        short = stage === 3 ? 0.003 : 0;
+      const q = [
+        p(a - short, false, side),
+        p(b + short, false, side),
+        p(b + short, true, side),
+        p(a - short, true, side),
+      ];
+      const color = j % 5 === 2 ? tint.upper : tint.arch;
+      quad4(out, 'arch', ...(side === 1 ? q : q.toReversed()), color);
+    }
+  }
+}
+
+function pier(out, station, base, stage) {
+  const rings = stage
+    ? [
+        [base - 6, 2.46, 3.06],
+        [base, 2.46, 3.06],
+        [base + 0.49, 2.46, 3.06],
+        [base + 1.12, 2.18, 2.84],
+        [spring - 0.58, pierHalf + 0.04, half + 0.03],
+        [spring + 0.025, pierHalf, half],
+      ]
+    : [
+        [base - 6, 2.35, 2.91],
+        [spring + 0.025, pierHalf, half],
+      ];
+  const vertices = ([y, s, w]) => [
+    point(station - s, y, -w),
+    point(station + s, y, -w),
+    point(station + s, y, w),
+    point(station - s, y, w),
+  ];
+  for (let i = 1; i < rings.length; i++) {
+    const lo = vertices(rings[i - 1]),
+      hi = vertices(rings[i]);
+    const color = i === 1 && stage > 0 ? tint.damp : i === 2 ? tint.dark : tint.masonry;
+    for (let j = 0; j < 4; j++) {
+      const next = (j + 1) % 4;
+      quad4(out, 'masonry', lo[next], lo[j], hi[j], hi[next], color);
+    }
+  }
+  const rows = railStations(stage, station - pierHalf, station + pierHalf);
+  strip(out, 'masonry', rows, spring, -0.555, -half, half, tint.masonry, {
+    caps: false,
+    bottom: false,
+  });
+}
+
+function masonry(out, stage) {
+  for (let i = 0; i < 6; i++) masonryArch(out, i, stage);
+  for (const [i, base] of pierFoundations.entries()) pier(out, (i + 1) * spacing, base, stage);
+  strip(out, 'masonry', [0, pierHalf], -19.7, -0.55, -half, half, tint.masonry);
+  strip(out, 'masonry', [span - pierHalf, span], -13.1, -0.55, -half, half, tint.masonry);
+  const stations = railStations(stage, 0, span);
+  strip(out, 'masonry', stations, -0.56, -0.27, -half - 0.065, half + 0.065, tint.upper, {
+    bottom: false,
+  });
+  if (stage > 0) {
+    for (const side of [-1, 1]) {
+      const [a, b] = [side * (half - 0.215), side * (half + 0.055)].sort((a, b) => a - b);
+      strip(out, 'masonry', stations, -0.27, 0.16, a, b, tint.upper, { bottom: false });
+    }
+  }
+}
+
+function track(out, stage) {
+  const end = span + 8;
+  const rows = railStations(stage, 0, end);
+  strip(out, 'ballast', rows, -0.271, -0.08, -1.5, 1.5, tint.ballast, {
+    caps: false,
+    bottom: false,
+  });
+  if (stage > 0) {
+    for (const s of row(0.4, end - 0.24, Math.floor(end / (stage === 1 ? 2.1 : 1.11))))
+      strip(out, 'sleepers', [s - 0.094, s + 0.094], -0.089, -0.012, -0.89, 0.89, tint.sleepers, {
+        bottom: false,
+      });
+  }
+  for (const c of [-0.53, 0.53]) {
+    strip(out, 'metal', rows, -0.018, 0.103, c - 0.03, c + 0.03, tint.rail, {
+      caps: false,
+      bottom: false,
+    });
+  }
+  if (stage < 2) return;
+  for (const side of [-1, 1]) {
+    const c = side * (half - 0.082);
+    for (const h of [0.54, 0.95])
+      strip(
+        out,
+        'metal',
+        railStations(stage, 0, span - 0.58),
+        h,
+        h + 0.038,
+        c - 0.027,
+        c + 0.027,
+        tint.guard,
+        { caps: false, bottom: false },
+      );
+    for (const s of row(0.64, span - 0.58, 49))
+      strip(out, 'metal', [s - 0.028, s + 0.028], 0.14, 1.01, c - 0.027, c + 0.027, tint.guard, {
+        bottom: false,
+      });
+  }
+  for (const s of [9.2, 38.9, 72, 103.1]) {
+    strip(out, 'metal', [s - 0.082, s + 0.082], -0.16, 5.34, -2.03, -1.87, tint.mast, {
+      bottom: false,
+    });
+    strip(out, 'metal', [s - 0.033, s + 0.033], 5.08, 5.176, -1.94, 0.19, tint.mast, {
+      bottom: false,
+    });
+  }
+  strip(out, 'metal', rows, 5.08, 5.104, -0.012, 0.012, tint.rail, { caps: false, bottom: false });
+}
+
+const west = plan.westernApproach;
+const westStations = [0];
+for (let i = 1; i < west.centerline.length; i++) {
+  const [ax, az] = west.centerline[i - 1];
+  const [bx, bz] = west.centerline[i];
+  westStations.push(westStations[i - 1] + Math.hypot(bx - ax, bz - az));
+}
+export const westernApproachLength = westStations.at(-1);
+
+/** The retaining wall follows the finer source way. Align the two end sections to the rails
+ * they meet, including the next native segment beyond the foot of the wall. */
+export function westernApproachPoint(station, y, offset = 0) {
+  const centers = west.centerline;
+  let i = 1;
+  while (i < westStations.length - 1 && station > westStations[i]) i++;
+  const [ax, az] = centers[i - 1];
+  const [bx, bz] = centers[i];
+  const t = (station - westStations[i - 1]) / (westStations[i] - westStations[i - 1]);
+  const tangent = (index) => {
+    if (index === 0) {
+      const a = point(0.17, 0),
+        b = point(-0.17, 0);
+      return [b[0] - a[0], b[2] - a[2]];
+    }
+    const from = index === centers.length - 1 ? centers[index] : centers[index - 1];
+    const to = centers[index + 1] ?? west.continuation;
+    const dx = to[0] - from[0],
+      dz = to[1] - from[1];
+    return [dx, dz];
+  };
+  const [dx0, dz0] = tangent(i - 1);
+  const [dx1, dz1] = tangent(i);
+  const norm0 = Math.hypot(dx0, dz0),
+    norm1 = Math.hypot(dx1, dz1);
+  const dx = (dx0 / norm0) * (1 - t) + (dx1 / norm1) * t;
+  const dz = (dz0 / norm0) * (1 - t) + (dz1 / norm1) * t;
+  const length = Math.hypot(dx, dz);
+  return [
+    ax + (bx - ax) * t - (dz * offset) / length,
+    y + west.grade * station,
+    az + (bz - az) * t + (dx * offset) / length,
+  ];
+}
+
+function westernApproach(out, stage) {
+  const at = westernApproachPoint;
+  const run = stage ? westStations : [0, westernApproachLength];
+  const profile = { at, bottom: false, caps: false };
+  const foundation = (d) =>
+    west.innerFoundation +
+    (west.outerFoundation - west.innerFoundation) * (d / westernApproachLength);
+  for (let i = 1; i < run.length; i++) {
+    const a = run[i - 1],
+      b = run[i];
+    sides(
+      out,
+      'masonry',
+      a,
+      b,
+      foundation(a),
+      foundation(b),
+      -0.28,
+      -0.28,
+      -half,
+      half,
+      tint.masonry,
+      at,
+    );
+    deckSurface(out, 'masonry', a, b, -0.28, -0.28, -half, half, tint.upper, true, at);
+  }
+  endFace(
+    out,
+    'masonry',
+    westernApproachLength,
+    west.outerFoundation,
+    -0.28,
+    -half,
+    half,
+    tint.masonry,
+    false,
+    at,
+  );
+  strip(out, 'ballast', run, -0.28, -0.08, -1.5, 1.5, tint.ballast, profile);
+  for (const c of [-0.53, 0.53])
+    strip(out, 'metal', run, -0.018, 0.103, c - 0.03, c + 0.03, tint.rail, profile);
+  if (!stage) return;
+  for (const s of row(0.45, westernApproachLength - 0.32, stage === 1 ? 9 : 18))
+    strip(out, 'sleepers', [s - 0.094, s + 0.094], -0.089, -0.012, -0.89, 0.89, tint.sleepers, {
+      at,
+      bottom: false,
+    });
+  const guardRun = [...run.filter((d) => d < west.guardLength), west.guardLength];
+  for (const side of [-1, 1]) {
+    const c = side * (half - 0.082);
+    strip(out, 'masonry', guardRun, -0.28, 0.16, c - 0.135, c + 0.135, tint.upper, profile);
+    endFace(
+      out,
+      'masonry',
+      west.guardLength,
+      -0.28,
+      0.16,
+      c - 0.135,
+      c + 0.135,
+      tint.upper,
+      false,
+      at,
+    );
+    if (stage < 2) continue;
+    for (const h of [0.54, 0.95])
+      strip(out, 'metal', guardRun, h, h + 0.038, c - 0.027, c + 0.027, tint.guard, profile);
+    for (const d of row(1.25, west.guardLength - 0.028, 6))
+      strip(out, 'metal', [d - 0.028, d + 0.028], 0.14, 1.01, c - 0.027, c + 0.027, tint.guard, {
+        at,
+        bottom: false,
+      });
+  }
+}
+
+function portal(out, stage) {
+  const west = span - 0.018,
+    east = span + 8;
+  const radius = 1.66,
+    spring = 3.59,
+    outer = 2.19,
+    crownRadius = 2.32,
+    floor = -0.28;
+  const round = (offset, r) => Math.sqrt(Math.max(0, r * r - offset * offset));
+  const crown = (offset) => spring + round(offset, crownRadius) + 0.23;
+  const divisions = [-outer, ...row(-radius, radius, [6, 10, 14, 18][stage]), outer];
+  for (let i = 1; i < divisions.length; i++) {
+    const a = divisions[i - 1],
+      z = divisions[i];
+    const bore = a >= -radius && z <= radius;
+    const ya = bore ? spring + round(a, radius) : floor;
+    const yb = bore ? spring + round(z, radius) : floor;
+    const ta = crown(a),
+      tb = crown(z);
+    const face = (s) => [point(s, ya, a), point(s, yb, z), point(s, tb, z), point(s, ta, a)];
+    quad4(out, 'masonry', ...face(west), tint.masonry);
+    quad4(out, 'masonry', ...face(east).toReversed(), tint.dark);
+    quad4(
+      out,
+      'masonry',
+      point(west, tb, z),
+      point(east, tb, z),
+      point(east, ta, a),
+      point(west, ta, a),
+      tint.dark,
+    );
+    quad4(
+      out,
+      'arch',
+      point(west, ya, a),
+      point(east, ya, a),
+      point(east, yb, z),
+      point(west, yb, z),
+      tint.lining,
+    );
+  }
+  sides(
+    out,
+    'masonry',
+    west,
+    east,
+    floor,
+    floor,
+    crown(outer),
+    crown(outer),
+    -outer,
+    outer,
+    tint.masonry,
+  );
+  sides(out, 'arch', west, east, floor, floor, spring, spring, radius, -radius, tint.lining);
+  if (!stage) return;
+  const ring = row(0, Math.PI, 14);
+  const p = (a, r) => point(west - 0.035, spring + r * Math.sin(a), r * Math.cos(a));
+  for (let i = 1; i < ring.length; i++) {
+    const [a, b] = [ring[i - 1], ring[i]];
+    quad4(
+      out,
+      'arch',
+      p(b, radius),
+      p(a, radius),
+      p(a, radius + 0.36),
+      p(b, radius + 0.36),
+      tint.arch,
+    );
+  }
+}
+
+// The immediate rock face is registered to cached OSM cliff way919386241.
+// Heights and relief are a daylight-photo reconstruction, not a terrain survey.
+// The face meets the rear of the masonry mouth; its central opening stays clear.
+function cliffConnection(out, stage) {
+  const offsets =
+    stage < 2
+      ? [-34, -12, -2.4, -1.66, 1.66, 2.4, 16, 32]
+      : [-34, -27, -19, -12, -6, -2.4, -1.66, -0.83, 0, 0.83, 1.66, 2.4, 7, 12, 20, 26, 32];
+  const levels =
+    stage < 2
+      ? [-55, -18, -0.28, 3.59, 6.2, 25, 40]
+      : [-55, -42, -28, -18, -8, -0.28, 3.59, 6.2, 12, 20, 28, 35, 40];
+  // [lateral offset, longitudinal offset from mapped portal], in true metres.
+  const line = [
+    [-34, -7.1],
+    [-28.43, -5.66],
+    [-1.01, 2.36],
+    [4.51, 3.08],
+    [17.03, 6.94],
+    [32, 9.1],
+  ];
+  const along = (offset) => {
+    let i = 1;
+    while (i < line.length - 1 && offset > line[i][0]) i++;
+    const a = line[i - 1],
+      b = line[i],
+      t = (offset - a[0]) / (b[0] - a[0]);
+    return a[1] + (b[1] - a[1]) * t;
+  };
+  // The daylight cliff has a broken shoulder, not a horizontal retaining-wall cap.
+  // Heights remain a photo reconstruction; the rear lip embeds in the 1098 m scratch crest.
+  const crest = (offset) => 31.5 + 2.8 * Math.sin(offset * 0.17) + 1.35 * Math.sin(offset * 0.43);
+  const shoulder = (offset, y) => (y <= 20 ? y : 20 + ((y - 20) / 20) * (crest(offset) - 20));
+  const front = (offset, y) => {
+    const nearMouth = Math.abs(offset) < 2.41 && y > -1 && y < 7;
+    const relief = nearMouth
+      ? 0
+      : (Math.sin(offset * 0.39 + y * 0.14) + Math.sin(offset * 0.12 - y * 0.26)) * 1.12;
+    const shift =
+      nearMouth || y === -55 || y === 40 ? 0 : Math.sin(offset * 0.57 + y * 0.21) * 1.25;
+    return point(
+      span + (nearMouth ? 2.38 : along(offset)) + relief,
+      shoulder(offset, y) + shift,
+      offset,
+    );
+  };
+  const colors = ['b7b8b0', 'c4c0b3', 'b9bbb5', 'aeb3ae', 'bebdb4'].map(rgb);
+  for (let j = 1; j < levels.length; j++)
+    for (let i = 1; i < offsets.length; i++) {
+      const a = offsets[i - 1],
+        b = offsets[i],
+        lo = levels[j - 1],
+        hi = levels[j];
+      const bore = a >= -1.66 && b <= 1.66;
+      if (bore && lo >= -0.28 && hi <= 3.59) continue;
+      const lower = (offset) =>
+        bore && lo === 3.59 ? 3.59 + Math.sqrt(Math.max(0, 1.66 * 1.66 - offset * offset)) : lo;
+      quad4(
+        out,
+        'rock',
+        front(a, lower(a)),
+        front(b, lower(b)),
+        front(b, hi),
+        front(a, hi),
+        colors[(i * 3 + j * 2) % colors.length],
+      );
+    }
+  // An irregular rising shoulder meets the hill; avoid the former 13 m flat stone roof.
+  const back = (offset, depth) => {
+    const s = span + along(offset) + depth;
+    const first = front(offset, 40);
+    const t = depth / 13;
+    const absoluteY =
+      first[1] + (43.9 - first[1]) * t + Math.sin(t * Math.PI) * Math.sin(offset * 0.25) * 0.7;
+    return depth === 0 ? first : point(s, absoluteY - grade * s, offset);
+  };
+  const depths = stage < 2 ? [0, 6.5, 13] : [0, 4.2, 8.6, 13];
+  for (let j = 1; j < depths.length; j++) {
+    for (let i = 1; i < offsets.length; i++) {
+      const a = offsets[i - 1],
+        b = offsets[i];
+      quad4(
+        out,
+        'rock',
+        back(a, depths[j - 1]),
+        back(b, depths[j - 1]),
+        back(b, depths[j]),
+        back(a, depths[j]),
+        colors[(i + j) % colors.length],
+      );
+    }
+  }
+  for (const side of [-34, 32]) {
+    const a = front(side, -55),
+      b = point(span + along(side) + 13, -55, side);
+    const top = depths.map((d) => back(side, d));
+    for (let j = 1; j < top.length; j++) {
+      const lo = point(span + along(side) + depths[j - 1], -55, side);
+      const hi = j === top.length - 1 ? b : point(span + along(side) + depths[j], -55, side);
+      const q = [j === 1 ? a : lo, hi, top[j], top[j - 1]];
+      quad4(out, 'rock', ...(side < 0 ? q.toReversed() : q), colors[2]);
+    }
+  }
+}
+
+function build(out, stage) {
+  masonry(out, stage);
+  track(out, stage);
+  westernApproach(out, stage);
+  portal(out, stage);
+  cliffConnection(out, stage);
+}
+export const buildSkyline = (out) => build(out, 0);
+export const buildDistrict = (out) => build(out, 1);
+export const buildStreet = (out) => build(out, 2);
+export const buildCloseup = (out) => build(out, 3);
+export const buildMaster = buildCloseup;

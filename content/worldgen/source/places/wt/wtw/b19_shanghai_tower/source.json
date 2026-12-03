@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b19_shanghai_tower",
         "output": "assets/places/wt/wtw/b19_shanghai_tower/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:b8b3f3875e5b788f3d7a5a0d49f34b5c0a7fbe11554bfad48cc5b6e29f32a042"
+        "sha256": "sha256:0a93e68e70114f896396d6583f53a1280c8ec4f4d26440456f113587f82c416d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b19_shanghai_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

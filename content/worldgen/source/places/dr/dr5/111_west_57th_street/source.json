@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.111_west_57th_street",
+  "kind": "static-structure",
+  "title": "111 West 57th Street",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.111_west_57th_street",
+        "output": "assets/places/dr/dr5/111_west_57th_street/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f32551215d31390051791f7a1edb18eb38c0c95e511762c6192cf75740ac55b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "model-111_west_57th_street",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "steinway-tower-and-historic-hall-model",
+        "path": "models/steinway-tower-and-historic-hall-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

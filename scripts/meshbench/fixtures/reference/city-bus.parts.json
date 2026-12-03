@@ -1,0 +1,117 @@
+{
+  "format": "parts@1",
+  "name": "city-bus",
+  "colors": {
+    "paint": "#f2b632",
+    "stripe": "#2e5e8c",
+    "glass": "#7fb2d1",
+    "tire": "#262626",
+    "sign": "#1d1f22",
+    "led": "#ffb347",
+    "door": "#9fc7de",
+    "light": "#fff6d5"
+  },
+  "parts": [
+    {
+      "id": "wheel-front",
+      "shape": "cylinder",
+      "axis": "x",
+      "size": [0.3, 1.0, 1.0],
+      "color": "tire",
+      "at": [1.1, 0, 3.6],
+      "mirror": "x"
+    },
+    {
+      "id": "wheel-rear",
+      "shape": "cylinder",
+      "axis": "x",
+      "size": [0.3, 1.0, 1.0],
+      "color": "tire",
+      "at": [1.1, 0, -3.4],
+      "mirror": "x"
+    },
+    { "id": "body", "shape": "box", "size": [2.5, 2.8, 12], "color": "paint", "at": [0, 0.35, 0] },
+    {
+      "id": "stripe",
+      "shape": "box",
+      "size": [2.54, 0.25, 11.8],
+      "color": "stripe",
+      "at": [0, 0.95, 0]
+    },
+    {
+      "id": "window-left",
+      "shape": "box",
+      "size": [0.05, 1.0, 1.5],
+      "color": "glass",
+      "against": { "part": "body", "side": "left" },
+      "offset": [0, 1.45, -4.6],
+      "repeat": { "count": 6, "step": [0, 0, 1.6] }
+    },
+    {
+      "id": "window",
+      "shape": "box",
+      "size": [0.05, 1.0, 1.5],
+      "color": "glass",
+      "against": { "part": "body", "side": "right" },
+      "offset": [0, 1.45, -4.6],
+      "repeat": { "count": 4, "step": [0, 0, 1.6] }
+    },
+    {
+      "id": "door",
+      "shape": "box",
+      "size": [0.05, 2.3, 1.2],
+      "color": "door",
+      "against": { "part": "body", "side": "right" },
+      "offset": [0, 0.1, 4.9]
+    },
+    {
+      "id": "door-middle",
+      "shape": "box",
+      "size": [0.05, 2.3, 1.2],
+      "color": "door",
+      "against": { "part": "body", "side": "right" },
+      "offset": [0, 0.1, 1.9]
+    },
+    {
+      "id": "windshield",
+      "shape": "box",
+      "size": [2.2, 1.4, 0.05],
+      "color": "glass",
+      "against": { "part": "body", "side": "front" },
+      "offset": [0, 1.0, 0]
+    },
+    {
+      "id": "sign",
+      "shape": "box",
+      "size": [1.8, 0.3, 0.05],
+      "color": "sign",
+      "against": { "part": "body", "side": "front" },
+      "offset": [0, 2.45, 0]
+    },
+    {
+      "id": "sign-text",
+      "shape": "box",
+      "size": [1.4, 0.12, 0.02],
+      "color": "led",
+      "against": { "part": "sign", "side": "front" },
+      "offset": [0, 0.09, 0]
+    },
+    {
+      "id": "headlight",
+      "shape": "box",
+      "size": [0.35, 0.18, 0.05],
+      "color": "light",
+      "against": { "part": "body", "side": "front" },
+      "offset": [0.85, 0.35, 0],
+      "mirror": "x"
+    },
+    {
+      "id": "rear-window",
+      "shape": "box",
+      "size": [2.0, 0.8, 0.05],
+      "color": "glass",
+      "against": { "part": "body", "side": "back" },
+      "offset": [0, 1.7, 0]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "almoravid_koubba",
+  "planId": "almoravid_koubba",
+  "title": "Almoravid Koubba",
+  "assetId": "molen.worldgen.structure.almoravid_koubba",
+  "category": "monument",
+  "mapFeatureId": "way/614070192",
+  "wikidataId": "Q3412514",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": { "longitude": -7.987164, "latitude": 31.631459 },
+  "visualBrief": "A square sandstone pavilion with lobed arches and a ribbed dome stands inside its recessed archaeological enclosure.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ev/evd/almoravid_koubba/models/almoravid-koubba-scalloped-dome-and-excavation-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.22places.de/marrakesch-sehenswuerdigkeiten/",
+    "https://www.openstreetmap.org/way/614070192"
+  ],
+  "geographicProposal": {
+    "id": "almoravid-koubba",
+    "title": "Almoravid Koubba",
+    "asset": "molen.worldgen.structure.almoravid_koubba",
+    "anchor": [-7.987164, 31.631459],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 465.004538,
+    "bounds": [-7.98737060110596, 31.631263934911917, -7.986825198890555, 31.631616265567516],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q3412514",
+      "names": [
+        "Almoravid Koubba",
+        "Almoravid Koubba",
+        "Koubba Ba’adiyn",
+        "Almoravid Qubba",
+        "القبة المرابطية"
+      ],
+      "maxDistance": 52.5
+    },
+    "buildingCutout": {
+      "outline": [
+        [-4.549525, 0.467542],
+        [-0.966774, 4.408251],
+        [4.511612, -0.578861],
+        [0.928861, -4.519572]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [-17.582018, -14.916823],
+        [-12.615453, 4.2858],
+        [-4.189354, 14.549447],
+        [-2.018852, 12.456644],
+        [4.72961, 19.714663],
+        [15.904381, 2.872042],
+        [25.079256, 7.625382],
+        [28.728354, -3.183738],
+        [30.112168, -7.447277],
+        [25.012908, -8.616132],
+        [23.733355, -9.328578],
+        [23.761789, -15.506817],
+        [6.65368, -14.794371],
+        [5.705862, -11.755345],
+        [-7.127589, -13.358348]
+      ],
+      "minHeight": -2.694538,
+      "preservePaving": true,
+      "basis": "Expose the surveyed archaeological excavation around the base of the Almoravid pavilion."
+    },
+    "source": "https://www.openstreetmap.org/way/614070192",
+    "note": "The pavilion occupies the named native footprint. The surveyed archaeological enclosure fixes the extent of the recessed terrain and its retaining edges.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e6d3c3b947d71a8c3c1ed763379fb73c9f2b91f531a76b35e48a6b4353a5120d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.96 },
+      "trim": { "slot": "trim", "graph": "stone_limestone", "roughness": 0.91 },
+      "court": { "slot": "foundation", "graph": "stone_limestone_raw", "roughness": 0.97 },
+      "dome": { "slot": "roof", "graph": "concrete_plain", "roughness": 0.93 },
+      "recess": { "slot": "door", "graph": "stone_limestone_raw", "roughness": 0.97 }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/ev/evd/almoravid_koubba/models/almoravid-koubba-scalloped-dome-and-excavation-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.96 },
+          "trim": { "slot": "trim", "graph": "stone_limestone", "roughness": 0.91 },
+          "court": { "slot": "foundation", "graph": "stone_limestone_raw", "roughness": 0.97 },
+          "dome": { "slot": "roof", "graph": "concrete_plain", "roughness": 0.93 },
+          "recess": { "slot": "door", "graph": "stone_limestone_raw", "roughness": 0.97 }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.96 },
+          "trim": { "slot": "trim", "graph": "stone_limestone", "roughness": 0.91 },
+          "court": { "slot": "foundation", "graph": "stone_limestone_raw", "roughness": 0.97 },
+          "dome": { "slot": "roof", "graph": "concrete_plain", "roughness": 0.93 },
+          "recess": { "slot": "door", "graph": "stone_limestone_raw", "roughness": 0.97 }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.96 },
+          "trim": { "slot": "trim", "graph": "stone_limestone", "roughness": 0.91 },
+          "court": { "slot": "foundation", "graph": "stone_limestone_raw", "roughness": 0.97 },
+          "dome": { "slot": "roof", "graph": "concrete_plain", "roughness": 0.93 },
+          "recess": { "slot": "door", "graph": "stone_limestone_raw", "roughness": 0.97 }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 465.13430200000005,
+    "scale": 1,
+    "focus": { "center": [0, 2.855462, 0] },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "ribbed-dome-and-excavated-court",
+      "position": [32, 17.129764, 43],
+      "lookAt": [0, 4.129764, 0],
+      "fov": 58
+    },
+    {
+      "name": "lobed-openings-and-sandstone",
+      "position": [-16, 3.1297639999999998, 12],
+      "lookAt": [0, 4.129764, 0],
+      "fov": 62
+    },
+    {
+      "name": "medina-archaeological-enclosure",
+      "position": [33, 29.129764, -35],
+      "lookAt": [0, 4.129764, 0],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Excavation depth, dome ribs and the shape of the arch decorations are photo-fitted. Underground plumbing and small traces remain outside scope."
+  ],
+  "importOptions": { "optimize": false },
+  "actualBounds": {
+    "min": [-17.843416213989258, -2.5945379734039307, -15.776582717895508],
+    "max": [30.368980407714844, 10.09546184539795, 19.898513793945312]
+  },
+  "size": [48.2123966217041, 12.68999981880188, 35.67509651184082],
+  "mesh": {
+    "triangles": 2189,
+    "vertices": 4481,
+    "materials": 5,
+    "bytes": 191008,
+    "sha256": "sha256:eeb47ca706e2fd8b5d991d5a78439973a131f86c180358f1df3c2839566fd4cc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    { "ref": "matgraph:molen.worldgen.material.concrete_plain", "slot": "roof", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.stone_limestone", "slot": "trim", "uv": "repeats" },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

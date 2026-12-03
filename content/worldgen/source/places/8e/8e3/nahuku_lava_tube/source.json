@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nahuku_lava_tube",
+  "kind": "static-structure",
+  "title": "Nāhuku Lava Tube",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nahuku_lava_tube",
+        "output": "assets/places/8e/8e3/nahuku_lava_tube/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e1cdc8ec93aef4bf61248dc13c68ccc6d194ac6999354eebee46c1e561130224"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nahuku_lava_tube",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "tube-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

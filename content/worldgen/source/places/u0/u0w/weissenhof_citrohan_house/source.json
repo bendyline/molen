@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.weissenhof_citrohan_house",
+  "kind": "static-structure",
+  "title": "Weissenhof Citrohan House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.weissenhof_citrohan_house",
+        "output": "assets/places/u0/u0w/weissenhof_citrohan_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e851c2d6903ef45538a45177cac3bfc045b608303906db8576233c9c241a758"
+      }
+    ],
+    "generators": [
+      {
+        "id": "weissenhof_citrohan_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "citrohan",
+        "path": "models/citrohan.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

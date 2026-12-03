@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sighisoara_clock_tower",
+  "kind": "static-structure",
+  "title": "Sighișoara Clock Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sighisoara_clock_tower",
+        "output": "assets/places/u8/u81/sighisoara_clock_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2d89dac78b0fec95fadcf87d24290e87e3b135d80aac9cfe458e978355597d2a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sighisoara_clock_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "clock-tower",
+        "path": "models/clock-tower.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casa_de_la_libertad_sucre",
+  "kind": "static-structure",
+  "title": "Casa de la Libertad, Sucre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casa_de_la_libertad_sucre",
+        "output": "assets/places/6s/6s9/casa_de_la_libertad_sucre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55dd1c99055f48e8cc87f0ec8dce0a6d009f4ef58d7e4d6458b7b3a8e0efff5c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "casa_de_la_libertad_sucre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/aerial-fit.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

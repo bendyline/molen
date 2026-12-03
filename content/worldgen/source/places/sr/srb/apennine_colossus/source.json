@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.apennine_colossus",
+  "kind": "static-structure",
+  "title": "Apennine Colossus, Pratolino",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.apennine_colossus",
+        "output": "assets/places/sr/srb/apennine_colossus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dffc3e47602ec9dc87cd3d21bd670e30a4217fef578f22c451eb792b2af038c0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "apennine_colossus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sculpture",
+        "path": "models/sculpture.mjs"
+      }
+    ],
+    "scripts": [],
+    "sounds": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xanthos_roman_theatre",
+  "kind": "static-structure",
+  "title": "Roman Theatre at Xanthos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "terrain-portable.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xanthos_roman_theatre",
+        "output": "assets/places/sw/swk/xanthos_roman_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8dcb4748dda37b8bb6926c2b39071a0bfa650b9808ecc971e17aa6b5d5a5bdc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "xanthos_roman_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      },
+      {
+        "id": "portable-site-heightfield",
+        "path": "terrain-portable.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

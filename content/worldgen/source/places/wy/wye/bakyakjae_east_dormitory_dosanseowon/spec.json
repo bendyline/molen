@@ -1,0 +1,443 @@
+{
+  "id": "bakyakjae_east_dormitory_dosanseowon",
+  "planId": "bakyakjae_east_dormitory_dosanseowon",
+  "title": "Bakyakjae East Dormitory, Dosanseowon",
+  "assetId": "molen.worldgen.structure.bakyakjae_east_dormitory_dosanseowon",
+  "category": "dormitory",
+  "mapFeatureId": "way/784388298",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 128.8436675,
+    "latitude": 36.72728255
+  },
+  "visualBrief": "The east dormitory at Dosanseowon, with a signed three-bay veranda, rust-red timber, deep jade lattice, pale stone steps and a gray tile roof with painted rosettes.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wy/wye/bakyakjae_east_dormitory_dosanseowon/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1498/maps/",
+    "https://whc.unesco.org/document/168614",
+    "https://www.andong.go.kr/dosanseowon/contents.do?mId=0104000000",
+    "https://en.k-seowon.or.kr/?act=info.page&pcode=sub3_4",
+    "https://www.openstreetmap.org/way/784388298"
+  ],
+  "geographicProposal": {
+    "id": "bakyakjae-east-dormitory-dosanseowon",
+    "title": "Bakyakjae East Dormitory, Dosanseowon",
+    "asset": "molen.worldgen.structure.bakyakjae_east_dormitory_dosanseowon",
+    "anchor": [
+      128.8436675,
+      36.72728255
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 187.973,
+    "bounds": [
+      128.84361243719192,
+      36.7272276340608,
+      128.8437202161046,
+      36.72733746595702
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Bakyakjae East Dormitory, Dosanseowon",
+        "Bakyakjae",
+        "Pak Yakjae",
+        "Bakyakjae East Dormitory",
+        "Dosan Dongjae",
+        "박약재",
+        "동재",
+        "博約齋"
+      ],
+      "maxDistance": 4
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -2.168084101751447,
+          -4.113256176467986
+        ],
+        [
+          -2.7034135088324556,
+          3.7792958747595558
+        ],
+        [
+          2.1680841017514476,
+          4.113254192285241
+        ],
+        [
+          2.7034135106951003,
+          -3.7792975488118836
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Only the named east dormitory roof. No changes to neighboring roofs, walls or the court approaches."
+    },
+    "source": "https://www.openstreetmap.org/way/784388298",
+    "note": "A shallow raised stone apron and three individual veranda step stones preserve the original fronts. One narrow lower continuation meets sampled stock grade.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:86b61a8fca105d23e55d95ce7c1400db759e71abe49fd060268d86f27773158b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "post": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.95
+      },
+      "board": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.96
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.97
+      },
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.97
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.97
+      },
+      "tread": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.98
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.96
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 0.157,
+    "module": "content/worldgen/source/places/wy/wye/bakyakjae_east_dormitory_dosanseowon/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "post": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.95
+          },
+          "board": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.96
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.97
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "tread": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.96
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.067
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "post": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.95
+          },
+          "board": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.96
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.97
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "tread": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.96
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.025
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "post": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.95
+          },
+          "board": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.96
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.97
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "tread": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.96
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.008
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 187.973,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.232314968725491,
+        1.77,
+        0.026339235107993398
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "signed-bakyakjae-veranda-and-court",
+      "position": [
+        -8.597682552125265,
+        2.76,
+        -6.827470595533956
+      ],
+      "lookAt": [
+        -0.30995051749263725,
+        1.827,
+        0.03310100762886835
+      ],
+      "fov": 50
+    },
+    {
+      "name": "three-shutter-bays-and-stone-blocks",
+      "position": [
+        -7.675252328943212,
+        2.197,
+        -0.3301540353407929
+      ],
+      "lookAt": [
+        -0.9319284101126643,
+        1.569,
+        -0.0030722019598633937
+      ],
+      "fov": 55
+    },
+    {
+      "name": "cream-plaque-and-painted-rosette-eaves",
+      "position": [
+        -3.7125324736205734,
+        1.832,
+        1.2416129156515372
+      ],
+      "lookAt": [
+        -1.0326639455874884,
+        2.548,
+        0.01916182360008427
+      ],
+      "fov": 54
+    },
+    {
+      "name": "partly-open-middle-room-and-deck",
+      "position": [
+        -2.8074750631222614,
+        1.314,
+        0.14835353028039366
+      ],
+      "lookAt": [
+        -0.6146957110606884,
+        1.267,
+        0.16678483984941406
+      ],
+      "fov": 61
+    },
+    {
+      "name": "gray-swept-tiles-and-veranda-return",
+      "position": [
+        -4.616877354384744,
+        5.99,
+        6.151669976077174
+      ],
+      "lookAt": [
+        -0.17360292858049295,
+        1.912,
+        0.0473605657512267
+      ],
+      "fov": 55
+    },
+    {
+      "name": "rear-room-massing-and-side-lattice",
+      "position": [
+        6.775465141479112,
+        3.541,
+        -5.614363019666741
+      ],
+      "lookAt": [
+        0.373073188951975,
+        1.515,
+        0.0854423529943083
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "Small paint and lettering details are stylized. The central shutter follows its partly open state in the dated reference. The lower court transition is fitted to the smoothed archive slope and represents more risers than the original close photograph. The surrounding court grade stays native."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2.924762487411499,
+      -1.1239999532699585,
+      -4.067828178405762
+    ],
+    "max": [
+      2.650453567504883,
+      4.126930236816406,
+      4.067828178405762
+    ]
+  },
+  "size": [
+    5.575216054916382,
+    5.250930190086365,
+    8.135656356811523
+  ],
+  "mesh": {
+    "triangles": 5550,
+    "vertices": 12888,
+    "materials": 8,
+    "bytes": 535236,
+    "sha256": "sha256:705cbbf43c7b54b2282c01ea6d937bdc89e1970843af11dcc12574600881d56d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

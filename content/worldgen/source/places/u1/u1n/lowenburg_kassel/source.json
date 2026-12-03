@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lowenburg_kassel",
+  "kind": "static-structure",
+  "title": "Löwenburg, Kassel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lowenburg_kassel",
+        "output": "assets/places/u1/u1n/lowenburg_kassel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8fb08414ec2be69f424cbd5b203913c52857df2db24c550e01315826bfb6fff7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lowenburg_kassel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "lowenburg-kassel-model",
+        "path": "models/lowenburg-kassel-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

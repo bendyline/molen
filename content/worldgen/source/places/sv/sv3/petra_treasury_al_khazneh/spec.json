@@ -1,0 +1,390 @@
+{
+  "id": "petra_treasury_al_khazneh",
+  "planId": "petra_treasury_al_khazneh",
+  "title": "Al-Khazneh (the Treasury), Petra",
+  "assetId": "molen.worldgen.structure.petra_treasury_al_khazneh",
+  "category": "rock-cut-tomb",
+  "mapFeatureId": "way/488848937",
+  "wikidataId": "Q1259626",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.451554900000005,
+    "latitude": 30.3220852
+  },
+  "visualBrief": "Six rose sandstone columns guard the dark opening of Petra’s Treasury. Above, its broken pediments frame a carved circular tholos and urn beneath a deep natural overhang.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sv/sv3/petra_treasury_al_khazneh/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/326/",
+    "https://www.visitpetra.jo/en/Location/2",
+    "https://commons.wikimedia.org/wiki/File:TreasuryPetra.jpg",
+    "https://commons.wikimedia.org/wiki/File:Petra_detail_of_Al_Khazneh_(The_treasury)_1784.jpg",
+    "https://www.openstreetmap.org/way/488848937"
+  ],
+  "geographicProposal": {
+    "id": "petra-treasury-al-khazneh",
+    "title": "Al-Khazneh (the Treasury), Petra",
+    "asset": "molen.worldgen.structure.petra_treasury_al_khazneh",
+    "anchor": [
+      35.451554900000005,
+      30.3220852
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1008.7,
+    "bounds": [
+      35.45105921151963,
+      30.32170690221309,
+      35.451812638939,
+      30.322385700794303
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1259626",
+      "names": [
+        "Al-Khazneh (the Treasury), Petra",
+        "Al-Khazneh",
+        "The Treasury (Al-Khazneh)",
+        "Al Khazneh",
+        "Petra Treasury",
+        "خزنة فرعون"
+      ],
+      "maxDistance": 21
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.671931782271713,
+          -5.800489106681198
+        ],
+        [
+          -3.0017308332026005,
+          -8.120116767473519
+        ],
+        [
+          3.183942929841578,
+          8.11727685900405
+        ],
+        [
+          -2.743994426447898,
+          10.179168113972992
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Replace only the archived generic building corresponding to the mapped Treasury tomb. Its separately published attraction marker, neighboring polygon, and the named approach remain available."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -1.2734465697592015,
+          16.682650683688383
+        ],
+        [
+          -12.005924438412428,
+          -11.652908580227137
+        ],
+        [
+          7.295921872056757,
+          -18.963744989765175
+        ],
+        [
+          18.028399740709986,
+          9.371814274150346
+        ]
+      ],
+      "minHeight": -0.7,
+      "preservePaving": true,
+      "basis": "Correct the smoothed foot of the rock-cut facade and its immediate apron. The exact As-Siq route stays outside the correction. Rock elsewhere remains part of the geographic terrain."
+    },
+    "source": "https://www.openstreetmap.org/way/488848937",
+    "note": "Standing Treasury facade recessed into the bounded local sandstone, with an approximate apron fit from surrounding terrain samples. The separately mapped As-Siq trail remains outside the earthwork.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ebf3295c5e4b050f6ced44ca0a4d9648f3157db25d09b544e98ad1e879dac61f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "cliff": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.99
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.95
+      },
+      "carving": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.95
+      },
+      "dark": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.99
+      },
+      "plaza": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 1.1,
+    "module": "content/worldgen/source/places/sv/sv3/petra_treasury_al_khazneh/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "cliff": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "carving": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.42
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "cliff": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "carving": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "cliff": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "carving": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 1008.7800000000001,
+    "scale": 1.38,
+    "focus": {
+      "center": [
+        -3.273084403422585,
+        22,
+        1.2397251663460822
+      ]
+    },
+    "cameraYaw": 1.9328624844811277,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "treasury-between-the-rose-sandstone-cliffs",
+      "position": [
+        55.274149364870645,
+        4.3,
+        -26.282473475492555
+      ],
+      "lookAt": [
+        -0.158978385309097,
+        23,
+        0.06021522236538114
+      ],
+      "fov": 54
+    },
+    {
+      "name": "lower-porch-and-recessed-doorway",
+      "position": [
+        24.65083811343314,
+        2.1,
+        -8.320978326213337
+      ],
+      "lookAt": [
+        0.654616880684517,
+        11.2,
+        -0.24794503326921644
+      ],
+      "fov": 63
+    },
+    {
+      "name": "broken-pediments-tholos-and-urn",
+      "position": [
+        29.471837933731965,
+        31.1,
+        -6.885547821912036
+      ],
+      "lookAt": [
+        0.2618467522738068,
+        31.8,
+        -0.09917801330768658
+      ],
+      "fov": 50
+    },
+    {
+      "name": "weathered-capitals-and-wing-reliefs",
+      "position": [
+        11.665729027340774,
+        23.2,
+        -15.21876362457407
+      ],
+      "lookAt": [
+        -1.6604753166900832,
+        27.25,
+        -6.642501164671555
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rock-return-and-shadowed-cut",
+      "position": [
+        49.51641630377155,
+        13.4,
+        13.004019241434042
+      ],
+      "lookAt": [
+        -0.6053244375370284,
+        24,
+        0.9991908352864733
+      ],
+      "fov": 54
+    },
+    {
+      "name": "overhead-siqq-approach-and-bounded-cliff",
+      "position": [
+        13.188819945994531,
+        101,
+        -11.197545643226324
+      ],
+      "lookAt": [
+        -4.862868256513555,
+        12.2,
+        1.8418773899998937
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The model depicts the surviving exterior of the Treasury within its local sandstone alcove. The larger Siq, other tombs, excavations below the plaza and chambers behind the doorway remain outside this representation.",
+    "The native outline fixes the position and bearing of the opening. The front extends beyond the mapped chamber. Petra’s visitor authority reports a height of 39.5 metres and the approximately 25-metre visual width follows the photographs.",
+    "The public terrain sample smooths the cliff and slopes across the monument’s facade and apron. The named approach and its grades are preserved outside the bounded position correction. The threshold elevation and exact rock profile are approximate.",
+    "Small carved motifs and damaged figures are represented as worn sculptural forms. No photograph was applied to the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -43.994781494140625,
+      -2.799999952316284,
+      -27.51972770690918
+    ],
+    "max": [
+      17.891103744506836,
+      53.803001403808594,
+      36.848976135253906
+    ]
+  },
+  "size": [
+    61.88588523864746,
+    56.60300135612488,
+    64.36870384216309
+  ],
+  "mesh": {
+    "triangles": 18532,
+    "vertices": 43598,
+    "materials": 3,
+    "bytes": 1794444,
+    "sha256": "sha256:4e8a2c77be98278ecb346a774f240b73b04a816a29c73d01cf1eb2ecd16bbfd0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

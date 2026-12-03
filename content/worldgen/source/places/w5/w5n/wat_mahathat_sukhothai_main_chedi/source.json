@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wat_mahathat_sukhothai_main_chedi",
+  "kind": "static-structure",
+  "title": "Wat Mahathat Lotus-Bud Chedi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wat_mahathat_sukhothai_main_chedi",
+        "output": "assets/places/w5/w5n/wat_mahathat_sukhothai_main_chedi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2bb519f2630cf6da6a9904597a0e2b5a4f0a2e2e8473aa8f00cbcb9a377e0955"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wat_mahathat_sukhothai_main_chedi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

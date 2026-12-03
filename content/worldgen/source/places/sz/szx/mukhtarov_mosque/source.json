@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mukhtarov_mosque",
+  "kind": "static-structure",
+  "title": "Mukhtarov Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mukhtarov_mosque",
+        "output": "assets/places/sz/szx/mukhtarov_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:155d555c655f1391dfab62d99843e84df3e02e6624f52dea024aa563613ad0c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mukhtarov_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mukhtarov-mosque-model",
+        "path": "models/mukhtarov-mosque-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

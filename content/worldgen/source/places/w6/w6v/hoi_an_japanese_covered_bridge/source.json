@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
+  "kind": "static-structure",
+  "title": "Japanese Covered Bridge, Hội An",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hoi_an_japanese_covered_bridge",
+        "output": "assets/places/w6/w6v/hoi_an_japanese_covered_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74a86d5d69e5387f2545d5d600f9952f69cf460f6858b8c280ba7675f8b509d2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hoi_an_japanese_covered_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

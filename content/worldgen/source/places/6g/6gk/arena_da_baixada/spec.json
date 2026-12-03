@@ -1,0 +1,469 @@
+{
+  "id": "arena_da_baixada",
+  "planId": "arena_da_baixada",
+  "title": "Arena da Baixada",
+  "assetId": "molen.worldgen.structure.arena_da_baixada",
+  "category": "stadium",
+  "mapFeatureId": "relation/9086320",
+  "wikidataId": "Q606803",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -49.276944,
+    "latitude": -25.448333
+  },
+  "visualBrief": "Arena da Baixada in its open-roof match configuration, with retractable roof panels, pale transverse roof bays, exposed steel trusses and red seating around the artificial-turf pitch.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6g/6gk/arena_da_baixada/models/baixada-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://loja.athletico.com.br/institucional/quem-somos",
+    "https://static.athletico.com.br/wp-content/uploads/2025/02/12121706/CertificadoLiggaArena2025.pdf",
+    "https://www.openstreetmap.org/relation/9086320"
+  ],
+  "geographicProposal": {
+    "id": "arena-da-baixada",
+    "title": "Arena da Baixada",
+    "asset": "molen.worldgen.structure.arena_da_baixada",
+    "anchor": [
+      -49.276944,
+      -25.448333
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 908.295478,
+    "bounds": [
+      -49.278168796831416,
+      -25.449258173569774,
+      -49.27572160316438,
+      -25.4471222345739
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q606803",
+      "names": [
+        "Arena da Baixada",
+        "Estádio Mario Celso Petraglia",
+        "Estádio Joaquim Américo Guimarães",
+        "Ligga Arena"
+      ],
+      "maxDistance": 135
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -60.240743,
+          100.989423
+        ],
+        [
+          10.504184,
+          69.329958
+        ],
+        [
+          15.027517,
+          67.326197
+        ],
+        [
+          27.873783,
+          61.648876
+        ],
+        [
+          120.873508,
+          20.193371
+        ],
+        [
+          105.323294,
+          -17.365829
+        ],
+        [
+          76.977075,
+          -91.226012
+        ],
+        [
+          60.451832,
+          -132.781231
+        ],
+        [
+          -121.114752,
+          -52.85439
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Only the mapped stadium multipolygon. Closely adjoining buildings stay native."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -60.240743,
+          100.989423
+        ],
+        [
+          10.504184,
+          69.329958
+        ],
+        [
+          15.027517,
+          67.326197
+        ],
+        [
+          27.873783,
+          61.648876
+        ],
+        [
+          120.873508,
+          20.193371
+        ],
+        [
+          105.323294,
+          -17.365829
+        ],
+        [
+          76.977075,
+          -91.226012
+        ],
+        [
+          60.451832,
+          -132.781231
+        ],
+        [
+          -121.114752,
+          -52.85439
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Clear the terrain samples inside the mapped stadium, where the model supplies the slab, field and bowl. Preserve surrounding paving."
+    },
+    "source": "https://www.openstreetmap.org/relation/9086320",
+    "note": "The native stadium multipolygon fixes the exterior outline and the mapped pitch fixes the center and bearing. Aerial imagery locates the rectangular retractable roof opening inside that footprint.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7d9c0c3aa5fe0606b0dfbde0502d515ddbfb7cd89b1b69a9163e9057ed383c78"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.83
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.76
+      },
+      "seats": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.89
+      },
+      "louvers": {
+        "slot": "wall",
+        "graph": "metal_perforated_square",
+        "roughness": 0.83
+      },
+      "window": {
+        "slot": "window",
+        "localRef": "palette:#e6efed",
+        "roughness": 0.39
+      },
+      "turf": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.99
+      },
+      "mark": {
+        "slot": "trim",
+        "localRef": "palette:#fffef5",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 4.5,
+    "module": "content/worldgen/source/places/6g/6gk/arena_da_baixada/models/baixada-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.89
+          },
+          "louvers": {
+            "slot": "wall",
+            "graph": "metal_perforated_square",
+            "roughness": 0.83
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#e6efed",
+            "roughness": 0.39
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "mark": {
+            "slot": "trim",
+            "localRef": "palette:#fffef5",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 1.1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.89
+          },
+          "louvers": {
+            "slot": "wall",
+            "graph": "metal_perforated_square",
+            "roughness": 0.83
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#e6efed",
+            "roughness": 0.39
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "mark": {
+            "slot": "trim",
+            "localRef": "palette:#fffef5",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.33
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.89
+          },
+          "louvers": {
+            "slot": "wall",
+            "graph": "metal_perforated_square",
+            "roughness": 0.83
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#e6efed",
+            "roughness": 0.39
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "mark": {
+            "slot": "trim",
+            "localRef": "palette:#fffef5",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.075
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.022616,
+        21.038342,
+        -17.201569
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "glazed-concourse-and-panel-facade",
+      "position": [
+        -59.600663,
+        19.863342,
+        135.635108
+      ],
+      "lookAt": [
+        -5.101087,
+        22.863342,
+        24.159605
+      ],
+      "fov": 63
+    },
+    {
+      "name": "retracted-roof-wings-and-rectangular-opening",
+      "position": [
+        146.425096,
+        163.863342,
+        45.178716
+      ],
+      "lookAt": [
+        0.022616,
+        22.863342,
+        -17.201569
+      ],
+      "fov": 59
+    },
+    {
+      "name": "artificial-turf-and-red-stands",
+      "position": [
+        45.979645,
+        15.863342,
+        -14.047156
+      ],
+      "lookAt": [
+        -29.652245,
+        17.863342,
+        -22.981026
+      ],
+      "fov": 63
+    }
+  ],
+  "limitations": [
+    "The roof is open. The field elevation is estimated from the surrounding grade because the terrain sample at the field also captures the roof. Individual seats and concourse details are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -122.99946594238281,
+      -5.036657810211182,
+      -132.95506286621094
+    ],
+    "max": [
+      122.38201904296875,
+      38.36334228515625,
+      101.28711700439453
+    ]
+  },
+  "size": [
+    245.38148498535156,
+    43.40000009536743,
+    234.24217987060547
+  ],
+  "mesh": {
+    "triangles": 27893,
+    "vertices": 55795,
+    "materials": 8,
+    "bytes": 2347852,
+    "sha256": "sha256:4882da0090d071402a0c52c6d324b5dbbffc9b298939fc1636c51f8964ae34f8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

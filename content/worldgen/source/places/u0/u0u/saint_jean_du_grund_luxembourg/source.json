@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_jean_du_grund_luxembourg",
+  "kind": "static-structure",
+  "title": "Saint John’s Church, Luxembourg Grund",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_jean_du_grund_luxembourg",
+        "output": "assets/places/u0/u0u/saint_jean_du_grund_luxembourg/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07f6977c781d654d14c99594ee37f2a75bda3fc21e015cf85fb3ea6e332d23e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_jean_du_grund_luxembourg",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

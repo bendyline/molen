@@ -1,0 +1,439 @@
+{
+  "id": "seyit_ahmet_mausoleum",
+  "planId": "seyit_ahmet_mausoleum",
+  "title": "Seyit Ahmet Mausoleum",
+  "assetId": "molen.worldgen.structure.seyit_ahmet_mausoleum",
+  "category": "historic-mausoleum",
+  "mapFeatureId": "way/327393114",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 59.13921358976421,
+    "latitude": 42.30978743356845
+  },
+  "visualBrief": "The reconstructed Seyit Ahmet Mausoleum has paired pale-brick cupolas, pointed white drum grilles and a narrow deep entrance under the cornice on the northwest side.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tr/trd/seyit_ahmet_mausoleum/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1199/maps/",
+    "https://whc.unesco.org/uploads/nominations/1199.pdf#page=146",
+    "https://whc.unesco.org/document/5857",
+    "https://www.openstreetmap.org/way/327393114"
+  ],
+  "geographicProposal": {
+    "id": "seyit-ahmet-mausoleum",
+    "title": "Seyit Ahmet Mausoleum",
+    "asset": "molen.worldgen.structure.seyit_ahmet_mausoleum",
+    "anchor": [
+      59.13921358976421,
+      42.30978743356845
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 72.02309240876522,
+    "bounds": [
+      59.13904570532236,
+      42.309672534681646,
+      59.139381494677636,
+      42.30990236546742
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Seyit Ahmet Mausoleum",
+        "Seyet Akhmet Mausoleum",
+        "Seid Ahmed Mausoleum",
+        "Seyid Ahmed Mausoleum",
+        "Seýit Ahmediň mawzoleýi"
+      ],
+      "maxDistance": 9
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.820676653054464,
+          -0.2856938588707429
+        ],
+        [
+          4.841409030769206,
+          10.790587173686802
+        ],
+        [
+          11.82236192544092,
+          0.2931674930806714
+        ],
+        [
+          -4.839723757797814,
+          -10.79426209987179
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The named OSM way 327393114 and matching PMTiles building and POI 35184699481946 isolate the rebuilt Seyit Ahmet Mausoleum. Turabek Khanum and the surrounding visitor paths are independent."
+    },
+    "source": "https://www.openstreetmap.org/way/327393114",
+    "note": "Replaces only the named reconstruction outline. The stock terrain, any paving, and separate visitor paths remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e8b30b9fbe31fc02837d6d0598635a25d2412257a2189235eb43f0999bdce24d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "brick_stack",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "brick_longformat",
+        "roughness": 0.966,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "grille": {
+        "slot": "window",
+        "graph": "plaster_lime",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "shadow": {
+        "slot": "door",
+        "localRef": "color:#625b4d",
+        "name": "Aperture shadow",
+        "roughness": 1
+      },
+      "finial": {
+        "slot": "trim",
+        "localRef": "color:#655e48",
+        "name": "Patinated dome finial",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.91,
+    "module": "content/worldgen/source/places/tr/trd/seyit_ahmet_mausoleum/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.966,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "grille": {
+            "slot": "window",
+            "graph": "plaster_lime",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "color:#625b4d",
+            "name": "Aperture shadow",
+            "roughness": 1
+          },
+          "finial": {
+            "slot": "trim",
+            "localRef": "color:#655e48",
+            "name": "Patinated dome finial",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.966,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "grille": {
+            "slot": "window",
+            "graph": "plaster_lime",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "color:#625b4d",
+            "name": "Aperture shadow",
+            "roughness": 1
+          },
+          "finial": {
+            "slot": "trim",
+            "localRef": "color:#655e48",
+            "name": "Patinated dome finial",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.966,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "grille": {
+            "slot": "window",
+            "graph": "plaster_lime",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "color:#625b4d",
+            "name": "Aperture shadow",
+            "roughness": 1
+          },
+          "finial": {
+            "slot": "trim",
+            "localRef": "color:#655e48",
+            "name": "Patinated dome finial",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 72.02309240876522,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northwest-portal-and-two-domes",
+      "position": [
+        -35.76996291957577,
+        14,
+        5.050718041246691
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "northwest-approach-and-cornice",
+      "position": [
+        -24.487698510735033,
+        4.4,
+        -15.547109752212641
+      ],
+      "lookAt": [
+        -7.038469470395433,
+        4.9,
+        -4.675729623739105
+      ],
+      "fov": 51
+    },
+    {
+      "name": "dome-drum-and-pale-pointed-grilles",
+      "position": [
+        18.010069595810876,
+        10,
+        -10.846077316433288
+      ],
+      "lookAt": [
+        2.248978410658896,
+        6.8,
+        1.4940201164610163
+      ],
+      "fov": 56
+    },
+    {
+      "name": "rear-view-and-weathered-brick",
+      "position": [
+        10.310399279152996,
+        11,
+        29.6596639681646
+      ],
+      "lookAt": [
+        2.3322739073499656,
+        5,
+        1.549354194848461
+      ],
+      "fov": 53
+    },
+    {
+      "name": "recessed-entry-and-foundation-steps",
+      "position": [
+        -12.50315587695761,
+        3,
+        -13.708431460838266
+      ],
+      "lookAt": [
+        -7.080117218740968,
+        3.4,
+        -4.703396662932828
+      ],
+      "fov": 55
+    },
+    {
+      "name": "roof-ledges-and-two-cupolas",
+      "position": [
+        -1.4216212439734708,
+        20,
+        -21.353664627849792
+      ],
+      "lookAt": [
+        0,
+        6.55,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The standing mausoleum shows the rebuilt form documented after the original collapsed in 1993. It includes the public entrance, two domes, grilles and a compact approach threshold.",
+    "The native plan fixes orientation and envelope. The facade reveals, cupola heights and grille patterns were visually proportioned from the reference photographs.",
+    "The surrounding paving, cemetery, burial chambers, and Turabek Khanum building remain outside the scope of the authored structure."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.680892944335938,
+      -0.5199999809265137,
+      -10.663097381591797
+    ],
+    "max": [
+      11.733369827270508,
+      10.83899974822998,
+      10.701593399047852
+    ]
+  },
+  "size": [
+    23.414262771606445,
+    11.358999729156494,
+    21.36469078063965
+  ],
+  "mesh": {
+    "triangles": 7294,
+    "vertices": 17076,
+    "materials": 7,
+    "bytes": 706372,
+    "sha256": "sha256:3ccf2da20efa24a8f15b7581ebe8c5d948a1f0c78098dabc0e52fa96a2f03750"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

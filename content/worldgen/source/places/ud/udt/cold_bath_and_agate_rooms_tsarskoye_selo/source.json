@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cold_bath_and_agate_rooms_tsarskoye_selo",
+  "kind": "static-structure",
+  "title": "Cold Bath and Agate Rooms",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cold_bath_and_agate_rooms_tsarskoye_selo",
+        "output": "assets/places/ud/udt/cold_bath_and_agate_rooms_tsarskoye_selo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31470bebcbbf6b13d5694d7a6e78a9a87d174c77648912c606189e0c8dc6d61f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cold_bath_and_agate_rooms_tsarskoye_selo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cold-bath-and-agate-rooms-tsarskoye-selo-model",
+        "path": "models/cold-bath-and-agate-rooms-tsarskoye-selo-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

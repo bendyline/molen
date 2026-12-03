@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.deoksugung",
+  "kind": "static-structure",
+  "title": "Deoksugung",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.deoksugung",
+        "output": "assets/places/wy/wyd/deoksugung/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10c2ebb40c7fc88c4ecf4c089dadcf87d79a1d569a30f756e971a0a15ce2c9d2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "deoksugung",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "deoksugung-painted-halls-and-western-palaces-model",
+        "path": "models/deoksugung-painted-halls-and-western-palaces-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

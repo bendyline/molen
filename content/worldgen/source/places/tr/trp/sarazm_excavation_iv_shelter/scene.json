@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Sarazm Excavation IV Shelter",
+  "seed": "sarazm_excavation_iv_shelter",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-13.02907077406139, 1.55, -0.014654845592227517],
+    "lookAt": [-2.012194920465962, -0.36, -0.20266129884854456],
+    "fov": 67
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.sarazm_excavation_iv_shelter",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.6, 0.81, -0.24],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-portable.terrain.json",
+    "heightmap": "terrain-portable.height.png"
+  }
+}

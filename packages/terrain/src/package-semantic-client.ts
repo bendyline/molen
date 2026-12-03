@@ -31,6 +31,7 @@ import { type TerrainPyramidTileAddress, terrainPyramidTileSize } from './pyrami
 import {
   createTerrainRoadGrading,
   type TerrainRoadGrading,
+  type TerrainRoadGroundCorrection,
   withTerrainRoadGrading,
 } from './road-grading';
 import { createBuildingDetailTerrainSemanticSource } from './semantic-building-detail';
@@ -49,6 +50,7 @@ import { composeTerrainSemanticTile } from './semantic-packet';
 import { createRoadDetailTerrainSemanticSource } from './semantic-road-detail';
 import type { TerrainSemanticTile } from './semantic-types';
 import { withTerrainStreetsFittedSliced } from './street-fit';
+import type { TerrainTunnelPortalResolver } from './tunnel-portal';
 import { withTerrainTunnels } from './tunnels';
 import { withTerrainUnderpasses } from './underpasses';
 
@@ -80,7 +82,12 @@ export interface CreateTerrainPackageSemanticLayersOptions
     sourceMaxLevel: number,
   ) => TerrainSemanticTile;
   /** Render inferred underground corridors in the finest feature levels. Share the stream's elevation source. */
-  tunnels?: { heights: TerrainPyramidHeightSource; minLevel?: number };
+  tunnels?: {
+    heights: TerrainPyramidHeightSource;
+    minLevel?: number;
+    correctReferenceGround?: TerrainRoadGroundCorrection;
+    portalAt?: TerrainTunnelPortalResolver;
+  };
   /**
    * Grade roads with their neighboring tiles: bridges clear what they cross and meet at tile
    * edges, and (with the returned `roadGrading.transformHeightfield` on the stream) the ground
@@ -90,6 +97,7 @@ export interface CreateTerrainPackageSemanticLayersOptions
   roadGrading?: {
     heights: TerrainPyramidHeightSource;
     earthworks?: boolean;
+    correctReferenceGround?: TerrainRoadGroundCorrection;
     /** Coarsest rendered grid (meters between vertices) whose ground is leveled (default 28). */
     maxSpacing?: number;
     /** `host` when the host draws monorail guideways itself (see `TerrainRoadGradingOptions`). */
@@ -507,13 +515,10 @@ export async function createTerrainPackageSemanticLayers(
     );
     if (roadGrading && pkg.features?.layers.includes('transportation') === true)
       grading = createTerrainRoadGrading({
+        ...roadGrading,
         // The plain road tiles, shared with every other reader of this sidecar.
         features: featuresSource as TerrainPackageSemanticSource,
-        heights: roadGrading.heights,
         minLevel: detailLevel,
-        ...(roadGrading.earthworks !== undefined ? { earthworks: roadGrading.earthworks } : {}),
-        ...(roadGrading.maxSpacing !== undefined ? { maxSpacing: roadGrading.maxSpacing } : {}),
-        ...(roadGrading.monorails !== undefined ? { monorails: roadGrading.monorails } : {}),
       });
     // Bores begin at the floors of the cuttings the grading dug down to their portals.
     const bored = tunnels
@@ -522,7 +527,13 @@ export async function createTerrainPackageSemanticLayers(
           featuresSource as TerrainPackageSemanticSource,
           tunnels.heights,
           tunnels.minLevel ?? semantics.features.maxLevel,
-          grading ? { portals: grading } : {},
+          {
+            ...(grading ? { portals: grading } : {}),
+            ...(tunnels.correctReferenceGround
+              ? { correctReferenceGround: tunnels.correctReferenceGround }
+              : {}),
+            ...(tunnels.portalAt ? { portalAt: tunnels.portalAt } : {}),
+          },
         )
       : inner;
     // Streets with no mapped width are fitted between the footprints that line them

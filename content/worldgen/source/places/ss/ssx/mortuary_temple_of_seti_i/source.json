@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mortuary_temple_of_seti_i",
+  "kind": "static-structure",
+  "title": "Mortuary Temple of Seti I",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mortuary_temple_of_seti_i",
+        "output": "assets/places/ss/ssx/mortuary_temple_of_seti_i/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:003ffc59d82ddd85f84c82ec9e7ee3469c25bffa506c85ee7948e54034d07c74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mortuary_temple_of_seti_i",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple-model",
+        "path": "models/temple-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

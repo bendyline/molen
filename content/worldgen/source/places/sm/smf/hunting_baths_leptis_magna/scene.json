@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Hunting Baths, Leptis Magna",
+  "seed": "hunting_baths_leptis_magna",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [53.2043026875, 51.93869399999999, 57.0034724375],
+    "lookAt": [-0.045697312499999976, 1.3886939999999999, 0.0034724375000005914],
+    "fov": 61
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.hunting_baths_leptis_magna",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.41130599999999995, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [300, 1.18, 300] },
+          "materialRef": "palette:#b4a499",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

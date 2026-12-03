@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.petra_treasury_al_khazneh",
+  "kind": "static-structure",
+  "title": "Al-Khazneh (the Treasury), Petra",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "treasury-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.petra_treasury_al_khazneh",
+        "output": "assets/places/sv/sv3/petra_treasury_al_khazneh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4e8a2c77be98278ecb346a774f240b73b04a816a29c73d01cf1eb2ecd16bbfd0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "petra_treasury_al_khazneh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

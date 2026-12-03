@@ -1,0 +1,58 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mizan_dam_shushtar",
+  "kind": "static-structure",
+  "title": "Band-e Mizan at Shushtar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "mizan-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mizan_dam_shushtar",
+        "output": "assets/places/tj/tjd/mizan_dam_shushtar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fce1be6c060f20d0d23a023ac72d6024c4a355bab2eab6f7dcca0971c1dbc6cf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mizan_dam_shushtar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "placement-preview.webp"
+    ]
+  }
+}

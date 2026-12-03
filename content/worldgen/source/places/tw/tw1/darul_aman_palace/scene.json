@@ -1,63 +1,24 @@
 {
   "format": "molen/scene@3",
-  "name": "Darul Aman Palace exterior preview",
+  "name": "Darul Aman Palace",
   "seed": "darul_aman_palace",
   "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [114.302869, 70.787854, -179.552128],
+    "lookAt": [0.972568, 13.787854, 8.908061],
+    "fov": 53
+  },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": {
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ]
-        },
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.darul_aman_palace",
-          "shadows": {
-            "cast": true,
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": {
-          "pos": [
-            0,
-            -0.14,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            380,
-            0.2,
-            380
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#a4a394",
-          "shadows": {
-            "receive": true
-          }
+          "shadows": { "cast": true, "receive": true }
         }
       }
     },
@@ -65,44 +26,32 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": {
-            "sky": "#c4dcec",
-            "ground": "#8d8580",
-            "intensity": 1.4
-          },
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
           "sun": {
-            "direction": [
-              -8,
-              14,
-              9
-            ],
-            "color": "#fff6e7",
-            "intensity": 3,
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
             "castShadow": true
           },
-          "background": "#c4dcec",
-          "toneMapping": "neutral",
-          "exposure": 1.03,
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
           "shadows": "high"
         }
       }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, 0.18785400000000008, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [580, 1.18, 580] },
+          "materialRef": "palette:#a3a289",
+          "shadows": { "receive": true }
+        }
+      }
     }
-  ],
-  "camera": {
-    "mode": "fixed",
-    "position": [
-      106,
-      59,
-      123
-    ],
-    "lookAt": [
-      0,
-      12,
-      4
-    ],
-    "fov": 49
-  },
-  "physics": {
-    "engine": "none"
-  }
+  ]
 }

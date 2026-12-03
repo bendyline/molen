@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_the_intercession_on_the_nerl",
+  "kind": "static-structure",
+  "title": "Church of the Intercession on the Nerl",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_the_intercession_on_the_nerl",
+        "output": "assets/places/uc/ucu/church_of_the_intercession_on_the_nerl/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2577f7908b125a2f73c06f1303e7070a8e40d86ede9aa1853482a25bbb69a5a8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_the_intercession_on_the_nerl",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "nerl-intercession-white-stone-church-model",
+        "path": "models/nerl-intercession-white-stone-church-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

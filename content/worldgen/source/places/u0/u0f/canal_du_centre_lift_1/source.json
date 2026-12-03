@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.canal_du_centre_lift_1",
+  "kind": "static-structure",
+  "title": "Canal du Centre Hydraulic Lift No. 1, Houdeng-Gœgnies",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.canal_du_centre_lift_1",
+        "output": "assets/places/u0/u0f/canal_du_centre_lift_1/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:72f20c1ad87585b41a6108a0691b486ab938ec62da4dc5e4d9326762dbd3bad7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "canal_du_centre_lift_1",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "boat-lift",
+        "path": "models/boat-lift.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "unesco-component-scope.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "id": "lion_of_babylon",
+  "planId": "lion_of_babylon",
+  "title": "Lion of Babylon",
+  "assetId": "molen.worldgen.structure.lion_of_babylon",
+  "category": "heritage-sculpture",
+  "mapFeatureId": "node/7248398788",
+  "wikidataId": "Q16120770",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.42154895,
+    "latitude": 32.544997925
+  },
+  "visualBrief": "The worn basalt lion stands over a recumbent carved figure. A beveled stone slab and the tapered conservation pedestal support it within the original mapped curb.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sv/svz/lion_of_babylon/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/278/",
+    "https://whc.unesco.org/document/166322",
+    "https://www.wmf.org/projects/lion-babylon",
+    "https://commons.wikimedia.org/wiki/File:Lion_of_babylon.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lion_of_Babylon_Statue_at_Babylon,_Iraq,_reign_of_king_Nebuchadnezzar_II,_6th_century_BC.jpg",
+    "https://www.openstreetmap.org/way/1229758585"
+  ],
+  "geographicProposal": {
+    "id": "lion-of-babylon",
+    "title": "Lion of Babylon",
+    "asset": "molen.worldgen.structure.lion_of_babylon",
+    "anchor": [
+      44.42154895,
+      32.544997925
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 37,
+    "bounds": [
+      44.42148478687795,
+      32.54495073396189,
+      44.421613113122056,
+      32.545045066047884
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q16120770",
+      "names": [
+        "Lion of Babylon",
+        "Lion of Babylon",
+        "Babylon Lion",
+        "اسد بابل"
+      ],
+      "maxDistance": 12
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.020997007800364,
+          -1.9898360966613806
+        ],
+        [
+          -3.0826079748396173,
+          3.2533115884286548
+        ],
+        [
+          4.020997007800364,
+          1.9842697265687288
+        ],
+        [
+          3.0826079741728516,
+          -3.24774667183505
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -3.9812012429659864,
+            -1.9766190424238141
+          ],
+          [
+            3.066274226118781,
+            -3.235096804562462
+          ],
+          [
+            4.0730564359880335,
+            2.050509797494314
+          ],
+          [
+            -2.974419033096734,
+            3.3089875584391226
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Retire only the generic archive pedestal polygon, preserving both nearby building polygons and the independent mapped point."
+    },
+    "source": "https://www.openstreetmap.org/way/1229758585",
+    "note": "The original basalt lion, its sloped support and immediately enclosing low curb at Babylon. Adjacent archaeological walls and paths remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:084533f4ea273cec03cd2969b6b5615678c477c6823664a2120c25d91a130092"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "basalt": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.98
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      },
+      "infill": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.99
+      },
+      "rails": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.87
+      }
+    },
+    "errorMeters": 0.13,
+    "module": "content/worldgen/source/places/sv/svz/lion_of_babylon/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.98
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "infill": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99
+          },
+          "rails": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.065
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.98
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "infill": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99
+          },
+          "rails": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.027
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.98
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "infill": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99
+          },
+          "rails": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.013
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 37.012,
+    "scale": 1.04,
+    "focus": {
+      "center": [
+        0,
+        1.64,
+        0
+      ]
+    },
+    "cameraYaw": 1.15,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "basalt-lion-and-tapered-modern-pedestal",
+      "position": [
+        8.206675420719964,
+        4.45,
+        6.772774803501943
+      ],
+      "lookAt": [
+        0,
+        1.35,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "worn-muzzle-mane-and-forepaws",
+      "position": [
+        3.9807696752338044,
+        2.76,
+        1.8339773152192889
+      ],
+      "lookAt": [
+        0.4824934887171296,
+        2.44,
+        -0.08544023259315904
+      ],
+      "fov": 46
+    },
+    {
+      "name": "south-flank-and-recumbent-carving",
+      "position": [
+        1.664097238713372,
+        2.5,
+        4.579997858089731
+      ],
+      "lookAt": [
+        0.029540417676558954,
+        2.02,
+        -0.005231034648560757
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rounded-rear-tail-channel-and-stone-base",
+      "position": [
+        -3.861801474191512,
+        2.95,
+        3.4258560060125505
+      ],
+      "lookAt": [
+        -0.23632334141247163,
+        2.07,
+        0.041848277188486056
+      ],
+      "fov": 49
+    },
+    {
+      "name": "mapped-curb-and-the-eastward-head",
+      "position": [
+        1.3795739448922713,
+        13,
+        1.482152397891113
+      ],
+      "lookAt": [
+        0,
+        0.35,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "limitations": [
+    "The model covers the surviving basalt sculpture, its basal stone and the current display pedestal and enclosing curb. Northern Palace fabric, the public square, signs and nearby structures are outside the asset.",
+    "The small native curb footprint supplies the center and oriented long edge. The named native point lies on that ring. The geotagged southeast photo and the eastern wall in the reverse view support the sculpture facing east along that edge.",
+    "The original stone figure, mane and head survive as softened carving. Fine wear, the inset concrete height, individual posts and small chipped forms are estimated from the present site photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.020997047424316,
+      -0.1899999976158142,
+      -3.247746706008911
+    ],
+    "max": [
+      4.020997047424316,
+      3.10976505279541,
+      3.2533116340637207
+    ]
+  },
+  "size": [
+    8.041994094848633,
+    3.2997650504112244,
+    6.501058340072632
+  ],
+  "mesh": {
+    "triangles": 5907,
+    "vertices": 11967,
+    "materials": 4,
+    "bytes": 504604,
+    "sha256": "sha256:5f88fa345ee3df0c34366a3a53a1dbf2337be105355c6e6048763ec897da39c3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

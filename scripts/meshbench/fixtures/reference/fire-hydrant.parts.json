@@ -1,0 +1,84 @@
+{
+  "format": "parts@1",
+  "name": "fire-hydrant",
+  "colors": { "red": "#c8322b", "cap": "#de4a3c", "metal": "#8a8f94" },
+  "parts": [
+    {
+      "id": "flange",
+      "shape": "cylinder",
+      "size": [0.34, 0.06, 0.34],
+      "color": "red",
+      "segments": 12
+    },
+    {
+      "id": "body",
+      "shape": "cylinder",
+      "size": [0.24, 0.5, 0.24],
+      "color": "red",
+      "on": "flange"
+    },
+    {
+      "id": "collar",
+      "shape": "cylinder",
+      "size": [0.3, 0.05, 0.3],
+      "color": "cap",
+      "on": "body",
+      "segments": 12
+    },
+    {
+      "id": "dome",
+      "shape": "sphere",
+      "size": [0.26, 0.2, 0.26],
+      "color": "cap",
+      "on": "collar",
+      "offset": [0, -0.1, 0]
+    },
+    {
+      "id": "nut",
+      "shape": "cylinder",
+      "size": [0.07, 0.06, 0.07],
+      "color": "metal",
+      "segments": 5,
+      "on": "dome",
+      "offset": [0, -0.02, 0]
+    },
+    {
+      "id": "side",
+      "shape": "cylinder",
+      "axis": "x",
+      "size": [0.08, 0.09, 0.09],
+      "color": "red",
+      "against": { "part": "body", "side": "right" },
+      "offset": [0, 0.3, 0],
+      "mirror": "x"
+    },
+    {
+      "id": "side-cap",
+      "shape": "cylinder",
+      "axis": "x",
+      "size": [0.025, 0.11, 0.11],
+      "color": "metal",
+      "against": { "part": "side", "side": "right" },
+      "offset": [0, -0.01, 0],
+      "mirror": "x"
+    },
+    {
+      "id": "front",
+      "shape": "cylinder",
+      "axis": "z",
+      "size": [0.13, 0.13, 0.08],
+      "color": "red",
+      "against": { "part": "body", "side": "front" },
+      "offset": [0, 0.22, 0]
+    },
+    {
+      "id": "front-cap",
+      "shape": "cylinder",
+      "axis": "z",
+      "size": [0.15, 0.15, 0.03],
+      "color": "metal",
+      "against": { "part": "front", "side": "front" },
+      "offset": [0, -0.01, 0]
+    }
+  ]
+}

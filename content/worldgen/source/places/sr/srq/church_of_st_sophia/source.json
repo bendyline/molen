@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_st_sophia",
+  "kind": "static-structure",
+  "title": "Church of St. Sophia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_st_sophia",
+        "output": "assets/places/sr/srq/church_of_st_sophia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6482975656345ada48c584d54f73766a62248cbdcbb4b15e251c7e1a5c838a00"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_st_sophia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "saint-sophia-ohrid-arcaded-basilica-model",
+        "path": "models/saint-sophia-ohrid-arcaded-basilica-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

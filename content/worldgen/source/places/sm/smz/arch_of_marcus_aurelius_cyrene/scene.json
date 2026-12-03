@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Remains of the Arch of Marcus Aurelius and Lucius Verus, Cyrene",
+  "seed": "arch_of_marcus_aurelius_cyrene",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [46.95040375, 40.142036, 49.009480749999994],
+    "lookAt": [0.030403750000000063, 2.222036, 0.019480750000000047],
+    "fov": 61
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.arch_of_marcus_aurelius_cyrene",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.47796399999999994, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [276, 1.18, 276] },
+          "materialRef": "palette:#ac9d80",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

@@ -20,6 +20,10 @@ const atlas = JSON.parse(await readFile(path, 'utf8'));
 const countryData = JSON.parse(
   await readFile(resolve(root, '../../content/earth/source/architecture-countries.json'), 'utf8'),
 );
+const landmarkRegions = JSON.parse(
+  await readFile(resolve(root, '../../content/earth/source/landmark-regions.json'), 'utf8'),
+);
+const landmarkRegionIds = new Set(landmarkRegions.map(({ region }) => region.id));
 const homes = new Set(['house', 'bungalow', 'cabin', 'farmhouse', 'townhouse']);
 const residential = [
   'house',
@@ -130,7 +134,9 @@ const regions = [
   ['fiji', 'Fiji', [176, -21, 180, -15], ['FJ'], 5],
   ['pacific', 'South Pacific', [-176, -25, -130, -8], ['TO', 'CK', 'PF'], 4],
 ];
-atlas.regions = atlas.regions.filter((region) => !region.id.startsWith('library.'));
+atlas.regions = atlas.regions.filter(
+  (region) => !region.id.startsWith('library.') && !landmarkRegionIds.has(region.id),
+);
 const supplements = {
   // No prairie here: its clay flat tile reads tan, where Seattle's foursquares wear asphalt
   // shingle (matched NAIP roofs in Wallingford and Sammamish are 5% tan, 80% grey).
@@ -323,6 +329,11 @@ for (const region of atlas.regions) {
     jp: 0.3,
   }[region.id];
   if (fill !== undefined) region.bindings.treeFillFactor = fill;
+}
+for (const { parent, region } of landmarkRegions) {
+  const enclosing = atlas.regions.find(({ id }) => id === parent);
+  if (enclosing === undefined) throw new Error(`Missing parent for ${region.id}: ${parent}`);
+  atlas.regions.push({ ...region, bindings: enclosing.bindings });
 }
 atlas.doc =
   'Country-shaped architectural envelopes derived from Natural Earth Admin 0 Countries 1:50m 5.1.1 (public domain), simplified at 0.02 degrees. These are coarse visual priors, not surveyed building identities or a political boundary service. The default style pack regional catalog provides ordinary type-specific architecture; legacy precedent bindings remain for hosts without it. Explicit styles and source dimensions win. See architecture-geography.NOTICE.txt for source provenance.';

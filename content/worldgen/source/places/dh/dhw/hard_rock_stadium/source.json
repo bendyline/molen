@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hard_rock_stadium",
+  "kind": "static-structure",
+  "title": "Hard Rock Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hard_rock_stadium",
+        "output": "assets/places/dh/dhw/hard_rock_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b1be2b1361a4900f27a8a01eb14ee12d9a4b847bc19d974d9eb98654b2e0bef0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hard_rock_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hard-rock-stadium-model",
+        "path": "models/hard-rock-stadium-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "id": "salzspeicher_lubeck",
+  "planId": "salzspeicher_lubeck",
+  "title": "Salzspeicher",
+  "assetId": "molen.worldgen.structure.salzspeicher_lubeck",
+  "category": "industrial",
+  "mapFeatureId": "way/28831875",
+  "wikidataId": "Q657603",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.680204927921295,
+    "latitude": 53.86585719522412
+  },
+  "visualBrief": "Lübeck’s Salzspeicher is a row of six joined brick warehouses on the Obertrave. Each bay has a distinct clay roof, loading shutters and arched openings. Two stepped gables mark the north end near Holstenbrücke. The current pedestrian passage through the northern house keeps its mapped route.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u1/u1x/salzspeicher_lubeck/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/272/maps/",
+    "https://whc.unesco.org/document/153085",
+    "https://www.unesco.luebeck.de/de/stadtleben/tourismus/luebeck/sehenswuerdigkeiten/historische-gebaeude/die-salzspeicher.html",
+    "https://www.openstreetmap.org/way/28831875"
+  ],
+  "geographicProposal": {
+    "id": "salzspeicher-lubeck",
+    "title": "Salzspeicher",
+    "asset": "molen.worldgen.structure.salzspeicher_lubeck",
+    "anchor": [
+      10.680204927921295,
+      53.86585719522412
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": -0.843,
+    "bounds": [
+      10.67995843199257,
+      53.865601037434196,
+      10.680448568007428,
+      53.866140663760085
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q657603",
+      "names": [
+        "Salzspeicher",
+        "Salzspeicher",
+        "Lübeck Salt Storehouses",
+        "Saltware Houses",
+        "Salt Storehouses of Lübeck"
+      ],
+      "maxDistance": 31
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.876715789432637,
+          -19.41469131410122
+        ],
+        [
+          -14.180639926693402,
+          -19.392427324317396
+        ],
+        [
+          -14.088740250910632,
+          -10.386651721782982
+        ],
+        [
+          -14.03622615057975,
+          -2.638804329559207
+        ],
+        [
+          -13.931197949801572,
+          14.359660522080958
+        ],
+        [
+          -13.813041224027984,
+          22.530478782951832
+        ],
+        [
+          -13.773655648808926,
+          26.5156955672428
+        ],
+        [
+          -1.2359141857596114,
+          25.22439664695412
+        ],
+        [
+          13.907839507912286,
+          23.677063850685954
+        ],
+        [
+          13.88814672024455,
+          12.422706955112517
+        ],
+        [
+          13.894710982684046,
+          11.76592366490513
+        ],
+        [
+          13.993174921139143,
+          2.6600034218281507
+        ],
+        [
+          13.960353608243167,
+          -2.8169156182557344
+        ],
+        [
+          13.907839507912286,
+          -10.564763310365379
+        ],
+        [
+          13.855325407464989,
+          -19.53714326582849
+        ],
+        [
+          13.848761144792661,
+          -29.500290147960186
+        ],
+        [
+          7.343576961779036,
+          -29.52255418896675
+        ],
+        [
+          -6.421681597130373,
+          -29.55595024768263
+        ],
+        [
+          -7.800176731892861,
+          -24.12352778762579
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Keep replacement inside the archival footprint of the named six adjoining buildings. The underlying path and neighboring water remain mapped."
+    },
+    "source": "https://www.openstreetmap.org/way/28831875",
+    "note": "The six adjoining warehouses fit the existing waterfront. Holstentor, the quay, bridge and adjacent sidewalk have separate placements or host geometry.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c399390c2e95d5b5965f028e7e388c65d08f0ccf06c3c9bb9f266dfd1c4b4011"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.96
+      },
+      "cap": {
+        "slot": "trim",
+        "graph": "brick_glazed",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.93
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.94
+      },
+      "mullion": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.62
+      },
+      "connector": {
+        "slot": "window",
+        "graph": "glass_frit_triangular",
+        "roughness": 0.68
+      }
+    },
+    "errorMeters": 0.66,
+    "module": "content/worldgen/source/places/u1/u1x/salzspeicher_lubeck/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "brick_glazed",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.62
+          },
+          "connector": {
+            "slot": "window",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.27
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "brick_glazed",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.62
+          },
+          "connector": {
+            "slot": "window",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.099
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "brick_glazed",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.62
+          },
+          "connector": {
+            "slot": "window",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.68
+          }
+        },
+        "errorMeters": 0.038
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.843,
+    "scale": 1,
+    "focus": {
+      "center": [
+        4.585516130428409,
+        7.95,
+        -2.3583769456091748
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "six-trave-gables-and-clay-roofs",
+      "position": [
+        55.98657395866829,
+        8.1,
+        -2.3459617154942363
+      ],
+      "lookAt": [
+        12.781405328115786,
+        8.41,
+        -3.0490289992739195
+      ],
+      "fov": 53
+    },
+    {
+      "name": "north-stepped-salt-warehouses",
+      "position": [
+        39.8194401265865,
+        7.43,
+        -29.34658733149721
+      ],
+      "lookAt": [
+        11.380719459484611,
+        7.17,
+        -19.340685732013434
+      ],
+      "fov": 48
+    },
+    {
+      "name": "loading-shutters-and-riverside-openings",
+      "position": [
+        33.081545085108644,
+        4.56,
+        13.095853343021354
+      ],
+      "lookAt": [
+        13.645461823533672,
+        6.51,
+        7.3158302073301975
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-ridges-joins-and-warehouse-footprint",
+      "position": [
+        28.228072619370113,
+        35.1,
+        36.82629381563622
+      ],
+      "lookAt": [
+        2.8759100108703093,
+        8.01,
+        -3.907843600935934
+      ],
+      "fov": 51
+    },
+    {
+      "name": "native-north-pedestrian-arcade",
+      "position": [
+        1.160515399727949,
+        1.58,
+        -24.197632198357635
+      ],
+      "lookAt": [
+        8.224358818138791,
+        1.51,
+        -30.07138876125448
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "Current six warehouse exteriors and the northern walk-through only. Small dormers, glazing and shop details use photo-based approximations.",
+    "The water preview uses mean sea level. The host viewer retains native river, shoreline, underlying terrain and separate bridge and gate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.321311950683594,
+      -0.9409999847412109,
+      -29.645294189453125
+    ],
+    "max": [
+      13.978316307067871,
+      17.31999969482422,
+      26.611003875732422
+    ]
+  },
+  "size": [
+    28.299628257751465,
+    18.26099967956543,
+    56.25629806518555
+  ],
+  "mesh": {
+    "triangles": 12242,
+    "vertices": 23420,
+    "materials": 8,
+    "bytes": 994724,
+    "sha256": "sha256:1f79d0c2900949e7b1af333c54900e38eae9222dae06daa8d81af273342bbfaa"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.glass_frit_triangular",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

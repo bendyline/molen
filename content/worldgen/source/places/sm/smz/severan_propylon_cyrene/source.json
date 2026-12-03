@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.severan_propylon_cyrene",
+  "kind": "static-structure",
+  "title": "Severan Propylon, Cyrene",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.severan_propylon_cyrene",
+        "output": "assets/places/sm/smz/severan_propylon_cyrene/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c0670afebd32b52e23b65bcf012a8663894a8d4f850f6ab155135fb51e401810"
+      }
+    ],
+    "generators": [
+      {
+        "id": "severan_propylon_cyrene",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "severan-propylon-cyrene-ruins",
+        "path": "models/severan-propylon-cyrene-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

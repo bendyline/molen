@@ -1,7 +1,5 @@
 # King Abdullah I Mosque
 
-Low octagonal limestone prayer hall with a patterned blue dome and two slender pale minarets.
+The Amman mosque with a wide blue mosaic dome, angular limestone courtyard galleries, shallow entry canopies and paired sculptural minarets. [Reference observations](reference-observations.json)
 
-Archnet records a 35 m diameter dome and 1989 completion. Photographs describe pale angular walls, a windowed dome base, two minarets and smaller blue cupolas. Perimeter height, minaret scale and pavement extent are exterior estimates.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The source generator rebuilds the master GLB. Four authored detail levels use the shared material library. [Site controls](site-controls.json)

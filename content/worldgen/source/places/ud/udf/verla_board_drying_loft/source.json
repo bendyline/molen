@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.verla_board_drying_loft",
+  "kind": "static-structure",
+  "title": "Verla Board Drying Loft",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.verla_board_drying_loft",
+        "output": "assets/places/ud/udf/verla_board_drying_loft/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dc5fa3469812ce9b56e86de7fa03a1998b7a591fb09b52fb12e54fc29825e891"
+      }
+    ],
+    "generators": [
+      {
+        "id": "verla_board_drying_loft",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "loft",
+        "path": "models/loft.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

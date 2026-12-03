@@ -1,0 +1,386 @@
+{
+  "id": "el_tajin_pyramid_of_the_niches",
+  "planId": "el_tajin_pyramid_of_the_niches",
+  "title": "Pyramid of the Niches, El Tajín",
+  "assetId": "molen.worldgen.structure.el_tajin_pyramid_of_the_niches",
+  "category": "pyramid",
+  "mapFeatureId": "way/173533084",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -97.378268837929,
+    "latitude": 20.448014563246
+  },
+  "visualBrief": "Seven stepped masonry levels in El Tajín rise behind a steep east staircase. Rows of deep rectangular recesses and stacked cornices identify the surviving monument.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9g/9gd/el_tajin_pyramid_of_the_niches/models/pyramid.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/631/",
+    "https://lugares.inah.gob.mx/en/node/4343",
+    "https://lugares.inah.gob.mx/en/node/6134",
+    "https://www.openstreetmap.org/way/173533084"
+  ],
+  "geographicProposal": {
+    "id": "el-tajin-pyramid-of-the-niches",
+    "title": "Pyramid of the Niches, El Tajín",
+    "asset": "molen.worldgen.structure.el_tajin_pyramid_of_the_niches",
+    "anchor": [
+      -97.378268837929,
+      20.448014563246
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 136.74,
+    "bounds": [
+      -97.37848381368633,
+      20.447808107475442,
+      -97.37805654438024,
+      20.448218505823434
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Pyramid of the Niches, El Tajín",
+        "Pirámide de los Nichos (Edificio 1)",
+        "Pirámide de los Nichos",
+        "Pyramid of the Niches"
+      ],
+      "maxDistance": 13
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.670455515384674,
+          -20.731793184299022
+        ],
+        [
+          20.260026009753346,
+          -14.108276736922562
+        ],
+        [
+          13.428035419434309,
+          20.890564229805022
+        ],
+        [
+          -20.502446107566357,
+          14.267061334103346
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -13.70864900201559,
+            -20.70285774115473
+          ],
+          [
+            20.143321039155126,
+            -13.988417400512844
+          ],
+          [
+            13.428880702704191,
+            20.982626030687243
+          ],
+          [
+            -20.42308934032917,
+            14.268185692373663
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the independently mapped Pyramid of the Niches. Retain all other buildings, courtyards, landcover and approach paths."
+    },
+    "source": "https://www.openstreetmap.org/way/173533084",
+    "note": "Align the stepped stone pyramid and east stair within the exact OSM footprint at El Tajín.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:265c24ab815d85b944fd9127656aa500d9e17dd1f8049803e311e95d91d87c36"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.99
+      },
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "jamb": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "shadow": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.99
+      },
+      "bands": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      },
+      "steps": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 0.78,
+    "module": "content/worldgen/source/places/9g/9gd/el_tajin_pyramid_of_the_niches/models/pyramid.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "jamb": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "shadow": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99
+          },
+          "bands": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.29
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "jamb": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "shadow": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99
+          },
+          "bands": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.095
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.99
+          },
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "jamb": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "shadow": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99
+          },
+          "bands": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.033
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.81,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.038318389082693076,
+        6.9,
+        0.19629493385746702
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-staircase-and-niched-terraces",
+      "position": [
+        59.705350230987385,
+        23,
+        -24.005648372729596
+      ],
+      "lookAt": [
+        0,
+        7.1,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "steep-stair-triple-recesses-and-greca-balustrade",
+      "position": [
+        41.49016483364692,
+        6.3,
+        6.6727971703632765
+      ],
+      "lookAt": [
+        3.8856643686125127,
+        7.5,
+        0.9724774622042018
+      ],
+      "fov": 51
+    },
+    {
+      "name": "true-recesses-and-overhanging-masonry-bands",
+      "position": [
+        38.49609139749294,
+        8.2,
+        -30.18362051040051
+      ],
+      "lookAt": [
+        4.180018435396187,
+        6,
+        -3.6670759304584926
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rear-niche-rows-and-upper-ruin",
+      "position": [
+        -51.66196093127523,
+        29,
+        24.556909266749983
+      ],
+      "lookAt": [
+        -0.2107511399548119,
+        6.9,
+        1.0796221362160687
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The archive establishes exact placement and plan. Heights, tier profiles, visible niche counts and weathering are authored from photographs.",
+    "The wider inscribed complex, forecourt and other buildings are distinct. The model depicts surviving stone and open recesses."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.502445220947266,
+      -3.450000047683716,
+      -20.731792449951172
+    ],
+    "max": [
+      20.260026931762695,
+      17.17300033569336,
+      20.89056396484375
+    ]
+  },
+  "size": [
+    40.76247215270996,
+    20.623000383377075,
+    41.62235641479492
+  ],
+  "mesh": {
+    "triangles": 25202,
+    "vertices": 50650,
+    "materials": 6,
+    "bytes": 2129748,
+    "sha256": "sha256:f5610e430d745a9dce3810dd03acd870a92fe69eec661b43cb26c064bf8224e3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

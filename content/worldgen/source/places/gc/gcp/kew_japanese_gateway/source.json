@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kew_japanese_gateway",
+  "kind": "static-structure",
+  "title": "Japanese Gateway (Chokushi-Mon), Royal Botanic Gardens, Kew",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kew_japanese_gateway",
+        "output": "assets/places/gc/gcp/kew_japanese_gateway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:826428a43ea9e857725778252cabf02d8c945a1f7d339d692244f425ca8193aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kew_japanese_gateway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

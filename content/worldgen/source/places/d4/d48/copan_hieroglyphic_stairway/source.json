@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.copan_hieroglyphic_stairway",
+  "kind": "static-structure",
+  "title": "Copán Hieroglyphic Stairway",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "stair-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.copan_hieroglyphic_stairway",
+        "output": "assets/places/d4/d48/copan_hieroglyphic_stairway/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:38f9ea4c54dcf791b5419a0cdf22d04b5dab4921bcea0c43f8cf131b0702ccca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "copan_hieroglyphic_stairway",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

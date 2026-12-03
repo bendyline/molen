@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aspire_tower",
+  "kind": "static-structure",
+  "title": "Aspire Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aspire_tower",
+        "output": "assets/places/th/thk/aspire_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3dbd7d592552ad7adc136578e2760fadf93657101f4ec17fba2871c4416b9c84"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aspire_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "aspire-tower-screen-and-crown-model",
+        "path": "models/aspire-tower-screen-and-crown-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

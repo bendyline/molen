@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grotto_pavilion_tsarskoye_selo",
+  "kind": "static-structure",
+  "title": "Grotto Pavilion, Tsarskoye Selo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grotto_pavilion_tsarskoye_selo",
+        "output": "assets/places/ud/udt/grotto_pavilion_tsarskoye_selo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd2fdd5d5380043eb7a3250116c3fd6cd87c033e58f46c425f9bfc65d8a09204"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grotto_pavilion_tsarskoye_selo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "grotto-pavilion-tsarskoye-selo-model",
+        "path": "models/grotto-pavilion-tsarskoye-selo-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

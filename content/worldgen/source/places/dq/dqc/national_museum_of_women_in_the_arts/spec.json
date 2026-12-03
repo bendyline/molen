@@ -1,0 +1,367 @@
+{
+  "id": "national_museum_of_women_in_the_arts",
+  "planId": "national_museum_of_women_in_the_arts",
+  "title": "National Museum of Women in the Arts",
+  "assetId": "molen.worldgen.structure.national_museum_of_women_in_the_arts",
+  "category": "museum",
+  "mapFeatureId": "node/367144504",
+  "wikidataId": "Q861608",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.029315,
+    "latitude": 38.900051
+  },
+  "visualBrief": "The historic Masonic Temple in Washington, now the National Museum of Women in the Arts, with rusticated stone, deeply arched entry, and a prominent classical cornice.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/national_museum_of_women_in_the_arts/models/women-in-the-arts-dc-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://nmwa.org/blog/from-the-vault/movies-masons-and-more-the-peculiar-past-of-nmwas-building/",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Women_in_the_Arts_-_Washington,_DC.jpg",
+    "https://www.openstreetmap.org/way/48041485"
+  ],
+  "geographicProposal": {
+    "id": "national-museum-of-women-in-the-arts",
+    "title": "National Museum of Women in the Arts",
+    "asset": "molen.worldgen.structure.national_museum_of_women_in_the_arts",
+    "anchor": [
+      -77.029315,
+      38.900051
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 15.478606,
+    "bounds": [
+      -77.0294496857363,
+      38.89991903471296,
+      -77.02889931426172,
+      38.900241265179126
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q861608",
+      "names": [
+        "National Museum of Women in the Arts",
+        "National Museum of Women in the Arts",
+        "NMWA Washington",
+        "Masonic Temple Washington DC"
+      ],
+      "maxDistance": 66
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          33.492538,
+          -4.541837
+        ],
+        [
+          34.012339,
+          12.690412
+        ],
+        [
+          -8.048259,
+          12.490037
+        ],
+        [
+          -9.001228,
+          11.922308
+        ],
+        [
+          -9.529693,
+          10.820247
+        ],
+        [
+          -9.668306,
+          -0.701313
+        ],
+        [
+          -8.966574,
+          -2.28205
+        ],
+        [
+          -8.074249,
+          -3.183738
+        ],
+        [
+          27.350218,
+          -19.180372
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/48041485",
+    "note": "The museum identity point is inside the historic mapped building shell. The streets and neighbouring buildings retain their own map geometry.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:681f863e9686b0b9984cb0d93d30aa432967b4928c1d52321c38f569ca5e1228"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "ashlar": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_panel",
+        "roughness": 0.94
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.71
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.89
+      }
+    },
+    "errorMeters": 0.51,
+    "module": "content/worldgen/source/places/dq/dqc/national_museum_of_women_in_the_arts/models/women-in-the-arts-dc-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.71
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.71
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 0.058
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.71
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        7,
+        11,
+        4
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "temple-cornice-and-street-corner",
+      "position": [
+        -44,
+        33,
+        36
+      ],
+      "lookAt": [
+        7,
+        11,
+        4
+      ],
+      "fov": 56
+    },
+    {
+      "name": "arched-entrance-and-rusticated-stone",
+      "position": [
+        -33,
+        5.6,
+        10
+      ],
+      "lookAt": [
+        -6,
+        9,
+        5
+      ],
+      "fov": 56
+    },
+    {
+      "name": "new-york-avenue-and-parapet",
+      "position": [
+        16,
+        27,
+        -48
+      ],
+      "lookAt": [
+        10,
+        11,
+        -3
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Exterior with simplified carved panels, roof fixtures, and doors."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.528903007507324,
+      -1.0799579620361328,
+      -19.68633460998535
+    ],
+    "max": [
+      34.525123596191406,
+      23.087238311767578,
+      13.200882911682129
+    ]
+  },
+  "size": [
+    45.05402660369873,
+    24.16719627380371,
+    32.88721752166748
+  ],
+  "mesh": {
+    "triangles": 8492,
+    "vertices": 16832,
+    "materials": 6,
+    "bytes": 711636,
+    "sha256": "sha256:342eb369136feb6f20aee900a9ed7e8dd31cc353ecbcac154ceab02c90db7d5c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

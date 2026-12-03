@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_pikku_mustasaari_ramparts",
+  "kind": "static-structure",
+  "title": "Pikku Mustasaari Northern Ramparts, Suomenlinna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_pikku_mustasaari_ramparts",
+        "output": "assets/places/ud/ud9/suomenlinna_pikku_mustasaari_ramparts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:41ef6d3d811e0ca7bbe084d76a849cb7a322302b853cd6c57e8cab07f08cd001"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_pikku_mustasaari_ramparts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-pikku-mustasaari-ramparts-model",
+        "path": "models/suomenlinna-pikku-mustasaari-ramparts-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

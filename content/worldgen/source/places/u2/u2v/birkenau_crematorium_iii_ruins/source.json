@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.birkenau_crematorium_iii_ruins",
+  "kind": "static-structure",
+  "title": "Auschwitz II–Birkenau Crematorium III memorial ruins",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.birkenau_crematorium_iii_ruins",
+        "output": "assets/places/u2/u2v/birkenau_crematorium_iii_ruins/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a88d7f52cf4440b74067592664746fd26577ba10850a5c5baa2061c3a169a18c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "birkenau_crematorium_iii_ruins",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "map-tags.json",
+      "import-report.json",
+      "source-review.json",
+      "qa.json",
+      "placement-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "preview.png"
+    ]
+  }
+}

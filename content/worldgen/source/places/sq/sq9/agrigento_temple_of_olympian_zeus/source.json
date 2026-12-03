@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_temple_of_olympian_zeus",
+  "kind": "static-structure",
+  "title": "Temple of Olympian Zeus, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_temple_of_olympian_zeus",
+        "output": "assets/places/sq/sq9/agrigento_temple_of_olympian_zeus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01fd4d0d749ead450d40785c00cc57e6eff6f746cc0671fbcf477e24baec0457"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_temple_of_olympian_zeus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

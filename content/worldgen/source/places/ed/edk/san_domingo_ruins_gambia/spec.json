@@ -1,0 +1,361 @@
+{
+  "id": "san_domingo_ruins_gambia",
+  "planId": "san_domingo_ruins_gambia",
+  "title": "Ruins of San Domingo, The Gambia",
+  "assetId": "molen.worldgen.structure.san_domingo_ruins_gambia",
+  "category": "historical-building",
+  "wikidataId": "Q2219451",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -16.37553,
+    "latitude": 13.338397
+  },
+  "visualBrief": "The roofless San Domingo remains east of Albreda, with a standing limewashed laterite wall, a tall open window and broken wall returns in the clearing.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ed/edk/san_domingo_ruins_gambia/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/761/maps/",
+    "https://whc.unesco.org/uploads/nominations/761rev.pdf",
+    "https://www.wikidata.org/wiki/Q2219451",
+    "https://commons.wikimedia.org/wiki/File:20130530-DSC_8783_(8927543379).jpg",
+    "https://commons.wikimedia.org/wiki/File:20130530-DSC_8786_(8927591603).jpg",
+    "https://commons.wikimedia.org/wiki/File:20130530-DSC_8783_(8927543379).jpg"
+  ],
+  "geographicProposal": {
+    "id": "san-domingo-ruins-gambia",
+    "title": "Ruins of San Domingo, The Gambia",
+    "asset": "molen.worldgen.structure.san_domingo_ruins_gambia",
+    "anchor": [
+      -16.37553,
+      13.338397
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 13.0238,
+    "bounds": [
+      -16.375603953654018,
+      13.338325041432741,
+      -16.375456046345985,
+      13.33846895856726
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q2219451",
+      "names": [
+        "Ruins of San Domingo, The Gambia",
+        "Ruins of San Domingo",
+        "San Domingo",
+        "Ruins of San Domingo (Gambia)"
+      ],
+      "maxDistance": 14
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:20130530-DSC_8783_(8927543379).jpg",
+    "note": "The four geotagged photos bracket the visibly standing ruin in the PMTiles clearing south of the main road. Estimated 45-degree wall axis, with about 12 metres of placement uncertainty. The historical OpenStreetMap point remains separate.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:50d7e966f60e5288526bc84d922c741da29f290590cf9feaa944d86a32efbb23"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.98
+      },
+      "wet": {
+        "slot": "trim",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.96
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "brick_flemish",
+        "roughness": 0.95
+      },
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.97
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.96
+      },
+      "soil": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 0.55,
+    "module": "content/worldgen/source/places/ed/edk/san_domingo_ruins_gambia/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "wet": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick_flemish",
+            "roughness": 0.95
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "wet": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick_flemish",
+            "roughness": 0.95
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.058
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "wet": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick_flemish",
+            "roughness": 0.95
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.021
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.2,
+        1.66,
+        1.2
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "window-wall-and-ruined-court",
+      "position": [
+        11.5,
+        5.8,
+        13
+      ],
+      "lookAt": [
+        0.15,
+        1.55,
+        0.25
+      ],
+      "fov": 43
+    },
+    {
+      "name": "plaster-and-open-window",
+      "position": [
+        7,
+        2.65,
+        9
+      ],
+      "lookAt": [
+        1.4,
+        2.45,
+        3.78
+      ],
+      "fov": 58
+    },
+    {
+      "name": "rubble-return",
+      "position": [
+        -6.5,
+        3.5,
+        4.45
+      ],
+      "lookAt": [
+        -3.08,
+        0.85,
+        1.96
+      ],
+      "fov": 54
+    },
+    {
+      "name": "opposite-wall-face",
+      "position": [
+        -13,
+        3,
+        -2.5
+      ],
+      "lookAt": [
+        0.7,
+        1.65,
+        1.7
+      ],
+      "fov": 46
+    },
+    {
+      "name": "ruin-footprint",
+      "position": [
+        1.1,
+        18.3,
+        1.1
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Four geotagged 2013 photographs constrain the ruin to the PMTiles clearing, about 12 metres of estimated position uncertainty. Bearing, precise wall measurements and the present state of weathering are approximated.",
+    "The old OpenStreetMap point carries a location query and lies more than a kilometre from the photographic position. UNESCO’s summary pin is also offset. The asset depicts the standing house remains in the photographed clearing."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.268208026885986,
+      -0.7558134198188782,
+      -6.153000831604004
+    ],
+    "max": [
+      5.929586410522461,
+      4.441077709197998,
+      6.1394219398498535
+    ]
+  },
+  "size": [
+    12.197794437408447,
+    5.196891129016876,
+    12.292422771453857
+  ],
+  "mesh": {
+    "triangles": 1073,
+    "vertices": 2893,
+    "materials": 6,
+    "bytes": 120844,
+    "sha256": "sha256:839b33bce165a2ed234a1462e93e4f5c149896d3c8d52fcb2c0e1c948af4e510"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

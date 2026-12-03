@@ -1,0 +1,427 @@
+{
+  "id": "agra_fort_jahangiri_mahal",
+  "planId": "agra_fort_jahangiri_mahal",
+  "title": "Jahangiri Mahal, Agra Fort",
+  "assetId": "molen.worldgen.structure.agra_fort_jahangiri_mahal",
+  "category": "palace",
+  "mapFeatureId": "way/803411492",
+  "wikidataId": "Q3612475",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 78.02328867875794,
+    "latitude": 27.177743321870295
+  },
+  "visualBrief": "Agra Fort’s red sandstone palace has a deep west entrance, ivory-inlaid niches and octagonal chhatris. A bracketed square core court leads to a second, open terrace above the Yamuna.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ts/tsz/agra_fort_jahangiri_mahal/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/251/",
+    "https://asi.nic.in/pages/WorldHeritageAgraFort",
+    "https://www.archnet.org/sites/2667?media_content_id=2654",
+    "https://ignca.gov.in/Asi_data/84996.pdf",
+    "https://commons.wikimedia.org/wiki/File:THE_ENTRANCE_OF_JAHANGIR_MAHAL.jpg",
+    "https://commons.wikimedia.org/wiki/File:Agra_Fort-Jahangiri_Mahal_courtyard-20131018.jpg",
+    "https://commons.wikimedia.org/wiki/File:Agra-Fort-50-Jahangiri_Mahal-2018-gje.jpg",
+    "https://commons.wikimedia.org/wiki/File:Architectural_Details_of_Jahangiri_Mahal.jpg",
+    "https://www.openstreetmap.org/way/803411492"
+  ],
+  "geographicProposal": {
+    "id": "agra-fort-jahangiri-mahal",
+    "title": "Jahangiri Mahal, Agra Fort",
+    "asset": "molen.worldgen.structure.agra_fort_jahangiri_mahal",
+    "anchor": [
+      78.02328867875794,
+      27.177743321870295
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 170.56057161029275,
+    "bounds": [
+      78.02280297532171,
+      27.17731013640777,
+      78.02374509607638,
+      27.178183565132073
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q3612475",
+      "names": [
+        "Jahangiri Mahal, Agra Fort",
+        "Jahangiri Mahal",
+        "Jahangir's Palace",
+        "Jehangiri Mahal",
+        "Jahangiri Mahal, Agra Fort"
+      ],
+      "maxDistance": 52
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -42.60018324479461,
+          -39.30931727634743
+        ],
+        [
+          36.28801884967834,
+          -47.01220569713041
+        ],
+        [
+          43.194056742824614,
+          39.57888481626287
+        ],
+        [
+          -37.287846403196454,
+          46.21930586732924
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Remove the generic PMTiles palace envelope only. The rest of the fort, gardens, attractions and adjoining buildings remain."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -46.098791777486746,
+          -27.28663867715469
+        ],
+        [
+          -39.975918980755864,
+          35.415119102951074
+        ],
+        [
+          42.02404647167134,
+          27.407762123226355
+        ],
+        [
+          35.90117367494046,
+          -35.29399565687941
+        ]
+      ],
+      "minHeight": 0.51,
+      "preservePaving": true,
+      "basis": "Lower high Terrarium beneath the standing palace and its attached 5.4 m west apron. Preserve lower river-facing terrain, independent paving and the separate bath beyond the apron."
+    },
+    "source": "https://www.openstreetmap.org/way/803411492",
+    "note": "Jahangiri Mahal lies inside Agra Fort’s southeastern main ramparts. Its west entrance and two open courts fit the site, and the eastern façade stays near the mapped river-facing wall.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:371f8c13af9094ab9e1df5c8d7b26e5c0aa1b163a95011dda9cad70e206679d7"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.93
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "inlay": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.87
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "canopy": {
+        "slot": "roof",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.93
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.19,
+    "module": "content/worldgen/source/places/ts/tsz/agra_fort_jahangiri_mahal/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "inlay": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.87
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.49
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "inlay": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.87
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.138
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "inlay": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.87
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "canopy": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.052
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -5.565590610534291,
+        7.2,
+        0.40509480342330306
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-front-with-paired-chhatris",
+      "position": [
+        -103.92959153109538,
+        22,
+        -19.127527214622766
+      ],
+      "lookAt": [
+        -34.428304509313136,
+        8.32,
+        3.2235600590613274
+      ],
+      "fov": 41
+    },
+    {
+      "name": "central-arch-and-ivory-niche-bands",
+      "position": [
+        -59.945623127326556,
+        3.76,
+        9.432944130512034
+      ],
+      "lookAt": [
+        -37.24490727943535,
+        6.06,
+        3.498603392628766
+      ],
+      "fov": 59
+    },
+    {
+      "name": "bracketed-main-court-and-balconies",
+      "position": [
+        -15.224648611770693,
+        3.65,
+        -5.494082980704846
+      ],
+      "lookAt": [
+        1.0754507001456046,
+        5.44,
+        4.619613792565858
+      ],
+      "fov": 61
+    },
+    {
+      "name": "river-court-and-turret-roofs",
+      "position": [
+        35.031805113553986,
+        10.55,
+        -8.904575460435666
+      ],
+      "lookAt": [
+        18.465874548564926,
+        3.71,
+        -0.13303371932985186
+      ],
+      "fov": 57
+    },
+    {
+      "name": "east-wall-above-the-yamuna",
+      "position": [
+        62.7657721714652,
+        22,
+        -30.381669566266066
+      ],
+      "lookAt": [
+        29.495292303939454,
+        4.69,
+        -2.0138696976727246
+      ],
+      "fov": 57
+    },
+    {
+      "name": "two-open-courts-and-palace-envelope",
+      "position": [
+        2.5326012014699826,
+        106,
+        1.0209595418090345
+      ],
+      "lookAt": [
+        1.401271365033014,
+        3,
+        -0.27522439621345995
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The archive polygon is broader than the 78 by 63 m standing palace in the architectural inventory. The source fits the narrower building within the named outline and retains the inventory’s 22 m central court.",
+    "The east court placement between the parapet and main court, the unmeasured upper heights, and small carved details follow photographic and published plan proportions.",
+    "The west entrance datum follows sampled Terrarium at the middle of the frontage. The terrain varies almost 11 m across that elevation and drops towards the river. A bounded cap clears high terrain within the palace and its first 5.4 m of attached stone approach.",
+    "Independent baths, other palaces, trails and fort ramparts remain in the host map. The model depicts the surviving exteriors and visible courts."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -46.15692901611328,
+      -17.267026901245117,
+      -35.89115524291992
+    ],
+    "max": [
+      42.6212043762207,
+      16.03460121154785,
+      35.48746109008789
+    ]
+  },
+  "size": [
+    88.77813339233398,
+    33.30162811279297,
+    71.37861633300781
+  ],
+  "mesh": {
+    "triangles": 33000,
+    "vertices": 78234,
+    "materials": 6,
+    "bytes": 3216312,
+    "sha256": "sha256:21c35e6dd404f121ed983321643f36ec969cf145615b030cfa15bfd0dfd4c13b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

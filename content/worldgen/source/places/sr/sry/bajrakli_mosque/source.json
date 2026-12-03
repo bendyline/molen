@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bajrakli_mosque",
+  "kind": "static-structure",
+  "title": "Bajrakli Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bajrakli_mosque",
+        "output": "assets/places/sr/sry/bajrakli_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31ad0beadc957b1f1919839c5a82403e6303083c1740be9b5dcc71f4c6923e31"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bajrakli_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "bajrakli-model",
+        "path": "models/bajrakli-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "id": "christ_church_melaka",
+  "planId": "christ_church_melaka",
+  "title": "Christ Church Melaka",
+  "assetId": "molen.worldgen.structure.christ_church_melaka",
+  "category": "religious",
+  "mapFeatureId": "way/104954182",
+  "wikidataId": "Q5108702",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 102.24945545196533,
+    "latitude": 2.194339147902568
+  },
+  "visualBrief": "Christ Church’s red plaster gable stands above the open three-arched portico in Dutch Square. A raised white cross and 1753 inscription face the plaza. The bell and its finial remain visibly distinct above the terracotta nave roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/w2/w22/christ_church_melaka/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1223/",
+    "https://whc.unesco.org/document/103166",
+    "https://www.malaysia.travel/explore/dutch-square",
+    "https://www.openstreetmap.org/way/104954182"
+  ],
+  "geographicProposal": {
+    "id": "christ-church-melaka",
+    "title": "Christ Church Melaka",
+    "asset": "molen.worldgen.structure.christ_church_melaka",
+    "anchor": [
+      102.24945545196533,
+      2.194339147902568
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 13.614,
+    "bounds": [
+      102.24928467117515,
+      2.1942362337311456,
+      102.24959727948993,
+      2.194439366274413
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q5108702",
+      "names": [
+        "Christ Church Melaka",
+        "Christ Church Melaka",
+        "Gereja Christ",
+        "Christ Church",
+        "Boven Kerk (High Church)",
+        "Christ Church, Malacca"
+      ],
+      "maxDistance": 21
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.877141742035747,
+          -6.740628788276808
+        ],
+        [
+          -12.37543062120676,
+          9.456356989452615
+        ],
+        [
+          13.77659042365849,
+          7.04072415875271
+        ],
+        [
+          12.286003090441227,
+          -9.156261852942407
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Suppress only the archive church extrusion. The arcade sits outside the mask. Retain Stadthuys, gallery, clock tower, fountain and routes."
+    },
+    "source": "https://www.openstreetmap.org/way/104954182",
+    "note": "Place the red church on its mapped outline, including the photo-aligned plaza portico. Keep the church street centreline and adjacent geometry.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:bd72bb45a71719c2c9770c7f510db7618a71d57656855e80ae5b5dffd1078f38"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "carved": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.94
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.97
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "inset": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.86
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 1.47,
+    "module": "content/worldgen/source/places/w2/w22/christ_church_melaka/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "inset": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "inset": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.97
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "inset": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.048
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 13.614,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -2.9707273819651476,
+        7.5,
+        0.4551690038244015
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "red-dutch-square-front-and-bellcote",
+      "position": [
+        -36.18332979509711,
+        8.5,
+        21.41883855252748
+      ],
+      "lookAt": [
+        -10.925778907887864,
+        8.2,
+        1.3104790177460486
+      ],
+      "fov": 55
+    },
+    {
+      "name": "three-open-entrance-arches",
+      "position": [
+        -25.93577728760235,
+        3.15,
+        1.8935301655611478
+      ],
+      "lookAt": [
+        -14.325163250785982,
+        2.83,
+        1.473837792408226
+      ],
+      "fov": 55
+    },
+    {
+      "name": "white-cross-inscription-and-bell",
+      "position": [
+        -26.6831995832537,
+        14,
+        4.674062472865501
+      ],
+      "lookAt": [
+        -12.933857029766564,
+        11.8,
+        1.3151966900650187
+      ],
+      "fov": 49
+    },
+    {
+      "name": "church-street-wall-and-tile-roof",
+      "position": [
+        8.733886661472848,
+        14.7,
+        29.320969011691044
+      ],
+      "lookAt": [
+        0.10117506875154178,
+        6.6,
+        1.0953372108456467
+      ],
+      "fov": 50
+    },
+    {
+      "name": "separate-church-footprint-and-porch",
+      "position": [
+        10.601452354288416,
+        55,
+        6.050554353094645
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The scope covers the Christ Church exterior and front arcade. The Stadthuys, gallery, clock tower, fountain and wider square are separate.",
+    "The entrance porch, signage, wall trim, bell and roof heights are photo-aligned exterior approximations. Interior monuments and furnishings are outside the scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.99437141418457,
+      -1.2899999618530273,
+      -9.411457061767578
+    ],
+    "max": [
+      14.187904357910156,
+      19.34000015258789,
+      9.677888870239258
+    ]
+  },
+  "size": [
+    31.182275772094727,
+    20.630000114440918,
+    19.089345932006836
+  ],
+  "mesh": {
+    "triangles": 4138,
+    "vertices": 8080,
+    "materials": 6,
+    "bytes": 344272,
+    "sha256": "sha256:1fc0a45b5efa6c77de0a52fbc889d6a3399f530849cf87f3c3a768f66cc209c6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "id": "ruins_of_gedi",
+  "planId": "ruins_of_gedi",
+  "title": "Ruins of Gedi",
+  "assetId": "molen.worldgen.structure.ruins_of_gedi",
+  "category": "archaeology",
+  "mapFeatureId": "way/1567118250",
+  "wikidataId": "Q502518",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 40.015504,
+    "latitude": -3.308043
+  },
+  "visualBrief": "Open coral-stone courts and chambers retain the surviving Gedi palace, Great Mosque, Small Mosque and excavated town quarters.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/kz/kzk/ruins_of_gedi/models/gedi-surveyed-palace-mosques-and-town-ruins-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://black-monuments-matter.zamaniproject.org/site-kenya-gede-ruins.html",
+    "https://whc.unesco.org/en/list/1720/",
+    "https://kenyatalii.com/2017/11/20/gedi-ruins-coastal-kenya-historic-attraction/",
+    "https://www.openstreetmap.org/way/1567118250"
+  ],
+  "geographicProposal": {
+    "id": "ruins-of-gedi",
+    "title": "Ruins of Gedi",
+    "asset": "molen.worldgen.structure.ruins_of_gedi",
+    "anchor": [
+      40.015504,
+      -3.308043
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 19.026676,
+    "bounds": [
+      40.016225194958636,
+      -3.310923171894615,
+      40.018813896289785,
+      -3.3090186353267748
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q502518",
+      "names": [
+        "Ruins of Gedi",
+        "Ruins of Gedi",
+        "Gede Ruins",
+        "Historic Town and Archaeological Site of Gedi"
+      ],
+      "maxDistance": 315.75
+    },
+    "source": "https://www.openstreetmap.org/way/1567118250",
+    "note": "The core walls were traced from the north-aligned UTM survey and checked against two mapped ruin outlines and visible clearings. Two detached ruin sites retain their mapped footprints.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:5652c10170fa61e53e3d739a87de65c9e71608e18cfdc117ee3425681027ba88"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.99
+      },
+      "pale": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/kz/kzk/ruins_of_gedi/models/gedi-surveyed-palace-mosques-and-town-ruins-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 26.15,
+    "scale": 1,
+    "focus": {
+      "center": [
+        149.88385191244538,
+        8.123324,
+        163.1187152851396
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "coral-stone-palace-mosques-and-town",
+      "position": [
+        260.8838519124454,
+        120.123324,
+        258.1187152851396
+      ],
+      "lookAt": [
+        149.88385191244538,
+        7.123324,
+        163.1187152851396
+      ],
+      "fov": 59
+    },
+    {
+      "name": "palace-rooms-and-open-courts",
+      "position": [
+        67.924832,
+        16.123324,
+        205.188206
+      ],
+      "lookAt": [
+        101.924832,
+        7.123324,
+        172.188206
+      ],
+      "fov": 61
+    },
+    {
+      "name": "great-mosque-well-and-adjacent-ruins",
+      "position": [
+        224.514708,
+        21.123324,
+        252.391381
+      ],
+      "lookAt": [
+        196.514708,
+        7.123324,
+        222.391381
+      ],
+      "fov": 64
+    }
+  ],
+  "limitations": [
+    "Surviving wall heights and extents are approximate. Buried walls and the standing modern visitor facilities remain outside the modeled ruins."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      81.80464172363281,
+      3.373323917388916,
+      110.3771743774414
+    ],
+    "max": [
+      366.2751159667969,
+      10.951955795288086,
+      319.0522155761719
+    ]
+  },
+  "size": [
+    284.47047424316406,
+    7.57863187789917,
+    208.67504119873047
+  ],
+  "mesh": {
+    "triangles": 16636,
+    "vertices": 33416,
+    "materials": 3,
+    "bytes": 1405096,
+    "sha256": "sha256:ffde3635464d088b9da2bbec760ab0cb81599d6b70c3edbfb4df1f89d42b9918"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

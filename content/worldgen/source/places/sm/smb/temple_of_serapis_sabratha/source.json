@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.temple_of_serapis_sabratha",
+  "kind": "static-structure",
+  "title": "Temple of Serapis, Sabratha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.temple_of_serapis_sabratha",
+        "output": "assets/places/sm/smb/temple_of_serapis_sabratha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8e045cd4e7a825fb42dabfbc8e1603aeff6c3030fa1ac6b3b2c2d2e0db0800c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "temple_of_serapis_sabratha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple-of-serapis-sabratha-masonry",
+        "path": "models/temple-of-serapis-sabratha-masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

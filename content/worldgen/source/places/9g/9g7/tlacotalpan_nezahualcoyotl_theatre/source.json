@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tlacotalpan_nezahualcoyotl_theatre",
+  "kind": "static-structure",
+  "title": "Teatro Netzahualcóyotl",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tlacotalpan_nezahualcoyotl_theatre",
+        "output": "assets/places/9g/9g7/tlacotalpan_nezahualcoyotl_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:186fda2695c2d8db1199efe81b4a1b052d4711c26508e090c131772410cf86ee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tlacotalpan_nezahualcoyotl_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "theatre",
+        "path": "models/theatre.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

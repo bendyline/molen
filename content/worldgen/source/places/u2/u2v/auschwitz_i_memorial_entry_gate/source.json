@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auschwitz_i_memorial_entry_gate",
+  "kind": "static-structure",
+  "title": "Auschwitz I memorial entry gate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auschwitz_i_memorial_entry_gate",
+        "output": "assets/places/u2/u2v/auschwitz_i_memorial_entry_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea765230f108d8354f118143bca30454b05d7b202ea1a0632c0ab37bb0e3d930"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auschwitz_i_memorial_entry_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "source-review.json",
+      "qa.json",
+      "placement-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "preview.png"
+    ]
+  }
+}

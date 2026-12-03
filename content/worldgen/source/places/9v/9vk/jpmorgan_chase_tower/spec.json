@@ -1,0 +1,383 @@
+{
+  "id": "jpmorgan_chase_tower",
+  "planId": "jpmorgan_chase_tower",
+  "title": "JPMorgan Chase Tower",
+  "assetId": "molen.worldgen.structure.jpmorgan_chase_tower",
+  "category": "tower",
+  "mapFeatureId": "way/44130644",
+  "wikidataId": "Q935919",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -95.364,
+    "latitude": 29.7604
+  },
+  "visualBrief": "Houston’s JPMorgan Chase Tower with pale granite punched facades, a broad glazed chamfer and a five-storey glass lobby facing the plaza.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9v/9vk/jpmorgan_chase_tower/models/houston-chase-granite-chamfer-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/jpmorgan-chase-tower/472",
+    "https://commons.wikimedia.org/wiki/File:JPMorgan_Chase_Tower,_Houston,_Texas.jpg",
+    "https://pcf-prod.typeco.de/projects/jpmorgan-chase-tower-formerly-texas-commerce-tower/",
+    "https://www.openstreetmap.org/way/44130644"
+  ],
+  "geographicProposal": {
+    "id": "jpmorgan-chase-tower",
+    "title": "JPMorgan Chase Tower",
+    "asset": "molen.worldgen.structure.jpmorgan_chase_tower",
+    "anchor": [
+      -95.364,
+      29.7604
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 13.737228,
+    "bounds": [
+      -95.36426899591822,
+      29.760087135685172,
+      -95.36368180408334,
+      29.76069836521018
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q935919",
+      "names": [
+        "JPMorgan Chase Tower",
+        "Texas Commerce Tower",
+        "JPMorgan Chase Tower Houston",
+        "600 Travis Street"
+      ],
+      "maxDistance": 319
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.18016,
+          -31.214029
+        ],
+        [
+          27.4257,
+          -7.447276
+        ],
+        [
+          28.749633,
+          -2.805252
+        ],
+        [
+          4.483976,
+          31.581295
+        ],
+        [
+          0.057982,
+          32.82807
+        ],
+        [
+          -17.578347,
+          20.516163
+        ],
+        [
+          -23.995072,
+          -12.97986
+        ],
+        [
+          -11.75111,
+          -30.468186
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -7.18016,
+          -31.214029
+        ],
+        [
+          27.4257,
+          -7.447276
+        ],
+        [
+          28.749633,
+          -2.805252
+        ],
+        [
+          4.483976,
+          31.581295
+        ],
+        [
+          0.057982,
+          32.82807
+        ],
+        [
+          -17.578347,
+          20.516163
+        ],
+        [
+          -23.995072,
+          -12.97986
+        ],
+        [
+          -11.75111,
+          -30.468186
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Keep the tower base inside the mapped outline and retain the plaza paving."
+    },
+    "source": "https://www.openstreetmap.org/way/44130644",
+    "note": "The mapped outline defines the full-height southwest chamfer and all the narrower corner cuts. The roof height and width of the chamfer glazing use the sources’ published measurements.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9c6676dd98859f8062c995e0034b13dad8ac65e3d65730c3cb5ab0d4ed1da301"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.64,
+        "metallic": 0.04
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.39,
+        "metallic": 0.13
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.61,
+        "metallic": 0.29
+      },
+      "slab": {
+        "slot": "roof",
+        "graph": "concrete_panel",
+        "roughness": 0.87
+      }
+    },
+    "errorMeters": 4.07,
+    "module": "content/worldgen/source/places/9v/9vk/jpmorgan_chase_tower/models/houston-chase-granite-chamfer-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.64,
+            "metallic": 0.04
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.39,
+            "metallic": 0.13
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.61,
+            "metallic": 0.29
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.91
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.64,
+            "metallic": 0.04
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.39,
+            "metallic": 0.13
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.61,
+            "metallic": 0.29
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.64,
+            "metallic": 0.04
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.39,
+            "metallic": 0.13
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.61,
+            "metallic": 0.29
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.068
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.026575,
+        151.512518,
+        0.001366
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "granite-facades-and-glazed-chamfer",
+      "position": [
+        -448.0734,
+        158.512518,
+        50.12533
+      ],
+      "lookAt": [
+        0.026575,
+        153.512518,
+        0.001366
+      ],
+      "fov": 58
+    },
+    {
+      "name": "chamfer-ribbons-and-square-window-bays",
+      "position": [
+        -132.740802,
+        146.512518,
+        13.1476
+      ],
+      "lookAt": [
+        -7.23359,
+        154.512518,
+        3.507075
+      ],
+      "fov": 54
+    },
+    {
+      "name": "plaza-lobby-and-granite-portal",
+      "position": [
+        -87.829671,
+        9.512518,
+        14.876848
+      ],
+      "lookAt": [
+        -19.18147,
+        14.512518,
+        5.006462
+      ],
+      "fov": 53
+    },
+    {
+      "name": "roof-and-chamfer-junction",
+      "position": [
+        -126.037322,
+        315.512518,
+        29.882694
+      ],
+      "lookAt": [
+        0.026575,
+        286.512518,
+        0.001366
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The mechanical roof, glazing mullions and lobby fittings are exterior estimates. The plaza artwork and separate Chase Center remain outside this building model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -24.014732360839844,
+      -1.253566026687622,
+      -31.23381233215332
+    ],
+    "max": [
+      28.769241333007812,
+      305.9125061035156,
+      32.847747802734375
+    ]
+  },
+  "size": [
+    52.783973693847656,
+    307.16607213020325,
+    64.0815601348877
+  ],
+  "mesh": {
+    "triangles": 1166,
+    "vertices": 2344,
+    "materials": 4,
+    "bytes": 101312,
+    "sha256": "sha256:1b2993c8ca159e1aeb352bb76557f641c09db4e2619a8de9197632eb94ea5d8a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

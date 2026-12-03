@@ -1,13 +1,7 @@
-# San Francisco Ferry Building — A15 structure asset
+# San Francisco Ferry Building
 
-![Lit Molen preview](preview.png)
+![Molen preview](preview.png)
 
-Original stylized geometry generated from the [100-structure plan](../../../../../../../examples/world-explorer/STRUCTURE-EXPANSION-PLAN.md) by `packages/worldgen/scripts/generate-structure-catalog.mjs`. Visual brief: Long waterfront hall and clock tower.
+A long warm-gray waterfront arcade and continuous raised market-hall roof surround the slender four-faced clock tower with its bracketed lantern. [Reference observations](reference-observations.json)
 
-Provisional dimensions: 65 × 75 × 55 meters (X × Y × Z). These dimensions are artistic working values and require measured terrain/footprint alignment before geographic placement. +Y is up; the model is centered at ground or water datum. The runtime asset ID is `molen.worldgen.structure.a15_san_francisco_ferry_building`.
-
-Source: `spec.json`, `models/source.glb`; the imported runtime GLB and sidecar are under `content/worldgen/assets/places/9q/9q8/a15_san_francisco_ferry_building`. `source.json` pins the source hash. There are no third-party meshes, bitmap textures or texture-generation prompts. The preview is rendered by Molen from `scene.json`.
-
-Rebuild and re-import from the repository root using `node packages/worldgen/scripts/generate-structure-catalog.mjs` and `node packages/worldgen/scripts/import-structure-catalog.mjs`. Verify with `node packages/worldgen/scripts/generate-structure-catalog.mjs --check`, `node scripts/check-source-bundles.mjs`, and `molen asset inspect molen.worldgen.structure.a15_san_francisco_ferry_building --project content/worldgen/project.json --verify`.
-
-Site anchor, exact facade detail, LOD and collision refinement remain to be completed before in-place Earth-viewer release.
+The source generator rebuilds the master GLB. Four authored detail levels share material graphs with other structures. [Site controls](site-controls.json) · [Placement review](placement-report.json) · [Model review](qa.json)

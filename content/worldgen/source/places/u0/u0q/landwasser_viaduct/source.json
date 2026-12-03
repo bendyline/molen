@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.landwasser_viaduct",
+  "kind": "static-structure",
+  "title": "Landwasser Viaduct, Switzerland",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.landwasser_viaduct",
+        "output": "assets/places/u0/u0q/landwasser_viaduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f34613be7f5b5f4faa5ae945f1d4d1f18ee4f5bb894ea7e7e2e9203aa42e1a2d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "landwasser_viaduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "viaduct",
+        "path": "models/viaduct.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "source-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "rock-connection.json",
+      "native-placement-review.json"
+    ]
+  }
+}

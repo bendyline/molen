@@ -1,0 +1,352 @@
+{
+  "id": "san_ignacio_mini_church",
+  "planId": "san_ignacio_mini_church",
+  "title": "Church Ruins of San Ignacio Miní",
+  "assetId": "molen.worldgen.structure.san_ignacio_mini_church",
+  "category": "ruin",
+  "mapFeatureId": "way/159299662",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -55.53187710784129,
+    "latitude": -27.255237910511916
+  },
+  "visualBrief": "The ruined church of San Ignacio Miní retains its carved red sandstone entrance fragments, two long nave walls, lateral portal and the open sacristy arch. The surrounding cemetery, old college and mission plaza remain separate.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6g/6g0/san_ignacio_mini_church/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/275/",
+    "https://whc.unesco.org/en/list/275/maps/",
+    "https://whc.unesco.org/en/documents/116737",
+    "https://www.openstreetmap.org/way/159299662"
+  ],
+  "geographicProposal": {
+    "id": "san-ignacio-mini-church",
+    "title": "Church Ruins of San Ignacio Miní",
+    "asset": "molen.worldgen.structure.san_ignacio_mini_church",
+    "anchor": [
+      -55.53187710784129,
+      -27.255237910511916
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 167.175,
+    "bounds": [
+      -55.53205971012968,
+      -27.255590868396858,
+      -55.53168858987031,
+      -27.254871993309724
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Church Ruins of San Ignacio Miní",
+        "Church Ruins of San Ignacio Miní",
+        "Iglesia",
+        "Ruinas de la Iglesia de San Ignacio Miní",
+        "Iglesia de la Misión Jesuítica de San Ignacio Miní"
+      ],
+      "maxDistance": 38
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.6191652324050665,
+          -36.59183273231611
+        ],
+        [
+          16.655790333636105,
+          -33.33018086152151
+        ],
+        [
+          9.510858445428312,
+          29.331550385802984
+        ],
+        [
+          5.265462629497051,
+          29.331550385802984
+        ],
+        [
+          1.5544523010030389,
+          37.29091539233923
+        ],
+        [
+          -13.57657381426543,
+          35.96620953362435
+        ],
+        [
+          -14.110959301702678,
+          33.03849876578897
+        ],
+        [
+          -16.070372755639255,
+          28.47438830602914
+        ],
+        [
+          -9.044193198904395,
+          -27.02951304242015
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Church way/159299662 and exact Protomaps building feature 35184531388494. Exclude independently mapped adjoining chapel, range and cemetery."
+    },
+    "source": "https://www.openstreetmap.org/way/159299662",
+    "note": "Replace only the procedural polygon for the roofless church. The standing north fragments and east doorway steps extend slightly past that mask where evidenced by aerial imagery. The neighboring mission buildings and visitor surfaces stay separate.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b07fb11639ac63ba774c55ece040532c5f1ed0e4e978e174e60ff215ca28b3d4"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rough": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "cut": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "carved": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 2,
+    "module": "content/worldgen/source/places/6g/6g0/san_ignacio_mini_church/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rough": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.61
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rough": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rough": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.065
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 167.175,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.7989969815662281,
+        4,
+        -5.946562353448255
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-carved-sandstone-fragments",
+      "position": [
+        35.474261804565394,
+        12,
+        -53.75478350269073
+      ],
+      "lookAt": [
+        3.8618187442367695,
+        3,
+        -28.741718041666562
+      ],
+      "fov": 54
+    },
+    {
+      "name": "lateral-portal-and-carved-scrolls",
+      "position": [
+        25.17684163015084,
+        4,
+        0.35587291313515657
+      ],
+      "lookAt": [
+        12.214253999799617,
+        3,
+        -2.293904799327783
+      ],
+      "fov": 50
+    },
+    {
+      "name": "paved-nave-and-open-entrance",
+      "position": [
+        -0.47373407396337586,
+        6,
+        11.035197144916172
+      ],
+      "lookAt": [
+        4.394483398614255,
+        4,
+        -32.7060929439654
+      ],
+      "fov": 56
+    },
+    {
+      "name": "roofless-sacristy-and-open-arch",
+      "position": [
+        -5.23710595782844,
+        6,
+        16.44909484398694
+      ],
+      "lookAt": [
+        -3.731713581195629,
+        2,
+        30.777171958253728
+      ],
+      "fov": 52
+    },
+    {
+      "name": "open-nave-and-mapped-ruins",
+      "position": [
+        -7.66241747740893,
+        88,
+        -3.047516759904389
+      ],
+      "lookAt": [
+        -0.2663323271887427,
+        2,
+        1.9821874511494182
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "Includes the roofless church and its attached sacristy. The independently mapped northwest and southeast ranges, cemetery and plaza remain outside the model.",
+    "Surviving stone profiles and carvings are modeled from photographs at viewer scale. Individual stones and small reliefs are approximated.",
+    "Only the church’s procedural building extrusion is replaced. The map mask excludes the neighboring ruins and the extant reliefs and shallow steps extend slightly beyond its simplified footprint."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15.867598533630371,
+      -2.190000057220459,
+      -37.5897331237793
+    ],
+    "max": [
+      16.450654983520508,
+      8.446499824523926,
+      37.128623962402344
+    ]
+  },
+  "size": [
+    32.31825351715088,
+    10.636499881744385,
+    74.71835708618164
+  ],
+  "mesh": {
+    "triangles": 11760,
+    "vertices": 27310,
+    "materials": 4,
+    "bytes": 1127260,
+    "sha256": "sha256:186fb53e2d9129c906cccc79a3fec204795b799b63317d95106f92bd9429a583"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

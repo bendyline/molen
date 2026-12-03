@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sainte_marie_la_tourette_convent",
+  "kind": "static-structure",
+  "title": "Couvent Sainte-Marie de La Tourette, Éveux",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sainte_marie_la_tourette_convent",
+        "output": "assets/places/u0/u05/sainte_marie_la_tourette_convent/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:abf0d4ff3e0d09c500650ad8153177b55f1a06572dbfe42dc6c8ceedea20f977"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sainte_marie_la_tourette_convent",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "tourette",
+        "path": "models/tourette.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

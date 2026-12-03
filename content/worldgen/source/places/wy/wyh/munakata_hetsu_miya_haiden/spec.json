@@ -1,0 +1,375 @@
+{
+  "id": "munakata_hetsu_miya_haiden",
+  "planId": "munakata_hetsu_miya_haiden",
+  "title": "Hetsu-miya Worship Hall, Munakata",
+  "assetId": "molen.worldgen.structure.munakata_hetsu_miya_haiden",
+  "category": "temple",
+  "mapFeatureId": "relation/10384943",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 130.514240875,
+    "latitude": 33.8312046
+  },
+  "visualBrief": "The 1590 Hetsu-miya worship hall aligns a six-bay timber frame and open gabled entrances beneath a swept kokera roof. A shallow patinated side canopy exposes the masonry toes, brackets and screened bays.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wy/wyh/munakata_hetsu_miya_haiden/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1535/maps/",
+    "https://www.okinoshima-heritage.jp/en/know/hetsumiya.html",
+    "https://kunishitei.bunka.go.jp/heritage/detail/102/3488",
+    "https://www.openstreetmap.org/relation/10384943"
+  ],
+  "geographicProposal": {
+    "id": "munakata-hetsu-miya-haiden",
+    "title": "Hetsu-miya Worship Hall, Munakata",
+    "asset": "molen.worldgen.structure.munakata_hetsu_miya_haiden",
+    "anchor": [
+      130.514240875,
+      33.8312046
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 4.13,
+    "bounds": [
+      130.51413507160404,
+      33.83111603424148,
+      130.51434642839595,
+      33.83129296581783
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Hetsu-miya Worship Hall, Munakata",
+        "Hetsu-miya Haiden",
+        "Hetsu-miya Worship Hall",
+        "拜殿",
+        "宗像神社辺津宮拝殿"
+      ],
+      "maxDistance": 7
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          1.5280837304890156,
+          7.8591528055258095
+        ],
+        [
+          0.7143386881798506,
+          6.957465631421655
+        ],
+        [
+          -7.783748751506209,
+          -2.437897159717977
+        ],
+        [
+          -1.5049659758806229,
+          -7.836895380169153
+        ],
+        [
+          7.168816417455673,
+          1.7588477907702327
+        ],
+        [
+          7.760630993172526,
+          2.4156326418742537
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the independently mapped worship hall relation. The main sanctuary and hall-side corridor retain their own building polygons across the shared map edges."
+    },
+    "source": "https://www.openstreetmap.org/relation/10384943",
+    "note": "Substitutes only Hetsu-miya’s separately mapped timber worship hall. No sanctuary QID is assigned to this asset. Surrounding ground and exact joined building polygons remain separate.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:3a004e51f438b9a49440ed85bc95350e03063be2d56afe92c3b66c3636ea096b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "cedar": {
+        "slot": "roof",
+        "graph": "shingle_cedar",
+        "roughness": 0.96
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.89
+      },
+      "wood": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "paper": {
+        "slot": "window",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.64,
+    "module": "content/worldgen/source/places/wy/wyh/munakata_hetsu_miya_haiden/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "cedar": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.96
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.89
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "paper": {
+            "slot": "window",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "cedar": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.96
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.89
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "paper": {
+            "slot": "window",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.072
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "cedar": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.96
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.89
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "paper": {
+            "slot": "window",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.12,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.83,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "curved-kokera-roof-and-open-haiden",
+      "position": [
+        -27.15422786181051,
+        9.8,
+        -6.90274649895777
+      ],
+      "lookAt": [
+        0,
+        2.83,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "open-northwest-approach-and-brackets",
+      "position": [
+        -11.939612401677392,
+        1.86,
+        -9.501876430353713
+      ],
+      "lookAt": [
+        -2.5440638290786883,
+        2.6,
+        -3.088323045533528
+      ],
+      "fov": 56
+    },
+    {
+      "name": "southwest-canopy-and-six-bay-timber-frame",
+      "position": [
+        -5.930061154341277,
+        3.7,
+        14.534248336455953
+      ],
+      "lookAt": [
+        -0.5768897077514974,
+        2.82,
+        1.6247148257741704
+      ],
+      "fov": 52
+    },
+    {
+      "name": "southeast-gable-facing-sanctuary",
+      "position": [
+        21.05845116321406,
+        6.7,
+        2.9226075012783514
+      ],
+      "lookAt": [
+        2.292180304374664,
+        3.56,
+        2.64497815723247
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Footprint and orientation derive from the exact mapped worship hall. Roof heights, rafter spacing and grades near the entry are interpreted from photographs and pinned DEM.",
+    "The worship hall and its own side canopy are modeled. The neighboring corridor, main sanctuary, surrounding sub-shrines and devotional objects remain independent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.703394412994385,
+      -0.3400000035762787,
+      -7.969438076019287
+    ],
+    "max": [
+      7.703394412994385,
+      6.7095441818237305,
+      7.969438076019287
+    ]
+  },
+  "size": [
+    15.40678882598877,
+    7.049544185400009,
+    15.938876152038574
+  ],
+  "mesh": {
+    "triangles": 6684,
+    "vertices": 15770,
+    "materials": 6,
+    "bytes": 651800,
+    "sha256": "sha256:2887631eb8b47dca3e66b03df768c02a4fc1a1aeb99d203228cb1b273a545827"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

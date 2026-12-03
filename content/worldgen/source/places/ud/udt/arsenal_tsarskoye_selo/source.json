@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arsenal_tsarskoye_selo",
+  "kind": "static-structure",
+  "title": "Arsenal, Tsarskoye Selo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arsenal_tsarskoye_selo",
+        "output": "assets/places/ud/udt/arsenal_tsarskoye_selo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc55f25744792550e568aad32465739d701993c961a04a5a5d098742e47bf281"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arsenal_tsarskoye_selo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "arsenal-tsarskoye-selo-model",
+        "path": "models/arsenal-tsarskoye-selo-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

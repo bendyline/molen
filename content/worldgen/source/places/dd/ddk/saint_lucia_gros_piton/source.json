@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_lucia_gros_piton",
+  "kind": "static-structure",
+  "title": "Gros Piton, Saint Lucia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_lucia_gros_piton",
+        "output": "assets/places/dd/ddk/saint_lucia_gros_piton/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ffc1afd9b45c7770ea889fbc627f9e8be17e3ab3d20e8d2662c5648f0e502be1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_lucia_gros_piton",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "gros-piton",
+        "path": "models/gros-piton.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

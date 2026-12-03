@@ -1,0 +1,438 @@
+{
+  "id": "sultan_ali_mausoleum",
+  "planId": "sultan_ali_mausoleum",
+  "title": "Sultan Ali Mausoleum",
+  "assetId": "molen.worldgen.structure.sultan_ali_mausoleum",
+  "category": "historic-mausoleum",
+  "mapFeatureId": "way/327393086",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 59.146079825973345,
+    "latitude": 42.32600711220887
+  },
+  "visualBrief": "The standing Sultan Ali Mausoleum faces Kubra across a common courtyard. Its bare brick pishtaq rises in front of a wide dome, a second lower dome, and the steeply recessed pointed wall panels.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tr/trd/sultan_ali_mausoleum/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1199/maps/",
+    "https://whc.unesco.org/uploads/nominations/1199.pdf",
+    "https://www.orientalarchitecture.com/sid/1312/turkmenistan/konye-urgench/sultan-ali-mausoleum",
+    "https://www.openstreetmap.org/way/327393086"
+  ],
+  "geographicProposal": {
+    "id": "sultan-ali-mausoleum",
+    "title": "Sultan Ali Mausoleum",
+    "asset": "molen.worldgen.structure.sultan_ali_mausoleum",
+    "anchor": [
+      59.146079825973345,
+      42.32600711220887
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 74.05001413159147,
+    "bounds": [
+      59.14592149905963,
+      42.32586623493411,
+      59.146238100940366,
+      42.32614796530618
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Sultan Ali Mausoleum",
+        "Sultan Ali Mausoleum, Kunya-Urgench",
+        "Soltan Alynyň mawzoleýi",
+        "Sultan-Ali-Mausoleum"
+      ],
+      "maxDistance": 9
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          4.442134811856311,
+          13.682511134134797
+        ],
+        [
+          11.026242149251537,
+          -9.238164743092328
+        ],
+        [
+          -4.438179960060752,
+          -13.67981969114473
+        ],
+        [
+          -11.030517431724212,
+          9.229738787175005
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Native way 327393086 and archived building/POI 35184699481918 identify just Sultan Ali. Kubra, Dash Mosque Museum and other tombs remain distinct."
+    },
+    "source": "https://www.openstreetmap.org/way/327393086",
+    "note": "Replaces only the two neighboring tile fragments of the mapped Sultan Ali masonry footprint. The shared courtyard, other tombs and public paths remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:8392f2f82f6cb56cec1c65d3d6f96e4095662eb8b364d5444dec39a2c80512d3"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "brick_stack",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "brick_longformat",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "grille": {
+        "slot": "window",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "beam": {
+        "slot": "trim",
+        "localRef": "color:#6a5140",
+        "name": "Retained timber peg",
+        "roughness": 0.99
+      },
+      "passage": {
+        "slot": "door",
+        "localRef": "color:#51443a",
+        "name": "Recessed tomb doorway",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 1.1,
+    "module": "content/worldgen/source/places/tr/trd/sultan_ali_mausoleum/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "grille": {
+            "slot": "window",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "beam": {
+            "slot": "trim",
+            "localRef": "color:#6a5140",
+            "name": "Retained timber peg",
+            "roughness": 0.99
+          },
+          "passage": {
+            "slot": "door",
+            "localRef": "color:#51443a",
+            "name": "Recessed tomb doorway",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "grille": {
+            "slot": "window",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "beam": {
+            "slot": "trim",
+            "localRef": "color:#6a5140",
+            "name": "Retained timber peg",
+            "roughness": 0.99
+          },
+          "passage": {
+            "slot": "door",
+            "localRef": "color:#51443a",
+            "name": "Recessed tomb doorway",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.163
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "grille": {
+            "slot": "window",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "beam": {
+            "slot": "trim",
+            "localRef": "color:#6a5140",
+            "name": "Retained timber peg",
+            "roughness": 0.99
+          },
+          "passage": {
+            "slot": "door",
+            "localRef": "color:#51443a",
+            "name": "Recessed tomb doorway",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.052
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 74.05001413159147,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        7,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "courtyard-portal-and-two-dome-bays",
+      "position": [
+        22.863012594555236,
+        16,
+        39.87834819925731
+      ],
+      "lookAt": [
+        0,
+        7.5,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "south-court-plain-pishtaq",
+      "position": [
+        -9.679563683975545,
+        4.9,
+        33.634893293837905
+      ],
+      "lookAt": [
+        -2.682621935273222,
+        7.5,
+        9.32167042714936
+      ],
+      "fov": 51
+    },
+    {
+      "name": "east-blind-niches-and-cupola",
+      "position": [
+        29.514346526428554,
+        9,
+        9.53432478563085
+      ],
+      "lookAt": [
+        0.22124716991944104,
+        7.8,
+        -0.7687975610020092
+      ],
+      "fov": 51
+    },
+    {
+      "name": "recessed-brick-portal-and-timbers",
+      "position": [
+        -16.884862107055746,
+        10.6,
+        23.23663985230466
+      ],
+      "lookAt": [
+        -2.5166865578336415,
+        9,
+        8.745072256397854
+      ],
+      "fov": 56
+    },
+    {
+      "name": "north-screen-and-rear-bay",
+      "position": [
+        -15.873393807678442,
+        16,
+        -31.623335830148527
+      ],
+      "lookAt": [
+        1.3827948119965063,
+        7.1,
+        -4.804984756262558
+      ],
+      "fov": 55
+    },
+    {
+      "name": "courtyard-threshold-and-reveal",
+      "position": [
+        -1.5558713789213714,
+        3.25,
+        23.485724690804272
+      ],
+      "lookAt": [
+        -2.599654246553432,
+        4.1,
+        9.03337134177361
+      ],
+      "fov": 65
+    }
+  ],
+  "limitations": [
+    "The standing brick envelope covers the tall plain pishtaq, two cupolas, the faceted drum and chamber walls. Nearby graves, Kubra, Piryarvali, Dash Mosque and courtyard routes remain outside the authored shell.",
+    "The archival record gives a 9.5 m principal cupola diameter. Wall facets, portal lean, vault heights, drum grille mesh and brick peg counts are reconstructed from the exterior photographs and are approximate.",
+    "The south wall is tied to the exact native outline. Short visible entrance steps and the portal lean extend locally beyond that mapped edge. The retained rear screen follows the photographed sloping break. Interior rooms are outside this exterior model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.756019592285156,
+      -1.100000023841858,
+      -12.743057250976562
+    ],
+    "max": [
+      8.46563720703125,
+      15.619999885559082,
+      13.257715225219727
+    ]
+  },
+  "size": [
+    17.221656799316406,
+    16.71999990940094,
+    26.00077247619629
+  ],
+  "mesh": {
+    "triangles": 9488,
+    "vertices": 19768,
+    "materials": 7,
+    "bytes": 829632,
+    "sha256": "sha256:d451c94a3591f8c1d8adc8d9f3ccb791071a292fe7f840767a36314ca225deec"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

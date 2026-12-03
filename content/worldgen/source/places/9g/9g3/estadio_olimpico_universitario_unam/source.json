@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.estadio_olimpico_universitario_unam",
+  "kind": "static-structure",
+  "title": "Estadio Olímpico Universitario",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.estadio_olimpico_universitario_unam",
+        "output": "assets/places/9g/9g3/estadio_olimpico_universitario_unam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5955b671f6abbeb8751c7a404f41373cc7cc0dc0da60200e8c05931b88ff2551"
+      }
+    ],
+    "generators": [
+      {
+        "id": "estadio_olimpico_universitario_unam",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "olympic",
+        "path": "models/olympic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

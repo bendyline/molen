@@ -1,0 +1,414 @@
+{
+  "id": "levoca_kupecka_bastion",
+  "planId": "levoca_kupecka_bastion",
+  "title": "Kupecká Bastion, Levoča",
+  "assetId": "molen.worldgen.structure.levoca_kupecka_bastion",
+  "category": "fortification",
+  "collectionId": "levoca_spis_castle_and_the_associated_cultural_monuments",
+  "mapFeatureId": "way/139447908",
+  "wikidataId": "Q56326280",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.59308461,
+    "latitude": 49.02613434
+  },
+  "visualBrief": "The projecting roadside bastion has a buff masonry shell, dark slate roof, irregular small openings and a low arched door.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2w/levoca_kupecka_bastion/models/levoca-kupecka-bastion-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.hrady-zriceniny.cz/SK_levoca.htm",
+    "https://www.crazysexyfuntraveler.com/3-reasons-to-visit-levoca-slovakia/",
+    "https://www.openstreetmap.org/way/139447908"
+  ],
+  "geographicProposal": {
+    "id": "levoca-kupecka-bastion",
+    "title": "Kupecká Bastion, Levoča",
+    "asset": "molen.worldgen.structure.levoca_kupecka_bastion",
+    "anchor": [
+      20.59308461,
+      49.02613434
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 570.00834,
+    "bounds": [
+      20.592931000423928,
+      49.02605583451885,
+      20.59326039957458,
+      49.026240865315195
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q56326280",
+      "names": [
+        "Kupecká Bastion, Levoča",
+        "Kupecká bašta",
+        "Merchant’s Tower",
+        "Reštaurácia Kupecká Bašta"
+      ],
+      "maxDistance": 65
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          3.575968,
+          -7.687729
+        ],
+        [
+          4.035829,
+          -8.021688
+        ],
+        [
+          8.970212,
+          -6.696985
+        ],
+        [
+          10.831554,
+          -0.440825
+        ],
+        [
+          6.605212,
+          3.243849
+        ],
+        [
+          2.167187,
+          1.941412
+        ],
+        [
+          0.210952,
+          6.739278
+        ],
+        [
+          -1.789079,
+          6.115889
+        ],
+        [
+          -2.679603,
+          5.937778
+        ],
+        [
+          -5.43877,
+          5.069487
+        ],
+        [
+          -4.482551,
+          2.943287
+        ],
+        [
+          -9.212551,
+          1.496134
+        ],
+        [
+          -8.270931,
+          -0.774784
+        ],
+        [
+          -4.519048,
+          -9.858463
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/139447908",
+    "note": "The Wikidata-tagged PMTiles footprint sets the projecting street geometry. The nearest mapped road and photographed outer stone wall establish the east-facing elevation.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:4ea998b5a04686918165ee96f9681cb003252913a71abdb4e38e6139b1c58c61"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.76
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.94
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.48,
+    "module": "content/worldgen/source/places/u2/u2w/levoca_kupecka_bastion/models/levoca-kupecka-bastion-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.76
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.165
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.76
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.058
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.76
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.021
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        2.435319,
+        5.4,
+        -0.831932
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "roadside-stone-projection",
+      "position": [
+        42.318226,
+        8,
+        -12.929606
+      ],
+      "lookAt": [
+        2.435319,
+        5.4,
+        -0.831932
+      ],
+      "fov": 53
+    },
+    {
+      "name": "small-arches-and-slate-eaves",
+      "position": [
+        22.031517,
+        4.5,
+        5.372019
+      ],
+      "lookAt": [
+        7.781273,
+        4.7,
+        0.028747
+      ],
+      "fov": 60
+    },
+    {
+      "name": "irregular-plan-and-gray-hip",
+      "position": [
+        -19.704889,
+        18,
+        14.458955
+      ],
+      "lookAt": [
+        2.435319,
+        6,
+        -0.831932
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "Roof slopes, wall heights and window placement follow the exterior photographs at medium-fi scale.",
+    "Exterior. The rear terrace and neighboring wall towers are separate from this building. Modern restaurant details are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.488932609558105,
+      -1.7995009422302246,
+      -10.112994194030762
+    ],
+    "max": [
+      11.111322402954102,
+      11.079916000366211,
+      7.01914119720459
+    ]
+  },
+  "size": [
+    20.600255012512207,
+    12.879416942596436,
+    17.13213539123535
+  ],
+  "mesh": {
+    "triangles": 1549,
+    "vertices": 3041,
+    "materials": 7,
+    "bytes": 132268,
+    "sha256": "sha256:d68aefc8471e82f2b228db753e7f372e1643c3176c14c9c4355b320c546be8dd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

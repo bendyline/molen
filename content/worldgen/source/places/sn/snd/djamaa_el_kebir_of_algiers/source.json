@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.djamaa_el_kebir_of_algiers",
+  "kind": "static-structure",
+  "title": "Djamaa El Kebir of Algiers",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.djamaa_el_kebir_of_algiers",
+        "output": "assets/places/sn/snd/djamaa_el_kebir_of_algiers/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:edba5092841d19f37c6bfe6b3f3c1f633376b1071b7724695061cf10208f08db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "djamaa_el_kebir_of_algiers",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "djamaa-el-kebir-arcaded-mosque-model",
+        "path": "models/djamaa-el-kebir-arcaded-mosque-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

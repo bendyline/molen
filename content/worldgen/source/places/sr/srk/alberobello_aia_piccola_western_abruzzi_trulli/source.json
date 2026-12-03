@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alberobello_aia_piccola_western_abruzzi_trulli",
+  "kind": "static-structure",
+  "title": "Aia Piccola trulli on western Via Duca degli Abruzzi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alberobello_aia_piccola_western_abruzzi_trulli",
+        "output": "assets/places/sr/srk/alberobello_aia_piccola_western_abruzzi_trulli/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:51ed3b13dda5965718c190e7db8bc4d7e5def5aa4b5c8d3bbdab38d3949d5274"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alberobello_aia_piccola_western_abruzzi_trulli",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/verdi-controls.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

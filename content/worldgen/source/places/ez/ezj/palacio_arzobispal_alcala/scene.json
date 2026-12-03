@@ -1,0 +1,81 @@
+{
+  "format": "molen/scene@3",
+  "name": "Palacio Arzobispal de Alcalá de Henares",
+  "seed": "palacio_arzobispal_alcala",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      14.101325551005777,
+      12,
+      52.059126171158034
+    ],
+    "lookAt": [
+      5.42829838057733,
+      9,
+      -4.851141792549619
+    ],
+    "fov": 49
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.palacio_arzobispal_alcala",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#e7ecf2",
+            "ground": "#a3a197",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              120,
+              220,
+              245
+            ],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.al_thumama_stadium",
+  "kind": "static-structure",
+  "title": "Al Thumama Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.al_thumama_stadium",
+        "output": "assets/places/th/thk/al_thumama_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c1e0d61f486ab7c42f54ec788270d0ea0d119eea11439a6d9d8d3de283b48fc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "al_thumama_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "al-thumama-model",
+        "path": "models/al-thumama-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

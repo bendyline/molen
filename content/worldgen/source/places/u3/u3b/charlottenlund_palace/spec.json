@@ -1,0 +1,356 @@
+{
+  "id": "charlottenlund_palace",
+  "planId": "charlottenlund_palace",
+  "title": "Charlottenlund Palace",
+  "assetId": "molen.worldgen.structure.charlottenlund_palace",
+  "category": "palace",
+  "mapFeatureId": "way/25556993",
+  "wikidataId": "Q1066641",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.580609,
+    "latitude": 55.750396
+  },
+  "visualBrief": "The white Charlottenlund Palace with a pale ochre base, dark mansard roof, dormers and a tall central lantern.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u3b/charlottenlund_palace/models/charlottenlund-palace-mansard-and-cupola-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.fof.dk/aftenskolen/fof-koebenhavn-og-nordsjaelland/charlottenlund-slot-historiens-vingesus",
+    "https://www.openstreetmap.org/way/25556993"
+  ],
+  "geographicProposal": {
+    "id": "charlottenlund-palace",
+    "title": "Charlottenlund Palace",
+    "asset": "molen.worldgen.structure.charlottenlund_palace",
+    "anchor": [
+      12.580609,
+      55.750396
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 20.620871,
+    "bounds": [
+      12.580209176882802,
+      55.75008153884792,
+      12.580937323122354,
+      55.750566464423116
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1066641",
+      "names": [
+        "Charlottenlund Palace",
+        "Charlottenlund Slot"
+      ],
+      "maxDistance": 66
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -23.049127,
+          22.297237
+        ],
+        [
+          -5.732523,
+          33.006104
+        ],
+        [
+          18.569615,
+          -6.267292
+        ],
+        [
+          13.707934,
+          -9.272923
+        ],
+        [
+          14.672752,
+          -10.8314
+        ],
+        [
+          7.085774,
+          -15.529097
+        ],
+        [
+          6.120956,
+          -13.970619
+        ],
+        [
+          1.25301,
+          -16.976256
+        ],
+        [
+          -3.477104,
+          -9.328583
+        ],
+        [
+          2.123853,
+          -5.866541
+        ],
+        [
+          -12.655405,
+          18.022588
+        ],
+        [
+          -18.262627,
+          14.560565
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/25556993",
+    "note": "The palace follows the mapped footprint, with the dominant cupola centered over the garden face.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:3c593fdd132a4085f4a2f55f6573bb459ddfb44cd9e8023ee68a9fc1afcb5b66"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_travertine",
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.86
+      },
+      "window": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.64
+      }
+    },
+    "errorMeters": 1.48,
+    "module": "content/worldgen/source/places/u3/u3b/charlottenlund_palace/models/charlottenlund-palace-mansard-and-cupola-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 0.042
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 20.518663,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.652325,
+        10.897792,
+        7.919428
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden-facade-and-slate-cupola",
+      "position": [
+        51.126464,
+        14.897792,
+        18.694206
+      ],
+      "lookAt": [
+        -2.239756,
+        12.897792,
+        8.014948
+      ],
+      "fov": 54
+    },
+    {
+      "name": "center-cupola-and-roof-dormers",
+      "position": [
+        12.502867,
+        26.897792,
+        33.601176
+      ],
+      "lookAt": [
+        -2.765955,
+        18.897792,
+        8.86531
+      ],
+      "fov": 57
+    },
+    {
+      "name": "rear-range-and-mansard-profile",
+      "position": [
+        -16.704966,
+        24.897792,
+        -50.326784
+      ],
+      "lookAt": [
+        -2.239756,
+        9.897792,
+        8.014948
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "The roof profiles and dormer spacing are photo-fitted. Interior rooms are outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.368497848510742,
+      -0.6122080087661743,
+      -17.33942985534668
+    ],
+    "max": [
+      18.874526977539062,
+      28.227792739868164,
+      33.39266586303711
+    ]
+  },
+  "size": [
+    42.243024826049805,
+    28.84000074863434,
+    50.73209571838379
+  ],
+  "mesh": {
+    "triangles": 4942,
+    "vertices": 9916,
+    "materials": 5,
+    "bytes": 419700,
+    "sha256": "sha256:d2e418c16b1bcda96eaf2ebd6e7b91da6f6a9637f9b3b4c32d8e25c30830dea5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

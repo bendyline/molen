@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alta_hjemmeluft_east_boardwalk",
+  "kind": "static-structure",
+  "title": "Hjemmeluft eastern visitor boardwalk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "road-grades.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alta_hjemmeluft_east_boardwalk",
+        "output": "assets/places/us/us2/alta_hjemmeluft_east_boardwalk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:741006d6de63ff4ea80d1f9b68e1b0f680393870eed162f6d081035248bdb1bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alta_hjemmeluft_east_boardwalk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "source-review.json",
+      "qa.json",
+      "placement-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "preview.png"
+    ]
+  }
+}

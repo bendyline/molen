@@ -285,6 +285,48 @@ describe('screen-space terrain pyramid', () => {
     }
   });
 
+  it('lets a coarse layer sample the finest source tile outside the view', async () => {
+    const d = descriptor({ coverage: [0, 0, 13, 13] });
+    const load = vi.fn(async (address: TerrainPyramidTileAddress) =>
+      address.z === 2 ? undefined : flatTile(d, address),
+    );
+    const createTile: TerrainPyramidTileLayer['createTile'] = async ({ sampleSourceHeight }) => {
+      samples = await Promise.all([
+        sampleSourceHeight?.(9, 5),
+        sampleSourceHeight?.(5, 9),
+        sampleSourceHeight?.(15, 5),
+      ]);
+      return new THREE.Group();
+    };
+    let samples: (number | undefined)[] | undefined;
+    const stream = createTerrainPyramidStream(
+      d,
+      { load },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 10000,
+        maxLevel: 0,
+        viewDistance: 100,
+        maxSelectedTiles: 4,
+        maxResidentTiles: 8,
+        maxConcurrentLoads: 4,
+        layers: [{ id: 'landmark', category: 'human-feature', createTile }],
+      },
+    );
+    try {
+      await stream.whenIdle();
+      expect(samples).toEqual([50, undefined, undefined]);
+      expect(load.mock.calls.map(([address]) => terrainPyramidTileKey(address))).toEqual([
+        '0/0/0',
+        '2/2/1',
+        '2/1/2',
+      ]);
+      expect(stream.residentTiles()).toEqual([{ level: 0, x: 0, z: 0 }]);
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it.each([3, 5, 9])('samples displayed triangles at surface resolution %i', async (resolution) => {
     const d = descriptor({ maxLevel: 0, tileResolution: 9, origin: [1000, 2000], rootSize: 100 });
     const samples = Float32Array.from(

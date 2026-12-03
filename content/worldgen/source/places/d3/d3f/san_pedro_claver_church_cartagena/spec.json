@@ -1,0 +1,392 @@
+{
+  "id": "san_pedro_claver_church_cartagena",
+  "planId": "san_pedro_claver_church_cartagena",
+  "title": "Church of San Pedro Claver, Cartagena",
+  "assetId": "molen.worldgen.structure.san_pedro_claver_church_cartagena",
+  "category": "caribbean-jesuit-church",
+  "mapFeatureId": "way/955128421",
+  "wikidataId": "Q9007271",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.55121093988419,
+    "latitude": 10.421769653153248
+  },
+  "visualBrief": "The standing Jesuit church faces its plaza with carved reef stone, open twin belfries and a curving clock gable. The long nave rises to a yellow ribbed dome with oculus dormers and a narrow lantern.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d3/d3f/san_pedro_claver_church_cartagena/models/claver-church.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/285/",
+    "https://build.protomaps.com/20261128.pmtiles",
+    "https://commons.wikimedia.org/wiki/File:Main_facade_Iglesia_San_Pedro_Claver_CTG_11_2019_2719.jpg",
+    "https://commons.wikimedia.org/wiki/File:Domo_Iglesia_San_Pedro_Claver_CTG_11_2019_2640.jpg",
+    "https://commons.wikimedia.org/wiki/File:131_Cathedral_San_Pedro_Claver_Dome_Cartagena.JPG",
+    "https://www.openstreetmap.org/way/955128421"
+  ],
+  "geographicProposal": {
+    "id": "san-pedro-claver-church-cartagena",
+    "title": "Church of San Pedro Claver, Cartagena",
+    "asset": "molen.worldgen.structure.san_pedro_claver_church_cartagena",
+    "anchor": [
+      -75.55121093988419,
+      10.421769653153248
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 10.61,
+    "bounds": [
+      -75.55149206403854,
+      10.421627702950406,
+      -75.55093518014786,
+      10.421924793135453
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q9007271",
+      "names": [
+        "Church of San Pedro Claver, Cartagena",
+        "Iglesia de San Pedro Claver",
+        "Santuario de San Pedro Claver",
+        "San Pedro Claver Church"
+      ],
+      "maxDistance": 21
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -28.778324825689197,
+          -13.8018496602308
+        ],
+        [
+          27.310042946599424,
+          -15.270131541183218
+        ],
+        [
+          27.603699320927262,
+          -8.516034896951169
+        ],
+        [
+          28.19101207330823,
+          -8.516034896951169
+        ],
+        [
+          27.897355697117746,
+          12.627224158961326
+        ],
+        [
+          -28.191012075170875,
+          13.801849662093446
+        ]
+      ],
+      "minimumCoverage": 0.993,
+      "basis": "Replace the named church and its six wholly contained map parts, including the dome and both belfries. Preserve the independent convent, plaza, streets and nearby buildings."
+    },
+    "source": "https://www.openstreetmap.org/way/955128421",
+    "note": "Fit the two belfries and central portal to the east plaza edge, with the sanctuary dome to the west. Preserve surrounding buildings and routes.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:050cd56bc3c5865b6897822c537c52e05c1e360a49ad46d1ce25e88a960e6742"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "stucco": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "roofing": {
+        "slot": "roof",
+        "graph": "clay_fired",
+        "roughness": 0.92
+      },
+      "door": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.89
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.83
+      }
+    },
+    "errorMeters": 0.44,
+    "module": "content/worldgen/source/places/d3/d3f/san_pedro_claver_church_cartagena/models/claver-church.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "roofing": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.92
+          },
+          "door": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "roofing": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.92
+          },
+          "door": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 0.055
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "roofing": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.92
+          },
+          "door": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 0.021
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.12,
+    "focus": {
+      "center": [
+        0,
+        15,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "plaza-towers-and-stone-front",
+      "position": [
+        60.51029222688609,
+        10,
+        23.738250454000394
+      ],
+      "lookAt": [
+        11.99736935847529,
+        14,
+        -0.2512538085646255
+      ],
+      "fov": 54
+    },
+    {
+      "name": "plaza-door-and-rose-window",
+      "position": [
+        40.05823221053487,
+        5.6,
+        2.361785800377992
+      ],
+      "lookAt": [
+        27.99804939991842,
+        7.2,
+        -0.3863027306762046
+      ],
+      "fov": 49
+    },
+    {
+      "name": "sanctuary-dome-and-nave",
+      "position": [
+        -1.1097043211604292,
+        39,
+        -52.98838133326586
+      ],
+      "lookAt": [
+        -10.997588578602349,
+        19,
+        0.23031599118424
+      ],
+      "fov": 52
+    },
+    {
+      "name": "twin-belfries-and-clock",
+      "position": [
+        43.71816268846438,
+        22,
+        -13.91841410308519
+      ],
+      "lookAt": [
+        19.93280214531766,
+        21,
+        -3.4180986872265313
+      ],
+      "fov": 50
+    },
+    {
+      "name": "lantern-and-oculus-dormers",
+      "position": [
+        1.559867394757787,
+        28.7,
+        -21.03727201209253
+      ],
+      "lookAt": [
+        -9.408408239495836,
+        27.8,
+        -0.3030749065608471
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "Heights, stone profiles and the sculptural relief are photo-derived approximations. The independently mapped convent and plaza are retained.",
+    "Threshold fitting uses the ordinary viewer terrain, not a surveyed absolute entrance level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29.008272171020508,
+      -3.190000057220459,
+      -15.688435554504395
+    ],
+    "max": [
+      28.487728118896484,
+      34.137298583984375,
+      14.03179931640625
+    ]
+  },
+  "size": [
+    57.49600028991699,
+    37.327298641204834,
+    29.720234870910645
+  ],
+  "mesh": {
+    "triangles": 9645,
+    "vertices": 18233,
+    "materials": 6,
+    "bytes": 776016,
+    "sha256": "sha256:5ccaff11b0e240b7fe676d2137b9fc33fe7f9a21117e684b94f1680240582ba5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

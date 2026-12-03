@@ -1,0 +1,390 @@
+{
+  "id": "valongo_wharf_archaeological_site",
+  "planId": "valongo_wharf_archaeological_site",
+  "title": "Valongo Wharf Archaeological Site",
+  "assetId": "molen.worldgen.structure.valongo_wharf_archaeological_site",
+  "category": "archaeology",
+  "mapFeatureId": "way/193033303",
+  "wikidataId": "Q20048515",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -43.187333,
+    "latitude": -22.896794
+  },
+  "visualBrief": "The visible Valongo Wharf excavation preserves low paving, different stone courses and the buried slipway below the present-day plaza in Rio de Janeiro.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/75/75c/valongo_wharf_archaeological_site/models/valongo-wharf-exposed-slipway-and-paving-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.atribunarj.com.br/materia/cais-do-valongo-tem-obras-de-revitalizacao-finalizadas",
+    "https://whc.unesco.org/en/list/1548/",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://www.openstreetmap.org/way/193033303"
+  ],
+  "geographicProposal": {
+    "id": "valongo-wharf-archaeological-site",
+    "title": "Valongo Wharf Archaeological Site",
+    "asset": "molen.worldgen.structure.valongo_wharf_archaeological_site",
+    "anchor": [
+      -43.187333,
+      -22.896794
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 8.479126,
+    "bounds": [
+      -43.18769140300626,
+      -22.897217768475123,
+      -43.18708719700204,
+      -22.896539332966547
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q20048515",
+      "names": [
+        "Valongo Wharf Archaeological Site",
+        "Cais do Valongo",
+        "Valongo Wharf",
+        "Sítio Arqueológico Cais do Valongo"
+      ],
+      "maxDistance": 92.25
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          3.773778,
+          -23.978199
+        ],
+        [
+          0.625545,
+          -18.979961
+        ],
+        [
+          -14.664409,
+          5.276545
+        ],
+        [
+          -34.753624,
+          41.856187
+        ],
+        [
+          -28.713528,
+          45.173517
+        ],
+        [
+          -8.624313,
+          8.593867
+        ],
+        [
+          -0.02051,
+          12.378732
+        ],
+        [
+          3.281546,
+          4.096558
+        ],
+        [
+          11.782801,
+          7.480672
+        ],
+        [
+          23.206683,
+          -23.722165
+        ],
+        [
+          19.44316,
+          -25.069129
+        ],
+        [
+          15.864224,
+          -26.3493
+        ],
+        [
+          9.270368,
+          -21.90766
+        ]
+      ],
+      "minHeight": -5.25,
+      "preservePaving": true,
+      "basis": "Expose the sunken wharf remains inside the surveyed open cut. The plaza paving and light-rail corridor remain host context."
+    },
+    "source": "https://www.openstreetmap.org/way/193033303",
+    "note": "The surveyed exposed wharf footprint in Praça Jornal do Comércio fixes the location and stepped edge. Its cutout is confined to the excavation outline.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f3a8a1a01e838c097e5fe85af5bce30508a6503967aac9850c5eeb095135b656"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "ashlar": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "cobble": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.95
+      },
+      "setts": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.93
+      },
+      "railing": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.86
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/75/75c/valongo_wharf_archaeological_site/models/valongo-wharf-exposed-slipway-and-paving-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "cobble": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.95
+          },
+          "setts": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "railing": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "cobble": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.95
+          },
+          "setts": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "railing": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "cobble": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.95
+          },
+          "setts": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "railing": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 8.743076,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.03628623076923121,
+        -0.28605,
+        -1.1654104615384626
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "valongo-wharf-exposed-paving",
+      "position": [
+        -55,
+        41.26395,
+        24
+      ],
+      "lookAt": [
+        2,
+        -0.33604999999999996,
+        -2
+      ],
+      "fov": 61
+    },
+    {
+      "name": "slipway-terraces-and-edge-rail",
+      "position": [
+        -24,
+        6.26395,
+        6
+      ],
+      "lookAt": [
+        2,
+        -0.53605,
+        -4
+      ],
+      "fov": 65
+    },
+    {
+      "name": "layered-stone-courses-and-plaza",
+      "position": [
+        30,
+        25.26395,
+        -30
+      ],
+      "lookAt": [
+        0,
+        -0.43604999999999994,
+        0
+      ],
+      "fov": 63
+    }
+  ],
+  "limitations": [
+    "Stone sizes and exposed paving elevations are fitted to photographs and the surrounding terrain. Buried remains and nearby museum structures are outside this exterior scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -36.867862701416016,
+      -5.5,
+      -26.415586471557617
+    ],
+    "max": [
+      23.260051727294922,
+      4.505929946899414,
+      45.232421875
+    ]
+  },
+  "size": [
+    60.12791442871094,
+    10.005929946899414,
+    71.64800834655762
+  ],
+  "mesh": {
+    "triangles": 3279,
+    "vertices": 6605,
+    "materials": 6,
+    "bytes": 280992,
+    "sha256": "sha256:e171185c89fd8c8c584893ec1d0718e4f25e64b3d8349d6bf264e24ff442dd93"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

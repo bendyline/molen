@@ -1,0 +1,186 @@
+{
+  "id": "padre_tembleque_tepeyahualco_arcade",
+  "planId": "padre_tembleque_tepeyahualco_arcade",
+  "title": "Padre Tembleque Aqueduct — Tepeyahualco",
+  "assetId": "molen.worldgen.structure.padre_tembleque_tepeyahualco_arcade",
+  "category": "bridge",
+  "collectionId": "aqueduct_of_padre_tembleque",
+  "mapFeatureId": "way/963107174",
+  "wikidataId": "Q2840764",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": { "longitude": -98.6622222, "latitude": 19.8363889 },
+  "visualBrief": "Sixty-eight connected masonry arches carry the narrow open water channel across the Papalote ravine. The highest arch and the neighboring railway clearance anchor the silhouette against the long rising approaches.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9g/9g9/padre_tembleque_tepeyahualco_arcade/models/tepeyahualco-arcade-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1463/",
+    "https://lugares.inah.gob.mx/en/node/6142",
+    "https://commons.wikimedia.org/wiki/File:Acueducto_del_padre_tembleque.jpg",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/way/963107174"
+  ],
+  "geographicProposal": {
+    "id": "padre-tembleque-tepeyahualco-arcade",
+    "title": "Padre Tembleque Aqueduct — Tepeyahualco",
+    "asset": "molen.worldgen.structure.padre_tembleque_tepeyahualco_arcade",
+    "anchor": [-98.6622222, 19.8363889],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2418.248069,
+    "bounds": [-98.66288046647368, 19.831790617620356, -98.66187623023477, 19.839919791985707],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2840764",
+      "names": [
+        "Padre Tembleque Aqueduct — Tepeyahualco",
+        "Arquería Mayor de Tepeyahualco",
+        "Acueducto del Padre Tembleque"
+      ],
+      "maxDistance": 530
+    },
+    "buildingCutout": {
+      "outline": [
+        [31.644691, -391.002903],
+        [33.749451, -390.780259],
+        [15.246416, -221.326797],
+        [-31.445734, 206.229286],
+        [-64.598312, 509.802523],
+        [-66.200443, 509.624417],
+        [-33.173521, 205.628168],
+        [13.288257, -222.028119]
+      ],
+      "outlines": [
+        [
+          [31.599845, -390.877374],
+          [33.846772, -390.877374],
+          [21.488672, -279.37361],
+          [19.522611, -279.37361]
+        ],
+        [
+          [25.420795, -315.324446],
+          [-64.73716, 509.859578],
+          [-66.14149, 509.578712],
+          [23.454733, -315.324446]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the mapped Tepeyahualco arcade without changing crossed routes."
+    },
+    "source": "https://www.openstreetmap.org/way/963107174",
+    "note": "The mapped outline sets the Tepeyahualco arcade’s centerline and length. The native Terrarium samples set pier contact. The authored arches preserve the original road, railway and watercourse layers at the mapped crossings.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d206693f275a458889cd57e9383a6309b1e30e09c5d266ad0b90ddaad8f55dc4"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.97 },
+      "ashlar": { "slot": "trim", "graph": "stone_ashlar", "roughness": 0.94 },
+      "channel": { "slot": "roof", "graph": "earth_adobe", "roughness": 0.97 }
+    },
+    "errorMeters": 1.32,
+    "module": "content/worldgen/source/places/9g/9g9/padre_tembleque_tepeyahualco_arcade/models/tepeyahualco-arcade-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.97 },
+          "ashlar": { "slot": "trim", "graph": "stone_ashlar", "roughness": 0.94 },
+          "channel": { "slot": "roof", "graph": "earth_adobe", "roughness": 0.97 }
+        },
+        "errorMeters": 0.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.97 },
+          "ashlar": { "slot": "trim", "graph": "stone_ashlar", "roughness": 0.94 },
+          "channel": { "slot": "roof", "graph": "earth_adobe", "roughness": 0.97 }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.97 },
+          "ashlar": { "slot": "trim", "graph": "stone_ashlar", "roughness": 0.94 },
+          "channel": { "slot": "roof", "graph": "earth_adobe", "roughness": 0.97 }
+        },
+        "errorMeters": 0.056
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": { "center": [-25.017235, 8, 138.974379] },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "the-entire-tepeyahualco-arcade",
+      "position": [806.382721, 478, 171.189479],
+      "lookAt": [-16.138111000000002, 19, 57.45653900000002],
+      "fov": 57
+    },
+    {
+      "name": "tall-arches-over-the-papalote-ravine",
+      "position": [101.442197, 36, 197.00888300000008],
+      "lookAt": [-24.692389, 6, 135.99201900000003],
+      "fov": 56
+    },
+    {
+      "name": "rail-passage-through-an-open-arch",
+      "position": [-39.739359, -7.491515, 117.38567499999999],
+      "lookAt": [-22.969726, 0.258485, 120.174814],
+      "fov": 55
+    },
+    {
+      "name": "masonry-piers-and-voussoirs",
+      "position": [11.587804999999996, 10, 163.07977700000006],
+      "lookAt": [-28.590541, 3, 171.78033900000003],
+      "fov": 57
+    },
+    {
+      "name": "open-water-channel-on-the-crown",
+      "position": [-34.810989, 33, 155.008163],
+      "lookAt": [-23.393005000000002, 21.92, 124.06257900000003],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Pier spacing is reconstructed from the mapped axis, terrain and visible arcades. This model represents the Tepeyahualco bridge, one above-ground part of the larger aqueduct system."
+  ],
+  "importOptions": { "optimize": false },
+  "actualBounds": {
+    "min": [-66.85047149658203, -19.727148056030273, -391.0496826171875],
+    "max": [34.14848709106445, 22.244693756103516, 509.8716125488281]
+  },
+  "size": [100.99895858764648, 41.97184181213379, 900.9212951660156],
+  "mesh": {
+    "triangles": 11218,
+    "vertices": 22436,
+    "materials": 3,
+    "bytes": 944808,
+    "sha256": "sha256:4c0b03f6d4f60ea2485a4f7945359eff49476350129eeebf7f41284eddd92522"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    { "ref": "matgraph:molen.worldgen.material.earth_adobe", "slot": "roof", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.stone_ashlar", "slot": "trim", "uv": "repeats" }
+  ]
+}

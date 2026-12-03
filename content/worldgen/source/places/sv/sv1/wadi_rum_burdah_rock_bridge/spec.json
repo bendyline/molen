@@ -1,0 +1,346 @@
+{
+  "id": "wadi_rum_burdah_rock_bridge",
+  "planId": "wadi_rum_burdah_rock_bridge",
+  "title": "Burdah Rock Bridge, Wadi Rum",
+  "assetId": "molen.worldgen.structure.wadi_rum_burdah_rock_bridge",
+  "category": "sandstone-natural-arch",
+  "mapFeatureId": "node/1192675426",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.5000636,
+    "latitude": 29.4735065
+  },
+  "visualBrief": "Burdah’s sandstone bridge spans an open cleft in Jabal Burdah with eroded, layered shoulders joined to the native ridge.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sv/sv1/wadi_rum_burdah_rock_bridge/models/burdah-arch.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1377/",
+    "https://whc.unesco.org/document/167435",
+    "https://www.openstreetmap.org/node/1192675426",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/108595/156922",
+    "https://commons.wikimedia.org/wiki/File:Burdah_Rock_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jo-wadirum-burdah-rock-bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Burda_rock_bridge_Wadi_Rum_Jordan_20130202.jpg",
+    "https://www.openstreetmap.org/node/1192675426"
+  ],
+  "geographicProposal": {
+    "id": "wadi-rum-burdah-rock-bridge",
+    "title": "Burdah Rock Bridge, Wadi Rum",
+    "asset": "molen.worldgen.structure.wadi_rum_burdah_rock_bridge",
+    "anchor": [
+      35.5000636,
+      29.4735065
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1331.749462086376,
+    "bounds": [
+      35.499619902570196,
+      29.473219040526843,
+      35.50038347489125,
+      29.473811925690228
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Burdah Rock Bridge, Wadi Rum",
+        "Burdah Rock Bridge",
+        "Burdah Arch",
+        "Burdah Rock Arch"
+      ],
+      "maxDistance": 18
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          7.068697095747987,
+          -17.785486256174273
+        ],
+        [
+          0.7656563588312846,
+          -14.276686252074787
+        ],
+        [
+          -5.440689889514195,
+          -10.742387701351038
+        ],
+        [
+          -11.260258183574782,
+          -7.1060949641302384
+        ],
+        [
+          -15.664507148538075,
+          -4.130764553130517
+        ],
+        [
+          -18.48654629689076,
+          0.2959831294424191
+        ],
+        [
+          -21.22514020148679,
+          5.7789206109124995
+        ],
+        [
+          -21.15959393751736,
+          12.001315944486192
+        ],
+        [
+          -18.5051452367814,
+          16.838040259057074
+        ],
+        [
+          -7.385279051090791,
+          19.770373120847253
+        ],
+        [
+          -1.3372237804167124,
+          17.228518002459992
+        ],
+        [
+          3.093523674175714,
+          12.191805086914506
+        ],
+        [
+          4.623436471631461,
+          6.390135772641144
+        ],
+        [
+          5.463238604274083,
+          1.4406678842708283
+        ],
+        [
+          8.2720285078122,
+          -1.9553885460292242
+        ],
+        [
+          11.480845610449776,
+          -6.28014204210511
+        ],
+        [
+          15.559913110228358,
+          -10.375408618562634
+        ],
+        [
+          16.83484044144148,
+          -15.210133047123769
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "The height raster cannot resolve the narrow cleft. Cut only the arch saddle, keep the original boundary heights, and leave the named trail and neighboring rock outside."
+    },
+    "source": "https://www.openstreetmap.org/node/1192675426",
+    "note": "The bridge replaces a short smooth saddle with its sandstone cleft and connected shoulders. It retains the mapped trail terminus and the surrounding massif.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:fe19fa20bc6f0e7345a51626cfbbed44b4adb343fe66630c2b838a08558749dd"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98
+      },
+      "varnish": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98
+      },
+      "rim": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 1.76,
+    "module": "content/worldgen/source/places/sv/sv1/wadi_rum_burdah_rock_bridge/models/burdah-arch.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "varnish": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "rim": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.83
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "varnish": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "rim": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "varnish": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "rim": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.105
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -23,
+    "scale": 0.91,
+    "cameraYaw": 2.02,
+    "focus": {
+      "center": [
+        -6,
+        -3,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "arch-above-the-southern-cleft",
+      "position": [
+        -13,
+        15,
+        44
+      ],
+      "lookAt": [
+        -5,
+        -3,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "sandstone-intrados-from-the-cleft",
+      "position": [
+        -9,
+        -10,
+        11.9
+      ],
+      "lookAt": [
+        -6,
+        -2,
+        0
+      ],
+      "fov": 65
+    },
+    {
+      "name": "ridge-crest-and-mapped-approach",
+      "position": [
+        -13,
+        21,
+        -34
+      ],
+      "lookAt": [
+        -3,
+        -2,
+        -1
+      ],
+      "fov": 52
+    },
+    {
+      "name": "eroded-shoulders-and-rock-span",
+      "position": [
+        27,
+        15,
+        29
+      ],
+      "lookAt": [
+        -6,
+        -5,
+        2
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The span, cleft depth and axis between the shoulders are photographic interpretations. The anchor matches the named map point. The adjoining terrain uses the host raster."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -30.485445022583008,
+      -18.236873626708984,
+      -17.785486221313477
+    ],
+    "max": [
+      20.307628631591797,
+      8.883635520935059,
+      19.77037239074707
+    ]
+  },
+  "size": [
+    50.793073654174805,
+    27.120509147644043,
+    37.55585861206055
+  ],
+  "mesh": {
+    "triangles": 7076,
+    "vertices": 21228,
+    "materials": 3,
+    "bytes": 851508,
+    "sha256": "sha256:5b96cd65a16e88388197299475e2ac54da7cfcea759c3abb4830dd81a531d829"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

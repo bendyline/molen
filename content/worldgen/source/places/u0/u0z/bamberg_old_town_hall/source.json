@@ -1,0 +1,68 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bamberg_old_town_hall",
+  "kind": "static-structure",
+  "title": "Bamberg Old Town Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bamberg_old_town_hall",
+        "output": "assets/places/u0/u0z/bamberg_old_town_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:704bd216e2f67418d115bb9df8ee0e5ec40366368a4a34021914628472ed3ae8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bamberg_old_town_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      },
+      {
+        "id": "gate-tower",
+        "path": "models/gate-tower.mjs"
+      },
+      {
+        "id": "town-hall",
+        "path": "models/town-hall.mjs"
+      },
+      {
+        "id": "facade-painting",
+        "path": "models/facade-painting.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

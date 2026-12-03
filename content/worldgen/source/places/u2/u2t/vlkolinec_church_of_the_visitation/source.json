@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vlkolinec_church_of_the_visitation",
+  "kind": "static-structure",
+  "title": "Vlkolínec Church of the Visitation",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vlkolinec_church_of_the_visitation",
+        "output": "assets/places/u2/u2t/vlkolinec_church_of_the_visitation/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11d46c0e2ad41c625d768f0754b50e160af3be09f92b07afe6f3e9e1aa89a787"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vlkolinec_church_of_the_visitation",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "visitation-church",
+        "path": "models/visitation-church.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "preview.png",
+      "site-preview.png",
+      "placement-report.json",
+      "QA-REVIEW.md",
+      "qa.json"
+    ]
+  }
+}

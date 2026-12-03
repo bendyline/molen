@@ -1,0 +1,423 @@
+{
+  "id": "saint_louis_cathedral_senegal",
+  "planId": "saint_louis_cathedral_senegal",
+  "title": "Saint-Louis Cathedral, Senegal",
+  "assetId": "molen.worldgen.structure.saint_louis_cathedral_senegal",
+  "category": "religious",
+  "mapFeatureId": "way/195136947",
+  "wikidataId": "Q2942386",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -16.504471600055695,
+    "latitude": 16.024757583336978
+  },
+  "visualBrief": "Saint-Louis Cathedral faces its island street with twin square bell towers, a shaded neoclassical portico and broad stone steps. Recessed timber doors and arched glazing contrast with the restored cream walls and flat nave roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ed/edu/saint_louis_cathedral_senegal/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/956/",
+    "https://whc.unesco.org/document/1076",
+    "https://ga2d.com/projet/cathedrale-de-saint-louis/",
+    "https://www.openstreetmap.org/way/195136947"
+  ],
+  "geographicProposal": {
+    "id": "saint-louis-cathedral-senegal",
+    "title": "Saint-Louis Cathedral, Senegal",
+    "asset": "molen.worldgen.structure.saint_louis_cathedral_senegal",
+    "anchor": [
+      -16.504471600055695,
+      16.024757583336978
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 8.954,
+    "bounds": [
+      -16.504692492655487,
+      16.024523034399785,
+      -16.504346707344514,
+      16.024909629181508
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2942386",
+      "names": [
+        "Saint-Louis Cathedral, Senegal",
+        "Cathédrale Saint-Louis",
+        "Cathédrale de Saint-Louis du Sénégal",
+        "St. Louis Cathedral"
+      ],
+      "maxDistance": 21
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.413885077694431,
+          -13.182086542714387
+        ],
+        [
+          -12.143801010679454,
+          10.66254973784089
+        ],
+        [
+          -19.61197481211275,
+          8.558612272143364
+        ],
+        [
+          -21.634159408975393,
+          15.738715501269326
+        ],
+        [
+          -13.930599040351808,
+          17.909443926764652
+        ],
+        [
+          8.035247399006039,
+          24.109933698084205
+        ],
+        [
+          10.442610013997182,
+          15.571736383019015
+        ],
+        [
+          5.018019587965682,
+          14.035528432810679
+        ],
+        [
+          11.362757502356544,
+          -8.439873926108703
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Use the exact OSM cathedral way to replace its same-ID schematic footprint across the two archived vector clips."
+    },
+    "source": "https://www.openstreetmap.org/way/195136947",
+    "note": "The cathedral, attached rear ranges and front steps occupy their existing parcel. Place d’Armes and the streets and adjacent buildings remain native features.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:049c2129a739b7eefbcd3bd32de5318f5a5f9dbb39d3e98b83bd013e4be83016"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "paintedTrim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9
+      },
+      "steps": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96
+      },
+      "terrace": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.56
+      },
+      "timber": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.83
+      }
+    },
+    "errorMeters": 0.51,
+    "module": "content/worldgen/source/places/ed/edu/saint_louis_cathedral_senegal/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "paintedTrim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "paintedTrim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 0.07
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "paintedTrim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.56
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 0.027
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 8.954,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.7364778351524017,
+        6.8,
+        1.8701872629042344
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-facade-and-twin-square-towers",
+      "position": [
+        31.772432191675385,
+        6.3,
+        -28.94913733819006
+      ],
+      "lookAt": [
+        1.3579950055590997,
+        6.5,
+        -5.539480983348218
+      ],
+      "fov": 42
+    },
+    {
+      "name": "portico-columns-steps-and-paneled-door",
+      "position": [
+        6.323193794307297,
+        2.3,
+        -22.737352973458318
+      ],
+      "lookAt": [
+        2.895874600415749,
+        3.65,
+        -10.612441297772484
+      ],
+      "fov": 55
+    },
+    {
+      "name": "tower-cornices-and-arch-reveals",
+      "position": [
+        19.652895703109444,
+        12.2,
+        -15.85193018161203
+      ],
+      "lookAt": [
+        6.049376493979781,
+        10.54,
+        -7.798560382152908
+      ],
+      "fov": 47
+    },
+    {
+      "name": "flat-nave-and-arched-side-windows",
+      "position": [
+        -31.614080573767183,
+        9.5,
+        2.2868995332888
+      ],
+      "lookAt": [
+        -0.504243647492532,
+        5.72,
+        1.416240920169809
+      ],
+      "fov": 44
+    },
+    {
+      "name": "rooftop-terraces-and-rear-chapel-ranges",
+      "position": [
+        29.620691248790614,
+        28,
+        31.23483071738695
+      ],
+      "lookAt": [
+        -0.8055063469126738,
+        6.2,
+        1.7467568591774296
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "Exterior only. Twin bell towers, north portico, nave and immediate rear extensions. The Governor’s Palace, public square and adjacent sites remain separate.",
+    "The tall roof is visibly perspective-shifted in the public aerial. Placement uses the surveyed ground footprint, road clearances and photographed north-front stairs.",
+    "Architectural heights and details are estimated from post-restoration views. Interiors stay outside the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -21.51746368408203,
+      -0.5,
+      -14.925708770751953
+    ],
+    "max": [
+      11.831053733825684,
+      13.90999984741211,
+      23.989553451538086
+    ]
+  },
+  "size": [
+    33.348517417907715,
+    14.40999984741211,
+    38.91526222229004
+  ],
+  "mesh": {
+    "triangles": 5819,
+    "vertices": 11591,
+    "materials": 7,
+    "bytes": 491320,
+    "sha256": "sha256:5a044093b4bf7313253c171caa0cd226763bf1aee38e44f50207ed73f8fa2f1c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

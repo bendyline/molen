@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ubeda_sacra_capilla_del_salvador",
+  "kind": "static-structure",
+  "title": "Sacra Capilla del Salvador, Úbeda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ubeda_sacra_capilla_del_salvador",
+        "output": "assets/places/ey/eyv/ubeda_sacra_capilla_del_salvador/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7dd450b8140ae129e5dbb495ad6ad60aaf7b1c536604eacc3f0c3c5603d5c924"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ubeda_sacra_capilla_del_salvador",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

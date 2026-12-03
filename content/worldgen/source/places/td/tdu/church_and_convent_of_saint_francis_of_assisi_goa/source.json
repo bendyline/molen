@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_and_convent_of_saint_francis_of_assisi_goa",
+  "kind": "static-structure",
+  "title": "Church and Convent of Saint Francis of Assisi, Old Goa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_and_convent_of_saint_francis_of_assisi_goa",
+        "output": "assets/places/td/tdu/church_and_convent_of_saint_francis_of_assisi_goa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e75a66d7d53eef316aee3d1b10004cfe113053c35d644adc9e27b23605fcaa6a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_and_convent_of_saint_francis_of_assisi_goa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "old-goa-model",
+        "path": "models/old-goa-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "id": "boboli_amphitheatre_basin",
+  "planId": "boboli_amphitheatre_basin",
+  "title": "Boboli Amphitheatre Granite Basin",
+  "assetId": "molen.worldgen.structure.boboli_amphitheatre_basin",
+  "category": "landmark",
+  "mapFeatureId": 35184747309757,
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.250938773155212,
+    "latitude": 43.76411494674721
+  },
+  "visualBrief": "The ancient granite basin next to the Boboli Obelisk. Its single rounded, flared vessel has a recessed floor, fluted lip, stone ring handles, a Gorgon relief and a low supporting base.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srb/boboli_amphitheatre_basin/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.uffizi.it/en/artworks/boboli-amphitheatre",
+    "https://www.openstreetmap.org/way/375220925"
+  ],
+  "geographicProposal": {
+    "id": "boboli-amphitheatre-basin",
+    "title": "Boboli Amphitheatre Granite Basin",
+    "asset": "molen.worldgen.structure.boboli_amphitheatre_basin",
+    "anchor": [
+      11.250938773155212,
+      43.76411494674721
+    ],
+    "heading": -2.4889331506149484,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 78.1958438444139,
+    "bounds": [
+      11.25087098040127,
+      43.76406986178035,
+      11.251006565909154,
+      43.76416003171408
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Boboli Amphitheatre Granite Basin",
+        "Vasca in granito grigio",
+        "Vasca in granito",
+        "Granite Basin in the Boboli Amphitheatre"
+      ],
+      "maxDistance": 4.1
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -2.2163592278358815,
+          1.83423223566525
+        ],
+        [
+          -3.0325747382279307,
+          1.4817277656467573
+        ],
+        [
+          -3.838916072187841,
+          0.05109797110589476
+        ],
+        [
+          -3.3958169378546557,
+          -1.2387027423564791
+        ],
+        [
+          -2.5293670108719795,
+          -1.6620535348629235
+        ],
+        [
+          2.2163592284570255,
+          -1.8342322364778298
+        ],
+        [
+          3.5465201894899683,
+          -1.088863047656072
+        ],
+        [
+          3.748321408916717,
+          0.42248723795369747
+        ],
+        [
+          3.2648620306981826,
+          1.4100178942941175
+        ],
+        [
+          2.398412105889509,
+          1.8333686839565326
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact rounded Protomaps basin polygon 35184747309757 confirmed by OSM way 375220925. This wholly replaces the single generic building shell while retaining the independently mapped obelisk, other buildings and paths."
+    },
+    "source": "https://www.openstreetmap.org/way/375220925",
+    "note": "The named artwork and exact long sides set the real location and heading. The shallow relief faces toward Palazzo Pitti. Only the existing generic mapped basin building shell is replaced.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:25dc2e2aa272e5194aeaa7dac4fa57ce2635d783ee49aa494799b6b34ac518ea"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "granite": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.91,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.27,
+    "module": "content/worldgen/source/places/sr/srb/boboli_amphitheatre_basin/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.105
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.038
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.015
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.59,
+    "focus": {
+      "center": [
+        0,
+        0.86,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "granite-rim-and-open-trough",
+      "position": [
+        6.3,
+        4.1,
+        7.5
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "gorgon-mask-on-palace-face",
+      "position": [
+        0.5,
+        1.32,
+        3.6
+      ],
+      "lookAt": [
+        0,
+        0.78,
+        1.58
+      ],
+      "fov": 35
+    },
+    {
+      "name": "carved-handles-and-rounded-end",
+      "position": [
+        4.8,
+        2.1,
+        -5
+      ],
+      "lookAt": [
+        1.8,
+        1.22,
+        -1.55
+      ],
+      "fov": 39
+    },
+    {
+      "name": "stone-plinth-and-garden-axis",
+      "position": [
+        9.5,
+        3.1,
+        5.2
+      ],
+      "lookAt": [
+        0,
+        1.7,
+        -1.6
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The outline and heading use the mapped vessel. Footing follows the stock Terrarium grade. Rim height, inner profile and the low stone support under the hedge are visual approximations.",
+    "Daylight images show cool speckled gray-green stone. Shallow facial carving, handles, localized staining and mineral flecks are approximated using shared surfaces. The chamber is shown empty because the archive has no water entry at the vessel and the inspected ground-level views cannot establish a persistent water level.",
+    "The surrounding hedge is outside this sculpture, and its shape and height are independent of the granite. The obelisk, amphitheatre, palace, paths, stock water and gardens retain their own scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.8434369564056396,
+      -0.12999999523162842,
+      -1.8194162845611572
+    ],
+    "max": [
+      3.8422842025756836,
+      1.7599999904632568,
+      1.8807412385940552
+    ]
+  },
+  "size": [
+    7.685721158981323,
+    1.8899999856948853,
+    3.7001575231552124
+  ],
+  "mesh": {
+    "triangles": 3824,
+    "vertices": 11372,
+    "materials": 2,
+    "bytes": 457300,
+    "sha256": "sha256:d8edfbba98d0755b60cc33b2d23fd3e0c8431e615d9a53bbb3d40d47abce179e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

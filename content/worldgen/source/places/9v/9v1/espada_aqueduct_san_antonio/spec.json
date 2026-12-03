@@ -1,0 +1,349 @@
+{
+  "id": "espada_aqueduct_san_antonio",
+  "planId": "espada_aqueduct_san_antonio",
+  "title": "Espada Aqueduct",
+  "assetId": "molen.worldgen.structure.espada_aqueduct_san_antonio",
+  "category": "historic-aqueduct",
+  "mapFeatureId": "way/80198672",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -98.46129828956921,
+    "latitude": 29.332541914566825
+  },
+  "visualBrief": "The surviving Espada Acequia masonry aqueduct at its independently mapped Piedras Creek crossing, with twin semicircular arch openings, faceted central cutwater, western abutment and curving, open stone water channel.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9v/9v1/espada_aqueduct_san_antonio/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1466/maps/",
+    "https://www.nps.gov/places/espada-aqueduct.htm",
+    "https://whc.unesco.org/uploads/nominations/1466.pdf#page=45",
+    "https://www.loc.gov/resource/hhh.tx0014.sheet/",
+    "https://www.openstreetmap.org/way/80198672",
+    "https://www.openstreetmap.org/way/293131568",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+  ],
+  "geographicProposal": {
+    "id": "espada-aqueduct-san-antonio",
+    "title": "Espada Aqueduct",
+    "asset": "molen.worldgen.structure.espada_aqueduct_san_antonio",
+    "anchor": [
+      -98.46129828956921,
+      29.332541914566825
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 157.25,
+    "bounds": [
+      -98.46161772126838,
+      29.332392494609216,
+      -98.46103037911185,
+      29.33258010031542
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Espada Aqueduct",
+        "Espada Acequia Aqueduct",
+        "Espada Acequia",
+        "Piedras Creek Aqueduct"
+      ],
+      "maxDistance": 30
+    },
+    "source": "https://www.openstreetmap.org/way/80198672",
+    "note": "Models the open stone aqueduct and its immediately connected bank masonry only. Both map watercourses, other roads and features remain in the host scene. The water carried inside the upper channel has separate model geometry.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b66522097c7982d18a137687ab9c53042c514eb861d66f8a8a0cfe22c8c9b4c4"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "voussoir": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "crest": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "gate": {
+        "slot": "door",
+        "graph": "metal_painted",
+        "roughness": 0.8
+      },
+      "water": {
+        "slot": "window",
+        "name": "Upper acequia water",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.29
+      }
+    },
+    "errorMeters": 0.25,
+    "module": "content/worldgen/source/places/9v/9v1/espada_aqueduct_san_antonio/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "voussoir": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "crest": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "gate": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "water": {
+            "slot": "window",
+            "name": "Upper acequia water",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "voussoir": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "crest": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "gate": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "water": {
+            "slot": "window",
+            "name": "Upper acequia water",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29
+          }
+        },
+        "errorMeters": 0.038
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "voussoir": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "crest": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "gate": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "water": {
+            "slot": "window",
+            "name": "Upper acequia water",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29
+          }
+        },
+        "errorMeters": 0.013
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 157.25,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.25,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "creek-face-two-arch-span",
+      "position": [
+        0,
+        2,
+        -19
+      ],
+      "lookAt": [
+        0,
+        2.14,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "west-entry-open-lined-channel",
+      "position": [
+        -18,
+        10,
+        14
+      ],
+      "lookAt": [
+        -8,
+        3.3,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "diamond-cutwater-and-springing",
+      "position": [
+        0.5,
+        2.6,
+        -10
+      ],
+      "lookAt": [
+        0.2,
+        1.6,
+        -0.4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "straight-core-and-curved-bank-joins",
+      "position": [
+        -14,
+        35,
+        -26
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "south-face-and-exposed-arch-soffits",
+      "position": [
+        4.8,
+        2.65,
+        16
+      ],
+      "lookAt": [
+        0,
+        1.85,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "low-curved-acequia-parapet-and-gate",
+      "position": [
+        -13.6,
+        6.85,
+        3
+      ],
+      "lookAt": [
+        -10,
+        3.6,
+        0.8
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The full elevated way extends beyond the extant masonry. The visible center and joined channel section occupy a 53 m segment; the rest of the native acequia stays independent.",
+    "Standard Terrarium resolves the larger creek bank profile. It smooths the narrow thalweg and open upper ditch beyond the two nearby junctions, so local arch clearance and channel depth are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29,
+      -0.6399999856948853,
+      -3.109999895095825
+    ],
+    "max": [
+      24,
+      4.263999938964844,
+      13.553435325622559
+    ]
+  },
+  "size": [
+    53,
+    4.903999924659729,
+    16.663435220718384
+  ],
+  "mesh": {
+    "triangles": 6408,
+    "vertices": 19224,
+    "materials": 5,
+    "bytes": 772236,
+    "sha256": "sha256:1777e01a2a69f4bb9b7fcc85108847bde106c88b6d54749683844121d55137be"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

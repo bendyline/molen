@@ -1,0 +1,326 @@
+{
+  "id": "kitaguchi_sengen_zuishin_gate",
+  "planId": "kitaguchi_sengen_zuishin_gate",
+  "title": "Kitaguchi Sengen Zuishin Gate",
+  "assetId": "molen.worldgen.structure.kitaguchi_sengen_zuishin_gate",
+  "category": "gate",
+  "mapFeatureId": "way/268502872",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 138.79277120922296,
+    "latitude": 35.471118259847785
+  },
+  "visualBrief": "The shrine gate’s silver-gray tiled roof, red timber posts, screened side bays, stone steps and open passage to the worship court.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn6/kitaguchi_sengen_zuishin_gate/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1418/maps/",
+    "https://www.sengenjinja.jp/news/news2017102001.html",
+    "https://commons.wikimedia.org/wiki/File:Kitaguchi_Hongu_Fuji_Sengen_jinja_20190826b2.jpg",
+    "https://www.openstreetmap.org/way/268502872",
+    "https://www.openstreetmap.org/way/268502872"
+  ],
+  "geographicProposal": {
+    "id": "kitaguchi-sengen-zuishin-gate",
+    "title": "Kitaguchi Sengen Zuishin Gate",
+    "asset": "molen.worldgen.structure.kitaguchi_sengen_zuishin_gate",
+    "anchor": [
+      138.79277120922296,
+      35.471118259847785
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 878.4215618103954,
+    "bounds": [
+      138.79265633943248,
+      35.47102613430135,
+      138.7928860605675,
+      35.47121036576714
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Kitaguchi Sengen Zuishin Gate",
+        "Kitaguchi Sengen Zuijinmon",
+        "Kitaguchi Sengen Zuishin-mon",
+        "Zuishin Gate",
+        "隨神門",
+        "随神門"
+      ],
+      "maxDistance": 10
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.7143006846308708,
+          -8.253247797489166
+        ],
+        [
+          3.353565314784646,
+          -4.379326782654971
+        ],
+        [
+          8.412365362048149,
+          -0.5054074469953775
+        ],
+        [
+          1.7126283794641495,
+          8.255432687699795
+        ],
+        [
+          -3.3461716640740633,
+          4.381517140194774
+        ],
+        [
+          -8.414037661626935,
+          0.5075999200344086
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Retire only the mapped gate roof. Keep adjoining halls, historic trees and the independently mapped passage and approaches."
+    },
+    "surfacePassageIds": [
+      35185461712060
+    ],
+    "source": "https://www.openstreetmap.org/way/268502872",
+    "note": "The northeast-facing gate follows the original roof outline. The archived covered footway uses the gate’s open passage while the model is present. Adjoining roofs, court and trees remain separate.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:837934bdceeba231ee385fce2d91c2bcef3b276fae3aaa1c3b5591366cf293d2"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wood": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.91
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.96
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.84
+      }
+    },
+    "errorMeters": 1.05,
+    "module": "content/worldgen/source/places/xn/xn6/kitaguchi_sengen_zuishin_gate/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.91
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.91
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.91
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 0.052
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 878.4215618103954,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.1,
+        0
+      ]
+    },
+    "cameraYaw": 0.22,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-stairs-and-open-bay",
+      "position": [
+        9.868949240164568,
+        7.7,
+        -11.58809047665124
+      ],
+      "lookAt": [
+        0.607465279994736,
+        4,
+        -0.7943462303057257
+      ],
+      "fov": 60
+    },
+    {
+      "name": "weathered-timber-and-grilles",
+      "position": [
+        3.285199137845791,
+        5.8,
+        -15.489914997336083
+      ],
+      "lookAt": [
+        1.214930559989472,
+        3.9,
+        -1.5886924606114514
+      ],
+      "fov": 54
+    },
+    {
+      "name": "gate-and-inner-court",
+      "position": [
+        -16.644262535700513,
+        9.6,
+        6.78443252178665
+      ],
+      "lookAt": [
+        -0.2429861119978944,
+        3.2,
+        0.31773849212229033
+      ],
+      "fov": 58
+    },
+    {
+      "name": "tile-ridge-and-passage-axis",
+      "position": [
+        18.27977742537373,
+        21.8,
+        -10.56928272300429
+      ],
+      "lookAt": [
+        0,
+        3.2,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "Daylight photographs inform the front exterior. The side-bay details, reliefs and rear descent are simplified exterior interpretations.",
+    "The rear steps follow the existing Terrarium grade. Individual masonry blocks and nearby lanterns remain separate from the gate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.420324325561523,
+      -0.6299999952316284,
+      -8.576716423034668
+    ],
+    "max": [
+      8.420324325561523,
+      8.414999961853027,
+      8.276287078857422
+    ]
+  },
+  "size": [
+    16.840648651123047,
+    9.044999957084656,
+    16.85300350189209
+  ],
+  "mesh": {
+    "triangles": 3888,
+    "vertices": 7890,
+    "materials": 4,
+    "bytes": 333516,
+    "sha256": "sha256:584bcb8a6e2e6260499c3e6168d21913a219c9569f632fd78491c3ed504ed8a5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.urquhart_castle",
+  "kind": "static-structure",
+  "title": "Urquhart Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.urquhart_castle",
+        "output": "assets/places/gf/gfh/urquhart_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9edeca3569d006289a11b47eccd242348cf02888e0a4b6e828aa66063d78e27c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "urquhart_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "urquhart-castle-grant-tower-and-ruined-baileys-model",
+        "path": "models/urquhart-castle-grant-tower-and-ruined-baileys-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

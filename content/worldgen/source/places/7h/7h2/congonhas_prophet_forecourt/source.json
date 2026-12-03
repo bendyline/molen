@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.congonhas_prophet_forecourt",
+  "kind": "static-structure",
+  "title": "Forecourt of the Twelve Prophets, Congonhas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.congonhas_prophet_forecourt",
+        "output": "assets/places/7h/7h2/congonhas_prophet_forecourt/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:32b61f10c740a5e329b447d7af34514c87b8cb42a582c820c4875a4adc37ee79"
+      }
+    ],
+    "generators": [
+      {
+        "id": "congonhas_prophet_forecourt",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "forecourt",
+        "path": "models/forecourt.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/forecourt-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-preview.webp",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

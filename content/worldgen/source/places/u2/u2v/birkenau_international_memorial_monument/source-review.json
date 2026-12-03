@@ -1,0 +1,96 @@
+{
+  "status": "reviewed-medium-fi-exterior",
+  "model": "birkenau_international_memorial_monument",
+  "sourceHash": "sha256:df6765cfe5b4def66e0ff77939977ef6aca5e2738dddff756967354e85878fbf",
+  "runtimeHash": "sha256:20491fac055232c6fc94dcc09e548316d32fba49c416e2ede2b44c0ab9863eb3",
+  "levels": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:f2f2b0409bc5909b218d0fd332580bbd12939abb1c410ae97d85d554a93176e6",
+      "bytes": 70484,
+      "gzipBytes": 14931,
+      "triangles": 908,
+      "cpuBytes": 65604,
+      "gpuBytes": 65604,
+      "errorMeters": 0.3,
+      "drawCalls": 4
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:7bd5173badff77d73d402329f77d6771c2e02f510e1a0b9a2e9e1a84e39a51c8",
+      "bytes": 253684,
+      "gzipBytes": 54684,
+      "triangles": 3396,
+      "cpuBytes": 248760,
+      "gpuBytes": 248760,
+      "errorMeters": 0.16,
+      "drawCalls": 4
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:d62729ba3876bdbb4e44009020e735f90cf12580f11b0decc4aa369f4ed0ad74",
+      "bytes": 456228,
+      "gzipBytes": 92063,
+      "triangles": 6274,
+      "cpuBytes": 451284,
+      "gpuBytes": 451284,
+      "errorMeters": 0.06,
+      "drawCalls": 4
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:d34d5576fc0781212fd7e0ddb88e1c4f0065012d5c30f270008304fbd8ed5fd8",
+      "bytes": 476388,
+      "gzipBytes": 97919,
+      "triangles": 6610,
+      "cpuBytes": 471444,
+      "gpuBytes": 471444,
+      "errorMeters": 0.03,
+      "drawCalls": 4
+    }
+  ],
+  "scope": "Preserved Birkenau International Memorial exterior: two-panel stone pylon above rough block courses, curved central sculpture and unequal uprights, long low asymmetric abstract stone frieze, shallow terraces and dark tablet row west of the railway terminus.",
+  "geographicReview": {
+    "status": "passed",
+    "placement": "content/earth/source/placements/u2/u2v/birkenau-international-memorial-monument.json",
+    "placementHash": "sha256:562d502c0927c139ef1008b48cf1e9db4e057f50a2a5ffd3abe8a79440f2816b",
+    "compiledPlacementHash": "sha256:e4df4887ba50ca726283b8331cba127fbb8978f54530c2ef4a87979c95cf949b",
+    "notes": "Exact archived monument POI 17592516146740 (OSM node/330102324) and pedestrian plaza polygon 35184425997215 establish identity and north-along-frieze/east-facing orientation. The plaza is explicitly not treated as the sculpture footprint. The physical composition is proportionally reconstructed from daylight photos and kept in the western portion of the plaza. Native rail 35184396297590 terminates east of the modeled terraces; pedestrian connector 35184890223559 and separate lines of grouped footway 35184402034130 remain open. All three nearby procedural buildings remain unchanged in stock, placed and asset-failure modes, with no retired shells. Road geometry is identical; 544 route probes per LOD find no model collision. Eight terrace probes agree with the explicit DEM +0.395 m finish and +0.15/+0.30 m steps to within 1 mm. This is a semantic-renderer surface offset, not terrain grading. No ground, building, road or water mask is installed. Original map data, terrain and water are unchanged; independently mapped ruins remain separate. Unload disposes model geometry while retaining native ground. Conservative route gaps, step segmentation, sculpture dimensions and exact tablet placements remain documented medium-fi approximations, not a surveyed monument plan. Nearby stock watchtowers retain generic procedural exteriors."
+  },
+  "daylight": {
+    "observationFile": "reference-observations.json",
+    "notes": "Compared the unmodified Auschwitz-Birkenau State Museum daylight views and Steven Lek 2018 frontal photograph with twelve installed native views and three portable views. Cool charcoal-gray sculpture (#696d70) and slightly lighter pylon panels (#707477) remain distinct from pale neutral gray-beige paving (#b9b8ae), gray borders (#a8aaa4) and dark patinated tablets (#555b57). An initial weathered-limestone binding gave an olive tint and was replaced with the existing neutral granite graph. Fine paving uses the canonical stone graph at an effective 0.8 m repeat. The observed tonal hierarchy remains readable in both native daylight directions and all four LODs. Stone tool marks, individual square setts and tablet inscriptions are simplified for medium-fi; raised bands do not fabricate readable wording. Portable untextured fallback keeps these vertex tints but omits shared graph microtexture.",
+    "inspectedFrames": [
+      "shots/review/stock.png",
+      "shots/review/context.png",
+      "shots/review/map.png",
+      "shots/review/front.png",
+      "shots/review/court.png",
+      "shots/review/reverse.png",
+      "shots/review/steps.png",
+      "shots/review/skyline.png",
+      "shots/review/district.png",
+      "shots/review/street.png",
+      "shots/review/closeup.png",
+      "shots/review/afternoon.png",
+      "shots/review/portable-front.png",
+      "shots/review/portable-oblique.png",
+      "shots/review/portable-reverse.png"
+    ]
+  },
+  "preview": {
+    "path": "preview.png",
+    "hash": "sha256:8417f77887f6c3470428cedb6569acb7dcd79030d594a61a04936e1c37017f6b",
+    "origin": "sha256:586e6e6863f661145dd449db912c82b408d67daf8cc8635c864f750a30e700a7",
+    "resizedWidth": 1024
+  },
+  "limits": [
+    "The memorial point and surrounding plaza are exact archived map features. The sculpture itself is a medium-fi proportional reconstruction from ordinary daylight photographs: its 10.4 m pylon height, low frieze dimensions and individual abstract pieces are estimates, not surveyed dimensions. The plaza polygon is not used as the sculpture footprint.",
+    "The low terraces follow the cached stock terrain. Their finish lies at DEM +0.395 m before 0.15/0.30 m steps, above the existing semantic area (+0.38 m). Mapped pedestrian crossings remain open with a 2.4 m centerline clearance plus geometry radius; the rail terminus remains east of the sculpture. Those route gaps are conservative map-preservation decisions, not claimed as a measured monument plan.",
+    "The preserved exterior includes the two-panel pylon, curved central composition, asymmetric low stone groups, terraces and dark tablets. Small inscription relief is represented by line bands without fabricated readable wording. Temporary wreaths, flags, interiors, independent watchtowers and nearby crematorium ruins are not reconstructed by this asset."
+  ]
+}

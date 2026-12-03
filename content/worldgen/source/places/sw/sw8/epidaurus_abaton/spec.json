@@ -1,0 +1,384 @@
+{
+  "id": "epidaurus_abaton",
+  "planId": "epidaurus_abaton",
+  "title": "Abaton of Epidaurus",
+  "assetId": "molen.worldgen.structure.epidaurus_abaton",
+  "category": "ruins",
+  "mapFeatureId": "way/150017952",
+  "wikidataId": "Q38279704",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.074054419994354,
+    "latitude": 37.598740886168954
+  },
+  "visualBrief": "The surviving Abaton or Enkoimeterion at Epidaurus, including its open eastern colonnade with perforated stone screens and western lower bays, rough retaining walls and broad stairs.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_abaton/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.argolisculture.gr/media/1581/sanctuary-of-asklepios-at-epidavros.pdf#page=5",
+    "https://www.argolisculture.gr/en/list-of-monuments/the-asklepieion-at-epidavros/",
+    "https://perseus-aa.github.io/items/aa_202.html",
+    "https://commons.wikimedia.org/wiki/File:The_stoa_of_Abaton_or_Enkoimeterion_at_the_Sanctuary_of_Asclepius_in_Epidaurus.jpg",
+    "https://visitworldheritage.com/en/eu/asclepieion-of-epidaurus-the-sacred-centre-of-healing/082e918b-c288-4134-ae11-a4242252b9b8",
+    "https://ancient-greece.org/epidaurus-13/",
+    "https://visitworldheritage.com/en/eu/epidaurus-revisited-and-the-history-of-health-by-vasileios-lambrinoudakis/53759886-df5b-4ee3-8d87-ac2d16ed49bc",
+    "https://gis.ktimanet.gr/wms/wmsopen/index.html",
+    "https://www.openstreetmap.org/way/150017952"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-abaton",
+    "title": "Abaton of Epidaurus",
+    "asset": "molen.worldgen.structure.epidaurus_abaton",
+    "anchor": [
+      23.074054419994354,
+      37.598740886168954
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 322.633056640625,
+    "bounds": [
+      23.073619823947386,
+      37.59860403470897,
+      23.074491676052613,
+      37.59887676548598
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q38279704",
+      "names": [
+        "Abaton of Epidaurus",
+        "Άβατον",
+        "Abaton",
+        "Enkoimeterion",
+        "Incubation Stoa"
+      ],
+      "maxDistance": 32
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -36.43140147249018,
+          4.258215756640606
+        ],
+        [
+          34.30229359422777,
+          -13.011214812362603
+        ],
+        [
+          36.667969014519336,
+          -4.021648215321903
+        ],
+        [
+          -34.06572605219861,
+          13.247782354242347
+        ]
+      ],
+      "minimumCoverage": 0.91,
+      "basis": "Exact four-corner archived Protomaps shell 35184522106784. Adjacent sanctuary footprints and all native ground and paths retain their own map geometry."
+    },
+    "source": "https://www.openstreetmap.org/way/150017952",
+    "note": "Present-day Abaton at the named archived POI. Native sanctuary ground and nearby structures retain independent ownership.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:95fbc22ed564d2ab9bf396adeaa5c5bd33986256488501bfa3ebe0722d28935d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "ancient": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "screen": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "path": {
+        "slot": "trim",
+        "graph": "gravel",
+        "roughness": 0.98,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.37,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_abaton/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "ancient": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "screen": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "path": {
+            "slot": "trim",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "ancient": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "screen": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "path": {
+            "slot": "trim",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.072
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "ancient": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "screen": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "path": {
+            "slot": "trim",
+            "graph": "gravel",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.4,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "abaton-from-sanctuary",
+      "position": [
+        37.59900538685655,
+        13,
+        52.557728203558526
+      ],
+      "lookAt": [
+        0,
+        0.9,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "western-steps-and-lower-bays",
+      "position": [
+        -29.217869348504948,
+        2.35,
+        14.372060072713822
+      ],
+      "lookAt": [
+        -16.05276260215267,
+        0.95,
+        4.657124954188855
+      ],
+      "fov": 55
+    },
+    {
+      "name": "ionic-columns-and-stone-screens",
+      "position": [
+        38.74866918210597,
+        4.2,
+        12.738156719702847
+      ],
+      "lookAt": [
+        18.295528580390904,
+        3.1,
+        -1.8093186463692557
+      ],
+      "fov": 51
+    },
+    {
+      "name": "terrace-and-rear-wall",
+      "position": [
+        -19.275822064274056,
+        38,
+        -28.221316123569526
+      ],
+      "lookAt": [
+        0,
+        0.8,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "abaton-native-overhead",
+      "position": [
+        0.47631937084577997,
+        72,
+        1.9424520217902628
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Wall heights, the positions and heights of interrupted drums, and the stair seat are visual estimates checked on the stock terrain grid.",
+    "The geometry represents the exposed lower rooms, open stoa and existing conservation fabric. Interior archaeology, the lost roof and surrounding precinct retain independent scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -35.99571228027344,
+      -1.487007737159729,
+      -12.782282829284668
+    ],
+    "max": [
+      35.88152313232422,
+      6.815999984741211,
+      12.801309585571289
+    ]
+  },
+  "size": [
+    71.87723541259766,
+    8.30300772190094,
+    25.583592414855957
+  ],
+  "mesh": {
+    "triangles": 16364,
+    "vertices": 35608,
+    "materials": 5,
+    "bytes": 1481668,
+    "sha256": "sha256:5cdcf74a55983d12387e40966a2c169b214aaf19e8cd0b6e509c3b5d4d5618d9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

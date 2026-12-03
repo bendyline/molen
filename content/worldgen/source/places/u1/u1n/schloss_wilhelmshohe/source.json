@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.schloss_wilhelmshohe",
+  "kind": "static-structure",
+  "title": "Wilhelmshöhe Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.schloss_wilhelmshohe",
+        "output": "assets/places/u1/u1n/schloss_wilhelmshohe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81df4c0f4e5686aca3f112cb790ae4369332c2b599b6de7b284a323076e0764a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "schloss_wilhelmshohe",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "schloss-wilhelmshohe-model",
+        "path": "models/schloss-wilhelmshohe-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

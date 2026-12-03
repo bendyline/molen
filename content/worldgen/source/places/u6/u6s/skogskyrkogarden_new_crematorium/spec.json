@@ -1,0 +1,402 @@
+{
+  "id": "skogskyrkogarden_new_crematorium",
+  "planId": "skogskyrkogarden_new_crematorium",
+  "title": "New Crematorium, Skogskyrkogården",
+  "assetId": "molen.worldgen.structure.skogskyrkogarden_new_crematorium",
+  "category": "crematorium",
+  "mapFeatureId": "way/395997974",
+  "wikidataId": "Q10670369",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.10369955,
+    "latitude": 59.276864974999995
+  },
+  "visualBrief": "Johan Celsing’s low woodland crematorium, with an asymmetric brick-clad roof, recessed copper glazing, an open staff atrium and a low canopy supported by a concrete column.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6s/skogskyrkogarden_new_crematorium/models/crematorium.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/558/",
+    "https://skogskyrkogarden.stockholm/en/explore/new-crematorium/",
+    "https://www.celsing.se/project_display.php?id=81",
+    "https://www.celsing.se/project_display.php?id=81&pid=800",
+    "https://www.celsing.se/project_display.php?id=81&pid=810",
+    "https://www.celsing.se/project_display.php?id=81&pid=808",
+    "https://www.celsing.se/project_display.php?id=81&pid=816",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/154336/288509",
+    "https://www.openstreetmap.org/way/395997974"
+  ],
+  "geographicProposal": {
+    "id": "skogskyrkogarden-new-crematorium",
+    "title": "New Crematorium, Skogskyrkogården",
+    "asset": "molen.worldgen.structure.skogskyrkogarden_new_crematorium",
+    "anchor": [
+      18.10369955,
+      59.276864974999995
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 56.46714567608433,
+    "bounds": [
+      18.103084533323756,
+      59.27655423951587,
+      18.104314566676287,
+      59.27717566300175
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q10670369",
+      "names": [
+        "New Crematorium, Skogskyrkogården",
+        "Nya krematoriet",
+        "Skogskrematoriet II",
+        "The New Crematorium"
+      ],
+      "maxDistance": 21
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.92511631798739,
+          -32.586138011863646
+        ],
+        [
+          32.97724218009097,
+          -6.103095998111242
+        ],
+        [
+          7.925116320260453,
+          32.59142380307683
+        ],
+        [
+          -32.97724217781791,
+          6.097520201611566
+        ]
+      ],
+      "minimumCoverage": 0.96,
+      "basis": "Replace only the same independently named New Crematorium footprint in the adjacent archive tiles."
+    },
+    "source": "https://www.openstreetmap.org/way/395997974",
+    "note": "Keep the historic Woodland Crematorium, forest and service drives independent. Align the new building to the distinct named PMTiles and OSM footprint.",
+    "reviewSurface": "ground",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:bc8a1cc3fb33d33e9ffb45255791a09296b500107358b98587e4c854d6dce583"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "brick_longformat",
+        "roughness": 0.93
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_copper",
+        "roughness": 0.77,
+        "metallic": 0.18
+      },
+      "shadow": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "name": "Dark oxide",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Recessed glazing",
+        "roughness": 0.25
+      }
+    },
+    "errorMeters": 0.85,
+    "module": "content/worldgen/source/places/u6/u6s/skogskyrkogarden_new_crematorium/models/crematorium.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.93
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.77,
+            "metallic": 0.18
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Dark oxide",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed glazing",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.38
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.93
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.77,
+            "metallic": 0.18
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Dark oxide",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed glazing",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.93
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.77,
+            "metallic": 0.18
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Dark oxide",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed glazing",
+            "roughness": 0.25
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.1,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "woodland-forecourt-and-long-brick-wall",
+      "position": [
+        -53.23438742453771,
+        19.8,
+        42.91266960648967
+      ],
+      "lookAt": [
+        0.016336887459571514,
+        3.2,
+        1.1471292622338325
+      ],
+      "fov": 44
+    },
+    {
+      "name": "public-canopy-and-copper-framed-glazing",
+      "position": [
+        -26.168080086370466,
+        7.3,
+        34.22848817840596
+      ],
+      "lookAt": [
+        -4.482510036083138,
+        2.55,
+        17.295205815140385
+      ],
+      "fov": 54
+    },
+    {
+      "name": "open-atrium-and-asymmetric-brick-roof",
+      "position": [
+        -10.286598438331279,
+        62,
+        -63.897851510094554
+      ],
+      "lookAt": [
+        0.26391296167181544,
+        2.8,
+        -1.0751907164095762
+      ],
+      "fov": 49
+    },
+    {
+      "name": "service-front-and-folded-roof",
+      "position": [
+        57.603287224231906,
+        12.1,
+        -6.836801530935425
+      ],
+      "lookAt": [
+        7.178448971814294,
+        3.5,
+        -2.5547824724162513
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The named PMTiles footprint and stock terrain determine the position and bearing. Roof pitches, glazing and canopy details are exterior-reference approximations.",
+    "The open atrium is modeled as seen from above and through its exterior glazing. Building interiors and the underground exhaust route are outside this model.",
+    "The forest and paths are supplied by the host terrain and land cover."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -30.107629776000977,
+      -0.9200000166893005,
+      -28.5878963470459
+    ],
+    "max": [
+      31.443050384521484,
+      7.742748260498047,
+      29.994739532470703
+    ]
+  },
+  "size": [
+    61.55068016052246,
+    8.662748277187347,
+    58.5826358795166
+  ],
+  "mesh": {
+    "triangles": 4846,
+    "vertices": 9728,
+    "materials": 7,
+    "bytes": 412468,
+    "sha256": "sha256:2c18e1c0004d8b0e2f50adfee0784fb2621e3c326bb6eb463df0567db58d93dd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

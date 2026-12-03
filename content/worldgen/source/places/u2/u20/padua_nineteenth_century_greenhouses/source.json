@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.padua_nineteenth_century_greenhouses",
+  "kind": "static-structure",
+  "title": "Nineteenth-century Greenhouses, Botanical Garden of Padua",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.padua_nineteenth_century_greenhouses",
+        "output": "assets/places/u2/u20/padua_nineteenth_century_greenhouses/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4751f4d77dd0758227896114a328aee9dfc87fd1d263577801df26a81272fe1d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "padua_nineteenth_century_greenhouses",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "QA-REVIEW.md",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

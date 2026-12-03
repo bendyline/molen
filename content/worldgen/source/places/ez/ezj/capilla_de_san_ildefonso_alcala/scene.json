@@ -1,0 +1,81 @@
+{
+  "format": "molen/scene@3",
+  "name": "Capilla de San Ildefonso",
+  "seed": "capilla_de_san_ildefonso_alcala",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -23.48300477754767,
+      9.5,
+      -20.8218271680867
+    ],
+    "lookAt": [
+      0.8754217513336895,
+      10.8,
+      1.7982315638681954
+    ],
+    "fov": 48
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.capilla_de_san_ildefonso_alcala",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#e7ecf2",
+            "ground": "#a3a197",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              -95,
+              168,
+              -102
+            ],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

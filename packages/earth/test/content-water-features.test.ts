@@ -24,6 +24,9 @@ it('loads stock water settings for Protomaps without loading a style pack', asyn
   expect(style?.({ id: 115387003 })).toEqual({ elevation: 651.65 });
   expect(style?.({ id: '3421157252' })).toEqual({ elevation: 534.18 });
   expect(style?.({ id: 35184436313130 })).toEqual({ hideLines: true });
+  expect(style?.({ id: 35184420697779 })).toEqual({ hideLines: true });
+  expect(style?.({ id: 35184420697770 })).toEqual({ hideLines: true });
+  expect(style?.({ id: 35184420697780 })).toBeUndefined();
   expect(style?.({ id: 32898673 })).toEqual({ elevation: 14.29 });
   expect(style?.({ id: 12017080 })).toEqual({ elevation: 14.29 });
   expect(style?.({ id: 35184436309899 })).toBeUndefined();

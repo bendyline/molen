@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ivrea_olivetti_casa_blu",
+  "kind": "static-structure",
+  "title": "Casa Blu Olivetti",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ivrea_olivetti_casa_blu",
+        "output": "assets/places/u0/u0j/ivrea_olivetti_casa_blu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f53cbb9b512832502ea5d1085587602b8eadf46525970b50f963ec13f4d1bebc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ivrea_olivetti_casa_blu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "casa-blu",
+        "path": "models/casa-blu.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

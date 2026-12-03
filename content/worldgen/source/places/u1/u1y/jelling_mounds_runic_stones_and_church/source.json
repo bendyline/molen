@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jelling_mounds_runic_stones_and_church",
+  "kind": "static-structure",
+  "title": "Jelling Mounds, Runic Stones and Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jelling_mounds_runic_stones_and_church",
+        "output": "assets/places/u1/u1y/jelling_mounds_runic_stones_and_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d9cafa8e8c74343f814ea094ed67dc39f375b40a142e2ffe2ed6b77f7a8c7ac5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jelling_mounds_runic_stones_and_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "jelling-monuments-model",
+        "path": "models/jelling-monuments-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

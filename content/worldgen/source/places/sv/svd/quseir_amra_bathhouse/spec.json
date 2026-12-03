@@ -1,0 +1,363 @@
+{
+  "id": "quseir_amra_bathhouse",
+  "planId": "quseir_amra_bathhouse",
+  "title": "Quseir Amra Bathhouse and Reception Hall",
+  "assetId": "molen.worldgen.structure.quseir_amra_bathhouse",
+  "category": "umayyad-bathhouse-and-reception-hall",
+  "mapFeatureId": "way/300621135",
+  "wikidataId": "Q499517",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.58731464999799,
+    "latitude": 31.801758850467493
+  },
+  "visualBrief": "Three plaster-covered barrel vaults rise above the rough golden limestone at Quseir Amra. The low southern rooms and the small domed baths remain joined to the standing Umayyad reception hall.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sv/svd/quseir_amra_bathhouse/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/327/",
+    "https://doa.gov.jo/EN/ListDetails/World_Heritage_Sites_in_Jordan/1158/5",
+    "https://whc.unesco.org/document/127108",
+    "https://commons.wikimedia.org/wiki/File:Qasr_Amra_(also_Quseir_Amra),_Jordan.jpg",
+    "https://commons.wikimedia.org/wiki/File:20100922_qasr_amra14.JPG",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/way/300621135"
+  ],
+  "geographicProposal": {
+    "id": "quseir-amra-bathhouse",
+    "title": "Quseir Amra Bathhouse and Reception Hall",
+    "asset": "molen.worldgen.structure.quseir_amra_bathhouse",
+    "anchor": [
+      36.58731464999799,
+      31.801758850467493
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 569.1641609376169,
+    "bounds": [
+      36.587218160098686,
+      31.801664734234976,
+      36.58746037805083,
+      31.80185296582778
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q499517",
+      "names": [
+        "Quseir Amra Bathhouse and Reception Hall",
+        "Quseir Amra",
+        "Qasr Amra",
+        "Qusayr Amra",
+        "قصر عمرة"
+      ],
+      "maxDistance": 29
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.1902617611922324,
+          -8.464026115369052
+        ],
+        [
+          7.213814206421375,
+          -5.418930710293353
+        ],
+        [
+          3.1536869988776743,
+          8.537756563629955
+        ],
+        [
+          -7.250388967804611,
+          5.492661157157272
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Retire only the generic vaulted reception hall enclosed by the exact archive polygon. The standing east baths are visibly attached but are outside the generic building shape. Preserve adjacent ruins, detached footprints, roads and the attraction entry."
+    },
+    "source": "https://www.openstreetmap.org/way/300621135",
+    "note": "Standing Quseir Amra reception hall and linked bath rooms. Exact native hall fit with photo-derived attached bath extents.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:520bc1fab08b1b1c5b99b09bdda5536d5d3ea3f18cf03100a2587306e321b092"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "broken": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.98
+      },
+      "sill": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.94
+      },
+      "fill": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 0.58,
+    "module": "content/worldgen/source/places/sv/svd/quseir_amra_bathhouse/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "broken": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.98
+          },
+          "sill": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "fill": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "broken": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.98
+          },
+          "sill": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "fill": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "broken": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.98
+          },
+          "sill": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "fill": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 569.1641609376169,
+    "scale": 1,
+    "focus": {
+      "center": [
+        2.4025943351025756,
+        2.8,
+        0.6910430239377374
+      ]
+    },
+    "cameraYaw": -0.65,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "three-south-vaults-and-caldarium",
+      "position": [
+        -14.357997234042164,
+        3.4,
+        17.72167924964329
+      ],
+      "lookAt": [
+        2.278848840740963,
+        3,
+        0.759505076384331
+      ],
+      "fov": 52
+    },
+    {
+      "name": "north-entrance-and-three-raised-openings",
+      "position": [
+        6.969900792563445,
+        2.9,
+        -18.80612886645796
+      ],
+      "lookAt": [
+        0.8568933496827944,
+        3.47,
+        -2.9792169755271942
+      ],
+      "fov": 51
+    },
+    {
+      "name": "south-apsidal-rooms-and-rough-ashlar",
+      "position": [
+        -11.823950405211814,
+        2.44,
+        13.976201086671992
+      ],
+      "lookAt": [
+        -1.3393389665448503,
+        2.95,
+        3.9330231543552574
+      ],
+      "fov": 55
+    },
+    {
+      "name": "east-bath-roofs-and-vented-dome",
+      "position": [
+        18.217278503808163,
+        7.8,
+        -1.8359640287023913
+      ],
+      "lookAt": [
+        8.010425507636743,
+        2.8,
+        1.8149333835164945
+      ],
+      "fov": 55
+    },
+    {
+      "name": "joined-hall-and-bath-plan",
+      "position": [
+        2.2881739515894566,
+        49.5,
+        3.2594876847853698
+      ],
+      "lookAt": [
+        2.760652207655839,
+        1.6,
+        0.16970382542813822
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The reconstruction follows the standing exterior of the adjacent vaulted reception hall and three bath rooms. Decorative interiors, frescoes, outer courtyard, detached hydraulic structures, and separate ruins are outside this scope.",
+    "The exact native hall outline gives the center and bearing. The east bath volumes extend beyond it using the visible joined roofs and site plan. The adjacent PMTiles buildings and attraction marker remain separate.",
+    "Roof heights, east-wing plan and fine masonry damage are approximate. The photographs predate more recent conservation work."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.11439323425293,
+      -0.4399999976158142,
+      -8.470394134521484
+    ],
+    "max": [
+      12.876354217529297,
+      6.449999809265137,
+      8.45501708984375
+    ]
+  },
+  "size": [
+    19.990747451782227,
+    6.889999806880951,
+    16.925411224365234
+  ],
+  "mesh": {
+    "triangles": 3202,
+    "vertices": 6938,
+    "materials": 5,
+    "bytes": 291648,
+    "sha256": "sha256:60a8cebe97dfaae529781ccdcd175956cbea92c97d03621b5a47835a78654d0a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

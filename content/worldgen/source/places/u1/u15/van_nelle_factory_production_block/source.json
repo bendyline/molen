@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.van_nelle_factory_production_block",
+  "kind": "static-structure",
+  "title": "Van Nelle Factory production block",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.van_nelle_factory_production_block",
+        "output": "assets/places/u1/u15/van_nelle_factory_production_block/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99c16f2f9fb46ad024187db7af8f1ba4f0d9a9e31946376197eba4869c1c04a9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "van_nelle_factory_production_block",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "terrain-grid.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

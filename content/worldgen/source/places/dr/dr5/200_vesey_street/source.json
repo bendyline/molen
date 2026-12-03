@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.200_vesey_street",
+  "kind": "static-structure",
+  "title": "200 Vesey Street",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.200_vesey_street",
+        "output": "assets/places/dr/dr5/200_vesey_street/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:04a5f5547f4ccc49dd203b4eef4551aa275605e537e87e01300fb6560858aff0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "model-200_vesey_street",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "vesey-street-limestone-tower-and-pyramid-model",
+        "path": "models/vesey-street-limestone-tower-and-pyramid-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chiquitos_san_jose_mission_church",
+  "kind": "static-structure",
+  "title": "San José de Chiquitos Mission Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chiquitos_san_jose_mission_church",
+        "output": "assets/places/6s/6su/chiquitos_san_jose_mission_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2066d5c40d41bd984e130c2c6d0a2b289fb585f7313a13605524d6457d0dbbbe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chiquitos_san_jose_mission_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-jose",
+        "path": "models/san-jose.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

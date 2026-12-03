@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.one_penn_plaza",
+  "kind": "static-structure",
+  "title": "One Penn Plaza",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.one_penn_plaza",
+        "output": "assets/places/dr/dr5/one_penn_plaza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b370b3c20b07424ccf9f076015ab21f43d9637e246c71548c52a97715f6232e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "one_penn_plaza",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "one-penn-plaza-dark-curtain-wall-and-subtle-ribs-model",
+        "path": "models/one-penn-plaza-dark-curtain-wall-and-subtle-ribs-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

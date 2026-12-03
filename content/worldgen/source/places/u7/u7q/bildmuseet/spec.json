@@ -1,0 +1,349 @@
+{
+  "id": "bildmuseet",
+  "planId": "bildmuseet",
+  "title": "Bildmuseet",
+  "assetId": "molen.worldgen.structure.bildmuseet",
+  "category": "museum",
+  "mapFeatureId": "way/203876134",
+  "wikidataId": "Q4907651",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.276347,
+    "latitude": 63.820316
+  },
+  "visualBrief": "The riverside Umeå art museum has vertically clad larch panels, flush dark roof edges and an irregular grid of large glazed windows above its transparent riverfront base.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u7/u7q/bildmuseet/models/bildmuseet-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://bildmuseet.umu.se/",
+    "https://www.openstreetmap.org/way/203876134"
+  ],
+  "geographicProposal": {
+    "id": "bildmuseet",
+    "title": "Bildmuseet",
+    "asset": "molen.worldgen.structure.bildmuseet",
+    "anchor": [
+      20.276347,
+      63.820316
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 14.337973,
+    "bounds": [
+      20.27596647741002,
+      63.8201782363913,
+      20.27664652258522,
+      63.82047236386666
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q4907651",
+      "names": [
+        "Bildmuseet",
+        "Bildmuseet Umeå"
+      ],
+      "maxDistance": 120
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -16.688525,
+          3.061284
+        ],
+        [
+          -7.121354,
+          -15.406655
+        ],
+        [
+          12.710389,
+          -5.131833
+        ],
+        [
+          7.848223,
+          4.263534
+        ],
+        [
+          3.138307,
+          13.336047
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -16.688525,
+          3.061284
+        ],
+        [
+          -7.121354,
+          -15.406655
+        ],
+        [
+          12.710389,
+          -5.131833
+        ],
+        [
+          7.848223,
+          4.263534
+        ],
+        [
+          3.138307,
+          13.336047
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "The building plinth replaces ground only inside its mapped shoreline footprint."
+    },
+    "source": "https://www.openstreetmap.org/way/203876134",
+    "note": "The museum follows the identical mapped main and building-part outlines. The waterfront datum seats the glazed level at the low promenade, while the uphill side meets the surrounding campus terrain.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:fa63a3942b55bb9900f8d7b63a162c8d7f9634f151bb09d0ca90da8b927be1a7"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "larch": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.94
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_boardformed",
+        "roughness": 0.94
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.42
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 1.05,
+    "module": "content/worldgen/source/places/u7/u7q/bildmuseet/models/bildmuseet-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "larch": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.94
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "larch": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.94
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "larch": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.94
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        14.070148,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "larch-grid-from-the-promenade",
+      "position": [
+        10.101282,
+        4.070148,
+        47.354603
+      ],
+      "lookAt": [
+        -2.17399,
+        16.070148,
+        -0.679944
+      ],
+      "fov": 53
+    },
+    {
+      "name": "riverside-glazing-and-plinth",
+      "position": [
+        25.414425,
+        4.070148,
+        9.111857
+      ],
+      "lookAt": [
+        1.837565,
+        9.070148,
+        0.272643
+      ],
+      "fov": 60
+    },
+    {
+      "name": "uphill-facade-and-roof",
+      "position": [
+        -14.183327,
+        28.070148,
+        -36.187349
+      ],
+      "lookAt": [
+        -2.634102,
+        16.070148,
+        0.207917
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The building-part map height is used. Glazing layout on the uphill and rear walls and the shallow roof details are estimated from views of the building."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.74180030822754,
+      -1.9670357704162598,
+      -15.459929466247559
+    ],
+    "max": [
+      12.852441787719727,
+      34.43014907836914,
+      13.409674644470215
+    ]
+  },
+  "size": [
+    29.594242095947266,
+    36.3971848487854,
+    28.869604110717773
+  ],
+  "mesh": {
+    "triangles": 2476,
+    "vertices": 4960,
+    "materials": 5,
+    "bytes": 211560,
+    "sha256": "sha256:3333101da499239ece103db9b2f059ceab8794f3d8d8b02df7dd6f124d5d5de8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

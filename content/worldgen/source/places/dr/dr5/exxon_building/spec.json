@@ -1,0 +1,388 @@
+{
+  "id": "exxon_building",
+  "planId": "exxon_building",
+  "title": "Exxon Building",
+  "assetId": "molen.worldgen.structure.exxon_building",
+  "category": "skyscraper",
+  "mapFeatureId": "way/146031971",
+  "wikidataId": "Q173498",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.981941,
+    "latitude": 40.76015
+  },
+  "visualBrief": "The Sixth Avenue office slab is clad in narrow silver fins standing in front of dark glass, with a lower rectangular service podium.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/exxon_building/models/exxon-building-silver-vertical-fins-and-podium-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/1251-avenue-of-the-americas/1126",
+    "https://www.openstreetmap.org/way/146031971"
+  ],
+  "geographicProposal": {
+    "id": "exxon-building",
+    "title": "Exxon Building",
+    "asset": "molen.worldgen.structure.exxon_building",
+    "anchor": [
+      -73.981941,
+      40.76015
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 17.449433,
+    "bounds": [
+      -73.98259981948071,
+      40.75964893921513,
+      -73.98104638051417,
+      40.7604856645423
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q173498",
+      "names": [
+        "Exxon Building",
+        "Exxon Building",
+        "1251 Avenue of the Americas"
+      ],
+      "maxDistance": 147.70499999999998
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          9.140166,
+          -24.924476
+        ],
+        [
+          5.320521,
+          -27.01729
+        ],
+        [
+          -9.907468,
+          -35.366287
+        ],
+        [
+          -23.895969,
+          -10.096685
+        ],
+        [
+          -39.604575,
+          -18.801886
+        ],
+        [
+          -53.550917,
+          6.389736
+        ],
+        [
+          -13.752408,
+          28.464339
+        ],
+        [
+          -7.875383,
+          17.855625
+        ],
+        [
+          57.016423,
+          53.778251
+        ],
+        [
+          73.433308,
+          24.122894
+        ],
+        [
+          3.44021,
+          -14.627396
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/146031971",
+    "note": "The mapped service podium and main slab fix the parcel and 229 m roof height. The adjoining Rockefeller Center towers retain their own footprints.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:bded2c0376618fdd2cf03776324be9e755f4698b08603fe22874ec1f4ed56250"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "footing": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.94
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.54
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.71
+      },
+      "pale": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 2.94,
+    "module": "content/worldgen/source/places/dr/dr5/exxon_building/models/exxon-building-silver-vertical-fins-and-podium-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.54
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.71
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.72
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.54
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.71
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.209
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.94
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.54
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.71
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.053
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 17.579182,
+    "scale": 1,
+    "focus": {
+      "center": [
+        15.871622833333332,
+        107.759749,
+        11.629125166666665
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "city-skyline-and-tower",
+      "position": [
+        169.48482283333334,
+        119.209749,
+        -175.46387483333334
+      ],
+      "lookAt": [
+        15.871622833333332,
+        105.46974900000001,
+        11.629125166666665
+      ],
+      "fov": 58
+    },
+    {
+      "name": "street-facade-and-podium",
+      "position": [
+        79.87162283333333,
+        11.129749,
+        94.62912516666667
+      ],
+      "lookAt": [
+        15.871622833333332,
+        45.929749,
+        11.629125166666665
+      ],
+      "fov": 64
+    },
+    {
+      "name": "crown-and-vertical-facade",
+      "position": [
+        -72.12837716666667,
+        219.969749,
+        -76.37087483333333
+      ],
+      "lookAt": [
+        15.871622833333332,
+        201.649749,
+        11.629125166666665
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Exterior reflections and retail signage are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -53.55091857910156,
+      -0.9633510112762451,
+      -35.36628723144531
+    ],
+    "max": [
+      73.43331146240234,
+      229.12974548339844,
+      53.77825164794922
+    ]
+  },
+  "size": [
+    126.9842300415039,
+    230.09309649467468,
+    89.14453887939453
+  ],
+  "mesh": {
+    "triangles": 3528,
+    "vertices": 7078,
+    "materials": 4,
+    "bytes": 300076,
+    "sha256": "sha256:7791637b37f1b60b32df198510fe5e3513c775ed892fa1326482e01c9521af55"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

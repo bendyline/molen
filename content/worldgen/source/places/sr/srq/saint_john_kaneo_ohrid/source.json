@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_john_kaneo_ohrid",
+  "kind": "static-structure",
+  "title": "Saint John at Kaneo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_john_kaneo_ohrid",
+        "output": "assets/places/sr/srq/saint_john_kaneo_ohrid/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dfd3540dfccd98a157fc5011c8ac40a82520547b69d6621ef2a23dc137ce9559"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_john_kaneo_ohrid",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/draft-fit-review.json",
+      "preview.png",
+      "draft-review.json",
+      "import-report.json"
+    ]
+  }
+}

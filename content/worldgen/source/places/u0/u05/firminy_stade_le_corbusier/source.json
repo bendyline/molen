@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.firminy_stade_le_corbusier",
+  "kind": "static-structure",
+  "title": "Stade Le Corbusier, Firminy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.firminy_stade_le_corbusier",
+        "output": "assets/places/u0/u05/firminy_stade_le_corbusier/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1b909c832192e6c57b929874b60ca2fc1d51421d6d6a71dd1f0d7daeca42675d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "firminy_stade_le_corbusier",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "firminy-stadium",
+        "path": "models/firminy-stadium.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "site-grade.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

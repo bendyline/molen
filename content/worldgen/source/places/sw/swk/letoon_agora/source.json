@@ -1,0 +1,59 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.letoon_agora",
+  "kind": "static-structure",
+  "title": "Agora at Letoon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "terrain-portable.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.letoon_agora",
+        "output": "assets/places/sw/swk/letoon_agora/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69b34af577a53412c66750cebf6336921b9b96d04c1c146670868216d8ebb33d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "letoon_agora",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      },
+      {
+        "id": "portable-site-heightfield",
+        "path": "terrain-portable.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

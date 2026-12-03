@@ -1,0 +1,292 @@
+{
+  "id": "stones_of_stenness",
+  "planId": "stones_of_stenness",
+  "title": "Stones of Stenness",
+  "assetId": "molen.worldgen.structure.stones_of_stenness",
+  "category": "historic",
+  "mapFeatureId": "way/782724929",
+  "wikidataId": "Q1478558",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.208080232143402,
+    "latitude": 58.9940331584167
+  },
+  "visualBrief": "Four weathered sandstone monoliths rise from an open Orkney pasture. Two tall blades have broken sloping crests, a shorter slab stands apart, and a low leaning stone and layered stump sit near the shallow stone-lined hearth.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gf/gfm/stones_of_stenness/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/514/",
+    "https://www.historicenvironment.scot/visit/all/stones-of-stenness/",
+    "https://doi.org/10.1016/j.jasrep.2024.104738",
+    "https://www.openstreetmap.org/way/782724929"
+  ],
+  "geographicProposal": {
+    "id": "stones-of-stenness",
+    "title": "Stones of Stenness",
+    "asset": "molen.worldgen.structure.stones_of_stenness",
+    "anchor": [
+      -3.208080232143402,
+      58.9940331584167
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2.79,
+    "bounds": [
+      -3.2084216774034666,
+      58.99385803659578,
+      -3.2077382226017748,
+      58.994207264132015
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q1478558",
+      "names": [
+        "Stones of Stenness",
+        "Standing Stones of Stenness",
+        "Stenness Stone Circle",
+        "Staundin Stanes o Stenness"
+      ],
+      "maxDistance": 18
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          1.90914,
+          -1.937979
+        ],
+        [
+          2.570513,
+          -1.276605
+        ],
+        [
+          2.570513,
+          0.211486
+        ],
+        [
+          2.074483,
+          0.707516
+        ],
+        [
+          1.247766,
+          0.872859
+        ],
+        [
+          0.586392,
+          0.872859
+        ],
+        [
+          -0.074981,
+          0.542172
+        ],
+        [
+          -0.571011,
+          -0.119201
+        ],
+        [
+          -0.405669,
+          -1.607292
+        ],
+        [
+          0.255706,
+          -2.103322
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "The visible central hearth expands the matched PMTiles bare rock polygon 35185147048853 only enough to include its grass lip."
+    },
+    "source": "https://www.openstreetmap.org/way/782724929",
+    "note": "The four upright slabs and stump follow their mapped bare rock positions. The surrounding pastoral surface and mapped access remain host terrain.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:572c0b2fc7b7428d72838f3047df4bcbfbe57cc24cb71239174b152b250bb1b9"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "earth": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 0.31,
+    "module": "content/worldgen/source/places/gf/gfm/stones_of_stenness/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.135
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.053
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.014
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 2.79,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -3,
+        1,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stones-from-south",
+      "position": [
+        -2,
+        5.8,
+        29
+      ],
+      "lookAt": [
+        -5,
+        1.8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "stone-blades-in-profile",
+      "position": [
+        20,
+        4.2,
+        22
+      ],
+      "lookAt": [
+        -4,
+        0.95,
+        6
+      ],
+      "fov": 50
+    },
+    {
+      "name": "central-hearth",
+      "position": [
+        3,
+        2.2,
+        4
+      ],
+      "lookAt": [
+        1,
+        0,
+        -0.6
+      ],
+      "fov": 53
+    },
+    {
+      "name": "monoliths-and-stump",
+      "position": [
+        12,
+        6,
+        -23
+      ],
+      "lookAt": [
+        -5,
+        1,
+        -5
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The four uprights, one exposed stump and central hearth represent the photographed exterior. Stone profiles and precise heights are interpreted from the photographs.",
+    "The surrounding pasture, surviving mapped paths and other monuments remain host features. The ploughed-over ditch and unexposed stones are outside the model scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.315982818603516,
+      -0.95282381772995,
+      -16.075443267822266
+    ],
+    "max": [
+      3.8332831859588623,
+      6.150643825531006,
+      15.73259449005127
+    ]
+  },
+  "size": [
+    18.149266004562378,
+    7.103467643260956,
+    31.808037757873535
+  ],
+  "mesh": {
+    "triangles": 494,
+    "vertices": 1482,
+    "materials": 2,
+    "bytes": 61272,
+    "sha256": "sha256:10f4a748f60cbd54f1f270630d49fc69588037881785dde51094651e60d0eab7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

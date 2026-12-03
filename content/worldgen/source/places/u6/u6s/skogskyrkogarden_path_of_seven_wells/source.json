@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skogskyrkogarden_path_of_seven_wells",
+  "kind": "static-structure",
+  "title": "Path of Seven Wells, Skogskyrkogården",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skogskyrkogarden_path_of_seven_wells",
+        "output": "assets/places/u6/u6s/skogskyrkogarden_path_of_seven_wells/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:501c14bf90e4c768884e1b463bfe8271f2c94589371f36c00cffee7ea097175c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skogskyrkogarden_path_of_seven_wells",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "walk",
+        "path": "models/walk.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "route-controls.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

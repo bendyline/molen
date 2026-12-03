@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.roman_theatre_of_orange",
+  "kind": "static-structure",
+  "title": "Roman Theatre of Orange",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.roman_theatre_of_orange",
+        "output": "assets/places/sp/spg/roman_theatre_of_orange/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e24c3c009dd002865674009ee167065f498c44b16685a1b187340b245e2feaa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "roman_theatre_of_orange",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "orange-theatre-model",
+        "path": "models/orange-theatre-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

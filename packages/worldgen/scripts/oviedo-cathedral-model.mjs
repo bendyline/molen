@@ -442,48 +442,259 @@ function nave(f, o, tier) {
       }
     }
   }
+  holyChamber(f, o, tier);
+}
+function holyChamber(f, o, tier) {
   const B = layout.holy;
+  const bayStart = B.x1 - 6.43;
+  const mainFront = B.z0 + 1.04;
+  const eave = layout.base + 6.95;
+  const ridge = eave + 1.17;
+  const foot = layout.base - 1.1;
+  const apex = (B.z0 + B.z1) * 0.5;
+  const bay = side([bayStart, B.z0], [B.x1, B.z0]);
+  const east = side([B.x1, B.z0], [B.x1, B.z1]);
+  const y0 = layout.base + 0.16;
+  const y1 = layout.base + 4.57;
+  const base = -2.1;
+
+  if (tier === 0) {
+    // At skyline distance the roofs read as a single part against the cathedral apse.
+    block(f, 'light', (B.x0 + B.x1) / 2, (B.z0 + B.z1) / 2, B.x1 - B.x0, B.z1 - B.z0, base, B.eave);
+    for (const z of [B.z0, B.z1]) {
+      const mid = (B.z0 + B.z1) / 2;
+      f(
+        'tile',
+        [
+          [B.x0, B.eave, z],
+          [B.x1, B.eave, z],
+          [B.x1, B.roof, mid],
+          [B.x0, B.roof, mid],
+        ],
+        up,
+      );
+    }
+    for (const [x, sign] of [
+      [B.x0, -1],
+      [B.x1, 1],
+    ]) {
+      f(
+        'wall',
+        [
+          [x, B.eave, B.z0],
+          [x, B.eave, B.z1],
+          [x, B.roof, (B.z0 + B.z1) / 2],
+        ],
+        [sign, 0, 0],
+      );
+    }
+    return;
+  }
+
+  const mainEave = B.eave;
+  const mainRidge = B.roof;
+  const mainCentre = (mainFront + B.z1) / 2;
   block(
     f,
-    'light',
-    (B.x0 + B.x1) * 0.5,
-    (B.z0 + B.z1) * 0.5,
-    B.x1 - B.x0,
-    B.z1 - B.z0,
-    -2.1,
-    B.eave,
+    'wall',
+    (B.x0 + bayStart) / 2,
+    mainCentre,
+    bayStart - B.x0,
+    B.z1 - mainFront,
+    base,
+    mainEave,
   );
-  for (const k of [B.z0, B.z1]) {
-    const m = (B.z0 + B.z1) * 0.5;
+  for (const z of [mainFront, B.z1])
     f(
       'tile',
       [
-        [B.x0, B.eave, k],
-        [B.x1, B.eave, k],
-        [B.x1, B.roof, m],
-        [B.x0, B.roof, m],
+        [B.x0, mainEave, z],
+        [bayStart, mainEave, z],
+        [bayStart, mainRidge, mainCentre],
+        [B.x0, mainRidge, mainCentre],
       ],
       up,
     );
-  }
   for (const [x, sign] of [
     [B.x0, -1],
-    [B.x1, 1],
+    [bayStart, 1],
   ])
     f(
       'wall',
       [
-        [x, B.eave, B.z0],
-        [x, B.eave, B.z1],
-        [x, B.roof, (B.z0 + B.z1) * 0.5],
+        [x, mainEave, mainFront],
+        [x, mainEave, B.z1],
+        [x, mainRidge, mainCentre],
       ],
       [sign, 0, 0],
     );
-  if (tier >= 1) {
-    const F = side([B.x0, B.z1], [B.x1, B.z1], -1);
-    for (const u of [3.2, 6.2, 9.2]) lancet(f, o, F, u, B.eave - 5.32, 1.3, 3.9, tier, 'amber');
+
+  // A three-bay blind arcade on the exposed face, with a genuinely recessed masonry backing.
+  panel(f, 'wall', bay, 0, bay.w, base, y0);
+  panel(f, 'light', bay, 0, bay.w, y0, eave - 0.28, -0.22, 0.96);
+  let start = 0;
+  const resolution = tier === 1 ? 6 : 12;
+  const half = 0.79;
+  for (const u of [1.15, 3.18, 5.23]) {
+    panel(f, 'trim', bay, start, u - half, y0, eave - 0.28);
+    const bank = (radius, h, i) => {
+      const angle = (i * Math.PI) / resolution;
+      return [u - radius * Math.cos(angle), y1 + h * Math.sin(angle)];
+    };
+    for (let i = 1; i <= resolution; i++) {
+      const a = bank(half, 0.93, i - 1),
+        b = bank(half, 0.93, i);
+      const outerA = bank(half + 0.23, 1.16, i - 1),
+        outerB = bank(half + 0.23, 1.16, i);
+      f(
+        'trim',
+        [bay.point(...a), bay.point(...b), bay.point(...outerB), bay.point(...outerA)],
+        bay.n,
+        tune(i, Math.round(u)),
+      );
+      f(
+        'wall',
+        [
+          bay.point(...outerA),
+          bay.point(...outerB),
+          bay.point(outerB[0], eave - 0.28),
+          bay.point(outerA[0], eave - 0.28),
+        ],
+        bay.n,
+      );
+      f(
+        'carve',
+        [bay.point(...a), bay.point(...a, -0.22), bay.point(...b, -0.22), bay.point(...b)],
+        down,
+      );
+    }
+    for (const s of [-1, 1]) {
+      const v = u + s * half;
+      f(
+        'carve',
+        [bay.point(v, y0), bay.point(v, y0, -0.22), bay.point(v, y1, -0.22), bay.point(v, y1)],
+        [-s, 0, 0],
+      );
+    }
+    start = u + half;
   }
+  panel(f, 'trim', bay, start, bay.w, y0, eave - 0.28);
+  ledge(f, 'trim', bay, 0, bay.w, eave - 0.28, eave, -0.05, 0.16);
+  ledge(f, 'base', bay, 0, bay.w, foot, y0, -0.17, 0.34);
+  if (tier >= 2) {
+    for (const j of range(13)) {
+      const u = 0.27 + ((bay.w - 0.54) * j) / 12;
+      ledge(
+        f,
+        'carve',
+        bay,
+        u - 0.083,
+        u + 0.083,
+        eave - 0.54,
+        eave - 0.28,
+        0,
+        0.14 + (j % 2) * 0.044,
+      );
+    }
+  }
+  // Santa Leocadia's lower opening and San Miguel's upper stone window share the same axis.
+  const middle = east.w * 0.5;
+  const recesses = [
+    [layout.base + 0.96, 0.43, 0.73],
+    [layout.base + 4.12, 0.76, 1.26],
+  ];
+  panel(f, 'wall', east, 0, middle - 0.45, base, eave);
+  panel(f, 'wall', east, middle + 0.45, east.w, base, eave);
+  let height = base;
+  for (const [sill, width, span] of recesses) {
+    panel(f, 'wall', east, middle - 0.45, middle + 0.45, height, sill);
+    panel(f, 'light', east, middle - 0.45, middle - width / 2, sill, sill + span);
+    panel(f, 'light', east, middle + width / 2, middle + 0.45, sill, sill + span);
+    panel(f, 'metal', east, middle - width / 2, middle + width / 2, sill, sill + span, -0.13);
+    ledge(
+      f,
+      'trim',
+      east,
+      middle - width / 2 - 0.07,
+      middle + width / 2 + 0.07,
+      sill - 0.09,
+      sill,
+      -0.12,
+      0.04,
+    );
+    if (tier >= 2) {
+      for (const div of [-0.17, 0, 0.17])
+        ledge(
+          f,
+          'carve',
+          east,
+          middle + div - 0.024,
+          middle + div + 0.024,
+          sill,
+          sill + span,
+          -0.12,
+          0.01,
+        );
+      for (const j of [0.25, 0.5, 0.75]) {
+        const left = middle - width * 0.4;
+        const right = middle + width * 0.4;
+        const y = sill + span * j;
+        rod(
+          o,
+          'carve',
+          east.point(left, y, -0.028),
+          east.point(middle, y + span * 0.105, -0.028),
+          0.041,
+        );
+        rod(
+          o,
+          'carve',
+          east.point(middle, y + span * 0.105, -0.028),
+          east.point(right, y, -0.028),
+          0.041,
+        );
+        rod(
+          o,
+          'carve',
+          east.point(left, y, -0.03),
+          east.point(middle, y - span * 0.105, -0.03),
+          0.041,
+        );
+        rod(
+          o,
+          'carve',
+          east.point(middle, y - span * 0.105, -0.03),
+          east.point(right, y, -0.03),
+          0.041,
+        );
+      }
+    }
+    height = sill + span;
+  }
+  panel(f, 'wall', east, middle - 0.45, middle + 0.45, height, eave);
+  panel(f, 'wall', side([B.x1, B.z1], [bayStart, B.z1]), 0, bay.w, base, eave);
+  f(
+    'wall',
+    [
+      [B.x1, eave, B.z1],
+      [B.x1, eave, B.z0],
+      [B.x1, ridge, apex],
+    ],
+    [1, 0, 0],
+  );
+  for (const z of [B.z0, B.z1])
+    f(
+      'tile',
+      [
+        [bayStart, eave, z],
+        [B.x1, eave, z],
+        [B.x1, ridge, apex],
+        [bayStart, ridge, apex],
+      ],
+      up,
+    );
 }
+
 function portico(f, o, tier) {
   for (const [i, P] of layout.portals.entries()) {
     const [a, b] = layout.portalBands[i],

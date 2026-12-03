@@ -66,7 +66,12 @@ import {
 } from './floating-homes';
 import { batchGroundCrowns } from './ground-crowns';
 import { corridor } from './infill-geometry';
-import { contextLabelForPolygon, isLandcoverDesignation, landcoverLabel } from './labels';
+import {
+  contextLabelForPolygon,
+  isCemeteryOutline,
+  isLandcoverDesignation,
+  landcoverLabel,
+} from './labels';
 import { landSiteProps, prepareLandSites } from './land-sites';
 import {
   isMapOverrideFeature,
@@ -240,14 +245,17 @@ export function scatterRequestFromTile(
       ],
     },
   ];
+  const physicalCover: ScatterPolygon[] = [];
   for (const feature of tile.landcover) {
     if (isLandcoverDesignation(feature)) continue;
     const label = landcoverLabel(feature);
     // The class the ground material paints this polygon as, for `crowns` rules.
     const appearance = landcoverAppearance(feature);
+    // A cemetery's administrative extent may overlay a patch of woodland or a garden.
+    const layer = isCemeteryOutline(feature) ? polygons : physicalCover;
     for (const polygon of feature.polygons) {
       const { outline, holes } = toMeters(polygon, size);
-      polygons.push({
+      layer.push({
         label,
         ...(appearance !== label ? { appearance } : {}),
         ring: outline,
@@ -301,7 +309,7 @@ export function scatterRequestFromTile(
     }
   }
   return {
-    polygons,
+    polygons: polygons.concat(physicalCover),
     exclusions,
     emitBounds: [0, 0, size, size],
     // global = (local - origin) * unitsPerMeter puts cells on the projected world grid.

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.antwerp_maison_guiette",
+  "kind": "static-structure",
+  "title": "Maison Guiette, Antwerp",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.antwerp_maison_guiette",
+        "output": "assets/places/u1/u15/antwerp_maison_guiette/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0d6afb1f61f8388f313a6587d3da0bf9504ecf115dc3f023cbb03cdd636d53e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "antwerp_maison_guiette",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "guiette",
+        "path": "models/guiette.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

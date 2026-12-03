@@ -1,0 +1,289 @@
+{
+  "candidateId": "landwasser_viaduct",
+  "unescoId": "1276",
+  "status": "current-source-and-runtime-verified; outer-western-grade-pending",
+  "geometry": {
+    "master": {
+      "triangles": 7252,
+      "vertices": 14504,
+      "materials": 6,
+      "bytes": 613040,
+      "sha256": "sha256:f34613be7f5b5f4faa5ae945f1d4d1f18ee4f5bb894ea7e7e2e9203aa42e1a2d"
+    },
+    "tiers": [
+      {
+        "name": "Skyline",
+        "triangles": 944,
+        "draws": 5,
+        "maxTriangles": 1000
+      },
+      {
+        "name": "District",
+        "triangles": 3114,
+        "draws": 6,
+        "maxTriangles": 4000
+      },
+      {
+        "name": "Street",
+        "triangles": 6788,
+        "draws": 6,
+        "maxTriangles": 16000
+      },
+      {
+        "name": "Closeup",
+        "triangles": 7252,
+        "draws": 6,
+        "maxTriangles": 64000
+      }
+    ],
+    "gltf": {
+      "errors": 0,
+      "warnings": 0,
+      "embeddedImages": 0
+    },
+    "tests": "Deterministic --check; 30 arch opening rays, 18 crown rays, 10 pier rays, 26 rail-top rays, three clear portal rays through the 8 m lining plus a head hit, and all 28 mapped centreline stations.",
+    "validationCommand": "node .artifacts/unesco-landwasser-fit/validate.mjs",
+    "validationReportHash": "sha256:3e99def1a47f2c0707eb745b9f9da62024759cfa4520e6240c13ad28db287651",
+    "westernApproach": {
+      "report": ".artifacts/unesco-landwasser-fit/western-source-checks.json",
+      "hash": "sha256:fbb274b9ae40a024582fed0cb841b43472a1cb39c5affa4c0cd91d232f61ee22",
+      "length": 20.584206541961283,
+      "modelJoinError": 2.220446049250313e-16,
+      "railTopProbesPerLevel": 12
+    }
+  },
+  "placement": {
+    "feature": "way/22986000",
+    "wikidata": "Q113645",
+    "cell": "u0q",
+    "anchor": [
+      9.6759689,
+      46.680779850463324
+    ],
+    "heading": -0.4505539771381238,
+    "datum": "sea-level",
+    "elevation": 1054,
+    "streamSafety": {
+      "compiledShard": "structures/placements/cells/u0.json",
+      "status": "draft",
+      "defaultQuery": [],
+      "explicitProposalQuery": [],
+      "includeDraftQuery": [
+        "landwasser-viaduct"
+      ],
+      "roadReplacementPresent": false,
+      "footprintReplacementEnabled": false
+    }
+  },
+  "nativeFit": {
+    "sampleCount": 85,
+    "stockHeightAboveDeckMetres": [
+      7.730641362739561,
+      25.955762150597593
+    ],
+    "westDeckAndStockMetres": [
+      1054,
+      1064.9799857250591
+    ],
+    "southEastDeckAndStockMetres": [
+      1056.4302363069917,
+      1082.3859984575893
+    ],
+    "finerTileCheck": {
+      "source": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/16/34529/23135.png",
+      "status": 404
+    },
+    "status": "pending",
+    "finding": "The approach emerges continuously after the terrain cut. The trial blends up to the coarse terrain over the next 67 m at about 10.7% grade, and the near native retaining wall remains a simple solid slab. The surveyed track profile and a credible return to the stock terrain have not been verified."
+  },
+  "archiveOwnership": {
+    "bridge": 35184395074832,
+    "approach": 35184399344170,
+    "tunnels": [
+      35184395074830,
+      35184395074831
+    ],
+    "river": 35184478492308,
+    "scratchProposalHash": "sha256:2863bae81df6373d0e71447f103ee6984cdd18f95837a00a91ba48dda35f814f",
+    "tests": [
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 17264,
+          "y": 11567,
+          "hash": "sha256:2f07f8f82f5d4511916afaad745a77a9c492dedaa2cdb14625e99cc4c95e7370"
+        },
+        "before": 9,
+        "after": 30,
+        "removed": [
+          35184395074832
+        ],
+        "tunnels": [
+          35184395074830
+        ],
+        "approach": 35184399344170,
+        "approachConnectionHints": [
+          {
+            "point": [
+              0.4539696230077035,
+              0.47771692398195487
+            ],
+            "elevation": 1054,
+            "radius": 20
+          }
+        ],
+        "river": 35184478492308,
+        "restored": true,
+        "waterAndRoutesUnchanged": true
+      },
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 17264,
+          "y": 11568,
+          "hash": "sha256:b94ed6ab7829cca64446bed13e877318ce28f37c4826bf356f0a3f0bb5f65938"
+        },
+        "before": 7,
+        "after": 38,
+        "removed": [],
+        "tunnels": [
+          35184395074831
+        ],
+        "approachConnectionHints": [],
+        "river": 35184478492308,
+        "restored": true,
+        "waterAndRoutesUnchanged": true
+      }
+    ],
+    "finding": "The scratch activation removes only the bridge from the rail layer. Two native tiles preserve the independent routes, tunnel records, river, landcover and points of interest. The catalog draft carries zero road replacements."
+  },
+  "daylightReview": {
+    "status": "source-study-only; native-review-pending",
+    "sourceHash": "sha256:1ede76ff2fbcbe1fe8cb72126e581cac7a55ed098f4e600a297202efd0d5bfdf",
+    "references": "reference-observations.json",
+    "sharedMaterialGraphs": [
+      "matgraph:molen.worldgen.material.metal_painted",
+      "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "matgraph:molen.worldgen.material.stone_limestone",
+      "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "matgraph:molen.worldgen.material.wood_plain"
+    ],
+    "observation": "The revised near portal joins a pale warm-gray faceted rock face. The railway geometry remains clear through the short lining. The gorge study exposes the bridge, but the rock return still has visible ground seams and the old low pier camera falls beneath the proposed grade. It lacks native landcover/river/rail integration; this is a failed placement study, not appearance approval.",
+    "frames": [
+      {
+        "path": ".artifacts/unesco-landwasser-fit/shared-six-arches-and-five-piers.png",
+        "sha256": "sha256:7e0a7f9bef166d78ed8146df75826fadeb3ec652b7ab8d424259088dc0463dbc"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/shared-piers-below-the-curved-deck.png",
+        "sha256": "sha256:fc54b61b4b05b16210032b03a45ad72a040626fd1db1c8938188bbaf146cf14d"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/shared-metre-gauge-track-and-tunnel-mouth.png",
+        "sha256": "sha256:3e808bee8c60e1938936e03dceeb3af1592270c4d1ffa34590590108c058d3ab"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/shared-full-plan-curve-and-portal.png",
+        "sha256": "sha256:12e4993a927f8d6a8afe17b8ca4e8ff57817207ba916d29c841b70ab56645d01"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/shared-stock-at-surveyed-deck.png",
+        "sha256": "sha256:6781946cd16c098f78389654b21f448614c79f47a203c0d31c1a4ec29a2443ed"
+      }
+    ],
+    "runtimeSync": "Pending targeted canonical import and regeneration of all four runtime LODs.",
+    "currentPalette": {
+      "status": "inspected-in-current-closeup-and-district-trial",
+      "references": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:CH_RHB_Landwasser_Viadukt.jpg",
+          "hash": "sha256:ac2bf5dfabf62f545a4a2fe69de810fbbaab8e404a9f9712ec48b321a679a51c",
+          "credit": "Daniel Schwen / Wikimedia Commons"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:CH_Landwasser_1.jpg",
+          "hash": "sha256:77896d153c3baf7f1d572d124572e638670efafb41c6c6dc07d5e020af494e94",
+          "credit": "Daniel Schwen / Wikimedia Commons"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Landwasserviadukt_from_viewpoint_south_2022-09-25_07.jpg",
+          "hash": "sha256:c7e54db96da12029b46c10bf37f2ab453dc5ff25f063a59b7b8361b800dcab0c",
+          "credit": "Leonhard Lenz / Wikimedia Commons"
+        }
+      ],
+      "view": ".artifacts/unesco-landwasser-fit/native-authored-west-bench-graded-west-route.png",
+      "viewHash": "sha256:e81f3c28192fede1ac94c36d9805dc1767cc04d6b820d7689835cf8cb8b9e60d",
+      "notes": "The stone wall and coping carry the same gray limestone and lighter edge as the viaduct. Muted brown open guardrails and dark rails maintain the contrast in the daylight references. The remaining stock rail bed is lighter and the generic plates remain visible.",
+      "skylineScope": "The four GLB levels bind the same palette roles; no current far-skyline native color capture."
+    }
+  },
+  "limitations": [
+    "The 121.512 m mapped rail segment controls the six openings. The existing physical-length discrepancy remains: historical descriptions record 136 m of masonry and the operator gives 142 m including the adjoining leaning viaduct. This model does not claim six surveyed 20 m clear spans. Pier bearing levels remain photo estimates.",
+    "The historical rail datum is 1054 m with a 20‰ grade. Unmodified stock Terrarium remains 7.73–25.96 m above the deck. No global terrain adjustment or placement activation was made.",
+    "The immediate cliff follows cached OSM cliff 919386241 horizontally. Its relief and 40 m upper extent are a daylight-photo reconstruction; the 8 m lining covers only the near tunnel mouth. The remainder of the Landwasser Tunnel is separate.",
+    "The bounded gorge grid and portal cutout are scratch proposals. Their isolated shared-material study is not proof of the complete World Explorer PMTiles, landcover, river and approach rendering. Native terrain/cliff seams and road contact must be reviewed before installation.",
+    "Six metres of concealed lower pier shaft now allow the existing estimated footings to meet a sloped terrain reconstruction; these are not surveyed foundations."
+  ],
+  "previousReviewedSource": {
+    "hash": "sha256:a0cf20c19adba54f744f842f738058640cb6c9d942ea8a7db9650c928a5c1de3",
+    "isolatedImportedHash": "sha256:ccaad08a73a0f91d9273872defc3c5830d9eef20b75e718b378296c3dec4fd49",
+    "daylightReview": {
+      "references": "reference-observations.json",
+      "sharedMaterialGraphs": [
+        "matgraph:molen.worldgen.material.metal_painted",
+        "matgraph:molen.worldgen.material.stone_basalt_raw",
+        "matgraph:molen.worldgen.material.stone_limestone",
+        "matgraph:molen.worldgen.material.stone_limestone_weathered",
+        "matgraph:molen.worldgen.material.wood_plain"
+      ],
+      "observation": "The pale gray-buff deck face, darker mottled arch barrels, and thin brown-to-dark rails read in the same relative order as the daylight photographs. The shared limestone reads slightly warmer and more even than the coarse exposed rubble. The open rounded lining reads darker than the portal surround.",
+      "frames": [
+        {
+          "path": ".artifacts/unesco-landwasser/shared-six-arches-and-five-piers.png",
+          "sha256": "sha256:f3ca37d9c680bfd0e796745fa4db451bcb867fee503697cec8f645f750287298",
+          "observation": "Shared graphs under neutral light show six open spans and five piers."
+        },
+        {
+          "path": ".artifacts/unesco-landwasser/shared-piers-below-the-curved-deck.png",
+          "sha256": "sha256:1e015150867c60ee3e082a8cae33839e4d81550098d2e390a20d848f348f5529",
+          "observation": "The underside shows the tapered supports and darker masonry in the arch barrels."
+        },
+        {
+          "path": ".artifacts/unesco-landwasser/shared-metre-gauge-track-and-tunnel-mouth.png",
+          "sha256": "sha256:3075d6196f0c8882ca5101dc3bbfd8d1b914a0002b46612e980a22257ee7dda6",
+          "observation": "The close view shows muted rails and ballast, brown metalwork, and the darker open lining at the bridge-end mouth."
+        },
+        {
+          "path": ".artifacts/unesco-landwasser/shared-full-plan-curve-and-portal.png",
+          "sha256": "sha256:0c4ca071096d52a9931b125bff2fb2c0199e68e2126b5c8f14ac8a33cd02162b",
+          "observation": "The elevated view shows the plan curve and the portal tangent."
+        },
+        {
+          "path": ".artifacts/unesco-landwasser/shared-stock-at-surveyed-deck.png",
+          "sha256": "sha256:38e63bd864b1402cd6e7fe1296dba38140ce4776beb85dd1c878cececdb86981",
+          "observation": "The source-scale stock Terrarium draw conceals the deck at its historical elevation."
+        },
+        {
+          "path": ".artifacts/unesco-landwasser/portable-lit.png",
+          "sha256": "sha256:cfb1ba4c2e311ebdb4a395a7bccace2487b55dfd5befc465b90fcc41808cc9c3",
+          "observation": "The Molen portable fixture shows the six openings and evenly thin deck in a neutral scene."
+        },
+        {
+          "path": ".artifacts/unesco-landwasser/portable-turntable/contact.jpg",
+          "sha256": "sha256:a0db7751125d998d25169a887f60b38eb38af94030590c318ce9cb8138dad31d",
+          "observation": "Four portable turntable angles check the profile, both end tangents, and the plan curve."
+        }
+      ]
+    },
+    "portableSimulationHash": "sha256:126890781ddd01a44380db7f463e65815f1927edf5a223aaf87829edd4da0e77"
+  },
+  "nativeViewerReview": {
+    "path": "native-placement-review.json",
+    "hash": "sha256:f4b739d928b23d04370470475fb9e5fc442e1b8633546c0f9fa21a5d6ff30718",
+    "sourceHash": "sha256:f34613be7f5b5f4faa5ae945f1d4d1f18ee4f5bb894ea7e7e2e9203aa42e1a2d",
+    "runtimeHash": "sha256:4e774ff4cb4422a9d0e1602acae3a5d17ae5be6724f9fe2fdaeb1f8049d0c1b4",
+    "status": "pending-western-tunnel-mouths",
+    "inspectedFrames": 12
+  }
+}

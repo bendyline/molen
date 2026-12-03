@@ -1,0 +1,52 @@
+{
+  "format": "molen/scene@3",
+  "name": "House IIC, Agrigento Insula II neutral study",
+  "seed": "agrigento_residential_house_iic",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": { "mode": "fixed", "position": [-26, 15, 20], "lookAt": [-4, 0, -1], "fov": 47 },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.agrigento_residential_house_iic",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [0.49, 0.75, 0.52],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.54, 0], "rot": [0.01, 0, 0.014, 0.99985] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [100, 1.1, 100] },
+          "materialRef": "palette:#bab6aa",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

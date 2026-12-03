@@ -1,0 +1,322 @@
+{
+  "id": "kouto_historic_mosque",
+  "planId": "kouto_historic_mosque",
+  "title": "Mosque of Kouto",
+  "assetId": "molen.worldgen.structure.kouto_historic_mosque",
+  "category": "religious",
+  "collectionId": "sudanese_style_mosques_in_northern_cote_d_ivoire",
+  "mapFeatureId": "way/391642123",
+  "wikidataId": "Q65727045",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -6.413941,
+    "latitude": 9.890863
+  },
+  "visualBrief": "A projecting earthen tower, narrower pointed buttresses and a recessed door shape the mosque exterior.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ec/ecg/kouto_historic_mosque/models/kouto-historic-mosque-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.yafohi-travel.com/site-touristique/1365/la-mosquee-seculaire-de-kouto",
+    "https://whc.unesco.org/en/list/1648/maps",
+    "https://whc.unesco.org/document/198280",
+    "https://www.openstreetmap.org/way/391642123"
+  ],
+  "geographicProposal": {
+    "id": "kouto-historic-mosque",
+    "title": "Mosque of Kouto",
+    "asset": "molen.worldgen.structure.kouto_historic_mosque",
+    "anchor": [
+      -6.413941,
+      9.890863
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 377.320756,
+    "bounds": [
+      -6.414004537374078,
+      9.890812333774548,
+      -6.41387656262982,
+      9.890913566234127
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q65727045",
+      "names": [
+        "Mosque of Kouto",
+        "Mosque of Kouto"
+      ],
+      "maxDistance": 30.75
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.967821,
+          -2.504689
+        ],
+        [
+          4.309831,
+          -3.629016
+        ],
+        [
+          5.066519,
+          2.51582
+        ],
+        [
+          -4.222099,
+          3.640147
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -4.967821,
+            -2.504689
+          ],
+          [
+            4.309831,
+            -3.629016
+          ],
+          [
+            5.066519,
+            2.51582
+          ],
+          [
+            -4.222099,
+            3.640147
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/391642123",
+    "note": "The named native outline fixes footprint and heading. The exterior projections and roof heights are photograph-fitted.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:192a86e0c1c23cbe52c45acdd7f2bcf9c0fd2489553f716a63234e33d853f692"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "adobe": {
+        "slot": "wall",
+        "graph": "earth_adobe",
+        "roughness": 0.98
+      },
+      "earth": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.96
+      },
+      "shade": {
+        "slot": "window",
+        "graph": "wood_vertical",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/ec/ecg/kouto_historic_mosque/models/kouto-historic-mosque-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "graph": "wood_vertical",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 377.49050400000004,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.025748,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "earthen-terrace-and-towers",
+      "position": [
+        15.58,
+        14.929748,
+        18.45
+      ],
+      "lookAt": [
+        0,
+        2.857748,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "entry-torons-and-contreforts",
+      "position": [
+        -6.5600000000000005,
+        3.3697480000000004,
+        14.76
+      ],
+      "lookAt": [
+        0,
+        2.3201479999999997,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "contrasting-tower-profile",
+      "position": [
+        -17.63,
+        11.649748,
+        -18.86
+      ],
+      "lookAt": [
+        0,
+        2.9585479999999995,
+        0
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "The external form is approximate where photographs show a partial elevation. Interiors, construction timbers within the walls and small earthen decoration are outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.49972677230835,
+      -0.7578319907188416,
+      -4.053937911987305
+    ],
+    "max": [
+      5.474050045013428,
+      6.6897478103637695,
+      3.9633755683898926
+    ]
+  },
+  "size": [
+    10.973776817321777,
+    7.447579801082611,
+    8.017313480377197
+  ],
+  "mesh": {
+    "triangles": 3896,
+    "vertices": 7550,
+    "materials": 4,
+    "bytes": 321444,
+    "sha256": "sha256:3db1b0711b07de8f3c10122a7ed0bd77ce097439ee0792698deb7fcc79e66aab"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

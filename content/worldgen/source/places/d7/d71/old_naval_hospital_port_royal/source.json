@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.old_naval_hospital_port_royal",
+  "kind": "static-structure",
+  "title": "Old Naval Hospital, Port Royal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.old_naval_hospital_port_royal",
+        "output": "assets/places/d7/d71/old_naval_hospital_port_royal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:865a580f4ebcd3ddc7fe3adaf86d97be5e7a48ecf5e7e64dbfe61843387b308f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "old_naval_hospital_port_royal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "old-naval-hospital-port-royal-coastal-model",
+        "path": "models/old-naval-hospital-port-royal-coastal-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

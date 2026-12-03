@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cleveland_museum_of_art",
+  "kind": "static-structure",
+  "title": "Cleveland Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cleveland_museum_of_art",
+        "output": "assets/places/dp/dpm/cleveland_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0f0a799d178ee0f008b192ad20ce22b797b86613e9bec13f6f0f8cca2a3bb976"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cleveland_museum_of_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cleveland-museum-beaux-arts-and-glass-atrium-model",
+        "path": "models/cleveland-museum-beaux-arts-and-glass-atrium-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

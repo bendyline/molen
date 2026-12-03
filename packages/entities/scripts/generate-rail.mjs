@@ -12,6 +12,7 @@
  */
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -166,6 +167,9 @@ for (const slug of (await readdir(root, { withFileTypes: true }))
   .sort()) {
   if (selection && !selection.includes(slug)) continue;
   const directory = resolve(root, slug);
+  // A bundle is a folder with a source.json, as the asset build reads them. A folder that holds
+  // only outputs, such as the ignored GLB of a removed bundle, is not one.
+  if (!existsSync(resolve(directory, 'source.json'))) continue;
   const recipe = JSON.parse(await readFile(resolve(directory, 'models/recipe.json'), 'utf8'));
   const build = RAIL_BUILDERS[recipe.model];
   if (!build) throw new Error(`${slug}: unknown rail builder ${recipe.model}`);

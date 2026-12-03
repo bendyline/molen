@@ -1,0 +1,434 @@
+{
+  "id": "naples_santa_chiara_basilica",
+  "planId": "naples_santa_chiara_basilica",
+  "title": "Basilica of Santa Chiara, Naples",
+  "assetId": "molen.worldgen.structure.naples_santa_chiara_basilica",
+  "category": "church",
+  "mapFeatureId": "way/261250167",
+  "wikidataId": "Q810104",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.252910017967,
+    "latitude": 40.846822965131
+  },
+  "visualBrief": "Santa Chiara rises above Naples with a long copper-covered tuff nave, a six-lobed Gothic rose window, three open entrance arches and a stepped rear choir.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr6/naples_santa_chiara_basilica/models/basilica.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/726/maps/",
+    "https://www.italia.it/it/campania/napoli/luoghi-della-cultura/complesso-monumentale-di-santa-chiara",
+    "https://bibliotecauniversitarianapoli.cultura.gov.it/it/445/complesso-monumentale-di-santa-chiara",
+    "https://www.naples-napoli.org/en/santa-chiara-church/",
+    "https://www.openstreetmap.org/way/261250167"
+  ],
+  "geographicProposal": {
+    "id": "naples-santa-chiara-basilica",
+    "title": "Basilica of Santa Chiara, Naples",
+    "asset": "molen.worldgen.structure.naples_santa_chiara_basilica",
+    "anchor": [
+      14.252910017967,
+      40.846822965131
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 44.15,
+    "bounds": [
+      14.252425149522432,
+      40.84631613932163,
+      14.25344125047756,
+      40.847275864315776
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q810104",
+      "names": [
+        "Basilica of Santa Chiara, Naples",
+        "Basilica di Santa Chiara",
+        "Basilica of Santa Chiara",
+        "Santa Chiara",
+        "Basilica di Santa Chiara (Napoli)"
+      ],
+      "maxDistance": 17
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -12.169689356116578,
+          -48.41688703419641
+        ],
+        [
+          14.66766573721543,
+          -6.504942731466144
+        ],
+        [
+          23.046444625826553,
+          6.586229316424578
+        ],
+        [
+          32.10731506231241,
+          20.74604231119156
+        ],
+        [
+          42.73446979303844,
+          37.22126221843064
+        ],
+        [
+          16.057111482601613,
+          54.42001671809703
+        ],
+        [
+          9.185670705512166,
+          43.76681234501302
+        ],
+        [
+          5.387852335115895,
+          37.92257143743336
+        ],
+        [
+          0.7732082838192582,
+          30.809289114549756
+        ],
+        [
+          -7.319260572316125,
+          18.196832701563835
+        ],
+        [
+          -30.58616114454344,
+          -18.47180824773386
+        ],
+        [
+          -38.83020590036176,
+          -31.35151682794094
+        ],
+        [
+          -25.306267312029377,
+          -40.001083094626665
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the exact basilica building while preserving adjacent native campanile, cloister, forecourt and streets."
+    },
+    "source": "https://www.openstreetmap.org/way/261250167",
+    "note": "Fit the exact basilica outline and entrance axis. Keep the freestanding Campanile and monastery cloister independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0c67154653c65b325a87bf16807447e9ef8a5da51205740ab45924968c5c9271"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "tuff": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.96
+      },
+      "cutstone": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.93
+      },
+      "piperno": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.8,
+        "metallic": 0.09
+      },
+      "flatroof": {
+        "slot": "roof",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Muted leaded window glass",
+        "roughness": 0.76
+      }
+    },
+    "errorMeters": 1.11,
+    "module": "content/worldgen/source/places/sr/sr6/naples_santa_chiara_basilica/models/basilica.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "tuff": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "cutstone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "piperno": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.8,
+            "metallic": 0.09
+          },
+          "flatroof": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Muted leaded window glass",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 0.36
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "tuff": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "cutstone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "piperno": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.8,
+            "metallic": 0.09
+          },
+          "flatroof": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Muted leaded window glass",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 0.117
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "tuff": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "cutstone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "piperno": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.8,
+            "metallic": 0.09
+          },
+          "flatroof": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Muted leaded window glass",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 0.032
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.4,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        18.9,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northwest-rose-and-copper-nave",
+      "position": [
+        -111.67070588755186,
+        45,
+        -51.977432089089355
+      ],
+      "lookAt": [
+        -2.1574592392368825,
+        19.8,
+        -3.368288828326843
+      ],
+      "fov": 48
+    },
+    {
+      "name": "three-open-pointed-arches-and-recessed-entrance",
+      "position": [
+        -48.636425393971926,
+        8,
+        -55.53825820906345
+      ],
+      "lookAt": [
+        -23.732051631605707,
+        9.9,
+        -37.05117711159527
+      ],
+      "fov": 63
+    },
+    {
+      "name": "rear-choir-gable-and-cloister-elevation",
+      "position": [
+        90.44829328270811,
+        24,
+        59.63309686948366
+      ],
+      "lookAt": [
+        17.852975204685205,
+        17.6,
+        27.872590054404625
+      ],
+      "fov": 54
+    },
+    {
+      "name": "rose-tracery-and-tuff-buttresses",
+      "position": [
+        -51.59744938196107,
+        28.7,
+        -45.32883428101771
+      ],
+      "lookAt": [
+        -21.25097350648329,
+        24.75,
+        -33.1776449590194
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The nave, porch and rear choir follow the native basilica footprint. Elevations, fine tracery and copper roof details use photographic proportions.",
+    "The detached campanile, cloister, cemetery, archaeological remains and church interior are separate features."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -38.996822357177734,
+      -8.770000457763672,
+      -48.57016372680664
+    ],
+    "max": [
+      42.725521087646484,
+      47.279998779296875,
+      54.39371109008789
+    ]
+  },
+  "size": [
+    81.72234344482422,
+    56.04999923706055,
+    102.96387481689453
+  ],
+  "mesh": {
+    "triangles": 16036,
+    "vertices": 40548,
+    "materials": 7,
+    "bytes": 1656404,
+    "sha256": "sha256:bb73026abcd316000e78695b831ae225f0071cc4a96b10bbdfeaddcc9273acb5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

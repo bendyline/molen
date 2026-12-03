@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.south_theatre_cyrene",
+  "kind": "static-structure",
+  "title": "South Theatre, Cyrene",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.south_theatre_cyrene",
+        "output": "assets/places/sm/smz/south_theatre_cyrene/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c04079570d9b63adcc6daf4ffe36c3ff931575b6ff3ce2f0ef93538bec049beb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "south_theatre_cyrene",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "south-theatre-cyrene-ruins",
+        "path": "models/south-theatre-cyrene-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

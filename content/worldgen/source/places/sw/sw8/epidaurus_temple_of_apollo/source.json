@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_temple_of_apollo",
+  "kind": "static-structure",
+  "title": "Temple of Apollo, Lower Epidaurus Sanctuary",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "foundation-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_temple_of_apollo",
+        "output": "assets/places/sw/sw8/epidaurus_temple_of_apollo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37ee8bc72ec17db9a1a7c29171ca25b77a4ad6da6131b03699ef986e51d9f569"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_temple_of_apollo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

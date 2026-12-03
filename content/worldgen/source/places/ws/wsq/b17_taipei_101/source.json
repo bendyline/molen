@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b17_taipei_101",
         "output": "assets/places/ws/wsq/b17_taipei_101/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:a9afabfa3fabe8e9063258335c67e9033cbcb34814b09c4e0e9cd6c1a68ab284"
+        "sha256": "sha256:b0fb4aa5b4db1e5ed9f1cb6afe5c334b0ee6150422934af9517024f30c678a47"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b17_taipei_101",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

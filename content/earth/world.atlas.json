@@ -54506,6 +54506,156 @@
           [73.6, 15.882090909090923]
         ]
       ]
+    },
+    {
+      "id": "site.stockholm.skogskyrkogarden",
+      "title": "Woodland Cemetery, Stockholm",
+      "priority": 24,
+      "bbox": [18.0949504, 59.2628147, 18.1103909, 59.2793372],
+      "polygons": [
+        [
+          [18.1005308, 59.266699],
+          [18.0988805, 59.2664897],
+          [18.0980192, 59.2664162],
+          [18.0967358, 59.2686778],
+          [18.0967127, 59.2687028],
+          [18.0966525, 59.2688167],
+          [18.0960041, 59.2699569],
+          [18.0949504, 59.2718842],
+          [18.0949571, 59.2729311],
+          [18.0949639, 59.2729654],
+          [18.0949679, 59.2730727],
+          [18.0949733, 59.273215],
+          [18.0953736, 59.2752933],
+          [18.0954226, 59.2756122],
+          [18.0954403, 59.2757173],
+          [18.095765, 59.2774355],
+          [18.0957843, 59.2775219],
+          [18.0959536, 59.2785153],
+          [18.095955, 59.2792949],
+          [18.0960779, 59.2792975],
+          [18.0972952, 59.2793349],
+          [18.0974456, 59.2791639],
+          [18.0979156, 59.2790906],
+          [18.0981364, 59.2791072],
+          [18.0983272, 59.2791925],
+          [18.0984132, 59.2793228],
+          [18.0994355, 59.2793372],
+          [18.0999108, 59.2793302],
+          [18.1000763, 59.2793318],
+          [18.1012096, 59.2789862],
+          [18.1047887, 59.2783898],
+          [18.1066169, 59.2779514],
+          [18.109036, 59.2769778],
+          [18.1096019, 59.2768092],
+          [18.1096042, 59.2767942],
+          [18.1096744, 59.2763296],
+          [18.1097629, 59.275876],
+          [18.1097584, 59.275831],
+          [18.1097334, 59.2755828],
+          [18.1096824, 59.2751114],
+          [18.1095858, 59.2748044],
+          [18.1094115, 59.2742727],
+          [18.1092211, 59.2736573],
+          [18.1090843, 59.2732065],
+          [18.1091781, 59.2728419],
+          [18.1092774, 59.2724047],
+          [18.1095376, 59.2720416],
+          [18.1099471, 59.2714699],
+          [18.1091907, 59.2706236],
+          [18.1064624, 59.2675708],
+          [18.1064639, 59.2671085],
+          [18.1099658, 59.2646784],
+          [18.1103909, 59.2633664],
+          [18.1099583, 59.2628147],
+          [18.1078581, 59.2632276],
+          [18.1078396, 59.2632312],
+          [18.1082373, 59.2636809],
+          [18.1067285, 59.2642898],
+          [18.1040763, 59.2644565],
+          [18.1031513, 59.2657052],
+          [18.1023034, 59.2669634],
+          [18.1016056, 59.2668401]
+        ]
+      ],
+      "bindings": {
+        "buildings": [
+          {
+            "when": {
+              "class": [
+                "house",
+                "detached",
+                "semidetached",
+                "residential",
+                "bungalow",
+                "cabin",
+                "terrace",
+                "townhouse",
+                "townhouses",
+                "farmhouse"
+              ],
+              "levelsMin": 4
+            },
+            "style": "molen.worldgen.generic.house"
+          },
+          {
+            "when": {
+              "class": ["yes", "building"],
+              "contextClass": ["residential"],
+              "levelsMin": 4
+            },
+            "style": "molen.worldgen.generic.house"
+          },
+          {
+            "when": {
+              "class": [
+                "house",
+                "detached",
+                "semidetached",
+                "residential",
+                "bungalow",
+                "cabin",
+                "terrace",
+                "townhouse",
+                "townhouses",
+                "farmhouse"
+              ],
+              "notClass": ["apartments", "dormitory"],
+              "hasHeight": false
+            },
+            "style": "molen.worldgen.catalog.danish_farmhouse",
+            "variants": [
+              { "style": "molen.worldgen.catalog.danish_farmhouse", "weight": 1 },
+              { "style": "molen.worldgen.catalog.finnish_log_cabin", "weight": 1 },
+              { "style": "molen.worldgen.catalog.swedish_cottage", "weight": 1 }
+            ]
+          },
+          {
+            "when": {
+              "class": ["yes", "building"],
+              "contextClass": ["residential"],
+              "hasHeight": false,
+              "areaMax": 700
+            },
+            "style": "molen.worldgen.catalog.danish_farmhouse",
+            "variants": [
+              { "style": "molen.worldgen.catalog.danish_farmhouse", "weight": 1 },
+              { "style": "molen.worldgen.catalog.finnish_log_cabin", "weight": 1 },
+              { "style": "molen.worldgen.catalog.swedish_cottage", "weight": 1 }
+            ]
+          },
+          {
+            "when": { "class": ["boathouse"] },
+            "style": "molen.worldgen.catalog.norwegian_boathouse",
+            "variants": [{ "style": "molen.worldgen.catalog.norwegian_boathouse", "weight": 1 }]
+          },
+          {
+            "when": { "class": ["community_centre"] },
+            "style": "molen.worldgen.fantasy.hall",
+            "variants": [{ "style": "molen.worldgen.fantasy.hall", "weight": 1 }]
+          }
+        ]
+      }
     }
   ],
   "default": {

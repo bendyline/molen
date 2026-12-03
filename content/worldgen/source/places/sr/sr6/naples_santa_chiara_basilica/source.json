@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.naples_santa_chiara_basilica",
+  "kind": "static-structure",
+  "title": "Basilica of Santa Chiara, Naples",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.naples_santa_chiara_basilica",
+        "output": "assets/places/sr/sr6/naples_santa_chiara_basilica/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb73026abcd316000e78695b831ae225f0071cc4a96b10bbdfeaddcc9273acb5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "naples_santa_chiara_basilica",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "basilica",
+        "path": "models/basilica.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

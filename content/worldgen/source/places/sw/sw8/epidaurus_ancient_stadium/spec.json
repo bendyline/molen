@@ -1,0 +1,306 @@
+{
+  "id": "epidaurus_ancient_stadium",
+  "planId": "epidaurus_ancient_stadium",
+  "title": "Ancient Stadium of Epidaurus",
+  "assetId": "molen.worldgen.structure.epidaurus_ancient_stadium",
+  "category": "stadium",
+  "mapFeatureId": "way/150018013",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.0731800198555,
+    "latitude": 37.59737016960324
+  },
+  "visualBrief": "The 181 m ancient stadium run, interrupted stone seating carved into the two banks, dark eastern starting posts, pitched shafts of earth and grass, and an open western end.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_ancient_stadium/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.openstreetmap.org/way/150018013",
+    "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Asclepius_at_Epidaurus_-_Stadium_-_52042191951.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Asclepius_at_Epidaurus_-_Stadium_-_52041150962.jpg"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-ancient-stadium",
+    "title": "Ancient Stadium of Epidaurus",
+    "asset": "molen.worldgen.structure.epidaurus_ancient_stadium",
+    "anchor": [
+      23.0731800198555,
+      37.59737016960324
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 321.4808422805072,
+    "bounds": [
+      23.071772124365125,
+      37.59670434098909,
+      23.074594175634875,
+      37.59802926463884
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Ancient Stadium of Epidaurus",
+        "Στάδιο",
+        "Ancient Stadium",
+        "Stadium of Epidaurus"
+      ],
+      "maxDistance": 58
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -114.9063670961569,
+          2.447304795736059
+        ],
+        [
+          87.00978754153456,
+          -64.4194021392392
+        ],
+        [
+          107.63252367192656,
+          -2.1453083722784037
+        ],
+        [
+          -94.2836309657649,
+          64.72139856269685
+        ]
+      ],
+      "preservePaving": false,
+      "minHeight": -6.3,
+      "basis": "An opening inside the exact seven-point ancient stadium outline restores the shallow racing ground and the grass banks. Keep the outer pine belt, paths and independent gymnasium structures."
+    },
+    "source": "https://www.openstreetmap.org/way/150018013",
+    "note": "The named Protomaps ruin POI and OSM way control the long axis. The ground opening only affects the mapped track and inward banks. The OSM stadium has no stock building shell to replace.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e2c61e226319d10b882d09b39e94af8e5436f1b51737dc6703147b9780083874"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "earth": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.98
+      },
+      "stones": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "carved": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      }
+    },
+    "errorMeters": 2.3,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_ancient_stadium/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "earth": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "stones": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.98
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "earth": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "stones": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "earth": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "stones": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.12
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 321.4808422805072,
+    "scale": 2.5,
+    "focus": {
+      "center": [
+        -8.216956357022646,
+        -1,
+        -2.545904206128963
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "running-ground-and-banks",
+      "position": [
+        145.7169921373653,
+        72,
+        32.85663102691777
+      ],
+      "lookAt": [
+        -12.014157196471475,
+        2,
+        -1.2884202957392072
+      ],
+      "fov": 47
+    },
+    {
+      "name": "from-the-starting-posts",
+      "position": [
+        81.33782162469217,
+        7,
+        -34.309747497610076
+      ],
+      "lookAt": [
+        3.8095753935886094,
+        -1,
+        -7.582027124757877
+      ],
+      "fov": 64
+    },
+    {
+      "name": "seating-fragments-and-grass",
+      "position": [
+        46.79295759842625,
+        6,
+        4.518751950692064
+      ],
+      "lookAt": [
+        31.18259670320419,
+        0.4,
+        -1.2671475231081857
+      ],
+      "fov": 57
+    },
+    {
+      "name": "north-bank-approach",
+      "position": [
+        44.05642795609765,
+        12,
+        -51.459024045828706
+      ],
+      "lookAt": [
+        25.027112819364277,
+        0.5,
+        -23.035703243591506
+      ],
+      "fov": 62
+    },
+    {
+      "name": "outline-and-rail-courses",
+      "position": [
+        0.3143709775974389,
+        193,
+        0.9493002098622072
+      ],
+      "lookAt": [
+        -0.6287419551948779,
+        -1,
+        -1.8986004197244144
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The stock DEM has no visible cross-bank depression. Reconstructed bank heights and the gentle track grades are inferred from daylight views and tie into the retained native ground at the edges.",
+    "The model represents visible surface remains. Interior portions of the vaulted approach, temporary modern scaffolding and individual vegetation are outside the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -115.11163330078125,
+      -5.796077728271484,
+      -64.65641784667969
+    ],
+    "max": [
+      107.8377914428711,
+      3.6905908584594727,
+      64.95841217041016
+    ]
+  },
+  "size": [
+    222.94942474365234,
+    9.486668586730957,
+    129.61483001708984
+  ],
+  "mesh": {
+    "triangles": 22808,
+    "vertices": 43368,
+    "materials": 3,
+    "bytes": 1837444,
+    "sha256": "sha256:7884919fa8957d752cf733ba7a5e8b4e5fc32ba5f91806246e7de5ced5bf6915"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

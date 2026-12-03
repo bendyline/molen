@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beit_al_quran",
+  "kind": "static-structure",
+  "title": "Beit Al Quran",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beit_al_quran",
+        "output": "assets/places/th/the/beit_al_quran/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d78e51db1a3eba8954660f10fe502e1b179ee3570faab54eeab0ae1d2d9bd5e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beit_al_quran",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "beit-al-quran-recessed-sandstone-entrance-model",
+        "path": "models/beit-al-quran-recessed-sandstone-entrance-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

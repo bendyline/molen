@@ -1,0 +1,364 @@
+{
+  "id": "epidaurus_greek_baths",
+  "planId": "epidaurus_greek_baths",
+  "title": "Greek Baths, Epidaurus",
+  "assetId": "molen.worldgen.structure.epidaurus_greek_baths",
+  "category": "ruins",
+  "mapFeatureId": "way/150018005",
+  "wikidataId": "Q38279743",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.075556457042694,
+    "latitude": 37.597006766092946
+  },
+  "visualBrief": "The surviving low walls, open courts, two lowered stone-edged bays, eastern pavement remnants and a short stone conduit of the Greek Baths at Epidaurus.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_greek_baths/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.openstreetmap.org/way/150018005",
+    "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Asclepius_at_Epidaurus_-_Greek_Bath_-_52042443049.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Asclepius_at_Epidaurus_-_Greek_Bath_-_52042705425.jpg",
+    "https://gis.ktimanet.gr/wms/wmsopen/index.html"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-greek-baths",
+    "title": "Greek Baths, Epidaurus",
+    "asset": "molen.worldgen.structure.epidaurus_greek_baths",
+    "anchor": [
+      23.075556457042694,
+      37.597006766092946
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 329.92742919921875,
+    "bounds": [
+      23.075287824475875,
+      37.5968245351002,
+      23.075829075524126,
+      37.59718026530236
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q38279743",
+      "names": [
+        "Greek Baths, Epidaurus",
+        "Ελληνικά λουτρά",
+        "Griechische Bäder",
+        "Bains grecs",
+        "Bagno greco"
+      ],
+      "maxDistance": 23
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -21.764721114789825,
+          -5.204607223181087
+        ],
+        [
+          13.721237224541413,
+          -17.269833059910358
+        ],
+        [
+          22.00129417038537,
+          5.204607223181087
+        ],
+        [
+          -13.957810280136954,
+          18.216125283378027
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Exact named OSM Greek Baths outline and archived building polygon; the aerial aligns its low perimeter and room organization."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -19.396875673893426,
+          -4.679143734864492
+        ],
+        [
+          2.713083408969519,
+          -12.316903442666682
+        ],
+        [
+          3.814080576150991,
+          -9.129712008526212
+        ],
+        [
+          -18.29587850671195,
+          -1.491952300724023
+        ]
+      ],
+      "additionalOutlines": [
+        [
+          [
+            -16.91310405339415,
+            4.636433034031915
+          ],
+          [
+            -12.744802088815426,
+            3.1965168100490304
+          ],
+          [
+            -9.267453384639069,
+            13.262824275528269
+          ],
+          [
+            -13.435755349217795,
+            14.702740499511155
+          ]
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Only the exposed lowered north bay and west room shown in the orthophoto and daylight photos. Their openings stay inside the corresponding stone edge and mapped bath compound."
+    },
+    "source": "https://www.openstreetmap.org/way/150018005",
+    "note": "Place the surviving Greek Baths on their independently named mapped footprint; preserve external ground, paths, the original bath POI and adjacent buildings.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:238777c7a3f5ba25b249756215514aa11ef48fb806aae6de8a5094718a534003"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "weathered": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "sediment": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.99,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.4,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_greek_baths/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "sediment": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.68
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "sediment": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.27
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "sediment": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.99,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.085
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -4.324999446065647,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.1,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "open-courts-and-surviving-perimeter",
+      "position": [
+        -17.976107298106424,
+        17,
+        33.71734815205616
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "north-lowered-basin",
+      "position": [
+        -7.612951649908682,
+        3.1,
+        -13.768913071704416
+      ],
+      "lookAt": [
+        -6.908415933577466,
+        -0.39,
+        -7.135389918476286
+      ],
+      "fov": 47
+    },
+    {
+      "name": "west-lowered-room-and-conduit",
+      "position": [
+        -18.745785813171302,
+        4.1,
+        9.437982530536157
+      ],
+      "lookAt": [
+        -12.404379443575653,
+        -0.12,
+        5.131410197966813
+      ],
+      "fov": 53
+    },
+    {
+      "name": "east-room-beds-and-paving",
+      "position": [
+        19.977917950109084,
+        5.6,
+        -3.727303902113338
+      ],
+      "lookAt": [
+        11.668829886378143,
+        0.32,
+        -2.972946195740567
+      ],
+      "fov": 49
+    },
+    {
+      "name": "mapped-room-plan",
+      "position": [
+        0.6856743923728027,
+        53,
+        1.9849056974184414
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "Walls, stone courses, surviving fragments and lower bay depths are scaled estimates from the aerial and ordinary daylight photos. The 37.4 by 24.1 m mapped envelope locates the ruin.",
+    "The two localized terrain openings represent the exposed north and west basins. The central ground, visitor paths and neighboring sanctuary remain stock context.",
+    "The short exposed conduit is modeled inside the mapped compound. Historical extension, mechanisms, standing upper walls and private room functions remain outside this presentation."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.984121322631836,
+      -1.9110692739486694,
+      -16.712360382080078
+    ],
+    "max": [
+      20.85255241394043,
+      1.38417387008667,
+      17.292024612426758
+    ]
+  },
+  "size": [
+    41.836673736572266,
+    3.2952431440353394,
+    34.004384994506836
+  ],
+  "mesh": {
+    "triangles": 12254,
+    "vertices": 22284,
+    "materials": 3,
+    "bytes": 951760,
+    "sha256": "sha256:7e53bb7a4358809bcbd07dd9823579a64529e22b1d14db9151665508c60ed91e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

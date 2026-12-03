@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Hermitage Pavilion, Tsarskoye Selo",
+  "seed": "hermitage_pavilion_tsarskoye_selo",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [67.92306504477612, 67.40467299999999, 80.66870844029849],
+    "lookAt": [0.02706504477611875, 6.414673, -0.019291559701493696],
+    "fov": 61
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.hermitage_pavilion_tsarskoye_selo",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.43532699999999996, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [328, 1.18, 328] },
+          "materialRef": "palette:#a19d8e",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

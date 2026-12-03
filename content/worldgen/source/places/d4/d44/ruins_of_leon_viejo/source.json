@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ruins_of_leon_viejo",
+  "kind": "static-structure",
+  "title": "Ruins of León Viejo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ruins_of_leon_viejo",
+        "output": "assets/places/d4/d44/ruins_of_leon_viejo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9cc79ec6d8f18913c4b6ac9270572645bdaec30a092a329f0ea24ae424e000b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ruins_of_leon_viejo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "leon-viejo-exposed-masonry-model",
+        "path": "models/leon-viejo-exposed-masonry-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

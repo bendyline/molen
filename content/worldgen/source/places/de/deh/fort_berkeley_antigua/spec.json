@@ -1,0 +1,395 @@
+{
+  "id": "fort_berkeley_antigua",
+  "planId": "fort_berkeley_antigua",
+  "title": "Fort Berkeley, English Harbour",
+  "assetId": "molen.worldgen.structure.fort_berkeley_antigua",
+  "category": "fortification",
+  "collectionId": "antigua_naval_dockyard_and_related_archaeological_sites",
+  "mapFeatureId": "node/754633499",
+  "wikidataId": "Q124402010",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -61.762832,
+    "latitude": 17.004189
+  },
+  "visualBrief": "A low coastal fort follows the narrow headland, with mapped limestone traces and surviving detached guard and powder buildings.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/de/deh/fort_berkeley_antigua/models/fort-berkeley-antigua-coastal-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.anbanet.com/antigua/fortberkeley.html",
+    "https://whc.unesco.org/en/list/1499/",
+    "https://www.nationalparksantigua.com/tours/",
+    "https://www.openstreetmap.org/node/754633499"
+  ],
+  "geographicProposal": {
+    "id": "fort-berkeley-antigua",
+    "title": "Fort Berkeley, English Harbour",
+    "asset": "molen.worldgen.structure.fort_berkeley_antigua",
+    "anchor": [
+      -61.762832,
+      17.004189
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": -0.785618,
+    "bounds": [
+      -61.76436938763427,
+      17.003894815923438,
+      -61.76256787697256,
+      17.00483786563635
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q124402010",
+      "names": [
+        "Fort Berkeley, English Harbour",
+        "Fort Berkeley, English Harbour"
+      ],
+      "maxDistance": 107.25
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          26.116683,
+          15.228883
+        ],
+        [
+          -6.366255,
+          30.748509
+        ],
+        [
+          -27.059089,
+          -12.562074
+        ],
+        [
+          5.423848,
+          -28.0817
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -10.208841,
+            -22.475417
+          ],
+          [
+            -13.668562,
+            -16.085673
+          ],
+          [
+            -6.770409,
+            -12.345335
+          ],
+          [
+            -3.310688,
+            -18.723947
+          ]
+        ],
+        [
+          [
+            -50.160644,
+            -42.947104
+          ],
+          [
+            -40.920525,
+            -39.396005
+          ],
+          [
+            -42.69829,
+            -34.776238
+          ],
+          [
+            -51.927763,
+            -38.327336
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/node/754633499",
+    "note": "The surveyed outer outlines and surviving named features fix the location and orientation. Elevation tile samples set the local grade.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7185b502ba8cab4e2413484a8e432904985d7473b428da9386bc21d2db159f5c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.96
+      },
+      "wash": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "cladding": {
+        "slot": "wall",
+        "graph": "wood_painted_lap",
+        "roughness": 0.88
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.89
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.89
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.91
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/de/deh/fort_berkeley_antigua/models/fort-berkeley-antigua-coastal-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "wash": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.88
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.89
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "wash": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.88
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.89
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "wash": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.88
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.89
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.7056180000000001,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -8.489625,
+        4.08,
+        -17.407593
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "harbor-and-rooflines",
+      "position": [
+        2.7669647792948666,
+        65.86,
+        95.35276034761733
+      ],
+      "lookAt": [
+        0,
+        4.08,
+        0
+      ],
+      "fov": 59
+    },
+    {
+      "name": "masonry-and-shutter-detail",
+      "position": [
+        11.311581403438593,
+        6.48,
+        46.89503519727203
+      ],
+      "lookAt": [
+        0,
+        4.08,
+        0
+      ],
+      "fov": 59
+    },
+    {
+      "name": "approach-and-courtyard",
+      "position": [
+        94.16282212646979,
+        80.16000000000001,
+        27.913370079207777
+      ],
+      "lookAt": [
+        0,
+        4.08,
+        0
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "Heights, window spacing and small masonry relief are fitted to exterior photographs. Interiors and buried remains are outside the exterior scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -161.81246948242188,
+      -0.33438199758529663,
+      -70.8953857421875
+    ],
+    "max": [
+      11.975281715393066,
+      5.976119041442871,
+      13.359721183776855
+    ]
+  },
+  "size": [
+    173.78775119781494,
+    6.310501039028168,
+    84.25510692596436
+  ],
+  "mesh": {
+    "triangles": 845,
+    "vertices": 1703,
+    "materials": 3,
+    "bytes": 73892,
+    "sha256": "sha256:adf626991d0da60eeaa308c1eccacb63094dd2c707e112c685d8cde69fc1f0b6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.geneva_immeuble_clarte",
+  "kind": "static-structure",
+  "title": "Immeuble Clarté, Genève",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.geneva_immeuble_clarte",
+        "output": "assets/places/u0/u0h/geneva_immeuble_clarte/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:927c733819b054eda4fe6b5171304d39e1ffe5c15c8ef155b8b67bcc3cf0bd9c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geneva_immeuble_clarte",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "immeuble-clarte",
+        "path": "models/immeuble-clarte.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ehrensvard_tomb",
+  "kind": "static-structure",
+  "title": "Augustin Ehrensvärd’s Tomb",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ehrensvard_tomb",
+        "output": "assets/places/ud/ud9/ehrensvard_tomb/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d089976790e992be319e98e573e6b79d486ab666e49a8b219fc034eec7166126"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ehrensvard_tomb",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ehrensvard-tomb-model",
+        "path": "models/ehrensvard-tomb-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

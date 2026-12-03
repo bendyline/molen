@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arena_da_baixada",
+  "kind": "static-structure",
+  "title": "Arena da Baixada",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arena_da_baixada",
+        "output": "assets/places/6g/6gk/arena_da_baixada/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4882da0090d071402a0c52c6d324b5dbbffc9b298939fc1636c51f8964ae34f8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arena_da_baixada",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "baixada-model",
+        "path": "models/baixada-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,362 @@
+{
+  "id": "matkerim_ishan_mausoleum",
+  "planId": "matkerim_ishan_mausoleum",
+  "title": "Matkerim Ishan Mausoleum",
+  "assetId": "molen.worldgen.structure.matkerim_ishan_mausoleum",
+  "category": "historic-mausoleum",
+  "mapFeatureId": "way/327393082",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 59.14784754999585,
+    "latitude": 42.32546865002463
+  },
+  "visualBrief": "Matkerim Ishan Mausoleum, a freestanding stepped brick tomb with a broad unglazed dome, high pointed recess and restored masonry over its immediate northern entrance.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tr/trd/matkerim_ishan_mausoleum/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1199/maps/",
+    "https://whc.unesco.org/uploads/nominations/1199.pdf#page=231",
+    "https://www.orientalarchitecture.com/sid/1461/turkmenistan/konye-urgench/matkerim-ishan-mausoleum",
+    "https://www.openstreetmap.org/way/327393082"
+  ],
+  "geographicProposal": {
+    "id": "matkerim-ishan-mausoleum",
+    "title": "Matkerim Ishan Mausoleum",
+    "asset": "molen.worldgen.structure.matkerim_ishan_mausoleum",
+    "anchor": [
+      59.14784754999585,
+      42.32546865002463
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 71.77289337236815,
+    "bounds": [
+      59.14773394658433,
+      42.32538597981563,
+      59.147962376508936,
+      42.32555562805727
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Matkerim Ishan Mausoleum",
+        "Maktarim-Ishan Mausoleum",
+        "Matkarim-Ishan Mausoleum",
+        "Matkerim Ishan Tomb",
+        "Matkerim Isham Mausoleum"
+      ],
+      "maxDistance": 8
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.337227074860171,
+          4.614194115811545
+        ],
+        [
+          4.859936167799425,
+          7.174540248831243
+        ],
+        [
+          7.337227757896305,
+          -4.614191670915626
+        ],
+        [
+          -4.859935485348083,
+          -7.174542114700419
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The named Matkerim Ishan footprint and PMTiles building row 35184699481914 identify only this standing tomb. The museum and mapped pedestrian approach remain independent."
+    },
+    "source": "https://www.openstreetmap.org/way/327393082",
+    "note": "Replace only the named tomb extrusion while retaining the museum, the same-ID named marker and native walks.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1a355970c5a328b39d2324d8b783c1482731de6032c5284056a61ac2960c2347"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "brick_stack",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99,
+        "metallic": 0
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.89,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.73,
+    "module": "content/worldgen/source/places/tr/trd/matkerim_ishan_mausoleum/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.89,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.89,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.116
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.89,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.039
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 71.77289337236815,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northern-pointed-portal-and-domed-chamber",
+      "position": [
+        -5.090777747914466,
+        6.7,
+        -21.504510734293376
+      ],
+      "lookAt": [
+        0,
+        4.55,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "straight-plain-iwan-and-front-steps",
+      "position": [
+        4.930469945650016,
+        3.6,
+        -23.48809200669654
+      ],
+      "lookAt": [
+        0.6368523679797937,
+        5,
+        -3.03387855086497
+      ],
+      "fov": 54
+    },
+    {
+      "name": "brick-vault-recess-and-timber-door",
+      "position": [
+        5.210933112153235,
+        2.7,
+        -10.70787915979
+      ],
+      "lookAt": [
+        0.9860939891300031,
+        3.5,
+        -4.697618401339308
+      ],
+      "fov": 58
+    },
+    {
+      "name": "western-grille-and-stepped-masonry",
+      "position": [
+        -14.960244762163942,
+        7.9,
+        -6.614459664715354
+      ],
+      "lookAt": [
+        -1.1997992989481754,
+        4.1,
+        0.3612224276584544
+      ],
+      "fov": 55
+    },
+    {
+      "name": "rear-rounded-dome-and-buttresses",
+      "position": [
+        6.088852543552715,
+        9.6,
+        19.67043148237658
+      ],
+      "lookAt": [
+        -0.20543624773541733,
+        4.5,
+        0.9786705002790226
+      ],
+      "fov": 54
+    },
+    {
+      "name": "roof-courses-and-native-footprint",
+      "position": [
+        -11.194806720667534,
+        25,
+        11.955178898155268
+      ],
+      "lookAt": [
+        -0.6850693501953158,
+        3.7,
+        -0.14380537341479213
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The historic tomb is modeled in its restored standing exterior, including the plain pointed iwan, weathered brick courses and rounded dome. The door stays closed and the neighboring museum, garden and public approach remain independent.",
+    "The exact native ring and the labeled northeastern nomination photo confirm the north-facing entrance. The height, vault depth, dome profile, repaired courses and small grille are estimated from the exterior references.",
+    "The low entrance apron is fitted to the stock surface near the photographed steps. No terrain, water, paving or pathway overrides are used."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.24009370803833,
+      -0.8646693229675293,
+      -7.122636318206787
+    ],
+    "max": [
+      7.247332572937012,
+      10.869999885559082,
+      7.076941013336182
+    ]
+  },
+  "size": [
+    14.487426280975342,
+    11.734669208526611,
+    14.199577331542969
+  ],
+  "mesh": {
+    "triangles": 3415,
+    "vertices": 7007,
+    "materials": 4,
+    "bytes": 296172,
+    "sha256": "sha256:46f9a5e8284e36d3e188477bcbe7940ca748fa2a274d7f2e77f2ce87ebf95694"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

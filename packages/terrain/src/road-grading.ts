@@ -82,6 +82,15 @@ import {
   withTerrainTunnelApproaches,
 } from './tunnel-portals';
 
+type ReferenceBounds = readonly [number, number, number, number];
+type ElevationCorrection = (x: number, z: number, elevation: number) => number;
+
+/** Return a correction for the requested area, or undefined where the stock source is sufficient. */
+export type TerrainRoadGroundCorrection = (
+  pyramid: TerrainPyramidDescriptor,
+  bounds: ReferenceBounds,
+) => ElevationCorrection | undefined;
+
 export interface TerrainRoadGradingOptions {
   /** Road tiles; neighbors are read from it too (it should share the layer's decoded tiles). */
   features: TerrainSemanticTileSource;
@@ -90,6 +99,8 @@ export interface TerrainRoadGradingOptions {
    * stream, which hands its own source over with the first tile.
    */
   heights?: TerrainPyramidHeightSource;
+  /** Authoritative changes to the natural ground, shared by the visible surface and road profiles. */
+  correctReferenceGround?: TerrainRoadGroundCorrection;
   /** Coarsest tile level graded (default: every level the features source answers). */
   minLevel?: number;
   /** Level the ground for roads (default true); false keeps bridge grading only. */
@@ -321,13 +332,14 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
    * level two below the finest (about the resolution elevation data is surveyed at), whichever
    * tile asks. Returns undefined when that level has nothing there.
    */
-  const reference = (
+  const reference = async (
     pyramid: TerrainPyramidDescriptor,
     source: TerrainPyramidHeightSource,
-    bounds: readonly [number, number, number, number],
+    bounds: ReferenceBounds,
     level: number,
-  ): Promise<((x: number, z: number) => number) | undefined> =>
-    roadReferenceGround(
+    correction?: ElevationCorrection,
+  ): Promise<((x: number, z: number) => number) | undefined> => {
+    const ground = await roadReferenceGround(
       pyramid,
       (address) => {
         // Kept for the tiles around: failures and gaps are asked for again.
@@ -345,6 +357,13 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       bounds,
       level,
     );
+    return ground && correction ? (x, z) => correction(x, z, ground(x, z)) : ground;
+  };
+  const referenceBounds = (
+    [x, z]: readonly [number, number],
+    size: number,
+    reach: number,
+  ): ReferenceBounds => [x - reach, z - reach, x + size + reach, z + size + reach];
   const referenceLevel = (pyramid: TerrainPyramidDescriptor, level: number): number =>
     Math.max(pyramid.minLevel, Math.min(level, pyramid.maxLevel - 2));
   /** The levels whose ground this has graded, and so whose portals' approaches it has cut. */
@@ -396,16 +415,15 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         ROAD_PROFILE_WINDOW +
         ROAD_CARRIAGEWAY_REACH +
         10;
+      // Corrected like the ground the approaches are graded into, so a bore starts where its
+      // road comes down.
+      const bounds = referenceBounds(origin, tileSize, margin);
       const ground = await reference(
         pyramid,
         source,
-        [
-          origin[0] - margin,
-          origin[1] - margin,
-          origin[0] + tileSize + margin,
-          origin[1] + tileSize + margin,
-        ],
+        bounds,
         referenceLevel(pyramid, address.level),
+        options.correctReferenceGround?.(pyramid, bounds),
       );
       if (!ground) return undefined;
       // An approach is graded as the ways around it read their profiles together (where it
@@ -545,6 +563,8 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     // given a profile, and nothing reads the ground of a tile that graded no way.
     if (!packer.bridges) return solved;
     const reach = SEPARATION_REACH + ROAD_PROFILE_WINDOW + 12;
+    const bounds = referenceBounds(origin, tileSize, reach);
+    const correction = options.correctReferenceGround?.(pyramid, bounds);
     const request = (): RoadSeparationRequest =>
       packer.request({
         address,
@@ -555,7 +575,8 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       });
     let result: RoadSeparationResult | undefined;
     const elsewhere = separator();
-    if (elsewhere?.gradeSeparations) {
+    // The worker samples its own unmodified source. Use it where the reference is unchanged.
+    if (!correction && elsewhere?.gradeSeparations) {
       // Off the main thread where the source can: an interchange and what surrounds it is
       // tens of thousands of stations, 139 ms of each second of a flight over a city of
       // viaducts when taken here between frames.
@@ -578,13 +599,9 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       const ground = await reference(
         pyramid,
         heights,
-        [
-          origin[0] - reach,
-          origin[1] - reach,
-          origin[0] + tileSize + reach,
-          origin[1] + tileSize + reach,
-        ],
+        bounds,
         referenceLevel(pyramid, address.level),
+        correction,
       );
       if (disposed || !ground || !wanted()) return undefined;
       solved.ground = (x, z, dx, dz) =>
@@ -644,16 +661,13 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       const tileSize = terrainPyramidTileSize(pyramid, address.level);
       const origin = terrainPyramidTileOrigin(pyramid, address);
       const reach = SEPARATION_REACH + ROAD_PROFILE_WINDOW + 12;
+      const bounds = referenceBounds(origin, tileSize, reach);
       const ground = await reference(
         pyramid,
         source,
-        [
-          origin[0] - reach,
-          origin[1] - reach,
-          origin[0] + tileSize + reach,
-          origin[1] + tileSize + reach,
-        ],
+        bounds,
         referenceLevel(pyramid, address.level),
+        options.correctReferenceGround?.(pyramid, bounds),
       ).catch(() => undefined);
       if (ground)
         solved.ground = (x, z, dx, dz) =>
@@ -1087,10 +1101,12 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       // As far as a bench and its blend reach past the tile, a profile's window past that, and
       // the other carriageway of a divided road past that.
       const reach = 16 + spacing * 2.7 + ROAD_PROFILE_WINDOW + ROAD_CARRIAGEWAY_REACH + 12;
+      const bounds = referenceBounds(origin, tileSize, reach);
+      const correction = options.correctReferenceGround?.(pyramid, bounds);
       const lakes = (
         around.find((tile) => tile.dx === 0 && tile.dz === 0)?.roads.water ?? []
       ).flatMap((feature) => feature.polygons ?? []);
-      if (source.gradeEarthworks) {
+      if (!correction && source.gradeEarthworks) {
         // Off the main thread where the source can: a town tile's thousands of stations were
         // 4-9% of it in a low flight over a city, taken between frames a slice at a time.
         const reaching = lines.filter((line) =>
@@ -1116,13 +1132,9 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       const ground = await reference(
         pyramid,
         source,
-        [
-          origin[0] - reach,
-          origin[1] - reach,
-          origin[0] + tileSize + reach,
-          origin[1] + tileSize + reach,
-        ],
+        bounds,
         referenceLevel(pyramid, address.level),
+        correction,
       );
       if (signal.aborted || !ground) return heightfield;
       const water = roadEarthworkWater(lakes, origin, tileSize);

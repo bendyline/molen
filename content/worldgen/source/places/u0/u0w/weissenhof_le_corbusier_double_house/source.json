@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
+  "kind": "static-structure",
+  "title": "Weissenhofmuseum – Le Corbusier Double House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.weissenhof_le_corbusier_double_house",
+        "output": "assets/places/u0/u0w/weissenhof_le_corbusier_double_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f6baf92f533d75c81635ca747ca753210c9bf400ed7aec057befd2413dd0198"
+      }
+    ],
+    "generators": [
+      {
+        "id": "weissenhof_le_corbusier_double_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "weissenhof-double",
+        "path": "models/weissenhof-double.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

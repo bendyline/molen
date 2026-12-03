@@ -1003,7 +1003,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | national_museum_of_archaeology | [National Museum of Archaeology](../places/ez/ezj/national_museum_of_archaeology/README.md) | 54328 | Passed | Passed | Passed | Passed | Yes |
 | albert_memorial | [Albert Memorial](../places/gc/gcp/albert_memorial/README.md) | 241595 | Passed | Passed | Passed | Passed | Yes |
 | segovia_cathedral | [Segovia Cathedral](../places/ez/ezm/segovia_cathedral/README.md) | 186147 | Passed | Passed | Passed | Passed | Yes |
-| metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo | [Metropolitan Cathedral Basilica of the Holy Saviour, Oviedo](../places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/README.md) | 27688 | Passed | Passed | Passed | Passed | Yes |
+| metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo | [Metropolitan Cathedral Basilica of the Holy Saviour, Oviedo](../places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/README.md) | 28247 | Passed | Passed | Passed | Passed | Yes |
 | georgia_guidestones | [Georgia Guidestones](../places/dn/dnj/georgia_guidestones/README.md) | 23926 | Passed | Passed | Passed | Passed | Yes |
 | temple_of_literature | [Temple of Literature](../places/w7/w7e/temple_of_literature/README.md) | 45704 | Passed | Passed | Passed | Passed | Yes |
 | cathedral_basilica_of_the_virgin_of_incarnation | [Cathedral Basilica of the Virgin of Incarnation](../places/ey/eys/cathedral_basilica_of_the_virgin_of_incarnation/README.md) | 48110 | Passed | Passed | Passed | Passed | Yes |

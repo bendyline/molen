@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hervartov_saint_francis_churchyard_enclosure",
+  "kind": "static-structure",
+  "title": "Saint Francis Churchyard Enclosure, Hervartov",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hervartov_saint_francis_churchyard_enclosure",
+        "output": "assets/places/u2/u2z/hervartov_saint_francis_churchyard_enclosure/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b381df2671f8660f43a22e9ed2d139f5bfb0bf295f8167eba5406cd7c5d3e878"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hervartov_saint_francis_churchyard_enclosure",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "courtyard-triangulation.json",
+      "reference-rights/native-placement-features.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mir_sayid_bakhrom_mausoleum",
+  "kind": "static-structure",
+  "title": "Mir Sayid Bakhrom Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "bakhrom-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mir_sayid_bakhrom_mausoleum",
+        "output": "assets/places/tr/trn/mir_sayid_bakhrom_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:90c96cb65a7421540c9374addfe120ecdfe9d25f6338bd80da3e17e3288a13e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mir_sayid_bakhrom_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

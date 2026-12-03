@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Poarta Sărutului, Târgu Jiu",
+  "seed": "targu_jiu_gate_of_the_kiss",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [8.85327380915792, 2.08, 6.984951170915827],
+    "lookAt": [0, 2.62, 0],
+    "fov": 43
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.targu_jiu_gate_of_the_kiss",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#e8f1f9", "ground": "#abb1b4", "intensity": 2.2 },
+          "sun": {
+            "direction": [103.40470262655154, 80, 48.03610594869699],
+            "color": "#ffffff",
+            "intensity": 3.45,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.05,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skogskyrkogarden_tallum_pavilion",
+  "kind": "static-structure",
+  "title": "Tallum Pavilion, Skogskyrkogården",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skogskyrkogarden_tallum_pavilion",
+        "output": "assets/places/u6/u6s/skogskyrkogarden_tallum_pavilion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9aedb8b23bdf21a84e94f83ebbf9313b0c2a575b5474dcf23f26135a47474b5a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skogskyrkogarden_tallum_pavilion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "tallum-pavilion",
+        "path": "models/tallum-pavilion.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

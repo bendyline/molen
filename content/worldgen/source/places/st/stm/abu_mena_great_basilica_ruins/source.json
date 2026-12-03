@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abu_mena_great_basilica_ruins",
+  "kind": "static-structure",
+  "title": "Great Basilica Ruins at Abu Mena",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abu_mena_great_basilica_ruins",
+        "output": "assets/places/st/stm/abu_mena_great_basilica_ruins/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:35d4fcdb887fa01c2a58cb3b890fb6dfbc0a50d59533127d497ae5b586e80215"
+      }
+    ],
+    "generators": [
+      {
+        "id": "abu_mena_great_basilica_ruins",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auschwitz_i_memorial_block_10",
+  "kind": "static-structure",
+  "title": "Auschwitz I Block 10 memorial exterior",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auschwitz_i_memorial_block_10",
+        "output": "assets/places/u2/u2v/auschwitz_i_memorial_block_10/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cbd75b741c074e39d2e589a4c4e7cba26f027ce42a5e88263d92c997770c0407"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auschwitz_i_memorial_block_10",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "source-review.json",
+      "qa.json",
+      "placement-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "preview.png"
+    ]
+  }
+}

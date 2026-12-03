@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ronchamp_notre_dame_du_haut",
+  "kind": "static-structure",
+  "title": "Chapelle Notre-Dame-du-Haut, Ronchamp",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ronchamp_notre_dame_du_haut",
+        "output": "assets/places/u0/u0k/ronchamp_notre_dame_du_haut/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d7d227004cf6c4ea86d10836f3c2afd1d4943d19eb96b31863e4d50cdf6ad0e8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ronchamp_notre_dame_du_haut",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "ronchamp",
+        "path": "models/ronchamp.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

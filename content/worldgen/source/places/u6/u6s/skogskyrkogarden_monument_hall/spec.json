@@ -1,0 +1,434 @@
+{
+  "id": "skogskyrkogarden_monument_hall",
+  "planId": "skogskyrkogarden_monument_hall",
+  "title": "Monument Hall, Skogskyrkogården",
+  "assetId": "molen.worldgen.structure.skogskyrkogarden_monument_hall",
+  "category": "monument",
+  "mapFeatureId": "relation/1625654",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.10074039344671,
+    "latitude": 59.275812511328496
+  },
+  "visualBrief": "Asplund’s generous open hall forms the sheltered transition between the cemetery landscape and the Holy Cross Chapel. Pale rectangular stone piers support a thin charcoal roof around a sky opening with John Lundqvist’s bronze Resurrection Monument.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6s/skogskyrkogarden_monument_hall/models/monument-hall.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/558/",
+    "https://skogskyrkogarden.stockholm/en/explore/woodland-crematorium/",
+    "https://rotundagruppen.se/nyheter/pressmeddelanden/skogskyrkogarden-rustas-upp-av-m3-bygg",
+    "https://www.visitstockholm.com/see-do/attractions/stockholm-full-of-grace/",
+    "https://www.openstreetmap.org/relation/1625654",
+    "https://www.openstreetmap.org/relation/1625654"
+  ],
+  "geographicProposal": {
+    "id": "skogskyrkogarden-monument-hall",
+    "title": "Monument Hall, Skogskyrkogården",
+    "asset": "molen.worldgen.structure.skogskyrkogarden_monument_hall",
+    "anchor": [
+      18.10074039344671,
+      59.275812511328496
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        18.10074039344671,
+        59.275812511328496
+      ],
+      "modelHeight": 0,
+      "basis": "Stock Terrarium at the hall center is 52.201 metres. The pale paving follows the native entry and support grades."
+    },
+    "bounds": [
+      18.100356162745445,
+      59.27558405062647,
+      18.101123868268047,
+      59.27603930558205
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Monument Hall, Skogskyrkogården",
+        "Monumenthallen",
+        "Monument Hall",
+        "The Monument Hall, Woodland Cemetery"
+      ],
+      "maxDistance": 24
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -19.852652449160814,
+          -15.00943376775831
+        ],
+        [
+          7.7584207894979045,
+          -23.24699153099209
+        ],
+        [
+          14.165410159621388,
+          -2.195455027744174
+        ],
+        [
+          19.809662700165063,
+          14.889849958010018
+        ],
+        [
+          -7.343768440419808,
+          23.432502450421453
+        ]
+      ],
+      "basis": "Replace only the named Monument Hall roof area. The three distinct nearby chapel shells, pond and approach transportation retain their map geometry.",
+      "minimumCoverage": 0.992,
+      "holes": [
+        [
+          [
+            -2.15715799794998,
+            3.143702778033912
+          ],
+          [
+            5.470210300059989,
+            0.7029449213296175
+          ],
+          [
+            4.249831372289918,
+            -3.5683813262730837
+          ],
+          [
+            -3.530084291473031,
+            -1.1276234667748213
+          ]
+        ]
+      ]
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -19.852652449160814,
+          -15.00943376775831
+        ],
+        [
+          7.7584207894979045,
+          -23.24699153099209
+        ],
+        [
+          14.165410159621388,
+          -2.195455027744174
+        ],
+        [
+          19.809662700165063,
+          14.889849958010018
+        ],
+        [
+          -7.343768440419808,
+          23.432502450421453
+        ]
+      ],
+      "preservePaving": false,
+      "basis": "Replace road-surface ribbons and visual ground only inside the existing hall floor. The draped stone floor follows the existing grade, and the native service and walking lines retain their original map geometry and outside approaches."
+    },
+    "source": "https://www.openstreetmap.org/relation/1625654",
+    "note": "Place the open Monument Hall at its independently mapped roof ring in front of the Holy Cross Chapel, retaining the lightwell and all approaches.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:18d67a2e7af6e5655a50d321406dc8b49209182f7970d32facac46052b0ad7f5"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.94
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.94,
+        "metallic": 0.03
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.86,
+        "metallic": 0.14
+      },
+      "pedestal": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 1.15,
+    "module": "content/worldgen/source/places/u6/u6s/skogskyrkogarden_monument_hall/models/monument-hall.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.94,
+            "metallic": 0.03
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86,
+            "metallic": 0.14
+          },
+          "pedestal": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.42
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.94,
+            "metallic": 0.03
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86,
+            "metallic": 0.14
+          },
+          "pedestal": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.112
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.94
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.94,
+            "metallic": 0.03
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86,
+            "metallic": 0.14
+          },
+          "pedestal": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.039
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.38,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "pond-side-colonnade-and-charcoal-roof",
+      "position": [
+        -32.889863519272225,
+        7.2,
+        44.35376959947876
+      ],
+      "lookAt": [
+        -0.9509230847984816,
+        3.07,
+        0.3094273530206077
+      ],
+      "fov": 52
+    },
+    {
+      "name": "open-front-from-the-granite-cross",
+      "position": [
+        -39.330480668019966,
+        4.75,
+        -1.2935572745371697
+      ],
+      "lookAt": [
+        -0.9509230847984816,
+        3.05,
+        0.3094273530206077
+      ],
+      "fov": 58
+    },
+    {
+      "name": "lightwell-and-ascending-bronze",
+      "position": [
+        -2.47617352450824,
+        2.92,
+        10.16506589631983
+      ],
+      "lookAt": [
+        0.6727403474488156,
+        3.42,
+        -0.3240685497150979
+      ],
+      "fov": 54
+    },
+    {
+      "name": "slatted-overhang-and-inner-piers",
+      "position": [
+        5.3312068814773514,
+        2.51,
+        -11.409567616123256
+      ],
+      "lookAt": [
+        0.4754615423992408,
+        3.41,
+        -0.15471367651030385
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The model covers the independently mapped roof and open interior court. The three adjoining chapels remain separate. The patterned paving follows stock terrain and replaces the default visual road ribbons inside the hall, with native routes and external surfaces retained.",
+    "The pillar proportions, paired ashlar details, dark soffit slats and ascending figures follow exterior photographs. The standing bronze is a medium-fi interpretation of the group. The adjoining chapel’s moving partition and interiors remain independent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.852651596069336,
+      -1.0500459671020508,
+      -23.246992111206055
+    ],
+    "max": [
+      19.809661865234375,
+      6.210000038146973,
+      23.43250274658203
+    ]
+  },
+  "size": [
+    39.66231346130371,
+    7.260046005249023,
+    46.679494857788086
+  ],
+  "mesh": {
+    "triangles": 8864,
+    "vertices": 17850,
+    "materials": 6,
+    "bytes": 752888,
+    "sha256": "sha256:3cbd67583ca2e4412541bb2e4cbe6d77bd5032ec1990b324d78b28829ae0178d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hildesheim_cathedral",
+  "kind": "static-structure",
+  "title": "Hildesheim Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hildesheim_cathedral",
+        "output": "assets/places/u1/u1r/hildesheim_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dc1790235897a5a5272afb7796967f8526cb2a937040de35a93ceb759c0b8a5e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hildesheim_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hildesheim-cathedral-model",
+        "path": "models/hildesheim-cathedral-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

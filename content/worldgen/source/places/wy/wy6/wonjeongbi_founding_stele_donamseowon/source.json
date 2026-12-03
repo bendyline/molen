@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wonjeongbi_founding_stele_donamseowon",
+  "kind": "static-structure",
+  "title": "Wonjeongbi Founding Stele, Donamseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wonjeongbi_founding_stele_donamseowon",
+        "output": "assets/places/wy/wy6/wonjeongbi_founding_stele_donamseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e92360b9e2c908e77f8096e7295324501a7d5999befccc880798534233539489"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wonjeongbi_founding_stele_donamseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/aerial-identity.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "format": "parts@1",
+  "name": "snowman",
+  "colors": {
+    "snow": "#f4f7fb",
+    "coal": "#2b2b2b",
+    "carrot": "#f08a24",
+    "stick": "#7a5230",
+    "hat": "#2d2d38",
+    "band": "#b8333a",
+    "scarf": "#c0392b"
+  },
+  "parts": [
+    { "id": "bottom", "shape": "sphere", "size": [0.9, 0.85, 0.9], "color": "snow" },
+    {
+      "id": "middle",
+      "shape": "sphere",
+      "size": [0.65, 0.62, 0.65],
+      "color": "snow",
+      "on": "bottom",
+      "offset": [0, -0.1, 0]
+    },
+    {
+      "id": "head",
+      "shape": "sphere",
+      "size": [0.45, 0.44, 0.45],
+      "color": "snow",
+      "on": "middle",
+      "offset": [0, -0.07, 0]
+    },
+    {
+      "id": "scarf",
+      "shape": "torus",
+      "size": [0.46, 0.09, 0.46],
+      "color": "scarf",
+      "on": "middle",
+      "offset": [0, -0.1, 0]
+    },
+    {
+      "id": "scarf-tail",
+      "shape": "box",
+      "size": [0.1, 0.3, 0.03],
+      "color": "scarf",
+      "against": { "part": "middle", "side": "front" },
+      "offset": [0.12, 0.3, -0.12]
+    },
+    {
+      "id": "eye",
+      "shape": "sphere",
+      "size": [0.05, 0.05, 0.04],
+      "color": "coal",
+      "against": { "part": "head", "side": "front" },
+      "offset": [0.08, 0.26, -0.05],
+      "mirror": "x"
+    },
+    {
+      "id": "nose",
+      "shape": "cone",
+      "axis": "z",
+      "size": [0.06, 0.06, 0.2],
+      "color": "carrot",
+      "against": { "part": "head", "side": "front" },
+      "offset": [0, 0.19, -0.03]
+    },
+    {
+      "id": "button",
+      "shape": "sphere",
+      "size": [0.05, 0.05, 0.04],
+      "color": "coal",
+      "against": { "part": "middle", "side": "front" },
+      "offset": [0, 0.18, -0.02],
+      "repeat": { "count": 3, "step": [0, 0.12, 0] }
+    },
+    {
+      "id": "arm",
+      "shape": "beam",
+      "from": [0.28, 1.1, 0],
+      "to": [0.75, 1.42, 0],
+      "radius": 0.02,
+      "color": "stick",
+      "mirror": "x"
+    },
+    {
+      "id": "brim",
+      "shape": "cylinder",
+      "size": [0.42, 0.03, 0.42],
+      "color": "hat",
+      "on": "head",
+      "offset": [0, -0.04, 0]
+    },
+    { "id": "crown", "shape": "cylinder", "size": [0.28, 0.3, 0.28], "color": "hat", "on": "brim" },
+    { "id": "band", "shape": "cylinder", "size": [0.29, 0.06, 0.29], "color": "band", "on": "brim" }
+  ]
+}

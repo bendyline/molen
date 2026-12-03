@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monticello_north_pavilion",
+  "kind": "static-structure",
+  "title": "Monticello North Pavilion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monticello_north_pavilion",
+        "output": "assets/places/dq/dqb/monticello_north_pavilion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d0a622ecda2e0bd7d9891934e2f095c44485e869383209945515654025225697"
+      }
+    ],
+    "generators": [
+      {
+        "id": "monticello_north_pavilion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "north-pavilion",
+        "path": "models/north-pavilion.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

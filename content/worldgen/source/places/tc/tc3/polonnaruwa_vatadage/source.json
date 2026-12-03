@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.polonnaruwa_vatadage",
+  "kind": "static-structure",
+  "title": "Polonnaruwa Vatadage",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "shrine-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.polonnaruwa_vatadage",
+        "output": "assets/places/tc/tc3/polonnaruwa_vatadage/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:090c403b173cd7d79f5fbc2ff57abe90a3069e178e5af1c855bf31a199e79965"
+      }
+    ],
+    "generators": [
+      {
+        "id": "polonnaruwa_vatadage",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

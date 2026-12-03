@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arc_et_senans_directors_house",
+  "kind": "static-structure",
+  "title": "Director’s House, Royal Saltworks of Arc-et-Senans",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arc_et_senans_directors_house",
+        "output": "assets/places/u0/u0k/arc_et_senans_directors_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fd19953cd1887a06b6a3423caa5f3d5cc24cce5ac5b8dbf1fbd4c70ed4702d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arc_et_senans_directors_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "house",
+        "path": "models/house.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_millan_yuso_kitchen_gardens",
+  "kind": "static-structure",
+  "title": "Yuso Monastic Kitchen Gardens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_millan_yuso_kitchen_gardens",
+        "output": "assets/places/ez/ezt/san_millan_yuso_kitchen_gardens/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba7c295d336b798665f1e5d36a3c0179abefbceff30c732305e2e5b0b2e34dfe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_millan_yuso_kitchen_gardens",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "draft-visual-review.json",
+      "reference-rights/placement-fit.json",
+      "preview.png",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "context-preview.png"
+    ]
+  }
+}

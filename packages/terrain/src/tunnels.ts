@@ -52,8 +52,15 @@
  *
  * What a bore carries is laid in it by tunnel-fittings.ts: track, lane lines, walkways, lamps.
  *
+ * A complete mapped bore may have a modeled entrance (`portalAt`, tunnel-portal.ts): its mouth
+ * is then fitted to that entrance's place, direction and grade, and where the entrance's lining
+ * model is drawn (`liningIsVisible`) the bore leaves out its own walls, roof, face and wall
+ * fittings along the lining, and the floor the lining lays. The bore keeps its own cross-section
+ * there: an entrance's arch and width are left to its model.
+ *
  * Related: tunnel-portals.ts (portals, cuttings, the floor profile), road-grading.ts (cuts the
- * approaches), underpasses.ts (tunnel ways that are only streets under bridges), ground-cutout.ts.
+ * approaches), tunnel-portal.ts (modeled entrances), underpasses.ts (tunnel ways that are only
+ * streets under bridges), ground-cutout.ts.
  */
 import * as THREE from 'three';
 import { setTerrainGroundCutouts } from './ground-cutout';
@@ -69,6 +76,7 @@ import { pointInPolygon, ringSignedArea } from './polygon';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { type TerrainPyramidTileAddress, terrainPyramidTileKey } from './pyramid-types';
 import { terrainRailTrack } from './rail-features';
+import type { TerrainRoadGroundCorrection } from './road-grading';
 import type { TerrainSemanticTileRenderer, TerrainSemanticTileSource } from './semantic-client';
 import { clipTerrainSemanticLine } from './semantic-overzoom';
 import {
@@ -94,6 +102,7 @@ import {
   type TerrainTunnelSection,
   terrainTunnelLiningMaterial,
 } from './tunnel-fittings';
+import { fitTerrainTunnelPortal, type TerrainTunnelPortalResolver } from './tunnel-portal';
 import {
   TERRAIN_TUNNEL_COVER,
   TERRAIN_TUNNEL_GRADE,
@@ -217,6 +226,11 @@ interface Bore {
   line: TerrainSemanticLine;
   /** The platforms (indices into the builder's list) it may widen over: a railway bore's only. */
   platforms: number[];
+  /**
+   * Where a modeled entrance's lining is drawn instead (meters along `path`), and half the floor
+   * width that lining lays itself.
+   */
+  lined?: { from: number; to: number; floorHalf: number };
 }
 /** The bore a point across another was given to, as it is there. */
 interface Claim {
@@ -456,6 +470,13 @@ export interface TerrainTunnelObjectOptions {
    * them): a railway bore widens over one beside its track and draws it at track level.
    */
   platforms?: readonly TerrainSemanticPolygon[];
+  /**
+   * The modeled entrance of a complete mapped bore, by its two ends in world coordinates: the
+   * bore's mouth is fitted to it (`fitTerrainTunnelPortal`).
+   */
+  portalAt?: TerrainTunnelPortalResolver;
+  /** Whether an entrance's lining model (`liningPlacement`) is drawn: the bore leaves it room. */
+  liningIsVisible?: (placementId: string) => boolean;
 }
 
 /** Whether a land cover feature is a railway platform. */
@@ -638,6 +659,8 @@ export function createTerrainTunnelObject(
     open: boolean;
     /** The tunnel line it was made from. */
     line: TerrainSemanticLine;
+    /** A modeled entrance's drawn lining, from the start of `path` (its mouth). */
+    lining?: { length: number; floorHalf: number };
   }
   const drafts: Draft[] = [];
   /**
@@ -747,31 +770,63 @@ export function createTerrainTunnelObject(
     const grade = TERRAIN_TUNNEL_GRADE[family];
     const authored = feature.tunnelFloorElevation;
     for (const line of feature.lines) {
-      const path = terrainLinePath(line, size);
+      let path = terrainLinePath(line, size);
       if (!path.length) continue;
-      const groundAlong = (d: number): number | undefined => {
-        const p = sampleTerrainLine(path, d);
-        return groundAt(p.x, p.z);
-      };
+      const along =
+        (route: TerrainLinePath) =>
+        (d: number): number | undefined => {
+          const p = sampleTerrainLine(route, d);
+          return groundAt(p.x, p.z);
+        };
+      const groundAlong = along(path);
+      const a = path.points[0] as TerrainSemanticPoint,
+        b = path.points.at(-1) as TerrainSemanticPoint;
       let profile: TerrainTunnelBoreProfile;
-      if (authored !== undefined)
+      let startFloor: number, endFloor: number;
+      if (authored !== undefined) {
         profile = { floorAt: () => authored, groundAt: (d) => groundAlong(d) ?? Number.NaN };
-      else {
-        const a = path.points[0] as TerrainSemanticPoint,
-          b = path.points.at(-1) as TerrainSemanticPoint;
+        startFloor = endFloor = authored;
+      } else {
         // A portal's floor is the pavement on its cutting's floor (or the ground); a fork's is
         // where every bore meeting there puts it.
         const floorAtEnd = (point: TerrainSemanticPoint): number | undefined =>
           !feature.tunnelOpen && inside(point[0], point[1], line)
             ? forkFloor(point[0], point[1], height, lift, grade)
             : portalFloor(point[0], point[1], lift);
-        const startFloor = floorAtEnd(a),
-          endFloor = floorAtEnd(b);
-        if (startFloor === undefined || endFloor === undefined) continue;
+        const start = floorAtEnd(a),
+          end = floorAtEnd(b);
+        if (start === undefined || end === undefined) continue;
+        startFloor = start;
+        endFloor = end;
         profile = terrainTunnelBoreProfile(path.length, groundAlong, startFloor, endFloor, {
           grade,
           clearance: height,
         });
+      }
+      // A modeled entrance: the mouth is where the model has it, and the bore runs from there
+      // (its path now starts at the mouth) at the model's grade until it joins its own.
+      const [ox, oz] = context.origin;
+      const portal = feature.tunnelOpen
+        ? undefined
+        : options.portalAt?.(context.pyramid, [ox + a[0], oz + a[1]], [ox + b[0], oz + b[1]]);
+      const fit =
+        portal &&
+        fitTerrainTunnelPortal(
+          path,
+          context.origin,
+          size,
+          portal,
+          width,
+          height,
+          portal.end === 0 ? endFloor : startFloor,
+        );
+      let lining: Draft['lining'];
+      if (portal && fit) {
+        path = fit.path;
+        const fitted = along(path);
+        profile = { floorAt: fit.floor, groundAt: (d) => fitted(d) ?? Number.NaN };
+        if (portal.liningPlacement && options.liningIsVisible?.(portal.liningPlacement))
+          lining = { length: portal.liningLength, floorHalf: (portal.liningFloorWidth ?? 0) / 2 };
       }
       drafts.push({
         feature,
@@ -782,6 +837,7 @@ export function createTerrainTunnelObject(
         profile,
         open: feature.tunnelOpen === true,
         line,
+        ...(lining ? { lining } : {}),
       });
     }
   }
@@ -986,9 +1042,20 @@ export function createTerrainTunnelObject(
       line: draft.line,
       platforms: [],
     };
+    if (draft.lining) {
+      // Measured from the mouth, past anything the start was built out by.
+      const from = out[0]?.reach ?? 0;
+      bore.lined = {
+        from,
+        to: from + draft.lining.length,
+        floorHalf: draft.lining.floorHalf,
+      };
+    }
     // Pieces between the line's vertices, and between the places it crosses the tile's edge:
-    // each piece then lies in one tile, which reads the ground it draws for it.
+    // each piece then lies in one tile, which reads the ground it draws for it. A drawn lining
+    // ends on a piece's end.
     const breaks = new Set<number>(path.distances);
+    if (bore.lined && bore.lined.to < path.length) breaks.add(bore.lined.to);
     for (let i = 1; i < path.points.length; i++) {
       const a = path.points[i - 1] as TerrainSemanticPoint,
         b = path.points[i] as TerrainSemanticPoint;
@@ -1482,6 +1549,38 @@ export function createTerrainTunnelObject(
         );
     }
   };
+  /** Whether a modeled entrance's lining stands over a piece instead of the bore's own. */
+  const isLined = (bore: Bore, piece: BorePiece): boolean =>
+    bore.lined !== undefined &&
+    piece.d0 >= bore.lined.from - 1e-6 &&
+    piece.d1 <= bore.lined.to + 1e-6;
+  /**
+   * Under a drawn lining only the floor beside the one the lining lays (all of it where it lays
+   * none): its walls and roof are the model's.
+   */
+  const linedFloor = (bore: Bore, from: Cut, to: Cut, floorHalf: number): void => {
+    if (from.gone || to.gone) return;
+    const strips: [number, number][] =
+      floorHalf > 0
+        ? [
+            [from.lo, Math.min(from.hi, -floorHalf)],
+            [Math.max(from.lo, floorHalf), from.hi],
+          ]
+        : [[from.lo, from.hi]];
+    for (const [lo, hi] of strips) {
+      if (!(hi > lo + 1e-3)) continue;
+      // The same offsets at the far end, kept within what is the bore's own there.
+      const lo1 = Math.max(to.lo, Math.min(to.hi, lo === from.lo ? to.lo : lo)),
+        hi1 = Math.max(to.lo, Math.min(to.hi, hi === from.hi ? to.hi : hi));
+      const quad = [
+        point(from, lo, from.y),
+        point(from, hi, from.y),
+        point(to, hi1, to.y),
+        point(to, lo1, to.y),
+      ];
+      if (!offTile(quad)) builder.face(quad, floors[bore.family]);
+    }
+  };
   /** The lining of a piece another bore comes near: more stations wherever a shared edge turns. */
   const shared = (bore: Bore, piece: BorePiece, from: Cut, to: Cut, depth: number): void => {
     const length = to.d - from.d;
@@ -1563,10 +1662,12 @@ export function createTerrainTunnelObject(
     let previous: { over: Over; top: number } | undefined;
     for (const piece of bore.pieces) {
       // Where a closed stretch meets an open one, or the bore meets its portal, a face
-      // closes the ground above the roof.
+      // closes the ground above the roof; under a drawn lining that face is the model's.
+      const lined = isLined(bore, piece);
       if (previous === undefined) {
-        if (piece.over !== 'open' && !forkAt(0)) headwall(piece, piece.d0, piece.c0, false);
-      } else if ((previous.over === 'open') !== (piece.over === 'open'))
+        if (piece.over !== 'open' && !forkAt(0) && !lined)
+          headwall(piece, piece.d0, piece.c0, false);
+      } else if (!lined && (previous.over === 'open') !== (piece.over === 'open'))
         headwall(
           piece,
           piece.d0,
@@ -1587,7 +1688,8 @@ export function createTerrainTunnelObject(
         continue;
       const from = cut(bore, piece, piece.d0),
         to = cut(bore, piece, piece.d1);
-      if (piece.near) shared(bore, piece, from, to, 0);
+      if (lined) linedFloor(bore, from, to, bore.lined?.floorHalf ?? 0);
+      else if (piece.near) shared(bore, piece, from, to, 0);
       else lining(bore, piece, from, to);
       // What the piece was built out to toward a bore beside it, or over a platform beside its
       // track (which may begin or end along it), is its space too.
@@ -1641,7 +1743,13 @@ export function createTerrainTunnelObject(
       });
     }
     const last = bore.pieces.at(-1);
-    if (last && previous && previous.over !== 'open' && !forkAt(path.length))
+    if (
+      last &&
+      previous &&
+      previous.over !== 'open' &&
+      !forkAt(path.length) &&
+      !isLined(bore, last)
+    )
       headwall(last, path.length, previous.top, true);
   }
   // The platforms the bores widened over, at the height over the floor of the nearest of them
@@ -1756,11 +1864,13 @@ export function createTerrainTunnelObject(
         section: (span, d) => {
           const piece = bore.pieces[span] as BorePiece;
           const section = cut(bore, piece, Math.max(piece.d0, Math.min(piece.d1, d)));
+          // A fitting stands against a wall, not against the open side toward another bore,
+          // nor in a modeled entrance's lining.
+          const walled = !isLined(bore, piece);
           return {
             ...section,
-            // A fitting stands against a wall, not against the open side toward another bore.
-            leftWall: section.left === undefined,
-            rightWall: section.right === undefined,
+            leftWall: walled && section.left === undefined,
+            rightWall: walled && section.right === undefined,
           };
         },
       }));
@@ -1791,6 +1901,13 @@ export interface TerrainTunnelOptions {
    * bore begins at the floor of its portals' cuttings. Without it a bore begins on the ground.
    */
   portals?: TerrainTunnelPortalSource;
+  /**
+   * Authoritative changes to the natural ground (a site grade): the ground each bore is fitted
+   * to is read through it, as the road grading reads its reference ground.
+   */
+  correctReferenceGround?: TerrainRoadGroundCorrection;
+  /** Modeled entrances (`TerrainTunnelObjectOptions.portalAt`). */
+  portalAt?: TerrainTunnelPortalResolver;
 }
 
 /** Join clipped vector fragments before inferring a grade, so tile edges cannot become portals.
@@ -1843,6 +1960,13 @@ export function withTerrainTunnels(
         // read what this one reads, or the two would meet at different floors.
         const fields = new Map<string, TerrainPyramidTileLayerContext['heightfield']>();
         const addresses = new Map<string, TerrainPyramidTileAddress>();
+        // And the extent of the routes, tile-normalized, for the ground's corrections.
+        const extent = [
+          Number.POSITIVE_INFINITY,
+          Number.POSITIVE_INFINITY,
+          Number.NEGATIVE_INFINITY,
+          Number.NEGATIVE_INFINITY,
+        ];
         const visit = (u: number, v: number): void => {
           const address = {
             level,
@@ -1850,6 +1974,10 @@ export function withTerrainTunnels(
             z: context.address.z + Math.floor(v),
           };
           addresses.set(terrainPyramidTileKey(address), address);
+          extent[0] = Math.min(extent[0] as number, u);
+          extent[1] = Math.min(extent[1] as number, v);
+          extent[2] = Math.max(extent[2] as number, u);
+          extent[3] = Math.max(extent[3] as number, v);
         };
         const ends: TerrainSemanticPoint[] = [];
         for (const f of routes.transportation)
@@ -1893,20 +2021,34 @@ export function withTerrainTunnels(
           );
           context.signal.throwIfAborted();
         }
+        // A site grade's correction of the ground along the routes: whatever tile reads a route
+        // asks for the corrections over all of it, so neighbors fit a bore to the same ground.
+        const [ox, oz] = context.origin;
+        const correction =
+          options.correctReferenceGround && Number.isFinite(extent[0])
+            ? options.correctReferenceGround(context.pyramid, [
+                ox + (extent[0] as number) * context.tileSize,
+                oz + (extent[1] as number) * context.tileSize,
+                ox + (extent[2] as number) * context.tileSize,
+                oz + (extent[3] as number) * context.tileSize,
+              ])
+            : undefined;
         const groundAt = (x: number, z: number): number | undefined => {
           const address = {
             level,
             x: context.address.x + Math.floor(x / context.tileSize),
             z: context.address.z + Math.floor(z / context.tileSize),
           };
-          return fields
-            .get(terrainPyramidTileKey(address))
-            ?.sampleHeight(context.origin[0] + x, context.origin[1] + z);
+          const raw = fields.get(terrainPyramidTileKey(address))?.sampleHeight(ox + x, oz + z);
+          return raw !== undefined && correction ? correction(ox + x, oz + z, raw) : raw;
         };
         const tunnels = createTerrainTunnelObject(routes, context, groundAt, {
           portalGround: (x, z) => portals.find(([px, pz]) => Math.hypot(px - x, pz - z) < 0.5)?.[2],
           crossings: tile.transportation,
           platforms: tile.landcover.filter(isTerrainPlatform).flatMap((cover) => cover.polygons),
+          ...(options.portalAt ? { portalAt: options.portalAt } : {}),
+          // An entrance's lining is drawn where its placement's model is in this tile.
+          liningIsVisible: (id) => inner?.getObjectByName(`structure:${id}`) !== undefined,
         });
         const group = new THREE.Group();
         if (inner) {

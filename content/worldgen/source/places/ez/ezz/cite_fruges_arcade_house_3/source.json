@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cite_fruges_arcade_house_3",
+  "kind": "static-structure",
+  "title": "Maison à arcade, 3 Rue des Arcades",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cite_fruges_arcade_house_3",
+        "output": "assets/places/ez/ezz/cite_fruges_arcade_house_3/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f1627b52106695889e4a6e45bae651c99fe03f3b7060dc75effa9e74ba5ac91d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cite_fruges_arcade_house_3",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "arcade-house",
+        "path": "models/arcade-house.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

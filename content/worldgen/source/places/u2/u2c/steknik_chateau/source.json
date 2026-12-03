@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.steknik_chateau",
+  "kind": "static-structure",
+  "title": "Stekník Chateau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.steknik_chateau",
+        "output": "assets/places/u2/u2c/steknik_chateau/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8b7fe014d48831963ef7658ab303330214d9549630d0d81bea2e482d218489b7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "steknik_chateau",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "steknik-model",
+        "path": "models/steknik-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

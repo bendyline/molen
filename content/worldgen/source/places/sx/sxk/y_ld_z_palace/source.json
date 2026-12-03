@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.y_ld_z_palace",
+  "kind": "static-structure",
+  "title": "Yıldız Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.y_ld_z_palace",
+        "output": "assets/places/sx/sxk/y_ld_z_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9563a661b4ab515af7e05c555f299d9f00b32eca2324ca194b600a18ad00abc6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "y_ld_z_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "yildiz-palace-model",
+        "path": "models/yildiz-palace-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}
