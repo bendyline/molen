@@ -24,7 +24,7 @@ describe('loadStylePack', () => {
     const loaded = await loadStylePack(BASE, { fetch: packFetch(requests) });
     expect(new Set(requests).size).toBe(requests.length);
     expect([...loaded.documents.keys()].sort()).toEqual([...requests].sort());
-  });
+  }, 30_000); // Loads the full default pack (2 s alone); past 5 s under parallel test load.
 
   it('serves material documents from the load instead of fetching them again', async () => {
     const requests: string[] = [];
@@ -53,5 +53,5 @@ describe('loadStylePack', () => {
     await provider.loadText('not-in-the-pack');
     await provider.load(materialIds[0] as string);
     expect(fallback).toEqual(['text:not-in-the-pack', `load:${materialIds[0]}`]);
-  });
+  }, 30_000); // Loads the full default pack too; 3.3 s of the 5 s default under load.
 });

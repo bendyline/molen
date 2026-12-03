@@ -289,14 +289,7 @@ export const { skyline, district, street, closeup } = museum;
 const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.meta.url)));
 export const model = {
   ...museum.model,
-  geographicStatus: 'historical-proposal',
-  appearance: {
-    kind: 'historical',
-    representedDate: plan.representedDate,
-    validFrom: plan.validFrom,
-    validUntil: plan.validUntil,
-    currentWorldEligible: false,
-  },
+  geographicStatus: 'active-geographic-preview',
   sourceLicense:
     'Independent reconstruction from the June 2024 OpenStreetMap museum footprint, primary written conservation records and original Terrarium terrain.',
   recipeDependencies: [...museum.model.recipeDependencies, 'authored-structure-mesh.mjs'],

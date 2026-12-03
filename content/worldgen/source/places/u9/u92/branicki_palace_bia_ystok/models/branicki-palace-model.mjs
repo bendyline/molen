@@ -602,18 +602,11 @@ export const branickiModel = {
   build: branickiCloseup,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
-  geographicStatus: 'historical-proposal',
+  geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
     'The 2023 Branicki Palace exterior in Białystok, with its central baroque residence, clock pediment, green pavilions and attached red-roofed wings around the open forecourt.',
-  appearance: {
-    kind: 'historical',
-    representedDate: plan.representedDate,
-    validFrom: plan.validFrom,
-    validUntil: plan.validUntil,
-    currentWorldEligible: false,
-  },
   camera,
   lookAt,
   buildingCutout: {

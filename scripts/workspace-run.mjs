@@ -80,7 +80,7 @@ const dirs = (packages) => packages.map((pkg) => pkg.dir).join(', ');
  * Prints the failed packages' output again and a summary line, or one line when everything passed.
  * Nothing when pnpm failed before any package did (a bad filter, say): its own error is last then.
  */
-export function report(run, { bail, status }) {
+export function report(run, { bail, status, concurrency = [] }) {
   const packages = [...run.packages.values()];
   if (packages.length === 0) return;
   const { script } = packages[0];
@@ -106,11 +106,17 @@ export function report(run, { bail, status }) {
         `failed: ${dirs(failed)}.`,
     );
     // Even with --no-bail, pnpm never starts a package that depends on a failed one, and says
-    // nothing about it: a fix can uncover failures there.
-    const rerun = failed.map((pkg) => `--filter "...{./${pkg.dir}}"`).join(' ');
+    // nothing about it: a fix can uncover failures there. The rerun keeps the run's concurrency:
+    // test:unit runs one package at a time, and suites run side by side time each other out.
+    const rerun = [
+      ...concurrency,
+      '--no-bail',
+      ...failed.map((pkg) => `--filter "...{./${pkg.dir}}"`),
+      script,
+    ].join(' ');
     console.log(
       `pnpm skipped the packages that depend on ${failed.length === 1 ? 'it' : 'them'}; after a ` +
-        `fix, this runs them too: node scripts/workspace-run.mjs --no-bail ${rerun} ${script}`,
+        `fix, this runs them too: node scripts/workspace-run.mjs ${rerun}`,
     );
   }
 }
@@ -142,7 +148,9 @@ async function main(args) {
     return 1;
   }
   const status = result.status ?? 1;
-  if (!interrupted) report(run, { bail: !args.includes('--no-bail'), status });
+  const at = args.findIndex((arg) => /^--workspace-concurrency(=|$)/.test(arg));
+  const concurrency = at < 0 ? [] : args.slice(at, args[at].includes('=') ? at + 1 : at + 2);
+  if (!interrupted) report(run, { bail: !args.includes('--no-bail'), status, concurrency });
   return status;
 }
 

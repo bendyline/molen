@@ -437,18 +437,11 @@ export const ringveModel = {
   build: ringveCloseup,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
-  geographicStatus: 'historical-proposal',
+  geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
     'Ringve’s main manor house in September 2009, with the garden gable, painted timber siding, ochre surrounds and two unequal towers, including the open lookout.',
-  appearance: {
-    kind: 'historical',
-    representedDate: plan.representedDate,
-    validFrom: plan.validFrom,
-    validUntil: plan.validUntil,
-    currentWorldEligible: false,
-  },
   camera,
   lookAt,
   buildingCutout: {

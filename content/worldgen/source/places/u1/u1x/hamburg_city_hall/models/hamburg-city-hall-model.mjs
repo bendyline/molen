@@ -653,18 +653,11 @@ export const rathausModel = {
   category: 'landmark',
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
-  geographicStatus: 'historical-proposal',
+  geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
     'Hamburg’s Rathausmarkt frontage with its sandstone window bays, green copper mansards, central gilded clocks and open Hygieia courtyard.',
-  appearance: {
-    kind: 'historical',
-    representedDate: plan.representedDate,
-    validFrom: plan.validFrom,
-    validUntil: plan.validUntil,
-    currentWorldEligible: false,
-  },
   camera,
   lookAt,
   buildingCutout: {

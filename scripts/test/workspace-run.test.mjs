@@ -101,7 +101,8 @@ test('prints the failed package again after everything pnpm printed, with --no-b
     // pnpm never starts d, which depends on b, and does not say so; the hint names the rerun.
     assert.ok(!lines.some((line) => line.startsWith('p/d build')), lines.join('\n'));
     assert.equal(lines.at(-2), 'build: 1 of the 3 packages that ran failed: p/b.');
-    const rerun = '--no-bail --filter "...{./p/b}" build';
+    // It keeps the run's concurrency: root test:unit runs one package at a time.
+    const rerun = '--workspace-concurrency=1 --no-bail --filter "...{./p/b}" build';
     assert.equal(
       lines.at(-1),
       `pnpm skipped the packages that depend on it; after a fix, this runs them too: node scripts/workspace-run.mjs ${rerun}`,

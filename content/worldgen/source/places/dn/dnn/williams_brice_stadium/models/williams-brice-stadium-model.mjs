@@ -318,14 +318,7 @@ export const model = {
   build: closeup,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
-  geographicStatus: 'historical-proposal',
-  appearance: {
-    kind: 'historical',
-    currentWorldEligible: false,
-    representedDate: '2006-10-28',
-    validFrom: '2006-01-01',
-    validUntil: '2007-01-01',
-  },
+  geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'mapped-footprint',
   groundContactBasis: frame.terrainContact.basis,
   brief:

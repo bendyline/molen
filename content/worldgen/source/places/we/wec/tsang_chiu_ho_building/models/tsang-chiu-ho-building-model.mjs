@@ -510,14 +510,7 @@ const plan = JSON.parse(readFileSync(new URL('../plan-controls.json', import.met
 export const model = {
   ...tower.model,
   category: 'hotel-commercial',
-  geographicStatus: 'historical-proposal',
-  appearance: {
-    kind: 'historical',
-    representedDate: plan.representedDate,
-    validFrom: plan.validFrom,
-    validUntil: plan.validUntil,
-    currentWorldEligible: false,
-  },
+  geographicStatus: 'active-geographic-preview',
   recipeDependencies: [...tower.model.recipeDependencies, 'authored-structure-mesh.mjs'],
   sourceLicense:
     'Exterior geometry based on dated original CC0 photographs, mapped building footprint and original Lands Department terrain.',

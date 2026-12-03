@@ -449,12 +449,5 @@ export const { skyline, district, street, closeup } = temple;
 export const model = {
   ...temple.model,
   category: 'religious',
-  geographicStatus: 'historical-proposal',
-  appearance: {
-    kind: 'historical',
-    currentWorldEligible: false,
-    representedDate: '2024-02-20',
-    validFrom: '2024-02-20',
-    validUntil: '2025-01-01',
-  },
+  geographicStatus: 'active-geographic-preview',
 };
