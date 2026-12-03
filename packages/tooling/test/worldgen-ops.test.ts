@@ -49,7 +49,8 @@ beforeAll(async () => {
   // This guard catches accidental binary inclusion without coupling the test to a catalog hash.
   // Each placed structure adds a ~4 KB asset.json and each regional family 19 styles of about
   // 11 KB, with about 1,100 structures added a week in December 2026, so leave room for catalog
-  // growth: MERGE-MEASURE.
+  // growth: 35.7 MiB on 2026-12-03 after merging main (5,941 asset.json, 23.9 MiB; 875 styles,
+  // 9.1 MiB), up from 29.0 MiB on 12-02 and 19.8 MiB on 11-17.
   expect(fixtureBytes).toBeLessThan(48 * 1024 * 1024);
   expect(paths.some((path) => /\.(glb|gltf|bin|png|ktx2)$/i.test(path))).toBe(false);
   await writeFile(
