@@ -9,6 +9,12 @@
  * go slows and comes about. Boats appear on open water out of the camera's way, leave when it is
  * far behind, and keep clear of one another.
  *
+ * A boat gives way to a swimmer: one in the water near it, or ahead of it within its stopping
+ * distance, makes it heave to (stop, holding its heading, or turning away from one ahead too close
+ * to stop short of) until they have swum clear, so it neither runs them down nor sails off as they
+ * reach it. A boat `held` in {@link HarborCruising.step} (being boarded) stays where it is, and
+ * {@link HarborCruising.remove} takes it away.
+ *
  * Related: harbors.ts (tiles, drawing), harbor-moorings.ts.
  */
 
@@ -62,6 +68,16 @@ export interface HarborCruisingBoat {
   steerIn: number;
   stuck: number;
   lost: number;
+  /** Stopped for a swimmer (see {@link SWIMMER_CLEAR}). */
+  hoveTo: boolean;
+  /** Turning away while it stops, from a swimmer ahead too close to stop short of: -1, 0 or 1. */
+  dodge: number;
+}
+
+/** A person in the water the boats give way to, at X/Z. */
+export interface HarborSwimmer {
+  x: number;
+  z: number;
 }
 
 export interface HarborCruisingBudget {
@@ -89,6 +105,19 @@ function random(seed: number): () => number {
 const wrap = (angle: number): number => Math.atan2(Math.sin(angle), Math.cos(angle));
 /** Bearings tried, nearest first, when the way ahead is closed. */
 const OFFSETS = [0.35, 0.7, 1.05, 1.4, 1.75, 2.1, 2.5, 2.9];
+/**
+ * Meters of water between a boat's hull and a swimmer within which it heaves to: at least
+ * {@link SWIMMER_NEAR}, more ahead of it at speed (what it takes to stop, plus
+ * {@link SWIMMER_MARGIN}). It gets under way again once they are {@link SWIMMER_CLEAR} farther off.
+ */
+const SWIMMER_NEAR = 30;
+const SWIMMER_MARGIN = 12;
+const SWIMMER_CLEAR = 15;
+
+/** A boat's braking, m/s² (as `steer` slows it). */
+function braking(kind: HarborCruisingKind): number {
+  return Math.max(0.25, kind.cruise / 7) * 1.6;
+}
 
 export class HarborCruising {
   readonly boats: HarborCruisingBoat[] = [];
@@ -127,21 +156,37 @@ export class HarborCruising {
     return true;
   }
 
+  /** Take boat `id` off the water (boarded and replaced by a drivable boat). */
+  remove(id: number): void {
+    const index = this.boats.findIndex((boat) => boat.id === id);
+    if (index >= 0) this.boats.splice(index, 1);
+  }
+
+  /**
+   * Move the boats `dt` seconds on, give way to `swimmers`, and let boats come and go around the
+   * camera. A `held` boat (being boarded) neither moves nor leaves.
+   */
   step(
     dt: number,
     camera: readonly [number, number, number],
     sample: HarborWaterSampler,
     budget: HarborCruisingBudget,
+    swimmers: readonly HarborSwimmer[] = [],
+    held?: (boat: HarborCruisingBoat) => boolean,
   ): void {
     if (dt <= 0) return;
     const boats = this.boats;
     for (let i = boats.length - 1; i >= 0; i--) {
       const boat = boats[i] as HarborCruisingBoat;
+      if (held?.(boat) === true) continue;
+      this.giveWay(boat, swimmers);
       this.steer(boat, dt, sample);
       const far = Math.hypot(boat.x - camera[0], boat.z - camera[2]) > budget.keep;
       if (far || boat.stuck > 8 || boat.lost > 4) boats.splice(i, 1);
     }
-    while (boats.length > budget.count) boats.pop();
+    // Over budget: the newest leave first, never one being boarded.
+    for (let i = boats.length - 1; i >= 0 && boats.length > budget.count; i--)
+      if (held?.(boats[i] as HarborCruisingBoat) !== true) boats.splice(i, 1);
     this.spawnIn -= dt;
     if (boats.length < budget.count && this.spawnIn <= 0) {
       this.spawnIn = 0.35;
@@ -199,6 +244,8 @@ export class HarborCruising {
         steerIn: this.next() * 0.4,
         stuck: 0,
         lost: 0,
+        hoveTo: false,
+        dodge: 0,
       });
       return;
     }
@@ -214,10 +261,50 @@ export class HarborCruising {
     return this.kinds.at(-1);
   }
 
+  /**
+   * Heave to for a swimmer within reach of the hull (farther ahead of the bow at speed: what it
+   * takes to stop, see {@link SWIMMER_NEAR}); get under way once every swimmer is clear.
+   */
+  private giveWay(boat: HarborCruisingBoat, swimmers: readonly HarborSwimmer[]): void {
+    const kind = boat.kind;
+    const fx = Math.sin(boat.yaw);
+    const fz = Math.cos(boat.yaw);
+    const stopping = (boat.speed * boat.speed) / (2 * braking(kind));
+    let near = false;
+    let clear = true;
+    let dodge = 0;
+    for (const swimmer of swimmers) {
+      const dx = swimmer.x - boat.x;
+      const dz = swimmer.z - boat.z;
+      const forward = dx * fx + dz * fz;
+      const lateral = dx * fz - dz * fx;
+      // Water between the hull (its length by its width) and the swimmer.
+      const water = Math.hypot(
+        Math.max(0, Math.abs(forward) - kind.length / 2),
+        Math.max(0, Math.abs(lateral) - kind.width / 2),
+      );
+      const ahead = forward > 0 && Math.abs(lateral) < kind.width / 2 + SWIMMER_MARGIN;
+      const reach = Math.max(SWIMMER_NEAR, ahead ? stopping + SWIMMER_MARGIN : 0);
+      if (water < reach) near = true;
+      if (water < reach + SWIMMER_CLEAR) clear = false;
+      // Ahead, closer than it can stop in: turn the bow away from their side (yaw turns it to +).
+      if (ahead && water < stopping + kind.width) dodge = lateral >= 0 ? -1 : 1;
+    }
+    if (near) boat.hoveTo = true;
+    else if (clear) boat.hoveTo = false;
+    boat.dodge = boat.hoveTo ? dodge : 0;
+  }
+
   private steer(boat: HarborCruisingBoat, dt: number, sample: HarborWaterSampler): void {
     const kind = boat.kind;
-    boat.steerIn -= dt;
-    if (boat.steerIn <= 0) {
+    if (boat.hoveTo) {
+      // Stopped for a swimmer: it holds its heading (or turns away from one it would run down),
+      // and steers afresh once they are clear.
+      boat.desired = boat.yaw + boat.dodge * 0.8;
+      boat.target = 0;
+      boat.steerIn = 0;
+    } else boat.steerIn -= dt;
+    if (!boat.hoveTo && boat.steerIn <= 0) {
       boat.steerIn = 0.4 + this.next() * 0.25;
       const ahead = Math.max(40, Math.min(160, boat.speed * 10 + kind.length * 2));
       boat.wander = Math.max(-0.6, Math.min(0.6, boat.wander + (this.next() - 0.5) * 0.25));
@@ -274,6 +361,8 @@ export class HarborCruising {
     const target = boat.target * (1 - 0.45 * sharp);
     const accel = Math.max(0.25, kind.cruise / 7) * dt;
     boat.speed += Math.max(-accel * 1.6, Math.min(accel, target - boat.speed));
+    // At rest for a swimmer: lying where it stopped, whatever the water around it.
+    if (boat.hoveTo && boat.speed === 0) return;
     const nx = boat.x + Math.sin(boat.yaw) * boat.speed * dt;
     const nz = boat.z + Math.cos(boat.yaw) * boat.speed * dt;
     const here = sample(nx, nz);

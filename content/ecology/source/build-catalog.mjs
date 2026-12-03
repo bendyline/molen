@@ -1625,6 +1625,66 @@ habitat(
   { priority: 40, forestDensity: 145, parkTrees: ['maple', 'oak'] },
 );
 
+// What washes up and grows on beaches, on top of each habitat's own plants (the `shore` channel):
+// much the same along most of the world's coasts, so kept once rather than in every habitat. A
+// wrack line of seaweed, shells and cobbles a few metres above the water, driftwood above it, and
+// dune grass (or, in the tropics, creeping beach vines) at the back of the beach.
+function shore(name, title, match, priority, { wrack, driftwood, back }) {
+  const id = `molen.ecology.scatter.shore_${name}`;
+  const rule = (ruleId, names, density, layer, extra) => ({
+    id: ruleId,
+    classes: ['beach', 'sand'],
+    densityPerHectare: density,
+    minSpacing: layer === 'groundcover' ? 0.6 : 4,
+    slopeMax: 0.5,
+    populations: populations(names),
+    layer,
+    ...extra,
+  });
+  scatters.push({
+    format: 'molen/scatter@1',
+    id,
+    version: 1,
+    title,
+    // Never the ground's: a composed scatter takes its surface from a habitat.
+    surface: { default: '#929f73', colors: {} },
+    defaults: {
+      avoid: { roads: 1.5, buildings: 2, water: 2 },
+      slopeMax: 0.5,
+      lod: { keepByTier: [1, 0.45, 0.18, 0.06], maxInstancesPerBatch: 9000 },
+    },
+    rules: [
+      // Urban beaches are often a strip 10-30 m wide between the water and a promenade.
+      rule('wrack', wrack, 1400, 'groundcover', {
+        nearWater: { maxDistance: 12 },
+        clustering: { scale: 25, threshold: 0.15, contrast: 1.8, seedOffset: 61, detailScale: 4 },
+      }),
+      rule('driftwood', driftwood, name === 'tropical' ? 6 : 30, 'understory', {
+        minSpacing: 3,
+        nearWater: { maxDistance: 25 },
+        avoid: { roads: 2, buildings: 2, water: 2.5 },
+        clustering: { scale: 60, threshold: 0.1, contrast: 1.5, seedOffset: 62 },
+      }),
+      rule('back_beach', back, 700, 'groundcover', {
+        nearWater: { maxDistance: 200 },
+        avoid: { roads: 1, buildings: 1, water: 9 },
+        clustering: { scale: 30, threshold: 0.3, contrast: 2, seedOffset: 63, detailScale: 5 },
+      }),
+    ],
+  });
+  profiles.push({ id: `molen.ecology.shore.${name}`, title, priority, match, shore: id });
+}
+shore('temperate', 'Temperate and cold shores', {}, 0, {
+  wrack: [['beach_wrack', 4], 'shell_litter'],
+  driftwood: [['driftwood', 3], 'beach_stones'],
+  back: ['dune_grass'],
+});
+shore('tropical', 'Tropical shores', { biomes: [1, 2, 3, 7, 14] }, 1, {
+  wrack: [['shell_litter', 3], 'beach_wrack', 'beach_stones'],
+  driftwood: ['driftwood'],
+  back: ['beach_vine'],
+});
+
 const agriculturalProfiles = agricultureOverrides(
   JSON.parse(await readFile(new URL('ecoregions.json', root), 'utf8')).regions,
 );

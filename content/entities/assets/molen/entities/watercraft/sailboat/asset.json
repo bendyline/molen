@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:db54eaf7b0bd6e47a5129281e9e22a098bf7bc7210bfbddbd02293e75dc1339d",
-  "sourceHash": "sha256:c63ddb8768ae5550fc326f281097f9ffbbeabb22877b24d0494994d5293337ea",
+  "hash": "sha256:7c0a1660c21d77b09868d34e37aa32f049d01c89f4d2db189cddf94b5b04fdd8",
+  "sourceHash": "sha256:e6456b9ec548d82503edf26b110f2ee253ace414af70b9dd5b79702902004204",
   "bounds": {
     "aabb": {
       "min": [
@@ -33,14 +33,26 @@
   "stats": {
     "triangles": 6256,
     "vertices": 7698,
-    "meshes": 20,
-    "primitives": 20,
+    "meshes": 22,
+    "primitives": 22,
     "materials": 16,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 177312
+    "sizeBytes": 178576
   },
   "nodes": [
+    {
+      "name": "sail-main-brushed-metal",
+      "triangles": 32
+    },
+    {
+      "name": "sail-main-sail-cloth",
+      "triangles": 24
+    },
+    {
+      "name": "sail-jib-sail-cloth",
+      "triangles": 24
+    },
     {
       "name": "body-antifouling",
       "triangles": 276
@@ -63,11 +75,7 @@
     },
     {
       "name": "body-brushed-metal",
-      "triangles": 816
-    },
-    {
-      "name": "body-sail-cloth",
-      "triangles": 48
+      "triangles": 784
     },
     {
       "name": "body-glazing",
@@ -126,6 +134,22 @@
   "animations": [],
   "materials": [
     {
+      "name": "brushed-metal",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sail-cloth",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "antifouling",
       "slots": [
         "baseColor"
@@ -163,22 +187,6 @@
         "baseColor"
       ],
       "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "brushed-metal",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "sail-cloth",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": true,
       "alphaMode": "OPAQUE"
     },
     {
@@ -256,6 +264,93 @@
   ],
   "collision": {
     "hulls": [
+      {
+        "node": "sail-main-brushed-metal",
+        "points": [
+          -0.0601,
+          2.6901,
+          -3.4657,
+          -0.0601,
+          2.6901,
+          0.6357,
+          -0.0601,
+          2.8599,
+          -3.4657,
+          -0.0601,
+          2.8599,
+          0.6357,
+          0.0601,
+          2.6901,
+          -3.4657,
+          0.0601,
+          2.6901,
+          0.6357,
+          0.0601,
+          2.8599,
+          -3.4657,
+          0.0601,
+          2.8599,
+          0.6357
+        ]
+      },
+      {
+        "node": "sail-main-sail-cloth",
+        "points": [
+          0.0301,
+          2.85,
+          -3.1649,
+          0.0301,
+          2.85,
+          0.6549,
+          0.0301,
+          15.01,
+          -3.1649,
+          0.0301,
+          15.01,
+          0.6549,
+          0.2483,
+          2.85,
+          -3.1649,
+          0.2483,
+          2.85,
+          0.6549,
+          0.2483,
+          15.01,
+          -3.1649,
+          0.2483,
+          15.01,
+          0.6549
+        ]
+      },
+      {
+        "node": "sail-jib-sail-cloth",
+        "points": [
+          -0.0299,
+          1.95,
+          0.9971,
+          -0.0299,
+          1.95,
+          4.8498,
+          -0.0299,
+          12.64,
+          0.9971,
+          -0.0299,
+          12.64,
+          4.8498,
+          0.1998,
+          1.95,
+          0.9971,
+          0.1998,
+          1.95,
+          4.8498,
+          0.1998,
+          12.64,
+          0.9971,
+          0.1998,
+          12.64,
+          4.8498
+        ]
+      },
       {
         "node": "body-antifouling",
         "points": [
@@ -428,35 +523,6 @@
           1.695,
           15.8,
           4.9556
-        ]
-      },
-      {
-        "node": "body-sail-cloth",
-        "points": [
-          -0.0303,
-          1.95,
-          -3.1651,
-          -0.0303,
-          1.95,
-          4.8501,
-          -0.0303,
-          15.01,
-          -3.1651,
-          -0.0303,
-          15.01,
-          4.8501,
-          0.2487,
-          1.95,
-          -3.1651,
-          0.2487,
-          1.95,
-          4.8501,
-          0.2487,
-          15.01,
-          -3.1651,
-          0.2487,
-          15.01,
-          4.8501
         ]
       },
       {

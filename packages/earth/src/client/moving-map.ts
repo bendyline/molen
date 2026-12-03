@@ -21,6 +21,12 @@
  * - the screen: the base turned and scaled around the car, then the chevron, compass and street.
  * The zoom follows speed: about 260 m across the screen standing, widening to 1.1 km at speed.
  *
+ * A boat's chart plotter (`EarthMovingMapViewOptions.chart`) draws the same map in a chart's
+ * colours (buff land, blue water) at a sea zoom, a boat for the chevron with its course over the
+ * ground drawn ahead of it, and gives a column down the right to the boat's speed over ground on
+ * a dial in knots (molen-client's `paintDialFace`, numbered as the console's speedometer is) and its course
+ * over ground in degrees.
+ *
  * Related: `locator.ts` (the same street search, for `EarthView.locate`), `vehicles.ts` (which
  * screen it paints and when), molen-client's `vehicle-screen.ts` (the screen itself).
  *
@@ -33,6 +39,9 @@
  */
 import {
   createVehicleScreen,
+  paintDialFace,
+  paintDialNeedle,
+  speedometerDial,
   type VehicleDisplay,
   type VehicleScreen,
 } from '@bendyline/molen-client/vehicles';
@@ -59,17 +68,30 @@ export interface EarthMovingMapPose {
   yaw: number;
   /** Speed, m/s; the zoom widens with it. */
   speed: number;
+  /**
+   * Velocity over the ground [east, south], m/s, where it is not `speed` along `yaw` (a boat
+   * sliding sideways or set by a current): a chart plotter reads its speed and course over the
+   * ground from it.
+   */
+  ground?: readonly [number, number];
 }
 
 /** How a view draws: see {@link EarthMovingMap.view}. */
 export interface EarthMovingMapViewOptions {
   /**
    * How far it shows: `'road'` (default) about 260 m across standing, to 1.1 km at speed;
-   * `'air'` 800 m on the ground, half a minute of flight across at speed, to 25 km.
+   * `'air'` 800 m on the ground, half a minute of flight across at speed, to 25 km; `'sea'`
+   * 700 m across lying still, to 6 km.
    */
-  zoom?: 'road' | 'air';
+  zoom?: 'road' | 'air' | 'sea';
   /** Name the street along the bottom (default true). */
   street?: boolean;
+  /**
+   * Draw a boat's chart plotter (see the module comment): chart colours, the boat and its course
+   * line, and a column with its speed over ground on a dial in knots, numbered a little past
+   * `maxSpeed` (m/s, the boat's top speed), and its course over ground.
+   */
+  chart?: { maxSpeed: number };
 }
 
 /** One screen's drawing of the map; see {@link EarthMovingMap.view}. */
@@ -190,6 +212,19 @@ function boundsOf(line: TerrainSemanticLine): [number, number, number, number] {
   return box;
 }
 
+/** A map's colours. */
+interface Look {
+  ground: string;
+  water: string;
+  casing: string;
+  /** By road kind, lowest first. */
+  roads: readonly string[];
+  car: string;
+  carEdge: string;
+  label: string;
+  panel: string;
+  north: string;
+}
 /** The look of the map: a dark screen, light streets, warm main roads. */
 const STYLE = {
   ground: '#1a272d',
@@ -205,6 +240,34 @@ const STYLE = {
   panel: 'rgba(9, 15, 18, 0.84)',
   north: '#ff6250',
 } as const;
+/**
+ * A chart plotter's day chart: buff land, blue water, roads pale and thin on the land, the boat
+ * dark with a white edge.
+ */
+const CHART: Look = {
+  ground: '#dccb93',
+  water: '#79b1d9',
+  casing: '#b4a06c',
+  roads: ['#c8b783', '#ebdfba', '#f6efd9', '#fffaf0', '#f0b37b'],
+  car: '#16232b',
+  carEdge: '#ffffff',
+  label: '#f2f5f6',
+  panel: 'rgba(9, 15, 18, 0.84)',
+  north: '#ff6250',
+};
+/** The chart plotter's speed column: the console speedometer's colours (speedometer.ts). */
+const GAUGE = {
+  column: '#101719',
+  divider: '#2a3035',
+  ink: '#e6eaee',
+  subtle: '#9aa4ad',
+} as const;
+/** Knots in one meter per second. */
+const KNOTS = 1.9438444924406046;
+/** Share of a chart plotter's width the chart takes; the speed column has the rest. */
+const CHART_SHARE = 0.68;
+/** Slowest speed over the ground (m/s, half a knot) that has a course to show. */
+const COURSE_SPEED = 0.26;
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
 /**
@@ -212,10 +275,12 @@ const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
  * map, and an aircraft's, which shows about half a minute of flight across.
  */
 const ZOOMS: Readonly<
-  Record<'road' | 'air', { standing: number; perSpeed: number; most: number }>
+  Record<'road' | 'air' | 'sea', { standing: number; perSpeed: number; most: number }>
 > = {
   road: { standing: 260, perSpeed: 14, most: 1100 },
   air: { standing: 800, perSpeed: 30, most: 25_000 },
+  // A harbour across lying still; a sailboat at hull speed (5 m/s) 0.9 km, a speedboat 1.4 km.
+  sea: { standing: 700, perSpeed: 45, most: 6000 },
 };
 /**
  * Widest span (meters across the long side) each road kind is drawn at: tunnels and service
@@ -546,13 +611,15 @@ class MovingMapScreen implements EarthMovingMapView {
     height: number,
     options: EarthMovingMapViewOptions,
   ): MovingMapScreen | undefined {
-    const carX = width * CAR_AT[0];
+    // A chart plotter's chart leaves a column for the speed.
+    const mapWidth = options.chart !== undefined ? Math.round(width * CHART_SHARE) : width;
+    const carX = mapWidth * CAR_AT[0];
     const carY = height * CAR_AT[1];
     const reach = Math.max(
       Math.hypot(carX, carY),
-      Math.hypot(width - carX, carY),
+      Math.hypot(mapWidth - carX, carY),
       Math.hypot(carX, height - carY),
-      Math.hypot(width - carX, height - carY),
+      Math.hypot(mapWidth - carX, height - carY),
     );
     // Room for the screen to turn about the car, and about as far again to drive before a redraw.
     const side = Math.min(2048, Math.ceil((reach * 3.2) / 64) * 64);
@@ -567,19 +634,33 @@ class MovingMapScreen implements EarthMovingMapView {
       version: -1,
       at: -Infinity,
     });
-    return new MovingMapScreen(source, width, height, reach, [base(one), base(two)], options);
+    return new MovingMapScreen(
+      source,
+      width,
+      height,
+      mapWidth,
+      reach,
+      [base(one), base(two)],
+      options,
+    );
   }
+
+  /** The map's colours: a chart's on a chart plotter. */
+  private readonly look: Look;
 
   private constructor(
     private readonly source: MapSource,
     readonly width: number,
     readonly height: number,
-    /** Screen pixels from the car to the farthest screen corner. */
+    /** Pixels across the map, from the left: the whole width but on a chart plotter. */
+    private readonly mapWidth: number,
+    /** Screen pixels from the car to the farthest corner of the map. */
     private readonly reach: number,
     private readonly bases: readonly [Base, Base],
     private readonly options: EarthMovingMapViewOptions,
   ) {
     this.unit = Math.max(width, height) / 512;
+    this.look = options.chart !== undefined ? CHART : STYLE;
   }
 
   get street(): string {
@@ -587,7 +668,7 @@ class MovingMapScreen implements EarthMovingMapView {
   }
 
   draw(context: Canvas2D, pose: EarthMovingMapPose, timeMs: number): void {
-    const long = Math.max(this.width, this.height);
+    const long = Math.max(this.mapWidth, this.height);
     const speed = Number.isFinite(pose.speed) ? Math.abs(pose.speed) : 0;
     const zoom = ZOOMS[this.options.zoom ?? 'road'];
     const target = long / Math.min(zoom.most, zoom.standing + zoom.perSpeed * speed);
@@ -676,7 +757,7 @@ class MovingMapScreen implements EarthMovingMapView {
       item: 0,
     };
     base.context.setTransform(1, 0, 0, 1, 0, 0);
-    base.context.fillStyle = STYLE.ground;
+    base.context.fillStyle = this.look.ground;
     base.context.fillRect(0, 0, side, side);
   }
 
@@ -721,7 +802,7 @@ class MovingMapScreen implements EarthMovingMapView {
     let next: number | undefined;
     if (pass.kind === 'ground') {
       // Over whatever coarser tile was drawn here before.
-      context.fillStyle = STYLE.ground;
+      context.fillStyle = this.look.ground;
       context.fillRect(ax, az, s, s);
     } else if (pass.kind === 'water') {
       context.beginPath();
@@ -737,14 +818,14 @@ class MovingMapScreen implements EarthMovingMapView {
         }
       }
       if (spent > 0) {
-        context.fillStyle = STYLE.water;
+        context.fillStyle = this.look.water;
         context.fill('evenodd');
       }
       if (i < tile.water.length) next = i;
     } else if (pass.kind === 'waterways') {
       context.lineCap = 'round';
       context.lineJoin = 'round';
-      context.strokeStyle = STYLE.water;
+      context.strokeStyle = this.look.water;
       let i = from;
       for (; i < tile.waterways.length && (i === from || spent < budget); i++) {
         const { line, width } = tile.waterways[i] as (typeof tile.waterways)[number];
@@ -759,7 +840,7 @@ class MovingMapScreen implements EarthMovingMapView {
       }
       if (i < tile.waterways.length) next = i;
     } else if (
-      Math.max(this.width, this.height) / base.scale <=
+      Math.max(this.mapWidth, this.height) / base.scale <=
       (KIND_SPAN[pass.road] ?? Number.POSITIVE_INFINITY)
     ) {
       const lines = tile.roads[pass.road] ?? [];
@@ -767,8 +848,8 @@ class MovingMapScreen implements EarthMovingMapView {
       context.lineCap = 'round';
       context.lineJoin = 'round';
       context.strokeStyle = pass.casing
-        ? STYLE.casing
-        : (STYLE.roads[pass.road] ?? STYLE.roads[MINOR]);
+        ? this.look.casing
+        : (this.look.roads[pass.road] ?? this.look.roads[MINOR] ?? STYLE.roads[MINOR]);
       context.lineWidth = pass.casing ? width + 2.5 * this.unit : width;
       context.beginPath();
       let i = from;
@@ -785,14 +866,18 @@ class MovingMapScreen implements EarthMovingMapView {
     return next === undefined ? { spent } : { next, spent };
   }
 
-  /** The base turned about the car, then the chevron, compass and street name. */
+  /**
+   * The base turned about the car, then the chevron, compass and street name; on a chart plotter
+   * the boat and its course line, and the speed column.
+   */
   private compose(context: Canvas2D, pose: EarthMovingMapPose): void {
-    const { width, height, unit } = this;
-    const carX = width * CAR_AT[0];
+    const { width, height, unit, mapWidth, look } = this;
+    const chart = this.options.chart !== undefined;
+    const carX = mapWidth * CAR_AT[0];
     const carY = height * CAR_AT[1];
     const turn = pose.yaw - Math.PI;
     context.setTransform(1, 0, 0, 1, 0, 0);
-    context.fillStyle = STYLE.ground;
+    context.fillStyle = look.ground;
     context.fillRect(0, 0, width, height);
     const base = this.shown;
     if (base !== undefined) {
@@ -807,29 +892,58 @@ class MovingMapScreen implements EarthMovingMapView {
       context.drawImage(base.canvas, base.x - meters / 2, base.z - meters / 2, meters, meters);
       context.restore();
     }
-    // The car: a chevron pointing up the screen.
+    // Over the ground: the way it moves and how fast (a boat can slide off its heading).
+    const [east, south] = pose.ground ?? [
+      Math.sin(pose.yaw) * pose.speed,
+      Math.cos(pose.yaw) * pose.speed,
+    ];
+    const overGround =
+      Number.isFinite(east) && Number.isFinite(south) ? Math.hypot(east, south) : 0;
+    const course = Math.atan2(east, south);
     const size = 13 * unit;
     context.setTransform(1, 0, 0, 1, carX, carY);
-    context.beginPath();
-    context.moveTo(0, -size);
-    context.lineTo(size * 0.72, size * 0.72);
-    context.lineTo(0, size * 0.32);
-    context.lineTo(-size * 0.72, size * 0.72);
-    context.closePath();
-    context.fillStyle = STYLE.car;
+    context.lineJoin = 'round';
+    if (chart) {
+      // The course line, from the boat to the chart's edge: up the screen is the heading, and a
+      // course to its left (a greater yaw) leans left.
+      if (overGround >= COURSE_SPEED) {
+        const off = course - pose.yaw;
+        context.beginPath();
+        context.moveTo(0, 0);
+        context.lineTo(-Math.sin(off) * this.reach, -Math.cos(off) * this.reach);
+        context.lineWidth = 2 * unit;
+        context.strokeStyle = look.car;
+        context.stroke();
+      }
+      // The boat: a hull pointing up the screen, bow to transom.
+      context.beginPath();
+      context.moveTo(0, -size * 1.15);
+      context.quadraticCurveTo(size * 0.58, -size * 0.45, size * 0.48, size * 0.85);
+      context.lineTo(-size * 0.48, size * 0.85);
+      context.quadraticCurveTo(-size * 0.58, -size * 0.45, 0, -size * 1.15);
+      context.closePath();
+    } else {
+      // The car: a chevron pointing up the screen.
+      context.beginPath();
+      context.moveTo(0, -size);
+      context.lineTo(size * 0.72, size * 0.72);
+      context.lineTo(0, size * 0.32);
+      context.lineTo(-size * 0.72, size * 0.72);
+      context.closePath();
+    }
+    context.fillStyle = look.car;
     context.fill();
     context.lineWidth = 2 * unit;
-    context.strokeStyle = STYLE.carEdge;
-    context.lineJoin = 'round';
+    context.strokeStyle = look.carEdge;
     context.stroke();
     // North: the world's -Z turned with the map.
     const radius = 15 * unit;
-    const cx = width - radius - 8 * unit;
+    const cx = mapWidth - radius - 8 * unit;
     const cy = radius + 8 * unit;
     context.setTransform(1, 0, 0, 1, cx, cy);
     context.beginPath();
     context.arc(0, 0, radius, 0, Math.PI * 2);
-    context.fillStyle = STYLE.panel;
+    context.fillStyle = look.panel;
     context.fill();
     context.rotate(turn);
     context.beginPath();
@@ -837,14 +951,14 @@ class MovingMapScreen implements EarthMovingMapView {
     context.lineTo(radius * 0.32, 0);
     context.lineTo(-radius * 0.32, 0);
     context.closePath();
-    context.fillStyle = STYLE.north;
+    context.fillStyle = look.north;
     context.fill();
     context.beginPath();
     context.moveTo(0, radius * 0.78);
     context.lineTo(radius * 0.32, 0);
     context.lineTo(-radius * 0.32, 0);
     context.closePath();
-    context.fillStyle = STYLE.label;
+    context.fillStyle = look.label;
     context.fill();
     // The street, along the bottom.
     const name = this.shownStreet;
@@ -853,19 +967,79 @@ class MovingMapScreen implements EarthMovingMapView {
       const font = Math.round(19 * unit);
       context.font = `600 ${font}px ${FONT}`;
       const pad = 10 * unit;
-      const text = fitText(context, name, width - 2 * pad - 16 * unit);
+      const text = fitText(context, name, mapWidth - 2 * pad - 16 * unit);
       const measured = context.measureText(text).width;
       const panelWidth = measured + 2 * pad;
       const panelHeight = font * 1.55;
       const top = height - panelHeight - 6 * unit;
-      context.fillStyle = STYLE.panel;
-      roundRect(context, (width - panelWidth) / 2, top, panelWidth, panelHeight, panelHeight / 2);
+      context.fillStyle = look.panel;
+      roundRect(
+        context,
+        (mapWidth - panelWidth) / 2,
+        top,
+        panelWidth,
+        panelHeight,
+        panelHeight / 2,
+      );
       context.fill();
-      context.fillStyle = STYLE.label;
+      context.fillStyle = look.label;
       context.textAlign = 'center';
       context.textBaseline = 'middle';
-      context.fillText(text, width / 2, top + panelHeight / 2 + font * 0.04);
+      context.fillText(text, mapWidth / 2, top + panelHeight / 2 + font * 0.04);
     }
+    // The bearing of the course, degrees clockwise from north (world -Z).
+    if (chart)
+      this.drawSpeed(context, overGround, (((Math.PI - course) * 180) / Math.PI + 360) % 360);
+  }
+
+  /**
+   * A chart plotter's column, right of the chart: its speed over the ground on a dial in knots
+   * with the speed in digits under it, and its course over the ground under those.
+   */
+  private drawSpeed(context: Canvas2D, overGround: number, bearing: number): void {
+    const maxSpeed = this.options.chart?.maxSpeed ?? 10;
+    const { width, height, unit, mapWidth } = this;
+    const column = width - mapWidth;
+    const pad = 8 * unit;
+    context.setTransform(1, 0, 0, 1, mapWidth, 0);
+    context.fillStyle = GAUGE.column;
+    context.fillRect(0, 0, column, height);
+    context.fillStyle = GAUGE.divider;
+    context.fillRect(0, 0, Math.max(1, 2 * unit), height);
+    const knots = overGround * KNOTS;
+    const label = Math.round(13 * unit);
+    context.textBaseline = 'middle';
+    context.textAlign = 'left';
+    context.font = `600 ${label}px ${FONT}`;
+    context.fillStyle = GAUGE.subtle;
+    context.fillText('SOG', pad, pad + label / 2);
+    // The speed in digits and the course along the bottom, the dial between them and the label.
+    const digits = Math.round(30 * unit);
+    const courseMiddle = height - pad - label / 2;
+    const digitsMiddle = courseMiddle - label / 2 - 4 * unit - digits / 2;
+    const top = pad + label + 4 * unit;
+    const bottom = digitsMiddle - digits / 2 - 2 * unit;
+    const radius = Math.max(4 * unit, Math.min((column - 2 * pad) / 2, (bottom - top) / 2));
+    const cx = column / 2;
+    // The console speedometer's face (speedometer.ts), in knots.
+    const dial = speedometerDial(maxSpeed, 'kt');
+    const cy = (top + bottom) / 2;
+    paintDialFace(context, cx, cy, radius, dial);
+    paintDialNeedle(context, cx, cy, radius, knots, dial);
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillStyle = GAUGE.ink;
+    context.font = `700 ${digits}px ${FONT}`;
+    context.fillText(knots.toFixed(1), cx, digitsMiddle);
+    context.font = `600 ${label}px ${FONT}`;
+    context.fillStyle = GAUGE.subtle;
+    // Lying still a boat has no course.
+    const degrees = Math.round(bearing) % 360;
+    context.fillText(
+      `COG ${overGround >= COURSE_SPEED ? `${String(degrees).padStart(3, '0')}°` : '---°'}`,
+      cx,
+      courseMiddle,
+    );
   }
 
   dispose(): void {
@@ -943,9 +1117,10 @@ const SCREEN_FRAME_MS = 1000 / 30;
 
 /**
  * A moving map kept on the screen of whichever model a host is in: fitted when the model comes
- * (`find` chooses the screen: `findVehicleCenterDisplay` for a car, `findCockpitMapDisplay` for an
- * aircraft), painted at most 30 times a second while the host says so (from the seat), taken off
- * when the host leaves or the model goes. `EarthVehicles` and `EarthAircraft` each keep one.
+ * (`find` chooses the screen: `findVehicleCenterDisplay` for a car, `findHelmChartDisplay` for a
+ * boat, drawn as a chart plotter, `findCockpitMapDisplay` for an aircraft), painted at most 30
+ * times a second while the host says so (from the seat), taken off when the host leaves or the
+ * model goes. `EarthVehicles` and `EarthAircraft` each keep one.
  */
 export class EarthMapScreen {
   private fitted:
@@ -965,34 +1140,38 @@ export class EarthMapScreen {
 
   /**
    * Keep the map on `model`'s screen (undefined: on none), and paint it around `pose` when `paint`
-   * and due. `find` is asked once per model.
+   * and due. `find` is asked once per model, and `view` (over the constructor's options: a boat's
+   * chart plotter) read then.
    */
   update(
     model: THREE.Object3D | undefined,
     find: (model: THREE.Object3D) => VehicleDisplay | undefined,
     pose: EarthMovingMapPose | undefined,
     paint: boolean,
+    view?: EarthMovingMapViewOptions,
   ): void {
     if (this.fitted !== undefined && this.fitted.model !== model) this.dispose();
     if (model === undefined) return;
     if (this.fitted === undefined) {
       const display = find(model);
       const screen = display === undefined ? undefined : createVehicleScreen(model, display);
-      const view =
-        screen === undefined ? undefined : this.map.view(screen.width, screen.height, this.options);
-      if (screen !== undefined && view === undefined) screen.dispose();
+      const drawing =
+        screen === undefined
+          ? undefined
+          : this.map.view(screen.width, screen.height, { ...this.options, ...view });
+      if (screen !== undefined && drawing === undefined) screen.dispose();
       this.fitted = {
         model,
-        ...(screen !== undefined && view !== undefined ? { screen, view } : {}),
+        ...(screen !== undefined && drawing !== undefined ? { screen, view: drawing } : {}),
       };
       this.painted = -Infinity;
     }
-    const { screen, view } = this.fitted;
-    if (screen === undefined || view === undefined || pose === undefined || !paint) return;
+    const { screen, view: shown } = this.fitted;
+    if (screen === undefined || shown === undefined || pose === undefined || !paint) return;
     const now = performance.now();
     if (now - this.painted < SCREEN_FRAME_MS) return;
     this.painted = now;
-    view.draw(screen.context, pose, now);
+    shown.draw(screen.context, pose, now);
     screen.refresh();
   }
 

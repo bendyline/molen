@@ -1157,3 +1157,75 @@ it('reports what is wrong with a car nobody is in, and repairs it where it lies'
     vehicles.dispose();
   }
 });
+
+it('lays a live cluster on the driven car: a numbered speedometer left, the tachometer right', async () => {
+  // A 2D canvas that takes any drawing.
+  class Canvas {
+    constructor(
+      public width: number,
+      public height: number,
+    ) {}
+    getContext(): unknown {
+      return new Proxy(
+        { canvas: this, measureText: (text: string) => ({ width: text.length * 10 }) },
+        {
+          get: (target, key) => (key in target ? target[key as keyof typeof target] : () => {}),
+          set: () => true,
+        },
+      );
+    }
+  }
+  vi.stubGlobal('OffscreenCanvas', Canvas);
+  const eye = ENTITY_TYPES.component<VehicleData>(SEDAN, 'vehicle').spec.driverEye;
+  // Two 53 mm dials ahead of the driver, the live needle on the right one (model -X).
+  const face = new THREE.MeshStandardMaterial({ name: 'cabin-dial' });
+  const [x, y, z] = [eye[0], eye[1] - 0.21, eye[2] + 0.376];
+  const cabin = new THREE.Group().add(
+    new THREE.Mesh(
+      new THREE.CircleGeometry(0.053, 32).rotateY(Math.PI).translate(x - 0.0625, y, z),
+      face,
+    ),
+    new THREE.Mesh(
+      new THREE.CircleGeometry(0.053, 32).rotateY(Math.PI).translate(x + 0.0625, y, z),
+      face,
+    ),
+  );
+  const needle = new THREE.Group();
+  needle.name = 'speed-needle';
+  needle.position.set(x - 0.0625, y, z - 0.011);
+  needle.add(new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.002, 0.002), face));
+  cabin.add(needle);
+  const vehicles = new EarthVehicles({
+    root: new THREE.Group(),
+    sampleHeight: () => 0,
+    loadModel: async () => new THREE.Group().add(cabin),
+    types: ENTITY_TYPES,
+  });
+  try {
+    const id = vehicles.spawn(SEDAN, [0, 0.3, 0], 0, { retain: true }) as string;
+    for (let i = 0; i < 4; i++) await Promise.resolve();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    vehicles.render();
+    expect(cabin.getObjectByName('vehicle-cluster-speedometer')).toBeUndefined();
+    expect(vehicles.board(id)).toBe(true);
+    for (let i = 0; i < 120; i++)
+      vehicles.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+    vehicles.render();
+    const speedometer = cabin.getObjectByName('vehicle-cluster-speedometer');
+    expect(speedometer?.getWorldPosition(new THREE.Vector3()).x).toBeCloseTo(x + 0.0625, 3);
+    expect(cabin.getObjectByName('vehicle-cluster-tachometer')).toBeDefined();
+    expect(needle.visible).toBe(false);
+    // Under way, both needles stand off zero.
+    for (const name of ['vehicle-cluster-speedometer', 'vehicle-cluster-tachometer'])
+      expect(
+        cabin.getObjectByName(name)?.getObjectByName('vehicle-cluster-needle')?.rotation.z,
+      ).toBeLessThan(Math.PI * 0.75 - 0.05);
+    vehicles.release();
+    vehicles.render();
+    expect(cabin.getObjectByName('vehicle-cluster-speedometer')).toBeUndefined();
+    expect(needle.visible).toBe(true);
+  } finally {
+    vehicles.dispose();
+    vi.unstubAllGlobals();
+  }
+});

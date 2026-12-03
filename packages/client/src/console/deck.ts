@@ -1051,11 +1051,14 @@ export function onFootDeck(subject: ConsoleOnFootSubject): ConsoleItem[] {
       side: 'left',
       size: [160, 168],
       zone: { kind: 'stick' },
-      tip: {
-        label: 'Move',
-        hint: subject.kind === 'free' ? 'Drag to fly around' : 'Drag to walk',
-        actions: MOVE_ACTIONS,
-      },
+      tip:
+        subject.kind === 'free'
+          ? { label: 'Move', hint: 'Drag to fly around', actions: MOVE_ACTIONS }
+          : {
+              label: 'Move',
+              hint: 'Drag to walk, push to the top to run',
+              actions: [...MOVE_ACTIONS, A.sprint],
+            },
     },
   ];
   if (subject.kind === 'free') {

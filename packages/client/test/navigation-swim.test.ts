@@ -60,6 +60,27 @@ describe('walking and swimming transitions', () => {
     expect(walker.velocity.y).toBeGreaterThan(0);
   });
 
+  it('floats where a host puts it in the water (off a boat), swimming at once', () => {
+    const collision = new WalkCollision();
+    collision.update(new THREE.Group(), 0, 0);
+    const walker = new WalkController();
+    walker.sampleWaterHeight = () => 12;
+    walker.float(3, 4, 12);
+    expect(walker.ready).toBe(true);
+    expect(walker.swimming).toBe(true);
+    expect(walker.grounded).toBe(false);
+    expect(walker.waitingForTerrain).toBe(false);
+    expect(walker.feet.x).toBe(3);
+    expect(walker.feet.z).toBe(4);
+    expect(walker.feet.y + WALK_EYE_HEIGHT).toBeCloseTo(12.45);
+    // The map's elevation under the water reads above the feet: it does not lift them out.
+    advance(walker, collision, 2, {}, 60, () => 12.1);
+    expect(walker.swimming).toBe(true);
+    expect(walker.feet.y + WALK_EYE_HEIGHT).toBeCloseTo(12.45);
+    advance(walker, collision, 1, { forward: 1 }, 60, () => 12.1);
+    expect(walker.feet.x).toBeCloseTo(3 + SWIM_SPEED);
+  });
+
   it('places and stays afloat without rendered ground, including lakes above sea level', () => {
     const collision = new WalkCollision();
     collision.update(new THREE.Group(), 0, 0);

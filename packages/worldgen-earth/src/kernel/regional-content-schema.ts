@@ -31,6 +31,7 @@ export const regionalCatalogSchema: z.ZodType<RegionalCatalogDoc> = z.strictObje
       priority: z.int(),
       match: regionalMatchSchema,
       scatter: id.optional(),
+      shore: id.optional(),
       buildings: z.array(styleRuleSchema).optional(),
       wildlife: id.optional(),
       agriculture: agricultureProfileSchema.optional(),

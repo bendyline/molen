@@ -42,6 +42,22 @@ export {
 } from './speedometer';
 export type { VehicleCameraOptions, VehicleCameraPose } from './vehicle-camera';
 export { vehicleCameraPose } from './vehicle-camera';
+export {
+  type ClusterDial,
+  createVehicleClusterGauges,
+  type DialScale,
+  findVehicleCluster,
+  paintDialFace,
+  paintDialNeedle,
+  paintDialReadout,
+  speedometerDial,
+  tachometerDial,
+  type VehicleCluster,
+  type VehicleClusterGaugeOptions,
+  type VehicleClusterGauges,
+  type VehicleClusterOptions,
+  type VehicleClusterReading,
+} from './vehicle-cluster';
 export type { VehicleInteriorSignals, VehicleInteriorVisual } from './vehicle-interior';
 export { createVehicleInteriorVisual } from './vehicle-interior';
 export {
@@ -54,7 +70,9 @@ export {
   type CockpitMapDisplayOptions,
   createVehicleScreen,
   findCockpitMapDisplay,
+  findHelmChartDisplay,
   findVehicleCenterDisplay,
+  type HelmChartDisplayOptions,
   type VehicleCenterDisplayOptions,
   type VehicleDisplay,
   type VehicleScreen,

@@ -1,7 +1,8 @@
 // On-screen movement stick for touch devices. `TouchStick` is the pure geometry (a press becomes
 // the stick center; the drag offset becomes forward/right in -1..1 with a dead zone); the DOM
 // binding draws it and writes the result into an InputMap as a software device, so a phone
-// drives exactly the same named actions as a keyboard or gamepad.
+// drives exactly the same named actions as a keyboard or gamepad. A walker's stick also runs:
+// pushed most of the way up the screen, it holds sprint as Shift does.
 
 import type { InputMap } from '../input';
 import { NAVIGATION_ACTIONS } from './input-source';
@@ -11,18 +12,33 @@ export interface TouchStickOptions {
   radius?: number;
   /** Fraction of the radius ignored around the center (default 0.12). */
   deadZone?: number;
+  /**
+   * How far up the screen the knob goes before a walker runs, as a fraction of the radius
+   * (default 0.7). See `running` and `axes({ run: true })`.
+   */
+  runThreshold?: number;
 }
+
+/**
+ * How far below `runThreshold` (a fraction of the radius, about 3 px on the default stick) a
+ * running thumb has to drop to walk again, so a thumb wavering on the line does not flicker
+ * between the two gaits.
+ */
+const RUN_HYSTERESIS = 0.06;
 
 /** Stick geometry without a DOM: feed it pointer positions, read axes. */
 export class TouchStick {
   private center: { x: number; y: number } | undefined;
   private offset: { x: number; y: number } = { x: 0, y: 0 };
+  private run = false;
   readonly radius: number;
+  readonly runThreshold: number;
   private readonly deadZone: number;
 
   constructor(options: TouchStickOptions = {}) {
     this.radius = options.radius ?? 56;
     this.deadZone = options.deadZone ?? 0.12;
+    this.runThreshold = options.runThreshold ?? 0.7;
   }
 
   get active(): boolean {
@@ -34,9 +50,19 @@ export class TouchStick {
     return { ...this.offset };
   }
 
+  /**
+   * Whether the knob is far enough up the screen to run: `runThreshold` of the radius, measured
+   * straight up, so a push ahead and to the side runs too, up to about 45° off ahead at the rim.
+   * Once running it stays so until the knob drops a little below the line.
+   */
+  get running(): boolean {
+    return this.run;
+  }
+
   press(x: number, y: number): void {
     this.center = { x, y };
     this.offset = { x: 0, y: 0 };
+    this.run = false;
   }
 
   drag(x: number, y: number): void {
@@ -49,18 +75,28 @@ export class TouchStick {
       dy *= this.radius / length;
     }
     this.offset = { x: dx, y: dy };
+    const up = -dy / this.radius;
+    this.run = up >= this.runThreshold - (this.run ? RUN_HYSTERESIS : 0);
   }
 
   release(): void {
     this.center = undefined;
     this.offset = { x: 0, y: 0 };
+    this.run = false;
   }
 
-  /** Movement intent: forward is up the screen, both in -1..1 after the dead zone. */
-  axes(): { forward: number; right: number } {
+  /**
+   * Movement intent: forward is up the screen, both in -1..1 after the dead zone. With `run` (a
+   * walker's stick) the axes reach full scale at `runThreshold` of the radius, in any direction:
+   * a walker keeps its full walking speed below the line, and the rim beyond it is for running
+   * (`running`) rather than walking a little faster.
+   */
+  axes(options: { run?: boolean } = {}): { forward: number; right: number } {
     const length = Math.hypot(this.offset.x, this.offset.y) / this.radius;
     if (length <= this.deadZone) return { forward: 0, right: 0 };
-    const scale = (length - this.deadZone) / (1 - this.deadZone) / length;
+    const span = (options.run === true ? Math.min(1, this.runThreshold) : 1) - this.deadZone;
+    const magnitude = span > 0 ? Math.min(1, (length - this.deadZone) / span) : 1;
+    const scale = magnitude / length;
     const right = (this.offset.x / this.radius) * scale;
     const forward = (-this.offset.y / this.radius) * scale;
     return { forward: Math.abs(forward) < 1e-9 ? 0 : forward, right };
@@ -79,6 +115,12 @@ export interface TouchJoystickOptions extends TouchStickOptions {
    * host that draws the stick itself (the vehicle console draws the vehicle's own stick).
    */
   appearance?: 'circles' | 'none';
+  /**
+   * A walker's stick (default false): pushed up past `runThreshold` it also holds `nav-sprint`,
+   * and the walk reaches full speed at that line (`TouchStick.axes({ run: true })`). Leave it off
+   * wherever sprint means something else, such as a car's handbrake or a boat's anchor.
+   */
+  run?: boolean;
 }
 
 export interface TouchJoystick {
@@ -87,6 +129,8 @@ export interface TouchJoystick {
   setVisible(visible: boolean): void;
   /** Draw the base ring and knob (`'circles'`) or nothing (`'none'`). */
   setAppearance(appearance: 'circles' | 'none'): void;
+  /** Turn running on or off (`run`), as the stick passes between a walker and a vehicle. */
+  setRun(run: boolean): void;
   dispose(): void;
 }
 
@@ -144,6 +188,7 @@ export function createTouchJoystick(
   };
   setAppearance(options.appearance ?? 'circles');
 
+  let run = options.run === true;
   let pointer: number | undefined;
   const reset = (): void => {
     const captured = pointer;
@@ -155,11 +200,12 @@ export function createTouchJoystick(
     knob.style.transform = '';
   };
   const publish = (): void => {
-    const { forward, right } = stick.axes();
+    const { forward, right } = stick.axes({ run });
     input.setVirtual(source, ACTIONS.forward, Math.max(0, forward));
     input.setVirtual(source, ACTIONS.back, Math.max(0, -forward));
     input.setVirtual(source, ACTIONS.right, Math.max(0, right));
     input.setVirtual(source, ACTIONS.left, Math.max(0, -right));
+    input.setVirtual(source, ACTIONS.sprint, run && stick.running ? 1 : 0);
     const { x, y } = stick.knob;
     knob.style.transform = `translate(${x}px, ${y}px)`;
   };
@@ -207,6 +253,12 @@ export function createTouchJoystick(
       }
     },
     setAppearance,
+    setRun(next: boolean): void {
+      if (next === run) return;
+      run = next;
+      // A thumb already on the stick: re-scale its walk, and let go of sprint off foot.
+      if (stick.active) publish();
+    },
     dispose(): void {
       root.removeEventListener('pointerdown', onDown);
       root.removeEventListener('pointermove', onMove);

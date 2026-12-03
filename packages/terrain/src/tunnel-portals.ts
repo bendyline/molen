@@ -518,6 +518,13 @@ export interface TerrainTunnelCutting {
 export function terrainTunnelCutting(
   seed: TerrainTunnelPortalSeed,
   reference: (x: number, z: number) => number,
+  /**
+   * The approach's graded profile at a point of it, along a unit direction: `roadProfileHeight`
+   * of `reference` unless the earthworks read it otherwise (a divided road's carriageway, leveled
+   * with the other one: `roadCarriageways`).
+   */
+  profileOf: (x: number, z: number, dx: number, dz: number) => number = (x, z, dx, dz) =>
+    roadProfileHeight(reference, x, z, dx, dz),
 ): TerrainTunnelCutting {
   const kind = transportKind(seed.tunnel);
   const grade = TERRAIN_TUNNEL_GRADE[terrainTunnelFamily(kind)];
@@ -536,7 +543,7 @@ export function terrainTunnelCutting(
     dz = 0;
   }
   const norm = Math.hypot(dx, dz) || 1;
-  const profile = roadProfileHeight(reference, seed.x, seed.z, dx / norm, dz / norm);
+  const profile = profileOf(seed.x, seed.z, dx / norm, dz / norm);
   // Where the ground over the bore is read: past the portal's own structure, or the middle of a
   // bore too short to have one.
   const known = Math.min(seed.length, lineLength(seed.inward));
@@ -581,7 +588,7 @@ export function terrainTunnelCutting(
         sz = (chain[k * 2 + 1] as number) - az;
       const span = Math.hypot(sx, sz) || 1;
       const t = (reach - (distances[k - 1] as number)) / span;
-      return roadProfileHeight(reference, ax + sx * t, az + sz * t, sx / span, sz / span);
+      return profileOf(ax + sx * t, az + sz * t, sx / span, sz / span);
     },
   };
 }

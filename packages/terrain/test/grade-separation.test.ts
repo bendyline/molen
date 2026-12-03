@@ -1023,6 +1023,62 @@ describe('grade separation', () => {
       expect(sample.elevation).toBeGreaterThanOrEqual(ground(sample.point[0] * SIZE) + 0.3);
   });
 
+  it('lands a bridge that ends at a tunnel portal on the ground there', () => {
+    // A road comes down to a valley, crosses it on a bridge and goes straight into a hill: the
+    // bridge ends at the portal, where the ground is 50 m. Tunnels take no part in the grading,
+    // so the deck's end there was free and stood a clearance over the ground: 6 m over the
+    // portal, a wall over the tunnel's mouth (CA 1's Tom Lantos Tunnels from the Devil's Slide
+    // bridges, southbound).
+    const ground = (x: number): number =>
+      x < 80 ? 50 : x < 240 ? 50 - 20 * Math.sin((Math.PI * (x - 80)) / 160) : 50 + 0.5 * (x - 240);
+    const source = [
+      way([
+        [0, 0.5],
+        [0.2, 0.5],
+      ]),
+      way(
+        [
+          [0.2, 0.5],
+          [0.6, 0.5],
+        ],
+        { bridge: true },
+      ),
+      way(
+        [
+          [0.6, 0.5],
+          [1, 0.5],
+        ],
+        { tunnel: true },
+      ),
+    ];
+    for (const portals of [undefined, [[0.6, 0.5]] as TerrainSemanticPoint[]]) {
+      const deck = gradeTransportSeparations(
+        portals ? source.filter((f) => !f.tunnel) : source,
+        SIZE,
+        (x) => ground(x),
+        portals ? { portals } : {},
+      )[1] as Feature;
+      // At the portal on the road's own pavement, as the bore's floor begins there.
+      expect(profile(deck).at(-1)?.elevation).toBeCloseTo(ground(240) + 0.32, 1);
+      expect(heightAt(deck, 238, 200, (x) => ground(x))).toBeLessThan(ground(240) + 0.32 + 0.3);
+      // Still a bridge over the valley.
+      expect(heightAt(deck, 160, 200, (x) => ground(x))).toBeGreaterThan(ground(160) + 6);
+    }
+    // Graded over a reference ground, the deck is not moved onto the ground a tile draws where
+    // it lands at the portal, as the bore's floor is not: it would stand a step below the mouth.
+    const anchored = gradeTransportSeparations(source, SIZE, (x) => ground(x), { anchored: true });
+    const samples = profile(anchored[1] as Feature);
+    expect(samples.at(-1)?.anchor).toBe(0);
+    expect(samples[0]?.anchor).toBe(1);
+    // A free end with no tunnel at it is still held clear of the ground.
+    const free = gradeTransportSeparations(
+      source.filter((f) => !f.tunnel),
+      SIZE,
+      (x) => ground(x),
+    )[1] as Feature;
+    expect(profile(free).at(-1)?.elevation).toBeGreaterThan(ground(240) + 5);
+  });
+
   it('passes the direction of travel to callers that level roads along it', () => {
     const directions: [number, number][] = [];
     gradeTransportSeparations(

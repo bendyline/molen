@@ -442,6 +442,8 @@ export class Renderer {
   private cameraPose: CameraPose | undefined;
   /** The active top-down framing, so a resize can refit the orthographic bounds. */
   private ortho: TopDownOrtho | undefined;
+  /** The perspective camera's lens shift (`setLensShift`), CSS pixels right and down. */
+  private lensShift: readonly [number, number] = [0, 0];
   private readonly cameraNear: number;
   private readonly cameraFar: number;
   private readonly autoWorldOrigin: AutoWorldOriginOptions | undefined;
@@ -1126,6 +1128,7 @@ export class Renderer {
     if (this.camera instanceof THREE.OrthographicCamera) {
       this.camera = new THREE.PerspectiveCamera(60, this.aspect, this.cameraNear, this.cameraFar);
       this.ortho = undefined;
+      this.applyLensShift(this.camera);
     }
     this.cameraPose = {
       position: [...pose.position],
@@ -1145,6 +1148,42 @@ export class Renderer {
       this.camera.fov = fovDeg;
       this.camera.updateProjectionMatrix();
     }
+  }
+
+  /**
+   * Move the perspective camera's centre of projection `x` CSS pixels right and `y` down from the
+   * canvas's centre, as a shift lens does: what the camera looks at is drawn there, and the
+   * picture moves with it without scaling, cropping or a change of perspective (the frustum
+   * goes off-axis). A host whose own panel covers part of the canvas centres the view on the
+   * rest this way. It is kept through resizes and field-of-view changes; the top-down
+   * orthographic camera ignores it. `(0, 0)` centres on the canvas again.
+   */
+  setLensShift(x: number, y: number): void {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error('lens shift must be finite');
+    if (x === this.lensShift[0] && y === this.lensShift[1]) return;
+    this.lensShift = [x, y];
+    if (this.camera instanceof THREE.PerspectiveCamera) this.applyLensShift(this.camera);
+  }
+
+  /** The lens shift `setLensShift` last set, CSS pixels right and down. */
+  getLensShift(): [number, number] {
+    return [...this.lensShift];
+  }
+
+  /**
+   * Three's view offset as a lens shift: a full frame the canvas's own size whose centre lies
+   * `lensShift` from the canvas's, so a pixel spans the same angle as without it.
+   */
+  private applyLensShift(camera: THREE.PerspectiveCamera): void {
+    const [x, y] = this.lensShift;
+    if (x === 0 && y === 0) {
+      if (camera.view?.enabled) camera.clearViewOffset();
+      else camera.updateProjectionMatrix();
+      return;
+    }
+    const w = this.viewportWidth;
+    const h = this.viewportHeight;
+    camera.setViewOffset(w, h, -x, -y, w, h);
   }
 
   /** Shift all engine-owned world objects near the local origin without changing world poses. */
@@ -1265,7 +1304,8 @@ export class Renderer {
     this.aspect = w / h;
     if (this.camera instanceof THREE.PerspectiveCamera) {
       this.camera.aspect = this.aspect;
-      this.camera.updateProjectionMatrix();
+      // The lens shift's full frame is the canvas's size: it follows the new one.
+      this.applyLensShift(this.camera);
       return;
     }
     // Ortho: refit the frustum to the new aspect so the authored viewHeight is preserved.

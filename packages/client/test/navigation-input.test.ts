@@ -6,7 +6,7 @@ import {
   navigationInputProfiles,
 } from '../src/navigation/input-source';
 import { NavigationPointer } from '../src/navigation/pointer';
-import { TouchStick } from '../src/navigation/touch-joystick';
+import { createTouchJoystick, TouchStick } from '../src/navigation/touch-joystick';
 
 type Listener = (event: never) => void;
 
@@ -580,4 +580,105 @@ describe('virtual inputs and the touch stick', () => {
     expect(stick.active).toBe(false);
     expect(stick.axes()).toEqual({ forward: 0, right: 0 });
   });
+
+  it('runs past 70% of the way up, holds a wavering thumb, and walks at full speed below', () => {
+    const stick = new TouchStick({ radius: 100 });
+    stick.press(0, 0);
+    stick.drag(0, -69);
+    expect(stick.running).toBe(false);
+    // With run, the walk is full at the line; without, it would still have a third to go.
+    expect(stick.axes({ run: true }).forward).toBeCloseTo((0.69 - 0.12) / (0.7 - 0.12), 9);
+    expect(stick.axes().forward).toBeCloseTo((0.69 - 0.12) / 0.88, 9);
+    stick.drag(0, -70);
+    expect(stick.running).toBe(true);
+    expect(stick.axes({ run: true }).forward).toBeCloseTo(1, 9);
+    // Hysteresis: a thumb slipping a few pixels back keeps running, a real pull back walks.
+    stick.drag(0, -66);
+    expect(stick.running).toBe(true);
+    stick.drag(0, -63);
+    expect(stick.running).toBe(false);
+    stick.drag(0, -66);
+    expect(stick.running).toBe(false);
+    // Measured straight up: sideways or back at the rim walks, ahead and a little aside runs.
+    stick.drag(100, 0);
+    expect(stick.running).toBe(false);
+    expect(stick.axes({ run: true })).toEqual({ forward: 0, right: 1 });
+    stick.drag(0, 100);
+    expect(stick.running).toBe(false);
+    stick.drag(60, -80);
+    expect(stick.running).toBe(true);
+    const diagonal = stick.axes({ run: true });
+    expect(Math.hypot(diagonal.forward, diagonal.right)).toBeCloseTo(1, 9);
+    stick.release();
+    expect(stick.running).toBe(false);
+    // A fresh press starts walking, even where the last one ran.
+    stick.press(0, 0);
+    expect(stick.running).toBe(false);
+  });
+
+  it('holds sprint from the stick only while running is on, and lets go when it turns off', () => {
+    const root = joystickHarness();
+    const map = new InputMap({ bindings: {} });
+    const joystick = createTouchJoystick(root.container as never, map);
+    const element = root.created[0] as FakeElement;
+    const thumb = (type: string, up: number): void =>
+      element.emit(
+        type,
+        // The stick's center is the middle of its 144 px box (radius 56 + 16 px each side).
+        pointer(1, 72, 72 - up, {
+          pointerType: 'touch',
+          preventDefault: () => {},
+          stopPropagation: () => {},
+        }),
+      );
+    thumb('pointerdown', 0);
+    thumb('pointermove', 50);
+    expect(map.value(A.forward)).toBeCloseTo((50 / 56 - 0.12) / 0.88, 9);
+    expect(map.value(A.sprint)).toBe(0);
+    joystick.setRun(true);
+    expect(map.value(A.sprint)).toBe(1);
+    expect(map.value(A.forward)).toBeCloseTo(1, 9);
+    thumb('pointermove', 30);
+    expect(map.value(A.sprint)).toBe(0);
+    thumb('pointermove', 56);
+    expect(map.value(A.sprint)).toBe(1);
+    // Into a car with the thumb still down: sprint would be the handbrake.
+    joystick.setRun(false);
+    expect(map.value(A.sprint)).toBe(0);
+    joystick.setRun(true);
+    expect(map.value(A.sprint)).toBe(1);
+    thumb('pointerup', 56);
+    expect(map.value(A.sprint)).toBe(0);
+    expect(map.value(A.forward)).toBe(0);
+    joystick.dispose();
+  });
 });
+
+/** A DOM element just big enough for `createTouchJoystick`. */
+class FakeElement extends FakeSurface {
+  className = '';
+  style: Record<string, string> = {};
+  readonly children: FakeElement[] = [];
+  setAttribute(): void {}
+  append(...children: FakeElement[]): void {
+    this.children.push(...children);
+  }
+  remove(): void {}
+  override getBoundingClientRect() {
+    return { left: 0, top: 0, width: 144, height: 144 };
+  }
+}
+
+/** A container whose document makes `FakeElement`s, listing them in `created`. */
+function joystickHarness(): { container: FakeElement; created: FakeElement[] } {
+  const created: FakeElement[] = [];
+  const container = new FakeElement();
+  container.ownerDocument = {
+    createElement: () => {
+      const element = new FakeElement();
+      created.push(element);
+      return element;
+    },
+  } as never;
+  return { container, created };
+}

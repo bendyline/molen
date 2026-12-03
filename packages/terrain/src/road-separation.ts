@@ -22,6 +22,7 @@ import { roadProfileHeight, roadReferenceGround } from './road-earthworks';
 import type {
   TerrainBridgeProfileSample,
   TerrainSemanticLine,
+  TerrainSemanticPoint,
   TerrainTransportationFeature,
 } from './semantic-types';
 
@@ -84,6 +85,11 @@ export interface RoadSeparationRequest {
   points: Float64Array;
   /** How many of the ways are the tile's own; the rest only cross, join and carry approaches. */
   own: number;
+  /**
+   * u and v of the ends of the tunnels in and around the tile, which take no part themselves:
+   * a deck that ends at one lands at the portal (`GradeSeparationOptions.portals`).
+   */
+  portals: Float64Array;
   /** How far past its end a way's profile is carried into the way joined to it, meters. */
   extend: number;
   /** The elevation level the reference ground is read at, and how far past the tile, meters. */
@@ -141,6 +147,7 @@ export class RoadSeparationPacker {
   private readonly points: number[] = [];
   private own = -1;
   private bridged = false;
+  private readonly portalPoints: number[] = [];
 
   /** Whether any way added is a bridge: without one there is nothing to grade. */
   get bridges(): boolean {
@@ -179,6 +186,14 @@ export class RoadSeparationPacker {
     return true;
   }
 
+  /** The ends of a tunnel's line (normalized, offset to the tile's frame), where decks may land. */
+  addPortals(line: TerrainSemanticLine, dx = 0, dz = 0): void {
+    const first = line[0],
+      last = line.at(-1);
+    if (first) this.portalPoints.push(first[0] + dx, first[1] + dz);
+    if (last && line.length > 1) this.portalPoints.push(last[0] + dx, last[1] + dz);
+  }
+
   /** The tile's own ways are in; what follows is around it. */
   endOwn(): void {
     this.own = this.wayKinds.length;
@@ -194,13 +209,19 @@ export class RoadSeparationPacker {
       wayEnds: Uint32Array.from(this.wayEnds),
       points: Float64Array.from(this.points),
       own: this.own < 0 ? this.wayKinds.length : this.own,
+      portals: Float64Array.from(this.portalPoints),
     };
   }
 }
 
 /** A request's buffers, to hand over with it. */
 export function roadSeparationRequestTransfer(request: RoadSeparationRequest): ArrayBuffer[] {
-  return [request.wayKinds.buffer, request.wayEnds.buffer, request.points.buffer] as ArrayBuffer[];
+  return [
+    request.wayKinds.buffer,
+    request.wayEnds.buffer,
+    request.points.buffer,
+    request.portals.buffer,
+  ] as ArrayBuffer[];
 }
 
 /**
@@ -215,6 +236,10 @@ export function* gradeRoadSeparationSteps(
   ground: (x: number, z: number) => number,
 ): Generator<undefined, RoadSeparationResult, undefined> {
   const { kinds, wayKinds, wayEnds, points, own } = request;
+  const portals: TerrainSemanticPoint[] = [];
+  const ends = request.portals ?? new Float64Array();
+  for (let i = 0; i + 1 < ends.length; i += 2)
+    portals.push([ends[i] as number, ends[i + 1] as number]);
   const features: TerrainTransportationFeature[] = [];
   const context: TerrainTransportationFeature[] = [];
   for (let way = 0; way < wayKinds.length; way++) {
@@ -236,6 +261,7 @@ export function* gradeRoadSeparationSteps(
     (x, z, dx, dz) => roadProfileHeight(ground, origin[0] + x, origin[1] + z, dx, dz),
     {
       context,
+      portals,
       endTolerance: ROAD_SEPARATION_END_TOLERANCE,
       spacing: ROAD_SEPARATION_SPACING,
       // Graded over the reference ground, drawn on the tile's own.

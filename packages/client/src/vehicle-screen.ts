@@ -18,6 +18,14 @@
  *   of at least half the screen. A primary flight display's horizon fills its middle, so it is
  *   never chosen; a G1000 MFD keeps its map pane beside the live engine strip. Parts bound to
  *   heading alone do not count: the map shows heading itself. The nearest of the largest wins.
+ * - `findHelmChartDisplay`: a boat helm's chart plotter. The marine generator draws a helm's
+ *   screens in the panel kit's `instrument-display` too, but beside the boat's centre line (the
+ *   helm is where the helmsman sits) and often in a sloped desk, and a ship's console stands
+ *   several of one size in a row: radar, chart and engine pages. The screens facing the helm eye
+ *   within its reach, at least 15 by 8 cm, are taken (a sailboat's 7.5 cm engine heads and a VHF
+ *   strip are not), and of several the one whose printed picture fills it most: a chart's grid
+ *   and route run across the screen, a radar's rings stay round its middle and an engine page's
+ *   few bars across its waist.
  *
  * `createVehicleScreen` sets a thin slab on the face: its front a canvas texture, its edges dark
  * like a bezel. It stands as far proud of the glass as the printed symbology does (measured from
@@ -62,6 +70,11 @@ export interface VehicleCenterDisplayOptions {
   eye?: readonly number[];
 }
 
+export interface HelmChartDisplayOptions {
+  /** The helmsman's eye in the model's frame (a boat spec's `driverEye`). */
+  eye: readonly number[];
+}
+
 export interface CockpitMapDisplayOptions {
   /** The pilot's eye in the model's frame (an aircraft spec's `pilotEye`). */
   eye: readonly number[];
@@ -83,8 +96,8 @@ export interface CockpitMapDisplayOptions {
   }) => void;
 }
 
-/** Materials road generators draw screens in. */
-const CAR_DISPLAY = /(^|-)(display-glass|instrument-display)$/;
+/** Materials road generators draw screens in. @internal */
+export const CAR_DISPLAY: RegExp = /(^|-)(display-glass|instrument-display)$/;
 /**
  * Materials cockpit generators draw screens in (glass, liquid crystal, a G1000's black sheet,
  * the green of a transport's displays), never their printed lettering.
@@ -139,6 +152,12 @@ const PANEL_DROP = 0.62;
 /** A cockpit screen faces the eye at least this squarely (cosine). */
 const MAP_FACING = 0.4;
 /**
+ * Farthest a helm's screens lie from the helmsman's eye, and least ahead of it, meters: a
+ * container ship's four console screens span 0.6 to 0.9 m from its helm.
+ */
+const HELM_REACH = 1.4;
+const HELM_AHEAD = 0.2;
+/**
  * What is left of a screen once live parts are cut out must be this share of it at least; of a
  * panoramic display (PANORAMIC wide or more), a portal's share.
  */
@@ -165,8 +184,8 @@ const MAX_RELIEF = 0.03;
 /** Clearance in front of the frontmost stroke, meters. */
 const RELIEF_CLEARANCE = 0.0008;
 
-/** A flat rectangle of one material, in its own plane's coordinates. */
-interface Face {
+/** A flat rectangle of one material, in its own plane's coordinates. @internal */
+export interface Face {
   material: string;
   mesh: THREE.Mesh;
   /** Out of the face toward the reader; across it (the reader's right) and up it. */
@@ -218,8 +237,9 @@ function forEachTriangle(
 /**
  * The flat rectangles of `include`d materials in `model` that `accept` takes, each turned toward
  * `eye` (toward -Z without one). Only whole rectangles: an L of two screens is not one face.
+ * @internal
  */
-function collectFaces(
+export function collectFaces(
   model: THREE.Object3D,
   toModel: THREE.Matrix4,
   include: (material: THREE.Material) => boolean,
@@ -294,8 +314,11 @@ function faceMiddle(face: Face, box: THREE.Box2 = face.box): THREE.Vector3 {
     .addScaledVector(face.normal, face.offset);
 }
 
-/** The front of `face`'s box: the face of the pair over the same rectangle nearest the reader. */
-function frontOf(face: Face, faces: readonly Face[]): Face {
+/**
+ * The front of `face`'s box: the face of the pair over the same rectangle nearest the reader.
+ * @internal
+ */
+export function frontOf(face: Face, faces: readonly Face[]): Face {
   let front = face;
   for (const other of faces)
     if (
@@ -310,8 +333,8 @@ function frontOf(face: Face, faces: readonly Face[]): Face {
   return front;
 }
 
-/** `face` (cut down to `box`) as a display, with the relief measured over it. */
-function toDisplay(
+/** `face` (cut down to `box`) as a display, with the relief measured over it. @internal */
+export function toDisplay(
   model: THREE.Object3D,
   toModel: THREE.Matrix4,
   face: Face,
@@ -476,6 +499,100 @@ export function findCockpitMapDisplay(
   }
   const chosen = best ?? bestLow;
   return chosen === undefined ? undefined : toDisplay(model, toModel, chosen.face, chosen.box);
+}
+
+/**
+ * The chart plotter of a boat's helm in `model` (see the module comment), or undefined where the
+ * helm has no screen big enough for one.
+ */
+export function findHelmChartDisplay(
+  model: THREE.Object3D,
+  options: HelmChartDisplayOptions,
+): VehicleDisplay | undefined {
+  const eye = vectorOf(options.eye);
+  if (eye === undefined) return undefined;
+  model.updateMatrixWorld(true);
+  const toModel = new THREE.Matrix4().copy(model.matrixWorld).invert();
+  const toEye = new THREE.Vector3();
+  const faces = collectFaces(
+    model,
+    toModel,
+    (material) => CAR_DISPLAY.test(material.name),
+    eye,
+    (normal, middle) => {
+      const distance = toEye.subVectors(eye, middle).length();
+      return (
+        distance <= HELM_REACH &&
+        middle.z - eye.z >= HELM_AHEAD &&
+        normal.dot(toEye) >= MAP_FACING * distance
+      );
+    },
+  );
+  const size = new THREE.Vector2();
+  const candidates = faces.filter((face) => {
+    face.box.getSize(size);
+    return size.x >= CAR_MIN_WIDTH && size.y >= CAR_MIN_HEIGHT;
+  });
+  // Each screen once: the front of its box.
+  const screens = candidates.filter((face) => frontOf(face, candidates) === face);
+  if (screens.length === 0) return undefined;
+  const cover = screens.length > 1 ? printedCover(model, toModel, screens) : [1];
+  let chosen = 0;
+  for (let i = 1; i < screens.length; i++) {
+    const gain = (cover[i] ?? 0) - (cover[chosen] ?? 0);
+    const nearer =
+      faceMiddle(screens[i] as Face).distanceTo(eye) <
+      faceMiddle(screens[chosen] as Face).distanceTo(eye);
+    if (gain > 1e-6 || (Math.abs(gain) <= 1e-6 && nearer)) chosen = i;
+  }
+  return toDisplay(model, toModel, screens[chosen] as Face);
+}
+
+/**
+ * How much of each face the picture printed on it spans: the share of its width times the share
+ * of its height that the strokes standing in front of its glass reach across, bezels aside. Only
+ * strokes wholly on a face count, so a console box or a rail behind and beside it does not.
+ */
+function printedCover(
+  model: THREE.Object3D,
+  toModel: THREE.Matrix4,
+  faces: readonly Face[],
+): number[] {
+  const insides = faces.map((face) => face.box.clone().expandByScalar(-0.002));
+  const extents = faces.map(() => new THREE.Box2());
+  const corner = new THREE.Vector2();
+  model.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (!mesh.isMesh || object.userData.vehicleScreen === true) return;
+    forEachTriangle(
+      mesh,
+      toModel,
+      (material) => !SURROUND.test(material.name),
+      (a, b, c) => {
+        faces.forEach((face, i) => {
+          const inside = insides[i] as THREE.Box2;
+          for (const point of [a, b, c]) {
+            const out = point.dot(face.normal) - face.offset;
+            if (out <= 1e-4 || out > MAX_RELIEF) return;
+            if (!inside.containsPoint(corner.set(point.dot(face.across), point.dot(face.up))))
+              return;
+          }
+          const extent = extents[i] as THREE.Box2;
+          for (const point of [a, b, c])
+            extent.expandByPoint(corner.set(point.dot(face.across), point.dot(face.up)));
+        });
+      },
+    );
+  });
+  const size = new THREE.Vector2();
+  const reach = new THREE.Vector2();
+  return faces.map((face, i) => {
+    const extent = extents[i] as THREE.Box2;
+    if (extent.isEmpty()) return 0;
+    face.box.getSize(size);
+    extent.getSize(reach);
+    return (reach.x / size.x) * (reach.y / size.y);
+  });
 }
 
 /** A live part's reach: its vertices, or for one that turns, the circle it sweeps. */

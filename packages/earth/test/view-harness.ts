@@ -37,6 +37,7 @@ export function stubCreateViewer(actual: typeof Client) {
       },
       getWorldOrigin: () => [0, 0, 0],
       getViewportSize: () => size,
+      setLensShift: () => {},
       stats: () => ({ drawCalls: 0, triangles: 0 }),
       setStarCatalog: () => {},
       setShadowQuality: () => {},

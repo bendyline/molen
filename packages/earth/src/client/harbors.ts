@@ -13,7 +13,9 @@
  * A moored boat can be boarded: EarthVehicles asks {@link EarthHarbors.mooredNear} for the boats
  * by a walker and, when one is taken, puts a drivable boat of its type and paint at its berth
  * (see {@link EarthHarbors.setBerth}). The decks of the docks are solid, so a walker can go out
- * along them to a boat.
+ * along them to a boat. A boat under way heaves to for a swimmer near it (the `swimmers` given to
+ * {@link EarthHarbors.update}) and, at rest, is offered and taken the same way: its "berth" is the
+ * water where it lies, and once its drivable boat stands in for it, it is gone from the water.
  *
  * Related: ambient.ts (ferries on mapped routes), wildlife.ts (the same tile observation pattern).
  */
@@ -50,6 +52,7 @@ import {
   harborDockWidth,
   placeHarborMoorings,
 } from './harbor-moorings';
+import { type SailPose, SailTrimmer, sailTrimTarget } from './sail-trim';
 
 /** A boat type the harbors may draw: an ambient vessel type of the content packs. */
 export interface EarthHarborBoatType {
@@ -70,6 +73,11 @@ export interface EarthHarborsOptions {
   paints?: (type: string) => readonly string[];
   loadModel(type: string, signal?: AbortSignal): Promise<THREE.Object3D | undefined>;
   prepare?: (object: THREE.Object3D) => Promise<void> | void;
+  /**
+   * The wind sailboats under way trim to and heel from: air velocity [x, y, z] m/s, read every
+   * frame (see `EarthVehiclesOptions.wind`); undefined is a calm, in which their sails luff.
+   */
+  wind?: () => readonly number[] | undefined;
   /** The package's sea level, as the water layer draws it. */
   seaLevel?: number;
   waterFeatureStyle?: TerrainSemanticMeshOptions['waterFeatureStyle'];
@@ -95,9 +103,15 @@ export interface EarthHarborStats {
   tiles: number;
 }
 
-/** A boat lying at a harbor berth, as {@link EarthHarbors.mooredNear} offers it for boarding. */
+/**
+ * A boat lying still, as {@link EarthHarbors.mooredNear} offers it for boarding: at a harbor berth,
+ * or a boat under way hove to on open water.
+ */
 export interface EarthMooredBoat {
-  /** The berth: stable across reloads of its tile. */
+  /**
+   * The berth: stable across reloads of its tile. A boat under way's is `under-way:<n>`, for as
+   * long as it is on the water.
+   */
   key: string;
   /** Entity type id of the boat. */
   type: string;
@@ -112,7 +126,8 @@ export interface EarthMooredBoat {
 /**
  * A berth's boat: `moored` (drawn, offered, an obstacle), `boarding` (a drivable boat is taking
  * its place: still drawn, but neither offered nor an obstacle to that boat) or `away` (the
- * drivable boat stands in for it, wherever it went: nothing is drawn at the berth).
+ * drivable boat stands in for it, wherever it went: nothing is drawn at the berth). A boat under
+ * way being boarded lies still; once `away` it has left the water for good.
  */
 export type EarthBerthState = 'moored' | 'boarding' | 'away';
 
@@ -125,6 +140,10 @@ const MOORED_FAR = 1700;
 const MODEL_NEAR = 320;
 /** Boats under way use their model within this distance. */
 const CRUISING_MODEL_NEAR = 700;
+/** A boat under way is offered for boarding below this speed, m/s (hove to for a swimmer). */
+const CRUISING_BOARDING_SPEED = 0.5;
+/** The berth key of a boat under way. */
+const underWayKey = (boat: HarborCruisingBoat): string => `under-way:${boat.id}`;
 /** Main-thread time a frame gives to compiling tiles, ms. */
 const COMPILE_MS = 1.5;
 const ANCHOR_STEP = 250;
@@ -157,11 +176,41 @@ interface Pending {
   work: Generator<undefined, void, void>;
 }
 
+/**
+ * A model's trimmable sail (`sail-main` or `sail-jib`) drawn as instances: its pieces in the rig
+ * node's frame, turned about the luff and, for the cloth, scaled across it.
+ */
+interface RigParts {
+  /** The rig node in the model's frame. */
+  pivot: THREE.Matrix4;
+  /** Unit luff in the node's frame, from the pivot to the sail's head. */
+  axis: THREE.Vector3;
+  /** Spars (the boom). */
+  rest?: THREE.BufferGeometry;
+  /** The cloth bellied to port (+x) and to starboard, each seen from both sides. */
+  port?: THREE.BufferGeometry;
+  starboard?: THREE.BufferGeometry;
+}
+
 /** The parts of a boat model drawn as instances. */
 interface ModelParts {
   rest?: THREE.BufferGeometry;
   paint?: THREE.BufferGeometry;
   sail?: THREE.BufferGeometry;
+  main?: RigParts;
+  jib?: RigParts;
+}
+
+/** Every geometry of a model's parts, for disposal. */
+function partGeometries(
+  parts: ModelParts | null | undefined,
+): (THREE.BufferGeometry | undefined)[] {
+  return [
+    parts?.rest,
+    parts?.paint,
+    parts?.sail,
+    ...[parts?.main, parts?.jib].flatMap((rig) => [rig?.rest, rig?.port, rig?.starboard]),
+  ];
 }
 
 /** Whether a mapped water feature is open water boats use (not a pool or a fountain). */
@@ -258,6 +307,14 @@ export class EarthHarbors implements SemanticTileObserver {
   private lastTile: HarborTile | undefined;
   private readonly abort = new AbortController();
   private readonly matrix = new THREE.Matrix4();
+  private readonly rigBoat = new THREE.Matrix4();
+  private readonly rigMatrix = new THREE.Matrix4();
+  private readonly rigTurn = new THREE.Matrix4();
+  /** Each sailboat under way's trim, by its id. */
+  private readonly trimmers = new Map<
+    number,
+    { trimmer: SailTrimmer; pose?: SailPose; side: number; drawing: number }
+  >();
   private readonly position = new THREE.Vector3();
   private readonly quaternion = new THREE.Quaternion();
   private readonly euler = new THREE.Euler(0, 0, 0, 'YXZ');
@@ -406,6 +463,7 @@ export class EarthHarbors implements SemanticTileObserver {
     }
     for (const boat of this.cruising.boats)
       if (
+        !this.berths.has(underWayKey(boat)) &&
         test(
           boat.x,
           boat.y,
@@ -421,12 +479,28 @@ export class EarthHarbors implements SemanticTileObserver {
   }
 
   /**
-   * The boats moored with any part of their hull within `radius` meters of (x, z), nearest first:
-   * those drawn at their berths, a finer tile's where tiles overlap. Taken berths are left out.
+   * The boats lying still with any part of their hull within `radius` meters of (x, z), nearest
+   * first: those drawn at their berths (a finer tile's where tiles overlap), and boats under way
+   * hove to and at rest. Taken berths are left out.
    */
   mooredNear(x: number, z: number, radius: number): EarthMooredBoat[] {
     if (!this.enabled) return [];
     const found: { boat: EarthMooredBoat; d: number }[] = [];
+    for (const boat of this.cruising.boats) {
+      const key = underWayKey(boat);
+      const d = Math.hypot(boat.x - x, boat.z - z) - boat.kind.length / 2;
+      if (d > radius || this.berths.has(key) || !(boat.speed < CRUISING_BOARDING_SPEED)) continue;
+      found.push({
+        boat: {
+          key,
+          type: boat.kind.id,
+          position: [boat.x, boat.y, boat.z],
+          yaw: boat.yaw,
+          ...(boat.paint !== undefined ? { paint: boat.paint } : {}),
+        },
+        d,
+      });
+    }
     const ready = [...this.tiles.values()].filter((t) => t.ready && t.moorings.length > 0);
     for (const tile of ready) {
       const reach = radius + 30;
@@ -470,6 +544,10 @@ export class EarthHarbors implements SemanticTileObserver {
     if (before === state) return;
     if (state === 'moored') this.berths.delete(key);
     else this.berths.set(key, state);
+    // A boat under way that its drivable boat now stands in for leaves the water.
+    const underWay =
+      state === 'away' ? this.cruising.boats.find((boat) => underWayKey(boat) === key) : undefined;
+    if (underWay !== undefined) this.cruising.remove(underWay.id);
     // Drawn or not: the next update selects again.
     if (before === 'away' || state === 'away') this.tilesChanged = true;
   }
@@ -479,17 +557,28 @@ export class EarthHarbors implements SemanticTileObserver {
     return this.berths.get(key) ?? 'moored';
   }
 
-  update(dt: number, camera: readonly [number, number, number]): void {
+  /**
+   * One frame: compile tiles, move the boats under way (which give way to `swimmers`, people in the
+   * water at X/Z) and draw.
+   */
+  update(
+    dt: number,
+    camera: readonly [number, number, number],
+    swimmers: readonly { x: number; z: number }[] = [],
+  ): void {
     if (this.disposed) return;
     this.time += dt;
     this.compileSome();
     if (!this.enabled) return;
-    this.cruising.step(dt, camera, (x, z) => this.sample(x, z), {
-      count: this.budget.cruisingBoats,
-      near: 220,
-      far: 1500,
-      keep: 2100,
-    });
+    this.cruising.step(
+      dt,
+      camera,
+      (x, z) => this.sample(x, z),
+      { count: this.budget.cruisingBoats, near: 220, far: 1500, keep: 2100 },
+      swimmers,
+      (boat) => this.berths.has(underWayKey(boat)),
+    );
+    this.trimSails(dt);
     let recenter = false;
     if (
       !Number.isFinite(this.anchor.x) ||
@@ -515,6 +604,30 @@ export class EarthHarbors implements SemanticTileObserver {
     this.draw(camera, reselect);
   }
 
+  /** Trim the sails of the sailboats under way to the wind; forget the boats that have left. */
+  private trimSails(dt: number): void {
+    const wind = this.options.wind?.();
+    const present = new Set<number>();
+    for (const boat of this.cruising.boats) {
+      if (!boat.kind.sails) continue;
+      present.add(boat.id);
+      let entry = this.trimmers.get(boat.id);
+      if (entry === undefined) {
+        entry = { trimmer: new SailTrimmer(), side: 0, drawing: 0 };
+        this.trimmers.set(boat.id, entry);
+      }
+      const target = sailTrimTarget(
+        [wind?.[0] ?? 0, wind?.[2] ?? 0],
+        [Math.sin(boat.yaw) * boat.speed, Math.cos(boat.yaw) * boat.speed],
+        boat.yaw,
+      );
+      entry.pose = entry.trimmer.update(target, dt, this.time + boat.phase * 31);
+      entry.side = target.side;
+      entry.drawing = Math.min(1, target.mainFullness);
+    }
+    for (const id of this.trimmers.keys()) if (!present.has(id)) this.trimmers.delete(id);
+  }
+
   stats(): EarthHarborStats {
     let moorings = 0;
     for (const tile of this.tiles.values()) moorings += tile.moorings.length;
@@ -535,7 +648,7 @@ export class EarthHarbors implements SemanticTileObserver {
     for (const batch of this.batches.values()) batch.mesh.dispose();
     this.batches.clear();
     for (const parts of this.models.values())
-      for (const geometry of [parts?.rest, parts?.paint, parts?.sail]) geometry?.dispose();
+      for (const geometry of partGeometries(parts)) geometry?.dispose();
     for (const geometry of this.proxies.values()) geometry.dispose();
     for (const tile of this.tiles.values()) tile.decks?.dispose();
     this.wakeGeometry.dispose();
@@ -820,8 +933,10 @@ export class EarthHarbors implements SemanticTileObserver {
     const t = this.time * 1.1 + boat.phase * 23;
     const pace = Math.min(1, boat.speed / Math.max(0.1, kind.cruise));
     const pitch = (kind.planing ? -0.075 * pace : -0.012 * pace) + Math.sin(t * 0.7) * 0.01;
+    const sailing = kind.sails ? this.trimmers.get(boat.id) : undefined;
+    // Under sail it heels to leeward (a positive roll lifts the port side), more as the sails fill.
     const roll = kind.sails
-      ? boat.tack * 0.13 * pace + Math.sin(t * 0.5) * 0.015
+      ? -(sailing?.side ?? 0) * 0.13 * pace * (sailing?.drawing ?? 0) + Math.sin(t * 0.5) * 0.015
       : -Math.max(-0.2, Math.min(0.2, boat.turn * (kind.planing ? 0.5 : 0.15))) +
         Math.sin(t * 0.8) * 0.012;
     const heave = Math.sin(t) * 0.06 + (kind.planing ? 0.12 * pace : 0);
@@ -838,6 +953,7 @@ export class EarthHarbors implements SemanticTileObserver {
         roll,
         boat.paint,
         true,
+        sailing?.pose,
       );
     if (!drawn) {
       if (distance < CRUISING_MODEL_NEAR) void this.model(kind.id);
@@ -886,6 +1002,7 @@ export class EarthHarbors implements SemanticTileObserver {
     roll: number,
     paint: string | undefined,
     sailing: boolean,
+    trim?: SailPose,
   ): boolean {
     const parts = this.models.get(type);
     if (parts === undefined || parts === null || parts.rest === undefined) return false;
@@ -898,6 +1015,33 @@ export class EarthHarbors implements SemanticTileObserver {
       );
     if (sailing && parts.sail !== undefined)
       this.batch(`model:${type}:sail`, parts.sail, vehicleProxyMaterial).add(matrix, WHITE);
+    if (parts.main !== undefined || parts.jib !== undefined) {
+      const boat = this.rigBoat.copy(matrix);
+      const rigs: [string, RigParts | undefined, number, number][] = [
+        ['main', parts.main, trim?.main ?? 0, trim?.mainCamber ?? 1],
+        ['jib', parts.jib, trim?.jib ?? 0, trim?.jibCamber ?? 1],
+      ];
+      for (const [name, rig, angle, camber] of rigs) {
+        if (rig === undefined) continue;
+        // Turned to port (+x) by a positive angle: a negative turn about the upward luff.
+        const turned = this.rigMatrix
+          .multiplyMatrices(boat, rig.pivot)
+          .multiply(this.rigTurn.makeRotationAxis(rig.axis, -angle));
+        if (rig.rest !== undefined)
+          this.batch(`model:${type}:${name}:rest`, rig.rest, vehicleProxyMaterial).add(
+            turned,
+            WHITE,
+          );
+        const cloth = camber < 0 ? rig.starboard : rig.port;
+        if (!sailing || cloth === undefined) continue;
+        const across = Math.max(0.03, Math.abs(camber));
+        this.batch(
+          `model:${type}:${name}:${camber < 0 ? 'starboard' : 'port'}`,
+          cloth,
+          vehicleProxyMaterial,
+        ).add(turned.multiply(this.rigTurn.makeScale(across, 1, 1)), WHITE);
+      }
+    }
     return true;
   }
 
@@ -948,7 +1092,7 @@ export class EarthHarbors implements SemanticTileObserver {
       if (object === undefined || this.disposed) return;
       const parts = modelParts(object);
       if (this.disposed) {
-        for (const geometry of [parts.rest, parts.paint, parts.sail]) geometry?.dispose();
+        for (const geometry of partGeometries(parts)) geometry?.dispose();
         return;
       }
       this.models.set(type, parts);
@@ -1097,12 +1241,19 @@ export function modelParts(object: THREE.Object3D): ModelParts {
   const rest: THREE.BufferGeometry[] = [];
   const paint: THREE.BufferGeometry[] = [];
   const sail: THREE.BufferGeometry[] = [];
+  const rigs = new Map<
+    THREE.Object3D,
+    { name: 'main' | 'jib'; rest: THREE.BufferGeometry[]; sail: THREE.BufferGeometry[] }
+  >();
   object.traverse((node) => {
     const mesh = node as THREE.Mesh;
     if (!mesh.isMesh) return;
     let hull = false;
-    for (let cursor: THREE.Object3D | null = mesh; cursor !== null; cursor = cursor.parent)
+    let rig: THREE.Object3D | undefined;
+    for (let cursor: THREE.Object3D | null = mesh; cursor !== null; cursor = cursor.parent) {
       if (cursor.name === 'body' || cursor.name.startsWith('body-')) hull = true;
+      if (rig === undefined && /^sail-(main|jib)$/.test(cursor.name)) rig = cursor;
+    }
     if (!hull) return;
     const material = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as
       | THREE.MeshStandardMaterial
@@ -1118,7 +1269,9 @@ export function modelParts(object: THREE.Object3D): ModelParts {
       if (geometry.getAttribute(name) !== undefined)
         geometry.setAttribute(name, floatAttribute(geometry.getAttribute(name)));
     if (geometry.getAttribute('normal') === undefined) geometry.computeVertexNormals();
-    geometry.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inverse, mesh.matrixWorld));
+    // A rig's pieces in its own frame, the rest in the model's.
+    const frame = rig === undefined ? inverse : new THREE.Matrix4().copy(rig.matrixWorld).invert();
+    geometry.applyMatrix4(new THREE.Matrix4().multiplyMatrices(frame, mesh.matrixWorld));
     const name = material.name ?? '';
     const painted = /vehicle-paint/.test(name);
     const color = painted ? WHITE.clone() : (material.color?.clone() ?? WHITE.clone());
@@ -1131,6 +1284,16 @@ export function modelParts(object: THREE.Object3D): ModelParts {
       colors[i + 2] = color.b;
     }
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    if (rig !== undefined) {
+      const entry = rigs.get(rig) ?? {
+        name: rig.name === 'sail-main' ? 'main' : 'jib',
+        rest: [],
+        sail: [],
+      };
+      rigs.set(rig, entry);
+      (/sail-cloth/.test(name) ? entry.sail : entry.rest).push(geometry);
+      return;
+    }
     (/sail-cloth/.test(name) ? sail : painted ? paint : rest).push(geometry);
   });
   const merge = (list: THREE.BufferGeometry[]): THREE.BufferGeometry | undefined => {
@@ -1140,11 +1303,84 @@ export function modelParts(object: THREE.Object3D): ModelParts {
     merged?.computeBoundingSphere();
     return merged;
   };
-  return {
+  const parts: ModelParts = {
     ...(rest.length > 0 ? { rest: merge(rest) } : {}),
     ...(paint.length > 0 ? { paint: merge(paint) } : {}),
-    ...(sail.length > 0 ? { sail: merge(sail) } : {}),
+    ...(sail.length > 0 ? { sail: twoSided(merge(sail)) } : {}),
   };
+  for (const [node, entry] of rigs) {
+    const cloth = merge(entry.sail);
+    // The luff: from the pivot to the highest point of the cloth.
+    const axis = new THREE.Vector3(0, 1, 0);
+    const position = cloth?.getAttribute('position');
+    if (position !== undefined) {
+      let top = -Infinity;
+      for (let i = 0; i < position.count; i++)
+        if (position.getY(i) > top) {
+          top = position.getY(i);
+          axis.fromBufferAttribute(position, i);
+        }
+      if (axis.lengthSq() > 1e-6) axis.normalize();
+      else axis.set(0, 1, 0);
+    }
+    parts[entry.name] = {
+      pivot: new THREE.Matrix4().multiplyMatrices(inverse, node.matrixWorld),
+      axis,
+      ...(entry.rest.length > 0 ? { rest: merge(entry.rest) } : {}),
+      ...(cloth !== undefined
+        ? { port: twoSided(cloth.clone()), starboard: twoSided(mirrored(cloth)) }
+        : {}),
+    };
+    cloth?.dispose();
+  }
+  return parts;
+}
+
+/** A non-indexed geometry with each triangle's back added: reversed, its normals turned. */
+function twoSided<T extends THREE.BufferGeometry | undefined>(geometry: T): T {
+  if (geometry === undefined) return geometry;
+  for (const name of Object.keys(geometry.attributes)) {
+    const attribute = geometry.getAttribute(name);
+    const size = attribute.itemSize;
+    const count = attribute.count;
+    const out = new Float32Array(count * 2 * size);
+    for (let i = 0; i < count; i++)
+      for (let k = 0; k < size; k++) out[i * size + k] = attribute.getComponent(i, k);
+    for (let t = 0; t < count; t += 3)
+      for (const [from, to] of [
+        [0, 0],
+        [1, 2],
+        [2, 1],
+      ] as const)
+        for (let k = 0; k < size; k++) {
+          const value = attribute.getComponent(t + from, k);
+          out[(count + t + to) * size + k] = name === 'normal' ? -value : value;
+        }
+    geometry.setAttribute(name, new THREE.BufferAttribute(out, size));
+  }
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
+/** A non-indexed geometry mirrored across x = 0, its triangles still facing outward. */
+function mirrored(geometry: THREE.BufferGeometry): THREE.BufferGeometry {
+  const out = geometry.clone();
+  for (const name of ['position', 'normal']) {
+    const attribute = out.getAttribute(name);
+    if (attribute === undefined) continue;
+    for (let i = 0; i < attribute.count; i++) attribute.setX(i, -attribute.getX(i));
+  }
+  // Mirroring reverses each triangle's winding: swap two corners back.
+  for (const name of Object.keys(out.attributes)) {
+    const attribute = out.getAttribute(name);
+    for (let t = 0; t + 2 < attribute.count; t += 3)
+      for (let k = 0; k < attribute.itemSize; k++) {
+        const a = attribute.getComponent(t + 1, k);
+        attribute.setComponent(t + 1, k, attribute.getComponent(t + 2, k));
+        attribute.setComponent(t + 2, k, a);
+      }
+  }
+  return out;
 }
 
 /** A three-component attribute as plain floats, normalized integers read as their values. */

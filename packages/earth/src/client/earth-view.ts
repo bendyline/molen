@@ -311,11 +311,18 @@ import {
 } from './rides';
 import { createEarthRoadAlignments } from './road-alignments';
 import { createEarthRoadSigns } from './road-signs';
+import { earthPrevailingWind } from './sail-trim';
 import { createEarthSiteGrading } from './site-grades';
 import { EarthSiteSurvey, surveyEarth } from './site-survey';
 import { createSnowPace } from './snow';
 import { EarthStage, type EarthStageEvent, type EarthViewStage, earthViewStage } from './stage';
-import { EarthVehicles } from './vehicles';
+import { type EarthSailStatus, EarthVehicles } from './vehicles';
+import {
+  type EarthViewInsets,
+  type EarthViewInsetsOptions,
+  ViewInsetsTransition,
+  viewInsetShift,
+} from './view-insets';
 import {
   earthWaterMeshOptions,
   selectEarthWaterFeatures,
@@ -379,6 +386,8 @@ export type EarthVehicleStatus =
       type?: string;
       anchored?: boolean;
       grounded?: boolean;
+      /** A sailboat's sails: how they are drawing and the wind they trim to. */
+      sails?: EarthSailStatus;
       label: string;
       /** The spec's name-free label ('Full-size pickup'), for a HUD that must not show the real name. */
       genericLabel?: string;
@@ -1220,6 +1229,32 @@ export interface EarthViewStats {
   overrides?: { count: number; refreshing: number };
 }
 
+/**
+ * How finished the picture around the viewer is: what {@link EarthView.readiness} reports. A host
+ * that covers the view while a place loads lifts its cover on `ready`.
+ */
+export interface EarthViewReadiness {
+  /**
+   * The viewer is in place and everything counted below has arrived: the ground and its layers
+   * within the radius, landmark models, and the models of vehicles and aircraft.
+   */
+  ready: boolean;
+  /**
+   * The viewer is where the mode puts them: the walker stands on streamed ground, the car or
+   * aircraft is boarded (an aircraft once its model is drawn). Always true in orbit; false while a
+   * mode asked for still waits for its ground, and while the view re-anchors to a far place.
+   */
+  viewer: boolean;
+  /** In-view terrain tiles the view has selected within the radius of the camera. */
+  tiles: number;
+  /** Those drawn at their selected detail with every layer: roads, buildings, land cover, water. */
+  complete: number;
+  /** Landmark models loading or waiting to load. */
+  structures: number;
+  /** Vehicle and aircraft models loading. */
+  models: number;
+}
+
 /** What {@link EarthView.cacheStats} reports. */
 export interface EarthCacheStats {
   /** The byte cache, when the view was mounted with one. */
@@ -1440,6 +1475,18 @@ export interface EarthView {
    * would otherwise keep R from boarding a car). Unset fields keep their current value.
    */
   setInteraction(settings: EarthInteractionSettings): void;
+  /**
+   * The parts of the canvas the host's own interface covers, CSS pixels from each edge (a
+   * toolbar along the top, a console or a map sheet along the bottom): the view centres on the
+   * rest, so the car or aircraft of a chase view, the walker and the orbit target stand in the
+   * middle of what shows. It is a lens shift: nothing is scaled or cropped, the whole canvas
+   * still draws, and markers, taps and `screenPosition` follow the picture. A change eases in
+   * over `transitionMs` (default 250 ms; 0 jumps). `undefined` centres on the whole canvas.
+   * Clip playback views and exports draw centred on the canvas.
+   */
+  setViewInsets(insets: EarthViewInsets | undefined, options?: EarthViewInsetsOptions): void;
+  /** The insets `setViewInsets` last set (zero where none). */
+  readonly viewInsets: Required<EarthViewInsets>;
   setMarkers(markers: readonly EarthMarker[]): void;
   /**
    * Where a marker's pin point is on screen, for DOM callouts; `occluded` once the GPU has found
@@ -1452,6 +1499,15 @@ export interface EarthView {
   ): () => void;
   /** Resolves when the terrain for the current view has streamed in. */
   whenIdle(): Promise<void>;
+  /**
+   * How finished the picture around the viewer is, for a host that covers the view while a place
+   * loads: whether the viewer is in place, and how much of the ground within `radius` meters of
+   * the camera (default 400) is drawn at its selected detail with every layer. `whenIdle` waits
+   * for the whole view, which over a dense city is minutes of distant streaming; this is `ready`
+   * once what stands around the viewer does. It walks the view's tile selection, so ask a few
+   * times a second, not every frame.
+   */
+  readiness(options?: { radius?: number }): EarthViewReadiness;
   stats(): EarthViewStats;
   /** Byte cache counters (hits, network requests, stored bytes) and prefetch progress. */
   cacheStats(): EarthCacheStats;
@@ -2529,6 +2585,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         let wildlife: EarthWildlife | undefined;
         let harbors: EarthHarbors | undefined;
         let aircraft: EarthAircraft | undefined;
+        // Sails trim to the weather's wind, else to the prevailing breeze at this latitude.
+        const sailingWind = (): readonly number[] =>
+          weather?.atmosphere?.windVelocity ??
+          earthPrevailingWind(frameLatitude, world.tick / world.tickRate);
         const vehicles =
           content?.types !== undefined
             ? new EarthVehicles({
@@ -2542,12 +2602,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 // Cars grip, drag and shake by the mapped road or land cover under them.
                 surfaceAt: (x, z) => audioTerrain.sample(x, z).surface,
                 ...(movingMap !== undefined ? { map: movingMap } : {}),
+                // The car's own cluster reads speed in the view's units.
+                ...(options.speedUnit !== undefined ? { speedUnit: options.speedUnit } : {}),
                 obstacles: (box, except) =>
                   (ambient?.blocks(box, except) ?? false) ||
                   (aircraft?.blocks(box, except) ?? false) ||
                   (harbors?.blocks(box) ?? false),
                 // A boat moored in a harbor is boarded like a parked car (R beside it).
                 moorings: () => harbors,
+                wind: sailingWind,
                 // The people in a traffic car a walker takes step out onto the pavement.
                 occupants: () => ambient,
               })
@@ -2650,6 +2713,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             },
             loadModel: (type, signal) => ambientContent.loadModel(type, signal),
             prepare: (object) => renderer.prepareObject(object),
+            // Sailboats under way trim to the same wind as the one the viewer sails.
+            wind: sailingWind,
             seaLevel: pkg.surface?.seaLevel ?? 0,
             ...(waterMesh.waterFeatureStyle !== undefined
               ? { waterFeatureStyle: waterMesh.waterFeatureStyle }
@@ -2827,8 +2892,19 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if (sampleTerrainTunnel(current.stream.object, x, walker.feet.y, z)) return null;
       return waterSurfaceAt(x, z);
     };
-    /** When `waterAt` last refreshed the walker's water list outside walk mode, ms. */
+    /** When `waterAt` or the flyby last refreshed the walker's water list outside walk mode, ms. */
     let walkWaterQueried = -Infinity;
+    /**
+     * Cars and boats keep their water list fresh every frame; without them only walking does, so a
+     * reader outside walk mode refreshes the walker's, at most every 200 ms.
+     */
+    const refreshWalkWater = (): void => {
+      const now = performance.now();
+      if (mode !== 'walk' && stack?.walkWater && now - walkWaterQueried > 200) {
+        walkWaterQueried = now;
+        stack.walkWater.sync();
+      }
+    };
     walker.boostMode = boostMode;
     // Lying snow slows anyone on foot: the walker, and the actors the director moves.
     const snowPace = createSnowPace({
@@ -3004,7 +3080,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         aircraftFlyby.reset();
         vehicleFlyby.reset();
       }
-      const ground = (x: number, z: number) => groundHeight(x, z);
+      // What the camera stands over: the drawn water's surface where it lies above the terrain.
+      // The terrain under a sea or lake is its bed, so beside a boat in the shallows (a bed a
+      // meter or two down, within the reach the vehicle tuning snaps to as the ground the subject
+      // travels on) the camera waited at eye height above the bed, under the waves.
+      const ground = (x: number, z: number): number | undefined => {
+        const terrain = groundHeight(x, z);
+        refreshWalkWater();
+        const water = waterSurfaceAt(x, z);
+        if (water == null) return terrain;
+        return terrain === undefined ? water : Math.max(terrain, water);
+      };
       if (mode === 'fly') {
         const subject = current.aircraft?.flybySubject();
         return subject?.id === flybyOf
@@ -3058,6 +3144,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const applyProfile = (): void => {
       input.setProfile(mode === 'fly' ? 'pilot' : mode);
       joystick?.setVisible(mode !== 'orbit');
+      // On foot the stick runs when pushed most of the way up; driving, sprint is the handbrake.
+      joystick?.setRun(mode === 'walk');
       vehicleConsole?.setVisible(mode !== 'orbit');
       renderer.setCameraClip(mode === 'orbit' ? 1 : 0.05, 500_000);
     };
@@ -3428,7 +3516,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           emit('message', {
             text:
               vehicles.message ||
-              (mode === 'walk' ? 'No car within reach' : 'Walk up to a parked car to drive it'),
+              (mode !== 'walk'
+                ? 'Walk up to a parked car to drive it'
+                : walker.swimming
+                  ? 'No boat within reach: swim up to one that has stopped'
+                  : 'No vehicle within reach'),
           });
           return false;
         }
@@ -3468,12 +3560,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             enterWalk(x, z, facing - Math.PI / 2);
           }
         } else if (left !== undefined && mode === 'drive') {
-          walker.feet.fromArray(feet);
-          walker.velocity.set(0, 0, 0);
-          walker.ready = true;
-          walker.grounded = true;
-          walker.swimming = false;
-          walker.waitingForTerrain = false;
+          // Over a boat's side the driver lands in the water, afloat.
+          const water = walker.sampleWaterHeight?.(feet[0], feet[2]);
+          if (water != null && feet[1] <= water + 0.05) walker.float(feet[0], feet[2], water);
+          else {
+            walker.feet.fromArray(feet);
+            walker.velocity.set(0, 0, 0);
+            walker.ready = true;
+            walker.grounded = true;
+            walker.swimming = false;
+            walker.waitingForTerrain = false;
+          }
           look.yaw = yaw;
           look.pitch = 0;
         } else {
@@ -4972,6 +5069,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       renderer.setSize(w, h);
       lodPolicy.viewportHeight = canvas.height;
     };
+    // The parts of the canvas the host covers (setViewInsets), eased, as the renderer's lens
+    // shift. Exports draw at their own size, centred.
+    const viewInsets = new ViewInsetsTransition();
+    const applyViewInsets = (now: number): void => {
+      if (fixedSize !== undefined) {
+        renderer.setLensShift(0, 0);
+        return;
+      }
+      const [w, h] = renderer.getViewportSize();
+      const [x, y] = viewInsetShift(viewInsets.at(now), w, h);
+      renderer.setLensShift(x, y);
+    };
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
     disposers.push(() => observer.disconnect());
@@ -5918,8 +6027,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       playbackSky(clip.environment(playing.time));
       const next = playing.pose(current.world, { toWorld, groundHeight });
       if (next !== undefined) pose = next;
-      // A zoomed view was recorded with its lens.
+      // A zoomed view was recorded with its lens, centred on the canvas.
       setLens(next?.fov ?? VERTICAL_FOV_DEGREES);
+      renderer.setLensShift(0, 0);
       sceneryView(current, pose, now, () => []);
       current.vehicles?.present(pose.position, now);
       current.aircraft?.present(pose.position, renderer.shadowTexelSize);
@@ -6257,6 +6367,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ? zoomedFov(VERTICAL_FOV_DEGREES, viewZoom.zoom)
           : VERTICAL_FOV_DEGREES,
       );
+      // Centred on what the host's own interface leaves uncovered (setViewInsets).
+      applyViewInsets(now);
 
       if (current !== undefined) {
         sceneryView(current, pose, now, (streamView) => {
@@ -6304,7 +6416,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         current.ambient?.update(dt);
         current.ambient?.render(pose.position, dt);
         current.wildlife?.update(dt, pose.position);
-        current.harbors?.update(dt, pose.position);
+        // Boats under way heave to for the walker in the water, who can then board them.
+        current.harbors?.update(
+          dt,
+          pose.position,
+          mode === 'walk' && walker.swimming && !rides.riding
+            ? [{ x: walker.feet.x, z: walker.feet.z }]
+            : [],
+        );
         if (overridePreviews.size > 0)
           overridePreviews.update({
             root: current.stream.object,
@@ -6671,6 +6790,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   grounded: vehicles.boatStatus(vehicles.mountedId as string)?.grounded,
                 }
               : {}),
+            ...(vehicles.sailStatus(vehicles.mountedId as string) !== undefined
+              ? { sails: vehicles.sailStatus(vehicles.mountedId as string) }
+              : {}),
             label: vehicles.label(vehicles.mountedId as string),
             ...(vehicles.typeOf(vehicles.mountedId as string) !== undefined
               ? { type: vehicles.typeOf(vehicles.mountedId as string) as string }
@@ -6772,12 +6894,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         // The drawn water is known only once the tiles there are on screen with their layers:
         // before that (and while a finer level replaces them) a lake not yet drawn read as dry.
         if (!options.waterAt && stack?.stream.isAreaReady(x, z, 0) !== true) return undefined;
-        // Cars and boats keep their water list fresh every frame; without them only walking does.
-        const now = performance.now();
-        if (mode !== 'walk' && stack?.walkWater && now - walkWaterQueried > 200) {
-          walkWaterQueried = now;
-          stack.walkWater.sync();
-        }
+        refreshWalkWater();
         return waterSurfaceAt(x, z);
       },
       walker: walkerApi,
@@ -6906,6 +7023,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         runway: (id) => airfields.runway(id),
         types: content?.types,
       }),
+      setViewInsets(insets, insetOptions) {
+        // On the frame clock: the transition starts from the frame last drawn.
+        viewInsets.set(insets, last, insetOptions);
+      },
+      get viewInsets() {
+        return viewInsets.target;
+      },
       setInteraction(settings) {
         interaction = {
           ...interaction,
@@ -6933,6 +7057,30 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       async whenIdle() {
         while (anchoring !== undefined) await anchoring;
         await stack?.stream.whenIdle();
+      },
+      readiness(readinessOptions = {}) {
+        const current = stack;
+        if (current === undefined || anchoring !== undefined)
+          return { ready: false, viewer: false, tiles: 0, complete: 0, structures: 0, models: 0 };
+        const radius = Math.max(1, readinessOptions.radius ?? 400);
+        const near = current.stream.viewCoverage([radius])[0];
+        const tiles = near?.tiles ?? 0;
+        const complete = near?.complete ?? 0;
+        const structureStats = current.worldgen?.structureStats();
+        const structures = (structureStats?.loading ?? 0) + (structureStats?.queued ?? 0);
+        const models =
+          (current.vehicles?.presentPending ?? 0) + (current.aircraft?.presentPending ?? 0);
+        // A mode asked for and not yet entered waits in orbit (`pending`) for its ground.
+        const viewer = pending === undefined && (mode !== 'walk' || walker.ready);
+        return {
+          // No tiles selected yet is a stream that has not started, not a finished one.
+          ready: viewer && tiles > 0 && complete === tiles && structures === 0 && models === 0,
+          viewer,
+          tiles,
+          complete,
+          structures,
+          models,
+        };
       },
       stats() {
         const streamStats = stack?.stream.stats();

@@ -5,7 +5,8 @@ a P-51, the stick under your left thumb is the P-51's stick, copied out of its c
 tilting as you push; its rudder pedals sit beside it, its throttle at the right edge with a gear
 handle and a flap lever beside that, and its own airspeed and altitude dials between. A car shows
 its steering wheel and pedals, a motorcycle its handlebars, a boat its helm, each with a
-speedometer between. On foot the console is the plain two-circle stick with jump and use buttons.
+speedometer between. On foot the console is the plain two-circle stick with jump and use buttons;
+pushed more than 70% of the way up, the stick runs, as Shift does.
 
 Every part is drawn see-through at rest so the view stays clear, and goes solid under a thumb. The
 controls work through the same navigation actions as keys and gamepads, and through the aircraft's
@@ -93,7 +94,7 @@ Each control is drawn from the best source the vehicle has:
 | Car | steering wheel, pedals | handbrake | speedometer |
 | Motorcycle, bicycle, snowmobile | handlebars | brake | speedometer |
 | Boat | helm | anchor | speedometer (knots) |
-| On foot | plain stick | jump, use | |
+| On foot | plain stick (to the top to run) | jump, use | |
 
 Mounted, two buttons at the top corner change the view and leave the vehicle; on foot, one changes
 the view.

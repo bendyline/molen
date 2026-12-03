@@ -69,6 +69,7 @@ import {
   earthNightFactor,
   earthPerformanceTier,
   earthPixelRatio,
+  earthPrevailingWind,
   earthQualityLevel,
   earthShadowFocus,
   earthStreamDistance,
@@ -84,6 +85,7 @@ import {
   updateEarthFog,
   withEarthAirports,
 } from '@bendyline/molen-earth/client';
+import { weatherOf } from '@bendyline/molen-kernel/world';
 import { type AircraftSpec, snowCoverAt, validateByKind } from '@bendyline/molen-schema';
 import type { TerrainSurfaceRenderer } from '@bendyline/molen-terrain/client';
 import {
@@ -1902,6 +1904,10 @@ async function main(): Promise<void> {
     stream.sampleHeight(x, z);
   // Cars and aircraft: definitions from the entities pack's types, models read from the same pack
   // the first time each is shown.
+  /** The wind sails trim to: the weather's (the Weather control), else the prevailing breeze. */
+  const sailingWind = (): readonly number[] =>
+    weatherOf(vehicles.world)?.atmosphere?.windVelocity ??
+    earthPrevailingWind(frameLatitude, vehicles.world.tick / vehicles.world.tickRate);
   const vehicles: EarthVehicles = new EarthVehicles({
     root: stream.object,
     sampleHeight,
@@ -1925,6 +1931,8 @@ async function main(): Promise<void> {
       (harbors?.blocks(box) ?? false),
     // A boat moored in a harbor is boarded like a parked car: R beside it, from a dock or the water.
     moorings: () => harbors,
+    // Sails trim to the weather's wind, else to the prevailing breeze at this latitude.
+    wind: () => sailingWind(),
     // The people in a traffic car a walker takes step out onto the pavement.
     occupants: () => ambient,
     track: explorerTrains.rail.network,
@@ -2086,7 +2094,14 @@ async function main(): Promise<void> {
   const groundFlyby = createGroundFlyby({
     root: stream.object,
     world: vehicles.world,
-    groundHeight: sampleHeight,
+    // The water's surface where it lies above the terrain (a sea's bed), or a boat's or a
+    // swimmer's camera waits under the waves.
+    groundHeight: (x, z) => {
+      const terrain = sampleHeight(x, z);
+      const water = vehicles.boatEnvironment.waterAt(x, z);
+      if (water == null) return terrain;
+      return terrain === undefined ? water.height : Math.max(terrain, water.height);
+    },
     walkObstruction,
   });
   const flightInstruments = createFlightInstrumentPanel(params.get('hud') !== '0');
@@ -2162,6 +2177,8 @@ async function main(): Promise<void> {
           .filter((color): color is string => typeof color === 'string');
       },
       loadModel: (type, signal) => boats.loadModel(type, signal),
+      // Sailboats under way trim to the same wind as the one the viewer sails.
+      wind: sailingWind,
       prepare: (object) => viewer.renderer.prepareObject(object),
       seaLevel: loaded.descriptor.surface?.seaLevel ?? 0,
       ...(waterMesh.waterFeatureStyle !== undefined
@@ -2190,16 +2207,22 @@ async function main(): Promise<void> {
     'W/S thrust / reverse · A/D helm · Space opposing thrust · hold Shift to anchor slowly · R dockside exit · V view';
   const standAt = (feet: readonly [number, number, number]): void => {
     leavePortals();
-    walker.feet.fromArray(feet);
-    walker.velocity.set(0, 0, 0);
-    walker.ready = true;
-    walker.grounded = true;
-    walker.swimming = false;
-    walker.waitingForTerrain = false;
-    camera.pos = [feet[0], feet[1] + WALK_EYE_HEIGHT, feet[2]];
+    // Over a boat's side the driver lands in the water, afloat.
+    const water = walker.sampleWaterHeight?.(feet[0], feet[2]);
+    const afloat = water != null && feet[1] <= water + 0.05;
+    if (afloat) walker.float(feet[0], feet[2], water);
+    else {
+      walker.feet.fromArray(feet);
+      walker.velocity.set(0, 0, 0);
+      walker.ready = true;
+      walker.grounded = true;
+      walker.swimming = false;
+      walker.waitingForTerrain = false;
+    }
+    camera.pos = [walker.feet.x, walker.feet.y + WALK_EYE_HEIGHT, walker.feet.z];
     camera.pitch = 0;
     input.map.reset();
-    help.textContent = walkHelp;
+    help.textContent = afloat ? swimHelp : walkHelp;
   };
   /**
    * Leave the mounted vehicle by the kernel's rules, or bail out of an aircraft that cannot be
@@ -3047,7 +3070,14 @@ async function main(): Promise<void> {
       graphics.record('ambient-render', performance.now() - ambientStarted);
     }
     wildlife?.update(params.has('freeze') ? 0 : dt, camera.pos);
-    harbors?.update(params.has('freeze') ? 0 : dt, camera.pos);
+    // Boats under way heave to for the walker in the water, who can then board them.
+    harbors?.update(
+      params.has('freeze') ? 0 : dt,
+      camera.pos,
+      navigation === 'walk' && walker.ready && walker.swimming && !vehicles.mountedId
+        ? [{ x: walker.feet.x, z: walker.feet.z }]
+        : [],
+    );
     bindPortals();
     if (startStop !== undefined && navigation === 'walk' && worldgen !== undefined) {
       const [placement, portal, stop] = startStop;

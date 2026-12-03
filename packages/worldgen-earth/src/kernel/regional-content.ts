@@ -32,6 +32,11 @@ export interface RegionalProfile {
   priority: number;
   match: RegionalMatch;
   scatter?: string;
+  /**
+   * A scatter whose rules apply on top of the habitat's own (`scatter`): what washes up and grows
+   * on beaches, the same along most of the world's coasts, kept once instead of in every habitat.
+   */
+  shore?: string;
   buildings?: StyleRule[];
   wildlife?: string;
   agriculture?: AgricultureProfile;
@@ -80,6 +85,8 @@ export interface RegionalContext {
 export interface RegionalSelection {
   scatter?: ScatterDoc;
   ecologyProfile?: string;
+  shore?: ScatterDoc;
+  shoreProfile?: string;
   buildings?: StyleRule[];
   architectureProfile?: string;
   wildlife?: RegionalWildlifePopulation;
@@ -245,6 +252,8 @@ export function createRegionalLibrary(
     }
     if (profile.scatter !== undefined && !scatters.has(profile.scatter))
       throw new Error(`Missing regional scatter: ${profile.scatter}`);
+    if (profile.shore !== undefined && !scatters.has(profile.shore))
+      throw new Error(`Missing regional shore scatter: ${profile.shore}`);
     if (profile.wildlife !== undefined && !populations.has(profile.wildlife))
       throw new Error(`Missing regional wildlife population: ${profile.wildlife}`);
     if (stylePack !== undefined) {
@@ -260,6 +269,7 @@ export function createRegionalLibrary(
         continue;
       if (
         (profile.scatter !== undefined && other.scatter !== undefined) ||
+        (profile.shore !== undefined && other.shore !== undefined) ||
         (profile.buildings !== undefined && other.buildings !== undefined) ||
         (profile.wildlife !== undefined && other.wildlife !== undefined) ||
         (profile.agriculture !== undefined && other.agriculture !== undefined)
@@ -283,6 +293,10 @@ export function createRegionalLibrary(
         if (selection.scatter === undefined && profile.scatter !== undefined) {
           selection.scatter = scatters.get(profile.scatter) as ScatterDoc;
           selection.ecologyProfile = profile.id;
+        }
+        if (selection.shore === undefined && profile.shore !== undefined) {
+          selection.shore = scatters.get(profile.shore) as ScatterDoc;
+          selection.shoreProfile = profile.id;
         }
         if (selection.buildings === undefined && profile.buildings !== undefined) {
           selection.buildings = profile.buildings;

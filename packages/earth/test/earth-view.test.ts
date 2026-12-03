@@ -36,6 +36,8 @@ const viewerState = vi.hoisted(() => ({
   cameraPosition: undefined as [number, number, number] | undefined,
   /** The latest viewer's vertical field of view, degrees. */
   fov: 60,
+  /** The latest lens shift the view set, CSS pixels right and down. */
+  lensShift: [0, 0] as [number, number],
 }));
 
 vi.mock('@bendyline/molen-client', async (importOriginal) => {
@@ -66,6 +68,9 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
           viewerState.fov = fov;
         },
         setPixelRatio: () => {},
+        setLensShift: (x: number, y: number) => {
+          viewerState.lensShift = [x, y];
+        },
         setSize: (width: number, height: number) => {
           size = [width, height];
           camera.aspect = width / height;
@@ -324,6 +329,28 @@ describe('mountEarthView', () => {
     view.dispose();
   });
 
+  it('says when the picture around the viewer is finished', async () => {
+    const { view } = await mount();
+    // Mounted, nothing drawn yet.
+    expect(view.readiness()).toMatchObject({ ready: false, complete: 0 });
+    await pump(20);
+    await settle(view);
+    await pump(5);
+    const settled = view.readiness({ radius: 5_000 });
+    expect(settled.viewer).toBe(true);
+    expect(settled.tiles).toBeGreaterThan(0);
+    expect(settled.complete).toBe(settled.tiles);
+    expect(settled).toMatchObject({ ready: true, structures: 0, models: 0 });
+    // A walk asked for waits for its ground: the viewer is not in place until the walker stands.
+    expect(view.setMode('walk')).toBe(true);
+    expect(view.readiness().viewer).toBe(view.walker.ready);
+    await pump(30);
+    expect(view.walker.ready).toBe(true);
+    expect(view.readiness().viewer).toBe(true);
+    view.dispose();
+    expect(view.readiness()).toMatchObject({ ready: false, viewer: false });
+  });
+
   it('lets go of its streamed terrain on dispose, even while the host keeps the handle', async () => {
     // A host often keeps a disposed handle (a stale closure, a dev tool): its tiles must not stay.
     const { view } = await mount();
@@ -544,6 +571,30 @@ describe('mountEarthView', () => {
     // The widest performance tier draws 110 km of terrain.
     expect(view.getCamera().range).toBeLessThanOrEqual(earthOrbitMaxRange(110_000));
     expect(view.getCamera().range).toBeGreaterThan(2_000);
+    view.dispose();
+  });
+
+  it('centres the view on what the host leaves uncovered with a lens shift', async () => {
+    const { view } = await mount();
+    await pump(2);
+    expect(viewerState.lensShift).toEqual([0, 0]);
+    // An 800 × 600 canvas with a 200 px sheet along the bottom and a 40 px bar along the top:
+    // the centre of the rest is 80 px above the canvas's.
+    view.setViewInsets({ top: 40, bottom: 200 });
+    expect(view.viewInsets).toEqual({ top: 40, right: 0, bottom: 200, left: 0 });
+    await pump(4);
+    // Easing in (250 ms by default), not there yet.
+    expect(viewerState.lensShift[1]).toBeLessThan(0);
+    expect(viewerState.lensShift[1]).toBeGreaterThan(-80);
+    await pump(20);
+    expect(viewerState.lensShift).toEqual([0, -80]);
+    // A panel along the left, at once.
+    view.setViewInsets({ left: 300 }, { transitionMs: 0 });
+    await pump(1);
+    expect(viewerState.lensShift).toEqual([150, 0]);
+    view.setViewInsets(undefined, { transitionMs: 0 });
+    await pump(1);
+    expect(viewerState.lensShift).toEqual([0, 0]);
     view.dispose();
   });
 

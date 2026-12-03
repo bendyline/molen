@@ -38,6 +38,7 @@ export interface GroundFlyby {
 export function createGroundFlyby(options: {
   root: THREE.Object3D;
   world: World;
+  /** What the camera may stand over: the terrain, or water's surface where that lies above it. */
   groundHeight: (x: number, z: number) => number | undefined;
   /**
    * Surfaces around the walker (`collisionObstruction` of the walk collision, kept around them

@@ -130,6 +130,17 @@ export class WalkController {
   }
 
   /**
+   * Put the body afloat in water whose surface is at `surface`, swimming: as off a boat's side.
+   * Nothing is searched; the host knows there is water at X/Z.
+   */
+  float(x: number, z: number, surface: number): void {
+    this.stand(x, surface - SWIM_DEPTH - 0.02, z);
+    this.grounded = false;
+    this.swimming = true;
+    this.waterSurface = surface;
+  }
+
+  /**
    * Find supported open ground. A separate `groundCollision` can exclude vehicles from the
    * landing ray while `collision` still rejects body overlaps, placing people beside cars.
    * Deep water supports placement even when no solid lake bed is rendered. A walker asked onto dry

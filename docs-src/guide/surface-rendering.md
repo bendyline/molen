@@ -733,6 +733,15 @@ motorway at grade was a box across the motorway. The inference, in
   grading) or, without one, on the ground. Between them it keeps its clear height and the cover
   under the ground, climbing and falling no faster than its grade: under a hill that is the
   straight grade between its portals, as before; under level ground it goes down and back up.
+- **Bridges into portals.** Tunnels take no part in grade separation, so a bridge that ends at a
+  portal had nothing joined to its end there: it was a free end, held 6 m over the ground, and the
+  deck stood as a wall over the tunnel's mouth (CA 1's Tom Lantos Tunnels, southbound off the
+  Devil's Slide bridges). The grading is told where tunnels open (`GradeSeparationOptions.portals`,
+  by default the ends of the tunnels among its ways; a `RoadSeparationRequest` carries them as
+  `portals`), and a deck that ends at one lands on the ground at the portal plus its pavement,
+  where the bore's floor begins. Graded over a reference ground, such a deck is not moved onto
+  the ground a tile draws near that landing (its samples' `anchor` is 0), since the bore's floor
+  is not moved either.
 - **Open stretches.** Where a bore still cannot get under (an approach cut short by a junction
   at its mouth, a hillside that closes over it only some way in, no grading at all), it is an
   open cutting: retaining walls to the ground and a 0.9 m parapet, no roof, the ground opened

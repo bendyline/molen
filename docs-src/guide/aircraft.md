@@ -278,7 +278,9 @@ ownership of a loaded GLB and animates the nodes named by `spec.visual` from air
 `aircraftCameraPose(transform, spec, options)` returns the cockpit or chase pose from the same
 `VehicleCameraOptions` that `@bendyline/molen-client/vehicles` exports; `FlybyCamera` in
 `@bendyline/molen-client/navigation` gives the third, a camera beside the path ahead (`AIRCRAFT_FLYBY`
-for aircraft, `VEHICLE_FLYBY` and `WALKER_FLYBY` on the ground). The chase view aims at
+for aircraft, `VEHICLE_FLYBY` and `WALKER_FLYBY` on the ground). Give its ground-height function
+the surface of any water lying above the terrain, not the bed beneath it, or a boat's flyby camera
+waits under the waves. The chase view aims at
 the center of mass, the point the airframe turns about in flight, so a roll or a loop turns the
 aircraft about the middle of the frame. The gear and flaps follow
 `aircraftState.gearPosition` and `flapPosition` as they travel, and the gear legs ride on their

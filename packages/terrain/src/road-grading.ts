@@ -32,11 +32,16 @@ import { isTerrainMonorail } from './rail-features';
 import {
   beginRoadEarthworks,
   clipRoadLine,
+  isRoadEarthworkGraded,
+  ROAD_CARRIAGEWAY_REACH,
   ROAD_PROFILE_WINDOW,
   type RoadEarthworkLine,
+  roadCarriagewayKey,
+  roadCarriageways,
   roadEarthworkLineReaches,
   roadEarthworkLines,
   roadEarthworkWater,
+  roadGradedHalfWidth,
   roadProfileHeight,
   roadReferenceGround,
 } from './road-earthworks';
@@ -381,8 +386,14 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         origin[1] + tileSize + PORTAL_REACH,
       ]);
       if (seeds.length === 0) return [];
-      // The ground along each approach's profile and over each bore's first stretch.
-      const margin = PORTAL_REACH + TERRAIN_TUNNEL_INWARD_REACH + ROAD_PROFILE_WINDOW + 10;
+      // The ground along each approach's profile and over each bore's first stretch, and along
+      // the other carriageway's where the approach is one of a divided road's.
+      const margin =
+        PORTAL_REACH +
+        TERRAIN_TUNNEL_INWARD_REACH +
+        ROAD_PROFILE_WINDOW +
+        ROAD_CARRIAGEWAY_REACH +
+        10;
       const ground = await reference(
         pyramid,
         source,
@@ -395,7 +406,27 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         referenceLevel(pyramid, address.level),
       );
       if (!ground) return undefined;
-      return seeds.map((seed) => terrainTunnelCutting(seed, ground));
+      // An approach that is a carriageway of a divided road, or runs into one, is graded with
+      // it (see `roadCarriageways`): its bore begins at that height, not at its own profile's.
+      const divided = roadCarriageways(
+        around.flatMap(({ dx, dz, roads: tile }) => {
+          tile.lines ??= roadEarthworkLines(
+            tile.transportation,
+            [origin[0] + dx * tileSize, origin[1] + dz * tileSize],
+            tileSize,
+          );
+          return tile.lines.filter((line) => line.carriageway !== undefined);
+        }),
+      );
+      return seeds.map((seed) => {
+        if (!divided || !isRoadEarthworkGraded(seed.approach))
+          return terrainTunnelCutting(seed, ground);
+        const road = roadCarriagewayKey(seed.approach);
+        const halfWidth = roadGradedHalfWidth(seed.approach);
+        return terrainTunnelCutting(seed, ground, (x, z, dx, dz) =>
+          divided.profile(ground, road, halfWidth, x, z, dx, dz),
+        );
+      });
     })().catch(() => undefined);
     void work.then((value) => {
       if (value === undefined && cuttings.get(key) === work) cuttings.delete(key);
@@ -469,6 +500,8 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     const sent: number[] = [];
     let bridges = false;
     own.transportation.forEach((feature, f) => {
+      // A tunnel takes no part, but a deck that ends at its portal lands there.
+      if (feature.tunnel) for (const line of feature.lines) packer.addPortals(line);
       if (feature.tunnel || (guideways && isTerrainMonorail(feature))) return;
       feature.lines.forEach((line, l) => {
         for (const [u, v] of line) buffer = Math.max(buffer, -u, u - 1, -v, v - 1);
@@ -487,7 +520,10 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     for (const { dx, dz, roads: neighbor } of around) {
       if (dx === 0 && dz === 0) continue;
       for (const feature of neighbor.transportation) {
-        if (feature.tunnel) continue;
+        if (feature.tunnel) {
+          for (const line of feature.lines) packer.addPortals(line, dx, dz);
+          continue;
+        }
         for (const line of feature.lines)
           for (const piece of clipRoadLine(line, square))
             for (const near of clipRoadLine(
@@ -1045,8 +1081,9 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       if (signal.aborted) return heightfield;
       if (cut.length > 0) lines = withCuttings(lines, cut, spacing);
       if (lines.length === 0) return heightfield;
-      // As far as a bench and its blend reach past the tile, and a profile's window past that.
-      const reach = 16 + spacing * 2.7 + ROAD_PROFILE_WINDOW + 12;
+      // As far as a bench and its blend reach past the tile, a profile's window past that, and
+      // the other carriageway of a divided road past that.
+      const reach = 16 + spacing * 2.7 + ROAD_PROFILE_WINDOW + ROAD_CARRIAGEWAY_REACH + 12;
       const lakes = (
         around.find((tile) => tile.dx === 0 && tile.dz === 0)?.roads.water ?? []
       ).flatMap((feature) => feature.polygons ?? []);
@@ -1085,10 +1122,19 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       );
       if (signal.aborted || !ground) return heightfield;
       const water = roadEarthworkWater(lakes, origin, tileSize);
+      // The divided roads near enough to move a profile the tile reads.
+      const carriageways = roadCarriageways(
+        lines.filter(
+          (line) =>
+            line.carriageway !== undefined &&
+            roadEarthworkLineReaches(line, origin, [tileSize, tileSize], spacing),
+        ),
+      );
       const pass = beginRoadEarthworks(heightfield, ground, {
         surfaceResolution: side,
         maxSpacing,
         ...(water ? { water } : {}),
+        ...(carriageways ? { carriageways } : {}),
       });
       if (!pass) return heightfield;
       // A town tile is thousands of stations: a few milliseconds of work, taken a slice at a

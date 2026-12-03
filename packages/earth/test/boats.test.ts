@@ -6,8 +6,9 @@ import { Transform } from '@bendyline/molen-kernel/world';
 import type { BoatData } from '@bendyline/molen-schema';
 import { tagTerrainObject } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { EarthBerthState, EarthMooredBoat } from '../src/client/harbors';
+import { EarthMovingMap } from '../src/client/moving-map';
 import { EarthVehicles } from '../src/client/vehicles';
 import { EarthWater } from '../src/client/water';
 
@@ -198,8 +199,156 @@ describe('Earth boats', () => {
       const id = h.spawn(kind, [0, 0, 0], 0, { retain: true }) as string;
       expect(h.board(id)).toBe(true);
       expect(h.exit()).toBeUndefined();
-      expect(h.message).toBe('Come alongside a dock or the shore to step off');
+      expect(h.message).toBe('Come alongside a dock or the shore to step off — again to swim');
       expect(h.mountedId).toBe(id);
+    } finally {
+      h.dispose();
+    }
+  });
+  it('goes over the side into the water when asked again, at rest, and boards again from it', () => {
+    const h = new EarthVehicles({
+      root: new THREE.Group(),
+      types,
+      sampleHeight: () => -10,
+      loadModel: async () => new THREE.Group(),
+      water: { waves: [] },
+      waterAt: () => ({ height: 0, depth: 10 }),
+    });
+    try {
+      const id = h.spawn(kind, [0, 0, 0], 0, { retain: true }) as string;
+      expect(h.board(id)).toBe(true);
+      // Under way, nobody goes over the side.
+      for (let i = 0; i < 90; i++) h.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+      expect(h.exit()).toBeUndefined();
+      expect(h.exit()).toBeUndefined();
+      expect(h.message).toBe('Brake to a stop before exiting');
+      for (let i = 0; i < 1200 && (Math.abs(h.speed) > 0.05 || i < 120); i++)
+        h.update(1 / 60, { throttle: 0, steering: 0, brake: true });
+      // At rest with open water around: the first press says how, the second goes in beside the
+      // helm (to port, +x), at the surface, and leaves the boat where it lies.
+      expect(h.exit()).toBeUndefined();
+      expect(h.mountedId).toBe(id);
+      const boat = h.pose(id)?.position as [number, number, number];
+      const afloat = h.exit() as [number, number, number];
+      expect(afloat).toBeDefined();
+      expect(h.mountedId).toBeUndefined();
+      expect(h.world.get('world-player', Mounted)).toBeUndefined();
+      expect(afloat[1]).toBe(0);
+      expect(afloat[0] - boat[0]).toBeCloseTo(2.585 / 2 + 0.7, 1);
+      expect(h.isOwned(id)).toBe(true);
+      // A swimmer there boards it again.
+      expect(h.nearest([afloat[0], afloat[1] + 0.45, afloat[2]])).toBe(id);
+      expect(h.enter([afloat[0], afloat[1] + 0.45, afloat[2]])).toBe(true);
+      expect(h.mountedId).toBe(id);
+    } finally {
+      h.dispose();
+    }
+  });
+  it('goes over the side across the hull from the helm where piling stands beside it', () => {
+    const root = new THREE.Group();
+    const piling = new THREE.Mesh(new THREE.BoxGeometry(0.5, 6, 14), new THREE.MeshBasicMaterial());
+    piling.position.set(2.05, 0, 0);
+    root.add(piling);
+    root.updateMatrixWorld(true);
+    const h = new EarthVehicles({
+      root,
+      types,
+      sampleHeight: () => -10,
+      loadModel: async () => new THREE.Group(),
+      water: { waves: [] },
+      waterAt: () => ({ height: 0, depth: 10 }),
+    });
+    try {
+      const id = h.spawn(kind, [0, 0, 0], 0, { retain: true }) as string;
+      expect(h.board(id)).toBe(true);
+      expect(h.exit()).toBeUndefined();
+      const across = h.exit() as [number, number, number];
+      expect(across).toBeDefined();
+      expect(across[0]).toBeCloseTo(-(2.585 / 2 + 0.7), 2);
+    } finally {
+      h.dispose();
+      piling.geometry.dispose();
+      (piling.material as THREE.Material).dispose();
+    }
+  });
+  it('trims a rigged sailboat to the wind: boom and jib to leeward, bellied, luffing head to wind', async () => {
+    // A model's rig as the fleet generator lays it out: `sail-main` (boom and mainsail) pivots at
+    // the gooseneck, `sail-jib` at its tack; each sail's camber along +x.
+    const cloth = new THREE.MeshStandardMaterial({ name: 'sail-cloth' });
+    const sheet = (head: [number, number, number], clew: [number, number, number]) => {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute([0, 0.1, 0, ...head, ...clew, 0.2, 0.1, clew[2] / 2], 3),
+      );
+      geometry.setIndex([0, 1, 2, 0, 2, 3]);
+      return new THREE.Mesh(geometry, cloth);
+    };
+    const main = new THREE.Group();
+    main.name = 'sail-main';
+    main.position.set(0, 2.75, 0.7);
+    const boom = new THREE.Mesh(
+      new THREE.BoxGeometry(0.1, 0.1, 4),
+      new THREE.MeshStandardMaterial({ name: 'brushed-metal' }),
+    );
+    boom.position.z = -2;
+    main.add(boom, sheet([0, 9.5, -0.08], [0, 0.1, -3.9]));
+    const jib = new THREE.Group();
+    jib.name = 'sail-jib';
+    jib.position.set(0, 1.95, 4.85);
+    jib.add(sheet([0, 8.5, -3.8], [0, 0.6, -3.85]));
+    const body = new THREE.Group();
+    body.name = 'body';
+    body.add(main, jib);
+    let wind: [number, number, number] = [-7, 0, 0];
+    const h = new EarthVehicles({
+      root: new THREE.Group(),
+      sampleHeight: () => -10,
+      types,
+      loadModel: async () => new THREE.Group().add(body),
+      water: { waves: [], current: [0, 0] },
+      waterAt: () => ({ height: 0, depth: 10 }),
+      wind: () => wind,
+    });
+    const boomEnd = () => boom.localToWorld(new THREE.Vector3(0, 0, -2));
+    try {
+      // Heading south (+Z, yaw 0) with the wind blowing west, from the east: over the port side
+      // (a model's +x faces east here), so the sails stand to starboard (-x).
+      const id = h.spawn('molen.entities.watercraft.sailboat', [0, 0, 0], 0, {
+        retain: true,
+      }) as string;
+      for (let i = 0; i < 4; i++) await Promise.resolve();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      h.render();
+      // Furled at rest: the boom on the centerline.
+      expect(h.sailStatus(id)?.state).toBe('furled');
+      expect(boomEnd().x).toBeCloseTo(0, 3);
+      expect(h.board(id)).toBe(true);
+      for (let i = 0; i < 600 && h.speed < 3; i++)
+        h.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+      for (let i = 0; i < 180; i++) h.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+      const reaching = h.sailStatus(id);
+      expect(['drawing', 'full']).toContain(reaching?.state);
+      expect(reaching?.windFrom).toBeCloseTo(Math.PI / 2, 5);
+      expect(reaching?.windSpeed).toBeCloseTo(7, 5);
+      // Apparent wind over the port side, drawn forward by the boat's own way.
+      expect(reaching?.apparentWindAngle).toBeGreaterThan(0.6);
+      expect(reaching?.apparentWindAngle).toBeLessThan(Math.PI / 2);
+      const t = h.pose(id) as { position: [number, number, number] };
+      expect(boomEnd().x - t.position[0]).toBeLessThan(-0.8);
+      const camber = (sail: THREE.Object3D) => (sail.children[1] ?? sail.children[0])?.scale.x ?? 0;
+      expect(camber(main)).toBeLessThan(-0.5);
+      expect(jib.children[0]?.scale.x).toBeLessThan(-0.5);
+      // The wind veers round to the starboard side: the boom gybes across to port.
+      wind = [7, 0, 0];
+      for (let i = 0; i < 240; i++) h.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+      expect(boomEnd().x - (h.pose(id)?.position[0] ?? 0)).toBeGreaterThan(0.8);
+      expect(camber(main)).toBeGreaterThan(0.5);
+      // Head to wind: the sails luff on the centerline.
+      wind = [0, 0, -7];
+      for (let i = 0; i < 240; i++) h.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+      expect(h.sailStatus(id)?.state).toBe('luffing');
+      expect(Math.abs(boomEnd().x - (h.pose(id)?.position[0] ?? 0))).toBeLessThan(0.6);
     } finally {
       h.dispose();
     }
@@ -239,6 +388,71 @@ describe('Earth boats', () => {
       expect(sail.visible).toBe(false);
     } finally {
       h.dispose();
+    }
+  });
+  it('shows a chart with the speed over ground on the helm plotter while the boat is boarded', async () => {
+    // A 2D canvas that takes any drawing: what was printed is kept.
+    const printed: string[] = [];
+    class Canvas {
+      constructor(
+        public width: number,
+        public height: number,
+      ) {}
+      getContext(): unknown {
+        return new Proxy(
+          { canvas: this, measureText: (text: string) => ({ width: text.length * 10 }) },
+          {
+            get: (target, key) =>
+              key in target
+                ? target[key as keyof typeof target]
+                : (...args: unknown[]) => {
+                    if (key === 'fillText') printed.push(String(args[0]));
+                  },
+            set: () => true,
+          },
+        );
+      }
+    }
+    vi.stubGlobal('OffscreenCanvas', Canvas);
+    // The sailboat's pedestal plotter, 20 x 10.5 cm, 0.6 m ahead of its helm eye.
+    const plotter = new THREE.Mesh(
+      new THREE.BoxGeometry(0.2, 0.105, 0.004).translate(0.627, 1.495, -2.874),
+      new THREE.MeshStandardMaterial({ name: 'instrument-display' }),
+    );
+    const helm = new THREE.Group().add(plotter);
+    const h = new EarthVehicles({
+      root: new THREE.Group(),
+      sampleHeight: () => -10,
+      types,
+      loadModel: async () => new THREE.Group().add(helm),
+      water: { waves: [], current: [0, 0] },
+      waterAt: () => ({ height: 0, depth: 10 }),
+      map: new EarthMovingMap(),
+    });
+    try {
+      const id = h.spawn('molen.entities.watercraft.sailboat', [0, 0, 0], 0, {
+        retain: true,
+      }) as string;
+      for (let i = 0; i < 4; i++) await Promise.resolve();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      h.render();
+      expect(helm.getObjectByName('vehicle-screen')).toBeUndefined();
+      expect(h.board(id)).toBe(true);
+      for (let i = 0; i < 300; i++) h.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+      // Fitted on boarding, painted from the helm only.
+      h.render();
+      expect(helm.getObjectByName('vehicle-screen')).toBeDefined();
+      expect(printed).toEqual([]);
+      h.view = 'cockpit';
+      h.render();
+      expect(printed).toContain('SOG');
+      expect(printed.some((text) => /^COG \d{3}°$/.test(text))).toBe(true);
+      h.release();
+      h.render();
+      expect(helm.getObjectByName('vehicle-screen')).toBeUndefined();
+    } finally {
+      h.dispose();
+      vi.unstubAllGlobals();
     }
   });
   it('samples rendered lake height in absolute coordinates through a floating origin and eviction', () => {

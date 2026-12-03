@@ -132,6 +132,10 @@ Composable ecological and architectural channels with explicit dependency versio
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
           },
+          "shore": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+          },
           "buildings": {
             "type": "array",
             "items": {

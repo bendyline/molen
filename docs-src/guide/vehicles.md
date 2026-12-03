@@ -861,9 +861,13 @@ is used in portals), so a primary flight display is never covered and a G1000 MF
 pane beside its live engine strip. Parts that only follow heading, or are shown only while their
 system is available (a binding on a source ending `.available`), do not count. A black sheet counts as a screen only in a glass cockpit (one with a node named for a
 display, such as `PFD` or `DDI`, or an airframe's own display material), so a cockpit of round
-gauges has none.
+gauges has none. `findHelmChartDisplay(model, { eye: boatSpec.driverEye })` finds a boat's chart
+plotter: the helm's screens facing its eye within 1.4 m, at least 15 by 8 cm (a sailboat's engine
+heads and a VHF strip are smaller). They may lie off the centre line and in a sloped desk. Where
+a ship's console stands several of one size (radar, chart and engine pages), the one whose
+printed picture spans most of it is the chart.
 
-Both return the face's middle, normal, up direction and size in the model's frame, the node its
+All three return the face's middle, normal, up direction and size in the model's frame, the node its
 mesh hangs from, and how far the printed symbology stands in front of the glass (`relief`).
 `createVehicleScreen(model, display)` lays a slab that deep on the face, beside the screen's own
 mesh so it moves and hides with the cabin: paint its `context` (a canvas of the face's aspect, 512
@@ -877,9 +881,48 @@ roads and water around it, turned so the way it is going is up, the street it is
 bottom and north in a corner, zooming out with speed (about 260 m across standing, up to 1.1 km).
 A flown aircraft's display shows the same without the street, at 800 m across on the ground and
 half a minute of flight across at speed, up to 25 km; side streets drop out past 4.5 km across.
-They paint from the seat (the cockpit view) only, at most 30 times a second. `EarthMapScreen`
-keeps one map on whichever model a host of its own is in. `mountEarthView` does all this unless
+A boarded boat's plotter is drawn as a chart (buff land, blue water, the boat with its course over
+the ground drawn ahead), 700 m across lying still and wider under way, up to 6 km. A column on its
+right reads the boat's speed over the ground on a dial in knots, numbered as the console's
+speedometer is for that boat, with the speed in digits and the course over the ground (COG) in
+degrees under it. They paint from the seat (the cockpit or helm view) only, at most 30 times a
+second. `EarthMapScreen` keeps one map on whichever model a host of its own is in; its `update`
+takes the view options for each model it fits (`{ zoom: 'sea', street: false, chart: { maxSpeed } }`
+for a boat). `mountEarthView` does all this unless
 `movingMap: false`; World Explorer takes `?gps=0`.
+
+### The instrument cluster
+
+A dashboard's dials have tick bars but no numerals. One of them, the speedometer, has a live
+`speed-needle` that the interior's `speed` binding turns; the dial beside it (a tachometer on
+most cars) never moves. `findVehicleCluster(model, { eye: spec.driverEye })` finds a car's
+cluster from its loaded model:
+
+- **Round dials** are found as discs about the needle. In a row of dials of one size, the
+  speedometer goes to the leftmost and the tachometer to the rightmost. Beside a larger
+  speedometer (a CTS, an Element, a BRZ), the largest smaller dial, at least 0.6 of its size,
+  becomes the tachometer. A dial on its own is a speedometer only.
+- **A digital cluster** is the display its needle sweeps or, with no needle, the largest
+  display straight ahead of the driver. It gets the two dials side by side.
+
+A car with only a centre screen (a Model 3) has no cluster.
+
+`createVehicleClusterGauges(model, cluster, { maxSpeed, unit, powertrain })` lays the gauges on
+and hides the model's own needle. Each dial gets a slab as deep as the printed marks stand, so
+it covers them. Its painted face has numerals, minor ticks, the units and a red zone, with a
+needle and a readout window in front. A digital display is painted at most 30 times a second.
+`update({ speed, rpm, gear, load }, paint)` turns the needles: the speedometer's window shows the
+speed in digits and the tachometer's the gear (R, N, a number, or D for a single or continuous
+ratio). `dispose()` takes the gauges off and shows the needle again.
+
+The speedometer is numbered as the console kit's is (`speedometerDial`, after
+`speedometerScale`). The tachometer counts thousands of rev/min to a thousand past the redline,
+red from the redline on (`tachometerDial`). An electric car gets a power meter in kW instead. A
+car without a powertrain shows the speedometer only. `paintDialFace`, `paintDialNeedle` and
+`paintDialReadout` draw these dials on any 2D canvas. In the engine's fleet, 59 cars have round
+dials (53 of them with a tachometer) and 61 have digital clusters. `EarthVehicles` fits the
+gauges to the car it drives, reading speed in its `speedUnit` option (`'km/h'` by default), which
+`mountEarthView` passes from its own.
 
 Surface objects expose `userData.vehicles: VehiclePlacement[]`; each record has an `id`, external
 type `kind`, `color`, resolved `spec`, absolute metric `position`, and `yaw`, with optional

@@ -123,8 +123,9 @@ export class FlybyCamera {
   }
   /**
    * This frame's pose. `transform` is the subject's base (wheels, keel, feet) and heading, local
-   * +Z forward; `spec` its size, `span` across. With `sight`, the camera keeps clear of what
-   * stands beside the path.
+   * +Z forward; `spec` its size, `span` across. `groundHeight` is what the camera may stand over:
+   * the surface of any water lying above the terrain, not the bed beneath it, or a boat's camera
+   * waits under the waves. With `sight`, the camera keeps clear of what stands beside the path.
    */
   pose(
     transform: Pose,

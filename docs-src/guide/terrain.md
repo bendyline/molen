@@ -546,15 +546,27 @@ the tile while it lives, else decodes it again from its packet, so the decoded p
 stay on the heap meanwhile.
 
 Mapped lake polygons also clear coarse elevation and landcover beneath their water surface,
-preserving polygon holes as islands. Small bank faces close the difference between the rendered
-ground triangles and the water level over the tile's own ground: clipped tile edges, and the
-buffer that decoded and overzoomed areas carry past them, do not become artificial banks. These
+preserving polygon holes as islands. Water meets its shore whichever is higher. Where the ground
+at the shore is higher than the water, a bank closes the difference between the rendered ground
+triangles and the water level; on a beach (sand or beach land cover on the dry side) the bank is
+a sloped face of sand that runs into the water rather than a wall. Where the ground is lower (the
+sea is drawn 1.5 m above its datum, so a beach a metre above it is lower), the surface is laid on
+a grid near the shore and drops to meet the ground, up to 6 m, with a short bank closing the rest.
+The surface stays level everywhere else and never follows the terrain beneath it. Clipped tile
+edges, and the buffer that decoded and overzoomed areas carry past them, are not shores. These
 openings follow hydrology tile residency, independently of landmark loading, and restore the
 original ground on hide/unload. Roads and bridge surfaces retain their geometry. Source height
 samples remain available for anchoring and physics. Ground clipping keeps shared grid vertices
 indexed instead of duplicating every triangle's attributes.
 `shorelineGroundOffset` defaults to the landcover lift of 0.18m, including when hydrology and
 classification render in separate layers; set it to `0` for a bare elevation surface.
+
+Every water vertex carries a `waterShore` attribute: its distance from the waterline, how exposed
+that shore is (a sea beach most, a lake's quay least) and which way the shore lies. The water
+materials draw lighter shallows near the shore, foam at the water's edge that swells as each wave
+arrives, and on exposed shores lines of breaking surf that roll in parallel to the shore, all
+within 40 m of it. Geometry without the attribute reads as open water. Beaches also get a band of
+wet sand above the waterline.
 
 For the standard path, `createTerrainPackageSemanticLayers` opens every optional sidecar and returns
 classification, hydrology, and human-feature layers ready for

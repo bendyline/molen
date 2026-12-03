@@ -573,15 +573,21 @@ the land cover would draw on the ground beneath the water surface, get a deck: 0
 water for a floating dock, 1.8 m for a pier wider than 10 m.
 
 The same tiles give each tile a clearance field (meters of open water around each cell). Boats
-under way (speedboats planing, sailboats heeled under sail, fishing boats and the odd tug) appear
+under way (speedboats planing, sailboats under sail, fishing boats and the odd tug) appear
 220 to 1,500 m from the camera on open water, steer by looking ahead through the field, turn
 toward the nearest open bearing when the way closes, and leave beyond 2.1 km. They leave a foam
-wake. Moored and cruising boats both block a boat the player drives.
+wake. A sailboat trims its sails to the wind and heels to leeward as they fill (see
+[boats](boats.md#in-earth-view-and-world-explorer)); hosts pass the wind as `wind`. Moored and
+cruising boats both block a boat the player drives. A boat under way gives way
+to a swimmer (`swimmers` given to `EarthHarbors.update`): within 30 m of its hull, or ahead of it
+within its stopping distance, it heaves to and holds its heading (turning away from one too close
+ahead to stop short of), and goes on once they are 15 m farther off.
 
 A moored boat can be boarded: hosts pass `moorings: () => harbors` to `EarthVehicles`, as the Earth
 view and World Explorer do, and a walker beside one presses **R** to take it out (see
-[boats](boats.md#in-earth-view-and-world-explorer)). The dock decks are solid, for walkers and
-for the boats that meet them.
+[boats](boats.md#in-earth-view-and-world-explorer)). So can a boat under way that has hove to for
+a swimmer, once it is at rest. The dock decks are solid, for walkers and for the boats that meet
+them.
 
 Every boat is an instance of the shared vehicle-proxy material: the nearest moored boats and the
 boats under way within 700 m as their content model's hull and deck (interior and lettering left

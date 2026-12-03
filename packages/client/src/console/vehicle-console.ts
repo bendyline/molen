@@ -641,6 +641,9 @@ export function createVehicleConsole(
       tapAction(action);
     },
     setSubject(next) {
+      // On foot the stick runs when pushed most of the way up; mounted, sprint is a handbrake or
+      // an anchor, and a free camera flies.
+      joystick.setRun(next?.kind === 'walk');
       const nextKey = subjectKey(next);
       const gaugesBefore = showsGauges(subject);
       if (nextKey !== key || speedUnitOf(next) !== speedUnitOf(subject)) {

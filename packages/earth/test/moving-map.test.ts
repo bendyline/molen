@@ -412,6 +412,76 @@ describe('EarthMovingMap air zoom', () => {
   });
 });
 
+describe('EarthMovingMap chart plotter', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    FakeCanvas.made = [];
+  });
+
+  /** A sailboat's plotter (20 x 10.5 cm, 512 x 269) drawn once around `pose`. */
+  function plot(pose: { speed: number; ground?: [number, number] }): {
+    texts: unknown[];
+    calls: Call[];
+  } {
+    vi.stubGlobal('OffscreenCanvas', FakeCanvas);
+    const map = new EarthMovingMap();
+    map.observer.added(new THREE.Group(), crossroads(), context([0, 0], 1000));
+    const view = map.view(512, 269, { zoom: 'sea', street: false, chart: { maxSpeed: 5.2 } });
+    if (view === undefined) throw new Error('no view');
+    const screen = new FakeCanvas(512, 269);
+    view.draw(
+      screen.context as unknown as CanvasRenderingContext2D,
+      { x: 500, z: 500, yaw: NORTH, ...pose },
+      0,
+    );
+    view.dispose();
+    const calls = screen.context.calls;
+    return { texts: calls.filter(([name]) => name === 'fillText').map(([, a]) => a[0]), calls };
+  }
+
+  it('reads the speed and course over the ground in a column beside the chart', () => {
+    // Heading north at 6.2 knots over the ground, set to the north-east by a current.
+    const speed = 6.2 / 1.9438444924406046;
+    const { texts, calls } = plot({
+      speed,
+      ground: [speed * Math.SQRT1_2, -speed * Math.SQRT1_2],
+    });
+    expect(texts).toContain('SOG');
+    expect(texts).toContain('6.2');
+    expect(texts).toContain('COG 045°');
+    // The dial is the console speedometer's for a 5.2 m/s boat: 0 to 12 knots in twos.
+    expect(texts).toContain('kt');
+    expect(texts).toEqual(expect.arrayContaining(['0', '2', '4', '6', '8', '10', '12']));
+    expect(texts).not.toContain('14');
+    // No street: the chart is the left 68% (348 px), the column the rest.
+    expect(texts).not.toContain('Highland Drive');
+    expect(calls).toContainEqual(['setTransform', [1, 0, 0, 1, 348, 0]]);
+    // At sea zoom the chart spans 700 m lying still, wider under way.
+    const scale = calls.find(([name]) => name === 'scale')?.[1][0] as number;
+    expect(scale).toBeCloseTo(348 / (700 + 45 * speed), 6);
+    // The course line leans right of the heading, up the screen: north-east of north.
+    const line = calls.findIndex(([name, a]) => name === 'moveTo' && a[0] === 0 && a[1] === 0);
+    const [dx, dy] = calls[line + 1]?.[1] as [number, number];
+    expect(dx).toBeGreaterThan(0);
+    expect(dy).toBeLessThan(0);
+    expect(dx / -dy).toBeCloseTo(1, 6);
+  });
+
+  it('has no course lying still', () => {
+    const { texts, calls } = plot({ speed: 0, ground: [0, 0] });
+    expect(texts).toContain('0.0');
+    expect(texts).toContain('COG ---°');
+    expect(calls.some(([name, a]) => name === 'moveTo' && a[0] === 0 && a[1] === 0)).toBe(false);
+  });
+
+  it('reads speed along the heading where it is given no ground velocity', () => {
+    // Heading north at 4 m/s: 7.8 knots, a course of 000.
+    const { texts } = plot({ speed: 4 });
+    expect(texts).toContain('7.8');
+    expect(texts).toContain('COG 000°');
+  });
+});
+
 describe('EarthMapScreen', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -470,6 +540,46 @@ describe('EarthMapScreen', () => {
     const bare = new THREE.Group();
     screen.update(bare, () => undefined, pose, true);
     expect(bare.children).toHaveLength(0);
+    screen.dispose();
+  });
+
+  it("fits a boat's chart plotter with the view options a model comes with", () => {
+    vi.stubGlobal('OffscreenCanvas', FakeCanvas);
+    let now = 0;
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+    const map = new EarthMovingMap();
+    map.observer.added(new THREE.Group(), crossroads(), context([0, 0], 1000));
+    const screen = new EarthMapScreen(map);
+    const find = (target: THREE.Object3D) => ({
+      center: [0, 1, 0.3] as [number, number, number],
+      normal: [0, 0, -1] as [number, number, number],
+      up: [0, 1, 0] as [number, number, number],
+      width: 0.2,
+      height: 0.105,
+      relief: 0.007,
+      parent: target,
+    });
+    const pose = { x: 500, z: 500, yaw: EAST, speed: 3 };
+    /** What the screen's own canvas printed. */
+    const printed = (): unknown[] =>
+      (FakeCanvas.made.find((c) => c.width === 512 && c.height === 269)?.context.calls ?? [])
+        .filter(([name]) => name === 'fillText')
+        .map(([, args]) => args[0]);
+    const boat = new THREE.Group();
+    screen.update(boat, find, pose, true, {
+      zoom: 'sea',
+      street: false,
+      chart: { maxSpeed: 5 },
+    });
+    expect(printed()).toContain('SOG');
+    expect(printed()).not.toContain('Highland Drive');
+    // A car boarded next is fitted afresh: its map, no speed column.
+    FakeCanvas.made = [];
+    now = 100;
+    screen.update(new THREE.Group(), find, pose, true);
+    expect(boat.getObjectByName('vehicle-screen')).toBeUndefined();
+    expect(printed()).not.toContain('SOG');
+    expect(printed()).toContain('Highland Drive');
     screen.dispose();
   });
 });

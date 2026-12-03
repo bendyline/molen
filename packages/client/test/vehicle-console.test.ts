@@ -498,6 +498,12 @@ describe('on foot', () => {
     expect(onFootDeck({ kind: 'free' }).map((entry) => entry.id)).toEqual(['stick', 'up', 'down']);
     expect(onFootDeck({ kind: 'walk' })[0]?.part).toBeUndefined();
   });
+  it('runs a walker pushed to the top of the stick, as Shift does; a free camera has no run', () => {
+    const tip = (kind: 'walk' | 'free') => itemTip(onFootDeck({ kind })[0] as ConsoleItem);
+    expect(tip('walk')?.hint).toMatch(/run/);
+    expect(tip('walk')?.actions).toContain('nav-sprint');
+    expect(tip('free')?.actions).not.toContain('nav-sprint');
+  });
   it('names the Use button after what it would do, and Use otherwise', () => {
     const use = (subject: ConsoleOnFootSubject) =>
       onFootDeck(subject).find((entry) => entry.id === 'use')?.button?.label;

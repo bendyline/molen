@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createVehicleScreen,
   findCockpitMapDisplay,
+  findHelmChartDisplay,
   findVehicleCenterDisplay,
 } from '../src/vehicle-screen';
 
@@ -230,6 +231,99 @@ describe('findCockpitMapDisplay', () => {
     expect(out.dot(expected)).toBeCloseTo(1, 6);
     slab.dispose();
     vi.unstubAllGlobals();
+  });
+});
+
+/** The tilt of a ship's console desk, radians back from upright. */
+const DESK_TILT = 0.45;
+
+/**
+ * A ship's helm as the marine generator draws it (`addMarineDashboard`): beside the centre line,
+ * on a desk sloped back, a radar, a chart and an engine page of one size (27 x 19 cm) in a row and
+ * a VHF strip, all of `instrument-display` merged into one mesh, each printed as such: the radar's
+ * ring round its middle, the chart's grid and route across it, the engine page's bars across its
+ * waist. The helmsman sits in front of the radar.
+ */
+function shipHelm(): THREE.Group {
+  const model = new THREE.Group();
+  const desk = new THREE.Group();
+  desk.name = 'helm';
+  desk.position.set(0, 2.6, 2.45);
+  desk.rotation.x = DESK_TILT;
+  model.add(desk);
+  const [radar, chart, engine] = [0.45, 0.8, 1.15];
+  const y = 0.18;
+  const [w, h] = [0.27, 0.19];
+  // In the desk's frame its screens face -Z, their glass 6 mm in front of the desk.
+  const screens = [radar, chart, engine].map((x) => box([w, h, 0.004], [x, y, -0.004]));
+  screens.push(box([0.12, 0.045, 0.004], [1.45, 0.21, -0.004]));
+  const glass = new THREE.Mesh(
+    mergeGeometries(screens),
+    new THREE.MeshStandardMaterial({ name: 'instrument-display' }),
+  );
+  glass.name = 'helm-instrument-display';
+  const front = -0.0075;
+  const strokes: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < 12; i++) {
+    const a = (i * Math.PI) / 6;
+    strokes.push(
+      box([0.004, 0.004, 0.001], [radar + Math.cos(a) * 0.065, y + Math.sin(a) * 0.065, front]),
+    );
+  }
+  for (const k of [-0.25, 0, 0.25])
+    strokes.push(box([w * 0.56, 0.002, 0.001], [chart + w * 0.12, y + h * k, front]));
+  strokes.push(box([0.003, h * 0.72, 0.001], [chart - w * 0.05, y, front]));
+  for (let i = 0; i < 4; i++)
+    strokes.push(
+      box([w * 0.05, h * 0.035, 0.001], [chart - w * 0.4, y + h * (i - 1.5) * 0.18, front]),
+    );
+  for (let i = 0; i < 3; i++)
+    strokes.push(
+      box([w * (0.35 + i * 0.1), 0.003, 0.001], [engine, y + (i - 1) * h * 0.22, front]),
+    );
+  const ink = new THREE.Mesh(
+    mergeGeometries(strokes),
+    new THREE.MeshStandardMaterial({ name: 'detail-lettering' }),
+  );
+  desk.add(glass, ink);
+  return model;
+}
+const HELM_EYE: [number, number, number] = [0.45, 2.9, 2];
+
+describe('findHelmChartDisplay', () => {
+  it('takes the chart of a ship console, beside the centre line on a sloped desk', () => {
+    const found = findHelmChartDisplay(shipHelm(), { eye: HELM_EYE });
+    expect(found).toBeDefined();
+    if (found === undefined) return;
+    // The chart, not the radar in front of the helmsman nor the engine page.
+    expect(found.center[0]).toBeCloseTo(0.8, 4);
+    expect(found.width).toBeCloseTo(0.27, 4);
+    expect(found.height).toBeCloseTo(0.19, 4);
+    expect(found.normal[1]).toBeCloseTo(Math.sin(DESK_TILT), 4);
+    expect(found.normal[2]).toBeCloseTo(-Math.cos(DESK_TILT), 4);
+    // Up the slope, leaning away from the helmsman.
+    expect(found.up[1]).toBeCloseTo(Math.cos(DESK_TILT), 4);
+    expect(found.up[2]).toBeCloseTo(Math.sin(DESK_TILT), 4);
+    expect(found.parent.name).toBe('helm');
+  });
+
+  it("takes a sailboat pedestal's one plotter, and nothing behind the helmsman", () => {
+    // A 20 x 10.5 cm plotter between two 7.5 cm engine heads, nothing printed on any of them.
+    const model = new THREE.Group();
+    const pedestal = new THREE.Mesh(
+      mergeGeometries([
+        box([0.2, 0.105, 0.004], [0.6, 1.5, 3]),
+        box([0.075, 0.075, 0.004], [0.43, 1.46, 3.005]),
+        box([0.075, 0.075, 0.004], [0.77, 1.46, 3.005]),
+      ]),
+      new THREE.MeshStandardMaterial({ name: 'instrument-display' }),
+    );
+    model.add(pedestal);
+    const found = findHelmChartDisplay(model, { eye: [0.6, 1.7, 2.4] });
+    expect(found?.width).toBeCloseTo(0.2, 4);
+    expect(found?.center[2]).toBeCloseTo(2.998, 4);
+    expect(findHelmChartDisplay(model, { eye: [0.6, 1.7, 3.6] })).toBeUndefined();
+    expect(findHelmChartDisplay(model, { eye: [0.6, 1.7, 0.5] })).toBeUndefined();
   });
 });
 

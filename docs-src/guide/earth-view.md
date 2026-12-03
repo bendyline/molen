@@ -159,6 +159,23 @@ handles and dials, or a car's wheel and pedals, in a see-through strip along the
 on touch devices (`touch: 'always'` everywhere), follows the mode, and is `view.console`. A page
 lays out around it with the `--molen-console-height` CSS property it sets on the container.
 
+`view.setViewInsets({ top, right, bottom, left })` tells the view which parts of the canvas the
+page's own interface covers, in CSS pixels from each edge: a toolbar along the top, the console
+or a map sheet along the bottom of a phone held upright. The view then centres on the rest, so
+the car or aircraft of a chase view, the walker and the orbit target stand in the middle of what
+can be seen instead of behind the panel. It is a lens shift (three's view offset, through
+`Renderer.setLensShift`): the picture moves without being scaled or cropped, the whole canvas
+still draws, and markers, taps and `markerScreenPosition` follow it. A change eases in over
+`transitionMs` (default 250 ms, `0` jumps), so a page can pass its panels' sizes as they open and
+close; `setViewInsets(undefined)` centres on the whole canvas again, and `view.viewInsets` reads
+what was last set. The view does not measure the page: its own console covers the bottom only
+where the page says so. Clip playback and exports draw centred.
+
+```ts
+// A phone held upright: the toolbar over the top 70 px, a map sheet over the bottom 60%.
+view.setViewInsets({ top: 70, bottom: Math.round(canvas.clientHeight * 0.6) });
+```
+
 ## Modes
 
 - **orbit** (default): the map camera from [camera navigation](navigation.md). `flyTo(target)`
@@ -170,7 +187,8 @@ lays out around it with the `--molen-console-height` CSS property it sets on the
   adaptive quality.
 - **walk**: `setMode('walk')` drops a walker at the view center. It has capsule collision against
   terrain, buildings and props, WASD or the touch stick to move (Q/E step sideways as A/D do),
-  mouse-look with pointer lock, and Space to jump. The camera is first person until the host gives the walker a body; then V
+  Shift or the touch stick pushed more than 70% of the way up to run, mouse-look with pointer
+  lock, and Space to jump. The camera is first person until the host gives the walker a body; then V
   switches to a camera behind it (see [Walking](#walking-place-pose-avatar-and-third-person)).
 - **drive**: while walking, press R (or `setMode('drive')`) next to a parked car to get in. W/S
   drive, A/D steer (Q/E lean a cycle or a board the same way), Space brakes, V steps through the
@@ -277,7 +295,8 @@ heading for a car, with its gear, engine rev/min, traction or stability control 
 above ground, vertical speed, attitude, load factor (g), sideslip, power, engine, gear, flaps,
 fuel remaining and burn, reheat for an afterburning jet, stall buffet, the pilot's `greyout` and
 `redout` under g, and stall/impact flags
-for an aircraft (SI units, compass radians). Both carry the type's `label` and entity `type`, and, where the type declares them, its name-free
+for an aircraft (SI units, compass radians). A sailboat adds `sails`, how its sails are drawing
+and the wind they trim to (see [boats](boats.md#host-api)). Both carry the type's `label` and entity `type`, and, where the type declares them, its name-free
 `genericLabel` (`Full-size pickup`) and `bodyStyle`, so a HUD that must not show a real
 manufacturer or model name has something to show instead. An airplane started in flight is trimmed for level flight at its launch speed.
 `view.setThrottle(power)` sets an aircraft's throttle or collective from an on-screen lever.
@@ -296,17 +315,22 @@ and `createAircraftInstrumentDisplay(canvas)` draws them.
 
 Driving, the same canvas shows the vehicle's speedometer, and a car's or boat's
 `vehicleStatus().instruments` lists it (`[{ kind: 'speed', unit }]` once the model has loaded). It
-is a dial of the console kit for every vehicle (a dashboard's own dial has no numerals, and a
-cycle or boat has none), numbered a little past the vehicle's top speed in the `speedUnit` the
-view was mounted with (`'km/h'` by default, or `'mph'`; a boat's reads knots), with the speed in
-digits under the hub. It draws in every view.
+is a dial of the console kit for every vehicle (a cycle or boat has no dial of its own),
+numbered a little past the vehicle's top speed in the `speedUnit` the view was mounted with
+(`'km/h'` by default, or `'mph'`; a boat's reads knots), with the speed in digits under the hub.
+It draws in every view. The car's own cluster comes alive too. The dashboard's speedometer is
+numbered the same way, in the same units, and stands on the driver's left. A working tachometer
+on the right shows the gear in its window (an electric car's shows power in kW). A digital
+cluster shows both dials on its display. See [Vehicles](vehicles.md#the-instrument-cluster).
 
 From the driver's seat, a car's centre screen shows a moving map in place of the still one its
 dashboard prints: the streamed roads and water around the car, turned so the way it is going is up,
 with the street it is on along the bottom. It zooms out as the car speeds up. From the pilot's
 seat, one of an aircraft's displays shows the same map, zoomed out with its ground speed: a glass
-NAV page, a G1000's MFD, an airliner's navigation display, a fighter's MFD. Cars with only a radio
-or a driver's cluster, and cockpits of round gauges, show none. `mountEarthView({ movingMap: false })`
+NAV page, a G1000's MFD, an airliner's navigation display, a fighter's MFD. At a boat's helm, its
+chart plotter shows the map as a chart, with the boat's speed over the ground on a dial in knots
+and its course over the ground beside it. Cars with only a radio or a driver's cluster, and
+cockpits of round gauges, show none. `mountEarthView({ movingMap: false })`
 keeps the printed displays; see [Vehicles](vehicles.md#screens-and-a-moving-map) for the pieces.
 
 ```ts
@@ -551,8 +575,9 @@ view.on('interact', (interaction) => {
 
 The interact key (R, or F, or the right mouse button) emits `interact` first with what it found. On
 foot that is the nearest of: a car or aircraft within reach of its door (aircraft can be boarded on
-foot too), a boat within reach of its hull (one moored in a harbor too, under the `id` its
-drivable stand-in takes when boarded), a building's door within 1.8 m and in front of the walker (`open` says whether it is
+foot too), a boat within reach of its hull (one moored in a harbor too, or one under way that
+has stopped for the swimming walker, under the `id` its drivable stand-in takes when boarded), a
+building's door within 1.8 m and in front of the walker (`open` says whether it is
 open), a landmark's [portal](#portals-landmark-doors-and-lifts) stop the walker stands at (`title`
 says where it goes, e.g. "Elevator to Observation level"), a free seat of a [ride](rides.md) in a
 scene whose entry is within reach (`title` names the ride), an interactable actor within
@@ -588,7 +613,7 @@ view.on('interact', (interaction) => {
 or with `setInteraction` and withdrawn with `null`. While walking with nothing else in reach, the
 key's target is `{ kind: 'host', id, title }`: it is the lowest priority, so a door, a lift, a
 portal, a vehicle, an actor or a pedestrian within reach wins. The `interact` event carries it like
-any other kind, and unclaimed a press does nothing (no "No car within reach"). On a touch device
+any other kind, and unclaimed a press does nothing (no "No vehicle within reach"). On a touch device
 the vehicle console's Use button takes the offer's title (its label and tooltip) while the offer is
 the target, and is "Use" again otherwise.
 
@@ -1840,7 +1865,11 @@ terrain above them. The roads into them run down cuttings to their portals, and 
 their clear height and cover under level ground rather than standing on it; a way tagged as a
 tunnel only beneath bridges is drawn as the street under them instead. Track, lane lines and
 lamps go on through a bore, bores that overlap or nearly touch (a double track) are one space,
-and ambient traffic is drawn on a bore's floor. Aircraft support queries use the bore floor while underground. Centerlines
+and ambient traffic is drawn on a bore's floor. Aircraft support queries use the bore floor while underground,
+and so do a driven car's wheels (`EarthVehicles`): inside a bore, or the open trough down to its portal, a
+wheel stands on the floor (`sampleTerrainTunnel`) and the slope its support grades by is read on the floor
+too. Read from the elevation, which over a bore is the hill, a car met the hillside at the portal as a wall
+and bounced off it, or rode on ground the portal had cut away, in the air over the road. Centerlines
 alone do not establish surveyed grades, widths or clearances; see [Tunnels](surface-rendering.md#tunnels)
 for the metadata overrides, inference and bounded route stitching.
 
@@ -1855,6 +1884,17 @@ These regional forms are visual priors, not surveyed attributes of individual bu
 
 ## Credits, quality, lifecycle
 
+- `view.readiness({ radius })` says how finished the picture around the viewer is, for a host that
+  covers the view while a place loads (a loading card, a map of the area) and lifts its cover once
+  there is a finished scene to show: `viewer` (the walker stands on streamed ground, the car or
+  aircraft is boarded and drawn; always true in orbit), `tiles` and `complete` (in-view terrain
+  tiles within `radius` meters of the camera, default 400, and those drawn at their selected detail
+  with every layer: roads, buildings, land cover, water), `structures` (landmark models loading or
+  queued), `models` (vehicle and aircraft models loading) and `ready`, true when the viewer is in
+  place and nothing counted is missing. `whenIdle()` waits for the whole view, which over a dense
+  city is minutes of distant streaming. `complete / tiles` makes a progress bar. Ask a few times a
+  second: it walks the view's tile selection. Give the wait a ceiling of your own: a tile whose
+  source fails stays incomplete until its retry succeeds.
 - `view.credits` holds the package's required attributions, OpenStreetMap first with its link.
   Keep them visible whenever the view is.
 - `quality: 'auto'` adapts terrain budgets, building detail and pixel ratio to measured frame

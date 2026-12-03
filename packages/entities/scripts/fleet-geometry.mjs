@@ -4076,7 +4076,25 @@ export function fleetModel(s) {
           4,
         );
       const boomEnd = -L * 0.33;
-      rod(body, [0, boomY, mastZ - 0.1], [0, boomY + 0.05, boomEnd], 0.06, metal, 8);
+      // The rig a client trims to the wind: `sail-main` (boom and mainsail) turns about the mast
+      // from the gooseneck, `sail-jib` about its luff from the tack. Each group's origin is its
+      // pivot and each sail's head its highest point, so the luff is the line from one to the
+      // other; the sails' camber lies along the group's +x, and scaling it there flattens the
+      // cloth or turns its belly to the other side.
+      const gooseneck = [0, boomY, mastZ];
+      const mainRig = new T.Group();
+      mainRig.name = 'sail-main';
+      mainRig.position.set(...gooseneck);
+      body.add(mainRig);
+      const at = (point, origin) => point.map((v, i) => v - origin[i]);
+      rod(
+        mainRig,
+        at([0, boomY, mastZ - 0.1], gooseneck),
+        at([0, boomY + 0.05, boomEnd], gooseneck),
+        0.06,
+        metal,
+        8,
+      );
       // White sailcloth passes light: its shaded side still glows.
       const sailMat = material('sail-cloth', '#f2f0e8', 0, 0.75);
       sailMat.side = T.DoubleSide;
@@ -4085,10 +4103,10 @@ export function fleetModel(s) {
         stemY = sheerAt(L / 2);
       // Sails set on one tack: each a cambered sheet from luff to leech, deepest forward of
       // the middle and flattening toward the head, so the cloth shades across its belly.
-      const positions = [],
-        indices = [];
-      const sheet = (tack, head, clew, depth, roach = 0) => {
-        const first = positions.length / 3;
+      const sheet = (group, origin, tack, head, clew, depth, roach = 0) => {
+        const positions = [],
+          indices = [];
+        [tack, head, clew] = [tack, head, clew].map((point) => at(point, origin));
         for (let r = 0; r <= 4; r++) {
           const v = r / 4;
           const luff = tack.map((t, i) => t + (head[i] - t) * v);
@@ -4112,12 +4130,19 @@ export function fleetModel(s) {
         }
         for (let r = 0; r < 4; r++)
           for (let c = 0; c < 3; c++) {
-            const a = first + r * 4 + c;
+            const a = r * 4 + c;
             indices.push(a, a + 1, a + 5, a, a + 5, a + 4);
           }
+        const sail = new T.BufferGeometry();
+        sail.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+        sail.setIndex(indices);
+        sail.computeVertexNormals();
+        mesh(group, sail, sailMat, group.name);
       };
       // Mainsail: head near the masthead, tack at the gooseneck, clew at the boom end.
       sheet(
+        mainRig,
+        gooseneck,
         [0.03, boomY + 0.1, mastZ - 0.08],
         [0.03, mastTop * 0.95, mastZ - 0.08],
         [0.03, boomY + 0.1, boomEnd + 0.3],
@@ -4125,17 +4150,19 @@ export function fleetModel(s) {
         0.55,
       );
       // Self-tacking jib: head on the forestay, tack at the stem, clew by the mast.
+      const jibTack = [0, stemY + 0.5, stemZ - 0.25];
+      const jibRig = new T.Group();
+      jibRig.name = 'sail-jib';
+      jibRig.position.set(...jibTack);
+      body.add(jibRig);
       sheet(
+        jibRig,
+        jibTack,
         [-0.03, stemY + 0.5, stemZ - 0.25],
         [-0.03, mastTop * 0.8, mastZ + (stemZ - mastZ) * 0.06],
         [-0.03, stemY + 1.05, mastZ + 0.35],
         0.12,
       );
-      const sail = new T.BufferGeometry();
-      sail.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
-      sail.setIndex(indices);
-      sail.computeVertexNormals();
-      mesh(body, sail, sailMat, 'mainsail');
       // Sprayhood over the companionway: a canvas hood with a clear front, open aft.
       const canvas = material('canvas', '#c2ae8a', 0, 0.85);
       const roofTop = base + 0.44,

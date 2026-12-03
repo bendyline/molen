@@ -224,7 +224,11 @@ stick.setVisible(matchMedia('(any-pointer: coarse)').matches);
 The stick drives the same `nav-forward`/`nav-back`/`nav-left`/`nav-right` actions through
 `InputMap.setVirtual`, so a phone moves exactly like a keyboard or gamepad. `TouchStick` is its
 DOM-free geometry, if you want to draw your own; `appearance: 'none'` leaves the zone invisible
-under a stick you draw.
+under a stick you draw. A walker's stick also runs: with `run: true` (or `setRun(true)` while the
+player is on foot) a knob pushed past `runThreshold` of the way up the screen (default 0.7) holds
+`nav-sprint` too, and the walk reaches full speed at that line rather than at the rim. Leave it
+off where sprint means something else, such as a car's handbrake. The vehicle console turns it on
+for its `walk` subject.
 
 For levers, handles and switches, `createTouchLeverZone` and `createTouchButtonZone` put an
 invisible zone over a rectangle you draw: a lever follows the thumb's travel from where it landed

@@ -47,6 +47,8 @@ export const TERRAIN_GRADE_SEPARATION: Readonly<Record<TerrainGradeFamily, numbe
 const FREE_CLEARANCE: Readonly<Record<TerrainGradeFamily, number>> = { road: 6, rail: 6, path: 3 };
 /** A clipped or dangling end is taken to carry on as structure for this many meters. */
 const FREE_END_DEPTH = 120;
+/** Meters between a deck's end and a tunnel's within which the deck lands at the portal. */
+const PORTAL_JOIN = 0.5;
 /** No inferred deck stands higher than this above the profile its ends give it. */
 const MAX_RISE = 30;
 /** Meters a deck may rise above where it would stand alone to stay level with one beside it. */
@@ -111,6 +113,14 @@ export interface GradeSeparationOptions {
    * `TerrainBridgeProfileSample.anchor`.
    */
   anchored?: boolean;
+  /**
+   * Where tunnels open, in the frame of `features` (tile-normalized): a deck that ends at one
+   * lands on the ground there, as a bore's floor begins at the ground at its portal
+   * (tunnel-portals.ts). Tunnels take no part in the grading, so such an end was free and held a
+   * clearance over the ground, a wall over the tunnel's mouth. Default: the ends of the tunnels
+   * among `features` and `context`.
+   */
+  portals?: readonly TerrainSemanticPoint[];
   /**
    * Called with the profile of every way that was given one, the context's ways among them
    * (which are not returned): what this pass made of the roads around `features` as well as
@@ -615,6 +625,40 @@ export function* gradeTransportSeparationSteps(
     for (const other of links[node] ?? []) visit(other, 0);
   };
 
+  // --- Where tunnels open: a deck that ends at a portal lands on the ground there. ---
+  const portalCells = new Map<number, [number, number][]>();
+  const addPortal = (u: number, v: number): void => {
+    const x = u * tileSize,
+      z = v * tileSize;
+    const key = (Math.floor(x) + 0x2000000) * 0x4000000 + Math.floor(z) + 0x2000000;
+    const list = portalCells.get(key);
+    if (list) list.push([x, z]);
+    else portalCells.set(key, [[x, z]]);
+  };
+  if (options.portals) for (const [u, v] of options.portals) addPortal(u, v);
+  else
+    for (const list of [features, context])
+      for (const feature of list) {
+        if (!feature.tunnel) continue;
+        for (const line of feature.lines) {
+          const first = line[0],
+            last = line.at(-1);
+          if (first) addPortal(first[0], first[1]);
+          if (last && line.length > 1) addPortal(last[0], last[1]);
+        }
+      }
+  /** Whether a tunnel opens within half a meter of a node (a shared map node, or nearly). */
+  const atPortal = (node: number): boolean => {
+    if (portalCells.size === 0) return false;
+    const x = xs[node] as number,
+      z = zs[node] as number;
+    for (let i = Math.floor(x) - 1; i <= Math.floor(x) + 1; i++)
+      for (let j = Math.floor(z) - 1; j <= Math.floor(z) + 1; j++)
+        for (const [px, pz] of portalCells.get((i + 0x2000000) * 0x4000000 + j + 0x2000000) ?? [])
+          if (Math.hypot(px - x, pz - z) <= PORTAL_JOIN) return true;
+    return false;
+  };
+
   // --- Decks: spans between the roads at their ends. ---
   const depth = new Float64Array(nodeCount).fill(Number.POSITIVE_INFINITY);
   /**
@@ -622,6 +666,12 @@ export function* gradeTransportSeparationSteps(
    * at the landing itself (see `sampleOf`): that of the landing nearest along the structure.
    */
   const seat = new Float64Array(nodeCount);
+  /**
+   * For each deck node, whether the landing nearest along the structure is a tunnel's portal.
+   * The bore's floor begins at the ground graded here, not at the ground a tile draws: a deck
+   * moved onto the drawn ground there (see `sampleOf`) stood a step below the tunnel's mouth.
+   */
+  const portalSide = new Uint8Array(nodeCount);
   /** The ground at a node itself, not leveled along its way. */
   const spot = (node: number): number => groundAt(xs[node] as number, zs[node] as number, 0, 0);
   /**
@@ -658,7 +708,7 @@ export function* gradeTransportSeparationSteps(
       return root;
     };
     const fixed = new Map<number, number>();
-    const sources: { node: number; start: number; seat: number }[] = [];
+    const sources: { node: number; start: number; seat: number; portal: boolean }[] = [];
     for (const node of members) {
       const joined = links[node];
       if (!joined && !isEnd(node)) continue;
@@ -677,6 +727,10 @@ export function* gradeTransportSeparationSteps(
         landing = floorOf(other);
         on = other;
       }
+      // An end at a tunnel's portal lands on the ground there, where the bore's road begins: the
+      // ground at the portal itself, since the ground leveled along the way reads the hill.
+      const portal = landing === Number.NEGATIVE_INFINITY && isEnd(node) && atPortal(node);
+      if (portal) landing = spot(node) + wayAt(node).lift;
       const free = landing === Number.NEGATIVE_INFINITY && !links[node];
       if (free) landing = groundOf(node) + FREE_CLEARANCE[wayAt(node).family];
       if (landing === Number.NEGATIVE_INFINITY) continue;
@@ -686,6 +740,7 @@ export function* gradeTransportSeparationSteps(
         node,
         start: free ? FREE_END_DEPTH : 0,
         seat: on >= 0 && options.anchored ? groundOf(on) - spot(node) : 0,
+        portal,
       });
     }
     // How far along the structure each point is from the ground.
@@ -694,6 +749,7 @@ export function* gradeTransportSeparationSteps(
       if (source.start >= (depth[source.node] as number)) continue;
       depth[source.node] = source.start;
       seat[source.node] = source.seat;
+      portalSide[source.node] = source.portal ? 1 : 0;
       heap.push(source.node, -source.start);
     }
     while (heap.size) {
@@ -705,6 +761,7 @@ export function* gradeTransportSeparationSteps(
         if (next >= (depth[other] as number)) return;
         depth[other] = next;
         seat[other] = seat[node] as number;
+        portalSide[other] = portalSide[node] as number;
         heap.push(other, -next);
       });
     }
@@ -2059,7 +2116,8 @@ export function* gradeTransportSeparationSteps(
       ...(options.anchored
         ? {
             ground: way.bridge ? spot(node) + (seat[node] as number) : groundOf(node),
-            anchor: way.bridge ? 1 - reach * reach * (3 - 2 * reach) : 1,
+            // Not where it lands at a portal: the bore's floor is not moved either.
+            anchor: way.bridge ? (portalSide[node] ? 0 : 1 - reach * reach * (3 - 2 * reach)) : 1,
           }
         : {}),
     };

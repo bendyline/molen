@@ -203,6 +203,7 @@ export {
   type EarthViewEvents,
   type EarthViewMode,
   type EarthViewOptions,
+  type EarthViewReadiness,
   type EarthViewRides,
   type EarthViewStats,
   type EarthViewStyle,
@@ -393,6 +394,14 @@ export {
   type EarthRoadSignContent,
   type EarthRoadSigns,
 } from './client/road-signs';
+export {
+  earthPrevailingWind,
+  type SailPose,
+  type SailState,
+  SailTrimmer,
+  type SailTrimTarget,
+  sailTrimTarget,
+} from './client/sail-trim';
 export { createEarthSiteGrading, type EarthSiteGrades } from './client/site-grades';
 export {
   EarthSiteSurvey,
@@ -496,11 +505,17 @@ export {
 } from './client/trains';
 export {
   type EarthMooringSource,
+  type EarthSailStatus,
   type EarthSpawnOptions,
   type EarthTrafficOccupants,
   EarthVehicles,
   type EarthVehiclesOptions,
 } from './client/vehicles';
+export {
+  type EarthViewInsets,
+  type EarthViewInsetsOptions,
+  viewInsetShift,
+} from './client/view-insets';
 export { EARTH_WATER_CONDITIONS, EarthWater } from './client/water';
 export { type EarthWaterFeatures, earthWaterMeshOptions } from './client/water-features';
 export { EarthWildlife, type EarthWildlifeStats } from './client/wildlife';

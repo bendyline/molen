@@ -107,6 +107,33 @@ export function brushPlants(plant) {
       '#91876b',
       { bark: '#89795f' },
     ),
+    // What washes up and grows on beaches (the shore scatters in build-catalog.mjs).
+    plant(
+      'driftwood',
+      'Sea-bleached driftwood log',
+      'fallenwood',
+      'branching',
+      0.55,
+      4.2,
+      '#b7b0a1',
+      { bark: '#a59d8e' },
+    ),
+    plant('beach_wrack', 'Wrack line of dried seaweed', 'mat', 'paddle', 0.1, 1.7, '#645b35', {
+      bark: '#4d4529',
+    }),
+    plant('shell_litter', 'Scattered shells and coral grit', 'mat', 'round', 0.1, 1.2, '#e2dccd', {
+      bark: '#cfc6b3',
+    }),
+    plant('beach_stones', 'Rounded beach cobbles', 'rock', 'round', 0.3, 1.5, '#918c83', {
+      bark: '#78736b',
+    }),
+    plant('dune_grass', 'Marram dune grass tuft', 'grass', 'columnar', 0.8, 1.7, '#a3a76b', {
+      patch: true,
+      bark: '#bcae7f',
+    }),
+    plant('beach_vine', 'Creeping beach morning glory', 'mat', 'round', 0.18, 3, '#5f8f45', {
+      bark: '#7a9a55',
+    }),
     plant(
       'temperate_sapling',
       'Small woodland broadleaf sapling',

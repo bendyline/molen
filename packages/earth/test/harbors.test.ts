@@ -6,7 +6,11 @@ import { Heightfield } from '@bendyline/molen-terrain/kernel';
 import * as THREE from 'three';
 import { OBB } from 'three/addons/math/OBB.js';
 import { describe, expect, it } from 'vitest';
-import { HarborCruising, type HarborCruisingKind } from '../src/client/harbor-cruising';
+import {
+  HarborCruising,
+  type HarborCruisingBoat,
+  type HarborCruisingKind,
+} from '../src/client/harbor-cruising';
 import { HarborPolygon, type HarborRing, harborRectsOverlap } from '../src/client/harbor-geometry';
 import {
   type HarborBoatKind,
@@ -262,6 +266,95 @@ describe('harbor cruising', () => {
       cruising.step(0.1, [0, 50, 0], () => undefined, { count: 4, near: 50, far: 300, keep: 900 });
     expect(cruising.boats).toHaveLength(0);
   });
+
+  /** Meters of water between a boat's hull and a point. */
+  const water = (boat: HarborCruisingBoat, at: { x: number; z: number }): number => {
+    const dx = at.x - boat.x;
+    const dz = at.z - boat.z;
+    const fx = Math.sin(boat.yaw);
+    const fz = Math.cos(boat.yaw);
+    return Math.hypot(
+      Math.max(0, Math.abs(dx * fx + dz * fz) - boat.kind.length / 2),
+      Math.max(0, Math.abs(dx * fz - dz * fx) - boat.kind.width / 2),
+    );
+  };
+  const underWay = (kind: HarborCruisingKind, seed: number) => {
+    const cruising = new HarborCruising([kind], seed);
+    const budget = { count: 1, near: 50, far: 300, keep: 900 };
+    for (let t = 0; t < 100 && cruising.boats.length === 0; t++)
+      cruising.step(0.1, [0, 50, 0], sample, budget);
+    return { cruising, budget, boat: cruising.boats[0] as HarborCruisingBoat };
+  };
+
+  it('heaves to for a swimmer, lies still while held and goes on once they are clear', () => {
+    const { cruising, budget, boat } = underWay(kinds[1] as HarborCruisingKind, 7);
+    for (let t = 0; t < 30; t++) cruising.step(0.1, [0, 50, 0], sample, budget);
+    expect(boat.speed).toBeGreaterThan(1.5);
+    // Someone in the water 20 m abeam: it stops, and lies still.
+    const beam = boat.kind.width / 2 + 20;
+    const swimmer = {
+      x: boat.x + Math.cos(boat.yaw) * beam,
+      z: boat.z - Math.sin(boat.yaw) * beam,
+    };
+    for (let t = 0; t < 150; t++) cruising.step(0.1, [0, 50, 0], sample, budget, [swimmer]);
+    expect(boat.hoveTo).toBe(true);
+    expect(boat.speed).toBe(0);
+    const stopped = [boat.x, boat.z];
+    cruising.step(0.1, [0, 50, 0], sample, budget, [swimmer]);
+    expect([boat.x, boat.z]).toEqual(stopped);
+    // Held (being boarded): it neither moves nor leaves, the swimmer gone or not.
+    const at = [boat.x, boat.z, boat.yaw];
+    for (let t = 0; t < 50; t++) cruising.step(0.1, [0, 50, 0], sample, budget, [], () => true);
+    expect([boat.x, boat.z, boat.yaw]).toEqual(at);
+    expect(cruising.boats).toEqual([boat]);
+    // Let go with nobody in the water, it gets under way again.
+    for (let t = 0; t < 100; t++) cruising.step(0.1, [0, 50, 0], sample, budget);
+    expect(boat.hoveTo).toBe(false);
+    expect(boat.speed).toBeGreaterThan(1.5);
+    cruising.remove(boat.id);
+    expect(cruising.boats).toEqual([]);
+  });
+
+  it('heaves to sooner for a swimmer ahead at speed than for one abeam', () => {
+    const { cruising, budget, boat } = underWay(kinds[0] as HarborCruisingKind, 11);
+    boat.speed = 12;
+    // 35 m of water off the bow: past the 30 m anywhere around it, inside what 12 m/s takes to stop.
+    const ahead = boat.kind.length / 2 + 35;
+    const front = {
+      x: boat.x + Math.sin(boat.yaw) * ahead,
+      z: boat.z + Math.cos(boat.yaw) * ahead,
+    };
+    cruising.step(0.01, [0, 50, 0], sample, budget, [front]);
+    expect(boat.hoveTo).toBe(true);
+    // The same water abeam: no need to stop yet.
+    boat.hoveTo = false;
+    boat.speed = 12;
+    const beam = boat.kind.width / 2 + 35;
+    const side = { x: boat.x + Math.cos(boat.yaw) * beam, z: boat.z - Math.sin(boat.yaw) * beam };
+    cruising.step(0.01, [0, 50, 0], sample, budget, [side]);
+    expect(boat.hoveTo).toBe(false);
+  });
+
+  it('turns away from a swimmer too close ahead to stop short of', () => {
+    const { cruising, budget, boat } = underWay(kinds[0] as HarborCruisingKind, 11);
+    boat.speed = 12;
+    // 15 m off the bow, a little to one side; 12 m/s takes some 26 m to stop.
+    const ahead = boat.kind.length / 2 + 15;
+    const swimmer = {
+      x: boat.x + Math.sin(boat.yaw) * ahead + Math.cos(boat.yaw) * 0.5,
+      z: boat.z + Math.cos(boat.yaw) * ahead - Math.sin(boat.yaw) * 0.5,
+    };
+    const heading = boat.yaw;
+    let closest = Infinity;
+    for (let t = 0; t < 300 && boat.speed > 0; t++) {
+      cruising.step(0.02, [0, 50, 0], sample, budget, [swimmer]);
+      closest = Math.min(closest, water(boat, swimmer));
+    }
+    expect(boat.speed).toBe(0);
+    // Away from the swimmer's side, and clear of them throughout.
+    expect(Math.sin(boat.yaw - heading)).toBeLessThan(-0.2);
+    expect(closest).toBeGreaterThan(1);
+  });
 });
 
 describe('EarthHarbors', () => {
@@ -451,6 +544,175 @@ describe('EarthHarbors', () => {
     expect(parent.children).toHaveLength(0);
   });
 
+  it('offers a boat under way once it has hove to for a swimmer, holds it while boarded and lets it go', () => {
+    const parent = new THREE.Group();
+    const harbors = new EarthHarbors({
+      parent,
+      boats: [
+        { id: 'speedboat', length: 6.6, width: 2.6, height: 1.45, cruise: 12, waterway: 'channel' },
+      ],
+      paints: () => ['#333e3d'],
+      loadModel: async () => model(),
+    });
+    harbors.setBudget({ cruisingBoats: 1 });
+    const object = new THREE.Group();
+    harbors.added(object, tile(), context());
+    // Off the tile's corner: boats under way appear 220 m out or more, over the tile's water.
+    const camera: [number, number, number] = [-100, 40, -100];
+    for (let i = 0; i < 400 && harbors.stats().cruising === 0; i++) harbors.update(0.25, camera);
+    expect(harbors.stats().cruising).toBe(1);
+    const underWay = () =>
+      harbors.mooredNear(200, 200, 1000).filter((b) => b.key.startsWith('under-way:'));
+    // Under way, it is not offered.
+    expect(underWay()).toEqual([]);
+    // People in the water all over: it heaves to, and at rest it is offered like a moored boat.
+    const swimmers: { x: number; z: number }[] = [];
+    for (let x = -40; x <= 440; x += 40)
+      for (let z = -40; z <= 440; z += 40) swimmers.push({ x, z });
+    for (let i = 0; i < 40 && underWay().length === 0; i++) harbors.update(0.25, camera, swimmers);
+    const [found] = underWay();
+    const boat = found as NonNullable<typeof found>;
+    expect(boat.type).toBe('speedboat');
+    expect(boat.paint).toBe('#333e3d');
+    expect(harbors.mooredNear(boat.position[0], boat.position[2], 1)).toContainEqual(boat);
+    const hull = new OBB(
+      new THREE.Vector3(boat.position[0], boat.position[1] + 0.7, boat.position[2]),
+      new THREE.Vector3(1.2, 0.6, 3.2),
+      new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationY(boat.yaw)),
+    );
+    expect(harbors.blocks(hull)).toBe(true);
+    // Being boarded: neither offered nor an obstacle, and it lies still with the swimmers gone.
+    harbors.setBerth(boat.key, 'boarding');
+    expect(harbors.blocks(hull)).toBe(false);
+    expect(underWay()).toEqual([]);
+    for (let i = 0; i < 20; i++) harbors.update(0.25, camera);
+    expect(harbors.stats().cruising).toBe(1);
+    harbors.setBerth(boat.key, 'moored');
+    expect(underWay()).toEqual([boat]);
+    // Taken: its drivable boat stands in for it, and it has left the water.
+    harbors.setBerth(boat.key, 'boarding');
+    harbors.setBerth(boat.key, 'away');
+    expect(harbors.stats().cruising).toBe(0);
+    expect(harbors.blocks(hull)).toBe(false);
+    harbors.setBerth(boat.key, 'moored');
+    expect(underWay()).toEqual([]);
+    harbors.dispose();
+  });
+
+  /** A sailboat stand-in whose boom and mainsail are a `sail-main` rig, pivoting at the mast. */
+  const rigged = (): THREE.Object3D => {
+    const root = new THREE.Group();
+    const body = new THREE.Group();
+    body.name = 'body';
+    const hull = new THREE.Mesh(
+      new THREE.BoxGeometry(3, 1, 10),
+      new THREE.MeshStandardMaterial({ name: 'ivory' }),
+    );
+    hull.name = 'body-ivory';
+    const rig = new THREE.Group();
+    rig.name = 'sail-main';
+    rig.position.set(0, 2, 0.5);
+    const boom = new THREE.Mesh(
+      new THREE.BoxGeometry(0.1, 0.1, 4),
+      new THREE.MeshStandardMaterial({ name: 'brushed-metal' }),
+    );
+    boom.position.z = -2;
+    const cloth = new THREE.BufferGeometry();
+    cloth.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute([0, 0.1, 0, 0, 9, 0, 0.3, 0.1, -3.8], 3),
+    );
+    const sail = new THREE.Mesh(cloth, new THREE.MeshStandardMaterial({ name: 'sail-cloth' }));
+    rig.add(boom, sail);
+    body.add(hull, rig);
+    root.add(body);
+    return root;
+  };
+
+  it('keeps a model’s rig apart: in its own frame, about its luff, bellied either way', () => {
+    const parts = modelParts(rigged());
+    const main = parts.main as NonNullable<typeof parts.main>;
+    expect(main).toBeDefined();
+    expect(parts.jib).toBeUndefined();
+    expect(parts.sail).toBeUndefined();
+    expect(new THREE.Vector3().setFromMatrixPosition(main.pivot).toArray()).toEqual([0, 2, 0.5]);
+    expect(main.axis.y).toBeCloseTo(1, 6);
+    // The boom in the rig's frame, aft of the pivot; not part of the hull.
+    const box = new THREE.Box3().setFromBufferAttribute(
+      main.rest?.getAttribute('position') as THREE.BufferAttribute,
+    );
+    expect(box.min.z).toBeCloseTo(-4, 5);
+    expect(box.max.z).toBeCloseTo(0, 5);
+    expect((parts.rest?.getAttribute('position').count ?? 0) / 3).toBe(12);
+    // The cloth both ways, front and back: bellied to port (+x) and mirrored to starboard.
+    const port = main.port?.getAttribute('position') as THREE.BufferAttribute;
+    const starboard = main.starboard?.getAttribute('position') as THREE.BufferAttribute;
+    expect(port.count).toBe(6);
+    expect(starboard.count).toBe(6);
+    const widest = (attribute: THREE.BufferAttribute) =>
+      Array.from({ length: attribute.count }, (_, i) => attribute.getX(i));
+    expect(Math.max(...widest(port))).toBeCloseTo(0.3, 5);
+    expect(Math.min(...widest(starboard))).toBeCloseTo(-0.3, 5);
+  });
+
+  it('trims a sailboat under way to the wind: its boom swings to leeward, the belly with it', async () => {
+    const parent = new THREE.Group();
+    let wind: [number, number, number] = [0, 0, 0];
+    const harbors = new EarthHarbors({
+      parent,
+      boats: [{ id: 'sail', length: 10.7, width: 3.6, height: 12, cruise: 4, waterway: 'channel' }],
+      loadModel: async () => rigged(),
+      wind: () => wind,
+    });
+    harbors.setBudget({ cruisingBoats: 1 });
+    harbors.added(new THREE.Group(), tile(), context());
+    const camera: [number, number, number] = [-100, 40, -100];
+    for (let i = 0; i < 400 && harbors.stats().cruising === 0; i++) harbors.update(0.25, camera);
+    expect(harbors.stats().cruising).toBe(1);
+    // Hove to for swimmers all round, so its heading holds still.
+    const swimmers: { x: number; z: number }[] = [];
+    for (let x = -40; x <= 440; x += 40)
+      for (let z = -40; z <= 440; z += 40) swimmers.push({ x, z });
+    const lying = () =>
+      harbors.mooredNear(200, 200, 1000).filter((b) => b.key.startsWith('under-way:'));
+    for (let i = 0; i < 40 && lying().length === 0; i++) harbors.update(0.25, camera, swimmers);
+    const [boat] = lying();
+    expect(boat).toBeDefined();
+    const yaw = boat?.yaw ?? 0;
+    // Its model loads; a wind blowing toward its port side (from starboard).
+    await Promise.resolve();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const port = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+    wind = [port.x * 7, 0, port.z * 7];
+    for (let i = 0; i < 20; i++) harbors.update(0.25, camera, swimmers);
+    const batch = (suffix: string) =>
+      parent.getObjectByName(`harbors:model:sail:main:${suffix}`) as
+        | THREE.InstancedMesh
+        | undefined;
+    const boom = batch('rest') as THREE.InstancedMesh;
+    expect(boom.count).toBe(1);
+    const matrix = new THREE.Matrix4();
+    boom.getMatrixAt(0, matrix);
+    const pivot = new THREE.Vector3().applyMatrix4(matrix);
+    const end = new THREE.Vector3(0, 0, -4).applyMatrix4(matrix);
+    // Downwind of the mast, and well out from the centerline.
+    const out = end.clone().sub(pivot);
+    expect(out.dot(port)).toBeGreaterThan(1.5);
+    expect(batch('port')?.count).toBe(1);
+    expect(batch('starboard')?.count ?? 0).toBe(0);
+    // The wind round to the other beam: across it goes, the belly to starboard.
+    wind = [-port.x * 7, 0, -port.z * 7];
+    for (let i = 0; i < 20; i++) harbors.update(0.25, camera, swimmers);
+    (batch('rest') as THREE.InstancedMesh).getMatrixAt(0, matrix);
+    const across = new THREE.Vector3(0, 0, -4)
+      .applyMatrix4(matrix)
+      .sub(new THREE.Vector3().applyMatrix4(matrix));
+    expect(across.dot(port)).toBeLessThan(-1.5);
+    expect(batch('starboard')?.count).toBe(1);
+    expect(batch('port')?.count).toBe(0);
+    harbors.dispose();
+  });
+
   it('draws the hull without the interior and keeps sails and paint apart; proxies stay light', () => {
     // A quantized content mesh (normalized 16-bit positions under a node scale) bakes at size.
     const quantized = new THREE.BufferGeometry();
@@ -469,7 +731,8 @@ describe('EarthHarbors', () => {
       (g?.getAttribute('position').count ?? 0) / 3;
     expect(count(parts.rest)).toBe(12);
     expect(count(parts.paint)).toBe(12);
-    expect(count(parts.sail)).toBe(12);
+    // The cloth is seen from both sides: each triangle has its back.
+    expect(count(parts.sail)).toBe(24);
     expect(parts.paint?.getAttribute('color').getX(0)).toBe(1);
     const proxy = proxyBoatGeometry(10.7, 3.6, 12);
     expect(proxy.getAttribute('position').count / 3).toBeLessThan(150);

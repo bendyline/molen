@@ -8,12 +8,16 @@ import type { ConsoleVehicleSubject } from '@bendyline/molen-client/console';
 import { WalkCollision } from '@bendyline/molen-client/navigation';
 import {
   createSpeedometerView,
+  createVehicleClusterGauges,
   createVehicleVisual,
+  findHelmChartDisplay,
   findVehicleCenterDisplay,
+  findVehicleCluster,
   type SpeedometerUnit,
   type SpeedometerView,
   setParkedVehicleHidden,
   type VehicleCameraPose,
+  type VehicleClusterGauges,
   type VehicleVisual,
   vehicleCameraPose,
   vehicleObstacleContacts,
@@ -65,18 +69,19 @@ import {
   type TransformData,
   World,
 } from '@bendyline/molen-kernel/world';
-import type {
-  AircraftCollisionProbe,
-  BoatData,
-  BoatSpec,
-  BoatStateData,
-  ComponentMap,
-  VehicleData,
-  VehiclePlacement,
-  VehicleSpec,
-  WaterSettings,
+import {
+  type AircraftCollisionProbe,
+  type BoatData,
+  type BoatSpec,
+  type BoatStateData,
+  boostSpeedMultiplier,
+  type ComponentMap,
+  type VehicleData,
+  type VehiclePlacement,
+  type VehicleSpec,
+  type WaterSettings,
 } from '@bendyline/molen-schema';
-import { taggedTerrainObjects } from '@bendyline/molen-terrain/client';
+import { sampleTerrainTunnel, taggedTerrainObjects } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import { OBB } from 'three/addons/math/OBB.js';
@@ -84,6 +89,7 @@ import type { EarthBerthState, EarthMooredBoat } from './harbors';
 import { Livery, markLivery, selectLivery, tintLivery } from './liveries';
 import { EarthMapScreen, type EarthMovingMap } from './moving-map';
 import { gradedSupport } from './pavement-edges';
+import { type SailState, SailTrimmer, type SailTrimTarget, sailTrimTarget } from './sail-trim';
 import { EARTH_WATER_CONDITIONS, EarthWater, shownUnder } from './water';
 
 const PLAYER = 'world-player';
@@ -128,9 +134,12 @@ const HELD_STILL_METERS = 0.25;
 const HELD_STILL_SECONDS = 0.75;
 /**
  * Asked again this soon (s) after its doors and the ground around it were found blocked, a
- * stopped road vehicle is climbed out of anyway (`unmountEntity`'s `wreck`).
+ * stopped road vehicle is climbed out of anyway (`unmountEntity`'s `wreck`), and the driver of a
+ * stopped boat with nothing to step off onto goes over the side into the water.
  */
 const CLIMB_OUT_SECONDS = 6;
+/** How far past a boat's side (m) its driver goes into the water over the side. */
+const OVERBOARD_STEP = 0.7;
 /**
  * How near a boat's hull (m, across its footprint) a walker can board it: from the dock beside it,
  * off its bow or stern at a bow-in slip, or from the water. A boat's authored boarding points
@@ -219,15 +228,95 @@ export interface EarthTrafficOccupants {
 }
 
 /**
- * Boats lying at harbor berths that a walker can board (`EarthHarbors` is one). A boarded
- * one becomes a drivable boat of its type and paint at its berth, and the berth is told what
- * became of it.
+ * Boats lying still that a walker can board (`EarthHarbors` is one): at harbor berths, or hove to
+ * on open water for a swimmer. A boarded one becomes a drivable boat of its type and paint where
+ * it lies, and its berth is told what became of it.
  */
 export interface EarthMooringSource {
-  /** The moored boats with any part of their hull within `radius` meters of X/Z, nearest first. */
+  /** Boats lying still with any part of their hull within `radius` meters of X/Z, nearest first. */
   mooredNear(x: number, z: number, radius: number): readonly EarthMooredBoat[];
   /** What lies at berth `key` now. */
   setBerth(key: string, state: EarthBerthState): void;
+}
+
+/** How a sailboat's sails are drawing and the wind they trim to (see {@link EarthVehicles.sailStatus}). */
+export interface EarthSailStatus {
+  state: SailState;
+  /**
+   * Apparent wind angle off the bow, radians: 0 head to wind, ±π dead downwind, positive over the
+   * port side. Undefined while furled.
+   */
+  apparentWindAngle?: number;
+  /** Apparent wind speed, m/s. Undefined while furled. */
+  apparentWindSpeed?: number;
+  /** The true wind: the compass bearing it blows from (radians, 0 north) and its speed, m/s. */
+  windFrom: number;
+  windSpeed: number;
+}
+
+/** A boat model's trimmable sail: its rig node, the luff it turns about, and its camber groups. */
+interface SailRigPart {
+  node: THREE.Object3D;
+  /** Unit luff, from the node's origin (the pivot) to the sail's head, in the node's frame. */
+  axis: THREE.Vector3;
+  base: THREE.Quaternion;
+  /** Groups between the node and its cloth, scaled along x to set the belly. */
+  camber: THREE.Object3D[];
+}
+
+/** A sailboat model's rig (`sail-main` and `sail-jib` nodes) and its trim. */
+interface SailRig {
+  main?: SailRigPart;
+  jib?: SailRigPart;
+  trimmer: SailTrimmer;
+  time: number;
+  target?: SailTrimTarget;
+}
+
+const SAIL_TURN = new THREE.Quaternion();
+
+/**
+ * A model's sail rig node as trimmable: its luff from the pivot to the highest point of its cloth,
+ * and a camber group put between the node and each cloth mesh.
+ */
+function sailRigPart(node: THREE.Object3D): SailRigPart {
+  const cloth: THREE.Mesh[] = [];
+  node.traverse((child) => {
+    const mesh = child as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    if (materials.some((material) => /sail-cloth/.test(material.name))) cloth.push(mesh);
+  });
+  node.updateWorldMatrix(true, true);
+  const inverse = node.matrixWorld.clone().invert();
+  const head = new THREE.Vector3(0, 1, 0);
+  const point = new THREE.Vector3();
+  let top = -Infinity;
+  for (const mesh of cloth) {
+    const toNode = inverse.clone().multiply(mesh.matrixWorld);
+    const position = mesh.geometry.getAttribute('position');
+    if (position === undefined) continue;
+    for (let i = 0; i < position.count; i++) {
+      point.fromBufferAttribute(position, i).applyMatrix4(toNode);
+      if (point.y > top) {
+        top = point.y;
+        head.copy(point);
+      }
+    }
+  }
+  const camber = cloth.map((mesh) => {
+    const wrap = new THREE.Group();
+    wrap.name = `${mesh.name}:camber`;
+    (mesh.parent ?? node).add(wrap);
+    wrap.add(mesh);
+    return wrap;
+  });
+  return {
+    node,
+    axis: head.lengthSq() > 1e-6 ? head.normalize() : new THREE.Vector3(0, 1, 0),
+    base: node.quaternion.clone(),
+    camber,
+  };
 }
 
 /** The entity id a moored boat's drivable stand-in takes: offered by `nearest` before it exists. */
@@ -259,7 +348,11 @@ export interface EarthVehiclesOptions {
    * `userData.vehiclesNear(position)`.
    */
   root: THREE.Object3D;
-  /** Ground height at world X/Z, or undefined while unloaded. */
+  /**
+   * Ground height at world X/Z, or undefined while unloaded: the elevation the map has. Over a
+   * tunnel that is the hill above the bore; a body inside one of the bores drawn under `root`
+   * stands on its floor instead (`sampleTerrainTunnel`).
+   */
   sampleHeight: (x: number, z: number) => number | undefined;
   /** Swells/current and optional host water coverage with measured depth. */
   water?: WaterSettings;
@@ -272,6 +365,13 @@ export interface EarthVehiclesOptions {
    * berth has its boat back.
    */
   moorings?: () => EarthMooringSource | undefined;
+  /**
+   * The wind a sailboat's sails trim to: air velocity [x, y, z] m/s (world X east, Z south), read
+   * every frame; undefined (or no callback) is a calm. A model with `sail-main` / `sail-jib` rig
+   * nodes swings its boom and jib to leeward and fills or luffs its sails by the apparent wind
+   * (see `sail-trim.ts`). The Earth view passes its weather's wind, else the prevailing breeze.
+   */
+  wind?: () => readonly number[] | undefined;
   /**
    * The people in traffic cars, read when needed (ambient life may come later than the vehicles).
    * When a walker takes a stopped traffic car they step out, in the frame the car's model takes
@@ -294,11 +394,17 @@ export interface EarthVehiclesOptions {
   track?: TrackGuide;
   /**
    * The streamed roads, for a moving map on the mounted road vehicle's centre screen (wire
-   * `map.observer` into the human-features layer). It takes the place of the still map printed
-   * on the screen while the vehicle is boarded, and is painted in the cockpit view only. Cars
-   * with a radio or no centre screen show none. Without one the printed map stays.
+   * `map.observer` into the human-features layer), and on a boat's chart plotter, drawn as a
+   * chart with the boat's speed over ground on a dial in knots. It takes the place of the still
+   * map printed on the screen while the vehicle is boarded, and is painted in the cockpit (helm)
+   * view only. Cars with a radio or no centre screen show none. Without one the printed map stays.
    */
   map?: EarthMovingMap;
+  /**
+   * Units the mounted car's instrument cluster reads speed in (default `'km/h'`): the cluster's
+   * speedometer, numbered and live, with a working tachometer beside it (`findVehicleCluster`).
+   */
+  speedUnit?: 'km/h' | 'mph';
 }
 
 /**
@@ -355,6 +461,10 @@ export class EarthVehicles {
     | undefined;
   /** The moving map on the mounted vehicle's centre screen, with a map to draw from. */
   private readonly mapScreen: EarthMapScreen | undefined;
+  /** Units of the mounted car's cluster speedometer. */
+  private readonly clusterUnit: 'km/h' | 'mph';
+  /** The live gauges on the mounted car's cluster, fitted once per model (none: it has none). */
+  private cluster: { model: THREE.Object3D; gauges?: VehicleClusterGauges } | undefined;
   /** A short explanation when entering or leaving a vehicle did not work. */
   message: string = '';
   private accumulator = 0;
@@ -421,6 +531,8 @@ export class EarthVehicles {
   private railParked: VehiclePlacement[] = [];
   /** Each boat model's sails (its `sail-cloth` meshes), found once per model. */
   private readonly sails = new WeakMap<VehicleVisual, THREE.Object3D[]>();
+  /** Each sailboat model's rig and trim, or null for a model without one. */
+  private readonly rigs = new WeakMap<VehicleVisual, SailRig | null>();
   /** Each rail car model's truck (bogie) nodes, found once per model. */
   private readonly trucks = new WeakMap<
     VehicleVisual,
@@ -434,6 +546,7 @@ export class EarthVehicles {
   private readonly types: TypeLibrary;
   private readonly obstacles: ((box: OBB, except?: string) => boolean) | undefined;
   private readonly moorings: (() => EarthMooringSource | undefined) | undefined;
+  private readonly windAt: (() => readonly number[] | undefined) | undefined;
   private readonly occupants: (() => EarthTrafficOccupants | undefined) | undefined;
   /** Moored boats {@link nearest} has offered, by the id their stand-in would take. */
   private readonly offered = new Map<string, EarthMooredBoat>();
@@ -460,8 +573,10 @@ export class EarthVehicles {
     this.types = options.types;
     this.obstacles = options.obstacles;
     this.moorings = options.moorings;
+    this.windAt = options.wind;
     this.occupants = options.occupants;
     this.mapScreen = options.map === undefined ? undefined : new EarthMapScreen(options.map);
+    this.clusterUnit = options.speedUnit ?? 'km/h';
     const root = this.root;
     this.object.name = 'earth:vehicles';
     root.add(this.object);
@@ -853,8 +968,32 @@ export class EarthVehicles {
     const hit = this.collision.octree.rayIntersect(ray);
     return hit === false || hit === undefined || hit.position.y <= ground + 0.4;
   }
+  /**
+   * The ground under a body at height `y` at X/Z on the ground `inBore` names: the floor of the
+   * tunnel bore drawn under the root that it is inside (an open trough to a portal included), or
+   * else the map's elevation. Undefined where the point is on the other one, or unloaded.
+   */
+  private groundOn(
+    x: number,
+    z: number,
+    y: number | undefined,
+    inBore: boolean,
+  ): number | undefined {
+    const bore = y === undefined ? undefined : sampleTerrainTunnel(this.root, x, y, z);
+    if ((bore !== undefined) !== inBore) return undefined;
+    return bore?.floor ?? this.sampleHeight(x, z);
+  }
+  /**
+   * The height a wheel at X/Z (and `y`, its own height) rests at. Over a tunnel the map's
+   * elevation is the hill above the bore: read alone, it stood metres over the wheels at a
+   * portal, a wall the car bounced off, and a car that got onto it rode on ground the portal had
+   * cut away, in the air over the road (CA 1 at Devil's Slide). A wheel inside a bore stands on
+   * its floor (`sampleTerrainTunnel`).
+   */
   private support(x: number, z: number, y?: number): number | undefined {
-    const ground = this.sampleHeight(x, z);
+    const bore = y === undefined ? undefined : sampleTerrainTunnel(this.root, x, y, z);
+    const inBore = bore !== undefined;
+    const ground = bore?.floor ?? this.sampleHeight(x, z);
     if (ground === undefined) return undefined;
     // From just above the vehicle, so a deck overhead is not the road and the one it is on is.
     const top = Math.max(ground, y ?? ground) + 0.65;
@@ -881,16 +1020,23 @@ export class EarthVehicles {
       if (!raised) break;
     }
     // Beside the open edge of a higher draped surface (a street beside a lawn, a taxiway beside
-    // the grass), the ground rises to it at a grade instead of meeting it as a ledge.
-    const east = this.sampleHeight(x + 1, z);
-    const south = this.sampleHeight(x, z + 1);
+    // the grass), the ground rises to it at a grade instead of meeting it as a ledge. Its slope
+    // is read on the ground the wheel is on: a meter across a portal, a bore's floor (at its
+    // pavement) against the elevation outside (under it) was a false slope, and the road on the
+    // far side was graded up to as a ledge, a jolt that turned a car entering or leaving.
+    const along = (dx: number, dz: number): number => {
+      const ahead = this.groundOn(x + dx, z + dz, y, inBore);
+      if (ahead !== undefined) return ahead - ground;
+      const behind = this.groundOn(x - dx, z - dz, y, inBore);
+      return behind === undefined ? 0 : ground - behind;
+    };
     return gradedSupport(
       this.collision.octree,
       x - this.collision.origin.x,
       z - this.collision.origin.z,
       height,
       top,
-      [east === undefined ? 0 : east - ground, south === undefined ? 0 : south - ground],
+      [along(1, 0), along(0, 1)],
     );
   }
   private vehicleBox(
@@ -1778,16 +1924,111 @@ export class EarthVehicles {
             : 'Brake to a stop before exiting';
         return undefined;
       }
+      // A boat with nothing to step off onto: asked again, its driver goes over the side.
+      const side = id !== undefined && this.isBoat(id) ? this.overboardPoint(id) : undefined;
+      if (
+        id !== undefined &&
+        side !== undefined &&
+        this.clock - this.blockedAt <= CLIMB_OUT_SECONDS
+      )
+        return this.overboard(id, side);
       this.blockedAt = this.clock;
       this.message = still
         ? 'Doors blocked — try again to climb out'
         : id !== undefined && this.isBoat(id)
-          ? 'Come alongside a dock or the shore to step off'
+          ? side !== undefined
+            ? 'Come alongside a dock or the shore to step off — again to swim'
+            : 'Come alongside a dock or the shore to step off'
           : 'Exit blocked — move to an open space';
       return undefined;
     }
     this.forgetMotion();
     return this.world.get(PLAYER, Transform)?.pos;
+  }
+  /**
+   * Where the driver of boat `id` goes into the water over its side, at the water's surface: beside
+   * their seat, on its side first, in open water clear of docks, walls and other hulls (a bed a
+   * wader stands on is no obstacle). Undefined while the boat is not at rest, or where neither
+   * side has room.
+   */
+  private overboardPoint(id: string): [number, number, number] | undefined {
+    const t = this.world.get(id, Transform);
+    const spec = this.world.get(id, Boat)?.spec;
+    const status = this.world.get(id, BoatState);
+    if (
+      t === undefined ||
+      spec === undefined ||
+      status === undefined ||
+      status.waitingForWater ||
+      Math.hypot(...status.velocity) > 0.7 ||
+      Math.abs(status.yawRate) > 0.1
+    )
+      return undefined;
+    const mounted = this.world.get(PLAYER, Mounted);
+    const seat = this.world.get(id, Mountable)?.seats.find((s) => s.id === mounted?.seat);
+    const first = (seat?.position[0] ?? 0) >= 0 ? 1 : -1;
+    this.collision.update(this.root, t.pos[0], t.pos[2], t.pos[1]);
+    for (const sign of [first, -first]) {
+      const [x, , z] = vehicleLocalPoint(t, [
+        sign * (spec.width / 2 + OVERBOARD_STEP),
+        0,
+        seat?.position[2] ?? 0,
+      ]);
+      const water = this.boatEnvironment.waterAt(x, z);
+      if (!water) continue;
+      const start = new THREE.Vector3(
+        x - this.collision.origin.x,
+        water.height - 1.2,
+        z - this.collision.origin.z,
+      );
+      const capsule = new Capsule(start, start.clone().add(new THREE.Vector3(0, 1.2, 0)), 0.3);
+      const hit = this.collision.octree.capsuleIntersect(capsule);
+      if (hit && hit.normal.y < 0.7) continue;
+      // Nor past a wall or a dock's side between the hull and that water (a body the capsule
+      // stands wholly inside is not found by it).
+      const from = new THREE.Vector3(
+        t.pos[0] - this.collision.origin.x,
+        water.height + 0.3,
+        t.pos[2] - this.collision.origin.z,
+      );
+      const to = start.clone().setY(from.y);
+      const wall = this.collision.octree.rayIntersect(
+        new THREE.Ray(from, to.clone().sub(from).normalize()),
+      );
+      if (wall && wall.distance < from.distanceTo(to) + 0.3) continue;
+      const person = new OBB(
+        new THREE.Vector3(x, water.height - 0.5, z),
+        new THREE.Vector3(0.32, 0.9, 0.32),
+      );
+      if (this.intersectsObstacle(person, id)) continue;
+      if (
+        [...this.bodiesNear(x, z, x, z, 1)].some(
+          ([other, ot, v, s]) =>
+            other !== id && person.intersectsOBB(this.vehicleBox(ot.pos, s.yaw, v.spec)),
+        )
+      )
+        continue;
+      return [x, water.height, z];
+    }
+    return undefined;
+  }
+  /**
+   * Leave boat `id` over its side at `point` (see {@link overboardPoint}). A driver leaves it
+   * anchored there, as stepping off does; a passenger leaves the helm to whoever has it.
+   */
+  private overboard(id: string, point: [number, number, number]): [number, number, number] {
+    const seat = this.world.get(PLAYER, Mounted)?.seat;
+    const driver =
+      this.world.get(id, Mountable)?.seats.find((s) => s.id === seat)?.role !== 'passenger';
+    this.world.remove(PLAYER, Mounted);
+    this.world.patch(PLAYER, Transform, {
+      pos: [...point],
+      rot: vehicleRotation(this.state(id)?.yaw ?? 0, 0, 0),
+    });
+    if (driver) this.world.set(id, BoatInput, { throttle: 0, steering: 0, anchor: true });
+    this.world.emit('vehicle-unmounted', { actor: PLAYER, vehicle: id });
+    this.forgetMotion();
+    return [...point];
   }
   /** Out of the vehicle: the next one boarded (even this one again) starts a fresh track. */
   private forgetMotion(): void {
@@ -2220,12 +2461,17 @@ export class EarthVehicles {
       );
       const spec = this.world.get(id, Vehicle)?.spec;
       if (spec?.rail) this.swivelTrucks(id, visual, spec.rail.truckCenters, state.yaw);
-      if (this.world.has(id, Boat)) this.trimSails(visual, Math.abs(state.speed));
+      if (this.world.has(id, Boat)) this.trimSails(visual, state as BoatStateData);
     }
     this.paintMap();
+    this.driveCluster();
   }
-  /** Set a sailboat's sails under way and furl them at rest (see {@link SAIL_SET_SPEED}). */
-  private trimSails(visual: VehicleVisual, speed: number): void {
+  /**
+   * Set a sailboat's sails under way and furl them at rest (see {@link SAIL_SET_SPEED}), and trim a
+   * rigged model's to the wind: the boom and jib to leeward, the cloth full, flat or flogging.
+   */
+  private trimSails(visual: VehicleVisual, state: BoatStateData): void {
+    const speed = Math.abs(state.speed);
     let sails = this.sails.get(visual);
     if (sails === undefined) {
       sails = [];
@@ -2239,28 +2485,160 @@ export class EarthVehicles {
     }
     for (const sail of sails)
       sail.visible = sail.visible ? speed > SAIL_FURL_SPEED : speed > SAIL_SET_SPEED;
+    const rig = this.rigOf(visual);
+    if (rig === null) return;
+    const time = this.world.tick / this.world.tickRate;
+    rig.target = sails.some((sail) => sail.visible) ? this.sailTarget(state) : undefined;
+    const pose = rig.trimmer.update(rig.target, time - rig.time, time);
+    rig.time = time;
+    const parts: [SailRigPart | undefined, number, number][] = [
+      [rig.main, pose.main, pose.mainCamber],
+      [rig.jib, pose.jib, pose.jibCamber],
+    ];
+    for (const [part, angle, camber] of parts) {
+      if (part === undefined) continue;
+      // A positive angle swings the sail to port (+x): about the luff, which points up, that is
+      // a negative turn.
+      part.node.quaternion.copy(part.base).multiply(SAIL_TURN.setFromAxisAngle(part.axis, -angle));
+      // Never quite flat: a zero scale would leave the cloth without normals.
+      const across = Math.abs(camber) < 0.03 ? (camber < 0 ? -0.03 : 0.03) : camber;
+      for (const wrap of part.camber) wrap.scale.x = across;
+    }
+  }
+  /** A boat model's sail rig, built once: null for a model without `sail-main` or `sail-jib`. */
+  private rigOf(visual: VehicleVisual): SailRig | null {
+    let rig = this.rigs.get(visual);
+    if (rig !== undefined) return rig;
+    const main = visual.object.getObjectByName('sail-main');
+    const jib = visual.object.getObjectByName('sail-jib');
+    rig =
+      main === undefined && jib === undefined
+        ? null
+        : {
+            ...(main !== undefined ? { main: sailRigPart(main) } : {}),
+            ...(jib !== undefined ? { jib: sailRigPart(jib) } : {}),
+            trimmer: new SailTrimmer(),
+            time: this.world.tick / this.world.tickRate,
+          };
+    this.rigs.set(visual, rig);
+    return rig;
+  }
+  /** The wind over the deck as the sails see it (the boost's extra pace is not sailed). */
+  private sailTarget(state: BoatStateData): SailTrimTarget {
+    const wind = this.windAt?.();
+    const boost = boostSpeedMultiplier(state.boosted);
+    return sailTrimTarget(
+      [wind?.[0] ?? 0, wind?.[2] ?? 0],
+      [state.velocity[0] / boost, state.velocity[1] / boost],
+      state.yaw,
+    );
   }
   /**
-   * Keep the moving map on the mounted road vehicle's centre screen (taken off on leaving), and
-   * paint it from the seat.
+   * How boat `id`'s sails are drawing (`furled` when not set) and the wind they trim to, for a
+   * HUD; undefined for a boat whose model has no sail rig, or whose model has not shown yet.
+   */
+  sailStatus(id: string): EarthSailStatus | undefined {
+    const visual = this.active.get(id);
+    const rig = visual === undefined ? undefined : this.rigs.get(visual);
+    if (rig === undefined || rig === null) return undefined;
+    const wind = this.windAt?.();
+    const [x, z] = [wind?.[0] ?? 0, wind?.[2] ?? 0];
+    const speed = Math.hypot(x, z);
+    // Air moving toward bearing b blows from b + π; east is +X, north -Z.
+    const from = speed > 0 ? (Math.atan2(-x, z) + 2 * Math.PI) % (2 * Math.PI) : 0;
+    const target = rig.target;
+    return {
+      state: target?.state ?? 'furled',
+      ...(target !== undefined
+        ? { apparentWindAngle: target.apparentAngle, apparentWindSpeed: target.apparentSpeed }
+        : {}),
+      windFrom: from,
+      windSpeed: speed,
+    };
+  }
+  /**
+   * Keep the moving map on the mounted road vehicle's centre screen, or the boat's chart plotter
+   * (taken off on leaving), and paint it from the seat.
    */
   private paintMap(): void {
     if (this.mapScreen === undefined) return;
     const id = this.mountedId;
     const visual = id === undefined ? undefined : this.active.get(id);
     const transform = id === undefined ? undefined : this.world.get(id, Transform);
+    const boat = id === undefined ? undefined : this.world.get(id, Boat);
+    if (boat !== undefined) {
+      // A chart at the helm, with the speed and course the boat makes over the ground.
+      const helm = this.world.get(id as string, BoatState);
+      this.mapScreen.update(
+        visual?.object,
+        (model) => findHelmChartDisplay(model, { eye: boat.spec.driverEye }),
+        transform !== undefined && helm !== undefined
+          ? {
+              x: transform.pos[0],
+              z: transform.pos[2],
+              yaw: helm.yaw,
+              speed: Math.hypot(helm.velocity[0], helm.velocity[1]),
+              ground: helm.velocity,
+            }
+          : undefined,
+        this.view === 'cockpit',
+        { zoom: 'sea', street: false, chart: { maxSpeed: boat.spec.maxSpeed } },
+      );
+      return;
+    }
     const state = id === undefined ? undefined : this.world.get(id, VehicleState);
     const spec = id === undefined ? undefined : this.world.get(id, Vehicle)?.spec;
     this.mapScreen.update(
       visual?.object,
       (model) =>
-        // Road vehicles only: a train's desk and a boat's chart plotter are not a car's screen.
+        // Road vehicles only: a train's desk is not a car's screen.
         spec !== undefined && spec.rail === undefined && spec.cycle === undefined
           ? findVehicleCenterDisplay(model, { eye: spec.driverEye })
           : undefined,
       transform !== undefined && state !== undefined
         ? { x: transform.pos[0], z: transform.pos[2], yaw: state.yaw, speed: state.speed }
         : undefined,
+      this.view === 'cockpit',
+    );
+  }
+  /**
+   * Keep live gauges on the mounted road car's instrument cluster (a numbered speedometer on the
+   * left, a working tachometer on the right; taken off on leaving), and turn their needles.
+   */
+  private driveCluster(): void {
+    const id = this.mountedId;
+    const visual = id === undefined ? undefined : this.active.get(id);
+    const spec = id === undefined ? undefined : this.world.get(id, Vehicle)?.spec;
+    const model =
+      spec !== undefined && spec.rail === undefined && spec.cycle === undefined
+        ? visual?.object
+        : undefined;
+    if (this.cluster !== undefined && this.cluster.model !== model) {
+      this.cluster.gauges?.dispose();
+      this.cluster = undefined;
+    }
+    if (model === undefined || spec === undefined) return;
+    if (this.cluster === undefined) {
+      const found = findVehicleCluster(model, { eye: spec.driverEye });
+      const gauges =
+        found === undefined
+          ? undefined
+          : createVehicleClusterGauges(model, found, {
+              maxSpeed: spec.maxSpeed,
+              unit: this.clusterUnit,
+              ...(spec.powertrain !== undefined ? { powertrain: spec.powertrain } : {}),
+            });
+      this.cluster = { model, ...(gauges !== undefined ? { gauges } : {}) };
+    }
+    const state = this.world.get(id as string, VehicleState);
+    if (state === undefined) return;
+    this.cluster.gauges?.update(
+      {
+        speed: state.speed,
+        ...(state.rpm !== undefined ? { rpm: state.rpm } : {}),
+        ...(state.gear !== undefined ? { gear: state.gear } : {}),
+        ...(state.engineLoad !== undefined ? { load: state.engineLoad } : {}),
+      },
       this.view === 'cockpit',
     );
   }
@@ -2420,8 +2798,10 @@ export class EarthVehicles {
   dispose(): void {
     this.disposed = true;
     for (const controller of this.loading.values()) controller.abort();
-    // The screen first: it is a child of a model disposed next.
+    // The screen and gauges first: they are children of a model disposed next.
     this.mapScreen?.dispose();
+    this.cluster?.gauges?.dispose();
+    this.cluster = undefined;
     for (const v of this.active.values()) v.dispose();
     this.active.clear();
     for (const view of this.speedometer?.views ?? []) view.dispose();

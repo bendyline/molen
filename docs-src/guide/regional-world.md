@@ -81,8 +81,13 @@ missing references, and equal-priority overlapping profiles in the same channel 
 
 A profile matches any listed value within a dimension and all specified dimensions together:
 `biomes`, `realms`, `ecoregions`, and architectural atlas `regions`. Higher `priority` wins
-independently for `scatter`, `buildings`, and `wildlife`. A botanical module can refine the vegetation without
+independently for `scatter`, `shore`, `buildings`, and `wildlife`. A botanical module can refine the vegetation without
 changing buildings; a city architecture module can refine buildings without rearranging plants.
+A profile's `shore` names a scatter whose rules apply on top of the habitat's own `scatter`: what
+washes up and grows on beaches is much the same along most coasts, so it is kept once rather than
+in every habitat. The bundled ecology catalog has a temperate shore (seaweed wrack, shells,
+driftwood, dune grass) and a tropical one (shells, driftwood, beach vines), placed by distance from
+mapped water.
 Architecture catalogs may name `stylePack`, matching the resolved style pack's `name` identity
 (the default is `molen-worldgen-default`, distinct from its content-pack ID).
 
