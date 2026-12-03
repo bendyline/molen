@@ -119,6 +119,11 @@ function needle() {
   return { world, portals, walker, collision, run, radius, swap };
 }
 
+/** Seconds a lift trip takes: the cab ridden in view (the portal's `car`), then shade and arrival. */
+function trip(): number {
+  return (placement.portals?.[0]?.car?.seconds ?? 0) + 2;
+}
+
 /** Up from the entrance: the walker in front of the north lift door on the observation level. */
 function upTop() {
   const view = needle();
@@ -126,7 +131,7 @@ function upTop() {
   view.walker.stand(x, 0, z);
   expect(view.portals.reach(view.walker.feet)?.to.title).toBe('Observation level');
   expect(view.portals.use(view.walker.feet)).toBe(true);
-  view.run(2, () => ({ yaw: 0, forward: 0 }));
+  view.run(trip(), () => ({ yaw: 0, forward: 0 }));
   return view;
 }
 
@@ -209,7 +214,7 @@ describe('Space Needle elevator', () => {
   it('takes the walker back down to the entrance', () => {
     const { walker, portals, run } = upTop();
     expect(portals.use(walker.feet)).toBe(true);
-    run(2, () => ({ yaw: 0, forward: 0 }));
+    run(trip(), () => ({ yaw: 0, forward: 0 }));
     expect(portals.transit).toBeUndefined();
     expect(portals.standingOn).toBeUndefined();
     expect(walker.feet.y).toBeCloseTo(0, 1);

@@ -77,7 +77,7 @@ describe('Sammamish tile fixture', () => {
     expect(output.buildings?.vertexCount).toBeLessThanOrEqual(
       worldgenTileBudgetForQuality('balanced', 0).maxBuildingVertices,
     );
-  });
+  }, 30_000); // Loads the default pack and generates twice: 2.1 s alone, 6.6 s in a full run.
 });
 
 it('keeps the shopping-center blocks low-rise without replacing mapped heights', async () => {

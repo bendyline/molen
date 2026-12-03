@@ -898,6 +898,176 @@ A serialized generation request: labeled building outlines, optional labeled pol
           "exclusiveMinimum": 0,
           "maximum": 1,
           "description": "Detail keep fraction in (0, 1]."
+        },
+        "turf": {
+          "type": "object",
+          "properties": {
+            "swards": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Ground appearance the tufts are colored by."
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Typical tuft height, meters."
+                  },
+                  "density": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Tufts per square meter."
+                  }
+                },
+                "required": [
+                  "label",
+                  "height",
+                  "density"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "ground": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ring": {
+                    "minItems": 3,
+                    "type": "array",
+                    "items": {
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "[x, z] in local meters."
+                    },
+                    "description": "Open ring of [x, z] points (no repeated closing point)."
+                  },
+                  "holes": {
+                    "type": "array",
+                    "items": {
+                      "minItems": 3,
+                      "type": "array",
+                      "items": {
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "description": "[x, z] in local meters."
+                      },
+                      "description": "Open ring of [x, z] points (no repeated closing point)."
+                    }
+                  },
+                  "sward": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "description": "Index into swards; absent, no grass."
+                  }
+                },
+                "required": [
+                  "ring"
+                ],
+                "additionalProperties": false
+              },
+              "description": "The ground's own polygons in paint order, later over earlier."
+            },
+            "clear": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ring": {
+                    "minItems": 3,
+                    "type": "array",
+                    "items": {
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "[x, z] in local meters."
+                    },
+                    "description": "Open ring of [x, z] points (no repeated closing point)."
+                  },
+                  "holes": {
+                    "type": "array",
+                    "items": {
+                      "minItems": 3,
+                      "type": "array",
+                      "items": {
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "description": "[x, z] in local meters."
+                      },
+                      "description": "Open ring of [x, z] points (no repeated closing point)."
+                    }
+                  },
+                  "polyline": {
+                    "minItems": 2,
+                    "type": "array",
+                    "items": {
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "[x, z] in local meters."
+                    }
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Polyline width, meters."
+                  },
+                  "radius": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Clearance around the shape, meters."
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "roads",
+                      "buildings",
+                      "water"
+                    ]
+                  }
+                },
+                "required": [
+                  "radius"
+                ],
+                "additionalProperties": false
+              },
+              "description": "What no grass grows on (paving, buildings, water), each cleared by its radius."
+            }
+          },
+          "required": [
+            "swards",
+            "ground",
+            "clear"
+          ],
+          "additionalProperties": false,
+          "description": "Where the ground grows grass, for the batch turf cover (needs maxTurfCells)."
         }
       },
       "required": [
