@@ -46,7 +46,7 @@ const roots = [];
 const quiet = () => {};
 const recipe = 'inputs/recipe.json';
 /** A git checkout whose asset inputs are one recipe file, so equal recipes name equal bundles. */
-async function fixture({ masters = [], source = '{"shape":"cube"}' } = {}) {
+async function fixture({ masters = [], source = '{"shape":"cube"}', data = ['inputs'] } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'molen-assets-'));
   roots.push(root);
   execFileSync('git', ['init', '-q'], { cwd: root });
@@ -57,7 +57,7 @@ async function fixture({ masters = [], source = '{"shape":"cube"}' } = {}) {
       format: 'molen/asset-build@2',
       node: process.versions.node.split('.')[0],
       repository: 'bendyline/molen',
-      inputs: { version: 1, data: ['inputs'], exclude: ['*.md', '*.test.mjs'] },
+      inputs: { version: 1, data, exclude: ['*.md', '*.test.mjs'] },
       generators: [],
       masters,
     }),
@@ -435,6 +435,41 @@ test('seeds from the bundle whose inputs differ least, with the job records that
     3,
     'the records of the three candidates, and no emptied directory',
   );
+});
+
+test('a seed leaves out the outputs of sources this checkout does not have', async () => {
+  // Another branch's bundle: a rail car this checkout has too, and a monorail it never had.
+  const shared = 'content/entities/source/rail/boxcar';
+  const foreign = 'content/entities/source/rail/monorail';
+  const data = ['inputs', 'content'];
+  const seed = await fixture({ data });
+  for (const dir of [shared, foreign]) {
+    await asset(seed, `${dir}/models/recipe.json`, Buffer.from(JSON.stringify({ dir })));
+    await asset(seed, `${dir}/models/source.glb`, Buffer.from(`${dir} geometry`));
+  }
+  await recordJobs(seed, { rail: { record: 'rail' } });
+  const installed = await installFixture(seed);
+  await packAssets({ root: seed, log: quiet });
+  const fresh = await fixture({ data });
+  await asset(fresh, `${shared}/models/recipe.json`, Buffer.from(JSON.stringify({ dir: shared })));
+  const messages = [];
+  const release = await seedAssets({
+    root: fresh,
+    fetchImpl: gitHubServer([{ ...installed, source: seed, published_at: on(1) }]),
+    log: (line) => messages.push(line),
+  });
+  assert.equal(release, installed.release);
+  assert.equal(
+    await readFile(join(fresh, shared, 'models/source.glb'), 'utf8'),
+    `${shared} geometry`,
+  );
+  // Not even a folder: generators that list bundle folders would take one for a bundle.
+  await assert.rejects(readdir(join(fresh, foreign)), /ENOENT/);
+  assert.deepEqual(
+    (await readStamp(fresh)).files.map((file) => file.path),
+    [`${shared}/models/source.glb`],
+  );
+  assert.match(messages.at(-1), /1 restored; 1 of sources not in this checkout left out\)\.$/);
 });
 
 test('among bundles without job records, starts from the newest published one', async () => {
