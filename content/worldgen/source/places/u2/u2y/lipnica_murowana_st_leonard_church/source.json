@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lipnica_murowana_st_leonard_church",
+  "kind": "static-structure",
+  "title": "Church of St Leonard, Lipnica Murowana",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lipnica_murowana_st_leonard_church",
+        "output": "assets/places/u2/u2y/lipnica_murowana_st_leonard_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff56fd342bea73e18e28f79d97a95f387f513b6888c77cf1f374a8c0fd46947b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lipnica_murowana_st_leonard_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "lipnica",
+        "path": "models/lipnica.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/lipnica-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

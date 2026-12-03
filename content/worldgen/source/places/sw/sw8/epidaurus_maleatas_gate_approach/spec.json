@@ -1,0 +1,253 @@
+{
+  "id": "epidaurus_maleatas_gate_approach",
+  "planId": "epidaurus_maleatas_gate_approach",
+  "title": "Inner Stepped Approach at Apollo Maleatas",
+  "assetId": "molen.worldgen.structure.epidaurus_maleatas_gate_approach",
+  "category": "ruins",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.085953668699187,
+    "latitude": 37.59940175
+  },
+  "visualBrief": "The narrow surviving inner stone flight, uneven tread slabs and low edge fragments between the Temenos of the Muses and Roman entrance.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_maleatas_gate_approach/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.openstreetmap.org/node/8530314851",
+    "https://www.argolisculture.gr/en/list-of-monuments/sanctuary-of-apollo-maleatas-epidavros/",
+    "https://commons.wikimedia.org/wiki/File:Plan_of_Sanctuary_of_Apollo_Maleatas.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Apollo_Maleatas_3.JPG",
+    "https://gis.ktimanet.gr/wms/wmsopen/index.html",
+    "https://gis.ktimanet.gr/wms/wmsopen/wmsserver.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=KTBASEMAP&STYLES=&SRS=EPSG:4326&BBOX=23.08472,37.59848,23.08705,37.60004&WIDTH=1230&HEIGHT=1040&FORMAT=image/jpeg"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-maleatas-gate-approach",
+    "title": "Inner Stepped Approach at Apollo Maleatas",
+    "asset": "molen.worldgen.structure.epidaurus_maleatas_gate_approach",
+    "anchor": [
+      23.085953668699187,
+      37.59940175
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 417.5697257171926,
+    "bounds": [
+      23.08589073838012,
+      37.59935003404953,
+      23.086015651863786,
+      37.59945346596579
+    ],
+    "minLevel": 16,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Inner Stepped Approach at Apollo Maleatas",
+        "Inner Stepped Approach",
+        "Temenos and Roman gate inner approach"
+      ],
+      "maxDistance": 7
+    },
+    "source": "https://gis.ktimanet.gr/wms/wmsopen/wmsserver.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=KTBASEMAP&STYLES=&SRS=EPSG:4326&BBOX=23.08472,37.59848,23.08705,37.60004&WIDTH=1230&HEIGHT=1040&FORMAT=image/jpeg",
+    "note": "The approximate visible inner stone run lies between the separate Temenos and Roman Propylon. Stock terrain, archive paths and other ruins remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f5ab4edb7d99df08bc71ae5bb5b0995242e15c29d5e65c2e2ca6072641a89480"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "exposed": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.43,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_maleatas_gate_approach/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.085
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 417.5697257171926,
+    "scale": 0.43,
+    "focus": {
+      "center": [
+        0,
+        0.28,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "inner-stepped-stone-run",
+      "position": [
+        -7,
+        6,
+        9
+      ],
+      "lookAt": [
+        0.1,
+        0.22,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "worn-treads-and-rubble-edges",
+      "position": [
+        -3,
+        2.45,
+        5
+      ],
+      "lookAt": [
+        0.3,
+        0.2,
+        -0.7
+      ],
+      "fov": 52
+    },
+    {
+      "name": "opened-approach-and-northeast-exit",
+      "position": [
+        8,
+        4.6,
+        -6
+      ],
+      "lookAt": [
+        0.1,
+        0.35,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "interior-footprint",
+      "position": [
+        0,
+        16,
+        3
+      ],
+      "lookAt": [
+        0,
+        0.15,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The visible inner run is registered approximately between the existing steps, Temenos and Skana. Exact joints, tread count under cover, and micrograde are uncertain.",
+    "The separate nine-step Roman Propylon and longer walking routes keep their own geometry. Stock grade closes the ends of the short modeled stone run."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2.829772472381592,
+      -0.49943721294403076,
+      -3.473109722137451
+    ],
+    "max": [
+      3.026585340499878,
+      0.54011070728302,
+      3.4341912269592285
+    ]
+  },
+  "size": [
+    5.85635781288147,
+    1.0395479202270508,
+    6.90730094909668
+  ],
+  "mesh": {
+    "triangles": 880,
+    "vertices": 1600,
+    "materials": 2,
+    "bytes": 70196,
+    "sha256": "sha256:b1a769443d81c4d0a78a3357ab78b98a2e7a3e50de4207839d90767f00cc6b17"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

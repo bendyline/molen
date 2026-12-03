@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.university_of_virginia_pavilion_i",
+  "kind": "static-structure",
+  "title": "University of Virginia Pavilion I",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.university_of_virginia_pavilion_i",
+        "output": "assets/places/dq/dqb/university_of_virginia_pavilion_i/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5aef4e56bc1c7871ba86c4054a129f9839e430579957feff87795d19b62b343e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "university_of_virginia_pavilion_i",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "uva-pavilion-i",
+        "path": "models/uva-pavilion-i.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

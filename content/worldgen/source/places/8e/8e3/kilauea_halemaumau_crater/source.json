@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kilauea_halemaumau_crater",
+  "kind": "static-structure",
+  "title": "Halemaʻumaʻu Crater, Kīlauea",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kilauea_halemaumau_crater",
+        "output": "assets/places/8e/8e3/kilauea_halemaumau_crater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a9f7bc6fd75f366398feceb7af8569c644af9a99dcc53df0cd040d92eacb4de"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kilauea_halemaumau_crater",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "crater-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

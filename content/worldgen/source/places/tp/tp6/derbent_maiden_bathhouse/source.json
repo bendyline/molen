@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.derbent_maiden_bathhouse",
+  "kind": "static-structure",
+  "title": "Derbent Maiden Bathhouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.derbent_maiden_bathhouse",
+        "output": "assets/places/tp/tp6/derbent_maiden_bathhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:981c34d5d1e8c4985dff4001bae62d867f8b75158d21a629f607eb6dde6e8d7f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "derbent_maiden_bathhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "derbent-maiden-bath-and-roof-vaults-model",
+        "path": "models/derbent-maiden-bath-and-roof-vaults-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

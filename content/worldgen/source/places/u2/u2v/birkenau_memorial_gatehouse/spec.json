@@ -1,0 +1,378 @@
+{
+  "id": "birkenau_memorial_gatehouse",
+  "planId": "birkenau_memorial_gatehouse",
+  "title": "Auschwitz II–Birkenau memorial gatehouse",
+  "assetId": "molen.worldgen.structure.birkenau_memorial_gatehouse",
+  "category": "landmark",
+  "mapFeatureId": "way/29945661",
+  "wikidataId": "Q81787550",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.180892407894135,
+    "latitude": 50.034543725500264
+  },
+  "visualBrief": "Preserved brick gatehouse at the Auschwitz II–Birkenau memorial, with two gabled wings, the glazed watchtower, an open rail arch and a separate pedestrian passage.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2v/birkenau_memorial_gatehouse/models/gatehouse.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/31/",
+    "https://www.auschwitz.org/en/gallery/memorial/former-auschwitz-ii-birkenau-site/",
+    "https://www.openstreetmap.org/way/29945661",
+    "https://www.wikidata.org/wiki/Q81787550",
+    "https://build.protomaps.com/20261130.pmtiles",
+    "https://commons.wikimedia.org/wiki/File:Auschwitz_II-Birkenau_(main_gate).JPG",
+    "https://commons.wikimedia.org/wiki/File:Main_entrance_building_of_Auschwitz-Birkenau_(O%C5%9Bwi%C4%99cim,_Poland_2014)_(14136020189).jpg"
+  ],
+  "geographicProposal": {
+    "id": "birkenau-memorial-gatehouse",
+    "title": "Auschwitz II–Birkenau memorial gatehouse",
+    "asset": "molen.worldgen.structure.birkenau_memorial_gatehouse",
+    "anchor": [
+      19.180892407894135,
+      50.034543725500264
+    ],
+    "heading": 1.5473019560798833,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 233.19653207880765,
+    "bounds": [
+      19.180796732634736,
+      50.03419455462313,
+      19.1809880832521,
+      50.03489289653256
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q81787550",
+      "names": [
+        "Auschwitz II–Birkenau memorial gatehouse",
+        "Wartownia",
+        "Guardhouse",
+        "Gatehouse Auschwitz II",
+        "Główna wieża wartownicza / Brama obozu zagłady"
+      ],
+      "maxDistance": 10
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          36.734,
+          3.9328
+        ],
+        [
+          -36.7407,
+          3.9328
+        ],
+        [
+          -36.7337,
+          -3.9328
+        ],
+        [
+          36.741,
+          -3.9328
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "The named archived outer shell and tower subdivisions are contained within this footprint. Preserve the mapped rail and adjacent service path."
+    },
+    "source": "https://www.openstreetmap.org/way/29945661",
+    "note": "Replace the procedural gatehouse and integral tower parts with the preserved standing exterior. The independently mapped rail and visitor passage remain in place.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:8956f7568f9ac6b2959fcf5d997adf672f59dd36d2578551d5f59601bcfc330f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "arch": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.89
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.91
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.87
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.83
+      },
+      "door": {
+        "slot": "door",
+        "graph": "metal_painted",
+        "roughness": 0.91
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "muted historic glazing",
+        "roughness": 0.38
+      }
+    },
+    "errorMeters": 0.56,
+    "module": "content/worldgen/source/places/u2/u2v/birkenau_memorial_gatehouse/models/gatehouse.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "arch": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.87
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "door": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "muted historic glazing",
+            "roughness": 0.38
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "arch": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.87
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "door": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "muted historic glazing",
+            "roughness": 0.38
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "arch": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.87
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "door": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "muted historic glazing",
+            "roughness": 0.38
+          }
+        },
+        "errorMeters": 0.036
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        6.5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-elevation",
+      "position": [
+        0.3,
+        4.1,
+        -67
+      ],
+      "lookAt": [
+        0,
+        6.8,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "east-oblique",
+      "position": [
+        -42,
+        14,
+        39
+      ],
+      "lookAt": [
+        0,
+        6.5,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "two-archways",
+      "position": [
+        -19,
+        2,
+        -26
+      ],
+      "lookAt": [
+        -7,
+        5.3,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The model represents the standing memorial exterior. The historic rail alignment, paths, neighboring buildings and other camp structures remain independent.",
+    "Window openings, the accessible side passage profile and some door, eave and chimney details are estimated from daylight photographs. Interiors remain outside this scope.",
+    "The gatehouse is placed on stock Terrarium at its mapped footprint. Earthworks and landscaping remain stock."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -36.915000915527344,
+      -0.33000001311302185,
+      -4.179999828338623
+    ],
+    "max": [
+      36.915000915527344,
+      16.899999618530273,
+      4.179999828338623
+    ]
+  },
+  "size": [
+    73.83000183105469,
+    17.229999631643295,
+    8.359999656677246
+  ],
+  "mesh": {
+    "triangles": 2974,
+    "vertices": 5934,
+    "materials": 6,
+    "bytes": 253056,
+    "sha256": "sha256:1e84cc4d8f39b64f9f031525118d5dac17c1e0b264cd4a4d5b65dc4e542a5a62"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

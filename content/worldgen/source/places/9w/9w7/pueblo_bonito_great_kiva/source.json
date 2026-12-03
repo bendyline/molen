@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pueblo_bonito_great_kiva",
+  "kind": "static-structure",
+  "title": "Pueblo Bonito Great Kiva",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pueblo_bonito_great_kiva",
+        "output": "assets/places/9w/9w7/pueblo_bonito_great_kiva/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2abaea1b186481a567bc613bddcc7893b42a9e256faa846868549ce39518e489"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pueblo_bonito_great_kiva",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "kiva",
+        "path": "models/kiva.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "kiva-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

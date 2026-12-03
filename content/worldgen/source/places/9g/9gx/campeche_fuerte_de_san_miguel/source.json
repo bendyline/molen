@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.campeche_fuerte_de_san_miguel",
+  "kind": "static-structure",
+  "title": "Fort of San Miguel, Campeche",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.campeche_fuerte_de_san_miguel",
+        "output": "assets/places/9g/9gx/campeche_fuerte_de_san_miguel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b563eb140f022e1c097c83a45fddde1ebc1a02eb80314a480c38033b2ee7ed34"
+      }
+    ],
+    "generators": [
+      {
+        "id": "campeche_fuerte_de_san_miguel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "fort",
+        "path": "models/fort.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

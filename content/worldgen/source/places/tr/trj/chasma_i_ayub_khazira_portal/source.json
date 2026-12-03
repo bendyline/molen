@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chasma_i_ayub_khazira_portal",
+  "kind": "static-structure",
+  "title": "Chasma-i Ayub Khazira Portal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "ayub-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chasma_i_ayub_khazira_portal",
+        "output": "assets/places/tr/trj/chasma_i_ayub_khazira_portal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5892990f15aec6eba60cb4004d13722f05c90e088bed668f03ec4675d80d882"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chasma_i_ayub_khazira_portal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "id": "skogskyrkogarden_southeast_perimeter_wall",
+  "planId": "skogskyrkogarden_southeast_perimeter_wall",
+  "title": "Skogskyrkogården southeast perimeter wall",
+  "assetId": "molen.worldgen.structure.skogskyrkogarden_southeast_perimeter_wall",
+  "category": "boundary-wall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.107638150000042,
+    "latitude": 59.27019851879288
+  },
+  "visualBrief": "The two-metre granite boundary wall from the southeastern junction to the south side of the Vårhimmelsvägen gate. Its large irregular stone faces follow the stock land grade, with a broad crown and open roadside access.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6s/skogskyrkogarden_southeast_perimeter_wall/models/boundary-wall.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/558/",
+    "https://skogskyrkogarden.stockholm/en/visiting/outdoor-exhibition/the-wall/",
+    "https://commons.wikimedia.org/wiki/File:Skogskyrkogarden_CementeryWall1.jpg",
+    "https://www.openstreetmap.org/way/90378795"
+  ],
+  "geographicProposal": {
+    "id": "skogskyrkogarden-southeast-perimeter-wall",
+    "title": "Skogskyrkogården southeast perimeter wall",
+    "asset": "molen.worldgen.structure.skogskyrkogarden_southeast_perimeter_wall",
+    "anchor": [
+      18.107638150000042,
+      59.27019851879288
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 37.190979300296135,
+    "bounds": [
+      18.105345040207048,
+      59.26755287389837,
+      18.109931259792997,
+      59.27284416368739
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Skogskyrkogården southeast perimeter wall",
+        "Skogskyrkogården southeast perimeter wall"
+      ],
+      "maxDistance": 15
+    },
+    "source": "https://www.openstreetmap.org/way/90378795",
+    "note": "Place this geographically bounded portion of the stone wall at exactly its surveyed east edge. Retain the gate approach, stock ground and the separate other wall section.",
+    "reviewSurface": "ground",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:27447d829ef766402d29ba2300bab571b2ac38180be11127289a291f9d7307ab"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "face": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.96
+      },
+      "crown": {
+        "slot": "roof",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 1.35,
+    "module": "content/worldgen/source/places/u6/u6s/skogskyrkogarden_southeast_perimeter_wall/models/boundary-wall.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "face": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "crown": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.62
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "face": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "crown": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "face": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "crown": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.09
+      }
+    },
+    "sharedGeometry": {
+      "path": "packages/worldgen/scripts/woodland-granite-wall.mjs",
+      "sha256": "sha256:1482aae1d02b096742b03683a7b5738dd61182560d3daaa6f606c46037c5aa39"
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        35.376658803349386,
+        -1.9642222999999999,
+        52.69376814728142
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rough-granite-wall-along-the-grade",
+      "position": [
+        -1.0702320810041694,
+        2.7909471999999997,
+        101.6269561963745
+      ],
+      "lookAt": [
+        41.1930753021618,
+        -1.8474611,
+        40.19423767561665
+      ],
+      "fov": 49
+    },
+    {
+      "name": "individual-granite-boulders-and-dry-joints",
+      "position": [
+        41.68833850087817,
+        -0.24338939999999987,
+        60.699483171645525
+      ],
+      "lookAt": [
+        38.47874760271601,
+        -2.0735306,
+        46.027351895726866
+      ],
+      "fov": 57
+    },
+    {
+      "name": "wall-alignment-from-above",
+      "position": [
+        -78.27459321133072,
+        117.2550518,
+        85.97617343810529
+      ],
+      "lookAt": [
+        58.642324798599006,
+        -3.3140666,
+        2.695646260622368
+      ],
+      "fov": 55
+    },
+    {
+      "name": "open-varhimmelsvagen-approach",
+      "position": [
+        102.28321564396228,
+        12.1860909,
+        -293.87713003854617
+      ],
+      "lookAt": [
+        81.28321564396228,
+        6.8860909,
+        -297.27713003854615
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The model follows the OSM wall way and the visible terrain. Block shapes, crown and width are representative approximations from a dated exterior reference of the eastern wall.",
+    "The geometry terminates at the real Vårhimmelsvägen access. Terrain, adjacent street geometry and the rest of the cemetery boundary render through independent sources."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -128.58206176757812,
+      -4.06748104095459,
+      -292.5718078613281
+    ],
+    "max": [
+      128.9095001220703,
+      16.4111328125,
+      292.95172119140625
+    ]
+  },
+  "size": [
+    257.49156188964844,
+    20.47861385345459,
+    585.5235290527344
+  ],
+  "mesh": {
+    "triangles": 20498,
+    "vertices": 60116,
+    "materials": 2,
+    "bytes": 2412172,
+    "sha256": "sha256:b34dad8f7d950c0ac537f2963bd729368feb88a7915e51ebbde76dc481a985c6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

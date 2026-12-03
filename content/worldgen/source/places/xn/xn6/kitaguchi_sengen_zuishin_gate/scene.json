@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Kitaguchi Sengen Zuishin Gate",
+  "seed": "kitaguchi_sengen_zuishin_gate",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [9.868949240164568, 7.7, -11.58809047665124],
+    "lookAt": [0.607465279994736, 4, -0.7943462303057257],
+    "fov": 60
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.kitaguchi_sengen_zuishin_gate",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [0.48, 0.77, -0.42],
+            "color": "#fffaf5",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b16_tokyo_skytree",
         "output": "assets/places/xn/xn7/b16_tokyo_skytree/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:4fd8b685a97e1c7fc97abac4f1d4089ac8c046455a1268225c258fb5c4cff520"
+        "sha256": "sha256:ce16bece018886419f9fad1cccdc43848b3e2e08c7fb4627ad135fd97f350b29"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b16_tokyo_skytree",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

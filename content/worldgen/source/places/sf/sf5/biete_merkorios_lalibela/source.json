@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.biete_merkorios_lalibela",
+  "kind": "static-structure",
+  "title": "Biete Merkorios",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.biete_merkorios_lalibela",
+        "output": "assets/places/sf/sf5/biete_merkorios_lalibela/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:26031a22b033c8e17aeee710fdc1d11735b12612f2814c4a0eabe77e323ec4ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "biete_merkorios_lalibela",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "biete-merkorios-lalibela-rock-cut-model",
+        "path": "models/biete-merkorios-lalibela-rock-cut-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.archangels_michael_gabriel_gorodets_pskov",
+  "kind": "static-structure",
+  "title": "Church of the Archangels Michael and Gabriel, Pskov",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.archangels_michael_gabriel_gorodets_pskov",
+        "output": "assets/places/ud/udk/archangels_michael_gabriel_gorodets_pskov/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0859c2549c5c44bad5760a53c35d78e4a3dd1b64b065354a06dbf5eba4055e9f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "archangels_michael_gabriel_gorodets_pskov",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "archangels-michael-gabriel-gorodets-pskov-model",
+        "path": "models/archangels-michael-gabriel-gorodets-pskov-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

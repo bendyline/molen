@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_stepanos_monastery",
+  "kind": "static-structure",
+  "title": "Saint Stepanos Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_stepanos_monastery",
+        "output": "assets/places/tn/tnb/saint_stepanos_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:97d24982ea6a79806d298031e570f90c394416031729104d183bb343fb77a24d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_stepanos_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "saint-stepanos-model",
+        "path": "models/saint-stepanos-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

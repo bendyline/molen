@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_church",
+  "kind": "static-structure",
+  "title": "Castle Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_church",
+        "output": "assets/places/u3/u30/castle_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:021b99947e6c2d051e27af9a9ed78fd2b3a1e8f538976e5735183b15de2a80d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "wittenberg-schlosskirche-and-bell-tower-model",
+        "path": "models/wittenberg-schlosskirche-and-bell-tower-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

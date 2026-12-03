@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "National Museum of Indonesia",
+  "seed": "national_museum_of_indonesia",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [190.904977, 12.961529, 32.12709],
+    "lookAt": [45.949407, 5.961529, 7.069503],
+    "fov": 56
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.national_museum_of_indonesia",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [0.57, 0.78, 0.26],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -7.778471, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [620, 1.18, 620] },
+          "materialRef": "palette:#a4a785",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_nazaire_basilica_carcassonne",
+  "kind": "static-structure",
+  "title": "Basilique Saint-Nazaire, Carcassonne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_nazaire_basilica_carcassonne",
+        "output": "assets/places/sp/sp9/saint_nazaire_basilica_carcassonne/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9ef6b7845d5045050c53beb1cce6d698a368b593a85431a611b77c62d593fb54"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_nazaire_basilica_carcassonne",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/aerial-fit.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

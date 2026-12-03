@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Rock Sanctuary below San Biagio, Agrigento",
+  "seed": "agrigento_demetra_rock_sanctuary",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [17.870085475487883, 5.05, 5.313010316991923],
+    "lookAt": [-1.6398045245121153, 2.11, -2.754069683008077],
+    "fov": 51
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.agrigento_demetra_rock_sanctuary",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#888888", "intensity": 1.15 },
+          "sun": {
+            "direction": [0.69, 0.76, 0.49],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

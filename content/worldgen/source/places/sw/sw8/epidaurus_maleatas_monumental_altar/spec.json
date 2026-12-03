@@ -1,0 +1,265 @@
+{
+  "id": "epidaurus_maleatas_monumental_altar",
+  "planId": "epidaurus_maleatas_monumental_altar",
+  "title": "Monumental Altar of Apollo Maleatas",
+  "assetId": "molen.worldgen.structure.epidaurus_maleatas_monumental_altar",
+  "category": "ruins",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.08573156097561,
+    "latitude": 37.5993665
+  },
+  "visualBrief": "The surviving pale altar of the Apollo Maleatas sanctuary. Its elongated bed, two west-facing treads, raised limestone end groups and broken center blocks follow the aerial and ground views.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_maleatas_monumental_altar/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.argolisculture.gr/en/list-of-monuments/sanctuary-of-apollo-maleatas-epidavros/",
+    "https://pausanias-footsteps.nl/regios/argolis/apollo-maleatas/?lang=en",
+    "https://commons.wikimedia.org/wiki/File:Plan_of_Sanctuary_of_Apollo_Maleatas.jpg",
+    "https://gis.ktimanet.gr/wms/wmsopen/index.html",
+    "https://gis.ktimanet.gr/wms/wmsopen/wmsserver.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=KTBASEMAP&STYLES=&SRS=EPSG:4326&BBOX=23.08472,37.59848,23.08705,37.60004&WIDTH=1230&HEIGHT=1040&FORMAT=image/jpeg"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-maleatas-monumental-altar",
+    "title": "Monumental Altar of Apollo Maleatas",
+    "asset": "molen.worldgen.structure.epidaurus_maleatas_monumental_altar",
+    "anchor": [
+      23.08573156097561,
+      37.5993665
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 415.947867710914,
+    "bounds": [
+      23.08567478717135,
+      37.59928403427647,
+      23.085794017706704,
+      37.599459465718716
+    ],
+    "minLevel": 16,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Monumental Altar of Apollo Maleatas",
+        "Monumental Altar"
+      ],
+      "maxDistance": 14
+    },
+    "source": "https://gis.ktimanet.gr/wms/wmsopen/wmsserver.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=KTBASEMAP&STYLES=&SRS=EPSG:4326&BBOX=23.08472,37.59848,23.08705,37.60004&WIDTH=1230&HEIGHT=1040&FORMAT=image/jpeg",
+    "note": "Additive altar in the open precinct. All archived protective shells, roads and terrain remain native. The stoa, temple and Temenos of the Muses have independent fabric.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d1795e38d9775ff83488724830661b7a3b6b9747813436c8b7eaedaef7c55611"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "weathered": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.21,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_maleatas_monumental_altar/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.053
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "weathered": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.023
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.54,
+        -0.6
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "altar-over-precinct",
+      "position": [
+        14,
+        11,
+        12
+      ],
+      "lookAt": [
+        0,
+        0.6,
+        -0.6
+      ],
+      "fov": 47
+    },
+    {
+      "name": "pale-end-blocks-and-weathered-center",
+      "position": [
+        16,
+        4.65,
+        -2.9
+      ],
+      "lookAt": [
+        0,
+        0.65,
+        -0.65
+      ],
+      "fov": 54
+    },
+    {
+      "name": "west-treads-and-center-stones",
+      "position": [
+        -12,
+        5.65,
+        7.3
+      ],
+      "lookAt": [
+        0,
+        0.62,
+        -0.8
+      ],
+      "fov": 53
+    },
+    {
+      "name": "altar-native-overhead",
+      "position": [
+        1.2,
+        29,
+        0.7
+      ],
+      "lookAt": [
+        0.08,
+        0.67,
+        -0.7
+      ],
+      "fov": 43
+    },
+    {
+      "name": "north-end-and-footing",
+      "position": [
+        -6.5,
+        3.4,
+        -12
+      ],
+      "lookAt": [
+        0.5,
+        0.22,
+        -4.5
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The sanctuary point locates the wider site. The independent altar footprint is an aerial control and has no individual PMTiles owner.",
+    "The coarse terrain grid descends along the long axis across the terrace. The modeled bedding follows retained grade and the masonry heights are photo estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -2.848489284515381,
+      -2.147857189178467,
+      -8.019797325134277
+    ],
+    "max": [
+      3.3080124855041504,
+      2.6322739124298096,
+      6.753503322601318
+    ]
+  },
+  "size": [
+    6.156501770019531,
+    4.780131101608276,
+    14.773300647735596
+  ],
+  "mesh": {
+    "triangles": 2260,
+    "vertices": 4088,
+    "materials": 2,
+    "bytes": 176324,
+    "sha256": "sha256:4f6bc97228ef37b632f8af594de2908317d05b6cebd874f232a4478a03d737b6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "format": "molen/scene@3",
+  "name": "Landwasser Viaduct, Switzerland neutral geometry study",
+  "seed": "landwasser_viaduct",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": { "mode": "fixed", "position": [7, -9, 143], "lookAt": [1, -21, -12], "fov": 44 },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.landwasser_viaduct",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.44, 0.75, 0.48],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -64.36, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [400, 1.18, 400] },
+          "materialRef": "palette:#b7b6af",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

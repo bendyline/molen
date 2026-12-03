@@ -1,0 +1,395 @@
+{
+  "id": "barog_tunnel_33_station_portal",
+  "planId": "barog_tunnel_33_station_portal",
+  "title": "Barog Tunnel 33 Station Portal",
+  "assetId": "molen.worldgen.structure.barog_tunnel_33_station_portal",
+  "category": "railway-tunnel-portal",
+  "mapFeatureId": "way/86812020",
+  "wikidataId": "Q82523553",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 77.0815345,
+    "latitude": 30.8900639
+  },
+  "visualBrief": "A turquoise masonry headwall with dressed stone voussoirs, white castellations and a painted number board opens into the first few metres of Barog’s rail tunnel.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tt/ttq/barog_tunnel_33_station_portal/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/944/",
+    "https://whc.unesco.org/archive/advisory_body_evaluation/944ter.pdf",
+    "https://commons.wikimedia.org/wiki/File:A_train_passing_though_Barog_Tunnel_at_Barog_Railway_Station,_Himachal_Pradesh.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tunnel_33_entrance.jpg",
+    "https://www.openstreetmap.org/way/86812020"
+  ],
+  "geographicProposal": {
+    "id": "barog-tunnel-33-station-portal",
+    "title": "Barog Tunnel 33 Station Portal",
+    "asset": "molen.worldgen.structure.barog_tunnel_33_station_portal",
+    "anchor": [
+      77.0815345,
+      30.8900639
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1541.2853231160977,
+    "bounds": [
+      77.08134723188547,
+      30.889917406226544,
+      77.08165040767024,
+      30.89015664111033
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q82523553",
+      "names": [
+        "Barog Tunnel 33 Station Portal",
+        "Barog Tunnel",
+        "Tunnel No. 33",
+        "Tunnel 33",
+        "Kalka–Shimla Railway Tunnel 33"
+      ],
+      "maxDistance": 9
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          1.9096609829248368,
+          -8.323947076375159
+        ],
+        [
+          9.072574050014014,
+          2.2479768920103087
+        ],
+        [
+          -8.726671472326437,
+          14.307697404337429
+        ],
+        [
+          -15.889584539415614,
+          3.73577343595196
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Expose the mapped station-side arch at the rail join. The model re-creates a short run of tunnel and a sampled hillside edge while preserving the existing railway and paved approach."
+    },
+    "source": "https://www.openstreetmap.org/way/86812020",
+    "note": "The painted station-side portal on the Kalka–Shimla Railway, aligned with the independently rendered rail join.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d4ab0bf9e8adb5c49f6e1df171319c7a033bb1b53d48641b4a27695c7d94feaf"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.97
+      },
+      "bed": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.98
+      },
+      "soil": {
+        "slot": "trim",
+        "graph": "earth_rammed",
+        "roughness": 0.98
+      },
+      "sign": {
+        "slot": "trim",
+        "localRef": "barog-number-and-entrance-name",
+        "roughness": 0.87
+      }
+    },
+    "errorMeters": 0.66,
+    "module": "content/worldgen/source/places/tt/ttq/barog_tunnel_33_station_portal/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "soil": {
+            "slot": "trim",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "sign": {
+            "slot": "trim",
+            "localRef": "barog-number-and-entrance-name",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "soil": {
+            "slot": "trim",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "sign": {
+            "slot": "trim",
+            "localRef": "barog-number-and-entrance-name",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.082
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "soil": {
+            "slot": "trim",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "sign": {
+            "slot": "trim",
+            "localRef": "barog-number-and-entrance-name",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.028
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.55,
+    "focus": {
+      "center": [
+        -2.011728679966851,
+        2.65,
+        1.3630288765095302
+      ]
+    },
+    "cameraYaw": 1.64,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "headwall-from-the-kalka-shimla-approach",
+      "position": [
+        13.082764107484188,
+        4.86,
+        -12.246276303755499
+      ],
+      "lookAt": [
+        -0.0993446261712025,
+        2.8,
+        0.06731006797577926
+      ],
+      "fov": 57
+    },
+    {
+      "name": "painted-number-and-white-voussoirs",
+      "position": [
+        8.67541210027342,
+        3.77,
+        -4.488844493901467
+      ],
+      "lookAt": [
+        -0.3528376982753523,
+        3.5,
+        -0.44945028498795214
+      ],
+      "fov": 61
+    },
+    {
+      "name": "arched-barrel-and-open-track-axis",
+      "position": [
+        2.5095008815466824,
+        1.51,
+        -1.929794114799925
+      ],
+      "lookAt": [
+        -6.688394590964736,
+        1.66,
+        4.640374747318762
+      ],
+      "fov": 69
+    },
+    {
+      "name": "stone-pier-and-masonry-courses",
+      "position": [
+        2.045008756300836,
+        1.69,
+        -5.8065514022225715
+      ],
+      "lookAt": [
+        -1.9837564501942777,
+        2.84,
+        -2.6782849636124606
+      ],
+      "fov": 63
+    },
+    {
+      "name": "headwall-parapet-and-hillside",
+      "position": [
+        16.17653619809291,
+        11.62,
+        0.8773121632519336
+      ],
+      "lookAt": [
+        -1.6837583847054578,
+        3.51,
+        1.454873775258207
+      ],
+      "fov": 51
+    },
+    {
+      "name": "mapped-portal-and-approach",
+      "position": [
+        5.1504746868734665,
+        35.1,
+        -2.9702542820229496
+      ],
+      "lookAt": [
+        -1.9072837935906635,
+        1,
+        1.6063214282037104
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The model covers the station-side portal and 9.83 m of visible bore. A dark visual boundary closes the distant view beyond the modeled bore. The railway lines, entire tunnel route, other entrance and station buildings remain independent.",
+    "The station-side tunnel junction and opening direction follow the mapped rail centerlines. The approximate opening dimensions and threshold use the two photographs and sampled local ground.",
+    "Terrarium smooths the hill at the actual headwall. A small patch restores recognizable overburden around the opening and follows native terrain samples at its perimeter. The rail, pavement and underlying heights remain in the host."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15.8895845413208,
+      -7.726158142089844,
+      -8.323946952819824
+    ],
+    "max": [
+      9.0725736618042,
+      6.327687740325928,
+      14.307697296142578
+    ]
+  },
+  "size": [
+    24.962158203125,
+    14.053845882415771,
+    22.631644248962402
+  ],
+  "mesh": {
+    "triangles": 2112,
+    "vertices": 5120,
+    "materials": 6,
+    "bytes": 213432,
+    "sha256": "sha256:d54993f936b20afac3ac82fe28265497f70ba5856d4445d435b100da6e23d2dd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

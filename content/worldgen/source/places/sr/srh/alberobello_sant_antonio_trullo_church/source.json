@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alberobello_sant_antonio_trullo_church",
+  "kind": "static-structure",
+  "title": "Sant’Antonio Trullo Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alberobello_sant_antonio_trullo_church",
+        "output": "assets/places/sr/srh/alberobello_sant_antonio_trullo_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e880e111dde00808a6a5b9c4f64209e023b1311dcd02fb83c27dd91dbd6457e0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alberobello_sant_antonio_trullo_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sant-antonio",
+        "path": "models/sant-antonio.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

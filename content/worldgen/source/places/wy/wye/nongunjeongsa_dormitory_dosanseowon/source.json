@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nongunjeongsa_dormitory_dosanseowon",
+  "kind": "static-structure",
+  "title": "Nongunjeongsa Dormitory, Dosanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nongunjeongsa_dormitory_dosanseowon",
+        "output": "assets/places/wy/wye/nongunjeongsa_dormitory_dosanseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:503b3f9899060dee3000bee83173ff4bdca2470c8d35eae05d9b52414b96ba44"
+      }
+    ],
+    "generators": [
+      {
+        "id": "nongunjeongsa_dormitory_dosanseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

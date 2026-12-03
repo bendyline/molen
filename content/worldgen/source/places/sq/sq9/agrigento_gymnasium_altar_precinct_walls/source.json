@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_gymnasium_altar_precinct_walls",
+  "kind": "static-structure",
+  "title": "Surviving walls around the Gymnasium altar, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_gymnasium_altar_precinct_walls",
+        "output": "assets/places/sq/sq9/agrigento_gymnasium_altar_precinct_walls/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0bcf3691431f2d8921230078e8f37fe17eb944dba9718b26770754933bb693a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_gymnasium_altar_precinct_walls",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

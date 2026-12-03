@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_palace_of_caserta",
+  "kind": "static-structure",
+  "title": "Royal Palace of Caserta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_palace_of_caserta",
+        "output": "assets/places/sr/sr6/royal_palace_of_caserta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2389072a09e1df1436e74b853e200af4b4ce35d5c2d5abaf7036237846760372"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_palace_of_caserta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "palace",
+        "path": "models/palace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "caserta-layout.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

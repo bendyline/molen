@@ -168,6 +168,7 @@ import type { EarthContent } from './content';
 import { EarthDioramaDirector, type EarthDioramaOptions, type EarthDioramas } from './dioramas';
 import { createEarthFleet, type EarthFleetOptions } from './fleet';
 import { composeEarthGroundGrading } from './ground-grading';
+import { withEarthLandcoverPatches } from './landcover-patches';
 import {
   type EarthLocality,
   type EarthLocateOptions,
@@ -227,7 +228,7 @@ import { createEarthTilePreloader } from './preload';
 import { createRegionalGroundColor } from './regional-ground';
 import { createEarthRoadAlignments } from './road-alignments';
 import { createEarthRoadSigns } from './road-signs';
-import { createEarthSiteGrading } from './site-grades';
+import { createEarthSiteGradingStages } from './site-grades';
 import { createSnowPace } from './snow';
 import { EarthVehicles } from './vehicles';
 import {
@@ -1460,6 +1461,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       };
       const frame = { latitude: frameLatitude };
       const metersPerUnit = terrainPackageMetersPerUnit(pkg, frame);
+      const landcoverPatches =
+        pkg.coordinateSpace.kind === 'geospatial' && pkg.landcover?.encoding === 'mvt'
+          ? content?.landcoverPatches
+          : undefined;
+      const landcoverColors = landcoverPatches
+        ? { ...landcoverPatches.colors, ...options.style?.landcover }
+        : options.style?.landcover;
       const fleet =
         content?.fleet && ambientContent
           ? createEarthFleet(
@@ -1522,9 +1530,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 ...(options.vegetationMonth !== undefined
                   ? { vegetationMonth: options.vegetationMonth }
                   : {}),
-                ...(options.style?.landcover !== undefined
-                  ? { landcoverColors: options.style.landcover }
-                  : {}),
+                ...(landcoverColors !== undefined ? { landcoverColors } : {}),
                 groundMaterial: fieldMaterial,
                 ...(farGroundMaterial !== undefined
                   ? { farLandcover: { material: farGroundMaterial } }
@@ -1565,6 +1571,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (worldgen !== undefined) parts.push(() => worldgen.dispose());
         let layers: TerrainPyramidTileLayer[] = [];
         let roadGrading: TerrainRoadGrading | undefined;
+        const siteGrading = createEarthSiteGradingStages(
+          content?.siteGrades,
+          pkg,
+          options.viewingDate,
+        );
         let provideTunnelHeights!: (source: TerrainPyramidHeightSource) => void;
         const tunnelHeightsReady = new Promise<TerrainPyramidHeightSource>((resolve) => {
           provideTunnelHeights = resolve;
@@ -1586,6 +1597,23 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const wildlifeFeatures = wildlifeWanted ? new SemanticTileBuffer() : undefined;
         if (pkg.landcover !== undefined || pkg.features !== undefined) {
           try {
+            const classificationRenderer =
+              worldgen?.classification ??
+              createDefaultTerrainSemanticRenderer({
+                renderWater: false,
+                renderTransportation: false,
+                renderBuildings: false,
+              });
+            const observedClassification = observeSemanticTiles(
+              wildlifeCover !== undefined
+                ? observeSemanticTiles(classificationRenderer, wildlifeCover)
+                : classificationRenderer,
+              audioTerrain.observer,
+            );
+            // Apply pack cover after airports and before host overrides and observers.
+            const editedClassification = withMapOverrides(observedClassification, overrideSet, {
+              metersPerUnit,
+            });
             const decoderWorker = semanticDecoderWorker();
             const semantic = await createProfiledTerrainPackageSemanticLayers(pkg, {
               ...(roadAlignments ? { transformFeatures: roadAlignments.transformFeatures } : {}),
@@ -1597,6 +1625,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 heights: {
                   load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
                 },
+                ...(siteGrading.correctReferenceGround !== undefined
+                  ? { correctReferenceGround: siteGrading.correctReferenceGround }
+                  : {}),
+                ...(roadAlignments?.tunnelPortalAt
+                  ? { portalAt: roadAlignments.tunnelPortalAt }
+                  : {}),
               },
               ...(options.roadGrading !== false
                 ? {
@@ -1605,6 +1639,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                         load: async (address, signal) =>
                           (await tunnelHeightsReady).load(address, signal),
                       },
+                      ...(siteGrading.correctReferenceGround !== undefined
+                        ? { correctReferenceGround: siteGrading.correctReferenceGround }
+                        : {}),
                       ...(typeof options.roadGrading === 'object' &&
                       options.roadGrading.earthworks !== undefined
                         ? { earthworks: options.roadGrading.earthworks }
@@ -1648,45 +1685,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   pkg,
                 ),
               },
-              landcoverLayer:
-                worldgen !== undefined
-                  ? {
-                      visible: true,
-                      // Map overrides edit the tile inside the airport overlay (which would
-                      // clear a host's buildings off airport ground) and outside the observers,
-                      // so wildlife and sound read the edited map.
-                      renderer: withEarthAirports(
-                        withMapOverrides(
-                          wildlifeCover !== undefined
-                            ? observeSemanticTiles(
-                                observeSemanticTiles(worldgen.classification, wildlifeCover),
-                                audioTerrain.observer,
-                              )
-                            : observeSemanticTiles(worldgen.classification, audioTerrain.observer),
-                          overrideSet,
-                          { metersPerUnit },
-                        ),
-                        content?.airports,
-                      ),
-                    }
-                  : {
-                      visible: true,
-                      renderer: withEarthAirports(
-                        withMapOverrides(
-                          observeSemanticTiles(
-                            createDefaultTerrainSemanticRenderer({
-                              renderWater: false,
-                              renderTransportation: false,
-                              renderBuildings: false,
-                            }),
-                            audioTerrain.observer,
-                          ),
-                          overrideSet,
-                          { metersPerUnit },
-                        ),
-                        content?.airports,
-                      ),
-                    },
+              landcoverLayer: {
+                visible: true,
+                renderer: withEarthAirports(
+                  withEarthLandcoverPatches(
+                    editedClassification,
+                    worldgen !== undefined ? landcoverPatches : undefined,
+                    metersPerUnit,
+                  ),
+                  content?.airports,
+                ),
+              },
               featuresLayer: (() => {
                 const sourceRenderer =
                   worldgen !== undefined
@@ -1703,22 +1712,27 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 return {
                   visible: true,
                   renderer: withEarthAirports(
-                    withMapOverrides(
-                      withEarthShorelineRoadMask(
-                        observeSemanticTiles(
+                    withEarthLandcoverPatches(
+                      withMapOverrides(
+                        withEarthShorelineRoadMask(
                           observeSemanticTiles(
-                            ambientTiles !== undefined
-                              ? observeSemanticTiles(inner, ambientTiles)
-                              : inner,
-                            audioTerrain.observer,
+                            observeSemanticTiles(
+                              ambientTiles !== undefined
+                                ? observeSemanticTiles(inner, ambientTiles)
+                                : inner,
+                              audioTerrain.observer,
+                            ),
+                            locator.observer,
                           ),
-                          locator.observer,
+                          waterFeatures,
+                          pkg,
                         ),
-                        waterFeatures,
-                        pkg,
+                        overrideSet,
+                        { metersPerUnit },
                       ),
-                      overrideSet,
-                      { metersPerUnit },
+                      worldgen !== undefined ? landcoverPatches : undefined,
+                      metersPerUnit,
+                      'features',
                     ),
                     content?.airports,
                   ),
@@ -1768,7 +1782,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const groundGrading = composeEarthGroundGrading(
           roadGrading,
           content?.airports ? createAirportTerrainGrading(content.airports) : undefined,
-          createEarthSiteGrading(content?.siteGrades, pkg, options.viewingDate),
+          siteGrading.afterRoads,
+          siteGrading.beforeRoads,
         );
         if (roadGrading !== undefined) {
           const grading = roadGrading;

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guanajuato_basilica_of_our_lady",
+  "kind": "static-structure",
+  "title": "Basilica of Our Lady of Guanajuato",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guanajuato_basilica_of_our_lady",
+        "output": "assets/places/9e/9ex/guanajuato_basilica_of_our_lady/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e5ffb28dab8e5069f8bb0394e65fce2fd0a3d824414e3dd6a8e028042b816ff9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "guanajuato_basilica_of_our_lady",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "basilica",
+        "path": "models/basilica.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

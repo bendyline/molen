@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.motsu_ji_temple",
+  "kind": "static-structure",
+  "title": "Mōtsū-ji Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.motsu_ji_temple",
+        "output": "assets/places/xn/xnu/motsu_ji_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f4143189deb7747d62403cabe7f1ad1eb5cd62cd888106846548360318534811"
+      }
+    ],
+    "generators": [
+      {
+        "id": "motsu_ji_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hiraizumi-timber-halls-model",
+        "path": "models/hiraizumi-timber-halls-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

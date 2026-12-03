@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kamigamo_shrine",
+  "kind": "static-structure",
+  "title": "Kamigamo Shrine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kamigamo_shrine",
+        "output": "assets/places/xn/xn0/kamigamo_shrine/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:33369fcbbf676f6448faff9f290a32d36ce412d63b7af5306bbe82eda913aae1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kamigamo_shrine",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "kamigamo-shrine-timber-precinct-model",
+        "path": "models/kamigamo-shrine-timber-precinct-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

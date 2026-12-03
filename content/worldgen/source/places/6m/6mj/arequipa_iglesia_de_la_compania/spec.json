@@ -1,0 +1,465 @@
+{
+  "id": "arequipa_iglesia_de_la_compania",
+  "planId": "arequipa_iglesia_de_la_compania",
+  "title": "Iglesia de la Compañía de Jesús, Arequipa",
+  "assetId": "molen.worldgen.structure.arequipa_iglesia_de_la_compania",
+  "category": "historic-church",
+  "mapFeatureId": "way/402182934",
+  "wikidataId": "Q5912363",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.53647936011707,
+    "latitude": -16.399906012478194
+  },
+  "visualBrief": "The standing Jesuit church in Arequipa with its profusely carved mestizo Baroque facade, recessed wood portal, one square open belfry with a low sillar dome, and the independent side-door frontage.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6m/6mj/arequipa_iglesia_de_la_compania/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1016/",
+    "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=975",
+    "https://www.templodelacompaniarequipa.pe/templo-de-la-compa%C3%B1ia-de-jesus-de-arequipa",
+    "https://www.openstreetmap.org/way/402182934",
+    "https://www.openstreetmap.org/way/328274153",
+    "https://commons.wikimedia.org/wiki/File:Arequipa,_Iglesia_de_la_Compa%C3%B1%C3%ADa,_2023_(01).jpg",
+    "https://commons.wikimedia.org/wiki/File:Arequipa,_Iglesia_de_la_Compa%C3%B1%C3%ADa,_2023_(03).jpg",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+  ],
+  "geographicProposal": {
+    "id": "arequipa-iglesia-de-la-compania",
+    "title": "Iglesia de la Compañía de Jesús, Arequipa",
+    "asset": "molen.worldgen.structure.arequipa_iglesia_de_la_compania",
+    "anchor": [
+      -71.53647936011707,
+      -16.399906012478194
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2348.209448098834,
+    "bounds": [
+      -71.53662032827613,
+      -16.40014006702674,
+      -71.53633177172387,
+      -16.39968753323646
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q5912363",
+      "names": [
+        "Iglesia de la Compañía de Jesús, Arequipa",
+        "Iglesia de la Compañía de Jesús",
+        "Iglesia de la Compañia",
+        "Jesuit Church, Arequipa",
+        "Church of the Society of Jesus"
+      ],
+      "maxDistance": 24
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.054045347597222,
+          17.943320277924293
+        ],
+        [
+          -0.4741368504582756,
+          -13.203876651700085
+        ],
+        [
+          -8.024217756205614,
+          -16.25402862645929
+        ],
+        [
+          -5.56803867790961,
+          -22.32093547495604
+        ],
+        [
+          13.761022765124634,
+          -14.517445802945348
+        ],
+        [
+          5.057605595126446,
+          6.766837030815409
+        ],
+        [
+          -1.7022263896062773,
+          24.05476624488859
+        ],
+        [
+          -5.151556138968659,
+          21.13819254475388
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the native main standing church footprint. The attached and separately mapped rear rooms, cloister ranges and routes remain independent."
+    },
+    "source": "https://www.openstreetmap.org/way/402182934",
+    "note": "Present standing church exterior. Public plaza access, rear volumes and cloisters stay independent of this geometric asset.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2ebb9851b04b64971a3ef3d20a4b7e59be5474cd25565d9447884ad732c338a7"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "sillar": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "carve": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "joint": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.83,
+        "metallic": 0.22
+      },
+      "shade": {
+        "slot": "window",
+        "name": "Dark recessed opening",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.61,
+    "module": "content/worldgen/source/places/6m/6mj/arequipa_iglesia_de_la_compania/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sillar": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "carve": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "joint": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83,
+            "metallic": 0.22
+          },
+          "shade": {
+            "slot": "window",
+            "name": "Dark recessed opening",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sillar": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "carve": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "joint": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83,
+            "metallic": 0.22
+          },
+          "shade": {
+            "slot": "window",
+            "name": "Dark recessed opening",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.086
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sillar": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "carve": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "joint": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83,
+            "metallic": 0.22
+          },
+          "shade": {
+            "slot": "window",
+            "name": "Dark recessed opening",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.021
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 2348.209448098834,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -1.1032587596657375,
+        9.3,
+        -3.411058502755533
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "carved-plaza-facade-and-right-tower",
+      "position": [
+        4.421751003456702,
+        6.4,
+        -52.89071863818292
+      ],
+      "lookAt": [
+        3.953198581277177,
+        10.85,
+        -16.737150921736593
+      ],
+      "fov": 53
+    },
+    {
+      "name": "paired-columns-and-arched-timber-door",
+      "position": [
+        10.774697556610255,
+        2.73,
+        -24.551698364137195
+      ],
+      "lookAt": [
+        7.872194215578702,
+        3.19,
+        -16.98829474173936
+      ],
+      "fov": 48
+    },
+    {
+      "name": "upper-relief-and-rounded-crown",
+      "position": [
+        12.803759479716021,
+        9.9,
+        -26.105052062495147
+      ],
+      "lookAt": [
+        7.603282116870702,
+        11.1,
+        -17.096859391457663
+      ],
+      "fov": 52
+    },
+    {
+      "name": "single-belltower-and-open-arches",
+      "position": [
+        -7.811012281443679,
+        17.7,
+        -34.61093739180053
+      ],
+      "lookAt": [
+        -3.2726882919115825,
+        17.9,
+        -18.338699826977507
+      ],
+      "fov": 50
+    },
+    {
+      "name": "lateral-carved-door-and-ashlar",
+      "position": [
+        -17.061713034362562,
+        3.9,
+        -5.820485231753683
+      ],
+      "lookAt": [
+        -3.9320511578375683,
+        3.09,
+        -4.952108004895313
+      ],
+      "fov": 51
+    },
+    {
+      "name": "long-roof-and-mapped-church-only",
+      "position": [
+        38.172644245661424,
+        45,
+        -26.97089600465975
+      ],
+      "lookAt": [
+        -3.8145454113009896,
+        9.2,
+        -3.3733134015567785
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The main outline is native; tower, cornice, vault breaks and relief depths are scaled from the exterior photographs. Individual decorative motifs are hand-authored approximations.",
+    "This bounded model covers the standing main church, excluding independently mapped cloisters, rear rooms and interior art."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.201196670532227,
+      -4.03000020980835,
+      -23.148754119873047
+    ],
+    "max": [
+      13.907916069030762,
+      23.020000457763672,
+      24.17595100402832
+    ]
+  },
+  "size": [
+    27.10911273956299,
+    27.05000066757202,
+    47.32470512390137
+  ],
+  "mesh": {
+    "triangles": 25971,
+    "vertices": 53631,
+    "materials": 7,
+    "bytes": 2246632,
+    "sha256": "sha256:73ebcf0806d332d02b6fed48baaade47ff0b091b3b28c83757a7c3a12096f60f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

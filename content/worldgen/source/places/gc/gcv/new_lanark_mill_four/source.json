@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.new_lanark_mill_four",
+  "kind": "static-structure",
+  "title": "Mill No. 4, New Lanark",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.new_lanark_mill_four",
+        "output": "assets/places/gc/gcv/new_lanark_mill_four/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01db974d8f262419a43a168a567b3f3aeaddff9162bf23ec10ca18f4e3f80c10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "new_lanark_mill_four",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

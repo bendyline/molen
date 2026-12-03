@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.roque_cinchado_teide",
+  "kind": "static-structure",
+  "title": "Roque Cinchado, Teide National Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.roque_cinchado_teide",
+        "output": "assets/places/et/eth/roque_cinchado_teide/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e5f0c348d5ee173ec5eec40c8224de00766f291d402e4e84fd1065feecdd3a0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "roque_cinchado_teide",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "rock",
+        "path": "models/rock.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.askhab_iwans_and_tombs",
+  "kind": "static-structure",
+  "title": "Askhab Iwans and Tombs",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.askhab_iwans_and_tombs",
+        "output": "assets/places/tq/tqs/askhab_iwans_and_tombs/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:11713149dbe1664c422380bd8f65e91578d8132a1d32132c4fb9cb69ad710ef0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "askhab_iwans_and_tombs",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

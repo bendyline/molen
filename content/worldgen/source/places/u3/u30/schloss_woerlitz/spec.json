@@ -1,0 +1,417 @@
+{
+  "id": "schloss_woerlitz",
+  "planId": "schloss_woerlitz",
+  "title": "Wörlitz Palace",
+  "assetId": "molen.worldgen.structure.schloss_woerlitz",
+  "category": "palace",
+  "mapFeatureId": "way/40189113",
+  "wikidataId": "Q21293161",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.421270625,
+    "latitude": 51.846024475
+  },
+  "visualBrief": "The restored early neoclassical palace, with its four column portico, sculpted ivory trim, warm lime walls, slate hips and rooftop belvedere.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u30/schloss_woerlitz/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/534/",
+    "https://www.gartenreich.de/en/stately-homes-gardens/woerlitz/schloss-woerlitz/ksdws",
+    "https://www.anhalt-dessau-wittenberg.de/en/staedte-sehenswuerdigkeiten-landschaften/worlitz-castle-and-landscape-park",
+    "https://www.bauhandwerk.de/artikel/bhw_Fotoreportage_Schloss_Woerlitz-2120010.html",
+    "https://saxony-anhalt-tourism.com/highlights/culture/unesco-world-heritage",
+    "https://www.openstreetmap.org/way/40189113",
+    "https://build.protomaps.com/20261130.pmtiles"
+  ],
+  "geographicProposal": {
+    "id": "schloss-woerlitz",
+    "title": "Wörlitz Palace",
+    "asset": "molen.worldgen.structure.schloss_woerlitz",
+    "anchor": [
+      12.421270625,
+      51.846024475
+    ],
+    "heading": -0.600250490845,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 65.45341,
+    "bounds": [
+      12.420832859949835,
+      51.84574702077595,
+      12.421659108896693,
+      51.846257452646995
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q21293161",
+      "names": [
+        "Wörlitz Palace",
+        "Schloss Wörlitz",
+        "Wörlitz Palace"
+      ],
+      "maxDistance": 20
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -18.746541,
+          -12.581005
+        ],
+        [
+          18.702928,
+          -12.732763
+        ],
+        [
+          18.708056,
+          12.746409
+        ],
+        [
+          6.2729,
+          12.540559
+        ],
+        [
+          6.217588,
+          16.378473
+        ],
+        [
+          -6.113374,
+          16.324841
+        ],
+        [
+          -6.106082,
+          12.743334
+        ],
+        [
+          -18.69344,
+          12.641691
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the named palace outline. Preserve the lake, the public gravel path and the separately mapped kitchen building."
+    },
+    "source": "https://www.openstreetmap.org/way/40189113",
+    "note": "Follow the south front of the independently mapped palace, with open porch and grand stair toward the gravel path.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2af178a4384a16b5c6124d085f7fa2c1d394934211abb90fee7ca05e4e7c5946"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.88
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.86
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.87
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.66,
+        "metallic": 0.17
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.86
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "palace-cool-sash-glazing",
+        "roughness": 0.27,
+        "metallic": 0.08
+      }
+    },
+    "errorMeters": 0.72,
+    "module": "content/worldgen/source/places/u3/u30/schloss_woerlitz/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.87
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66,
+            "metallic": 0.17
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "palace-cool-sash-glazing",
+            "roughness": 0.27,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.87
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66,
+            "metallic": 0.17
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "palace-cool-sash-glazing",
+            "roughness": 0.27,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.87
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.66,
+            "metallic": 0.17
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "palace-cool-sash-glazing",
+            "roughness": 0.27,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        7.3,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-portico-and-palladian-facade",
+      "position": [
+        -17,
+        18,
+        53
+      ],
+      "lookAt": [
+        0,
+        6.8,
+        1.4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "four-corinthian-columns-and-entry",
+      "position": [
+        1,
+        3,
+        25
+      ],
+      "lookAt": [
+        0,
+        6.7,
+        15
+      ],
+      "fov": 71
+    },
+    {
+      "name": "lake-facade-and-rooftop-pavilion",
+      "position": [
+        -27,
+        13,
+        -43
+      ],
+      "lookAt": [
+        0,
+        8.2,
+        -2
+      ],
+      "fov": 47
+    },
+    {
+      "name": "slate-hips-and-silver-dome",
+      "position": [
+        33,
+        30,
+        11
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "Exterior heights, finer Corinthian carving and rear stair geometry are reconstructed from daylight photographs and native terrain. Interiors and the separately mapped park buildings are outside this palace asset."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.016246795654297,
+      -2.83083176612854,
+      -15.84306526184082
+    ],
+    "max": [
+      19.056289672851562,
+      19.239999771118164,
+      20.140539169311523
+    ]
+  },
+  "size": [
+    38.07253646850586,
+    22.070831537246704,
+    35.983604431152344
+  ],
+  "mesh": {
+    "triangles": 17583,
+    "vertices": 34949,
+    "materials": 7,
+    "bytes": 1473380,
+    "sha256": "sha256:57c2b7f9f0d676689d9a22a23c14f7ad2acb7a19cb77a09e3c58953bb5de7b12"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

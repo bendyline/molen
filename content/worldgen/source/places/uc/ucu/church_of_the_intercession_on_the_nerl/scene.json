@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Church of the Intercession on the Nerl",
+  "seed": "church_of_the_intercession_on_the_nerl",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [2.581581, 24.27973, -40.232677],
+    "lookAt": [-3.291715, 8.27973, 1.99888],
+    "fov": 58
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.church_of_the_intercession_on_the_nerl",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.46, 0.77, 0.44],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.32027, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [244, 1.18, 244] },
+          "materialRef": "palette:#aaa293",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

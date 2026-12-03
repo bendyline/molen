@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dosan_seodang_study_hall",
+  "kind": "static-structure",
+  "title": "Dosan Seodang Study Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dosan_seodang_study_hall",
+        "output": "assets/places/wy/wye/dosan_seodang_study_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2aac46cb08bbdf5adf1bdcfdc3cb0a94545c30c10315973817d062c513186d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dosan_seodang_study_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

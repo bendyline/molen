@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Jeongyodang Lecture Hall, Dosanseowon",
+  "seed": "jeongyodang_lecture_hall_dosanseowon",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [6.047828553885022, 4.2010000000000005, 12.487916791155078],
+    "lookAt": [0.0681112112423754, 2.256, 0.31258576887487455],
+    "fov": 51
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.jeongyodang_lecture_hall_dosanseowon",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.4341038040016436, 0.78, 0.4254267120801215],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.5890000000000001, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [112, 1.18, 112] },
+          "materialRef": "palette:#aca28e",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

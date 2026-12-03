@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Farmstead No. 6 Courtyard Gate, Holašovice",
+  "seed": "holasovice_farmstead_6_courtyard_gate",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-10.826798567132096, 3.7, 0.24583080918875932],
+    "lookAt": [0.32470152752218756, 1.67, -0.4739925295031115],
+    "fov": 48
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.holasovice_farmstead_6_courtyard_gate",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#888888", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.5892257214605849, 0.85, 0.3602957801158002],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

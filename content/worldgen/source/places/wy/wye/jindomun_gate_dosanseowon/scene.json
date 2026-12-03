@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Jindomun Gate, Dosanseowon",
+  "seed": "jindomun_gate_dosanseowon",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [3.0102849561886833, 2.9539999999999997, 6.767620666271425],
+    "lookAt": [0.016506605071146915, 1.811, 0.4631981562884563],
+    "fov": 50
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.jindomun_gate_dosanseowon",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.48786652940654907, 0.779, 0.43680230022838556],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.717, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [112, 1.18, 112] },
+          "materialRef": "palette:#a99f83",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

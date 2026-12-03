@@ -9,6 +9,7 @@ import {
   createEmptyTerrainSemanticTile,
   type TerrainTransportationFeature,
 } from '../src/semantic-types';
+import type { TerrainTunnelPortalResolver } from '../src/tunnel-portal';
 import {
   createTerrainTunnelObject,
   sampleTerrainTunnel,
@@ -92,6 +93,49 @@ function ground() {
 }
 
 describe('mapped tunnels', () => {
+  it('fits a modeled portal and keeps the procedural lining as an asset-load fallback', () => {
+    const resolvePortal: TerrainTunnelPortalResolver = () => ({
+      end: 0,
+      mouth: [10, 100],
+      tangent: [1, 0],
+      elevation: 12,
+      farElevation: 10.32,
+      grade: 0.02,
+      width: 4,
+      springHeight: 3,
+      archRise: 2,
+      liningLength: 8,
+      transitionLength: 12,
+      liningFloorWidth: 3.5,
+      liningPlacement: 'test-portal',
+    });
+    for (const resident of [true, false]) {
+      const root = new THREE.Group();
+      const object = createTerrainTunnelObject(
+        tile(),
+        context(),
+        undefined,
+        resolvePortal,
+        (id) => id === 'test-portal' && resident,
+      );
+      root.add(object);
+      root.updateMatrixWorld(true);
+      expect(sampleTerrainTunnel(root, 14, 13, 100)?.floor).toBeCloseTo(12.08);
+      expect(sampleTerrainTunnel(root, 14, 16.5, 100)?.ceiling).toBeCloseTo(17.08);
+      expect(sampleTerrainTunnel(root, 14, 16.5, 101.9)).toBeUndefined();
+      expect(sampleTerrainTunnel(root, 189, 11, 100)?.floor).toBeCloseTo(10.33, 1);
+      const lining = object.getObjectByName('semantic:tunnels');
+      if (!lining) throw new Error('Missing tunnel surfaces');
+      const sideways = new THREE.Raycaster(
+        new THREE.Vector3(14, 14, 100),
+        new THREE.Vector3(0, 0, 1),
+      );
+      expect(sideways.intersectObject(lining).length > 0).toBe(!resident);
+      sideways.ray.origin.x = 44;
+      expect(sideways.intersectObject(lining).length).toBeGreaterThan(0);
+    }
+  });
+
   it.each([
     false,
     true,
@@ -309,6 +353,35 @@ describe('mapped tunnels', () => {
     }
     expect(dispose).toHaveBeenCalledTimes(2);
     expect(left.transportation[0]?.lines[0]?.at(-1)?.[0]).toBe(1.015625);
+  });
+
+  it('samples both portals consistently across tile owners when one provider height is corrected', async () => {
+    const left = surfacing(tile(0.1, 1.015625), [0, 0.1]),
+      right = surfacing(tile(-0.015625, 0.9), [0.9, 1]);
+    const source = {
+      load: async (address: { x: number; z: number }) =>
+        address.z ? undefined : address.x === 0 ? left : address.x === 1 ? right : undefined,
+    };
+    const heights = {
+      load: async (address: { x: number }) => context(address.x, address.x ? 20 : 10).heightfield,
+    };
+    const renderer = withTerrainTunnels(
+      { createTile: () => new THREE.Group() },
+      source,
+      heights,
+      2,
+      (_pyramid, [x]) => (x < 30 ? (_x, _z, height) => height + 6 : undefined),
+    );
+    for (const x of [0, 1]) {
+      const ctx = context(x, x ? 36 : 44);
+      const root = new THREE.Group();
+      const object = await renderer.createTile(x ? right : left, ctx);
+      if (!object) throw new Error('missing corrected tunnel');
+      object.position.set(ctx.origin[0], 0, ctx.origin[1]);
+      root.add(object);
+      expect(sampleTerrainTunnel(root, 200, 20, 100)?.floor).toBeCloseTo(18.32);
+      renderer.disposeTile?.(object);
+    }
   });
 
   it('omits incomplete clipped routes and leaves non-tunnel tiles on the ordinary renderer', async () => {

@@ -1,0 +1,307 @@
+{
+  "id": "sambor_prei_kuk_prasat_tao",
+  "planId": "sambor_prei_kuk_prasat_tao",
+  "title": "Prasat Tao Lion Temple",
+  "assetId": "molen.worldgen.structure.sambor_prei_kuk_prasat_tao",
+  "category": "temple",
+  "mapFeatureId": "way/391642134",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.03837405,
+    "latitude": 12.8676224
+  },
+  "visualBrief": "The surviving C1 Lion Temple is a tapering brick sanctuary with a rough crown, layered sandstone plinth, recessed east doorway and two sculpted guardian lions.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/w6/w66/sambor_prei_kuk_prasat_tao/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1532/",
+    "https://whc.unesco.org/en/documents/159034",
+    "https://kampongthom.tourism.gov.kh/attractions/sambor-prei-kuk",
+    "https://cambodianess.com/index.php/article/after-centuries-in-the-jungle-kampong-thoms-lion-temple-roars-back-to-life",
+    "https://commons.wikimedia.org/wiki/File:Sambor_Prei_Kuk_C01_A.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sambor_Prei_Kuk_C01_B.jpg",
+    "https://www.openstreetmap.org/way/391642134"
+  ],
+  "geographicProposal": {
+    "id": "sambor-prei-kuk-prasat-tao",
+    "title": "Prasat Tao Lion Temple",
+    "asset": "molen.worldgen.structure.sambor_prei_kuk_prasat_tao",
+    "anchor": [
+      105.03837405,
+      12.8676224
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 36,
+    "bounds": [
+      105.03829047088855,
+      12.867521586121429,
+      105.03848204768533,
+      12.867723213878572
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Prasat Tao Lion Temple",
+        "Prasat Tao",
+        "Lion Temple",
+        "Sambor Prei Kuk C1",
+        "Prasat Boram"
+      ],
+      "maxDistance": 26
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.070335,
+          -6.122573
+        ],
+        [
+          -7.070335,
+          6.122571
+        ],
+        [
+          7.070335,
+          6.122571
+        ],
+        [
+          7.070335,
+          -6.122573
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Copies the C1 sanctuary plan only. The outer bounds extend to the entrance stair and guardian plinths."
+    },
+    "source": "https://www.openstreetmap.org/way/391642134",
+    "note": "The replacement uses the separately mapped Lion Temple C1 footprint. The doorway faces east and the attached steps and lions are projected from that footprint. Adjacent northern-group N1 is a separate sanctuary.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9d537ebc01e4035b98f720409bd5e69f73ce0beb2d86e3dcd8079182e1c27373"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.94
+      },
+      "clay": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.93
+      },
+      "lion": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 1.5,
+    "module": "content/worldgen/source/places/w6/w66/sambor_prei_kuk_prasat_tao/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94
+          },
+          "clay": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "lion": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.62
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94
+          },
+          "clay": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "lion": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94
+          },
+          "clay": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "lion": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.055
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 36,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        8.5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        33,
+        19,
+        24
+      ],
+      "lookAt": [
+        0,
+        8.8,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "east-guardians",
+      "position": [
+        13.9,
+        3.8,
+        4.8
+      ],
+      "lookAt": [
+        6.1,
+        2.55,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "brick-tower-and-reliefs",
+      "position": [
+        19,
+        13,
+        -14
+      ],
+      "lookAt": [
+        0,
+        8.4,
+        0
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Represents the surviving exterior after the 2025 conservation campaign. Guardian carving and terracotta reliefs are reconstructed at landmark scale.",
+    "The C1 sanctuary is the scope. Other towers, enclosure walls, and paths remain independent map features.",
+    "Ground datum is estimated from Terrarium. The geographic review uses a flat-tile fixture at that elevation."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.0703349113464355,
+      -1.309999942779541,
+      -7.722541809082031
+    ],
+    "max": [
+      8.756267547607422,
+      20.8397274017334,
+      7.722541809082031
+    ]
+  },
+  "size": [
+    15.826602458953857,
+    22.14972734451294,
+    15.445083618164062
+  ],
+  "mesh": {
+    "triangles": 11836,
+    "vertices": 27864,
+    "materials": 4,
+    "bytes": 1148112,
+    "sha256": "sha256:25fc33a0636af3fb38b2d1ed508710f221a241d518d16a9c09ed5ed8a890466a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

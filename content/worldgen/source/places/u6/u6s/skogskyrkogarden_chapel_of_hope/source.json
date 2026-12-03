@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skogskyrkogarden_chapel_of_hope",
+  "kind": "static-structure",
+  "title": "Chapel of Hope, Skogskyrkogården",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skogskyrkogarden_chapel_of_hope",
+        "output": "assets/places/u6/u6s/skogskyrkogarden_chapel_of_hope/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b1e5896e3d2594fd39f56eeaa89356371c0bdca60494e63214a9d03d9a11c26"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skogskyrkogarden_chapel_of_hope",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chapel-of-hope",
+        "path": "models/chapel-of-hope.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

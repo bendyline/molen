@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sail_loft_antigua",
+  "kind": "static-structure",
+  "title": "Sail Loft, Nelson’s Dockyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sail_loft_antigua",
+        "output": "assets/places/de/deh/sail_loft_antigua/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ae78b9b9b306f892ed56eacbb5d28fcc76e3273c699689c8c53a18cda4a26f7b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sail_loft_antigua",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sail-loft-antigua-coastal-model",
+        "path": "models/sail-loft-antigua-coastal-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

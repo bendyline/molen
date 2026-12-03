@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baths_of_oceanus_sabratha",
+  "kind": "static-structure",
+  "title": "Baths of Oceanus, Sabratha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baths_of_oceanus_sabratha",
+        "output": "assets/places/sm/smb/baths_of_oceanus_sabratha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f1ebea13e0e17d96f8753d3074ef0bda07b8a96646b4c99f8ffc778f94ac871f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "baths_of_oceanus_sabratha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "oceanus-baths-model",
+        "path": "models/oceanus-baths-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Basilica of Agios Dimitrios, Thessaloniki",
+  "seed": "basilica_of_agios_dimitrios_thessaloniki",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-93.432401, 45.427896, -5.211467],
+    "lookAt": [-7.273622, 8.427896, 0.590662],
+    "fov": 58
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.basilica_of_agios_dimitrios_thessaloniki",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.61, 0.83, -0.29],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -2.522104, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [470, 1.18, 470] },
+          "materialRef": "palette:#97977d",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

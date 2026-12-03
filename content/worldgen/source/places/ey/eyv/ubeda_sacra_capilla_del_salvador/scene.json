@@ -1,0 +1,81 @@
+{
+  "format": "molen/scene@3",
+  "name": "Sacra Capilla del Salvador, Úbeda",
+  "seed": "ubeda_sacra_capilla_del_salvador",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -64.50547395847578,
+      9.7,
+      12.04341435774771
+    ],
+    "lookAt": [
+      -20.976817758228925,
+      12,
+      0.986466795209871
+    ],
+    "fov": 53
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.ubeda_sacra_capilla_del_salvador",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#e5ecf4",
+            "ground": "#888e96",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              -0.6548225400993589,
+              0.92,
+              0.5513686978581788
+            ],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fatehpur_sikri_buland_darwaza",
+  "kind": "static-structure",
+  "title": "Fatehpur Sikri Buland Darwaza",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "gate-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fatehpur_sikri_buland_darwaza",
+        "output": "assets/places/ts/tsz/fatehpur_sikri_buland_darwaza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d799652fae31bc8cc36f1cbc1ab8d2df7c87aa4dfc19ecbafa6b0b094a6df54a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fatehpur_sikri_buland_darwaza",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

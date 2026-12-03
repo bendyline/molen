@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.padre_tembleque_acelotla_arcade",
+  "kind": "static-structure",
+  "title": "Padre Tembleque Aqueduct — Acelotla",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.padre_tembleque_acelotla_arcade",
+        "output": "assets/places/9g/9g9/padre_tembleque_acelotla_arcade/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7993db96f50be1abb897121559ef87a2ddf57896d0c09a5b6586b761b3fa38e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "padre_tembleque_acelotla_arcade",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "acelotla-arcade-model",
+        "path": "models/acelotla-arcade-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

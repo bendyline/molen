@@ -1,0 +1,99 @@
+{
+  "format": "molen/structure-placement-fit@1",
+  "candidateId": "saint_nazaire_basilica_carcassonne",
+  "modelHash": "sha256:9ef6b7845d5045050c53beb1cce6d698a368b593a85431a611b77c62d593fb54",
+  "methodology": "Exact native church geometry and north entry were tied to the photographed nave and transept. Four authored levels were ray tested. The Molen cutout implementation was replayed on the four original z15 archive clips.",
+  "detailChecks": {
+    "total": 788,
+    "passed": 788,
+    "levels": [
+      { "level": "Skyline", "triangles": 971, "groups": 6, "checks": 197, "failures": [] },
+      { "level": "District", "triangles": 2880, "groups": 6, "checks": 197, "failures": [] },
+      { "level": "Street", "triangles": 9870, "groups": 6, "checks": 197, "failures": [] },
+      { "level": "Closeup", "triangles": 10564, "groups": 6, "checks": 197, "failures": [] }
+    ]
+  },
+  "geographicFit": {
+    "origin": [2.3628853911672114, 43.20525310493596],
+    "westBearing": 272.25630480053286,
+    "datumMetres": 147.793,
+    "nativeWay": 26769986,
+    "nativeEntry": 4836675234,
+    "nativeEntryAnchor": [2.362751, 43.205398],
+    "archivePoi": 35184398858818,
+    "archiveBuilding": 35184398858818,
+    "maskCoverageByClip": [0.9960981820165363, 0.9955456225108082],
+    "stockFoundationMetres": -7.231,
+    "stockGroundRangeMetres": [-5.5226782970714865, 2.4628792941216524],
+    "entry": {
+      "stockGroundMetres": -2.59159841383394,
+      "sillMetres": -2.5005984138339397,
+      "riseMetres": 0.09100000000000019
+    }
+  },
+  "retainedHost": {
+    "independentNativeFeatures": [
+      {
+        "way": 26769991,
+        "minimumClearanceMetres": 0.00000452290919017508,
+        "overlapSqM": 0.0006701316711428262
+      },
+      { "way": 27666155, "minimumClearanceMetres": 18.580589752523935, "overlapSqM": 0 },
+      { "way": 119906775, "minimumClearanceMetres": 12.184607079951228, "overlapSqM": 0 }
+    ],
+    "roads": [
+      { "way": 25013995, "clearanceMetres": 20.149588631106514 },
+      { "way": 1093723944, "clearanceMetres": 7.28847170565184 }
+    ],
+    "runtimeReplay": [
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 16598,
+          "y": 12014,
+          "hash": "sha256:6f6b05bb89e8e7c0fe71710779f37cdf60b1f5f89d86e3cbc76574b67c46f4ef"
+        },
+        "initial": 173,
+        "retained": 173,
+        "removed": []
+      },
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 16598,
+          "y": 12015,
+          "hash": "sha256:2cbd5b1b0b3f1b3fe0335aa33419f9c24777b33cf19249e9c63515d7e6b6981f"
+        },
+        "initial": 29,
+        "retained": 29,
+        "removed": []
+      },
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 16599,
+          "y": 12014,
+          "hash": "sha256:73259a4129e02ee2e9fc0decb74f0dd832fdfb4eda8ed78c289f3594d91581e6"
+        },
+        "initial": 178,
+        "retained": 177,
+        "removed": [35184398858818]
+      },
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 16599,
+          "y": 12015,
+          "hash": "sha256:9b7495aa28c75c8cf24e7bb2f1c29f67d083888528829b2a44fb99c91406276e"
+        },
+        "initial": 73,
+        "retained": 72,
+        "removed": [35184398858818]
+      }
+    ],
+    "roadReplacement": false,
+    "groundCutout": false,
+    "waterCutout": false
+  },
+  "limitation": "Exterior detail and roof heights are photo-scaled. The native square may share the basilica perimeter, and its area, roads, theater and fortifications remain with the host."
+}

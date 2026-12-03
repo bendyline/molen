@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_ancient_gymnasium_north_course_shelter_east",
+  "kind": "static-structure",
+  "title": "Ancient Gymnasium North Course Shelter, East",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "foundation-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_north_course_shelter_east",
+        "output": "assets/places/sq/sq9/agrigento_ancient_gymnasium_north_course_shelter_east/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0ecd05d3974f8227fbc39ab83013f0689346f73fedb12e587b162856ffe40819"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_ancient_gymnasium_north_course_shelter_east",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "shelter",
+        "path": "models/shelter.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

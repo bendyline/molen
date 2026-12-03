@@ -1,0 +1,316 @@
+{
+  "id": "nessebar_saint_sophia_old_bishopric",
+  "planId": "nessebar_saint_sophia_old_bishopric",
+  "title": "Saint Sophia Old Bishopric, Nessebar",
+  "assetId": "molen.worldgen.structure.nessebar_saint_sophia_old_bishopric",
+  "category": "ruins",
+  "mapFeatureId": "way/357516585",
+  "wikidataId": "Q3656775",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.736070375,
+    "latitude": 42.659110325
+  },
+  "visualBrief": "The roofless Old Bishopric with five paired bays, open upper arches, an exposed east sanctuary vault and low ruined outer aisle walls in alternating limestone and brick.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sx/sxe/nessebar_saint_sophia_old_bishopric/models/bishopric.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/217/",
+    "https://visitnessebar.bg/guides/BG-Tourist-Guide-Nessebar.pdf",
+    "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sophia_in_Nesebar,_Bulgaria_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sophia_in_Nesebar,_Bulgaria_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sophia_in_Nesebar_02.JPG",
+    "https://www.openstreetmap.org/way/357516585"
+  ],
+  "geographicProposal": {
+    "id": "nessebar-saint-sophia-old-bishopric",
+    "title": "Saint Sophia Old Bishopric, Nessebar",
+    "asset": "molen.worldgen.structure.nessebar_saint_sophia_old_bishopric",
+    "anchor": [
+      27.736070375,
+      42.659110325
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 16.064,
+    "bounds": [
+      27.73586936924509,
+      42.658988434747066,
+      27.73626933065176,
+      42.659230665402035
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q3656775",
+      "names": [
+        "Saint Sophia Old Bishopric, Nessebar",
+        "Света София",
+        "Church of Saint Sophia",
+        "Базилика",
+        "Old Bishopric"
+      ],
+      "maxDistance": 11
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -10.28009,
+          -11.39634
+        ],
+        [
+          14.28734,
+          -6.39809
+        ],
+        [
+          10.44792,
+          11.56887
+        ],
+        [
+          -14.45517,
+          6.22554
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the independently named Old Bishopric polygon. Preserve neighboring churches, paths, and public square."
+    },
+    "source": "https://www.openstreetmap.org/way/357516585",
+    "note": "Align the roofless church to its exact mapped outer envelope on the 101.500-degree sanctuary axis. Preserve native terrain and nearby ways.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:5214e36eb2215f5397f4cbdd30a5a6e15931607a7df50f020c8aae97410787a4"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "core": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "brick",
+        "roughness": 0.93
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "shell": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 0.67,
+    "module": "content/worldgen/source/places/sx/sxe/nessebar_saint_sophia_old_bishopric/models/bishopric.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "core": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "shell": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "core": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "shell": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.079
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "core": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "shell": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.037
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 16.064,
+    "scale": 0.6,
+    "focus": {
+      "center": [
+        0,
+        4.1,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-west-steps",
+      "position": [
+        -26.45797757087236,
+        3.3,
+        -5.382882393217881
+      ],
+      "lookAt": [
+        2.939775285652484,
+        5,
+        0.5980980436908756
+      ],
+      "fov": 55
+    },
+    {
+      "name": "open-nave-and-aisles",
+      "position": [
+        -17.952858855039,
+        21,
+        -27.123695524965758
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "east-apse-and-gable",
+      "position": [
+        24.231141455471217,
+        8.5,
+        26.36004142191252
+      ],
+      "lookAt": [
+        5.879550571304968,
+        5,
+        1.1961960873817512
+      ],
+      "fov": 47
+    },
+    {
+      "name": "vault-and-true-archways",
+      "position": [
+        -5.736275266038291,
+        2.23,
+        -3.0039217819772395
+      ],
+      "lookAt": [
+        8.819325856957452,
+        5.5,
+        1.7942941310726268
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Exact native outline and archived identity control placement. Pier locations, upper crest, masonry, and some sanctuary dimensions use exterior photo estimates.",
+    "The scene models the present standing church and the visibly accessible paved floor. Nearby churches and town buildings keep their native geometries."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.84495735168457,
+      -0.6600000262260437,
+      -11.104940414428711
+    ],
+    "max": [
+      12.49539566040039,
+      11.765000343322754,
+      10.825968742370605
+    ]
+  },
+  "size": [
+    26.34035301208496,
+    12.425000369548798,
+    21.930909156799316
+  ],
+  "mesh": {
+    "triangles": 15637,
+    "vertices": 32857,
+    "materials": 3,
+    "bytes": 1372988,
+    "sha256": "sha256:f3908c5c9df7de181c231c886d800a81bd2036937e22da69b331cd83edab627e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

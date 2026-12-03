@@ -1,0 +1,368 @@
+{
+  "id": "shirakawa_wada_house",
+  "planId": "shirakawa_wada_house",
+  "title": "Wada House, Shirakawa-gō",
+  "assetId": "molen.worldgen.structure.shirakawa_wada_house",
+  "category": "house",
+  "mapFeatureId": "way/236248621",
+  "wikidataId": "Q11417969",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 136.9076278,
+    "latitude": 36.25992405
+  },
+  "visualBrief": "The Wada family farmhouse rises beneath a deep gasshō thatch roof. Timber attic screens, the west gallery and uneven stone footing follow the surviving three-story Ogimachi house.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/xn/xn3/shirakawa_wada_house/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/734/maps/",
+    "https://shirakawa-go.gr.jp/en/active/13/",
+    "https://www.openstreetmap.org/way/236248621"
+  ],
+  "geographicProposal": {
+    "id": "shirakawa-wada-house",
+    "title": "Wada House, Shirakawa-gō",
+    "asset": "molen.worldgen.structure.shirakawa_wada_house",
+    "anchor": [
+      136.9076278,
+      36.25992405
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 494.02,
+    "bounds": [
+      136.9075136187573,
+      36.25979263461793,
+      136.90774198124276,
+      36.26005546554687
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q11417969",
+      "names": [
+        "Wada House, Shirakawa-gō",
+        "Wada House",
+        "Wada-ke House",
+        "和田家住宅",
+        "Maison Wada"
+      ],
+      "maxDistance": 11
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.127071047201753,
+          -12.629205401521176
+        ],
+        [
+          8.249091051518917,
+          -11.927891621366143
+        ],
+        [
+          7.127071050927043,
+          12.629187056794763
+        ],
+        [
+          -8.249091047793627,
+          11.927875256631523
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replaces the mapped main thatched farmhouse while retaining nearby annexes, garden water and host terrain."
+    },
+    "source": "https://www.openstreetmap.org/way/236248621",
+    "note": "Substitutes one independently mapped farmhouse with its reconstructed attached steps and small south shelter. The garden, separately mapped storehouse and pond are unaffected.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c54b469896155402781771a242f73f7251b255283829a70aacc6d94271e308ee"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "thatch": {
+        "slot": "roof",
+        "graph": "thatch",
+        "roughness": 0.97
+      },
+      "boards": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.93
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "paper": {
+        "slot": "window",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.68,
+    "module": "content/worldgen/source/places/xn/xn3/shirakawa_wada_house/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.97
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "paper": {
+            "slot": "window",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.97
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "paper": {
+            "slot": "window",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.075
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.97
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "paper": {
+            "slot": "window",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.023
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.32,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.04556302467186558,
+        6.9,
+        0.9989614661150604
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "thatch-roof-and-west-gallery",
+      "position": [
+        -33.36894545051182,
+        16.9,
+        -36.55835717754241
+      ],
+      "lookAt": [
+        -0.04556302467186558,
+        6.9,
+        0.9989614661150604
+      ],
+      "fov": 48
+    },
+    {
+      "name": "west-porch-and-weathered-timber",
+      "position": [
+        -18.34581058744601,
+        2.65,
+        7.171557284826903
+      ],
+      "lookAt": [
+        -5.7536547965958675,
+        2.73,
+        3.241212193240264
+      ],
+      "fov": 54
+    },
+    {
+      "name": "southern-shoji-gable-and-shelter",
+      "position": [
+        15.661017208471925,
+        8.3,
+        29.744453936758468
+      ],
+      "lookAt": [
+        0.057861901407032346,
+        6.92,
+        7.5104362057317
+      ],
+      "fov": 48
+    },
+    {
+      "name": "north-gable-and-straw-ridge",
+      "position": [
+        14.125574676292425,
+        9.4,
+        -24.38171733214226
+      ],
+      "lookAt": [
+        0.2597092406296338,
+        8.8,
+        -5.694080356855845
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The eave footprint follows the archived and native mapped outline. Eave heights, roof build-up and timber opening spacing are inferred from photographs.",
+    "The farmhouse and its attached entry cover are modeled. The separate storehouse, neighbor buildings, garden, west pond and interiors remain independent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.260367393493652,
+      -2.0399999618530273,
+      -12.661704063415527
+    ],
+    "max": [
+      8.28048324584961,
+      15.06142807006836,
+      12.661704063415527
+    ]
+  },
+  "size": [
+    16.54085063934326,
+    17.101428031921387,
+    25.323408126831055
+  ],
+  "mesh": {
+    "triangles": 9657,
+    "vertices": 21685,
+    "materials": 6,
+    "bytes": 900388,
+    "sha256": "sha256:48e6988a3f7c29871355b4adf5c2cc0a57c88b3d8e9847afcfde70861daf33a7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.thatch",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

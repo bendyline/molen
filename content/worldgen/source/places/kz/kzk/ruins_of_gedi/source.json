@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ruins_of_gedi",
+  "kind": "static-structure",
+  "title": "Ruins of Gedi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ruins_of_gedi",
+        "output": "assets/places/kz/kzk/ruins_of_gedi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ffde3635464d088b9da2bbec760ab0cb81599d6b70c3edbfb4df1f89d42b9918"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ruins_of_gedi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "gedi-surveyed-palace-mosques-and-town-ruins-model",
+        "path": "models/gedi-surveyed-palace-mosques-and-town-ruins-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tlacotalpan_municipal_palace",
+  "kind": "static-structure",
+  "title": "Municipal Palace of Tlacotalpan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tlacotalpan_municipal_palace",
+        "output": "assets/places/9g/9g7/tlacotalpan_municipal_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d2a80a9e9851bef08b1ca1d58edd9a83e7b26d9368f31796c834631f29ffa5f3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tlacotalpan_municipal_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mission",
+        "path": "models/mission.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

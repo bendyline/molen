@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uva_east_lawn_rooms_vi_viii",
+  "kind": "static-structure",
+  "title": "UVA East Lawn Student Rooms VI–VIII",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uva_east_lawn_rooms_vi_viii",
+        "output": "assets/places/dq/dqb/uva_east_lawn_rooms_vi_viii/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c474772c579c52a39ba21d165430942cd85205f9fadddb0e87d24f6c13651814"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uva_east_lawn_rooms_vi_viii",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "east-lawn-rooms",
+        "path": "models/east-lawn-rooms.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

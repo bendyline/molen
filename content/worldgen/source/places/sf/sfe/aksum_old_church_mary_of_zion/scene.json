@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Old Church of Our Lady Mary of Zion",
+  "seed": "aksum_old_church_mary_of_zion",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-50.03548091, 19, -55.37554198],
+    "lookAt": [-2.92638024, 5.82, -0.66052911],
+    "fov": 48
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.aksum_old_church_mary_of_zion",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.51, 0.74, -0.43],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -1.81, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [204, 1.18, 204] },
+          "materialRef": "palette:#a69c76",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

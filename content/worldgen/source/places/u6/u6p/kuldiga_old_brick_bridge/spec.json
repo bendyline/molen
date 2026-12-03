@@ -1,0 +1,476 @@
+{
+  "id": "kuldiga_old_brick_bridge",
+  "planId": "kuldiga_old_brick_bridge",
+  "title": "Old Brick Bridge, Kuldīga",
+  "assetId": "molen.worldgen.structure.kuldiga_old_brick_bridge",
+  "category": "bridge",
+  "mapFeatureId": "way/909889709",
+  "wikidataId": "Q12323093",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.9776236,
+    "latitude": 56.97008385
+  },
+  "visualBrief": "Kuldīga’s long brick bridge crosses the Venta on seven shallow vaults with pale tapered cutwaters, raised radial rings and a restored cobbled road between perforated clay brick parapets.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6p/kuldiga_old_brick_bridge/models/bridge.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1658/",
+    "https://visitkuldiga.com/en/cultural-objects/tilti/senais-kiegelu-tilts/",
+    "https://alephfiles.rtu.lv/TUA01/000045308_e.pdf",
+    "https://www.openstreetmap.org/way/909889709"
+  ],
+  "geographicProposal": {
+    "id": "kuldiga-old-brick-bridge",
+    "title": "Old Brick Bridge, Kuldīga",
+    "asset": "molen.worldgen.structure.kuldiga_old_brick_bridge",
+    "anchor": [
+      21.9776236,
+      56.97008385
+    ],
+    "heading": 0.526325436893735,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 9.39,
+    "bounds": [
+      21.976362938949936,
+      56.969649341855586,
+      21.978879761050067,
+      56.97052246279336
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q12323093",
+      "names": [
+        "Old Brick Bridge, Kuldīga",
+        "Kuldīgas ķieģeļu tilts",
+        "Old Brick Bridge across the Venta",
+        "Stendes iela bridge"
+      ],
+      "maxDistance": 36
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          15.2,
+          -6.45
+        ],
+        [
+          73.27,
+          -6.54
+        ],
+        [
+          73.27,
+          5.92
+        ],
+        [
+          15.2,
+          6.03
+        ]
+      ],
+      "minHeight": 2.94,
+      "preservePaving": true,
+      "basis": "Cap coarse ground under the eastern arches within the exact bridge deck corridor and retain host shore terrain, the Venta surface and roadside paving."
+    },
+    "replaceRoads": {
+      "length": 165.3750682246104,
+      "width": 11.6,
+      "outline": [
+        [
+          -82.86122633901877,
+          -5.943230367489711
+        ],
+        [
+          -82.85538644682143,
+          -5.180255584335576
+        ],
+        [
+          -82.84742959557059,
+          -0.00017989395481521342
+        ],
+        [
+          -82.84238653150717,
+          3.7234079956088735
+        ],
+        [
+          -82.84003734250221,
+          5.591537844427947
+        ],
+        [
+          -78.26695268149462,
+          5.583493253106738
+        ],
+        [
+          82.85457607904969,
+          5.41114259139151
+        ],
+        [
+          82.84890655564732,
+          4.056026248074879
+        ],
+        [
+          82.84763862903979,
+          -0.000179893954808108
+        ],
+        [
+          82.84232785415637,
+          -4.689589974561613
+        ],
+        [
+          82.83873409214212,
+          -6.120750331931347
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -82.68742959557059,
+          0
+        ],
+        [
+          82.6876386290398,
+          0
+        ]
+      ],
+      "deckHeights": [
+        8.45,
+        10.33
+      ],
+      "deckProfile": [
+        [
+          -82.68742959557059,
+          8.45,
+          0
+        ],
+        [
+          -49,
+          8.67,
+          0
+        ],
+        [
+          -12,
+          8.89,
+          0
+        ],
+        [
+          26,
+          9.42,
+          0
+        ],
+        [
+          56,
+          9.92,
+          0
+        ],
+        [
+          82.6876386290398,
+          10.33,
+          0
+        ]
+      ],
+      "bridgeFeatureIds": [
+        35184410845370,
+        35185683416106,
+        35185683416109
+      ],
+      "pavingAreaIds": [
+        35185281978541
+      ],
+      "includeConnectedApproaches": true
+    },
+    "source": "https://www.openstreetmap.org/way/909889709",
+    "note": "Replace only the centerline and enclosed deck paving of the mapped Stendes iela bridge. The exact existing carriageway joins, river, rapids and nearby tributary bridge are preserved.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:3572b89301ec87bde99f93a2e7a0807a7648785d3d3c134e5ba4819e4ed9505d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.91
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone",
+        "roughness": 0.96
+      },
+      "granite": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.89
+      },
+      "deck": {
+        "slot": "foundation",
+        "graph": "stone_checker_fine",
+        "roughness": 0.93
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#c3bca2",
+        "name": "lantern glass",
+        "roughness": 0.31
+      }
+    },
+    "errorMeters": 0.45,
+    "module": "content/worldgen/source/places/u6/u6p/kuldiga_old_brick_bridge/models/bridge.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.96
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "stone_checker_fine",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#c3bca2",
+            "name": "lantern glass",
+            "roughness": 0.31
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.96
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "stone_checker_fine",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#c3bca2",
+            "name": "lantern glass",
+            "roughness": 0.31
+          }
+        },
+        "errorMeters": 0.073
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.96
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "stone_checker_fine",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#c3bca2",
+            "name": "lantern glass",
+            "roughness": 0.31
+          }
+        },
+        "errorMeters": 0.029
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.7,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "seven-vaults-over-the-venta",
+      "position": [
+        -53,
+        20,
+        -159
+      ],
+      "lookAt": [
+        0,
+        5.7,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "east-bank-arched-spandrels-and-cutwaters",
+      "position": [
+        67,
+        16,
+        87
+      ],
+      "lookAt": [
+        18,
+        4,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "cobbled-deck-and-brick-parapets",
+      "position": [
+        -77,
+        10.78,
+        2.85
+      ],
+      "lookAt": [
+        -16,
+        10.41,
+        0.5
+      ],
+      "fov": 56
+    },
+    {
+      "name": "radial-brick-and-stone-cutwater",
+      "position": [
+        -28,
+        6.5,
+        -20
+      ],
+      "lookAt": [
+        -19,
+        5.4,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "The 17 m masonry span and 20.54 m repeated support spacing follow the restoration report. Pier, brick molding, aperture and lamp details are medium-fidelity reconstructions from photographs.",
+    "Deck elevation is a fitted estimate combining imagery, pinned shore terrain and the linked road approaches. The host retains the river outline, the Venta Rapid and the independently mapped tributary crossing."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -82.68743133544922,
+      -0.8999999761581421,
+      -7.329999923706055
+    ],
+    "max": [
+      82.68763732910156,
+      14.066666603088379,
+      7.329999923706055
+    ]
+  },
+  "size": [
+    165.37506866455078,
+    14.966666579246521,
+    14.65999984741211
+  ],
+  "mesh": {
+    "triangles": 12650,
+    "vertices": 25192,
+    "materials": 6,
+    "bytes": 1062440,
+    "sha256": "sha256:0af80af1f811acff784a94449ca730536d3c7c6eeb0b6cd1ab37a6f8f1cc687f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_checker_fine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

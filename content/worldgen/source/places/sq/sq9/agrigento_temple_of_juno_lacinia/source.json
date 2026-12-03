@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_temple_of_juno_lacinia",
+  "kind": "static-structure",
+  "title": "Temple of Juno Lacinia, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_temple_of_juno_lacinia",
+        "output": "assets/places/sq/sq9/agrigento_temple_of_juno_lacinia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:67c4d860a3343eab40ee1c3863a5c5bb9245e05b5582cf48e9fa5a0369df7ff0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_temple_of_juno_lacinia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

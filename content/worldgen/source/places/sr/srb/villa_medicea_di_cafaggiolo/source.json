@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_medicea_di_cafaggiolo",
+  "kind": "static-structure",
+  "title": "Villa Medicea di Cafaggiolo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_medicea_di_cafaggiolo",
+        "output": "assets/places/sr/srb/villa_medicea_di_cafaggiolo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb21b5d44181a17074054687873137ca8250d35fad9eaff7fac64fe81bd8ce37"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_medicea_di_cafaggiolo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

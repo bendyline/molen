@@ -1,13 +1,401 @@
 {
+  "id": "a20_oakland_tribune_tower",
   "planId": "A20",
-  "id": "molen.worldgen.structure.a20_oakland_tribune_tower",
   "title": "Oakland Tribune Tower",
-  "visualBrief": "Historic clock tower",
-  "size": [
-    65,
-    93,
-    55
+  "assetId": "molen.worldgen.structure.a20_oakland_tribune_tower",
+  "category": "tower",
+  "mapFeatureId": "way/91760682",
+  "wikidataId": "Q7840494",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.270874,
+    "latitude": 37.803076
+  },
+  "visualBrief": "The brown brick newspaper tower rises over a full-block base, terminating in pale bracketed cornices, four round clock dials and a weathered copper roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9q/9q9/a20_oakland_tribune_tower/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/91760682"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "a20-oakland-tribune-tower",
+    "title": "Oakland Tribune Tower",
+    "asset": "molen.worldgen.structure.a20_oakland_tribune_tower",
+    "anchor": [
+      -122.270874,
+      37.803076
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 13.154493,
+    "bounds": [
+      -122.2710721386474,
+      37.802853535486655,
+      -122.27058206135165,
+      37.803255065273376
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q7840494",
+      "names": [
+        "Oakland Tribune Tower"
+      ],
+      "maxDistance": 85
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.424887,
+          -17.93359
+        ],
+        [
+          -8.909942,
+          -2.883175
+        ],
+        [
+          -13.228581,
+          5.855403
+        ],
+        [
+          -15.427481,
+          10.297046
+        ],
+        [
+          9.789502,
+          22.764804
+        ],
+        [
+          23.677753,
+          -5.321073
+        ],
+        [
+          9.103445,
+          -12.657036
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -15.427481,
+            10.297046
+          ],
+          [
+            -13.228581,
+            5.855403
+          ],
+          [
+            -8.909942,
+            -2.883175
+          ],
+          [
+            -1.424887,
+            -17.93359
+          ],
+          [
+            9.103445,
+            -12.657036
+          ],
+          [
+            23.677753,
+            -5.321073
+          ],
+          [
+            9.789502,
+            22.764804
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/91760682",
+    "note": "Fit to the named OpenStreetMap outline and the corroborating raster terrain and Protomaps building features. Model axes remain east and south.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9c8ceff37323b3eb3daedd27c7470cb8924ade3de4c5476352ac60241152b329"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.84
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.89
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.27,
+        "metallic": 0.12
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 5,
+    "module": "content/worldgen/source/places/9q/9q9/a20_oakland_tribune_tower/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 1.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.15
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        4.164761,
+        16.8,
+        2.407854
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -132.995239,
+        79.43350000000001,
+        -100.46214599999999
+      ],
+      "lookAt": [
+        4.164761,
+        40,
+        2.407854
+      ],
+      "fov": 43
+    },
+    {
+      "name": "street-elevation",
+      "position": [
+        -49.327639000000005,
+        32.599999999999994,
+        -37.711445999999995
+      ],
+      "lookAt": [
+        4.164761,
+        35.400000000000006,
+        2.407854
+      ],
+      "fov": 57
+    },
+    {
+      "name": "opposite",
+      "position": [
+        118.007561,
+        65.7175,
+        87.789954
+      ],
+      "lookAt": [
+        4.164761,
+        40,
+        2.407854
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The exterior follows the mapped footprint and photograph. Interior rooms and minor equipment are outside the modeled scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15.642566680908203,
+      -2.5999999046325684,
+      -18.166954040527344
+    ],
+    "max": [
+      23.97891616821289,
+      98,
+      23.060518264770508
+    ]
+  },
+  "size": [
+    39.621482849121094,
+    100.59999990463257,
+    41.22747230529785
+  ],
+  "mesh": {
+    "triangles": 15354,
+    "vertices": 29656,
+    "materials": 5,
+    "bytes": 1255136,
+    "sha256": "sha256:4277d4653f72d08329e94f72fb9a96a9e93980f45f257cbef5f09a7fa713f628"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
 }

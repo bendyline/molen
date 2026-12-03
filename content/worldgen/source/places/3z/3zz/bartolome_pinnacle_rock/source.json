@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bartolome_pinnacle_rock",
+  "kind": "static-structure",
+  "title": "Pinnacle Rock, Bartolomé Island",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bartolome_pinnacle_rock",
+        "output": "assets/places/3z/3zz/bartolome_pinnacle_rock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c048dcab9061d40f5c0f39c170646b4c66cf7edcc21f0bd2969cb5e7eca8d145"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bartolome_pinnacle_rock",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "rock",
+        "path": "models/rock.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-fit.json",
+      "native-water.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

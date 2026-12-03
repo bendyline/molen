@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sultan_salahuddin_abdul_aziz_mosque",
+  "kind": "static-structure",
+  "title": "Sultan Salahuddin Abdul Aziz Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sultan_salahuddin_abdul_aziz_mosque",
+        "output": "assets/places/w2/w28/sultan_salahuddin_abdul_aziz_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:83ac011ec09cb423fc4b5b30d63d3be82bab9608d63c4d02b0318d5d3850cad0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sultan_salahuddin_abdul_aziz_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "shah-alam-blue-mosque-and-four-minarets-model",
+        "path": "models/shah-alam-blue-mosque-and-four-minarets-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

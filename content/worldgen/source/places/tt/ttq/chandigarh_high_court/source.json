@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chandigarh_high_court",
+  "kind": "static-structure",
+  "title": "High Court, Chandigarh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chandigarh_high_court",
+        "output": "assets/places/tt/ttq/chandigarh_high_court/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4849260fd2bcb83baf9ce79e2c7bbf919610e11150ec8347432be5e98d3612db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chandigarh_high_court",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "high-court",
+        "path": "models/high-court.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

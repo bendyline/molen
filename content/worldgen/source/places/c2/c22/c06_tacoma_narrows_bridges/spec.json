@@ -1,13 +1,391 @@
 {
+  "id": "c06_tacoma_narrows_bridges",
   "planId": "C06",
-  "id": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
   "title": "Tacoma Narrows Bridges",
-  "visualBrief": "Twin suspension corridor",
-  "size": [
-    1800,
-    170,
-    30
+  "assetId": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
+  "category": "bridge",
+  "mapFeatureId": "relation/17875959",
+  "wikidataId": "Q226035",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.55056,
+    "latitude": 47.26806
+  },
+  "visualBrief": "Two parallel suspension crossings with separated steel decks and four narrow portal towers. The older green superstructure sits beside the newer pale span.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/c2/c22/c06_tacoma_narrows_bridges/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/relation/17875959",
+    "https://www.openstreetmap.org/relation/17875959"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "c06-tacoma-narrows-bridges",
+    "title": "Tacoma Narrows Bridges",
+    "asset": "molen.worldgen.structure.c06_tacoma_narrows_bridges",
+    "anchor": [
+      -122.55056,
+      47.26806
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -122.55845089644548,
+      47.26224392917783,
+      -122.54350129962825,
+      47.27464884744059
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q226035",
+      "names": [
+        "Tacoma Narrows Bridges"
+      ],
+      "maxDistance": 150
+    },
+    "replaceRoads": {
+      "length": 1689,
+      "width": 21.65,
+      "outline": [
+        [
+          -561.657022,
+          -731.474071
+        ],
+        [
+          531.19999,
+          556.199403
+        ],
+        [
+          513.511714,
+          571.211561
+        ],
+        [
+          -579.345298,
+          -716.461913
+        ]
+      ],
+      "deckHeight": 59,
+      "bridgeFeatureIds": [
+        887949534,
+        139810335
+      ],
+      "additionalDecks": [
+        {
+          "length": 1698,
+          "width": 18.7,
+          "outline": [
+            [
+              -578.611389,
+              -663.470528
+            ],
+            [
+              519.144631,
+              632.358902
+            ],
+            [
+              503.693617,
+              645.448158
+            ],
+            [
+              -594.062403,
+              -650.381272
+            ]
+          ],
+          "deckHeight": 59,
+          "bridgeFeatureIds": [
+            887949535,
+            12228238
+          ]
+        }
+      ]
+    },
+    "source": "https://www.openstreetmap.org/relation/17875959",
+    "note": "Deck geometry follows the public OpenStreetMap alignment and nearby Protomaps traces. Approximate elevations are recorded in the editable site profile.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:16b1eba52fb72ba81d2c65a3689448921914e9eb2322b43df4b10820137b8c9e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.34
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "paving": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.87
+      },
+      "stripe": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.11
+      }
+    },
+    "errorMeters": 10,
+    "module": "content/worldgen/source/places/c2/c22/c06_tacoma_narrows_bridges/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 2.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.76
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.25
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -30.765770000000032,
+        59,
+        -44.57121999999998
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -1077.0025762653913,
+        462.41999999999996,
+        1110.6291588155518
+      ],
+      "lookAt": [
+        -30.765770000000032,
+        42.629999999999995,
+        -44.57121999999998
+      ],
+      "fov": 48
+    },
+    {
+      "name": "span-detail",
+      "position": [
+        -178.87446212397822,
+        97.67,
+        425.66232280149427
+      ],
+      "lookAt": [
+        -30.765770000000032,
+        47.04,
+        -44.57121999999998
+      ],
+      "fov": 52
+    },
+    {
+      "name": "deck-level",
+      "position": [
+        -378.5394248221814,
+        68,
+        -215.54590973383836
+      ],
+      "lookAt": [
+        -30.765770000000032,
+        60.45,
+        -44.57121999999998
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Bridge architecture and alignment are modeled at landmark scale. Entry grades and clearance heights are approximate and the asset represents a fixed span."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -593.4710693359375,
+      -3,
+      -730.9725952148438
+    ],
+    "max": [
+      530.609130859375,
+      146.5959930419922,
+      644.9472045898438
+    ]
+  },
+  "size": [
+    1124.0802001953125,
+    149.5959930419922,
+    1375.9197998046875
+  ],
+  "mesh": {
+    "triangles": 15144,
+    "vertices": 32896,
+    "materials": 4,
+    "bytes": 1368804,
+    "sha256": "sha256:ac826c72fcc3c59fda393dd7bb567be5c23643501534e2959cd651a6b960ee6c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
 }

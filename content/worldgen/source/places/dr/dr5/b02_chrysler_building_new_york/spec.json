@@ -1,13 +1,456 @@
 {
+  "id": "b02_chrysler_building_new_york",
   "planId": "B02",
-  "id": "molen.worldgen.structure.b02_chrysler_building_new_york",
   "title": "Chrysler Building, New York",
-  "visualBrief": "Tiered crown and spire",
-  "size": [
-    60,
-    319,
-    58
+  "assetId": "molen.worldgen.structure.b02_chrysler_building_new_york",
+  "category": "tower",
+  "mapFeatureId": "way/42500770",
+  "wikidataId": "Q11274",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.97556,
+    "latitude": 40.75164
+  },
+  "visualBrief": "The chamfered brick skyscraper rises through irregular setbacks to the seven-tier stainless-steel sunburst, triangular windows, and slender spire.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/b02_chrysler_building_new_york/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.nyc.gov/assets/planning/download/pdf/applicants/env-review/vanderbilt/07_feis.pdf",
+    "https://www.openstreetmap.org/way/42500770"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "b02-chrysler-building-new-york",
+    "title": "Chrysler Building, New York",
+    "asset": "molen.worldgen.structure.b02_chrysler_building_new_york",
+    "anchor": [
+      -73.97556,
+      40.75164
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 13.040779,
+    "bounds": [
+      -73.9758738164482,
+      40.75124243776826,
+      -73.97480378355513,
+      40.75200076447811
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q11274",
+      "names": [
+        "Chrysler Building, New York"
+      ],
+      "maxDistance": 125
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -24.464037,
+          16.84262
+        ],
+        [
+          -15.457628,
+          0.545465
+        ],
+        [
+          -3.0696,
+          -21.896576
+        ],
+        [
+          5.91151,
+          -38.16042
+        ],
+        [
+          61.771482,
+          -7.180111
+        ],
+        [
+          57.495968,
+          0.489806
+        ],
+        [
+          50.294214,
+          7.747833
+        ],
+        [
+          39.820469,
+          18.323166
+        ],
+        [
+          36.556911,
+          21.551422
+        ],
+        [
+          32.37416,
+          26.994927
+        ],
+        [
+          26.46265,
+          34.753863
+        ],
+        [
+          24.598964,
+          37.180617
+        ],
+        [
+          22.372661,
+          40.119436
+        ],
+        [
+          20.711367,
+          42.256758
+        ],
+        [
+          12.354296,
+          37.559101
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -24.464037,
+            16.84262
+          ],
+          [
+            -15.457628,
+            0.545465
+          ],
+          [
+            -3.0696,
+            -21.896576
+          ],
+          [
+            5.91151,
+            -38.16042
+          ],
+          [
+            61.771482,
+            -7.180111
+          ],
+          [
+            57.495968,
+            0.489806
+          ],
+          [
+            50.294214,
+            7.747833
+          ],
+          [
+            39.820469,
+            18.323166
+          ],
+          [
+            36.556911,
+            21.551422
+          ],
+          [
+            32.37416,
+            26.994927
+          ],
+          [
+            26.46265,
+            34.753863
+          ],
+          [
+            24.598964,
+            37.180617
+          ],
+          [
+            22.372661,
+            40.119436
+          ],
+          [
+            20.711367,
+            42.256758
+          ],
+          [
+            12.354296,
+            37.559101
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/42500770",
+    "note": "The source uses the named OpenStreetMap outline and Protomaps building features in the east/south frame. The foundation datum is sampled from Terrarium.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2ae4b0d84b1b20965f735683976864ea95e2a3918462b249690936db37431c11"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.84
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.89
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.27,
+        "metallic": 0.12
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 7,
+    "module": "content/worldgen/source/places/dr/dr5/b02_chrysler_building_new_york/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.52
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.15
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        18.52795,
+        114.83999999999999,
+        4.941281
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -243.7456516441935,
+        172.26000000000002,
+        270.4844804621268
+      ],
+      "lookAt": [
+        18.52795,
+        149.92999999999998,
+        4.941281
+      ],
+      "fov": 45
+    },
+    {
+      "name": "upper-elevation",
+      "position": [
+        131.53158427160406,
+        236.06,
+        108.12371667535875
+      ],
+      "lookAt": [
+        18.52795,
+        229.67999999999998,
+        4.941281
+      ],
+      "fov": 52
+    },
+    {
+      "name": "entry",
+      "position": [
+        -37.23620857205154,
+        28,
+        42.40725389155973
+      ],
+      "lookAt": [
+        18.52795,
+        28,
+        4.941281
+      ],
+      "fov": 64
+    }
+  ],
+  "limitations": [
+    "Exterior follows the visible silhouette and mapped components. The cladding and sculptural trim are reconstructed at landmark scale."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -24.46403694152832,
+      -2,
+      -38.16041946411133
+    ],
+    "max": [
+      61.771480560302734,
+      319,
+      42.25675964355469
+    ]
+  },
+  "size": [
+    86.23551750183105,
+    321,
+    80.41717910766602
+  ],
+  "mesh": {
+    "triangles": 10745,
+    "vertices": 26271,
+    "materials": 3,
+    "bytes": 1077040,
+    "sha256": "sha256:0d49dddf7e2348182200f9f1bc548f96f376e1d414f1a53a907360a1b73720e0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
 }

@@ -1,0 +1,56 @@
+{
+  "format": "molen/scene@3",
+  "name": "Ancient Stadium of Epidaurus",
+  "seed": "epidaurus_ancient_stadium",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [145.7169921373653, 72, 32.85663102691777],
+    "lookAt": [-12.014157196471475, 2, -1.2884202957392072],
+    "fov": 47
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.epidaurus_ancient_stadium",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#888888", "intensity": 1.15 },
+          "sun": {
+            "direction": [0.57, 0.75, 0.4],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -6.7, 0], "scale": [380, 0.15, 380] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#87898e",
+          "shadows": { "cast": false, "receive": true }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auschwitz_i_block_11_memorial_courtyard",
+  "kind": "static-structure",
+  "title": "Auschwitz I Block 11 memorial courtyard",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auschwitz_i_block_11_memorial_courtyard",
+        "output": "assets/places/u2/u2v/auschwitz_i_block_11_memorial_courtyard/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:75f6214ee2dae28756604b3a72d2caa22af65db11ea2acf8b8c8c217a736abcc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auschwitz_i_block_11_memorial_courtyard",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "source-review.json",
+      "qa.json",
+      "placement-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "preview.png"
+    ]
+  }
+}

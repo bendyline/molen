@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bakyakjae_east_dormitory_dosanseowon",
+  "kind": "static-structure",
+  "title": "Bakyakjae East Dormitory, Dosanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bakyakjae_east_dormitory_dosanseowon",
+        "output": "assets/places/wy/wye/bakyakjae_east_dormitory_dosanseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:705cbbf43c7b54b2282c01ea6d937bdc89e1970843af11dcc12574600881d56d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bakyakjae_east_dormitory_dosanseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

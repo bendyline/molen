@@ -1,0 +1,491 @@
+{
+  "id": "200_vesey_street",
+  "planId": "200_vesey_street",
+  "title": "200 Vesey Street",
+  "assetId": "molen.worldgen.structure.200_vesey_street",
+  "category": "skyscraper",
+  "mapFeatureId": "way/277919047",
+  "wikidataId": "Q2074091",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.014744,
+    "latitude": 40.713557
+  },
+  "visualBrief": "The Brookfield Place tower combines a broad limestone podium, stacked window grids and a muted copper pyramid.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/200_vesey_street/models/vesey-street-limestone-tower-and-pyramid-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commercialobserver.com/2024/01/american-express-sublease-cision-200-vesey-street/",
+    "https://www.openstreetmap.org/way/277919047"
+  ],
+  "geographicProposal": {
+    "id": "200-vesey-street",
+    "title": "200 Vesey Street",
+    "asset": "molen.worldgen.structure.200_vesey_street",
+    "anchor": [
+      -74.014744,
+      40.713557
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 4.272717,
+    "bounds": [
+      -74.01546360287217,
+      40.713067639039835,
+      -74.01429739712442,
+      40.71407206428932
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2074091",
+      "names": [
+        "200 Vesey Street",
+        "200 Vesey Street",
+        "American Express Tower",
+        "Three World Financial Center",
+        "3 World Financial Center"
+      ],
+      "maxDistance": 130.16850000000002
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          5.028926,
+          -41.856247
+        ],
+        [
+          4.564847,
+          -41.010214
+        ],
+        [
+          11.855102,
+          -36.969295
+        ],
+        [
+          12.066047,
+          -37.347783
+        ],
+        [
+          35.683435,
+          -22.453175
+        ],
+        [
+          27.979728,
+          3.673542
+        ],
+        [
+          29.23696,
+          4.040896
+        ],
+        [
+          28.81507,
+          5.554841
+        ],
+        [
+          30.342311,
+          5.988986
+        ],
+        [
+          29.852919,
+          7.714437
+        ],
+        [
+          31.515164,
+          8.181978
+        ],
+        [
+          26.427174,
+          26.204562
+        ],
+        [
+          24.764928,
+          25.737022
+        ],
+        [
+          24.343039,
+          27.239829
+        ],
+        [
+          22.80736,
+          26.794553
+        ],
+        [
+          22.343281,
+          28.453207
+        ],
+        [
+          20.596658,
+          27.952271
+        ],
+        [
+          20.225395,
+          29.265836
+        ],
+        [
+          12.43731,
+          28.798296
+        ],
+        [
+          6.648982,
+          47.900622
+        ],
+        [
+          -1.240356,
+          52.475822
+        ],
+        [
+          -15.390538,
+          46.008203
+        ],
+        [
+          -25.380887,
+          41.432999
+        ],
+        [
+          -23.921149,
+          38.772477
+        ],
+        [
+          -35.666559,
+          32.249186
+        ],
+        [
+          -34.341826,
+          29.844695
+        ],
+        [
+          -58.718615,
+          16.408475
+        ],
+        [
+          -30.747325,
+          -35.177043
+        ],
+        [
+          -35.261545,
+          -37.704007
+        ],
+        [
+          -36.155951,
+          -44.383214
+        ],
+        [
+          -33.633051,
+          -48.780361
+        ],
+        [
+          -31.95393,
+          -51.696952
+        ],
+        [
+          -24.427416,
+          -54.123734
+        ],
+        [
+          -20.984796,
+          -52.220157
+        ],
+        [
+          -19.263486,
+          -55.337125
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/277919047",
+    "note": "The base and eight native tower parts fit the waterfront block. The pyramidal roof reaches the native 225.4 m top, leaving the separate Winter Garden footprint intact.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0b8e11248254901eb71c1aa0015411a9cce507b974623017819420af0c45bb1e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.56
+      },
+      "greenGlass": {
+        "slot": "window",
+        "graph": "window_grid_emerald",
+        "roughness": 0.54
+      },
+      "goldGlass": {
+        "slot": "window",
+        "graph": "window_grid_gold",
+        "roughness": 0.64
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.74
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 3.25,
+    "module": "content/worldgen/source/places/dr/dr5/200_vesey_street/models/vesey-street-limestone-tower-and-pyramid-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.84
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.56
+          },
+          "greenGlass": {
+            "slot": "window",
+            "graph": "window_grid_emerald",
+            "roughness": 0.54
+          },
+          "goldGlass": {
+            "slot": "window",
+            "graph": "window_grid_gold",
+            "roughness": 0.64
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.064
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 4.443001,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -11.777052,
+        108.36228399999999,
+        -1.199501
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "brookfield-place-limestone-tower",
+      "position": [
+        173.77222799999998,
+        115.124284,
+        -160.241741
+      ],
+      "lookAt": [
+        -11.777052,
+        108.36228399999999,
+        -1.199501
+      ],
+      "fov": 58
+    },
+    {
+      "name": "tower-podium-and-facade",
+      "position": [
+        -82.777052,
+        12.170284,
+        75.800499
+      ],
+      "lookAt": [
+        -11.777052,
+        45.25028400000001,
+        -1.199501
+      ],
+      "fov": 65
+    },
+    {
+      "name": "copper-pyramidal-roof",
+      "position": [
+        81.222948,
+        203.03028400000002,
+        -73.199501
+      ],
+      "lookAt": [
+        -11.777052,
+        191.760284,
+        -1.199501
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Window reflections, lobby interiors and rooftop mechanical structures are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -58.817832946777344,
+      -1.7282379865646362,
+      -55.435646057128906
+    ],
+    "max": [
+      35.79525375366211,
+      225.57028198242188,
+      52.57963562011719
+    ]
+  },
+  "size": [
+    94.61308670043945,
+    227.2985199689865,
+    108.0152816772461
+  ],
+  "mesh": {
+    "triangles": 14320,
+    "vertices": 28862,
+    "materials": 5,
+    "bytes": 1214296,
+    "sha256": "sha256:04a5f5547f4ccc49dd203b4eef4551aa275605e537e87e01300fb6560858aff0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

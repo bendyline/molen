@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_western_art",
+  "kind": "static-structure",
+  "title": "National Museum of Western Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_western_art",
+        "output": "assets/places/xn/xn7/national_museum_of_western_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:72a09955fa1e1fc8c9eb780e0ebe73d23fc56e415cd4d45f9f93a7cddd480cf8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_western_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "western-art-tokyo-model",
+        "path": "models/western-art-tokyo-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

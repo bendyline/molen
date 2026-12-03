@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.colossi_of_memnon",
+  "kind": "static-structure",
+  "title": "Colossi of Memnon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.colossi_of_memnon",
+        "output": "assets/places/ss/ssx/colossi_of_memnon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:03c656c2d820289f3a6277a8176ac8661cbe47503ca271ef86c76d06262e89a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "colossi_of_memnon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "colossi-model",
+        "path": "models/colossi-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

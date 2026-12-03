@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.padua_goethe_palm_greenhouse",
+  "kind": "static-structure",
+  "title": "Goethe’s Palm Greenhouse, Botanical Garden of Padua",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.padua_goethe_palm_greenhouse",
+        "output": "assets/places/u2/u20/padua_goethe_palm_greenhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:abf171d4988dafc876ef2f90f8b985352a81b6de50786433ac659c32dbb5b63d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "padua_goethe_palm_greenhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "QA-REVIEW.md",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

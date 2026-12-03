@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sigiriya_lion_gate",
+  "kind": "static-structure",
+  "title": "Sigiriya Lion Gate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "lion-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sigiriya_lion_gate",
+        "output": "assets/places/tc/tc3/sigiriya_lion_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1591ebf5d1278e1fcca4822857fd2e82bf8a8953cb5b70861b910e9ecad5f1a5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sigiriya_lion_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

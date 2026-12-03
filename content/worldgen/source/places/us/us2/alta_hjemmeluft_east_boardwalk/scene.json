@@ -1,0 +1,77 @@
+{
+  "format": "molen/scene@3",
+  "name": "Hjemmeluft eastern boardwalk trial",
+  "seed": "alta_hjemmeluft_east_boardwalk",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      170,
+      160,
+      270
+    ],
+    "lookAt": [
+      0,
+      12,
+      -5
+    ],
+    "fov": 43
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.alta_hjemmeluft_east_boardwalk",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#e8f1f9",
+            "ground": "#abb1b4",
+            "intensity": 2.2
+          },
+          "sun": {
+            "direction": [
+              103.40470262655154,
+              80,
+              48.03610594869699
+            ],
+            "color": "#ffffff",
+            "intensity": 3.45,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.05,
+          "shadows": "high"
+        }
+      }
+    }
+  ]
+}

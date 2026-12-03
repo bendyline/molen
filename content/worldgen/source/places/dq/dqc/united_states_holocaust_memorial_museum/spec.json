@@ -1,0 +1,459 @@
+{
+  "id": "united_states_holocaust_memorial_museum",
+  "planId": "united_states_holocaust_memorial_museum",
+  "title": "United States Holocaust Memorial Museum",
+  "assetId": "molen.worldgen.structure.united_states_holocaust_memorial_museum",
+  "category": "museum",
+  "mapFeatureId": "way/66418706",
+  "wikidataId": "Q238990",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.0325,
+    "latitude": 38.8866667
+  },
+  "visualBrief": "The United States Holocaust Memorial Museum with its pale six-sided Hall of Remembrance, west entry and glazed galleries, red brick exhibit wings and curved limestone face on 14th Street.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/united_states_holocaust_memorial_museum/models/holocaust-museum-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.ushmm.org/information/about-the-museum/architecture-and-art/exterior",
+    "https://encyclopedia.ushmm.org/content/en/photo/14th-street-exterior",
+    "https://commons.wikimedia.org/wiki/File:U.S._Holocaust_Memorial_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Holocaust_Memorial_Museum_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:United_States_Holocause_Memorial_Museum_and_Sidney_R._Yates_Federal_Building.jpg",
+    "https://www.openstreetmap.org/way/66418706"
+  ],
+  "geographicProposal": {
+    "id": "united-states-holocaust-memorial-museum",
+    "title": "United States Holocaust Memorial Museum",
+    "asset": "molen.worldgen.structure.united_states_holocaust_memorial_museum",
+    "anchor": [
+      -77.0325,
+      38.8866667
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 11.22702,
+    "bounds": [
+      -77.03335798138612,
+      38.886367536355166,
+      -77.0321372186073,
+      38.88690996495037
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q238990",
+      "names": [
+        "United States Holocaust Memorial Museum",
+        "U.S. Holocaust Memorial Museum",
+        "USHMM",
+        "Holocaust Memorial Museum"
+      ],
+      "maxDistance": 88
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          28.923735,
+          -4.586364
+        ],
+        [
+          29.43497,
+          0.96848
+        ],
+        [
+          28.421166,
+          5.332202
+        ],
+        [
+          26.228924,
+          9.217248
+        ],
+        [
+          23.308822,
+          12.055892
+        ],
+        [
+          25.735019,
+          14.560576
+        ],
+        [
+          23.690082,
+          16.542059
+        ],
+        [
+          23.664087,
+          24.49025
+        ],
+        [
+          -15.415017,
+          24.367799
+        ],
+        [
+          -15.432347,
+          31.302979
+        ],
+        [
+          -37.70137,
+          31.236187
+        ],
+        [
+          -37.675375,
+          24.312139
+        ],
+        [
+          -58.393365,
+          24.25648
+        ],
+        [
+          -58.393365,
+          22.219339
+        ],
+        [
+          -72.032059,
+          14.683027
+        ],
+        [
+          -72.343998,
+          0.679049
+        ],
+        [
+          -58.583995,
+          -7.714444
+        ],
+        [
+          -52.093918,
+          -4.196746
+        ],
+        [
+          -46.167065,
+          -4.21901
+        ],
+        [
+          -46.253715,
+          -25.080321
+        ],
+        [
+          23.204842,
+          -24.67957
+        ],
+        [
+          23.109527,
+          -17.098692
+        ],
+        [
+          25.414415,
+          -14.694186
+        ],
+        [
+          23.447462,
+          -12.812884
+        ],
+        [
+          26.514868,
+          -9.606878
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/66418706",
+    "note": "The native mapped shell sets the fixed geographic orientation and footprint. Terrain samples set the foundation, and a selective building mask replaces the museum while retaining the adjacent federal building.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7523bd0203aab36d67556afd3905529a2bf931bd9381bea668ca639f48e9fd1a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.95
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.96
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.84
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.69
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45
+      }
+    },
+    "errorMeters": 1.56,
+    "module": "content/worldgen/source/places/dq/dqc/united_states_holocaust_memorial_museum/models/holocaust-museum-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.84
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.42
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.84
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.84
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 0.046
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -24,
+        9,
+        1
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "hall-and-exhibition-wings",
+      "position": [
+        -120,
+        57,
+        -64
+      ],
+      "lookAt": [
+        -24,
+        9,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "raoul-wallenberg-place-entry",
+      "position": [
+        -90,
+        4.2,
+        -41
+      ],
+      "lookAt": [
+        -53,
+        11,
+        1
+      ],
+      "fov": 56
+    },
+    {
+      "name": "fourteenth-street-stone-facade",
+      "position": [
+        68,
+        6.1,
+        -29
+      ],
+      "lookAt": [
+        23,
+        11,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "Exterior with photograph-based roof and elevation estimates. The museum interior, inscriptions and sculptures are omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -72.84049987792969,
+      -3.9839210510253906,
+      -25.27041244506836
+    ],
+    "max": [
+      29.610883712768555,
+      28.59000015258789,
+      31.302978515625
+    ]
+  },
+  "size": [
+    102.45138359069824,
+    32.57392120361328,
+    56.57339096069336
+  ],
+  "mesh": {
+    "triangles": 3530,
+    "vertices": 7152,
+    "materials": 7,
+    "bytes": 304072,
+    "sha256": "sha256:a210c901a735c6aee22d15bb280fd8f59f75333acb909d8ca07bf0261a48c375"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

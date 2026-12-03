@@ -1,0 +1,383 @@
+{
+  "id": "strasbourg_maison_kammerzell",
+  "planId": "strasbourg_maison_kammerzell",
+  "title": "Maison Kammerzell",
+  "assetId": "molen.worldgen.structure.strasbourg_maison_kammerzell",
+  "category": "vernacular",
+  "mapFeatureId": "way/39551389",
+  "wikidataId": "Q661723",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.749748,
+    "latitude": 48.581963
+  },
+  "visualBrief": "Renaissance Strasbourg townhouse with a sandstone arcade, three overhanging carved oak storeys, ribbons of leaded windows and a steep tiled roof over an ochre timber gable. The cathedral square and contiguous houses stay independent.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u0t/strasbourg_maison_kammerzell/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/495/",
+    "https://pop.culture.gouv.fr/notice/merimee/PA00085098",
+    "https://www.visitstrasbourg.fr/organiser/se-restaurer/tous-nos-restaurants/F223006001_restaurant-maison-kammerzell-strasbourg/",
+    "https://www.openstreetmap.org/way/39551389"
+  ],
+  "geographicProposal": {
+    "id": "strasbourg-maison-kammerzell",
+    "title": "Maison Kammerzell",
+    "asset": "molen.worldgen.structure.strasbourg_maison_kammerzell",
+    "anchor": [
+      7.749748,
+      48.581963
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 154.22439125238333,
+    "bounds": [
+      7.749646742021347,
+      48.58188363451673,
+      7.749884457978654,
+      48.582042165559606
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q661723",
+      "names": [
+        "Maison Kammerzell",
+        "La Maison Kammerzell",
+        "Maison Kammerzell",
+        "Kammerzellhaus",
+        "Kammerzell House"
+      ],
+      "maxDistance": 8
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          3.6602013917850487,
+          6.762118695702003
+        ],
+        [
+          -4.240855013498462,
+          0.24374715983859319
+        ],
+        [
+          -5.426013474290989,
+          -1.7315169425769963
+        ],
+        [
+          2.277516520860434,
+          -6.867203605109911
+        ],
+        [
+          8.00578241469098,
+          3.7992225423128447
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Exact Protomaps owner registered against the raw named OSM building. Secondary tile contains an overlapping partial buffer copy. Keep the adjacent northern and eastern party walls, square and streets independent."
+    },
+    "source": "https://www.openstreetmap.org/way/39551389",
+    "note": "The west window ribbon and short gable face the cathedral square. Replace only the archived Maison Kammerzell building and preserve surrounding mapped walls, streets and the named hotel marker.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:60e6138e31d4656720e7b156d256a306d5b6a29522230868e23974ef8b516a5e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "infill": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.56,
+        "metallic": 0.07
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "copper": {
+        "slot": "trim",
+        "graph": "metal_copper",
+        "roughness": 0.77,
+        "metallic": 0.18
+      }
+    },
+    "errorMeters": 0.34,
+    "module": "content/worldgen/source/places/u0/u0t/strasbourg_maison_kammerzell/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "infill": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.07
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.77,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "infill": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.07
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.77,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.049
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "infill": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.07
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.77,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.015
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.04,
+    "focus": {
+      "center": [
+        1,
+        10.8,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "cathedral-square-gable-and-timber",
+      "position": [
+        11,
+        8.1,
+        30
+      ],
+      "lookAt": [
+        2,
+        11.4,
+        0.5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west-carved-bands-and-roof-bay",
+      "position": [
+        -4.12,
+        2.05,
+        15.69
+      ],
+      "lookAt": [
+        0.2,
+        9.6,
+        1.8
+      ],
+      "fov": 62
+    },
+    {
+      "name": "square-arch-and-sandstone",
+      "position": [
+        11,
+        2.8,
+        14
+      ],
+      "lookAt": [
+        3.1,
+        4.25,
+        3
+      ],
+      "fov": 43
+    }
+  ],
+  "limitations": [
+    "Visible exterior massing and carved panel pattern follow recent square and west photographs. Historical paint traces and lead patterns are simplified at world scale.",
+    "The existing map outlines register the walls. Model heights follow relative photographic proportions. Rear party walls are simplified and the interior and sidewalk furnishings are outside the exterior model scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.491896152496338,
+      -0.4000000059604645,
+      -6.819437026977539
+    ],
+    "max": [
+      8.070987701416016,
+      22.257999420166016,
+      7.261734962463379
+    ]
+  },
+  "size": [
+    13.562883853912354,
+    22.65799942612648,
+    14.081171989440918
+  ],
+  "mesh": {
+    "triangles": 6357,
+    "vertices": 12895,
+    "materials": 6,
+    "bytes": 544324,
+    "sha256": "sha256:8fe116cf2f5472b97d2588dd442c50952e9f9fef544b79e8d9d42950acde3203"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

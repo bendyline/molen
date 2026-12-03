@@ -1,0 +1,407 @@
+{
+  "id": "nuruosmaniye_mosque",
+  "planId": "nuruosmaniye_mosque",
+  "title": "Nuruosmaniye Mosque",
+  "assetId": "molen.worldgen.structure.nuruosmaniye_mosque",
+  "category": "mosque",
+  "mapFeatureId": "way/111002484",
+  "wikidataId": "Q1430090",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.970346,
+    "latitude": 41.010383
+  },
+  "visualBrief": "The Nuruosmaniye Mosque beside Istanbul’s Grand Bazaar, with an open crescent courtyard, stone colonnade, a large lead dome, paired pencil minarets and high Baroque arched elevations.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sx/sxk/nuruosmaniye_mosque/models/nuruosmaniye-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:Nuruosmaniye_Mosque",
+    "https://www.openstreetmap.org/way/111002484"
+  ],
+  "geographicProposal": {
+    "id": "nuruosmaniye-mosque",
+    "title": "Nuruosmaniye Mosque",
+    "asset": "molen.worldgen.structure.nuruosmaniye_mosque",
+    "anchor": [
+      28.970346,
+      41.010383
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 50.291308,
+    "bounds": [
+      28.969990190658386,
+      41.01002923723244,
+      28.970821009335783,
+      41.01065416473232
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1430090",
+      "names": [
+        "Nuruosmaniye Mosque",
+        "Nuruosmaniye Camisi",
+        "Nuruosmaniye",
+        "جامع نور عثمانية"
+      ],
+      "maxDistance": 120
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -18.278541,
+          11.799857
+        ],
+        [
+          -27.888216,
+          -9.239524
+        ],
+        [
+          -22.764176,
+          -23.555242
+        ],
+        [
+          -11.239287,
+          -28.186149
+        ],
+        [
+          -5.485242,
+          -24.757497
+        ],
+        [
+          1.083608,
+          -21.740729
+        ],
+        [
+          15.078117,
+          -8.037272
+        ],
+        [
+          32.768654,
+          8.916686
+        ],
+        [
+          37.901093,
+          14.204353
+        ],
+        [
+          13.834907,
+          37.38099
+        ],
+        [
+          -2.847622,
+          25.892868
+        ],
+        [
+          -11.886092,
+          17.154313
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -18.278541,
+          11.799857
+        ],
+        [
+          -27.888216,
+          -9.239524
+        ],
+        [
+          -22.764176,
+          -23.555242
+        ],
+        [
+          -11.239287,
+          -28.186149
+        ],
+        [
+          -5.485242,
+          -24.757497
+        ],
+        [
+          1.083608,
+          -21.740729
+        ],
+        [
+          15.078117,
+          -8.037272
+        ],
+        [
+          32.768654,
+          8.916686
+        ],
+        [
+          37.901093,
+          14.204353
+        ],
+        [
+          13.834907,
+          37.38099
+        ],
+        [
+          -2.847622,
+          25.892868
+        ],
+        [
+          -11.886092,
+          17.154313
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "The mapped shell and courtyard floor share the mosque platform."
+    },
+    "source": "https://www.openstreetmap.org/way/111002484",
+    "note": "The outer relation ring and curved courtyard opening set the perimeter. The prayer hall and its two minarets align with the axis of the mapped hall. The elevation and profiles above the exterior perimeter are approximated from photos.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b1d25ce828d590cd6093e9186f73a8a18c30f5b43a48a603c715a0d1b143938f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.93
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.89
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.87
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.79
+      }
+    },
+    "errorMeters": 1.9,
+    "module": "content/worldgen/source/places/sx/sxk/nuruosmaniye_mosque/models/nuruosmaniye-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.89
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.87
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 0.64
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.89
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.87
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.89
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.87
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        13.093881,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "baroque-prayer-hall-and-twin-minarets",
+      "position": [
+        -29.333958,
+        12.093881,
+        62.74766
+      ],
+      "lookAt": [
+        6.754739,
+        17.093881,
+        13.782306
+      ],
+      "fov": 57
+    },
+    {
+      "name": "curved-courtyard-arcade",
+      "position": [
+        -13.317247,
+        6.093881,
+        -15.511301
+      ],
+      "lookAt": [
+        -1.518949,
+        8.093881,
+        -0.484652
+      ],
+      "fov": 70
+    },
+    {
+      "name": "dome-and-crescent-courtyard",
+      "position": [
+        -4.623601,
+        50.093881,
+        -76.906907
+      ],
+      "lookAt": [
+        2.617895,
+        13.093881,
+        6.648827
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "Minaret centrelines and heights, fine Baroque carving and individual vault shapes are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -28.034791946411133,
+      -2.5654678344726562,
+      -28.328977584838867
+    ],
+    "max": [
+      38.029422760009766,
+      54.46388244628906,
+      37.533355712890625
+    ]
+  },
+  "size": [
+    66.0642147064209,
+    57.02935028076172,
+    65.86233329772949
+  ],
+  "mesh": {
+    "triangles": 25749,
+    "vertices": 50429,
+    "materials": 5,
+    "bytes": 2127764,
+    "sha256": "sha256:26df4cc9c27b8a18a3a258975745c28c16337557aba89f45ae760e6822920d58"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

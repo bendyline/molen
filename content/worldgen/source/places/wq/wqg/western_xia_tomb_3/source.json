@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.western_xia_tomb_3",
+  "kind": "static-structure",
+  "title": "Western Xia Imperial Tomb No. 3",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.western_xia_tomb_3",
+        "output": "assets/places/wq/wqg/western_xia_tomb_3/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dbd2d796cfae9418658ea3d6c64c9e45ab20967fef4ed18ef7821d99951a3f34"
+      }
+    ],
+    "generators": [
+      {
+        "id": "western_xia_tomb_3",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "western-xia-tomb-model",
+        "path": "models/western-xia-tomb-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

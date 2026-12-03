@@ -79,7 +79,12 @@ interface PreparedReply {
 interface EarthworksMessage {
   surfaceResolution: number;
   maxSpacing: number;
-  lines: { points: Float64Array; halfWidth: number; bounds: [number, number, number, number] }[];
+  lines: {
+    points: Float64Array;
+    halfWidth: number;
+    bounds: [number, number, number, number];
+    heightCeilings?: Float32Array;
+  }[];
   water: TerrainSemanticPolygon[];
   referenceLevel: number;
   reach: number;
@@ -603,6 +608,7 @@ export function createTerrainElevationWorkerSource(
             points: line.points,
             halfWidth: line.halfWidth,
             bounds: line.bounds,
+            ...(line.heightCeilings ? { heightCeilings: line.heightCeilings } : {}),
           })),
           water: [...water],
         },

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_zeus_recumbent_telamon",
+  "kind": "static-structure",
+  "title": "Recumbent telamon display at the Temple of Olympian Zeus, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_zeus_recumbent_telamon",
+        "output": "assets/places/sq/sq9/agrigento_zeus_recumbent_telamon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6be0356e593ce106c916cdb7a4e9732852de54579dc79577cd868da5b80f408a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_zeus_recumbent_telamon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "cast-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

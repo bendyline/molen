@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mubyeonru_pavilion_oksanseowon",
+  "kind": "static-structure",
+  "title": "Mubyeonru Pavilion, Oksanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mubyeonru_pavilion_oksanseowon",
+        "output": "assets/places/wy/wy7/mubyeonru_pavilion_oksanseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c92ba555eb7daa639621adacda6c077f7aad391060c9a38537ad57efea063cff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mubyeonru_pavilion_oksanseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

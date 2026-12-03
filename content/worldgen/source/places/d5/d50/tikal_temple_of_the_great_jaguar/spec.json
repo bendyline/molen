@@ -1,0 +1,322 @@
+{
+  "id": "tikal_temple_of_the_great_jaguar",
+  "planId": "tikal_temple_of_the_great_jaguar",
+  "title": "Temple of the Great Jaguar, Tikal",
+  "assetId": "molen.worldgen.structure.tikal_temple_of_the_great_jaguar",
+  "category": "temple",
+  "mapFeatureId": "way/157387708",
+  "wikidataId": "Q2185890",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -89.62305845,
+    "latitude": 17.2220533
+  },
+  "visualBrief": "The Great Plaza’s eastern pyramid with nine battered limestone terraces, a steep west-facing flight, a recessed summit doorway and the standing Late Classic Maya roof comb.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/d5/d50/tikal_temple_of_the_great_jaguar/models/temple.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/64/",
+    "https://commons.wikimedia.org/wiki/File:Guatemala_-_Temple_of_the_Great_Jaguar_-_Tikal.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tikal-Plaza-And-North-Acropolis.jpg",
+    "https://www.openstreetmap.org/way/157387708"
+  ],
+  "geographicProposal": {
+    "id": "tikal-temple-of-the-great-jaguar",
+    "title": "Temple of the Great Jaguar, Tikal",
+    "asset": "molen.worldgen.structure.tikal_temple_of_the_great_jaguar",
+    "anchor": [
+      -89.62305845,
+      17.2220533
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 305.001,
+    "bounds": [
+      -89.62328880966656,
+      17.221834434427407,
+      -89.62282809033344,
+      17.22227216584208
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2185890",
+      "names": [
+        "Temple of the Great Jaguar, Tikal",
+        "Temple I",
+        "Templo I",
+        "Templo del Gran Jaguar",
+        "Temple of the Great Jaguar"
+      ],
+      "maxDistance": 16
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -17.44318,
+          -22.3641
+        ],
+        [
+          22.49378,
+          -17.26566
+        ],
+        [
+          17.44318,
+          22.36407
+        ],
+        [
+          -22.49378,
+          17.26565
+        ],
+        [
+          -20.32468,
+          0.25603
+        ],
+        [
+          -19.43152,
+          -6.75709
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the independently named Temple I footprint. Temple II, North Acropolis and adjoining ruins are independent."
+    },
+    "source": "https://www.openstreetmap.org/way/157387708",
+    "note": "Bottom tier follows the exact named Temple I polygon. Baked exterior axis faces the Great Plaza at 277.263 degrees. Preserve the host terrain and adjacent mapped features.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d4effd3f7cb6a958f9da9e8dce7848c81ad28de377555b29dd2e5dbe5579df07"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "tread": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "interior": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 0.89,
+    "module": "content/worldgen/source/places/d5/d50/tikal_temple_of_the_great_jaguar/models/temple.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "tread": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "interior": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.39
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "tread": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "interior": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "tread": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "interior": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 305.001,
+    "scale": 1.43,
+    "focus": {
+      "center": [
+        0,
+        20,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-plaza",
+      "position": [
+        -76.09054690843998,
+        15,
+        -27.84292856677429
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "side-and-terraces",
+      "position": [
+        -55.774111794022346,
+        27,
+        34.223507324467754
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "tower-and-back",
+      "position": [
+        36.732549833081265,
+        61,
+        43.99681559795211
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "stair-and-sanctuary",
+      "position": [
+        -20.8121063427152,
+        36,
+        -10.717099867945324
+      ],
+      "lookAt": [
+        -3.967906120316037,
+        33,
+        -0.5056886595115
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The exact mapped outline and plaza-facing axis control placement. Courses, worn carvings, stair sizes and exterior heights use photographic estimates.",
+    "The model represents the present standing exterior and visible doorway. The rear tomb and internal chambers are outside this scope. Temple II, North Acropolis, independent monuments, paving, and the grass plaza are separate native map features."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -21.412954330444336,
+      -1.5700000524520874,
+      -22.1486759185791
+    ],
+    "max": [
+      22.45452880859375,
+      46.220001220703125,
+      22.281417846679688
+    ]
+  },
+  "size": [
+    43.867483139038086,
+    47.79000127315521,
+    44.43009376525879
+  ],
+  "mesh": {
+    "triangles": 24631,
+    "vertices": 49381,
+    "materials": 4,
+    "bytes": 2076176,
+    "sha256": "sha256:e6824d2450e95580d03ef9deda77a0be8979f59747b5c4541ff822d1ef6524b9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

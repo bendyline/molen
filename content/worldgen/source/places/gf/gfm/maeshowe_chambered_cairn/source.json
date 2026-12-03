@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maeshowe_chambered_cairn",
+  "kind": "static-structure",
+  "title": "Maeshowe Chambered Cairn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maeshowe_chambered_cairn",
+        "output": "assets/places/gf/gfm/maeshowe_chambered_cairn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:14b0eb969724b51696e2cdcfbf1b0b5e5c52d1bc8210f8f535e2d005a52411ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "maeshowe_chambered_cairn",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

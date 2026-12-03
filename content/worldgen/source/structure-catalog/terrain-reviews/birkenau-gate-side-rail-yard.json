@@ -1,0 +1,151 @@
+{
+  "format": "molen/world-heritage-terrain-review@1",
+  "targetId": "birkenau_preserved_rail_yard_and_paths",
+  "unescoId": "31",
+  "status": "reviewed",
+  "coverage": "partial",
+  "reviewedOn": "2026-12-02",
+  "scope": "The preserved rail approach and its branching tracks immediately west of the Birkenau gatehouse, along with the independent side passage, grass between the tracks and mapped drainage. Review uses the World Explorer over the stock z15 semantic and height tiles.",
+  "references": [
+    "https://whc.unesco.org/en/list/31/maps/",
+    "https://www.auschwitz.org/en/gallery/memorial/former-auschwitz-ii-birkenau-site/",
+    "https://commons.wikimedia.org/wiki/File:Auschwitz_II-Birkenau_(main_gate).JPG",
+    "https://commons.wikimedia.org/wiki/File:Main_entrance_building_of_Auschwitz-Birkenau_(O%C5%9Bwi%C4%99cim,_Poland_2014)_(14136020189).jpg"
+  ],
+  "referencesSeen": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Auschwitz_II-Birkenau_(main_gate).JPG",
+      "credit": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0",
+      "photographedOn": "2013-09-20",
+      "sha256": "sha256:480dce50ec3b62f65b67d42fc30fd6d17a683ed35e48739cd95cf17761fafe2e",
+      "observation": "Low gravel and grass surround the west-facing brick gatehouse. The weathered iron rails and brown sleepers continue through the centered arch."
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Main_entrance_building_of_Auschwitz-Birkenau_(O%C5%9Bwi%C4%99cim,_Poland_2014)_(14136020189).jpg",
+      "credit": "Paul Arps",
+      "license": "CC BY 2.0",
+      "photographedOn": "2014-05-30",
+      "sha256": "sha256:f8079091556a771a7641e3652d6dceabc07dd86385e27cd3f3f745620c81d107",
+      "observation": "The central track leads straight to the gate. Parallel rails and a branch separate around the open grassy and gravel margins."
+    }
+  ],
+  "sources": {
+    "vectorArchive": "https://build.protomaps.com/20261130.pmtiles",
+    "terrain": "Mapzen Terrarium z15 packaged as the native PNG16 elevation fixture",
+    "bounds": [
+      19.171142578125,
+      50.028916563521896,
+      19.193115234375,
+      50.04302974380059
+    ],
+    "tiles": [
+      {
+        "z": 15,
+        "x": 18129,
+        "y": 11107,
+        "vectorHash": "sha256:f55a5bfad11d20eda25f3ce289f75c51dadb1ca217081f3a2804b3f9faded1a6",
+        "rasterHash": "sha256:774049a0c3b140c86ef38e7497bc7901a736808a0fa25ba4cdb6a3a826a8a015"
+      },
+      {
+        "z": 15,
+        "x": 18129,
+        "y": 11108,
+        "vectorHash": "sha256:c534cb8cbc57377bb9bc4599fb3844dd648e153efd5b81acc8e2fa8bc2b71d70",
+        "rasterHash": "sha256:467bd03d632c3b1515c03a7e944f43e82d7307279d742445150caf4624e504ed"
+      },
+      {
+        "z": 15,
+        "x": 18130,
+        "y": 11107,
+        "vectorHash": "sha256:e7cecb5d0c349f9cbc1ba0e2337c2711b16c4fad36bea12250a00fc4e1156483",
+        "rasterHash": "sha256:0cce71cd82198c0b96639486d5f89c6226747d52efc4c0fcf6426d4a213e2524"
+      },
+      {
+        "z": 15,
+        "x": 18130,
+        "y": 11108,
+        "vectorHash": "sha256:e95b9808ea230c4ca5b99389878e4dc4c6d2842cdadf55f6367f044a4063811b",
+        "rasterHash": "sha256:054652579ca796b5aba5590b10bb3ae3134d93b0b8fb9f0e4a5babb62fb9c19f"
+      }
+    ],
+    "fixtureArchives": [
+      {
+        "path": "birkenau-elevation.pmtiles",
+        "sha256": "ded93dd6071c6c457f26a349a2063e9ccdfddb6274106f58270391c52163de3b",
+        "bytes": 301296
+      },
+      {
+        "path": "birkenau-world.pmtiles",
+        "sha256": "40b16015cd4f5449b0b1afc0308cbaff7282f540fef696f63bbb7790342e3ea0",
+        "bytes": 91023
+      }
+    ]
+  },
+  "geographicFit": {
+    "gatehousePlacement": "birkenau-memorial-gatehouse",
+    "reviewedGatehouse": "content/worldgen/source/places/u2/u2v/birkenau_memorial_gatehouse/qa.json",
+    "routeArchiveId": "35184396297590",
+    "sidePassageArchiveId": "35184396274180",
+    "thematicTerrain": "Original mapped grass, roads and drainage",
+    "tileKeys": [
+      "15/18129/11107",
+      "15/18129/11108",
+      "15/18130/11107",
+      "15/18130/11108"
+    ],
+    "authoredTerrainChanges": 0,
+    "sceneControl": "WebGL balanced with stock World Explorer grading on 2026-09-20 at 14:10 UTC. Procedural parked and rail vehicles were disabled for the memorial review."
+  },
+  "views": [
+    {
+      "view": "memorial-gatehouse",
+      "weather": "sunny",
+      "sha256": "sha256:c4166197f4fc4a7a6b1e714f99d680ef16e2106c4fa65b93e10dbd38f9d90b5d",
+      "camera": {
+        "lon": 19.179969727695795,
+        "lat": 50.03456034795055,
+        "alt": 237.39653207880764
+      },
+      "runtimeDetailFiles": [
+        "model.skyline.glb",
+        "model.closeup.glb"
+      ],
+      "outsideFixtureTiles": 2
+    },
+    {
+      "view": "rail-yard-overview",
+      "weather": "sunny",
+      "sha256": "sha256:083007ad2062d7a64a7bbaaf7c1a575365ceb6072776826f3b96c02471ed1074",
+      "camera": {
+        "lon": 19.176862414956535,
+        "lat": 50.03527847029523,
+        "alt": 290.19653207880765
+      },
+      "runtimeDetailFiles": [
+        "model.skyline.glb"
+      ],
+      "outsideFixtureTiles": 2
+    },
+    {
+      "view": "memorial-gatehouse",
+      "weather": "overcast",
+      "sha256": "sha256:bdfdf67daf669f6fc1aaeec51504e499506a3d28de4afefe000fe6524a3fac7a",
+      "camera": {
+        "lon": 19.179969727695795,
+        "lat": 50.03456034795055,
+        "alt": 237.39653207880764
+      },
+      "runtimeDetailFiles": [
+        "model.skyline.glb",
+        "model.closeup.glb"
+      ],
+      "outsideFixtureTiles": 2
+    }
+  ],
+  "limitations": [
+    "The fixture loads four archive tiles. Two selected far tiles are outside it and remain absent in these views. All four in-scope tiles and both PMTiles archives were loaded.",
+    "The viewer uses a generic disused-rail style and broad grass and gravel classes. Sleeper spacing, individual ballast stones and drainage-bank details are approximate.",
+    "Western memorial approaches, service buildings and independently preserved camp structures remain outside the gate-side review."
+  ]
+}

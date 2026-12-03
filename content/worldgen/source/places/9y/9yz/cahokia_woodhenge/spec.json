@@ -1,0 +1,226 @@
+{
+  "id": "cahokia_woodhenge",
+  "planId": "cahokia_woodhenge",
+  "title": "Woodhenge, Cahokia",
+  "assetId": "molen.worldgen.structure.cahokia_woodhenge",
+  "category": "archaeological-monument",
+  "mapFeatureId": "way/1106734795",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.07502943277359,
+    "latitude": 38.65987826444612
+  },
+  "visualBrief": "The reconstructed late-Mississippian cedar circle of 48 tapered posts in an open grass field, with the larger offset observation post and east-facing alignment across Cahokia.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9y/9yz/cahokia_woodhenge/models/posts.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/198/",
+    "https://cahokiamounds.org/Explore/",
+    "https://cahokiamounds.org/measuringcahokia/",
+    "https://apps.dot.illinois.gov/eplan/DESENV/061507/44966-270/Plans/061507-44966-270-018-018-11x17.pdf",
+    "https://www.openstreetmap.org/way/1106734795",
+    "https://www.openstreetmap.org/way/1106734795"
+  ],
+  "geographicProposal": {
+    "id": "cahokia-woodhenge",
+    "title": "Woodhenge, Cahokia",
+    "asset": "molen.worldgen.structure.cahokia_woodhenge",
+    "anchor": [
+      -90.07502943277359,
+      38.65987826444612
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 129.83793,
+    "bounds": [
+      -90.07580370811996,
+      38.65932963949047,
+      -90.07425209188003,
+      38.66051756453767
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Woodhenge, Cahokia",
+        "Woodhenge",
+        "Woodhenge III",
+        "Cahokia Woodhenge"
+      ],
+      "maxDistance": 16
+    },
+    "source": "https://www.openstreetmap.org/way/1106734795",
+    "note": "The reconstructed circle follows its mapped site at the measured diameter and aligns east. The posts use sampled native ground and preserve existing routes, buildings and neighboring mounds.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c330c48851f2c909b18a27ca270b9292d0b2635737194181652354a664de6015"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.24,
+    "module": "content/worldgen/source/places/9y/9yz/cahokia_woodhenge/models/posts.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.119
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.063
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.78,
+    "focus": {
+      "center": [
+        0,
+        1,
+        -4
+      ]
+    },
+    "cameraYaw": 0.25,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "circle-of-cedar-posts-and-approach",
+      "position": [
+        -112,
+        55,
+        132
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "observation-post-and-northern-arc",
+      "position": [
+        0,
+        2.4,
+        12.8
+      ],
+      "lookAt": [
+        1.6,
+        3,
+        -18
+      ],
+      "fov": 54
+    },
+    {
+      "name": "instrument-plan-and-off-center-post",
+      "position": [
+        -12,
+        144,
+        13
+      ],
+      "lookAt": [
+        0,
+        0,
+        -3.87
+      ],
+      "fov": 55
+    },
+    {
+      "name": "equinox-axis-toward-monks-mound",
+      "position": [
+        -12,
+        2.6,
+        -3.87
+      ],
+      "lookAt": [
+        63,
+        3.2,
+        -3.87
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The asset shows the present reconstructed Woodhenge III ring with 48 standing perimeter posts and one observation post. Historic postholes and other buried circles are outside its scope.",
+    "The World Viewer uses the named map area, 410-foot measured circle, easterly alignment and ordinary Terrarium samples. Individual log lean, heights, weathering and as-built post centers are estimated from photographs and the traced circle. The mapped trace is several metres wider than the measured post centerline."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -63.461307525634766,
+      -1.1978100538253784,
+      -66.59981536865234
+    ],
+    "max": [
+      62.05818176269531,
+      6.896657466888428,
+      58.847511291503906
+    ]
+  },
+  "size": [
+    125.51948928833008,
+    8.094467520713806,
+    125.44732666015625
+  ],
+  "mesh": {
+    "triangles": 19012,
+    "vertices": 37044,
+    "materials": 1,
+    "bytes": 1563260,
+    "sha256": "sha256:2c6d3eec3332fd9f1c72ed1124dca02cdc18d7d1101c94da1f469d2a36b139dd"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

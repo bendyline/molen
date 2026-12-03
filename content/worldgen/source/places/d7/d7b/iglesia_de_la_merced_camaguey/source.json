@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iglesia_de_la_merced_camaguey",
+  "kind": "static-structure",
+  "title": "Iglesia Nuestra Señora de la Merced, Camagüey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iglesia_de_la_merced_camaguey",
+        "output": "assets/places/d7/d7b/iglesia_de_la_merced_camaguey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b1b87c6902ba6f5ba7137a241bd2d2aac815174d4a3af6e404e9e1a69b1f6332"
+      }
+    ],
+    "generators": [
+      {
+        "id": "iglesia_de_la_merced_camaguey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/aerial-fit.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

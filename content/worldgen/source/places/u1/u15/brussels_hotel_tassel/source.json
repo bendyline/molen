@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brussels_hotel_tassel",
+  "kind": "static-structure",
+  "title": "Hôtel Tassel, Brussels",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brussels_hotel_tassel",
+        "output": "assets/places/u1/u15/brussels_hotel_tassel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5702c87ec8ded75164312e774f71c980e938f994bb1c083d62425ad7e87e75ad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brussels_hotel_tassel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

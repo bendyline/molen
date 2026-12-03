@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arequipa_san_agustin_church",
+  "kind": "static-structure",
+  "title": "Iglesia de San Agustín, Arequipa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "shelter-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arequipa_san_agustin_church",
+        "output": "assets/places/6m/6mj/arequipa_san_agustin_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0dd304085ee4aa50cbc8e2fdf24b013b1a252bc3c6cfe0b33d85d232800018d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arequipa_san_agustin_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

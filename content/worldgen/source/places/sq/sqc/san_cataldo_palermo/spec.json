@@ -1,0 +1,369 @@
+{
+  "id": "san_cataldo_palermo",
+  "planId": "san_cataldo_palermo",
+  "title": "San Cataldo, Palermo",
+  "assetId": "molen.worldgen.structure.san_cataldo_palermo",
+  "category": "church",
+  "collectionId": "arab_norman_palermo_and_the_cathedral_churches_of_cefalu_and_monreale",
+  "mapFeatureId": "way/86870896",
+  "wikidataId": "Q2066497",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.362462,
+    "latitude": 38.114761
+  },
+  "visualBrief": "Three red domes sit in a row above the compact ashlar nave. Its high pointed windows, small apse and low ornamental parapet face Piazza Bellini.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sqc/san_cataldo_palermo/models/san-cataldo-palermo-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://panormus.es/Palermo/Circuito-arabe-normando.html",
+    "https://whc.unesco.org/en/list/1487/maps",
+    "https://www.openstreetmap.org/way/86870896"
+  ],
+  "geographicProposal": {
+    "id": "san-cataldo-palermo",
+    "title": "San Cataldo, Palermo",
+    "asset": "molen.worldgen.structure.san_cataldo_palermo",
+    "anchor": [
+      13.362462,
+      38.114761
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 28.447315,
+    "bounds": [
+      13.362369164656053,
+      38.11468623422485,
+      13.362571335345475,
+      38.11481806592317
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2066497",
+      "names": [
+        "San Cataldo, Palermo",
+        "San Cataldo, Palermo"
+      ],
+      "maxDistance": 38.25
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.158669,
+          -4.352593
+        ],
+        [
+          -2.741364,
+          -4.096558
+        ],
+        [
+          7.575973,
+          -3.027891
+        ],
+        [
+          6.603796,
+          6.322945
+        ],
+        [
+          -6.130845,
+          4.998244
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -5.158669,
+            -4.352593
+          ],
+          [
+            -2.741364,
+            -4.096558
+          ],
+          [
+            7.575973,
+            -3.027891
+          ],
+          [
+            6.603796,
+            6.322945
+          ],
+          [
+            -6.130845,
+            4.998244
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/86870896",
+    "note": "Mapped outlines fix the footprint and alignment. Visible exterior heights and fabric are fitted to photographs.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0f9892b4c9ffad5466a1614b6b3bf345e4c35e5be17304e8df2bfa7b3cc17a6b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "ashlar": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "dress": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.92
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.94
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.93
+      },
+      "ground": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/sq/sqc/san_cataldo_palermo/models/san-cataldo-palermo-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "dress": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "dress": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "dress": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 28.657587,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.0297782000000002,
+        3.8002719999999997,
+        -0.03117060000000038
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "native-site-and-roofline",
+      "position": [
+        17.558478200000003,
+        20.100272,
+        -43.4372706
+      ],
+      "lookAt": [
+        0.0297782000000002,
+        3.3694719999999996,
+        -0.03117060000000038
+      ],
+      "fov": 58
+    },
+    {
+      "name": "street-and-norman-masonry",
+      "position": [
+        -19.125821800000004,
+        6.010272,
+        -16.106370599999998
+      ],
+      "lookAt": [
+        0.0297782000000002,
+        3.7284719999999996,
+        -0.03117060000000038
+      ],
+      "fov": 58
+    },
+    {
+      "name": "opposite-side-and-open-courts",
+      "position": [
+        -15.617021799999998,
+        29.790271999999998,
+        44.46122939999999
+      ],
+      "lookAt": [
+        0.0297782000000002,
+        3.0822719999999997,
+        -0.03117060000000038
+      ],
+      "fov": 58
+    }
+  ],
+  "limitations": [
+    "Decorative carving and interiors are outside the exterior scope. Photograph-fitted vertical dimensions and masonry detailing are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.379504680633545,
+      -0.8546959757804871,
+      -4.601202487945557
+    ],
+    "max": [
+      7.82463264465332,
+      9.400517463684082,
+      6.571603298187256
+    ]
+  },
+  "size": [
+    14.204137325286865,
+    10.255213439464569,
+    11.172805786132812
+  ],
+  "mesh": {
+    "triangles": 2934,
+    "vertices": 5892,
+    "materials": 4,
+    "bytes": 250244,
+    "sha256": "sha256:1d21900df8b832d85f3f0980afd641aafe67fe97cb3957b6f90a73638ffe2151"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

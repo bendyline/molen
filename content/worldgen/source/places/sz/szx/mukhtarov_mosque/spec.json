@@ -1,0 +1,385 @@
+{
+  "id": "mukhtarov_mosque",
+  "planId": "mukhtarov_mosque",
+  "title": "Mukhtarov Mosque",
+  "assetId": "molen.worldgen.structure.mukhtarov_mosque",
+  "category": "mosque",
+  "mapFeatureId": "way/181081922",
+  "wikidataId": "Q1973736",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.6758333,
+    "latitude": 43.0258333
+  },
+  "visualBrief": "Vladikavkaz’s Sunni mosque with terracotta walls, cream bands, a recessed pointed entrance, ribbed turquoise dome and two stepped minarets with open balconies.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sz/szx/mukhtarov_mosque/models/mukhtarov-mosque-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Vladikavkaz._Sunni_Mosque_(Mukhtarov_Mosque)_PA201555_2575.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vladikavkaz._Sunni_Mosque_(Mukhtarov_Mosque)_PA201589_2575.jpg",
+    "https://okn.alania.gov.ru/news/329",
+    "https://www.culture.ru/institutes/4713/sunnitskaya-mechet",
+    "https://www.openstreetmap.org/way/181081922"
+  ],
+  "geographicProposal": {
+    "id": "mukhtarov-mosque",
+    "title": "Mukhtarov Mosque",
+    "asset": "molen.worldgen.structure.mukhtarov_mosque",
+    "anchor": [
+      44.6758333,
+      43.0258333
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 688.932271,
+    "bounds": [
+      44.67577302383746,
+      43.02584953357481,
+      44.67605487616418,
+      43.02610040828082
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1973736",
+      "names": [
+        "Mukhtarov Mosque",
+        "Мечеть Мухтарова",
+        "Sunni Mosque",
+        "Muxtarov məscidi"
+      ],
+      "maxDistance": 120
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -2.905255,
+          -23.455057
+        ],
+        [
+          12.687093,
+          -26.10447
+        ],
+        [
+          16.031798,
+          -6.456534
+        ],
+        [
+          0.43945,
+          -3.807128
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/181081922",
+    "note": "The mapped mosque rectangle and named point match the Protomaps PMTiles feature on the west bank of the Terek. The north entrance and tower bases are fitted to the geolocated photographs. Only the mosque’s building polygon is replaced. The riverside paths, terrain, water and surrounding buildings remain from the host.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:96d1d969d4e7cfc64e45f173d9a83f27ecae82440cd8605154d34808f13c7d4f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.81
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.69,
+        "metallic": 0.23
+      },
+      "glazing": {
+        "slot": "window",
+        "name": "mukhtarov-window-lattice",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.52
+      }
+    },
+    "errorMeters": 0.61,
+    "module": "content/worldgen/source/places/sz/szx/mukhtarov_mosque/models/mukhtarov-mosque-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.23
+          },
+          "glazing": {
+            "slot": "window",
+            "name": "mukhtarov-window-lattice",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.52
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.23
+          },
+          "glazing": {
+            "slot": "window",
+            "name": "mukhtarov-window-lattice",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.52
+          }
+        },
+        "errorMeters": 0.075
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.23
+          },
+          "glazing": {
+            "slot": "window",
+            "name": "mukhtarov-window-lattice",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.52
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -1.905132,
+    "scale": 1,
+    "focus": {
+      "center": [
+        5.993641,
+        11.674868,
+        -19.185438
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-entry-dome-and-twin-minarets",
+      "position": [
+        12.479611,
+        11.324868,
+        -68.468325
+      ],
+      "lookAt": [
+        5.993641,
+        11.674868,
+        -19.185438
+      ],
+      "fov": 52
+    },
+    {
+      "name": "recessed-pointed-portal-and-porch",
+      "position": [
+        2.570137,
+        3.4248679999999996,
+        -36.050251
+      ],
+      "lookAt": [
+        4.924422,
+        4.344868,
+        -24.58259
+      ],
+      "fov": 67
+    },
+    {
+      "name": "terracotta-walls-from-the-terek",
+      "position": [
+        40.513211,
+        8.274868,
+        -4.967113
+      ],
+      "lookAt": [
+        6.222671,
+        10.574868,
+        -16.942105
+      ],
+      "fov": 61
+    },
+    {
+      "name": "turquoise-dome-and-carved-balconies",
+      "position": [
+        26.973567,
+        29.074868,
+        -18.388655
+      ],
+      "lookAt": [
+        5.912767,
+        16.074868,
+        -18.765963
+      ],
+      "fov": 64
+    },
+    {
+      "name": "west-wall-and-cornice",
+      "position": [
+        -17.810145,
+        7.574868,
+        -3.171641
+      ],
+      "lookAt": [
+        6.063531,
+        7.574868,
+        -17.878681
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Exterior only. Heights and the dome profile are photo fit. Small wall patterns represent architectural ornament without reproducing inscriptions."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.048198699951172,
+      -2.765131950378418,
+      -27.354833602905273
+    ],
+    "max": [
+      16.174741744995117,
+      31.459758758544922,
+      -3.6641769409179688
+    ]
+  },
+  "size": [
+    19.22294044494629,
+    34.22489070892334,
+    23.690656661987305
+  ],
+  "mesh": {
+    "triangles": 18168,
+    "vertices": 35582,
+    "materials": 6,
+    "bytes": 1502732,
+    "sha256": "sha256:155d555c655f1391dfab62d99843e84df3e02e6624f52dea024aa563613ad0c1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

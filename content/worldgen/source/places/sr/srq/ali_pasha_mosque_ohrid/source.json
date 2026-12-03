@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ali_pasha_mosque_ohrid",
+  "kind": "static-structure",
+  "title": "Ali Pasha Mosque, Ohrid",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ali_pasha_mosque_ohrid",
+        "output": "assets/places/sr/srq/ali_pasha_mosque_ohrid/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:af906c745596f42d115e718def1e6478688090dc8ed963960488eac2a2b36c7a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ali_pasha_mosque_ohrid",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

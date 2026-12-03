@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bom_jesus_do_monte_basilica",
+  "kind": "static-structure",
+  "title": "Basilica of Bom Jesus do Monte, Braga",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bom_jesus_do_monte_basilica",
+        "output": "assets/places/ez/ez6/bom_jesus_do_monte_basilica/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:090d75d3dcee15ad7fdf98e5c094f12535727a0c8c964f84c38182e61a24975c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bom_jesus_do_monte_basilica",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

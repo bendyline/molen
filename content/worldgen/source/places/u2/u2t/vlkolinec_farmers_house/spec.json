@@ -1,0 +1,401 @@
+{
+  "id": "vlkolinec_farmers_house",
+  "planId": "vlkolinec_farmers_house",
+  "title": "Vlkolínec Farmer’s House",
+  "assetId": "molen.worldgen.structure.vlkolinec_farmers_house",
+  "category": "house",
+  "mapFeatureId": "way/58544775",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.2772789,
+    "latitude": 49.038730825
+  },
+  "visualBrief": "The village museum’s street-facing limewashed log house has clasped corner timbers, a weathered boarded gable above a broad shingle skirt, a maroon rubble base, red-brown window frames and a side entrance facing its yard. The finish follows the daylight reference published in 2022.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2t/vlkolinec_farmers_house/models/farmers-house.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.gigaplaces.com/sk/clanok-vlkolinec-prehliadka/",
+    "https://www.liptovskemuzeum.sk/expozicia/rolnicky-dom-a-dvor-vlkolinec",
+    "https://www.openstreetmap.org/way/58544775",
+    "https://whc.unesco.org/en/list/622/maps/"
+  ],
+  "geographicProposal": {
+    "id": "vlkolinec-farmers-house",
+    "title": "Vlkolínec Farmer’s House",
+    "asset": "molen.worldgen.structure.vlkolinec_farmers_house",
+    "anchor": [
+      19.2772789,
+      49.038730825
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 703.6134487048647,
+    "bounds": [
+      19.27716557000863,
+      49.03867465086288,
+      19.27739483768506,
+      49.03879117685922
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Vlkolínec Farmer’s House",
+        "Roľnícky dom",
+        "Roľnícky dom a dvor",
+        "Farmer’s House 9016/7"
+      ],
+      "maxDistance": 6
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.206119940526451,
+          -3.5746925065526263
+        ],
+        [
+          5.384901817421198,
+          -0.6386654405759051
+        ],
+        [
+          4.210490989917404,
+          3.4717724591259302
+        ],
+        [
+          -5.380530768030244,
+          0.731480526765047
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact archived museum building polygon 35184430633607, the same OSM way 58544775. Preserve all other village buildings and roads."
+    },
+    "source": "https://www.openstreetmap.org/way/58544775",
+    "note": "Face the single front window and gable toward the lane and seat the north door against the yard with a short stepped landing. Replace only the named Farmer’s House stock polygon.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:952cd2c24e044dce3dd0605076a8b6b738cc800e15c5785d1e20f6ba381cd2a0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limewood": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "gable": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "wood_plain",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.59
+      },
+      "flowers": {
+        "slot": "trim",
+        "localRef": "palette:#d8d0ba",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 0.125,
+    "module": "content/worldgen/source/places/u2/u2t/vlkolinec_farmers_house/models/farmers-house.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limewood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "gable": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.59
+          },
+          "flowers": {
+            "slot": "trim",
+            "localRef": "palette:#d8d0ba",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.072
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limewood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "gable": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.59
+          },
+          "flowers": {
+            "slot": "trim",
+            "localRef": "palette:#d8d0ba",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.035
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limewood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "gable": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.59
+          },
+          "flowers": {
+            "slot": "trim",
+            "localRef": "palette:#d8d0ba",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.015
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.1852380029380627,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "road-facing-whitewash-and-boarded-gable",
+      "position": [
+        17.659235716807085,
+        6.985238002938063,
+        -4.664910920719159
+      ],
+      "lookAt": [
+        0.8916937624927617,
+        3.1852380029380627,
+        -0.016799819388971904
+      ],
+      "fov": 47
+    },
+    {
+      "name": "courtyard-door-and-shingled-porch",
+      "position": [
+        5.629674713722145,
+        3.465238002938063,
+        -4.378271647314437
+      ],
+      "lookAt": [
+        2.385885130801779,
+        2.235238002938063,
+        -1.429843397935233
+      ],
+      "fov": 57
+    },
+    {
+      "name": "maroon-plinth-and-street-window",
+      "position": [
+        10.943299723462355,
+        3.465238002938063,
+        1.790025464195622
+      ],
+      "lookAt": [
+        4.60131143688531,
+        2.365238002938063,
+        1.3667234763434926
+      ],
+      "fov": 47
+    },
+    {
+      "name": "roof-ridge-and-weathered-shakes",
+      "position": [
+        -11.425445238791125,
+        8.085238002938063,
+        7.559709061556879
+      ],
+      "lookAt": [
+        -0.5751639296106638,
+        3.8352380029380626,
+        -0.17084043454293657
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The whitewashed finish and painted footing follow 2022 daylight. The undated museum photograph shows a paler footing. Roof and window heights and far side trim are exterior estimates.",
+    "The detached museum yard structures, communal granary across the lane and remaining historic houses retain separate scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.1961283683776855,
+      -0.9065175652503967,
+      -4.185019493103027
+    ],
+    "max": [
+      6.1961283683776855,
+      6.139237880706787,
+      4.185019493103027
+    ]
+  },
+  "size": [
+    12.392256736755371,
+    7.045755445957184,
+    8.370038986206055
+  ],
+  "mesh": {
+    "triangles": 3274,
+    "vertices": 6564,
+    "materials": 7,
+    "bytes": 279700,
+    "sha256": "sha256:40edf8dbdba455d6b33992bb655b8dee9a4c736fa984414eab85812bf6a9ae4d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

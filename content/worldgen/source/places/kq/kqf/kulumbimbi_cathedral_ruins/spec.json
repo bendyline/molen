@@ -1,0 +1,338 @@
+{
+  "id": "kulumbimbi_cathedral_ruins",
+  "planId": "kulumbimbi_cathedral_ruins",
+  "title": "Kulumbimbi Cathedral Ruins",
+  "assetId": "molen.worldgen.structure.kulumbimbi_cathedral_ruins",
+  "category": "ruin",
+  "mapFeatureId": "way/619306556",
+  "wikidataId": "Q5697145",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.245746383814492,
+    "latitude": -6.264636266976135
+  },
+  "visualBrief": "The standing Kulumbimbi ruins retain a broad stone arch beneath the western gable and three shorter surviving wall runs around the open interior. The royal graves, fences and street remain separate.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/kq/kqf/kulumbimbi_cathedral_ruins/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1511/",
+    "https://whc.unesco.org/en/list/1511/gallery/",
+    "https://whc.unesco.org/en/documents/158855",
+    "https://www.openstreetmap.org/way/619306556"
+  ],
+  "geographicProposal": {
+    "id": "kulumbimbi-cathedral-ruins",
+    "title": "Kulumbimbi Cathedral Ruins",
+    "asset": "molen.worldgen.structure.kulumbimbi_cathedral_ruins",
+    "anchor": [
+      14.245746383814492,
+      -6.264636266976135
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 564.903,
+    "bounds": [
+      14.245671525763937,
+      -6.264700766369551,
+      14.245821174236061,
+      -6.26457173363459
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q5697145",
+      "names": [
+        "Kulumbimbi Cathedral Ruins",
+        "Kulumbimbi Cathedral Ruins",
+        "Sé Catedral de São Salvador de Congo",
+        "Cathedral of the Holy Saviour of Congo",
+        "Kulumbimbi",
+        "Culumbimbi"
+      ],
+      "maxDistance": 18
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.398160599870607,
+          5.180032753618434
+        ],
+        [
+          6.275915099540725,
+          4.066837756661698
+        ],
+        [
+          5.401742606423795,
+          -5.183811838389374
+        ],
+        [
+          -6.283398567698896,
+          -4.0594850714551285
+        ],
+        [
+          -5.840779583901167,
+          0.5602736576693133
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Native church way/619306556 and exact archived building 35184991395388. Cemetery way/619306565 remains separate."
+    },
+    "source": "https://www.openstreetmap.org/way/619306556",
+    "note": "Replace only the procedural building for the standing church ruin. Preserve the royal graves, enclosure, exterior path, current cathedral and streets.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:86d4c46216c2381ce51d970228c9935ac6386e2bd9345515430e2cc096a526c0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.96
+      },
+      "slab": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.16,
+    "module": "content/worldgen/source/places/kq/kqf/kulumbimbi_cathedral_ruins/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.31
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 564.903,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -1.1945299003820025,
+        2.3,
+        0.11444787937468726
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "standing-gable-and-chancel-arch",
+      "position": [
+        -15.789982850085185,
+        5,
+        -7.528375760681427
+      ],
+      "lookAt": [
+        -2.986324750955006,
+        2.8,
+        0.28611969843671814
+      ],
+      "fov": 49
+    },
+    {
+      "name": "open-arch-and-weathered-stone",
+      "position": [
+        -12.88828530942496,
+        2.4,
+        1.7873448975675297
+      ],
+      "lookAt": [
+        -4.081310492971841,
+        2.9,
+        0.3910302545301815
+      ],
+      "fov": 50
+    },
+    {
+      "name": "retained-side-wall-and-uneven-jambs",
+      "position": [
+        -8.005241924742624,
+        4,
+        10.81277493182684
+      ],
+      "lookAt": [
+        -0.80469511802719,
+        2.5,
+        2.086256400115577
+      ],
+      "fov": 50
+    },
+    {
+      "name": "roofless-interior-and-rear-wall",
+      "position": [
+        -1.090814816463908,
+        8,
+        -0.9000683508394293
+      ],
+      "lookAt": [
+        2.6876922758595057,
+        2.1,
+        -0.2575077285930464
+      ],
+      "fov": 52
+    },
+    {
+      "name": "standing-masonry-and-retained-approach",
+      "position": [
+        -2.223338888457091,
+        22,
+        8.249652367650068
+      ],
+      "lookAt": [
+        0,
+        2.8,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The model covers the standing roofless cathedral fragment inside its mapped polygon. The longer historic foundations, ceremonial enclosure and royal tombs are separate.",
+    "Stone colors, wall heights, minor openings and uneven arches follow the available exterior photographs and aerial alignment."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.181585311889648,
+      -0.6140908002853394,
+      -5.094305992126465
+    ],
+    "max": [
+      6.060004711151123,
+      6.391571521759033,
+      5.042642593383789
+    ]
+  },
+  "size": [
+    12.241590023040771,
+    7.005662322044373,
+    10.136948585510254
+  ],
+  "mesh": {
+    "triangles": 11714,
+    "vertices": 23428,
+    "materials": 4,
+    "bytes": 986900,
+    "sha256": "sha256:ca1bac7d3060f86f33425d7de231b09aa7e200a768e0ed4f5f22660e099b0d74"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

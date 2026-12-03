@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ivrea_palazzo_uffici_olivetti",
+  "kind": "static-structure",
+  "title": "Palazzo Uffici Olivetti",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ivrea_palazzo_uffici_olivetti",
+        "output": "assets/places/u0/u0j/ivrea_palazzo_uffici_olivetti/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7b70b8e343fc37ed85eca670e71ee0d126ee4e4baa75a1e088136652ddf733ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ivrea_palazzo_uffici_olivetti",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "palazzo-uffici",
+        "path": "models/palazzo-uffici.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

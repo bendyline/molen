@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.a15_san_francisco_ferry_building",
         "output": "assets/places/9q/9q8/a15_san_francisco_ferry_building/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:5e9edf695e41f3f198c926bb11eefde65d3364fd39640221c82268942c6ad043"
+        "sha256": "sha256:f4d60a7758921cc63c31f87ef32c44241c8d959d84f1c93d826c57f975838c66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "a15_san_francisco_ferry_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

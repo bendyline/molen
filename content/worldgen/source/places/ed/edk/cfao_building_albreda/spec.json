@@ -1,0 +1,401 @@
+{
+  "id": "cfao_building_albreda",
+  "planId": "cfao_building_albreda",
+  "title": "CFAO Building, Albreda",
+  "assetId": "molen.worldgen.structure.cfao_building_albreda",
+  "category": "historical-building",
+  "mapFeatureId": "way/261707000",
+  "wikidataId": "Q65894816",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -16.38389175,
+    "latitude": 13.333445916666665
+  },
+  "visualBrief": "The restored CFAO Building facing the river at Albreda, with brick-edged arcades, dark red shutters, old masonry, pale buttresses and terracotta roofs over its two-storey block and attached low wing.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ed/edk/cfao_building_albreda/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/761/maps/",
+    "https://whc.unesco.org/uploads/nominations/761rev.pdf",
+    "https://www.wikidata.org/wiki/Q65894816",
+    "https://www.openstreetmap.org/way/261707000"
+  ],
+  "geographicProposal": {
+    "id": "cfao-building-albreda",
+    "title": "CFAO Building, Albreda",
+    "asset": "molen.worldgen.structure.cfao_building_albreda",
+    "anchor": [
+      -16.38389175,
+      13.333445916666665
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        -16.3838481,
+        13.333372099999998
+      ],
+      "modelHeight": 0,
+      "basis": "Midpoint of front native footprint edge along restored arcade and riverside bank."
+    },
+    "bounds": [
+      -16.384024464013972,
+      13.333310434003133,
+      -16.383746935986025,
+      13.333523366152791
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q65894816",
+      "names": [
+        "CFAO Building, Albreda",
+        "CFAO Building",
+        "CFAO Building, Albreda",
+        "Compagnie Française d’Afrique Occidentale, Albreda"
+      ],
+      "maxDistance": 11
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -12.37542394,
+          -1.93510389
+        ],
+        [
+          -4.22984949,
+          13.08189231
+        ],
+        [
+          13.68608153,
+          3.35257179
+        ],
+        [
+          8.27014107,
+          -6.62165519
+        ],
+        [
+          -1.30524165,
+          -1.4230342
+        ],
+        [
+          -4.04570752,
+          -6.45467591
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact six-vertex OSM way compared with the matching PMTiles building. Low wing and rear extension are attached portions of that footprint."
+    },
+    "source": "https://www.openstreetmap.org/way/261707000",
+    "note": "Restored CFAO Building replaces only the mapped L-shaped building footprint. The historic chapel, neighboring buildings, banks and Gambia River stay independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:cfcac3e7a737b37358b78dc2a6a4c05c9e3606b7b318c698fe755a8e0fe4a0e1"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.94
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "brick_flemish",
+        "roughness": 0.94
+      },
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.84
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.89
+      },
+      "footing": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 0.62,
+    "module": "content/worldgen/source/places/ed/edk/cfao_building_albreda/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.94
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick_flemish",
+            "roughness": 0.94
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.84
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.94
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick_flemish",
+            "roughness": 0.94
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.84
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.071
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.94
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick_flemish",
+            "roughness": 0.94
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.84
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.024
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.08,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.88317528,
+        2.86,
+        4.64145819
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "restored-riverside",
+      "position": [
+        32.57321367,
+        12.1,
+        24.27539676
+      ],
+      "lookAt": [
+        1.78773017,
+        2.54,
+        4.46570203
+      ],
+      "fov": 47
+    },
+    {
+      "name": "river-arcade",
+      "position": [
+        10.54890586,
+        3.8,
+        22.69430045
+      ],
+      "lookAt": [
+        3.45569929,
+        2.65,
+        8.79442921
+      ],
+      "fov": 57
+    },
+    {
+      "name": "buttresses-and-wing",
+      "position": [
+        16.88772973,
+        2.8,
+        12.99330504
+      ],
+      "lookAt": [
+        6.49523165,
+        1.75,
+        6.84793413
+      ],
+      "fov": 53
+    },
+    {
+      "name": "under-arcade",
+      "position": [
+        0.7554715,
+        1.64,
+        12.83254384
+      ],
+      "lookAt": [
+        0.22235043,
+        1.61,
+        7.6599447
+      ],
+      "fov": 63
+    },
+    {
+      "name": "restored-hip-roofs",
+      "position": [
+        8.65432518,
+        25,
+        -18.7220075
+      ],
+      "lookAt": [
+        1.59159328,
+        3.4,
+        2.63771671
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The 2020 exterior photo establishes the restored riverside elevation. Rear openings, secondary roofs and small repairs remain visual interpretations. The covered arcade is modeled as an exterior passage.",
+    "The coarse DEM blends the bank with adjoining features. Runtime seating follows host terrain at the front midpoint, while the shoreline review stage uses an approximate local water level. The Portuguese Chapel and Maurel Frères Building remain independent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.881412506103516,
+      -1.6399999856948853,
+      -7.1620588302612305
+    ],
+    "max": [
+      14.210273742675781,
+      7.367269992828369,
+      13.768805503845215
+    ]
+  },
+  "size": [
+    27.091686248779297,
+    9.007269978523254,
+    20.930864334106445
+  ],
+  "mesh": {
+    "triangles": 3628,
+    "vertices": 7230,
+    "materials": 6,
+    "bytes": 307648,
+    "sha256": "sha256:cca5e0321b596b8b15f05fe8c5841674c7a88ba3120b9fedd73690e9183d336e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

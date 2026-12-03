@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_pedro_claver_church_cartagena",
+  "kind": "static-structure",
+  "title": "Church of San Pedro Claver, Cartagena",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_pedro_claver_church_cartagena",
+        "output": "assets/places/d3/d3f/san_pedro_claver_church_cartagena/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ccaff11b0e240b7fe676d2137b9fc33fe7f9a21117e684b94f1680240582ba5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_pedro_claver_church_cartagena",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "claver-church",
+        "path": "models/claver-church.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/claver-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "street-preview.webp"
+    ]
+  }
+}

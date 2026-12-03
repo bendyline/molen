@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_miguel_de_allende_parish_church",
+  "kind": "static-structure",
+  "title": "San Miguel de Allende Parish Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_miguel_de_allende_parish_church",
+        "output": "assets/places/9g/9g8/san_miguel_de_allende_parish_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e256d747d5a2d7517854ad15457a24d7ba78319f40b039e7858edc55350b1905"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_miguel_de_allende_parish_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "parish",
+        "path": "models/parish.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

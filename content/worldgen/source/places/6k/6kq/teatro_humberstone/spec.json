@@ -1,0 +1,428 @@
+{
+  "id": "teatro_humberstone",
+  "planId": "teatro_humberstone",
+  "title": "Teatro Humberstone",
+  "assetId": "molen.worldgen.structure.teatro_humberstone",
+  "category": "cultural",
+  "mapFeatureId": "way/231806269",
+  "wikidataId": "Q33398078",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -69.795373875,
+    "latitude": -20.208149275
+  },
+  "visualBrief": "The Art Deco theatre opens toward Humberstone’s town square. Stepped parapets, sun-worn pine boards, reddish entrance framing, three dark recessed portals and muted teal side doors form the distinctive front.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6k/6kq/teatro_humberstone/models/humberstone-theatre.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1178/maps/",
+    "https://www.openstreetmap.org/way/231806269",
+    "https://www.wikidata.org/wiki/Q33398078",
+    "https://museodelsalitre.cl/proyecto/teatro-humberstone/",
+    "https://museodelsalitre.cl/realizan-obras-de-rehabilitacion-en-teatro-de-humberstone-para-recuperar-su-integridad-y-conservar-su-uso/",
+    "https://commons.wikimedia.org/wiki/File:Oficinas_salitreras_de_Humberstone_y_Santa_Laura,_Chile,_2016-02-11,_DD_59.jpg",
+    "https://commons.wikimedia.org/wiki/File:Oficinas_salitreras_de_Humberstone_y_Santa_Laura,_Chile,_2016-02-11,_DD_61.jpg",
+    "https://whc.unesco.org/uploads/nominations/1178bis.pdf#page=35",
+    "https://www.openstreetmap.org/way/231806269"
+  ],
+  "geographicProposal": {
+    "id": "teatro-humberstone",
+    "title": "Teatro Humberstone",
+    "asset": "molen.worldgen.structure.teatro_humberstone",
+    "anchor": [
+      -69.795373875,
+      -20.208149275
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        -69.795373875,
+        -20.208149275
+      ],
+      "modelHeight": 0,
+      "basis": "Use stock Terrarium datum 1046.001623 m. Plinth and stairs follow the observed ground grade along the north wall and south plaza approach."
+    },
+    "bounds": [
+      -69.7955594447839,
+      -20.208277366756086,
+      -69.79518835521611,
+      -20.208021133321704
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q33398078",
+      "names": [
+        "Teatro Humberstone",
+        "Teatro Humberstone",
+        "Teatro de Humberstone",
+        "Humberstone Theatre",
+        "Humberstone Theater"
+      ],
+      "maxDistance": 24
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -14.429517800919712,
+          -12.264620557427408
+        ],
+        [
+          17.380713293328885,
+          -7.51128101302311
+        ],
+        [
+          14.434741152450444,
+          12.259063260164112
+        ],
+        [
+          -17.385936650447547,
+          7.516850246116519
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -14.429517800919712,
+            -12.264620557427408
+          ],
+          [
+            17.380713293328885,
+            -7.51128101302311
+          ],
+          [
+            14.434741152450444,
+            12.259063260164112
+          ],
+          [
+            -17.385936650447547,
+            7.516850246116519
+          ]
+        ]
+      ],
+      "basis": "Retire only the archived theatre building. Keep all surrounding buildings, roads and Plaza Humberstone untouched.",
+      "minimumCoverage": 0.94
+    },
+    "source": "https://www.openstreetmap.org/way/231806269",
+    "note": "Align the theatre with the named native building and face its public entrance south toward the independently mapped Plaza Humberstone.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7b560d76e3518797776e632da378a3de033a6cb3a3c572f77d93a247c258036f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "timber": {
+        "slot": "wall",
+        "graph": "wood_weatherboard",
+        "roughness": 0.97
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.92
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone",
+        "roughness": 0.97
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "sash": {
+        "slot": "window",
+        "graph": "window_sliding",
+        "roughness": 0.78
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.86
+      }
+    },
+    "errorMeters": 0.69,
+    "module": "content/worldgen/source/places/6k/6kq/teatro_humberstone/models/humberstone-theatre.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_weatherboard",
+            "roughness": 0.97
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.92
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.97
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "sash": {
+            "slot": "window",
+            "graph": "window_sliding",
+            "roughness": 0.78
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.28
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_weatherboard",
+            "roughness": 0.97
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.92
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.97
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "sash": {
+            "slot": "window",
+            "graph": "window_sliding",
+            "roughness": 0.78
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.092
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_weatherboard",
+            "roughness": 0.97
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.92
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.97
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "sash": {
+            "slot": "window",
+            "graph": "window_sliding",
+            "roughness": 0.78
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.037
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.03740170234732044,
+        4.85,
+        0.3179640115823211
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "humberstone-southeast-theatre-and-plaza",
+      "position": [
+        19.996290256866683,
+        5.3,
+        35.34329322464361
+      ],
+      "lookAt": [
+        -0.017734460332057465,
+        4.95,
+        0.11868230245799363
+      ],
+      "fov": 54
+    },
+    {
+      "name": "humberstone-south-art-deco-front",
+      "position": [
+        -4.780360937934763,
+        3.35,
+        37.40425309110005
+      ],
+      "lookAt": [
+        -0.9445886392154554,
+        5.2,
+        6.795016725709003
+      ],
+      "fov": 56
+    },
+    {
+      "name": "humberstone-foyer-portal-and-stairs",
+      "position": [
+        3.6835404728002707,
+        2.75,
+        17.233619166769422
+      ],
+      "lookAt": [
+        -0.9691490924584474,
+        2.47,
+        8.853996274936362
+      ],
+      "fov": 58
+    },
+    {
+      "name": "humberstone-rear-and-corrugated-roof",
+      "position": [
+        -24.848188221846694,
+        20.45,
+        -28.58614248358249
+      ],
+      "lookAt": [
+        0.4771215876598945,
+        5.52,
+        -1.8396888298266374
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "The model covers the theatre shell, its stepped foyer and exterior approaches. The independent plaza, hotel, traffic surfaces and town buildings retain their own map identities.",
+    "Current restoration retained the Art Deco wood exterior and renewed the corrugated roof. The exact replacement sheet layout, indoor auditorium and signage are outside this exterior model.",
+    "The photographed weathered timber has muted tan and gray variation. The roof combines muted iron brown with a few cooler gray panels based on the custodian’s rehabilitation catalog."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.416566848754883,
+      -0.9399999976158142,
+      -12.299395561218262
+    ],
+    "max": [
+      17.629709243774414,
+      11.279999732971191,
+      13.02457332611084
+    ]
+  },
+  "size": [
+    35.0462760925293,
+    12.219999730587006,
+    25.3239688873291
+  ],
+  "mesh": {
+    "triangles": 3834,
+    "vertices": 7668,
+    "materials": 7,
+    "bytes": 326348,
+    "sha256": "sha256:af18425e840680f22792701e79d8853b668283013f7838587d247ecae1a3b0cf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_weatherboard",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_sliding",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

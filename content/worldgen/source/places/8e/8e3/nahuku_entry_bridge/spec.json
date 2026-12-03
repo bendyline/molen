@@ -1,0 +1,133 @@
+{
+  "id": "nahuku_entry_bridge",
+  "planId": "nahuku_entry_bridge",
+  "title": "Nāhuku Entry Bridge",
+  "assetId": "molen.worldgen.structure.nahuku_entry_bridge",
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": { "longitude": -155.23769854309876, "latitude": 19.414100196818236 },
+  "visualBrief": "A narrow timber footbridge leads through the damp ravine to the west mouth of Nāhuku. Brown steel rails, cable infill and timber decking follow the public August 2026 photograph.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/8e/8e3/nahuku_entry_bridge/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/409/",
+    "https://home.nps.gov/havo/planyourvisit/day-hike-nahuku.htm",
+    "https://build.protomaps.com/20261128.pmtiles"
+  ],
+  "geographicProposal": {
+    "id": "nahuku-entry-bridge",
+    "title": "Nāhuku Entry Bridge",
+    "asset": "molen.worldgen.structure.nahuku_entry_bridge",
+    "anchor": [-155.23769854309876, 19.414100196818236],
+    "heading": 0.4527992706923058,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1195,
+    "bounds": [-155.23777154309875, 19.414032196818237, -155.23762554309877, 19.414168196818235],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": { "names": ["Nāhuku Entry Bridge", "Lava Tube Trail"], "maxDistance": 15 },
+    "replaceRoads": {
+      "length": 9.467269517301862,
+      "width": 2.15,
+      "deckHeights": [-0.3741944229735418, -0.2360000000000091],
+      "approachFeatureIds": [35184456843030],
+      "outline": [
+        [-4.733634758650931, -1.14],
+        [4.733634758650931, -1.14],
+        [4.733634758650931, 1.14],
+        [-4.733634758650931, 1.14]
+      ],
+      "deckProfile": [
+        [-4.733634758650931, -0.3741944229735418, 0],
+        [4.733634758650931, -0.2360000000000091, 0]
+      ]
+    },
+    "source": "https://home.nps.gov/havo/planyourvisit/day-hike-nahuku.htm",
+    "note": "Interpret the August 2026 bridge along the last bounded segment of the mapped approach. Keep the route outside this segment and the separate cave placement.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:826004672c9abc846f96ebb866e73f910a442385737ed1593a356744331ef310"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "deck": { "slot": "wall", "graph": "wood_plain", "roughness": 0.85 },
+      "metal": { "slot": "trim", "graph": "metal_painted", "roughness": 0.77 }
+    },
+    "errorMeters": 0.73,
+    "module": "content/worldgen/source/places/8e/8e3/nahuku_entry_bridge/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "deck": { "slot": "wall", "graph": "wood_plain", "roughness": 0.85 },
+          "metal": { "slot": "trim", "graph": "metal_painted", "roughness": 0.77 }
+        },
+        "errorMeters": 0.46
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "deck": { "slot": "wall", "graph": "wood_plain", "roughness": 0.85 },
+          "metal": { "slot": "trim", "graph": "metal_painted", "roughness": 0.77 }
+        },
+        "errorMeters": 0.2
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "deck": { "slot": "wall", "graph": "wood_plain", "roughness": 0.85 },
+          "metal": { "slot": "trim", "graph": "metal_painted", "roughness": 0.77 }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": { "groundY": -0.8, "scale": 1, "focus": { "center": [0, 0.46, 0] } },
+  "qaCameras": [
+    {
+      "name": "narrow-timber-approach",
+      "position": [-7.6, 1.69, 0.27],
+      "lookAt": [1.5, 0.34, 0],
+      "fov": 53
+    },
+    {
+      "name": "rails-cable-and-deck-edge",
+      "position": [-3.25, 2.1, 5.52],
+      "lookAt": [0.6, 0.17, 0],
+      "fov": 53
+    },
+    { "name": "inward-approach", "position": [7.1, 1.83, 2.09], "lookAt": [-1, 0.21, 0], "fov": 53 },
+    {
+      "name": "crossing-and-support-members",
+      "position": [-7.2, 0.2, -5.8],
+      "lookAt": [0.65, 0.22, 0],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The approximately 9.47 m prototype spans the last archived surface-path section. Width, rail pitch and cladding follow the photograph. The approach is modeled from coarse elevation samples."
+  ],
+  "importOptions": { "optimize": false },
+  "actualBounds": {
+    "min": [-4.765134811401367, -0.5939128398895264, -0.9350000023841858],
+    "max": [4.765134811401367, 0.8589957356452942, 0.9350000023841858]
+  },
+  "size": [9.530269622802734, 1.4529085755348206, 1.8700000047683716],
+  "mesh": {
+    "triangles": 944,
+    "vertices": 1872,
+    "materials": 2,
+    "bytes": 80696,
+    "sha256": "sha256:a33814a241524380e9ef816db6195d6157f508a55b7d60ebeabef870c9d8ded1"
+  },
+  "sharedSurfaces": [
+    { "ref": "matgraph:molen.worldgen.material.wood_plain", "slot": "wall", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.metal_painted", "slot": "trim", "uv": "repeats" }
+  ]
+}

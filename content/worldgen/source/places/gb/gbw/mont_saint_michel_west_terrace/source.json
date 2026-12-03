@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mont_saint_michel_west_terrace",
+  "kind": "static-structure",
+  "title": "West Terrace, Mont-Saint-Michel Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mont_saint_michel_west_terrace",
+        "output": "assets/places/gb/gbw/mont_saint_michel_west_terrace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3a8897f27d3fde505e551e3687178f869c095195b6390225184112f7f70d6dd1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mont_saint_michel_west_terrace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "west-terrace",
+        "path": "models/west-terrace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

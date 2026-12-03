@@ -1,0 +1,284 @@
+{
+  "id": "aksum_great_fallen_stele",
+  "planId": "aksum_great_fallen_stele",
+  "title": "Great Fallen Stele of Aksum",
+  "assetId": "molen.worldgen.structure.aksum_great_fallen_stele",
+  "category": "monument",
+  "mapFeatureId": "node/7769782885",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 38.7189343,
+    "latitude": 14.1318049
+  },
+  "visualBrief": "Aksum’s Great Stele, shown where it fell in the Northern Stelae Field: a chain of broken, carved granite shaft fragments, a shallow bed at the raised north end, and scattered slabs across the south lawn.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sf/sfe/aksum_great_fallen_stele/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/15/",
+    "https://blogs.univ-tlse2.fr/palethnologie/en/2012-03-poissonnier-2/",
+    "https://www.openstreetmap.org/node/7769782885"
+  ],
+  "geographicProposal": {
+    "id": "aksum-great-fallen-stele",
+    "title": "Great Fallen Stele of Aksum",
+    "asset": "molen.worldgen.structure.aksum_great_fallen_stele",
+    "anchor": [
+      38.7189343,
+      14.1318049
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2154.97,
+    "bounds": [
+      38.71884141864246,
+      14.131575033186161,
+      38.7190580432801,
+      14.131965543807844
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Great Fallen Stele of Aksum",
+        "Stele 1",
+        "Great Stele",
+        "Great Stela",
+        "Great Obelisk",
+        "Fallen Stele"
+      ],
+      "maxDistance": 8
+    },
+    "source": "https://www.openstreetmap.org/node/7769782885",
+    "note": "Fixed at the distinct PMTiles Stele 1 point. The fragments follow the documented general southward fall direction, with the immediate footprint inferred from photographs. Stele 2 and the Northern Stelae Field are separate map features.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9ba4bb420b0bdca22c29ede088f2d7a1ad6fc2d86455ef878185ecf1946b6ddc"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "shaft": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      },
+      "fracture": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.98
+      },
+      "masonry": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 0.69,
+    "module": "content/worldgen/source/places/sf/sfe/aksum_great_fallen_stele/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "shaft": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "fracture": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "shaft": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "fracture": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.085
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "shaft": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "fracture": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -3.9,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.61058879,
+        0.72,
+        3.14120699
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "whole-fallen-stele",
+      "position": [
+        28.73847748,
+        14,
+        16.82557315
+      ],
+      "lookAt": [
+        0.51518429,
+        0.4,
+        2.6503934
+      ],
+      "fov": 48
+    },
+    {
+      "name": "downhill-carving",
+      "position": [
+        -8.7739638,
+        7,
+        -9.50039785
+      ],
+      "lookAt": [
+        1.6602649,
+        0.4,
+        4.87273234
+      ],
+      "fov": 56
+    },
+    {
+      "name": "lawn-fractures",
+      "position": [
+        18.15896967,
+        1.3,
+        14.80715437
+      ],
+      "lookAt": [
+        1.86463836,
+        -0.76,
+        6.97231122
+      ],
+      "fov": 56
+    },
+    {
+      "name": "false-window-relief",
+      "position": [
+        6.09689477,
+        3.3,
+        0.44483042
+      ],
+      "lookAt": [
+        0.42697383,
+        1.44,
+        0.46711171
+      ],
+      "fov": 53
+    },
+    {
+      "name": "fragment-plan",
+      "position": [
+        1.55405417,
+        34,
+        2.75407255
+      ],
+      "lookAt": [
+        0.78231688,
+        0,
+        4.02467145
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The standalone landmark is a named OSM point recorded in PMTiles. The individual scattered fragment positions, approximate southward fall axis and retaining lip are interpreted from photographs, the terrain and the published fall direction.",
+    "The adjacent standing stelae, tombs, walls, shelters and path network remain separate features. Only the Great Stele fragments and their immediate supports are authored."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.941859722137451,
+      -3.5210399627685547,
+      -13.776551246643066
+    ],
+    "max": [
+      10.5374755859375,
+      3.745159864425659,
+      21.43962860107422
+    ]
+  },
+  "size": [
+    16.47933530807495,
+    7.266199827194214,
+    35.216179847717285
+  ],
+  "mesh": {
+    "triangles": 11041,
+    "vertices": 33123,
+    "materials": 3,
+    "bytes": 1327396,
+    "sha256": "sha256:5566499b537cae38eb7e831b7258a918a74402dca7c8ec264d5cfb7fa524a757"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

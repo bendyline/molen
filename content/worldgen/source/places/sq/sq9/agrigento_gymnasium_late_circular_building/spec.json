@@ -1,0 +1,250 @@
+{
+  "id": "agrigento_gymnasium_late_circular_building",
+  "planId": "agrigento_gymnasium_late_circular_building",
+  "title": "Late circular building at the Gymnasium of Agrigento",
+  "assetId": "molen.worldgen.structure.agrigento_gymnasium_late_circular_building",
+  "category": "ruins",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.58646041666667,
+    "latitude": 37.293468333333344
+  },
+  "visualBrief": "The visible northern and southeastern footing arcs of the late circular building retain the open interior and interruptions in its wall.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_gymnasium_late_circular_building/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/831/",
+    "https://artsandculture.google.com/story/sport-in-akragas-parco-archeologico-e-paesaggistico-valle-dei-templi/MwUBi2htvlWkJw?hl=en",
+    "https://map.sitr.regione.sicilia.it/gis/rest/services/ortofoto/ortofoto_2019_20cm_sicilia/ImageServer",
+    "https://www.openstreetmap.org/node/918323462"
+  ],
+  "geographicProposal": {
+    "id": "agrigento-gymnasium-late-circular-building",
+    "title": "Late circular building at the Gymnasium of Agrigento",
+    "asset": "molen.worldgen.structure.agrigento_gymnasium_late_circular_building",
+    "anchor": [
+      13.58646041666667,
+      37.293468333333344
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 72.38258,
+    "bounds": [
+      13.586333082911443,
+      37.29336883300054,
+      13.586596500481926,
+      37.29359783360398
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Late circular building at the Gymnasium of Agrigento",
+        "Late circular building at the Gymnasium",
+        "Edificio circolare del ginnasio di Agrigento"
+      ],
+      "maxDistance": 1.2
+    },
+    "source": "https://map.sitr.regione.sicilia.it/gis/rest/services/ortofoto/ortofoto_2019_20cm_sicilia/ImageServer",
+    "note": "Add the two exposed footing arcs to the existing terrain. Preserve all existing buildings, covers, routes, and the Gymnasium POI.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:8fea300c6c9c1777fea31ed79b03126b1bb60ab1a07342114527f9968fb6054d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "crown": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.28,
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_gymnasium_late_circular_building/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "crown": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "crown": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.042
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "crown": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.017
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 3.3,
+    "focus": {
+      "center": [
+        0,
+        0.2,
+        -3
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "exposed-arcs-and-open-center",
+      "position": [
+        19,
+        19,
+        19
+      ],
+      "lookAt": [
+        0,
+        0.15,
+        -3
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-courses-from-outside",
+      "position": [
+        -3,
+        2.8,
+        -18
+      ],
+      "lookAt": [
+        -2,
+        0.6,
+        -10.6
+      ],
+      "fov": 52
+    },
+    {
+      "name": "southeast-return-and-shelter-gap",
+      "position": [
+        14,
+        3.8,
+        13
+      ],
+      "lookAt": [
+        8.3,
+        0.4,
+        4.7
+      ],
+      "fov": 54
+    },
+    {
+      "name": "open-east-gap-from-above",
+      "position": [
+        3,
+        31,
+        11
+      ],
+      "lookAt": [
+        0,
+        0.3,
+        -2
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The original building function remains uncertain. Course width, surviving relief and individual block breaks are visual estimates. The present model covers the two positively traced exposed arcs.",
+    "The remaining ring, shade-covered fabric, movable blocks and later nearby foundations remain separate. Mapped protective shelters and routes stay in place."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.093351364135742,
+      -0.36786338686943054,
+      -12.35046100616455
+    ],
+    "max": [
+      10.020312309265137,
+      1.107338786125183,
+      8.989846229553223
+    ]
+  },
+  "size": [
+    19.11366367340088,
+    1.4752021729946136,
+    21.340307235717773
+  ],
+  "mesh": {
+    "triangles": 1664,
+    "vertices": 3328,
+    "materials": 2,
+    "bytes": 141828,
+    "sha256": "sha256:cd0ef29eb37662343f62d58cb6f01c104c737433ea7cd50b6dba2e796ad4f959"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.engelsberg_east_manor_wing",
+  "kind": "static-structure",
+  "title": "Engelbrekts Manor Wing, Engelsberg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.engelsberg_east_manor_wing",
+        "output": "assets/places/u6/u6e/engelsberg_east_manor_wing/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d94097647bb6b28aa5f81ea6ebf1ab0af19f2a31d7c4a82d37c4681b25abc927"
+      }
+    ],
+    "generators": [
+      {
+        "id": "engelsberg_east_manor_wing",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "engelbrekts-wing",
+        "path": "models/engelbrekts-wing.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_phalaris_east_altar_and_exedra",
+  "kind": "static-structure",
+  "title": "Phalaris east altar and exedra, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_phalaris_east_altar_and_exedra",
+        "output": "assets/places/sq/sq9/agrigento_phalaris_east_altar_and_exedra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6388e741336c59e0d874baf3becd9f39578943d493798a1a8643467ff79ad6ea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_phalaris_east_altar_and_exedra",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "precinct",
+        "path": "models/precinct.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

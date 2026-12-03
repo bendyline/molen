@@ -1,0 +1,250 @@
+{
+  "id": "hegra_sanie_necropolis",
+  "planId": "hegra_sanie_necropolis",
+  "title": "Sanie Necropolis",
+  "assetId": "molen.worldgen.structure.hegra_sanie_necropolis",
+  "category": "ruins",
+  "collectionId": "hegra_archaeological_site_al_hijr_mada_in_salih",
+  "mapFeatureId": "relation/18382740",
+  "wikidataId": "Q27356",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.945724,
+    "latitude": 26.774685
+  },
+  "visualBrief": "The mapped smaller tombs trace the Sanie outcrops separately from the isolated Qasr as-Sâni.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/su/suf/hegra_sanie_necropolis/models/hegra-sanie-necropolis-sandstone-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.unesco.org/en/alula/multimedia/hegra",
+    "https://whc.unesco.org/en/list/1293/",
+    "https://whc.unesco.org/document/168945",
+    "https://www.openstreetmap.org/relation/18382740"
+  ],
+  "geographicProposal": {
+    "id": "hegra-sanie-necropolis",
+    "title": "Sanie Necropolis",
+    "asset": "molen.worldgen.structure.hegra_sanie_necropolis",
+    "anchor": [
+      37.945724,
+      26.774685
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 774.01816,
+    "bounds": [
+      37.946746175518236,
+      26.774506032290656,
+      37.95034440484022,
+      26.77538387159805
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q27356",
+      "names": [
+        "Sanie Necropolis",
+        "Sanie Necropolis"
+      ],
+      "maxDistance": 114
+    },
+    "source": "https://www.openstreetmap.org/relation/18382740",
+    "note": "Mapped entrances determine each rock-cut front. Adjacent mapped rows and local slope samples establish each frontage direction.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a2321c37714e830db1cf2236656ed1c2bde36ae2aca50dd9532ee54e1c981a4a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98
+      },
+      "carvings": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.92
+      },
+      "earth": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/su/suf/hegra_sanie_necropolis/models/hegra-sanie-necropolis-sandstone-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "carvings": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "carvings": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "carvings": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 774.1881599999999,
+    "scale": 1,
+    "focus": {
+      "center": [
+        130.014627,
+        16.556735,
+        -2.660536
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rock-outcrop-and-tomb-rows",
+      "position": [
+        97.28,
+        80.73,
+        -42.56
+      ],
+      "lookAt": [
+        0,
+        12.17,
+        0
+      ],
+      "fov": 61
+    },
+    {
+      "name": "recessed-entrance-and-carvings",
+      "position": [
+        154.014627,
+        19.156735,
+        -7.6605360000000005
+      ],
+      "lookAt": [
+        130.014627,
+        16.556735,
+        -2.660536
+      ],
+      "fov": 61
+    },
+    {
+      "name": "cliff-strata-and-side-profile",
+      "position": [
+        160.014627,
+        28.556735,
+        17.339464
+      ],
+      "lookAt": [
+        130.014627,
+        16.556735,
+        -2.660536
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Sandstone contour, unsurveyed façade proportions and chamber depths are approximate. Interior burial furniture and relief inscriptions are outside the visible scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      103.85772705078125,
+      3.836711883544922,
+      -74.77198791503906
+    ],
+    "max": [
+      456.7125244140625,
+      21.26105499267578,
+      17.783113479614258
+    ]
+  },
+  "size": [
+    352.85479736328125,
+    17.42434310913086,
+    92.55510139465332
+  ],
+  "mesh": {
+    "triangles": 1482,
+    "vertices": 2992,
+    "materials": 2,
+    "bytes": 127496,
+    "sha256": "sha256:cf6f27e2110a4d69c21bb76940e9eb69d4ceb701ddc52c3ac1fd17984e3f02bf"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

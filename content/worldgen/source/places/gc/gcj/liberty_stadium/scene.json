@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Liberty Stadium",
+  "seed": "liberty_stadium",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-142.334034, 125.506343, -135.165538],
+    "lookAt": [33.371585, 11.506343, -63.488975],
+    "fov": 58
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.liberty_stadium",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#e5ecf4", "ground": "#888e96", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.43, 0.84, 0.32],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -2.813657, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [738, 1.18, 738] },
+          "materialRef": "palette:#858d97",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,648 @@
+{
+  "format": "molen/structure-native-placement-review@1",
+  "candidateId": "landwasser_viaduct",
+  "status": "pending-western-tunnel-mouths",
+  "date": "2026-12-02",
+  "sourceHash": "sha256:f34613be7f5b5f4faa5ae945f1d4d1f18ee4f5bb894ea7e7e2e9203aa42e1a2d",
+  "runtimeHash": "sha256:4e774ff4cb4422a9d0e1602acae3a5d17ae5be6724f9fe2fdaeb1f8049d0c1b4",
+  "scope": "Native World Explorer trial on cached stock PMTiles and Terrarium. A local DEM reconstruction and exact grade configuration were injected as content and consumed by the normal viewer. The catalog placement and terrain configuration are still draft.",
+  "runtime": {
+    "sourceAndMasterHashesVerified": true,
+    "variants": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:56e534c5911190724000144045b8c456676f8b1a5739acf07e07fc959c48f65c",
+        "bytes": 78824,
+        "gzipBytes": 27947,
+        "triangles": 944,
+        "cpuBytes": 72516,
+        "gpuBytes": 72516,
+        "errorMeters": 0.69,
+        "drawCalls": 5,
+        "sharedBindings": [
+          "matgraph:molen.worldgen.material.stone_limestone",
+          "matgraph:molen.worldgen.material.metal_painted",
+          "matgraph:molen.worldgen.material.stone_basalt_raw",
+          "matgraph:molen.worldgen.material.stone_limestone_raw",
+          "matgraph:molen.worldgen.material.stone_limestone_weathered"
+        ]
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:45366b56acbb1f3abd6a273b596ed79c87782638a6ca0cbe14f8c06df70ca607",
+        "bytes": 245996,
+        "gzipBytes": 79947,
+        "triangles": 3114,
+        "cpuBytes": 238464,
+        "gpuBytes": 238464,
+        "errorMeters": 0.31,
+        "drawCalls": 6,
+        "sharedBindings": [
+          "matgraph:molen.worldgen.material.stone_limestone",
+          "matgraph:molen.worldgen.material.metal_painted",
+          "matgraph:molen.worldgen.material.stone_basalt_raw",
+          "matgraph:molen.worldgen.material.stone_limestone_raw",
+          "matgraph:molen.worldgen.material.stone_limestone_weathered",
+          "matgraph:molen.worldgen.material.wood_plain"
+        ]
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:2fff947b6062f278dde4408fc8fe81fc59c35de6e70f9549a715ae8f6f220a8c",
+        "bytes": 524308,
+        "gzipBytes": 160424,
+        "triangles": 6788,
+        "cpuBytes": 516756,
+        "gpuBytes": 516756,
+        "errorMeters": 0.14,
+        "drawCalls": 6,
+        "sharedBindings": [
+          "matgraph:molen.worldgen.material.stone_limestone",
+          "matgraph:molen.worldgen.material.metal_painted",
+          "matgraph:molen.worldgen.material.stone_basalt_raw",
+          "matgraph:molen.worldgen.material.stone_limestone_raw",
+          "matgraph:molen.worldgen.material.stone_limestone_weathered",
+          "matgraph:molen.worldgen.material.wood_plain"
+        ]
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:5233aa5632c7415c887a84d992b8a4f4b0db4476d5a7682ed3e87a918256923a",
+        "bytes": 553228,
+        "gzipBytes": 174520,
+        "triangles": 7252,
+        "cpuBytes": 545676,
+        "gpuBytes": 545676,
+        "errorMeters": 0.065,
+        "drawCalls": 6,
+        "sharedBindings": [
+          "matgraph:molen.worldgen.material.stone_limestone",
+          "matgraph:molen.worldgen.material.metal_painted",
+          "matgraph:molen.worldgen.material.stone_basalt_raw",
+          "matgraph:molen.worldgen.material.stone_limestone_raw",
+          "matgraph:molen.worldgen.material.stone_limestone_weathered",
+          "matgraph:molen.worldgen.material.wood_plain"
+        ]
+      }
+    ]
+  },
+  "geometry": {
+    "report": ".artifacts/unesco-landwasser-fit/draft-checks.json",
+    "hash": "sha256:3e99def1a47f2c0707eb745b9f9da62024759cfa4520e6240c13ad28db287651",
+    "tiers": [
+      {
+        "name": "Skyline",
+        "triangles": 944,
+        "draws": 5,
+        "maxTriangles": 1000
+      },
+      {
+        "name": "District",
+        "triangles": 3114,
+        "draws": 6,
+        "maxTriangles": 4000
+      },
+      {
+        "name": "Street",
+        "triangles": 6788,
+        "draws": 6,
+        "maxTriangles": 16000
+      },
+      {
+        "name": "Closeup",
+        "triangles": 7252,
+        "draws": 6,
+        "maxTriangles": 64000
+      }
+    ],
+    "archOpeningRays": 30,
+    "crownRays": 18,
+    "pierRays": 10,
+    "railTopRays": 26,
+    "portalClearRays": 3,
+    "portalHeadHits": 2,
+    "insideLiningMetres": 8,
+    "maxCenterlineError": 0,
+    "westernApproach": {
+      "report": ".artifacts/unesco-landwasser-fit/western-source-checks.json",
+      "hash": "sha256:fbb274b9ae40a024582fed0cb841b43472a1cb39c5affa4c0cd91d232f61ee22",
+      "length": 20.584206541961283,
+      "modelJoinError": 2.220446049250313e-16,
+      "railTopProbesPerLevel": 12
+    }
+  },
+  "records": [
+    {
+      "path": ".artifacts/unesco-landwasser-fit/native-authored-west-viewer-proof-graded-west-connection_graded-west-joint.json",
+      "hash": "sha256:9629ddc99dc1eb26f274cfa7b3896ddfeb9450e43ad8b926e380b5c3de46880a"
+    },
+    {
+      "path": ".artifacts/unesco-landwasser-fit/native-authored-west-viewer-proof-graded-west-joint_fallback-west-connection_graded-inside-join.json",
+      "hash": "sha256:30a18724be7dc2580a5a91de7e056b54094b6ae04ebad08c01a587bf5a2f07d2"
+    },
+    {
+      "path": ".artifacts/unesco-landwasser-fit/native-authored-west-bench-viewer-proof-graded-west-joint_graded-west-route_fallback-west-connection.json",
+      "hash": "sha256:fbc7ef1f4e871dba479a609920cc32f90cbba1b442214c6a5f8bb4767e12165c"
+    }
+  ],
+  "inspectedFrames": [
+    {
+      "path": ".artifacts/unesco-landwasser-fit/native-authored-west-graded-west-connection.png",
+      "hash": "sha256:bef705a9013f821b0541e6385794e5d43aa05ccc7f859acf5751034e0cf3b089",
+      "view": "west-connection",
+      "variants": [
+        "model.skyline.glb",
+        "model.closeup.glb"
+      ],
+      "materials": [
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone",
+        "worldgen:matgraph:molen.worldgen.material.metal_painted",
+        "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw",
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw",
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered",
+        "worldgen:matgraph:molen.worldgen.material.wood_plain"
+      ]
+    },
+    {
+      "path": ".artifacts/unesco-landwasser-fit/native-authored-west-graded-inside-join.png",
+      "hash": "sha256:887b63af444837ec7fdc28f7f5c526e78fb4694c49e8b9b7ad9f70cb927f278f",
+      "view": "inside-join",
+      "variants": [
+        "model.skyline.glb",
+        "model.closeup.glb"
+      ],
+      "materials": [
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone",
+        "worldgen:matgraph:molen.worldgen.material.metal_painted",
+        "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw",
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw",
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered",
+        "worldgen:matgraph:molen.worldgen.material.wood_plain"
+      ]
+    },
+    {
+      "path": ".artifacts/unesco-landwasser-fit/native-authored-west-bench-graded-west-joint.png",
+      "hash": "sha256:c61e9be3ee9fb1a0decc74c2131b30474335e4cce89e62e95906060179eaef31",
+      "view": "west-joint",
+      "variants": [
+        "model.skyline.glb",
+        "model.closeup.glb"
+      ],
+      "materials": [
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone",
+        "worldgen:matgraph:molen.worldgen.material.metal_painted",
+        "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw",
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw",
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered",
+        "worldgen:matgraph:molen.worldgen.material.wood_plain"
+      ]
+    },
+    {
+      "path": ".artifacts/unesco-landwasser-fit/native-authored-west-bench-graded-west-route.png",
+      "hash": "sha256:e81f3c28192fede1ac94c36d9805dc1767cc04d6b820d7689835cf8cb8b9e60d",
+      "view": "west-route",
+      "variants": [
+        "model.skyline.glb",
+        "model.closeup.glb"
+      ],
+      "materials": [
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone",
+        "worldgen:matgraph:molen.worldgen.material.metal_painted",
+        "worldgen:matgraph:molen.worldgen.material.stone_basalt_raw",
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw",
+        "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered",
+        "worldgen:matgraph:molen.worldgen.material.wood_plain"
+      ]
+    },
+    {
+      "path": ".artifacts/unesco-landwasser-fit/native-authored-west-bench-fallback-west-connection.png",
+      "hash": "sha256:2400789652caf0f5e27b68f5c75fd8ad9c9de52552e3f5fc9c85d1561841be38",
+      "view": "west-connection",
+      "variants": [],
+      "materials": []
+    }
+  ],
+  "comparisons": [
+    {
+      "path": ".artifacts/unesco-landwasser-fit/native-viewer-proof-graded-overview.json",
+      "hash": "sha256:af39d1332b1e5fd23f354ba467fd40b485c83eb69619308c16d5890355d82ec9",
+      "sourceHash": "sha256:1ede76ff2fbcbe1fe8cb72126e581cac7a55ed098f4e600a297202efd0d5bfdf",
+      "runtimeHash": "sha256:d880b458bbbdf9e05b22c1b831b38ee38f79ad0f52585612f9a89b6f25142525",
+      "scope": "Earlier phase-order failure with original uncorrected road reference"
+    },
+    {
+      "path": ".artifacts/unesco-landwasser-fit/native-candidate-viewer-proof-graded-palette-tunnel-control.json",
+      "hash": "sha256:f987ac9861d42b658c7ee12de3d30d4f29a816613fa333d54fcf076b8465a0b6",
+      "sourceHash": "sha256:63dfe93d167d8bcbe55734ac8b55b757a3b3b407dac5cc958f20f125aee5b6bb",
+      "runtimeHash": "sha256:2b387009ca05c83acdd66cc750daa4d2ad90169d5cf934edc3fd6ea634251de4",
+      "scope": "Same afternoon camera before palette revision and portal-floor tie"
+    },
+    {
+      "sourceHash": "sha256:b8962a1bb132c362481fac27227ba7e55ed05daf272b2d28ca829355e78ec5e4",
+      "runtimeHash": "sha256:7680a2a19917ac4d3e666b05dbbb6542c7489996e4cf21eb708588b0ef47ac9a",
+      "path": ".artifacts/unesco-landwasser-fit/before-western-approach/native-placement-review.json",
+      "hash": "sha256:c8e4708716d65cb3d77b219f419d8cee24b39a52356401f868a536f357757862",
+      "scope": "Prior visual and portal/grade comparisons with the original 121.5 m bridge model"
+    }
+  ],
+  "changes": [
+    "Replaced the flat 13 m rock roof with an irregular rising shoulder. Its rear lip is 1097.9 m, embedding in the reconstructed 1098 m crest.",
+    "Added a scratch ground corridor following the cached mapped western approach at the existing 20 per mille grade. Terrain offset 0.427 m and candidate deck offset −0.107 m account for procedural 0.32 m surface lift plus 0.21 m rail head versus authored 0.103 m rail top.",
+    "Compared daylight photos and changed pale cream wall tint d3d0c8 to muted gray b7bab5; kept lighter coping cacdc5, darker arch b9bab2, rust-brown guards 705844, gray rail 545654 and dark portal 6d6b66. Rock has five muted buff-gray variants.",
+    "Extended all four modeled detail levels with 20.58 m of the mapped western rail approach. Limestone, ballast and painted metal reuse the bridge material graphs. The model and approach rail and wall edges meet at the same native section.",
+    "The draft placement clips only the authored part of the named approach and leaves the remaining route in place. Without the model, the bridge, approach and tunnel use the original mapped lines and the matched grade controls.",
+    "The optional exact ground-grade ceiling stops the inferred earthwork bench from burying the outer approach. It retains the existing fill below the alignment."
+  ],
+  "findings": [
+    {
+      "id": "portal",
+      "status": "verified-with-trial-configuration",
+      "nearFloor": 1056.3502363069917,
+      "farFloor": 1049.2939158190782,
+      "observation": "The model owns its first 8 m of lining. The rest of the native floor and bore remain open after the approach revision."
+    },
+    {
+      "id": "western-replacement",
+      "status": "verified-with-trial-configuration",
+      "elevation": 1054.103,
+      "outerRailhead": 1053.691315869161,
+      "observation": "The western abutment, retaining wall and rail are continuous. The first stock rail meets the model under the exact temporary profile and terrain-cut control. The no-model capture retains both mapped ways and connected rail."
+    },
+    {
+      "id": "outer-western-grade",
+      "status": "superseded",
+      "measuredTrialRiseOverRun": 0.10696780810711679,
+      "observation": "The approach emerges continuously after the terrain cut. The trial blends up to the coarse terrain over the next 67 m at about 10.7% grade, and the near native retaining wall remains a simple solid slab. The surveyed track profile and a credible return to the stock terrain have not been verified.",
+      "update": "The connected rail return was checked in westernConnectionTrial. Portal terrain remains pending."
+    }
+  ],
+  "paletteReview": {
+    "status": "inspected-in-current-closeup-and-district-trial",
+    "references": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:CH_RHB_Landwasser_Viadukt.jpg",
+        "hash": "sha256:ac2bf5dfabf62f545a4a2fe69de810fbbaab8e404a9f9712ec48b321a679a51c",
+        "credit": "Daniel Schwen / Wikimedia Commons"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:CH_Landwasser_1.jpg",
+        "hash": "sha256:77896d153c3baf7f1d572d124572e638670efafb41c6c6dc07d5e020af494e94",
+        "credit": "Daniel Schwen / Wikimedia Commons"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Landwasserviadukt_from_viewpoint_south_2022-09-25_07.jpg",
+        "hash": "sha256:c7e54db96da12029b46c10bf37f2ab453dc5ff25f063a59b7b8361b800dcab0c",
+        "credit": "Leonhard Lenz / Wikimedia Commons"
+      }
+    ],
+    "view": ".artifacts/unesco-landwasser-fit/native-authored-west-bench-graded-west-route.png",
+    "viewHash": "sha256:e81f3c28192fede1ac94c36d9805dc1767cc04d6b820d7689835cf8cb8b9e60d",
+    "notes": "The stone wall and coping carry the same gray limestone and lighter edge as the viaduct. Muted brown open guardrails and dark rails maintain the contrast in the daylight references. The remaining stock rail bed is lighter and the generic plates remain visible.",
+    "skylineScope": "The four GLB levels bind the same palette roles; no current far-skyline native color capture."
+  },
+  "proposals": [
+    {
+      "path": ".artifacts/unesco-landwasser-fit/portal-site-grade.json",
+      "hash": "sha256:1ef0bf0a9e4d2032cef92f8eee117936e0d19245f64f066e1e28fc7a4a85d68e",
+      "installed": false,
+      "approved": false
+    },
+    {
+      "path": ".artifacts/unesco-landwasser-fit/portal-ground-cutout.json",
+      "hash": "sha256:0cd5c88058b74376017f4167d55f6e04a28ae5d5a4783f98bf1ba8d26a3579c8",
+      "installed": false,
+      "approved": false
+    },
+    {
+      "path": ".artifacts/unesco-landwasser-fit/portal-placement.json",
+      "hash": "sha256:220a731e6205c1d4d0d1b0d5196dcc80b730eb8a28088dbc70ce3beaec71b744",
+      "installed": false,
+      "approved": false
+    },
+    {
+      "path": ".artifacts/unesco-landwasser-fit/west-exact-grade.json",
+      "hash": "sha256:036bc7287b5b0f67ff4381070824ef71a0de673740bc3610956d4d7670a0ed52",
+      "installed": false,
+      "approved": false,
+      "approachGrade": {
+        "tile": [
+          15,
+          17264,
+          11567
+        ],
+        "featureId": 35184399344170,
+        "kind": "ground",
+        "stations": [
+          {
+            "coordinate": [
+              9.675293862819672,
+              46.68100404294913
+            ],
+            "elevation": 1053.893,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.675033688545227,
+              46.68095803904828
+            ],
+            "elevation": 1053.4813158691609,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.674204885959625,
+              46.68075010092778
+            ],
+            "elevation": 1060.690636570744,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.673813283443451,
+              46.6806378508133
+            ],
+            "elevation": 1062.9640309624288,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.673630893230438,
+              46.68057712524433
+            ],
+            "elevation": 1061.507883047382,
+            "flatness": 1
+          }
+        ],
+        "cutGround": true
+      },
+      "bridgeGrade": {
+        "tile": [
+          15,
+          17264,
+          11567
+        ],
+        "featureId": 35184395074832,
+        "kind": "bridge",
+        "stations": [
+          {
+            "coordinate": [
+              9.676643013954163,
+              46.68055688337287
+            ],
+            "elevation": 1056.3502363069917,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.676594734191895,
+              46.680610248290435
+            ],
+            "elevation": 1056.21033320981,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.676519632339478,
+              46.68067833448802
+            ],
+            "elevation": 1056.0201437780067,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.676404297351837,
+              46.680764822236966
+            ],
+            "elevation": 1055.7590356521475,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.67631310224533,
+              46.68081818694915
+            ],
+            "elevation": 1055.575866051442,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.67621386051178,
+              46.68086787128897
+            ],
+            "elevation": 1055.3881216011725,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.67609852552414,
+              46.680912035108264
+            ],
+            "elevation": 1055.1862755591749,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.675988554954529,
+              46.680946998106236
+            ],
+            "elevation": 1055.0010537017595,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.675878584384918,
+              46.68097276030082
+            ],
+            "elevation": 1054.8234726995825,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.675776660442352,
+              46.68099300201649
+            ],
+            "elevation": 1054.6613209880236,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.675682783126831,
+              46.68100404294913
+            ],
+            "elevation": 1054.5157677372054,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.675465524196625,
+              46.68101324372458
+            ],
+            "elevation": 1054.1831271570766,
+            "flatness": 1
+          },
+          {
+            "coordinate": [
+              9.675293862819672,
+              46.68100404294913
+            ],
+            "elevation": 1053.893,
+            "flatness": 1
+          }
+        ]
+      },
+      "approachMask": {
+        "length": 20.584206541961283,
+        "width": 6.6,
+        "outline": [
+          [
+            -58.87804682631031,
+            -2.7818204469569303
+          ],
+          [
+            -75.30411388100012,
+            10.949820687230886
+          ],
+          [
+            -70.56431239008029,
+            15.542671852539232
+          ],
+          [
+            -55.27623788788351,
+            2.7487285647659285
+          ]
+        ],
+        "bridgeFeatureIds": [
+          35184395074832
+        ],
+        "approachFeatureIds": [
+          35184399344170
+        ]
+      },
+      "bounds": [
+        9.675018848214819,
+        46.68045246731791,
+        9.676796238712232,
+        46.68110166035503
+      ]
+    }
+  ],
+  "limits": [
+    "The 121.512 m mapped bridge segment versus 136/142 m published physical lengths remains unresolved. Six surveyed 20 m clear spans are not claimed.",
+    "Rail datum 1054 m and 20 per mille grade are retained. Gorge floor, pier bases and cliff crest remain existing photo-derived controls, not a new DEM survey.",
+    "Two required z15 tiles load; four surrounding crop tiles remain absent. No whole-region coverage claim.",
+    "Bare mode hides layers but does not evict them. This run does not claim native unload/terrain-restoration verification.",
+    "The new model and four runtime levels are installed as assets. The pending geographic configuration remains in the trial, with the catalog placement still draft."
+  ],
+  "commands": [
+    "node .artifacts/unesco-landwasser-fit/validate.mjs",
+    "node packages/worldgen/scripts/import-structure-models.mjs --ids=landwasser_viaduct",
+    "node packages/tooling/scripts/generate-landmark-lods.mjs --ids=landwasser_viaduct",
+    "node .artifacts/unesco-landwasser-fit/check-authored-west.mjs",
+    "node packages/worldgen/scripts/capture-structure-models.mjs --ids=landwasser_viaduct",
+    "node .artifacts/unesco-landwasser-fit/capture-authored-west-bench.mjs graded-west-joint graded-west-route fallback-west-connection"
+  ],
+  "westernConnectionTrial": {
+    "inspectedOn": "2026-12-02",
+    "status": "pending-portal-terrain-fit",
+    "scope": "Native World Explorer trial with a continuous ref 940 rail profile, a bounded track bed and a stock Terrarium overburden trial at the next tunnel west. This local configuration is a draft.",
+    "connectedRoute": {
+      "groundTile": [
+        15,
+        17264,
+        11567
+      ],
+      "groundFeatureId": 35184399344170,
+      "shortTunnelFeatureId": 35184395074830,
+      "shortTunnelLengthMeters": 26.571406724052064,
+      "shortTunnelFloorMeters": [
+        1051.1767584217243,
+        1050.6453441565443
+      ],
+      "stockReturnStationMeters": 237.71304213439163,
+      "gradeRange": [
+        -0.020000000000108317,
+        0.026637631279928315
+      ],
+      "nearbyFootpathFeatureId": 35184405325640
+    },
+    "cutProfile": {
+      "samples": 48,
+      "groundMinusBallastMeters": [
+        -0.3643817863694494,
+        -0.3585355547520521
+      ]
+    },
+    "coverProfile": {
+      "samples": 7,
+      "groundMinusBallastMeters": [
+        7.636706726955708,
+        9.232799057257807
+      ]
+    },
+    "stockReturnProfile": {
+      "samples": 35,
+      "groundMinusBallastMeters": [
+        -0.35647392246301024,
+        -0.31109331783613925
+      ]
+    },
+    "receipts": [
+      {
+        "path": ".artifacts/unesco-landwasser-fit/native-connected-west-viewer-proof-graded-connected-west-cut_graded-short-tunnel-east_graded-short-tunnel-west_graded-outer-stock-return_graded-west-joint_fallback-west-connection.json",
+        "sha256": "sha256:e2a518169d68bad9eaa66891f0dc6f2cbe641eabb2aaf4b83894bb43e21c3182"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/native-connected-bench-viewer-proof-graded-connected-west-cut_graded-short-tunnel-east_graded-short-tunnel-west_graded-outer-stock-return.json",
+        "sha256": "sha256:a7b5902855e9ccaa40db413126402c3abc92ec00238a4345d3575dc332467a7d"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/native-connected-cover-viewer-proof-graded-short-tunnel-east_graded-short-tunnel-west_graded-outer-stock-return.json",
+        "sha256": "sha256:7c82e346d77a223e6c00f5881013990d7778b29935799878ff5cbf07329f3a76"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/native-connected-mouth-viewer-proof-graded-on-track-east_graded-on-track-west.json",
+        "sha256": "sha256:08a6ca3bd7cf1390e984d1a0d7da52794576185e25512fba2201830dcaf53d39"
+      }
+    ],
+    "inspectedFrames": [
+      {
+        "path": ".artifacts/unesco-landwasser-fit/native-connected-bench-graded-connected-west-cut.png",
+        "sha256": "sha256:2ba4b7df157ab759e66cadb046e958d45066dca7d687d5b946b228d2d8c5bcd6"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/native-connected-west-fallback-west-connection.png",
+        "sha256": "sha256:1a232f19f3ebc9660a0c188ec2ca8a93cd91afaceab3c3f627c4d7dfe16ffd00"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/native-connected-cover-graded-short-tunnel-east.png",
+        "sha256": "sha256:b234e695d193b51cff0cb75b680380a2d188b0b42d7da9dff9503ec66fffb972"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/native-connected-cover-graded-short-tunnel-west.png",
+        "sha256": "sha256:3c9b6124ab5b18a9402386800c1e6634c1b50c89eb49bf2f5c5ec32accdc9a07"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/native-connected-cover-graded-outer-stock-return.png",
+        "sha256": "sha256:a28ffeff6f25823ff22e8da87896efcdfda393fea187eb8ccbd17082dd5750ad"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/native-connected-mouth-graded-on-track-east.png",
+        "sha256": "sha256:6d3b837888f6dd1d0ae7396b32f71f61d9e21a9fbbd1a052171e0a3969873881"
+      },
+      {
+        "path": ".artifacts/unesco-landwasser-fit/native-connected-mouth-graded-on-track-west.png",
+        "sha256": "sha256:93d897fd8584e46b17bf5fa3a95e67c8190229217f5053f20ced4f48cfac2369"
+      }
+    ],
+    "findings": [
+      "The western rail follows the mapped ground, bore and ground fragments. It descends at 20‰ through the bore and rejoins the stock grade around station 238 m. This supersedes the 10.7% ramp in the earlier trial.",
+      "The narrow bench clears the visible cut rails. The native fallback retained the mapped bridge, rail approach and path IDs in the tested view.",
+      "The broad cover trial restores terrain height over the middle of the bore. A tighter cover footprint avoids consuming the neighboring path but leaves the concrete lining visibly exposed and vegetation in the bore from both track-level views. Both portal transitions need terrain fit before installing the geographic configuration."
+    ]
+  }
+}

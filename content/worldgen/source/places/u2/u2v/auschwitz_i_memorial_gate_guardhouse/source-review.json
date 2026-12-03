@@ -1,0 +1,98 @@
+{
+  "status": "reviewed-medium-fi-exterior",
+  "model": "auschwitz_i_memorial_gate_guardhouse",
+  "scope": "The model represents the preserved present-day Auschwitz I timber guardhouse, including its gate-end wing and integral watch room.",
+  "sourceHash": "sha256:8c962faec5bca7428246598d9cb20f1f0f1bbb45d040cd764501774eaaee9ab8",
+  "runtimeHash": "sha256:17f69bb887ad762d652ab2c21858752bf087b41e9224b20f6cbdb3205a73fbbd",
+  "levels": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:5592b931f6ffa89cc4b11b715c9aeb79813ab74a0b8357e415a29d641162d189",
+      "bytes": 20500,
+      "gzipBytes": 4538,
+      "triangles": 168,
+      "cpuBytes": 13248,
+      "gpuBytes": 13248,
+      "errorMeters": 0.45,
+      "drawCalls": 6
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:efada82054e2c6c1a95b0c41128da70dd6d519c55636cb0bb78b9f746774a141",
+      "bytes": 108396,
+      "gzipBytes": 21876,
+      "triangles": 1298,
+      "cpuBytes": 101100,
+      "gpuBytes": 101100,
+      "errorMeters": 0.2,
+      "drawCalls": 6
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:173f299664f87ae8d82e4d0c382614dddc79a9db78ad263c73d160cc4b2e0b1f",
+      "bytes": 335976,
+      "gzipBytes": 64755,
+      "triangles": 4196,
+      "cpuBytes": 327468,
+      "gpuBytes": 327468,
+      "errorMeters": 0.08,
+      "drawCalls": 7
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:16bbc2768ca302efcb0001e61a075384e81cbae6f8e271d6a2ff01c5c2c7f625",
+      "bytes": 495880,
+      "gzipBytes": 94683,
+      "triangles": 6246,
+      "cpuBytes": 487368,
+      "gpuBytes": 487368,
+      "errorMeters": 0.03,
+      "drawCalls": 7
+    }
+  ],
+  "geographicReview": {
+    "status": "passed",
+    "placement": "content/earth/source/placements/u2/u2v/auschwitz-i-memorial-gate-guardhouse.json",
+    "placementHash": "sha256:690929aba169d1797454e7326423767e4185286720791442bb200338dedc7843",
+    "compiledPlacementHash": "sha256:73892ea47511a85e467e237a2ecc032c9680e49bdd6f36a03b5f790b8b69d7cb",
+    "notes": "The parent footprint and three exact building parts locate the gabled block, skillion wing and watch room. The named map point and northeastern entrance gable agree with the Museum photograph. The renderer replaces exactly those four building records and retains all nine independent records, the reviewed gate and every mapped path. Six terrain-contact probes, twenty gate passage rays per LOD and 948 nearby path probes pass against stock Terrarium. All model geometry is disposed on unload while ground remains."
+  },
+  "colorReview": {
+    "status": "passed",
+    "reference": "reference-observations.json",
+    "notes": "Compared all three portable and thirteen native views with the Museum’s ordinary daylight photograph and the existing 2012 gate photograph. Weathered gray-brown timber remains distinct from the charcoal-gray roof, pale window trim and watch-room panels, and red-brown brick chimneys. The first render was too yellow; a small per-model timber tint correction reduced that cast. The final warm, muted wood follows the photographed preserved surface. Noon, afternoon and shadow-free views retain the same material relationships. Shared material graphs provide timber grain, roofing and masonry; no photo textures are embedded.",
+    "inspectedFrames": [
+      "shots/review/stock.png",
+      "shots/review/context.png",
+      "shots/review/map.png",
+      "shots/review/front.png",
+      "shots/review/oblique.png",
+      "shots/review/reverse.png",
+      "shots/review/passage.png",
+      "shots/review/skyline.png",
+      "shots/review/district.png",
+      "shots/review/street.png",
+      "shots/review/closeup.png",
+      "shots/review/afternoon.png",
+      "shots/review/economy.png",
+      "shots/review/portable-front.png",
+      "shots/review/portable-oblique.png",
+      "shots/review/portable-reverse.png"
+    ]
+  },
+  "preview": {
+    "path": "preview.png",
+    "hash": "sha256:0e5a50a27b7fa76c299b311769fb4c6926417a7a84cd5434da7bc5839fd7063e",
+    "origin": "sha256:6405abebdf91822b01d8dbe19ae6f9df964a1160db9b9f299a6884c0e879b37b"
+  },
+  "limitations": [
+    "Exact source tags give one main storey with a gabled roof and four levels for the watch-room part, without numeric heights. PMTiles heights 5/8/14 m are derived values. Eaves, ridge, chimneys and watch-room elevation follow the ordinary daylight photographs and remain visual estimates.",
+    "The ordinary Museum daylight photograph shows the entrance gable and northwestern facade. Far-side openings and small fittings follow the same timber construction and remain exterior approximations.",
+    "The Museum lists roof conservation through December 2026. The model follows the photographed preserved envelope; temporary work scaffolding and the precise final roofing finish are outside this review.",
+    "The entrance gate is a separately reviewed asset. Other camp buildings, perimeter fences and interiors are outside this guardhouse model."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_san_nicola_ekklesiasterion",
+  "kind": "static-structure",
+  "title": "Ekklesiasterion of Akragas, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_san_nicola_ekklesiasterion",
+        "output": "assets/places/sq/sq9/agrigento_san_nicola_ekklesiasterion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e34a0781230bd1bc32695d9fe6350c85bd609207fec0c00d1e18dd89a38c6d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_san_nicola_ekklesiasterion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "assembly",
+        "path": "models/assembly.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

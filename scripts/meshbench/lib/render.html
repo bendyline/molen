@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>meshbench</title>
+    <style>
+      body { margin: 0; background: #fff; }
+      canvas { display: block; }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }
+    </script>
+  </head>
+  <body>
+    <script type="module">
+      // One fixed stage for every model, whatever produced it. Trimmed from
+      // packages/entities/scripts/model-sheet.html: no signals, no dimension guides, no header
+      // naming the file (the judge must not learn who made a model), and the ground is fixed at
+      // y = 0, so a model that floats or sinks shows it instead of having the ground moved to meet it.
+      import * as T from 'three';
+      import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+      import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+      globalThis.THREE = T;
+      const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      renderer.toneMapping = T.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      renderer.outputColorSpace = T.SRGBColorSpace;
+
+      function environment() {
+        const sky = new T.Scene();
+        const g = new T.SphereGeometry(50, 32, 16);
+        const colors = [];
+        const zenith = new T.Color('#2a6cc4'), horizon = new T.Color('#b2cde4'), ground = new T.Color('#8a8270');
+        for (let i = 0; i < g.attributes.position.count; i++) {
+          const y = g.attributes.position.getY(i) / 50;
+          const c = y > 0 ? horizon.clone().lerp(zenith, y ** 0.6) : ground.clone();
+          colors.push(c.r, c.g, c.b);
+        }
+        g.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+        sky.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+        return new T.PMREMGenerator(renderer).fromScene(sky, 0.02).texture;
+      }
+      const envMap = environment();
+      const clay = new T.MeshStandardMaterial({ color: '#c4c2bc', roughness: 0.85, flatShading: true });
+
+      const GRID_STEPS = [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 25, 50, 100, 250];
+      function gridStep(reach) {
+        return GRID_STEPS.find((step) => reach / step <= 12) ?? GRID_STEPS.at(-1);
+      }
+
+      function stage(model, box) {
+        const s = new T.Scene();
+        s.background = new T.Color('#c5d7e0');
+        s.environment = envMap;
+        s.environmentIntensity = 0.55;
+        const size = box.getSize(new T.Vector3()), center = box.getCenter(new T.Vector3());
+        const reach = Math.max(size.x, size.y, size.z, 0.01);
+        const extent = reach * 14;
+        const ground = new T.Mesh(
+          new T.PlaneGeometry(extent, extent).rotateX(-Math.PI / 2),
+          new T.MeshStandardMaterial({ color: '#b4afa4', roughness: 0.95 }),
+        );
+        ground.position.set(center.x, 0, center.z);
+        ground.receiveShadow = true;
+        ground.userData.stage = true;
+        s.add(ground);
+        // A metric grid on the ground: the only scale cue in a view framed to fit the model.
+        const step = gridStep(reach);
+        const cells = Math.max(4, Math.ceil((reach * 3) / step / 2) * 2);
+        const grid = new T.GridHelper(cells * step, cells, '#8f8a80', '#a29d93');
+        grid.position.set(Math.round(center.x / step) * step, 0.0005 * reach, Math.round(center.z / step) * step);
+        grid.material.transparent = true;
+        grid.material.opacity = 0.55;
+        grid.userData.stage = true;
+        s.add(grid);
+        s.add(new T.HemisphereLight('#c9d6e2', '#9a8f70', 1.5));
+        const sun = new T.DirectionalLight('#fff1d8', 4.2);
+        sun.position.copy(center).add(new T.Vector3(0.45, 0.85, 0.5).normalize().multiplyScalar(reach * 2.5));
+        sun.target.position.copy(center);
+        sun.castShadow = true;
+        const sc = sun.shadow.camera;
+        sc.left = sc.bottom = -reach * 1.2;
+        sc.right = sc.top = reach * 1.2;
+        sc.near = 0.01;
+        sc.far = reach * 6;
+        sun.shadow.mapSize.set(2048, 2048);
+        sun.shadow.bias = -0.0004;
+        sun.shadow.normalBias = reach * 0.0008;
+        s.add(sun, sun.target);
+        s.add(model);
+        return { scene: s, step };
+      }
+
+      // +Z is the front and +X the right. Orthographic views share one scale.
+      function cameras(box, aspect) {
+        const size = box.getSize(new T.Vector3()), center = box.getCenter(new T.Vector3());
+        const sphere = Math.max(size.length() / 2, 0.005);
+        const reach = Math.max(size.x, size.y, size.z, 0.01);
+        const half = Math.max(size.x, size.y, size.z) * 0.6;
+        const ortho = (direction, up) => {
+          const c = new T.OrthographicCamera(-half * aspect, half * aspect, half, -half, 0.001, reach * 20);
+          c.up.copy(up);
+          c.position.copy(center).add(direction.clone().multiplyScalar(reach * 4));
+          c.lookAt(center);
+          return c;
+        };
+        const perspective = (azimuthDeg, elevationDeg, scale = 1) => {
+          const fov = 32;
+          const c = new T.PerspectiveCamera(fov, aspect, Math.max(0.001, sphere * 0.01), sphere * 40);
+          const r = (sphere / Math.sin((fov * Math.PI) / 360)) * 1.08 * scale;
+          const az = (azimuthDeg * Math.PI) / 180, el = (elevationDeg * Math.PI) / 180;
+          c.position.set(
+            center.x + Math.sin(az) * Math.cos(el) * r,
+            center.y + Math.sin(el) * r,
+            center.z + Math.cos(az) * Math.cos(el) * r,
+          );
+          c.lookAt(center);
+          return c;
+        };
+        return {
+          front3q: perspective(40, 22),
+          rear3q: perspective(220, 22),
+          front: ortho(new T.Vector3(0, 0, 1), new T.Vector3(0, 1, 0)),
+          side: ortho(new T.Vector3(1, 0, 0), new T.Vector3(0, 1, 0)),
+          top: ortho(new T.Vector3(0, 1, 0), new T.Vector3(0, 0, -1)),
+          clay: perspective(-35, 30),
+        };
+      }
+
+      function materialsOf(model, override) {
+        model.traverse((o) => {
+          if (!o.isMesh) return;
+          if (!o.userData.original) o.userData.original = o.material;
+          o.material = override ?? o.userData.original;
+          o.castShadow = true;
+          o.receiveShadow = true;
+        });
+      }
+
+      async function loadModel(url) {
+        const gltf = await new GLTFLoader().loadAsync(url);
+        const model = gltf.scene;
+        model.updateMatrixWorld(true);
+        return model;
+      }
+
+      function label(ctx, text, x, y) {
+        ctx.font = '13px system-ui, sans-serif';
+        const w = ctx.measureText(text).width + 10;
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
+        ctx.fillRect(x, y, w, 18);
+        ctx.fillStyle = '#2b3238';
+        ctx.fillText(text, x + 5, y + 13);
+      }
+
+      /**
+       * Render a GLB: one square PNG per view, a sheet of them for a judge, and per-part pixel
+       * counts from 13 directions above the ground (a part no direction sees is buried or enclosed).
+       */
+      globalThis.renderModel = async ({ url, views, size, code, sheetColumns }) => {
+        const model = await loadModel(url);
+        const box = new T.Box3().setFromObject(model);
+        const { scene, step } = stage(model, box);
+        const cams = cameras(box, 1);
+        renderer.setPixelRatio(1);
+        renderer.setSize(size, size, false);
+        const out = {};
+        const tiles = [];
+        for (const view of views) {
+          materialsOf(model, view === 'clay' ? clay : undefined);
+          renderer.render(scene, cams[view]);
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(renderer.domElement, 0, 0);
+          label(ctx, `${view} · grid ${step} m`, 6, 6);
+          out[view] = canvas.toDataURL('image/png');
+          tiles.push(canvas);
+        }
+        materialsOf(model, undefined);
+        const cols = Math.min(sheetColumns ?? 3, tiles.length);
+        const rows = Math.ceil(tiles.length / cols);
+        const gap = 6, top = code ? 30 : 0;
+        const sheet = document.createElement('canvas');
+        sheet.width = cols * size + (cols + 1) * gap;
+        sheet.height = top + rows * size + (rows + 1) * gap;
+        const sctx = sheet.getContext('2d');
+        sctx.fillStyle = '#e9ecef';
+        sctx.fillRect(0, 0, sheet.width, sheet.height);
+        tiles.forEach((tile, i) => {
+          sctx.drawImage(tile, gap + (i % cols) * (size + gap), top + gap + Math.floor(i / cols) * (size + gap));
+        });
+        if (code) {
+          sctx.font = 'bold 16px ui-monospace, monospace';
+          sctx.fillStyle = '#2b3238';
+          sctx.fillText(`sheet code ${code}`, gap + 4, 21);
+        }
+        const visibility = visibilityPass(model, box);
+        const stats = { triangles: 0, meshes: 0 };
+        model.traverse((o) => {
+          if (!o.isMesh) return;
+          stats.meshes += 1;
+          stats.triangles += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+        });
+        scene.remove(model);
+        model.traverse((o) => o.geometry?.dispose());
+        return { views: out, sheet: sheet.toDataURL('image/png'), gridStep: step, visibility, stats };
+      };
+
+      function visibilityPass(model, box) {
+        const meshes = [];
+        model.traverse((o) => { if (o.isMesh) meshes.push(o); });
+        if (meshes.length > 4000) return null;
+        const s = new T.Scene();
+        s.background = new T.Color('#000000');
+        const size = box.getSize(new T.Vector3()), center = box.getCenter(new T.Vector3());
+        const reach = Math.max(size.x, size.y, size.z, 0.01);
+        // The ground occludes: a part sunk under it is not visible from above.
+        const ground = new T.Mesh(
+          new T.PlaneGeometry(reach * 20, reach * 20).rotateX(-Math.PI / 2),
+          new T.MeshBasicMaterial({ color: '#000000', side: T.DoubleSide }),
+        );
+        ground.position.set(center.x, 0, center.z);
+        s.add(ground);
+        const parent = model.parent;
+        s.add(model);
+        const idColor = (i) => new T.Color(((i + 1) & 0xff) / 255, (((i + 1) >> 8) & 0xff) / 255, (((i + 1) >> 16) & 0xff) / 255);
+        // A render target stores the material's linear color unconverted, so the id survives.
+        meshes.forEach((m, i) => {
+          m.userData.visMaterial = m.material;
+          m.material = new T.MeshBasicMaterial({ color: idColor(i), side: T.DoubleSide, toneMapped: false });
+        });
+        const tone = renderer.toneMapping, space = renderer.outputColorSpace;
+        renderer.toneMapping = T.NoToneMapping;
+        renderer.outputColorSpace = T.LinearSRGBColorSpace;
+        const px = 256;
+        renderer.setSize(px, px, false);
+        const counts = new Array(meshes.length).fill(0);
+        const buffer = new Uint8Array(px * px * 4);
+        const target = new T.WebGLRenderTarget(px, px);
+        const directions = [
+          [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, -1],
+          [1, 1, 1], [-1, 1, 1], [1, 1, -1], [-1, 1, -1],
+          [1, 0.15, 1], [-1, 0.15, 1], [1, 0.15, -1], [-1, 0.15, -1],
+        ];
+        const half = reach * 0.6;
+        for (const d of directions) {
+          const c = new T.OrthographicCamera(-half, half, half, -half, 0.001, reach * 20);
+          const dir = new T.Vector3(...d).normalize();
+          c.up.set(0, 1, 0);
+          if (Math.abs(dir.y) > 0.99) c.up.set(0, 0, -1);
+          c.position.copy(center).add(dir.multiplyScalar(reach * 4));
+          c.lookAt(center);
+          renderer.setRenderTarget(target);
+          renderer.render(s, c);
+          renderer.readRenderTargetPixels(target, 0, 0, px, px, buffer);
+          for (let p = 0; p < buffer.length; p += 4) {
+            const id = buffer[p] + (buffer[p + 1] << 8) + (buffer[p + 2] << 16);
+            if (id > 0 && id <= meshes.length) counts[id - 1] += 1;
+          }
+        }
+        renderer.setRenderTarget(null);
+        target.dispose();
+        renderer.toneMapping = tone;
+        renderer.outputColorSpace = space;
+        meshes.forEach((m) => {
+          m.material.dispose();
+          m.material = m.userData.visMaterial;
+        });
+        if (parent) parent.add(model);
+        return meshes.map((m, i) => ({ name: m.name, pixels: counts[i] }));
+      }
+
+      function toBase64(bytes) {
+        let binary = '';
+        const view = new Uint8Array(bytes);
+        for (let i = 0; i < view.length; i += 0x8000) binary += String.fromCharCode(...view.subarray(i, i + 0x8000));
+        return btoa(binary);
+      }
+
+      // Runs a model's three.js build function. The source was syntax-checked in Node, then
+      // inserted as a classic script that defined globalThis.__meshbenchBuild.
+      globalThis.exportBuilt = async () => {
+        if (typeof globalThis.__meshbenchBuild !== 'function') throw new Error('The script did not define build(THREE).');
+        let object = globalThis.__meshbenchBuild(T);
+        if (object && typeof object.then === 'function') object = await object;
+        if (!object?.isObject3D) throw new Error('build(THREE) must return a THREE.Object3D: a Group or a Mesh.');
+        object.updateMatrixWorld(true);
+        let meshes = 0;
+        object.traverse((o) => { if (o.isMesh) meshes += 1; });
+        if (meshes === 0) throw new Error('build(THREE) returned an object with no meshes.');
+        const bytes = await new GLTFExporter().parseAsync(object, { binary: true, onlyVisible: true });
+        return toBase64(bytes);
+      };
+
+      globalThis.meshbenchReady = true;
+    </script>
+  </body>
+</html>

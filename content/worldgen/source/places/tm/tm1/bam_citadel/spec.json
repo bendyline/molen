@@ -1,0 +1,309 @@
+{
+  "id": "bam_citadel",
+  "planId": "bam_citadel",
+  "title": "Bam Citadel",
+  "assetId": "molen.worldgen.structure.bam_citadel",
+  "category": "castle",
+  "mapFeatureId": "way/400586489",
+  "wikidataId": "Q43277",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 58.368475,
+    "latitude": 29.1168556
+  },
+  "visualBrief": "Tapered adobe towers and irregular curtain walls surround the lower town. Roofless courtyard remains and surviving bazaar vaults lead up to the governor’s walled courts and the cluster of vaulted rooms on the hilltop.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tm/tm1/bam_citadel/models/bam-citadel-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1208/",
+    "https://commons.wikimedia.org/wiki/File:Arg-e_Bam_(Bam_Citadel)%2C_UNESCO_World_Heritage_Site_%D8%A7%D8%B1%DA%AF_%D8%A8%D9%85%D8%8C_%D9%85%DB%8C%D8%B1%D8%A7%D8%AB_%D8%AC%D9%87%D8%A7%D9%86%DB%8C_%DB%8C%D9%88%D9%86%D8%B3%DA%A9%D9%88_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bam-citadel.jpg",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/way/400586489"
+  ],
+  "geographicProposal": {
+    "id": "bam-citadel",
+    "title": "Bam Citadel",
+    "asset": "molen.worldgen.structure.bam_citadel",
+    "anchor": [
+      58.368475,
+      29.1168556
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1063.974676,
+    "bounds": [
+      58.36526333485942,
+      29.112584542374588,
+      58.373375165139855,
+      29.118839375447067
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q43277",
+      "names": [
+        "Bam Citadel",
+        "Arg-e Bam",
+        "ارگ بم"
+      ],
+      "maxDistance": 560
+    },
+    "source": "https://www.openstreetmap.org/way/400586489",
+    "note": "The native Bam Citadel heritage area identifies the site. Mapped governor’s walls and the gate footway set the inner layout and entrance. The outer walls and ruined compounds were traced from an aerial photograph aligned to the mapped site. Native paths, approach roads and terrain are retained.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:117e3a247dc98a81139af51d233c5ec2484fcb5912ff10b0d905b9e1687bad7a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "adobe": {
+        "slot": "wall",
+        "graph": "earth_adobe",
+        "roughness": 0.98
+      },
+      "eroded": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 1
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "earth_adobe",
+        "roughness": 0.96
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "clay_fired",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 3.12,
+    "module": "content/worldgen/source/places/tm/tm1/bam_citadel/models/bam-citadel-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "eroded": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 1
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_adobe",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "clay_fired",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 1.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "eroded": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 1
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_adobe",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "clay_fired",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.36
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_adobe",
+            "roughness": 0.98
+          },
+          "eroded": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 1
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_adobe",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "clay_fired",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.105
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        3.876185,
+        -7,
+        155.11574
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "mudbrick-city-and-hilltop-citadel",
+      "position": [
+        246.070583,
+        296.063024,
+        535.782531
+      ],
+      "lookAt": [
+        8.266416,
+        -1.933703,
+        166.806271
+      ],
+      "fov": 52
+    },
+    {
+      "name": "main-gate-and-bazaar",
+      "position": [
+        -96.21994812779643,
+        -5.013889,
+        427.89358200000004
+      ],
+      "lookAt": [
+        -93.20854812779643,
+        -10.620418,
+        386.001522
+      ],
+      "fov": 52
+    },
+    {
+      "name": "pointed-portal-passage",
+      "position": [
+        -94.42744812779644,
+        -14.187428,
+        402.95783200000005
+      ],
+      "lookAt": [
+        -93.20854812779643,
+        -13.520418,
+        386.001522
+      ],
+      "fov": 56
+    },
+    {
+      "name": "governors-towers-and-open-court",
+      "position": [
+        38.998031,
+        49.093235,
+        155.846399
+      ],
+      "lookAt": [
+        -11.489623,
+        5.204323,
+        64.513718
+      ],
+      "fov": 56
+    },
+    {
+      "name": "lower-town-ruins-and-bazaar-vaults",
+      "position": [
+        59.485775,
+        31.1205,
+        347.277333
+      ],
+      "lookAt": [
+        -56.123636,
+        -14.633272,
+        277.135072
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The model depicts the surviving and reconstructed citadel exterior. Adobe crown heights, offsets in the aerial and the lower ruined house walls are approximate. The wider Bam cultural landscape lies outside this model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -194.16226196289062,
+      -24.230989456176758,
+      -91.92447662353516
+    ],
+    "max": [
+      257.2059326171875,
+      14.094406127929688,
+      480.0915832519531
+    ]
+  },
+  "size": [
+    451.3681945800781,
+    38.325395584106445,
+    572.0160598754883
+  ],
+  "mesh": {
+    "triangles": 18084,
+    "vertices": 39152,
+    "materials": 4,
+    "bytes": 1629408,
+    "sha256": "sha256:806f1897b89c34566732a7b5cbe651aac4fd362f805dadd9d6f09ef5a80be92e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_adobe",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

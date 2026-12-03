@@ -1,0 +1,275 @@
+{
+  "id": "epidaurus_roman_building",
+  "planId": "epidaurus_roman_building",
+  "title": "Roman Building, Epidaurus",
+  "assetId": "molen.worldgen.structure.epidaurus_roman_building",
+  "category": "ruins",
+  "mapFeatureId": "way/150017975",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.075199723243713,
+    "latitude": 37.598515622854904
+  },
+  "visualBrief": "The low north foundation, west return, broken south bedding and isolated stone remnants of the small mapped Roman Building at the Epidaurus sanctuary.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_roman_building/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.openstreetmap.org/way/150017975",
+    "https://gis.ktimanet.gr/wms/wmsopen/index.html",
+    "https://visitworldheritage.com/en/eu/epidaurus-revisited-and-the-history-of-health-by-vasileios-lambrinoudakis/53759886-df5b-4ee3-8d87-ac2d16ed49bc",
+    "https://commons.wikimedia.org/wiki/File:Epidaurus_Roman_Buildings.JPG"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-roman-building",
+    "title": "Roman Building, Epidaurus",
+    "asset": "molen.worldgen.structure.epidaurus_roman_building",
+    "anchor": [
+      23.075199723243713,
+      37.598515622854904
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 328.1622314453125,
+    "bounds": [
+      23.07512172401604,
+      37.59846443404574,
+      23.07528097598396,
+      37.598570065948756
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Roman Building, Epidaurus",
+        "Ρωμαϊκό κτίσμα",
+        "Römisches Gebäude",
+        "Roman Building"
+      ],
+      "maxDistance": 8.5
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.967933423401746,
+          -2.129114324092402
+        ],
+        [
+          3.5485238738583904,
+          -4.021660387832816
+        ],
+        [
+          5.204501681658972,
+          2.129114323531358
+        ],
+        [
+          -3.5485238738583904,
+          3.78509213365231
+        ]
+      ],
+      "minimumCoverage": 0.975,
+      "basis": "Exact named OSM Roman Building and coextensive archived building. The Hellenic Cadastre orthophoto confirms the two individual local ruins are distinct."
+    },
+    "source": "https://www.openstreetmap.org/way/150017975",
+    "note": "Place the small independently mapped Roman Building only. Preserve the Temple of Themis and other sanctuary fabric, native soil and visitor approaches.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a555f474011b6dfa16cf45eaa08287f122c2e36cc2253a281ed6a57eb36e79c8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.62,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_roman_building/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.45,
+    "focus": {
+      "center": [
+        0,
+        0.1,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "open-enclosure-and-fallen-edges",
+      "position": [
+        -6.507495994944824,
+        6.6,
+        9.856089279008032
+      ],
+      "lookAt": [
+        0,
+        0.12,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "north-rubble-and-west-return",
+      "position": [
+        -7.781651764750356,
+        2.3,
+        -4.1019380556217175
+      ],
+      "lookAt": [
+        -1.8242111969331067,
+        0.29,
+        -1.7442056957205134
+      ],
+      "fov": 50
+    },
+    {
+      "name": "low-south-bed-and-open-centre",
+      "position": [
+        4.052335263143281,
+        2.4,
+        5.754874361364067
+      ],
+      "lookAt": [
+        -0.6063136071797328,
+        0.18,
+        0.9551878400339384
+      ],
+      "fov": 48
+    },
+    {
+      "name": "mapped-footprint-overhead",
+      "position": [
+        0.09157948612422896,
+        10.2,
+        0.40989412989358864
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The Roman Building is identified by its exact independent mapped owner and daylight orthophoto. The shape and broken portions follow the visible outline. Individual stones, weathering and wall height are scaled estimates from the aerial and site photographs.",
+    "The surrounding paths, Temple of Themis, Building E and native interior floor retain their own stock ground and feature geometry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.585761070251465,
+      -0.47524091601371765,
+      -3.833737850189209
+    ],
+    "max": [
+      4.443225860595703,
+      0.511968195438385,
+      3.424614667892456
+    ]
+  },
+  "size": [
+    9.028986930847168,
+    0.9872091114521027,
+    7.258352518081665
+  ],
+  "mesh": {
+    "triangles": 2068,
+    "vertices": 3760,
+    "materials": 2,
+    "bytes": 162204,
+    "sha256": "sha256:483e483ebdc5f5bf9784b6434c88a0e3a179813c5ca0a709db78d637bcdb2bf6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

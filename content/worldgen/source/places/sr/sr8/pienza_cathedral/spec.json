@@ -1,0 +1,454 @@
+{
+  "id": "pienza_cathedral",
+  "planId": "pienza_cathedral",
+  "title": "Pienza Cathedral",
+  "assetId": "molen.worldgen.structure.pienza_cathedral",
+  "category": "church",
+  "mapFeatureId": "way/53274384",
+  "wikidataId": "Q620729",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.678796708584,
+    "latitude": 43.076280305694
+  },
+  "visualBrief": "Pienza Cathedral pairs a three-bay travertine Renaissance façade with a narrow octagonal campanile and Gothic apse rising above the hillside.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr8/pienza_cathedral/models/cathedral.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/789/",
+    "https://www.pienzawelcome.it/en/discover-pienza/historic-centre-a-unesco-world-heritage-site/piazza-pio-ii/",
+    "https://unesco.cultura.gov.it/projects/centro-storico-di-pienza/",
+    "https://www.wikidata.org/wiki/Q620729",
+    "https://www.openstreetmap.org/way/53274384"
+  ],
+  "geographicProposal": {
+    "id": "pienza-cathedral",
+    "title": "Pienza Cathedral",
+    "asset": "molen.worldgen.structure.pienza_cathedral",
+    "anchor": [
+      11.678796708584,
+      43.076280305694
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 493.37,
+    "bounds": [
+      11.678552803618743,
+      43.07604423600873,
+      11.679029296381255,
+      43.07648026494437
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q620729",
+      "names": [
+        "Pienza Cathedral",
+        "Cattedrale dell'Assunta",
+        "Duomo di Pienza",
+        "Cattedrale di Santa Maria Assunta",
+        "Concattedrale di Santa Maria Assunta"
+      ],
+      "maxDistance": 14
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -6.408144611399621,
+          -20.259543558582664
+        ],
+        [
+          15.952868347521871,
+          -15.561848712153733
+        ],
+        [
+          13.846867490676232,
+          -4.730446147266775
+        ],
+        [
+          16.912359085399657,
+          -4.073660725262016
+        ],
+        [
+          15.042165274149738,
+          4.11945376964286
+        ],
+        [
+          14.12333092361223,
+          8.27166700316593
+        ],
+        [
+          13.944442819803953,
+          9.674290743190795
+        ],
+        [
+          12.602782042464241,
+          15.763455534819514
+        ],
+        [
+          11.561978530255146,
+          15.67440014705062
+        ],
+        [
+          10.992789109237492,
+          17.678146081976593
+        ],
+        [
+          1.5035883375676349,
+          24.27937158383429
+        ],
+        [
+          -9.807018581195734,
+          21.76355958590284
+        ],
+        [
+          -14.970379755483009,
+          12.123315625824034
+        ],
+        [
+          -14.31174628273584,
+          9.306936933193356
+        ],
+        [
+          -15.466387678985484,
+          8.972978907171637
+        ],
+        [
+          -17.832589414087124,
+          8.282798938453197
+        ],
+        [
+          -13.807607081485912,
+          -9.450397462118417
+        ],
+        [
+          -11.392617681878619,
+          -9.060778715182096
+        ],
+        [
+          -9.335404489538632,
+          -8.737951771356165
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the native cathedral polygon, including its attached belfry. Preserve Piazza Pio II and the Piccolomini and Borgia palaces."
+    },
+    "source": "https://www.openstreetmap.org/way/53274384",
+    "note": "Fit the cathedral’s native Piazza Pio II façade and downhill apse. Keep the plaza and adjacent structures independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:694f96cf7c715ae7a74760929b8f0132ead4c4e2b127308a0aa346b4dc810ebb"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_travertine",
+        "roughness": 0.93
+      },
+      "footing": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.87
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Dark leaded glazing",
+        "roughness": 0.75
+      }
+    },
+    "errorMeters": 0.95,
+    "module": "content/worldgen/source/places/sr/sr8/pienza_cathedral/models/cathedral.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.93
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.87
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark leaded glazing",
+            "roughness": 0.75
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.93
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.87
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark leaded glazing",
+            "roughness": 0.75
+          }
+        },
+        "errorMeters": 0.105
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_travertine",
+            "roughness": 0.93
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.87
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark leaded glazing",
+            "roughness": 0.75
+          }
+        },
+        "errorMeters": 0.029
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.2,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.7829095407736295,
+        14.9,
+        0.16447690100930515
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "renaissance-facade-and-octagonal-campanile",
+      "position": [
+        39.27706554491053,
+        25,
+        -45.90546941466564
+      ],
+      "lookAt": [
+        1.6982233678827467,
+        14.75,
+        -3.2196331146229973
+      ],
+      "fov": 48
+    },
+    {
+      "name": "three-travertine-bays-and-papal-medallion",
+      "position": [
+        9.48661617219695,
+        11.7,
+        -42.96750648573188
+      ],
+      "lookAt": [
+        4.841870351472063,
+        11.55,
+        -17.988826851674787
+      ],
+      "fov": 54
+    },
+    {
+      "name": "gothic-apse-on-the-val-d-orcia-slope",
+      "position": [
+        -37.31979169297646,
+        11,
+        46.3166616671889
+      ],
+      "lookAt": [
+        -2.162049435301812,
+        6.42,
+        14.668863017947613
+      ],
+      "fov": 49
+    },
+    {
+      "name": "octagonal-spire-and-open-bell-chamber",
+      "position": [
+        34.293414809290255,
+        30.4,
+        -17.31940243535994
+      ],
+      "lookAt": [
+        11.916344492702539,
+        26.9,
+        -3.21880939653746
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The building perimeter and orientation follow its archived map footprint. The bell-tower placement within the attached margin, minor opening profiles and heights use photographic proportions.",
+    "The piazza, neighboring palace and retaining walls, terrace paths and interior crypt are separate features."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.9691162109375,
+      -9.699999809265137,
+      -21.003162384033203
+    ],
+    "max": [
+      17.04916763305664,
+      37.439998626708984,
+      24.56352996826172
+    ]
+  },
+  "size": [
+    35.01828384399414,
+    47.13999843597412,
+    45.56669235229492
+  ],
+  "mesh": {
+    "triangles": 11554,
+    "vertices": 25864,
+    "materials": 7,
+    "bytes": 1073972,
+    "sha256": "sha256:ab7a571c1af9d693762f42bfbc4127da1a6920aa59038880a1181fb4ee5ca76c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.engineers_house_admirals_inn_antigua",
+  "kind": "static-structure",
+  "title": "Engineer’s House, Admiral’s Inn",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.engineers_house_admirals_inn_antigua",
+        "output": "assets/places/de/deh/engineers_house_admirals_inn_antigua/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a02d8c34d4386193bf4142cbb64d0cd5deb8777483db47d1ad45573bdffe01e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "engineers_house_admirals_inn_antigua",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "engineers-house-admirals-inn-antigua-coastal-model",
+        "path": "models/engineers-house-admirals-inn-antigua-coastal-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -56,7 +56,7 @@ for (const [index, entry] of manifest.entries.entries()) {
   identityIds.add(identity);
 
   const members = membersById.get(entry.id);
-  const ownAsset = members ? undefined : `molen.worldgen.structure.${entry.id}`;
+  const ownAsset = members ? undefined : (entry.modelRef ?? `molen.worldgen.structure.${entry.id}`);
   for (const candidate of [{ ...entry, assetId: ownAsset }, ...(members ?? [])]) {
     let match = findOverlap(candidate);
     if (candidate.id === entry.id && members?.some((member) => member.assetId === match?.assetId)) {

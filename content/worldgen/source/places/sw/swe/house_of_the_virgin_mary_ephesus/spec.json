@@ -1,0 +1,360 @@
+{
+  "id": "house_of_the_virgin_mary_ephesus",
+  "planId": "house_of_the_virgin_mary_ephesus",
+  "title": "House of the Virgin Mary, Ephesus",
+  "assetId": "molen.worldgen.structure.house_of_the_virgin_mary_ephesus",
+  "category": "religious",
+  "mapFeatureId": "way/1412797204",
+  "wikidataId": "Q135779",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 27.3339722,
+    "latitude": 37.9115278
+  },
+  "visualBrief": "The small restored stone chapel at Meryem Ana Evi, with its recessed entrance beneath layered brick arches, blind arcade, uneven rubble and low lead-covered vault.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/swe/house_of_the_virgin_mary_ephesus/models/virgin-mary-house-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:House_of_the_Virgin_Mary.jpg",
+    "https://whc.unesco.org/en/list/1018/",
+    "https://www.openstreetmap.org/way/1412797204"
+  ],
+  "geographicProposal": {
+    "id": "house-of-the-virgin-mary-ephesus",
+    "title": "House of the Virgin Mary, Ephesus",
+    "asset": "molen.worldgen.structure.house_of_the_virgin_mary_ephesus",
+    "anchor": [
+      27.3339722,
+      37.9115278
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 420.930936,
+    "bounds": [
+      27.333918827880233,
+      37.91146893410494,
+      27.33410827212767,
+      37.91160496580948
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q135779",
+      "names": [
+        "House of the Virgin Mary, Ephesus",
+        "Meryem Ana Evi",
+        "Meryemana",
+        "House of the Virgin Mary",
+        "House of Mary"
+      ],
+      "maxDistance": 31
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          4.057593,
+          0.178111
+        ],
+        [
+          -2.652366,
+          0.222639
+        ],
+        [
+          -2.687496,
+          -6.512193
+        ],
+        [
+          5.612125,
+          -6.556721
+        ],
+        [
+          9.880501,
+          -6.590117
+        ],
+        [
+          9.950763,
+          4.51957
+        ],
+        [
+          4.083941,
+          4.552966
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/1412797204",
+    "note": "The native chapel perimeter and entrance axis fix the restoration on the hillside. Coarse Terrarium grades set the visitor threshold and bury the uphill side of the foundation.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:325a8913605b3bb16e0573e2a3ff80e573cab4c3cd8bb15f98b8d218dbad00a8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      },
+      "voussoir": {
+        "slot": "trim",
+        "graph": "brick",
+        "roughness": 0.96
+      },
+      "coping": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.97
+      },
+      "vault": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.91
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.94
+      },
+      "shadow": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.49,
+    "module": "content/worldgen/source/places/sw/swe/house_of_the_virgin_mary_ephesus/models/virgin-mary-house-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "voussoir": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "vault": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.145
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "voussoir": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "vault": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.055
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "voussoir": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.96
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "vault": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        2,
+        2.8,
+        -1.5
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "western-entrance-and-roofs",
+      "position": [
+        -17,
+        10,
+        14
+      ],
+      "lookAt": [
+        2,
+        2.8,
+        -1.5
+      ],
+      "fov": 58
+    },
+    {
+      "name": "brick-arches-and-rubble-masonry",
+      "position": [
+        -12.3,
+        2.8,
+        -3.88
+      ],
+      "lookAt": [
+        -1.5,
+        2.2,
+        -3.19
+      ],
+      "fov": 56
+    },
+    {
+      "name": "barrel-vault-and-apsidal-wing",
+      "position": [
+        18,
+        12,
+        13
+      ],
+      "lookAt": [
+        2,
+        3.3,
+        -1.1
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "Exterior interpretation of the present chapel. Visitor landscaping and furnishings are outside the structure model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.536296844482422,
+      -1.4558910131454468,
+      -6.59011697769165
+    ],
+    "max": [
+      9.950762748718262,
+      4.892820835113525,
+      4.552966117858887
+    ]
+  },
+  "size": [
+    13.487059593200684,
+    6.348711848258972,
+    11.143083095550537
+  ],
+  "mesh": {
+    "triangles": 591,
+    "vertices": 1143,
+    "materials": 5,
+    "bytes": 51608,
+    "sha256": "sha256:f301794cd8e47ad3e472ee7d20673c94e38faf4645fcaf80a8b71420e7ebad4b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

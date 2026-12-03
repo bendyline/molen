@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ahu_tahira_vinapu",
+  "kind": "static-structure",
+  "title": "Ahu Tahira at Vinapū",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ahu_tahira_vinapu",
+        "output": "assets/places/3e/3e4/ahu_tahira_vinapu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5f8a1c52912cccc78cbf7f52c144e3f2d6469fbf58fbe58ef2c877ae2092b3fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ahu_tahira_vinapu",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

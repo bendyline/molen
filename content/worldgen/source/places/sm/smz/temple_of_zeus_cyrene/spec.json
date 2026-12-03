@@ -1,0 +1,342 @@
+{
+  "id": "temple_of_zeus_cyrene",
+  "planId": "temple_of_zeus_cyrene",
+  "title": "Temple of Zeus, Cyrene",
+  "assetId": "molen.worldgen.structure.temple_of_zeus_cyrene",
+  "category": "ruins",
+  "collectionId": "archaeological_site_of_cyrene",
+  "mapFeatureId": "way/348368751",
+  "wikidataId": "Q44112",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.862444,
+    "latitude": 32.82234
+  },
+  "visualBrief": "The temple has broad limestone steps, tall restored Doric columns and surviving stretches of entablature above open ruins.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sm/smz/temple_of_zeus_cyrene/models/temple-of-zeus-cyrene-ruins.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://libyanheritagehouse.org/architecture/amazigh-architecture-greek-libya",
+    "https://whc.unesco.org/en/list/190/",
+    "https://africanworldheritagesites.org/cultural-places/frontiers-of-the-roman-empire/cyrene.html",
+    "https://www.openstreetmap.org/way/348368751"
+  ],
+  "geographicProposal": {
+    "id": "temple-of-zeus-cyrene",
+    "title": "Temple of Zeus, Cyrene",
+    "asset": "molen.worldgen.structure.temple_of_zeus_cyrene",
+    "anchor": [
+      21.862444,
+      32.82234
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 620.134707,
+    "bounds": [
+      21.862035820585188,
+      32.822153934897976,
+      21.862851479420677,
+      32.82252616541632
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q44112",
+      "names": [
+        "Temple of Zeus, Cyrene",
+        "Temple of Zeus, Cyrene"
+      ],
+      "maxDistance": 78
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -33.574351,
+          -18.723956
+        ],
+        [
+          36.118855,
+          -12.979861
+        ],
+        [
+          33.508867,
+          18.712789
+        ],
+        [
+          -36.184338,
+          12.95758
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -33.574351,
+            -18.723956
+          ],
+          [
+            36.118855,
+            -12.979861
+          ],
+          [
+            33.508867,
+            18.712789
+          ],
+          [
+            -36.184338,
+            12.95758
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/348368751",
+    "note": "Native geometry fixes the footprint. Exterior photographs, aerial views and the available terrain establish the surviving masonry and cavea placement.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f0cc70ba9fab7a12f427fecc9b6086989f6ad9c242687d10895ca60522eda4d6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "course": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.98
+      },
+      "soil": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.99
+      },
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/sm/smz/temple_of_zeus_cyrene/models/temple-of-zeus-cyrene-ruins.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "course": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "course": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "course": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 620.2548740000001,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.03274174999999779,
+        5.720167,
+        -0.00836199999999998
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "preserved-layout-and-silhouette",
+      "position": [
+        60.287258249999994,
+        60.440166999999995,
+        68.631638
+      ],
+      "lookAt": [
+        -0.03274174999999779,
+        2.220167,
+        -0.00836199999999998
+      ],
+      "fov": 61
+    },
+    {
+      "name": "ancient-masonry-and-open-routes",
+      "position": [
+        -33.31274175,
+        7.3201670000000005,
+        39.511638000000005
+      ],
+      "lookAt": [
+        -0.03274174999999779,
+        2.560167,
+        -0.00836199999999998
+      ],
+      "fov": 61
+    },
+    {
+      "name": "opposite-side-and-column-lines",
+      "position": [
+        -65.55274175,
+        44.840167,
+        -61.368362
+      ],
+      "lookAt": [
+        -0.03274174999999779,
+        1.950167,
+        -0.00836199999999998
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Weathered edges, lower foundation heights and detailed stone sculpture are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -36.1843376159668,
+      -2.042198896408081,
+      -18.723955154418945
+    ],
+    "max": [
+      36.11885452270508,
+      12.16016674041748,
+      18.71278953552246
+    ]
+  },
+  "size": [
+    72.30319213867188,
+    14.202365636825562,
+    37.436744689941406
+  ],
+  "mesh": {
+    "triangles": 13580,
+    "vertices": 26494,
+    "materials": 4,
+    "bytes": 1119696,
+    "sha256": "sha256:1873c9b6c862f6ce49c921b9f2836bffc6769b9ef74162dc90dc8bb6c023c43a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

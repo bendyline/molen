@@ -1,0 +1,250 @@
+{
+  "id": "hegra_al_banat_necropolis",
+  "planId": "hegra_al_banat_necropolis",
+  "title": "Al-Banat Necropolis",
+  "assetId": "molen.worldgen.structure.hegra_al_banat_necropolis",
+  "category": "ruins",
+  "collectionId": "hegra_archaeological_site_al_hijr_mada_in_salih",
+  "mapFeatureId": "relation/18382743",
+  "wikidataId": "Q27356",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.959723,
+    "latitude": 26.787737
+  },
+  "visualBrief": "Tomb mouths, framed pilasters and staggered crown profiles follow the mapped rows of the Qasr al-Bint massif.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/su/suf/hegra_al_banat_necropolis/models/hegra-al-banat-necropolis-sandstone-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://images.cnrs.fr/photo/20190004_0016",
+    "https://whc.unesco.org/en/list/1293/",
+    "https://whc.unesco.org/document/168945",
+    "https://www.openstreetmap.org/relation/18382743"
+  ],
+  "geographicProposal": {
+    "id": "hegra-al-banat-necropolis",
+    "title": "Al-Banat Necropolis",
+    "asset": "molen.worldgen.structure.hegra_al_banat_necropolis",
+    "anchor": [
+      37.959723,
+      26.787737
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 799.134131,
+    "bounds": [
+      37.959434552286844,
+      26.787139935167154,
+      37.96051879606687,
+      26.789434622141783
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q27356",
+      "names": [
+        "Al-Banat Necropolis",
+        "Al-Banat Necropolis"
+      ],
+      "maxDistance": 188.25
+    },
+    "source": "https://www.openstreetmap.org/relation/18382743",
+    "note": "Mapped entrances determine each rock-cut front. Adjacent mapped rows and local slope samples establish each frontage direction.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f5f928283787773e449aeb462a95263b264f4488e6944f1d62b8708dcc62f120"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98
+      },
+      "carvings": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.92
+      },
+      "earth": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/su/suf/hegra_al_banat_necropolis/models/hegra-al-banat-necropolis-sandstone-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "carvings": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "carvings": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "carvings": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "earth": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 799.304131,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -6.797109,
+        2.6507889720360662,
+        -23.232399
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rock-outcrop-and-tomb-rows",
+      "position": [
+        -168.15348970336134,
+        133.2,
+        49.68794522398318
+      ],
+      "lookAt": [
+        0,
+        12.17,
+        0
+      ],
+      "fov": 61
+    },
+    {
+      "name": "recessed-entrance-and-carvings",
+      "position": [
+        -31.23341341036474,
+        5.250788972036066,
+        -21.265923278311952
+      ],
+      "lookAt": [
+        -6.797109,
+        2.6507889720360662,
+        -23.232399
+      ],
+      "fov": 61
+    },
+    {
+      "name": "cliff-strata-and-side-profile",
+      "position": [
+        -34.067306070032636,
+        14.650788972036066,
+        -46.819182412784016
+      ],
+      "lookAt": [
+        -6.797109,
+        2.6507889720360662,
+        -23.232399
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Sandstone contour, unsurveyed façade proportions and chamber depths are approximate. Interior burial furniture and relief inscriptions are outside the visible scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -26.793811798095703,
+      -14.687666893005371,
+      -186.6916961669922
+    ],
+    "max": [
+      77.08059692382812,
+      21.201475143432617,
+      63.97940444946289
+    ]
+  },
+  "size": [
+    103.87440872192383,
+    35.88914203643799,
+    250.67110061645508
+  ],
+  "mesh": {
+    "triangles": 5032,
+    "vertices": 10192,
+    "materials": 2,
+    "bytes": 429316,
+    "sha256": "sha256:9331b52443662ce1bd543c6bfaa6d7e4be58b91b3437736c7e57e474b1556605"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

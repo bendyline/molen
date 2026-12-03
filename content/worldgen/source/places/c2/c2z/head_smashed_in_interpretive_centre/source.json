@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.head_smashed_in_interpretive_centre",
+  "kind": "static-structure",
+  "title": "Head-Smashed-In Buffalo Jump Interpretive Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.head_smashed_in_interpretive_centre",
+        "output": "assets/places/c2/c2z/head_smashed_in_interpretive_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee000ecefd6404f789d003943d20163cfbf5660dda13fd34c99967b987031a1e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "head_smashed_in_interpretive_centre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "prairie-centre",
+        "path": "models/prairie-centre.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "centre-controls.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

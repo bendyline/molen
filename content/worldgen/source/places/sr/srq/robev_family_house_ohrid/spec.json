@@ -1,0 +1,426 @@
+{
+  "id": "robev_family_house_ohrid",
+  "planId": "robev_family_house_ohrid",
+  "title": "Robev Family House, Ohrid",
+  "assetId": "molen.worldgen.structure.robev_family_house_ohrid",
+  "category": "house",
+  "mapFeatureId": "way/953825723",
+  "wikidataId": "Q3406442",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.796097969254603,
+    "latitude": 41.112360987309245
+  },
+  "visualBrief": "The Robev Family House in Ohrid has a tall limestone entrance story, projecting white bays with dark multi-pane timber windows and a pair of stepped attic rooms.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srq/robev_family_house_ohrid/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/99/",
+    "https://muzejohrid.mk/house-of-robev-family/",
+    "https://commons.wikimedia.org/wiki/Category:Robevi_house",
+    "https://www.openstreetmap.org/way/953825723"
+  ],
+  "geographicProposal": {
+    "id": "robev-family-house-ohrid",
+    "title": "Robev Family House, Ohrid",
+    "asset": "molen.worldgen.structure.robev_family_house_ohrid",
+    "anchor": [
+      20.796097969254603,
+      41.112360987309245
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 711.2,
+    "bounds": [
+      20.795952153714186,
+      41.11227353436038,
+      20.796247546285812,
+      41.112458565562505
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q3406442",
+      "names": [
+        "Robev Family House, Ohrid",
+        "Robev Family House",
+        "Robevi family house",
+        "Robevci House Museum",
+        "Куќа на Робевци"
+      ],
+      "maxDistance": 13
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          10.008329710859698,
+          7.735291881957504
+        ],
+        [
+          10.545100933893396,
+          -4.0423102439468765
+        ],
+        [
+          1.7638592075094963,
+          -5.233428795904971
+        ],
+        [
+          1.9316002145771654,
+          -7.025672597260347
+        ],
+        [
+          -8.8541465479489,
+          -8.862444195453278
+        ],
+        [
+          -10.229622806916879,
+          4.718533681015867
+        ],
+        [
+          -6.564481799821493,
+          5.542297913018984
+        ],
+        [
+          -3.494821368069604,
+          6.176819010835406
+        ],
+        [
+          -0.22387172771732605,
+          6.755680362604884
+        ],
+        [
+          4.053523955636904,
+          7.2900139183277775
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Only the named Robev Family House building polygon is replaced. The attached workshop and neighboring Lapidarium preserve independent footprints."
+    },
+    "source": "https://www.openstreetmap.org/way/953825723",
+    "note": "Place the stone entry at sampled street grade and retain both adjacent museums and the cobbled street.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2cf8d631614f9f8c87a7de5ca445f14d8c023c5704f5a7a1ab6f1ae1c206c16d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.97
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.97
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.64
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.93
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.264,
+    "module": "content/worldgen/source/places/sr/srq/robev_family_house_ohrid/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.081
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.039
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.93
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.012
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 711.2,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.16579473081644225,
+        5.997,
+        1.2217185057260544
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "projecting-timber-bays-and-limestone-entry",
+      "position": [
+        8.540197709722463,
+        3.994,
+        28.062920893571484
+      ],
+      "lookAt": [
+        -0.014368569561899691,
+        5.649,
+        3.170633618728084
+      ],
+      "fov": 50
+    },
+    {
+      "name": "arched-entrance-and-robust-timber-windows",
+      "position": [
+        3.9741174826366557,
+        2.327,
+        18.472089628252714
+      ],
+      "lookAt": [
+        2.1358061602782685,
+        3.959,
+        5.543988550287365
+      ],
+      "fov": 49
+    },
+    {
+      "name": "brackets-under-two-projecting-bays",
+      "position": [
+        -6.661831142273435,
+        4.783,
+        18.27264578083414
+      ],
+      "lookAt": [
+        -1.3624341315869901,
+        8.113,
+        5.074232379098024
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-massing-and-attached-workshop-edge",
+      "position": [
+        17.91817064198056,
+        9.176,
+        -21.340344440633235
+      ],
+      "lookAt": [
+        0.5297333182047849,
+        5.563,
+        -1.1901162176794953
+      ],
+      "fov": 51
+    },
+    {
+      "name": "paired-attic-roof-bays",
+      "position": [
+        -13.061703144842882,
+        22.554,
+        17.355319039303236
+      ],
+      "lookAt": [
+        -0.35016448164313074,
+        6.508,
+        0.21528083006992882
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "Individual panes, carved timber brackets and stonework are photo-scale interpretations. The interior, attached independent paper workshop and neighboring Lapidarium remain outside the modeled envelope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.29975414276123,
+      -2.1740000247955322,
+      -8.844462394714355
+    ],
+    "max": [
+      10.523640632629395,
+      12.338000297546387,
+      7.322223663330078
+    ]
+  },
+  "size": [
+    20.823394775390625,
+    14.512000322341919,
+    16.166686058044434
+  ],
+  "mesh": {
+    "triangles": 5615,
+    "vertices": 11325,
+    "materials": 7,
+    "bytes": 479300,
+    "sha256": "sha256:a552d2ada8bdb6f73467db6802389c4a28804355c47f0fea46e4bcada02ea7dc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.butrint_ancient_theatre",
+  "kind": "static-structure",
+  "title": "Butrint Ancient Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.butrint_ancient_theatre",
+        "output": "assets/places/sr/srn/butrint_ancient_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70e6ad08c4c0665789397f13773fa94924f1432716312ba437cf999fb0c11176"
+      }
+    ],
+    "generators": [
+      {
+        "id": "butrint_ancient_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      },
+      {
+        "id": "cavea",
+        "path": "models/cavea.mjs"
+      },
+      {
+        "id": "stage",
+        "path": "models/stage.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

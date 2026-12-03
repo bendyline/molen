@@ -1,0 +1,63 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chan_chan_nik_an_ceremonial_court",
+  "kind": "static-structure",
+  "title": "Nik An ceremonial court, Chan Chan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chan_chan_nik_an_ceremonial_court",
+        "output": "assets/places/6n/6nx/chan_chan_nik_an_ceremonial_court/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f6509c33095069a15a524429c750563c2e0979109d37e94a3bd4f59d21e37f47"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chan_chan_nik_an_ceremonial_court",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      },
+      {
+        "id": "adobe-relief",
+        "path": "models/adobe-relief.mjs"
+      },
+      {
+        "id": "court-shelter",
+        "path": "models/court-shelter.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

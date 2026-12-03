@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pantalica_cavetta_necropolis",
+  "kind": "static-structure",
+  "title": "Cavetta Necropolis, Pantalica",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pantalica_cavetta_necropolis",
+        "output": "assets/places/sq/sqd/pantalica_cavetta_necropolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c30fef8822b5376fe3a9627e8ae357209d87ffe94f04e71442857c050c68d41"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pantalica_cavetta_necropolis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "pantalica-cavetta-necropolis-model",
+        "path": "models/pantalica-cavetta-necropolis-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

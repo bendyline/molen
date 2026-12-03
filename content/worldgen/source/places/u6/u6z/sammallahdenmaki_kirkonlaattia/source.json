@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
+  "kind": "static-structure",
+  "title": "Church Floor (Kirkonlaattia), Sammallahdenmäki",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
+        "output": "assets/places/u6/u6z/sammallahdenmaki_kirkonlaattia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e4f33973c82db0e7dadeed3adfa3499c172d25dae098e8604499dd694e80ecc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sammallahdenmaki_kirkonlaattia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cairn",
+        "path": "models/cairn.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "site-preview.png",
+      "source-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "format": "molen/world-heritage-terrain-review@1",
+  "targetId": "giants_causeway_coastal_landforms",
+  "unescoId": "369",
+  "componentId": "369bis",
+  "status": "reviewed",
+  "coverage": "partial",
+  "reviewedOn": "2026-12-01",
+  "scope": "Geographic-scale review of the published coastal and marine parcel. The installed Grand Causeway and Organ represent two distinct outcrops. The surrounding cliffs, sea and existing paths come from the pinned terrain and map archives. See the remaining work for features unresolved at stock detail.",
+  "references": [
+    "https://whc.unesco.org/en/list/369/maps/",
+    "https://www.daera-ni.gov.uk/articles/giants-causeway-world-heritage-site",
+    "https://www.nationaltrust.org.uk/visit/northern-ireland/giants-causeway/giants-causeway-yellow-trail",
+    "https://www.nationaltrust.org.uk/visit/northern-ireland/giants-causeway/giants-causeway-red-trail",
+    "https://whc.unesco.org/document/153286#page=1"
+  ],
+  "sources": {
+    "propertyBoundary": "UNESCO Sites Navigator layer 1, property_id = 369, geographic WGS 84 polygon",
+    "officialBoundaryHash": "sha256:f0f93d5f18d4eeb51658ec5b610acdac4c1e75b7937193174049302bca48df5c",
+    "officialAreaHectares": 239.405,
+    "projectedAreaSquareMetres": 2388174.064444626,
+    "localParcelExtentMetres": [
+      3242.5844408610124,
+      2484.128389823651
+    ],
+    "vectorArchive": "https://build.protomaps.com/20261128.pmtiles",
+    "nativeElevationTileCount": 30,
+    "terrain": "Mapzen Terrarium z15, 2.72 m native pixel spacing at the review origin. Broad capture uses an 8 m view grid.",
+    "stockProfilesAtViewCentres": {
+      "southwestern-cliffs": {
+        "xy": [
+          -360,
+          370
+        ],
+        "localStockMin": 1,
+        "localStockMean": 6.602270965840698,
+        "localStockMax": 14.887318537503246
+      },
+      "grand-causeway": {
+        "xy": [
+          0,
+          -40
+        ],
+        "localStockMin": -37.42545206823561,
+        "localStockMean": 10.696851498184133,
+        "localStockMax": 28
+      },
+      "east-port-noffer": {
+        "xy": [
+          498.7283294387811,
+          -64.11837748436962
+        ],
+        "localStockMin": 8.274530229752468,
+        "localStockMean": 47.8865289802038,
+        "localStockMax": 91.30069834183205
+      },
+      "amphitheatre": {
+        "xy": [
+          650,
+          -580
+        ],
+        "localStockMin": 3.00126531603627,
+        "localStockMean": 30.066205819564118,
+        "localStockMax": 84.46111961340836
+      },
+      "eastern-cliffs-and-hamilton-seat": {
+        "xy": [
+          1600,
+          -1000
+        ],
+        "localStockMin": 1,
+        "localStockMean": 5.709022360084109,
+        "localStockMax": 33.34623805769297
+      }
+    },
+    "oceanProbes": {
+      "method": "Exact point-in-polygon after clipping each buffered vector tile at its owning tile boundary, unioning ocean fragments and intersecting the inscribed polygon. Shoreline distances measured to the union before clipping to the property.",
+      "continuousAreaHectares": 163.264,
+      "sampleSpacingMetres": 10,
+      "statsByDistanceToMappedShore": {
+        "0-20m": {
+          "probes": 1577,
+          "above2m": 1139,
+          "above10m": 438,
+          "max": {
+            "site": [
+              1722.7881060879608,
+              -909.0316423675433
+            ],
+            "wgs84": [
+              -6.484528305306171,
+              55.24901273536311
+            ],
+            "height": 87.443,
+            "distance": 1.885
+          },
+          "median": 4.702,
+          "nearZero": 28
+        },
+        "20-80m": {
+          "probes": 3544,
+          "above2m": 3113,
+          "above10m": 2018,
+          "max": {
+            "site": [
+              2032.7881060879608,
+              -1199.0316423675433
+            ],
+            "wgs84": [
+              -6.479643827859785,
+              55.25161722935483
+            ],
+            "height": 38.026,
+            "distance": 21.473
+          },
+          "median": 12,
+          "nearZero": 15
+        },
+        "80m+": {
+          "probes": 11211,
+          "above2m": 10472,
+          "above10m": 8970,
+          "max": {
+            "site": [
+              1892.7881060879608,
+              -1469.0316423675433
+            ],
+            "wgs84": [
+              -6.4818497209000885,
+              55.25404194965874
+            ],
+            "height": 30,
+            "distance": 213.863
+          },
+          "median": 13,
+          "nearZero": 0
+        }
+      },
+      "receiptHash": "sha256:8b320f0935131636c2932bbd9ba5b5c2810d4f0d36b82a1be109a67b2b44ee87"
+    }
+  },
+  "authoredFeatures": [
+    {
+      "targetId": "giants_causeway_grand_causeway",
+      "placementId": "giants-causeway-grand-causeway",
+      "anchor": [
+        -6.5116732074,
+        55.2408476037
+      ],
+      "sourceHash": "sha256:03cabd7a13d688adfbb0bd28cf934612a1e9def12d7ffd8fb7d9bb118a226f99",
+      "renderedTierHash": "sha256:bc7a7a894d0013295dc4ad7ea1d67818050237e9bacf40436d8f10433271da36",
+      "review": "content/worldgen/source/places/gc/gcg/giants_causeway_grand_causeway/placement-report.json"
+    },
+    {
+      "targetId": "giants_causeway_the_organ",
+      "placementId": "giants-causeway-the-organ",
+      "anchor": [
+        -6.503815054893494,
+        55.24142358471297
+      ],
+      "sourceHash": "sha256:9915ffc248903b23d7dd2916856519bd7e7ceab0c09efdbef3285255cd29d014",
+      "renderedTierHash": "sha256:ed044aff2ef82a1878dafa154fd0b4892187c9e745329d4efee56531a3c32a61",
+      "review": "content/worldgen/source/places/gc/gcg/giants_causeway_the_organ/placement-report.json"
+    },
+    {
+      "targetId": "giants_causeway_the_boot",
+      "placementId": "giants-causeway-the-boot",
+      "anchor": [
+        -6.508278250694275,
+        55.23990507965726
+      ],
+      "sourceHash": "sha256:e7a3ad8943140c8e7d606a97e82f7614a84480ed4a0f60a380128f156afc8c68",
+      "review": "content/worldgen/source/places/gc/gcg/giants_causeway_the_boot/placement-report.json",
+      "evidenceScope": "Independent Port Noffer replay. The broad overview views record the Grand Causeway and Organ at their captured revisions."
+    }
+  ],
+  "diagnostics": {
+    "straightBrownWaterLines": {
+      "cause": "The first large fixture treated clipped boundaries of multiple source ocean polygons as real interior banks. The stock semantic water renderer then emitted extra brown shoreline walls at these internal clip edges. The unchanged road mesh was present for both measures.",
+      "method": "At an identical camera and identical stock heights, toggle only the generated semantic:water-banks object on the aggregated water geometry. Primary whole-coast views instead instantiate individual archived water tiles at their original bounds with sea level zero.",
+      "withBanks": "sha256:9a1776914a09bc8aeb4801c2c5a2ff4b77128921f7710dba1246c5f97294ed99",
+      "withoutBanks": "sha256:ed8812ba87b02ca5d7244e9f1d5c40063eaa3f4c96a13ae6cb508d181878c5c3",
+      "changedScreenPixelsOver12": 17844,
+      "generatedMergedBankVertices": 32442,
+      "separateStockTerrainIssue": "This comparison records the earlier renderer. The later ocean stage replay isolates the separate water-height cause of the pale gaps between native ocean tiles."
+    },
+    "fixedMappedOceanStage": {
+      "observation": "Mapped ocean previously used the sampled lower quartile where a tile’s seabed estimate rose above the sea band. Positive elevations well offshore show the effect is broader than shoreline interpolation.",
+      "correction": "Use the configured sea datum for ocean and sea polygons and their ambient-object height queries. Explicit water levels keep priority, and inland water still estimates from the interior.",
+      "archivedOceanTiles": 22,
+      "affectedOldTiles": 12,
+      "oldRenderStagesMetresMSL": [
+        2.15,
+        2.65,
+        2.808,
+        3.639,
+        3.689,
+        4.496,
+        4.65,
+        5.388,
+        8.064,
+        8.65,
+        9.631,
+        12.65,
+        13.65,
+        14.65,
+        15.639,
+        30.65,
+        34.735
+      ],
+      "newRenderStagesMetresMSL": [
+        2.15
+      ],
+      "beforeReceiptHash": "sha256:c7044c833f8c88c0c6712cf154a4a90a183ee130c0df7ffd92b3363368967ccf",
+      "afterReceiptHash": "sha256:08dbd5993a73d72217f5b890c73ef6cfbe1ad68c238e1bcd5b6c3dc085bfa46e",
+      "retainedArchiveVectorsAndElevations": true,
+      "replayedViews": [
+        {
+          "view": "central-cliffs-and-amphitheatre",
+          "position": [
+            260,
+            281,
+            -1070
+          ],
+          "lookAt": [
+            676,
+            47,
+            -396
+          ],
+          "fov": 62,
+          "sha256": "sha256:7ffce73d4ad804b8f67ed7fa80cad5c4ec38cc58303359f59c29e3c646236e09"
+        },
+        {
+          "view": "northeast-headlands-to-hamilton-seat",
+          "position": [
+            884,
+            269,
+            -1640
+          ],
+          "lookAt": [
+            1705,
+            34,
+            -930
+          ],
+          "fov": 68,
+          "sha256": "sha256:e73af9a6f9eab9963f47be0c59bd2a744433111a92891402a4d042f4b58b6e63"
+        }
+      ],
+      "replayObservation": "The wide pale seam offshore disappears in the northeastern replay. Stock terrain still smooths the cliff and some shoreline banks appear too tall."
+    }
+  },
+  "pending": [
+    "Register or reconstruct Chimney Tops and the cliff notches at the Amphitheatre where current photos show relief unresolved at stock detail.",
+    "Recover the shapes and ledges of the eastern coastal shelves, including the lower basalt shelf at Benbane Head where the color has been reviewed.",
+    "Check coastal ground contacts and the rendered bank heights with ordinary photos and the native land and ocean polygons."
+  ],
+  "limits": "This checks the visible coastal landforms and marine scene surface. Nearshore tide varies, and the work does not depict bathymetry, individual marine archaeology, or ecological survey detail.",
+  "views": [
+    {
+      "view": "official-parcel-and-marine-extent",
+      "position": [
+        -715,
+        1580,
+        -1950
+      ],
+      "lookAt": [
+        580,
+        15,
+        -340
+      ],
+      "fov": 58,
+      "sha256": "sha256:d4269779f0e9448dd517db4bbd08918f53108293170d886f7ca27b03d0e6ac3b"
+    },
+    {
+      "view": "southwest-coast-and-grand-causeway",
+      "position": [
+        -925,
+        250,
+        -810
+      ],
+      "lookAt": [
+        -195,
+        25,
+        295
+      ],
+      "fov": 55,
+      "sha256": "sha256:4a9ecc22a9f5e2ac7478b76bd092c2f8f00f7b829fbfaae3da7b158431a381fd"
+    },
+    {
+      "view": "port-noffer-registered-organ-and-grand-causeway",
+      "position": [
+        -640,
+        257,
+        -370
+      ],
+      "lookAt": [
+        211,
+        35,
+        -44
+      ],
+      "fov": 61,
+      "sha256": "sha256:f33bfb4bb13b36993061c55f14c005d903b26778aba7e542d6c110903e1277b7"
+    },
+    {
+      "view": "stock-port-noffer-and-unmodeled-slope",
+      "position": [
+        -640,
+        257,
+        -370
+      ],
+      "lookAt": [
+        211,
+        35,
+        -44
+      ],
+      "fov": 61,
+      "sha256": "sha256:6062f051ae91faeef3e1ba9b06a04b2b745bd3bb7e348eca59958126b3a14958"
+    },
+    {
+      "view": "central-cliffs-and-amphitheatre",
+      "position": [
+        260,
+        281,
+        -1070
+      ],
+      "lookAt": [
+        676,
+        47,
+        -396
+      ],
+      "fov": 62,
+      "sha256": "sha256:e1b2f293a2ca6ea6989264eb3089fdc09b0f9eadd9f7243e19cc3e46660caa14"
+    },
+    {
+      "view": "northeast-headlands-to-hamilton-seat",
+      "position": [
+        884,
+        269,
+        -1640
+      ],
+      "lookAt": [
+        1705,
+        34,
+        -930
+      ],
+      "fov": 68,
+      "sha256": "sha256:72d459826a41537aa0a1eda0af710e8d8a9b1483a0e10914ef294f4e2a207b23"
+    },
+    {
+      "view": "fixture-merged-water-with-banks",
+      "position": [
+        884,
+        269,
+        -1640
+      ],
+      "lookAt": [
+        1705,
+        34,
+        -930
+      ],
+      "fov": 68,
+      "sha256": "sha256:9a1776914a09bc8aeb4801c2c5a2ff4b77128921f7710dba1246c5f97294ed99"
+    },
+    {
+      "view": "fixture-merged-water-without-banks",
+      "position": [
+        884,
+        269,
+        -1640
+      ],
+      "lookAt": [
+        1705,
+        34,
+        -930
+      ],
+      "fov": 68,
+      "sha256": "sha256:ed8812ba87b02ca5d7244e9f1d5c40063eaa3f4c96a13ae6cb508d181878c5c3"
+    }
+  ],
+  "nativeContext": {
+    "terrainVertices": 199809,
+    "nativeOceanPolygons": 31,
+    "nativeWaterTileCount": 22,
+    "roadFeatures": 88,
+    "retainedNativePathIds": [
+      35184400756420,
+      35184400756430,
+      35184400756432,
+      35184400756436,
+      35184427120310,
+      35184433599890,
+      35184433600080,
+      35184433600087,
+      35184441403285,
+      35184441410430,
+      35184485852510,
+      35184485852512,
+      35184486297150,
+      35184570372341,
+      35184614111309,
+      35184614111310,
+      35184614111770,
+      35184614111773,
+      35184647325090,
+      35184670847470,
+      35184670847480,
+      35184670848680,
+      35184670848685,
+      35184670848686,
+      35184670857020,
+      35184670859010,
+      35184733122122,
+      35184733122123,
+      35184733123060,
+      35184755354062,
+      35184811076910,
+      35184811076914,
+      35184811076915,
+      35185060004350,
+      35185060004354,
+      35185060005440,
+      35185073513340,
+      35185073513343,
+      35185080909520,
+      35185080909534,
+      35185132541000,
+      35185218150357,
+      35185373993664,
+      35185494355998,
+      35185494356000,
+      35185494356009,
+      35185494356012,
+      35185494356013,
+      35185567266903,
+      35185614022924,
+      35185804186078,
+      35185804186081,
+      35185804362210,
+      35185804362220,
+      35185804362225,
+      35185804362230,
+      35185806931571
+    ],
+    "namedPois": 27
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tlacotalpan_candelaria_sanctuary",
+  "kind": "static-structure",
+  "title": "Sanctuary of Our Lady of Candelaria, Tlacotalpan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tlacotalpan_candelaria_sanctuary",
+        "output": "assets/places/9g/9g7/tlacotalpan_candelaria_sanctuary/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3e72fe6424ab56e34d1ece434ebd0fa2905278c32e16ff4f10dda594392c673b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tlacotalpan_candelaria_sanctuary",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mission",
+        "path": "models/mission.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

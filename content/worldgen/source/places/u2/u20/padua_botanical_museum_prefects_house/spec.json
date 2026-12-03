@@ -1,0 +1,473 @@
+{
+  "id": "padua_botanical_museum_prefects_house",
+  "planId": "padua_botanical_museum_prefects_house",
+  "title": "Botanical Museum and Prefect’s House, Padua",
+  "assetId": "molen.worldgen.structure.padua_botanical_museum_prefects_house",
+  "category": "museum",
+  "mapFeatureId": "way/131987755",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.880561241176,
+    "latitude": 45.399575923529
+  },
+  "visualBrief": "Restored ochre Prefect’s residence and the attached historic Botanical Museum and library, with the low connecting wings, two canted pavilion fronts and multi-tone terracotta roofing.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u20/padua_botanical_museum_prefects_house/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/824/",
+    "https://ortobotanico1545.it/en/valorizzazione/setup-botanical-museum/",
+    "https://mostre.cab.unipd.it/museobotanico/it/24/storia-della-palazzina-ex-prefetto",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://www.openstreetmap.org/way/131987755",
+    "https://build.protomaps.com/20261130.pmtiles"
+  ],
+  "geographicProposal": {
+    "id": "padua-botanical-museum-prefects-house",
+    "title": "Botanical Museum and Prefect’s House, Padua",
+    "asset": "molen.worldgen.structure.padua_botanical_museum_prefects_house",
+    "anchor": [
+      11.880561241176,
+      45.399575923529
+    ],
+    "heading": 0.185260175739,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 14.89434,
+    "bounds": [
+      11.879948612739947,
+      45.39942693500904,
+      11.881108687256944,
+      45.39977006459244
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Botanical Museum and Prefect’s House, Padua",
+        "Museo botanico",
+        "Casa del Prefetto",
+        "Biblioteca storica di medicina e botanica"
+      ],
+      "maxDistance": 32
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -22.767273,
+          5.084681
+        ],
+        [
+          -43.347475,
+          6.773623
+        ],
+        [
+          -44.55971,
+          -11.79754
+        ],
+        [
+          43.106386,
+          -11.792327
+        ],
+        [
+          42.334322,
+          -4.25817
+        ],
+        [
+          40.506288,
+          4.357908
+        ],
+        [
+          28.425722,
+          1.667296
+        ],
+        [
+          24.549416,
+          4.140368
+        ],
+        [
+          19.062913,
+          2.685543
+        ],
+        [
+          16.667076,
+          -1.602891
+        ],
+        [
+          5.359477,
+          -1.58902
+        ],
+        [
+          1.663589,
+          2.197676
+        ],
+        [
+          -4.428135,
+          1.695937
+        ],
+        [
+          -7.686847,
+          -2.540908
+        ],
+        [
+          -22.613397,
+          -2.565355
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the mapped compound building sharing the museum and library POIs. Keep the attached greenhouse footprint and canal, garden grounds and access paths."
+    },
+    "source": "https://www.openstreetmap.org/way/131987755",
+    "note": "Orient the canal elevation to the existing bank with the pavilion front toward the historic garden. Keep the exact west entrance and east greenhouse seam.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:75295a014e81df244bc249461b306b64bffe17352a9939e7e3e44b099c69e917"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.91
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "brick": {
+        "slot": "foundation",
+        "graph": "brick",
+        "roughness": 0.93
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.94
+      },
+      "darkRoof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.76,
+        "metallic": 0.16
+      },
+      "gutter": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.14
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "historic-blue-gray-window-glass",
+        "roughness": 0.31,
+        "metallic": 0.09
+      }
+    },
+    "errorMeters": 0.78,
+    "module": "content/worldgen/source/places/u2/u20/padua_botanical_museum_prefects_house/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "darkRoof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.76,
+            "metallic": 0.16
+          },
+          "gutter": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.14
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "historic-blue-gray-window-glass",
+            "roughness": 0.31,
+            "metallic": 0.09
+          }
+        },
+        "errorMeters": 0.29
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "darkRoof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.76,
+            "metallic": 0.16
+          },
+          "gutter": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.14
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "historic-blue-gray-window-glass",
+            "roughness": 0.31,
+            "metallic": 0.09
+          }
+        },
+        "errorMeters": 0.085
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "brick": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "darkRoof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.76,
+            "metallic": 0.16
+          },
+          "gutter": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.14
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "historic-blue-gray-window-glass",
+            "roughness": 0.31,
+            "metallic": 0.09
+          }
+        },
+        "errorMeters": 0.028
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden-front-and-tiled-pavilions",
+      "position": [
+        22,
+        20,
+        52
+      ],
+      "lookAt": [
+        2,
+        4.6,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "prefects-house-entrance-and-shutters",
+      "position": [
+        -34,
+        5,
+        29
+      ],
+      "lookAt": [
+        -29,
+        4.7,
+        5
+      ],
+      "fov": 54
+    },
+    {
+      "name": "garden-pavilion-arch-and-stairs",
+      "position": [
+        19,
+        4,
+        25
+      ],
+      "lookAt": [
+        18,
+        4.2,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "canal-elevation-and-hipped-roof",
+      "position": [
+        23,
+        34,
+        -38
+      ],
+      "lookAt": [
+        0,
+        4,
+        -1
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Exterior heights, rear windows and individual stone ornaments are interpreted from daylight photographs and the standard terrain. Interiors are outside this exterior scope.",
+    "The circular garden terraces, neighboring palms and independently mapped historic greenhouse retain separate placements."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -44.58473205566406,
+      -0.9900000095367432,
+      -12.03536319732666
+    ],
+    "max": [
+      43.29050827026367,
+      11.079999923706055,
+      7.371143341064453
+    ]
+  },
+  "size": [
+    87.87524032592773,
+    12.069999933242798,
+    19.406506538391113
+  ],
+  "mesh": {
+    "triangles": 11906,
+    "vertices": 23718,
+    "materials": 8,
+    "bytes": 1001408,
+    "sha256": "sha256:a208763680ee58db20e148bc8f49805b69179c8dd7dc0db00df2134811d6834c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

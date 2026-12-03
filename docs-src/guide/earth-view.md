@@ -660,6 +660,39 @@ header through CORS when hosting across origins). A server returning `200 OK` fo
 uses the compatible whole-file fallback, which downloads the entire archive before models can
 load. Packs below the small-pack threshold are intentionally fetched in one request.
 
+The Earth pack's optional `landcover-patches` document applies reviewed ground cover within
+bounded WGS84 outlines and colors. With worldgen enabled over geospatial vector land cover,
+`mountEarthView` applies the patches to decoded tiles before host map overrides. Patches preserve
+mapped water and physical cover by default. Within a generic park boundary, exposed rock can
+override inferred park vegetation. A patch can also list the source classes its surface may
+cover in `overlapClasses`, as the short grass on Monks Mound does. Elevation and navigation use the
+host's data. The World Explorer uses the same adapter. The Gros Morne Tablelands use the native
+plateau geometry with an ochre peridotite surface.
+
+Use `nativePalettes` to adjust the appearance of an existing mapped land-cover feature.
+Each entry matches an exact `featureId` and `class` inside WGS84 `bounds` in west, south,
+east, north order. The `color` is sRGB hex. Optional `detail` gives brush and bare-ground
+weights in the range [0, 1]. The original feature polygons, cover class and vegetation
+remain in use. Samples outside the bounds follow the existing regional palette.
+
+A patch with `vegetation: { kind: "wood" }` also supplies woodland to the worldgen plant renderer.
+For an orchard, set `kind` to `"orchard"`, choose a `crop` from the ecology catalog, and give
+`rowAngle` in degrees from east towards south in the range [0, 180). The renderer preserves the
+field's identity across tile boundaries and uses the existing crop spacing and plant variants.
+List a generalized source class such as `garden` in `overlapClasses` to replace its cover only
+within the planted outline. Keep the source footprint, photo date and planting approximations
+in the site's review.
+
+When a landmark models a plant inside a building, an authored vegetation patch can list its
+exact source tree IDs in `suppressTreeIds`. The landcover layer skips these outdoor stand-ins
+inside the patch outline. The feature layer retains the mapped tree records. The greenhouse
+for Goethe’s Palm in Padua uses this to show the palm through the glass.
+
+Use `vegetation: { kind: "authored" }` where a placed model supplies the crop or planting.
+The patch paints the soil on the existing terrain and suppresses inferred planting for the
+listed `overlapClasses` inside its outline. Stekník's hop trellises use separate soil covers
+for the bare and planted fields within their mapped boundaries.
+
 The world-explorer sample builds the worldgen collection as a small style core plus regional
 model archives. All material graphs, style documents, asset sidecars and catalogs remain in
 `molen.worldgen.default`. Its `model-archives` document routes the existing model paths to
@@ -857,7 +890,7 @@ in the terrain tile containing its anchor. `draft` records remain queryable but 
 Long structures may supply `bounds: [west, south, east, north]`. Their extent is indexed across
 geohash cells and geometry is clipped to each resident tile, so a bridge end stays visible when
 its center is outside the view. Extended structures use either `datum: 'sea-level'` with an
-absolute `elevation`, or a `terrainReference` with the host sampler described below. Every
+absolute `elevation`, or a `terrainReference` sampled from the terrain source. Every
 tile must resolve the same model origin, avoiding inconsistent ground samples between tiles.
 
 These placements come with the content packs. A host that wants to take a landmark away, or put
@@ -908,10 +941,11 @@ only if it shares a covered endpoint with a mapped bridge and continues outward 
 axis. The remaining grade fragment receives a 20 m terrain blend. Nearby roads, transverse paths
 and tunnels remain intact. This requires the source tile to retain the shared bridge/approach
 endpoint; disconnected or generalized map geometry is left in place.
-When the authored deck covers parts of known grade roads, `replaceRoads.approachFeatureIds`
-selects them even in tiles that lack the shared bridge endpoint. Supply the exact deck outline
-and the deck profile to locate the cut and set the retained road height.
-For this opted-in mode, a retained mapped bridge tail up to 32 m can carry its deck height
+When an authored surface covers part of a known road, footway or staircase,
+`replaceRoads.approachFeatureIds` selects the exact mapped feature even in tiles without a bridge.
+Supply an exact outline for the cut. Add a surface profile when the retained ends should
+rise or fall to a deck. Without the profile the retained segments keep their native grades.
+With a deck profile, a retained mapped bridge tail up to 32 m can carry its deck height
 to the connected street, including through one covered gateway up to 8 m long. The gateway
 itself stays unchanged. Raised ground approaches receive retaining side and end faces down
 to the original terrain; their paving supplies the top. These supports follow the model's
@@ -1001,12 +1035,34 @@ in its `site-grades` data. Supply two or more `[station, elevation]` pairs in in
 local Z order. The terrain grade interpolates between the elevations and keeps the endpoint
 levels outside the station range. The existing `bounds`, `blend` and `repairBelow` fields
 control where the profile applies.
+
+An Earth pack can also supply `grades` in its `road-alignments` data for a mapped bridge,
+tunnel or ground route. Each grade identifies the archive tile, feature ID and route kind.
+Supply every vertex of the mapped line as a station with a WGS84 `coordinate`, absolute
+`elevation` in metres and `flatness` from 0 (terrain crossfall) to 1 (level across the route).
+The viewer applies the grade when the entire line matches at the source archive's finest level.
+At finer viewer levels the existing overzoom pipeline carries the profile forward.
+For a ground route with absolute stations and `flatness: 1`, `cutGround: true` lowers the
+graded terrain bench where it would otherwise bury the route. The surrounding slope blends
+through the normal road earthworks, and stretches below the grade retain their existing fill.
+The same document can supply `tunnelPortals` for modeled entrances. Each record matches a
+completed bore's two WGS84 endpoints, `from` and `to`. Set `mouth`, `inside` (a point along the
+authored tangent), floor `elevation`, longitudinal `grade` as a rise/run ratio, and the section's
+`width`, `springHeight` and `archRise` in metres. Set `liningLength` and `transitionLength` to
+bound the change to the entrance. An optional `liningPlacement` names the landmark that supplies
+the walls and roof when loaded. Its `liningFloorWidth` reserves the center of the floor for the
+model. The inferred bore supplies the section when the model is unavailable.
+An optional `farElevation` preserves a known floor height at the opposite portal.
 For measured terrain that varies along both axes, use `elevationGrid` in place of the profile.
 Each row contains absolute elevations from minimum to maximum local X. The rows run from
 minimum to maximum local Z across `bounds`. Adjacent samples are bilinearly interpolated and
 the same `blend` tapers the perimeter into host terrain.
 For a historical site grade, set `validFrom` and `validUntil` as calendar dates. The grade
 applies when `viewingDate` falls on or after the first date and before the second date.
+Set `beforeRoads: true` when the site grade corrects the provider's ground elevation. Roads
+and bridge approaches in that area sample the corrected ground. A tunnel with an affected
+portal uses consistent ground samples at both ends across tile boundaries. The default applies
+the site grade after road grading, which preserves finished surfaces such as plazas and entrances.
 
 For a measured model origin, use `datum: 'sea-level'` and set `elevation` to its absolute height
 in the same vertical reference as the host terrain. This bypasses terrain sampling and gives every
@@ -1023,14 +1079,15 @@ This field is incompatible with `datum: 'sea-level'`.
 Hosts can supply `sampleStructureTerrain(coordinate, { entry, signal })` to `mountEarthView`,
 `createEarthWorldgen`, or `createWorldgenSemanticRenderers`. It may return a height or a promise
 and must use the same world height reference as the rendered terrain. Resolve the coordinate
-from its own terrain tile or a surveyed source; honor `signal` when fetching. Returning
+from its own terrain tile or a surveyed source. Honor `signal` when fetching. Returning
 `undefined` means coverage is unavailable: the model remains unloaded and procedural map
-features remain visible. Absolute placements bypass this callback. Without a host callback,
-the renderer samples only a reference inside the current tile, never its clamped edge.
-An extended terrain structure (`bounds` plus `terrainReference`) requires this host callback;
-without it, all its model pieces remain deferred and their procedural fallback stays visible.
-The callback must resolve the same reference height for every clipped tile. A bank reference
-therefore also works when the landmark anchor lies over unknown river elevation cells.
+features remain visible. Absolute placements bypass this callback. By default, the terrain
+pyramid samples an extended structure's reference from the finest available source tile,
+before terrain grading. This gives all clipped pieces the same height even when that tile is
+outside the view. A renderer used with a custom tile context needs either this source sample
+or the host callback to place an extended terrain structure. A single-tile structure samples
+the current tile when it contains the reference. A bank reference can place a landmark whose
+anchor lies over unknown river elevation cells.
 For loaded terrain, the pyramid stream's `sampleHeight` searches covering resident tiles
 and returns `undefined` when none covers the point. A host that requires guaranteed cross-tile
 references should retrieve those source tiles independently of the current visible tile set.

@@ -70,6 +70,8 @@ export const MATERIAL_REPEAT_METERS = {
   // Glazing normally uses cell UVs: these are native authoring defaults for metric consumers.
   window_punched: [1, 1],
   window_grid: [1, 1],
+  window_grid_gold: [1, 1],
+  window_grid_emerald: [1, 1],
   window_sliding: [1, 1],
   storefront: [1, 1],
 };

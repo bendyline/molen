@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holasovice_farmstead_31",
+  "kind": "static-structure",
+  "title": "Farmhouse No. 31, Holašovice",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holasovice_farmstead_31",
+        "output": "assets/places/u2/u2d/holasovice_farmstead_31/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1902d280d2f9acef5759d40b8e021aae67c100df5d3f82cffd505e009ea91b5e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holasovice_farmstead_31",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

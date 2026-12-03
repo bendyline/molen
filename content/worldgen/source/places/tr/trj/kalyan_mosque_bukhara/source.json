@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kalyan_mosque_bukhara",
+  "kind": "static-structure",
+  "title": "Kalyan Mosque at Bukhara",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kalyan_mosque_bukhara",
+        "output": "assets/places/tr/trj/kalyan_mosque_bukhara/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:34d664ff400a6e8119f7cd4814993f62ee81fc636060ffe599ffbfede823b287"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kalyan_mosque_bukhara",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

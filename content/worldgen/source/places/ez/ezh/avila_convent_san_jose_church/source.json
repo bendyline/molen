@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.avila_convent_san_jose_church",
+  "kind": "static-structure",
+  "title": "Church of San José, Ávila",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.avila_convent_san_jose_church",
+        "output": "assets/places/ez/ezh/avila_convent_san_jose_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2ceefe3875278b29ebfe319fa5b343288ba7e6a68fdfd7361306437e916d9199"
+      }
+    ],
+    "generators": [
+      {
+        "id": "avila_convent_san_jose_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-jose-church",
+        "path": "models/san-jose-church.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

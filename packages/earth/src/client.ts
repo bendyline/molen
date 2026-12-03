@@ -141,6 +141,10 @@ export type { EarthFleet, EarthFleetContent, EarthFleetOptions } from './client/
 export { createEarthFleet } from './client/fleet';
 export { composeEarthGroundGrading } from './client/ground-grading';
 export {
+  type EarthLandcoverPatches,
+  withEarthLandcoverPatches,
+} from './client/landcover-patches';
+export {
   type EarthLocality,
   type EarthLocateOptions,
   type EarthLocation,
@@ -238,13 +242,21 @@ export {
   isRunningTrack,
 } from './client/rail';
 export { createRegionalGroundColor } from './client/regional-ground';
-export { createEarthRoadAlignments, type EarthRoadAlignments } from './client/road-alignments';
+export {
+  createEarthRoadAlignments,
+  type EarthRoadAlignmentDocument,
+  type EarthRoadAlignments,
+} from './client/road-alignments';
 export {
   createEarthRoadSigns,
   type EarthRoadSignContent,
   type EarthRoadSigns,
 } from './client/road-signs';
-export { createEarthSiteGrading, type EarthSiteGrades } from './client/site-grades';
+export {
+  createEarthSiteGrading,
+  createEarthSiteGradingStages,
+  type EarthSiteGrades,
+} from './client/site-grades';
 export { createSnowPace } from './client/snow';
 export {
   type EarthTrain,

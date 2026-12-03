@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
+  "kind": "static-structure",
+  "title": "Unfinished Church of Jesús de Tavarangüé",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jesus_de_tavarangue_unfinished_church",
+        "output": "assets/places/6g/6g0/jesus_de_tavarangue_unfinished_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17bf41fe3dff1171a57b165bf38e2ebe5fc1a61af5dad92412b0f9efafc32f8f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jesus_de_tavarangue_unfinished_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

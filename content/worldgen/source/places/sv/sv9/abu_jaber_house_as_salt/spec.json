@@ -1,0 +1,439 @@
+{
+  "id": "abu_jaber_house_as_salt",
+  "planId": "abu_jaber_house_as_salt",
+  "title": "Abu Jaber House, As-Salt",
+  "assetId": "molen.worldgen.structure.abu_jaber_house_as_salt",
+  "category": "late-ottoman-merchant-house",
+  "mapFeatureId": "way/696170481",
+  "wikidataId": "Q107689821",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.72617169487113,
+    "latitude": 32.03864492047811
+  },
+  "visualBrief": "At the market in As-Salt, Abu Jaber House rises in golden limestone from a row of shadowed arches. Tall casements, coloured fanlights, iron balconies and red clay hipped roofs distinguish the restored house.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sv/sv9/abu_jaber_house_as_salt/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/689/",
+    "https://publication.doa.gov.jo/uploads/publications/15/SHAJ%20XII-251-262.pdf",
+    "https://commons.wikimedia.org/wiki/File:As_Salt_Historic_House_Museum_Jaber.JPG",
+    "https://aej.spbgasu.ru/index.php/AE/article/download/673/234",
+    "https://commons.wikimedia.org/wiki/File:Historic_old_al-Salt_museum,_Abu_Jaber_house.jpg",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/way/696170481"
+  ],
+  "geographicProposal": {
+    "id": "abu-jaber-house-as-salt",
+    "title": "Abu Jaber House, As-Salt",
+    "asset": "molen.worldgen.structure.abu_jaber_house_as_salt",
+    "anchor": [
+      35.72617169487113,
+      32.03864492047811
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 829.4624689979438,
+    "bounds": [
+      35.72591260558288,
+      32.03852273442092,
+      35.72643169694201,
+      32.038784766583596
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q107689821",
+      "names": [
+        "Abu Jaber House, As-Salt",
+        "Abu Jaber Museum",
+        "Beit Abu Jaber",
+        "Historic Old Salt Museum",
+        "بيت أبو جابر"
+      ],
+      "maxDistance": 22
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -20.55427121836692,
+          -11.530088926199824
+        ],
+        [
+          22.473619559314102,
+          -7.22729984857142
+        ],
+        [
+          20.448777640704066,
+          11.502487901598215
+        ],
+        [
+          -22.32600789796561,
+          7.19969882350415
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Retire only the archive generic museum building. Retain its separately published museum POI, tourist information, nearby buildings and all approaches."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -20.200683720805504,
+          -13.567682271190735
+        ],
+        [
+          22.53495836917619,
+          -9.18287952112494
+        ],
+        [
+          22.275197591733978,
+          -6.651170742749629
+        ],
+        [
+          -20.460444498247718,
+          -11.035973492815424
+        ]
+      ],
+      "minHeight": -1.31,
+      "preservePaving": true,
+      "basis": "Correct the terrace grade immediately against the arched northern shopfronts. Keep the mapped market route, paving outside the front wall and the rising ground beyond the narrow apron."
+    },
+    "source": "https://www.openstreetmap.org/way/696170481",
+    "note": "Restored Abu Jaber House in As-Salt. The bounded frontage grade correction preserves the surrounding streets and hillside.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:34e15c7174b3c4234c7468f11cd421da13032238c4827216417c421909a4fa20"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.96
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.92
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.94
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.86
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82,
+        "metallic": 0.22
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "colored-window-glass",
+        "roughness": 0.32
+      }
+    },
+    "errorMeters": 1.11,
+    "module": "content/worldgen/source/places/sv/sv9/abu_jaber_house_as_salt/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "colored-window-glass",
+            "roughness": 0.32
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "colored-window-glass",
+            "roughness": 0.32
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.92
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "colored-window-glass",
+            "roughness": 0.32
+          }
+        },
+        "errorMeters": 0.055
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 829.5324689979439,
+    "scale": 1.1,
+    "focus": {
+      "center": [
+        0,
+        6.9,
+        0
+      ]
+    },
+    "cameraYaw": 3.2615926535897932,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "golden-limestone-merchant-house-from-the-market",
+      "position": [
+        -7.925640952849228,
+        6.8,
+        -52.08093908030575
+      ],
+      "lookAt": [
+        0.8598023219822248,
+        7.15,
+        -5.440656207399432
+      ],
+      "fov": 51
+    },
+    {
+      "name": "arched-shop-fronts-and-street-grade",
+      "position": [
+        3.653700900228762,
+        2.12,
+        -27.77211676721217
+      ],
+      "lookAt": [
+        0.9288106383984805,
+        3.36,
+        -9.05247539615534
+      ],
+      "fov": 60
+    },
+    {
+      "name": "tripartite-balcony-and-coloured-transoms",
+      "position": [
+        -6.52380059027629,
+        10.4,
+        -24.59430881033884
+      ],
+      "lookAt": [
+        0.7097006497135938,
+        10.7,
+        -8.974431736204588
+      ],
+      "fov": 55
+    },
+    {
+      "name": "east-side-stair-and-hillside-return",
+      "position": [
+        33.27558191696743,
+        8.2,
+        2.9216002613618826
+      ],
+      "lookAt": [
+        20.543299686671137,
+        8.7,
+        5.525652720142445
+      ],
+      "fov": 53
+    },
+    {
+      "name": "three-hipped-roofs-and-rear-terrace",
+      "position": [
+        4.608454459601073,
+        84.3,
+        -1.7085512850900866
+      ],
+      "lookAt": [
+        1.768189974947201,
+        4.52,
+        -0.7735659070151787
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The restored merchant house exterior, roof forms, frontage railings and bounded east stair are modeled. Interior exhibits, shop signs, temporary awnings and independent neighboring buildings are outside this asset.",
+    "Storey heights, hidden rear court partitions, exact rail pattern and stylized colored transoms are approximate. The native footprint and street orientation are fixed.",
+    "Public terrain slopes through the shop fronts. A narrow frontage correction keeps doors above grade while preserving mapped roads, walkable paving and the surrounding hillside."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -22.32927894592285,
+      -2.430000066757202,
+      -13.568702697753906
+    ],
+    "max": [
+      22.544906616210938,
+      16.889999389648438,
+      11.387207984924316
+    ]
+  },
+  "size": [
+    44.87418556213379,
+    19.31999945640564,
+    24.955910682678223
+  ],
+  "mesh": {
+    "triangles": 10844,
+    "vertices": 22612,
+    "materials": 7,
+    "bytes": 948404,
+    "sha256": "sha256:e815a6c6d2994406277acc7b190e23c10233f682bf06a29eeb5b62cd1eaa8f86"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

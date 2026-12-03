@@ -61,8 +61,8 @@ const roadReplacement = z
     'transverse bridge replacement requires an exact outline',
   )
   .refine(
-    (road) => !road.approachFeatureIds || (!!road.outline && !!road.deckProfile),
-    'explicit road approach IDs require an outline and deck profile',
+    (road) => !road.approachFeatureIds || !!road.outline,
+    'explicit road approach IDs require an outline',
   );
 const mapIdentityFields = {
   wikidata: z

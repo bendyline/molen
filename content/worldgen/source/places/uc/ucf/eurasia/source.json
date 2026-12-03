@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eurasia",
+  "kind": "static-structure",
+  "title": "Eurasia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eurasia",
+        "output": "assets/places/uc/ucf/eurasia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:92c3c731d936349ec23f003ef4f20adc8d9671264886dec3ef24ad081fb2fe3a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eurasia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "eurasia-moscow-steel-and-glass-tower-model",
+        "path": "models/eurasia-moscow-steel-and-glass-tower-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

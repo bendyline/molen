@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hwanjumun_court_enclosure_dodongseowon",
+  "kind": "static-structure",
+  "title": "Hwanjumun Court Enclosure, Dodongseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hwanjumun_court_enclosure_dodongseowon",
+        "output": "assets/places/wy/wy7/hwanjumun_court_enclosure_dodongseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96aa4434a7466b062b80bbdd4f72e6ccee83e6676d11ffb85b309d265bf7c1bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hwanjumun_court_enclosure_dodongseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

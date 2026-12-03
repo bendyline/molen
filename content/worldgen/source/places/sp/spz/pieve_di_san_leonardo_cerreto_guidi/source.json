@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pieve_di_san_leonardo_cerreto_guidi",
+  "kind": "static-structure",
+  "title": "Pieve di San Leonardo in Cerreto Guidi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pieve_di_san_leonardo_cerreto_guidi",
+        "output": "assets/places/sp/spz/pieve_di_san_leonardo_cerreto_guidi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a8b84ae563f30c33973fe2e7b1eac46711fad6d2ca308163793fcfd3dd60fd1a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pieve_di_san_leonardo_cerreto_guidi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-leonardo-exterior",
+        "path": "models/san-leonardo-exterior.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "plateau-study.json",
+      "review-scope.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

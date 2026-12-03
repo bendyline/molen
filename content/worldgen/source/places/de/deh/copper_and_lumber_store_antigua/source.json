@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.copper_and_lumber_store_antigua",
+  "kind": "static-structure",
+  "title": "Copper and Lumber Store",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.copper_and_lumber_store_antigua",
+        "output": "assets/places/de/deh/copper_and_lumber_store_antigua/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:20940e61f612f3a0759542bbe72c540865688d75312f691cf187e14ebf09d82b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "copper_and_lumber_store_antigua",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "copper-and-lumber-store-antigua-coastal-model",
+        "path": "models/copper-and-lumber-store-antigua-coastal-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

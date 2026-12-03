@@ -1,0 +1,251 @@
+{
+  "id": "epidaurus_maleatas_roman_baths",
+  "planId": "epidaurus_maleatas_roman_baths",
+  "title": "Roman Baths of Apollo Maleatas",
+  "assetId": "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
+  "category": "ruins",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.085591382113822,
+    "latitude": 37.5988235
+  },
+  "visualBrief": "The exposed downslope Roman baths at Apollo Maleatas with diagonal low compartments, rounded west returns, a narrow interrupted east edge and open native ground.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_maleatas_roman_baths/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://www.openstreetmap.org/node/8530314851",
+    "https://www.argolisculture.gr/en/list-of-monuments/sanctuary-of-apollo-maleatas-epidavros/",
+    "https://gis.ktimanet.gr/wms/wmsopen/index.html",
+    "https://commons.wikimedia.org/wiki/File:Plan_of_Sanctuary_of_Apollo_Maleatas.jpg",
+    "https://gis.ktimanet.gr/wms/wmsopen/wmsserver.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=KTBASEMAP&STYLES=&SRS=EPSG:4326&BBOX=23.08472,37.59848,23.08705,37.60004&WIDTH=1230&HEIGHT=1040&FORMAT=image/jpeg"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-maleatas-roman-baths",
+    "title": "Roman Baths of Apollo Maleatas",
+    "asset": "molen.worldgen.structure.epidaurus_maleatas_roman_baths",
+    "anchor": [
+      23.085591382113822,
+      37.5988235
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 423.70224376595854,
+    "bounds": [
+      23.08543231579213,
+      37.59875003420873,
+      23.085775074451774,
+      37.59890146580592
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Roman Baths of Apollo Maleatas",
+        "Roman bath of the Apollo Maleatas sanctuary"
+      ],
+      "maxDistance": 8
+    },
+    "source": "https://gis.ktimanet.gr/wms/wmsopen/wmsserver.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=KTBASEMAP&STYLES=&SRS=EPSG:4326&BBOX=23.08472,37.59848,23.08705,37.60004&WIDTH=1230&HEIGHT=1040&FORMAT=image/jpeg",
+    "note": "The site node names the wider sanctuary. The detached downslope bath ruins are aligned to the registered public orthophoto and labelled plan. The stock slope, separate shelters, access tracks and adjacent ruins retain their existing geometry.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e426de3f0feba9f1af71e41c421950e76ae645f513156ef5e09b4ec068ed662c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "crown": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.62,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_maleatas_roman_baths/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "crown": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.26
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "crown": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.095
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "crown": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.032
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 423.70224376595854,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.16,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "low-rooms-on-the-hillside",
+      "position": [
+        -18,
+        15,
+        -16
+      ],
+      "lookAt": [
+        0,
+        0.1,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rounded-west-room-returns",
+      "position": [
+        -13,
+        6,
+        10
+      ],
+      "lookAt": [
+        -6,
+        0.45,
+        1
+      ],
+      "fov": 57
+    },
+    {
+      "name": "diagonal-chambers-and-east-edge",
+      "position": [
+        16,
+        9,
+        9
+      ],
+      "lookAt": [
+        1,
+        0.38,
+        0.5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "bath-footprint-overhead",
+      "position": [
+        0,
+        26,
+        1.2
+      ],
+      "lookAt": [
+        0,
+        0.2,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "This is an approximate orthophoto trace of the extant walls identified by the labelled plan and the official daylight photograph. The archive identifies the wider sanctuary. Individual course heights, weathering and edge breaks are visual estimates.",
+    "The open rooms retain the stock Terrarium slope. The fabric under vegetation and the original roof, vaults, and heating system fall outside this exterior scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.473493576049805,
+      -1.1926777362823486,
+      -6.369709014892578
+    ],
+    "max": [
+      13.369059562683105,
+      1.7681314945220947,
+      5.610323429107666
+    ]
+  },
+  "size": [
+    24.84255313873291,
+    2.9608092308044434,
+    11.980032444000244
+  ],
+  "mesh": {
+    "triangles": 13200,
+    "vertices": 23568,
+    "materials": 2,
+    "bytes": 1008896,
+    "sha256": "sha256:6b10d83c9b1b1b33848ae604d63e46e32fda4e8ee275881f8a5830f03f797727"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

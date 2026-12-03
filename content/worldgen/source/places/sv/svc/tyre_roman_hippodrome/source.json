@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tyre_roman_hippodrome",
+  "kind": "static-structure",
+  "title": "Tyre Roman Hippodrome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "hippodrome-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tyre_roman_hippodrome",
+        "output": "assets/places/sv/svc/tyre_roman_hippodrome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:772b4f58d4bf62a2aa73618ba67e21caa38a9dac325aa8889e880744269475e6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tyre_roman_hippodrome",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

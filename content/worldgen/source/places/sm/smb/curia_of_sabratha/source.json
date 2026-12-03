@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.curia_of_sabratha",
+  "kind": "static-structure",
+  "title": "Curia of Sabratha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.curia_of_sabratha",
+        "output": "assets/places/sm/smb/curia_of_sabratha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9af185051f1ba037e4fc8900d1903b6e06046c545d6892d70c21d3e07e3b355e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "curia_of_sabratha",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "curia-of-sabratha-masonry",
+        "path": "models/curia-of-sabratha-masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

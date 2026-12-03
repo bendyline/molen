@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_augustine_s_abbey",
+  "kind": "static-structure",
+  "title": "St Augustine's Abbey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_augustine_s_abbey",
+        "output": "assets/places/u1/u10/st_augustine_s_abbey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b243d0cade70a5f626fbc346aea95dad33d522bbc5fc5664e4fbbc8ebc957be6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_augustine_s_abbey",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "augustine-model",
+        "path": "models/augustine-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zytglogge_clock_tower_bern",
+  "kind": "static-structure",
+  "title": "Zytglogge Clock Tower, Bern",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zytglogge_clock_tower_bern",
+        "output": "assets/places/u0/u0m/zytglogge_clock_tower_bern/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bdb580dcce14f931cc972609e5e82ccaf87529617133772cd74bebc463ab63e6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zytglogge_clock_tower_bern",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "zytglogge",
+        "path": "models/zytglogge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/zytglogge-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

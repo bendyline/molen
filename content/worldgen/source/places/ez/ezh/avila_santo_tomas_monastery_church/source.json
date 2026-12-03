@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.avila_santo_tomas_monastery_church",
+  "kind": "static-structure",
+  "title": "Church of Santo Tomás, Ávila",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.avila_santo_tomas_monastery_church",
+        "output": "assets/places/ez/ezh/avila_santo_tomas_monastery_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d39e87d04021076d21ae93d77cccb552281c92aa1c633b94a3ed319ef061c11c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "avila_santo_tomas_monastery_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "santo-tomas-church",
+        "path": "models/santo-tomas-church.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

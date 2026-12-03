@@ -1,0 +1,397 @@
+{
+  "id": "crypta_balbi",
+  "planId": "crypta_balbi",
+  "title": "Crypta Balbi",
+  "assetId": "molen.worldgen.structure.crypta_balbi",
+  "category": "museum",
+  "collectionId": "museo_nazionale_romano",
+  "mapFeatureId": "way/125241566",
+  "wikidataId": "Q3005742",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.478468,
+    "latitude": 41.894693
+  },
+  "visualBrief": "The museum street facade has two rows of shuttered windows, pale plaster and a higher rusticated corner adjoining the modern museum entrance.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr2/crypta_balbi/models/crypta-balbi-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.finestresullarte.info/en/museums/the-crypta-balbi-a-journey-into-the-everyday-life-of-ancient-rome",
+    "https://museonazionaleromano.beniculturali.it/sito/wp-content/uploads/2020/06/MNR-Indicazioni-per-la-visita-ENG.pdf",
+    "https://www.openstreetmap.org/way/125241600"
+  ],
+  "geographicProposal": {
+    "id": "crypta-balbi",
+    "title": "Crypta Balbi",
+    "asset": "molen.worldgen.structure.crypta_balbi",
+    "anchor": [
+      12.478468,
+      41.894693
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 29.446903,
+    "bounds": [
+      12.47836086385607,
+      41.894426736259966,
+      12.478564836151891,
+      41.894862865158665
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q3005742",
+      "names": [
+        "Crypta Balbi",
+        "Crypta Balbi"
+      ],
+      "maxDistance": 56.25
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.112664,
+          27.640576
+        ],
+        [
+          6.02416,
+          26.983793
+        ],
+        [
+          4.159736,
+          -4.831268
+        ],
+        [
+          3.770279,
+          -16.909451
+        ],
+        [
+          -1.806419,
+          -16.56436
+        ],
+        [
+          -6.877651,
+          -16.519832
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -5.112664,
+            27.640576
+          ],
+          [
+            6.02416,
+            26.983793
+          ],
+          [
+            4.159736,
+            -4.831268
+          ],
+          [
+            3.770279,
+            -16.909451
+          ],
+          [
+            -1.806419,
+            -16.56436
+          ],
+          [
+            -6.877651,
+            -16.519832
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/125241600",
+    "note": "Native map outlines locate the exterior building masses and courtyards. The PMTiles footprint mask retains adjacent buildings and public streets.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ffb77511b7e21c4c39bb08a35677709eeae5665ac57a95ef72aa3307832d5df0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.99
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.95
+      },
+      "lead": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.87
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#2f3332",
+        "roughness": 0.88
+      },
+      "shutter": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/sr/sr2/crypta_balbi/models/crypta-balbi-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.99
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#2f3332",
+            "roughness": 0.88
+          },
+          "shutter": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.99
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#2f3332",
+            "roughness": 0.88
+          },
+          "shutter": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.99
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.95
+          },
+          "lead": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#2f3332",
+            "roughness": 0.88
+          },
+          "shutter": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 29.567536,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.02624016666666673,
+        10.320632999999999,
+        -0.03342366666666585
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "courtyard-and-roofline",
+      "position": [
+        55.52624016666667,
+        48.870633,
+        47.216576333333336
+      ],
+      "lookAt": [
+        0.02624016666666673,
+        8.320632999999999,
+        -0.03342366666666585
+      ],
+      "fov": 60
+    },
+    {
+      "name": "street-facade-and-masonry",
+      "position": [
+        61.52624016666666,
+        13.920633,
+        40.466576333333336
+      ],
+      "lookAt": [
+        0.02624016666666673,
+        8.820632999999999,
+        -0.03342366666666585
+      ],
+      "fov": 60
+    },
+    {
+      "name": "opposite-side",
+      "position": [
+        -53.97375983333333,
+        39.120633,
+        -53.283423666666664
+      ],
+      "lookAt": [
+        0.02624016666666673,
+        7.640632999999999,
+        -0.03342366666666585
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "The museum street building is modeled. Underground archaeology and areas screened by existing buildings remain outside the visible exterior scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.084737777709961,
+      -1.491811990737915,
+      -17.09712028503418
+    ],
+    "max": [
+      6.210378646850586,
+      20.94063377380371,
+      27.82399559020996
+    ]
+  },
+  "size": [
+    13.295116424560547,
+    22.432445764541626,
+    44.92111587524414
+  ],
+  "mesh": {
+    "triangles": 3636,
+    "vertices": 7298,
+    "materials": 5,
+    "bytes": 309608,
+    "sha256": "sha256:e878ebe4c84a428a80a077735883a2b6c76ea0dad12a484d840220e118de5cd4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palacio_arzobispal_alcala",
+  "kind": "static-structure",
+  "title": "Palacio Arzobispal de Alcalá de Henares",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "shelter-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palacio_arzobispal_alcala",
+        "output": "assets/places/ez/ezj/palacio_arzobispal_alcala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:85def3554b540cfb742223fe10ca2494d8819484d1115e3050f2aed3c816999f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palacio_arzobispal_alcala",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

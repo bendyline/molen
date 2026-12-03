@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castle_of_pierrefonds",
+  "kind": "static-structure",
+  "title": "Castle of Pierrefonds",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castle_of_pierrefonds",
+        "output": "assets/places/u0/u0f/castle_of_pierrefonds/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0009abaaef8a92e3bef32e65e4b4eccba0627c7fd361aeb4e741055f576b8ab9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castle_of_pierrefonds",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "pierrefonds-castle-eight-slate-towers-and-court-model",
+        "path": "models/pierrefonds-castle-eight-slate-towers-and-court-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

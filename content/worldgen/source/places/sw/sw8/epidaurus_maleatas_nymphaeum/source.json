@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_maleatas_nymphaeum",
+  "kind": "static-structure",
+  "title": "Nymphaeum of Apollo Maleatas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "foundation-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_maleatas_nymphaeum",
+        "output": "assets/places/sw/sw8/epidaurus_maleatas_nymphaeum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:60d5a94b26dad3e785c2379d1553502b02585b59f93fc45c7ce7a8d007a15fd5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_maleatas_nymphaeum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

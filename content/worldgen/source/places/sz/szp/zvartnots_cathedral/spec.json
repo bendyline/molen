@@ -1,0 +1,364 @@
+{
+  "id": "zvartnots_cathedral",
+  "planId": "zvartnots_cathedral",
+  "title": "Zvartnots Cathedral",
+  "assetId": "molen.worldgen.structure.zvartnots_cathedral",
+  "category": "cathedral",
+  "mapFeatureId": "way/360172402",
+  "wikidataId": "Q17054090",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.3366,
+    "latitude": 40.1597
+  },
+  "visualBrief": "The roofless ruins of Zvartnots Cathedral, with stepped circular foundations, an open tetraconch, surviving tufa arches and carved capitals, and the excavated rooms nearby.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sz/szp/zvartnots_cathedral/models/zvartnots-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1011/",
+    "https://www.openstreetmap.org/way/360172402"
+  ],
+  "geographicProposal": {
+    "id": "zvartnots-cathedral",
+    "title": "Zvartnots Cathedral",
+    "asset": "molen.worldgen.structure.zvartnots_cathedral",
+    "anchor": [
+      44.3366,
+      40.1597
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 884.28577,
+    "bounds": [
+      44.33582289158048,
+      40.1595114352997,
+      44.3370264084189,
+      40.16062126553074
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q17054090",
+      "names": [
+        "Zvartnots Cathedral",
+        "Zvartnots Ruins",
+        "Զվարթնոց տաճար"
+      ],
+      "maxDistance": 98
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          12.021225,
+          -83.0114
+        ],
+        [
+          16.45368,
+          -78.43612
+        ],
+        [
+          19.371783,
+          -72.703109
+        ],
+        [
+          27.105182,
+          -71.73462
+        ],
+        [
+          25.412172,
+          -56.595041
+        ],
+        [
+          16.904582,
+          -57.173907
+        ],
+        [
+          15.407246,
+          -54.635804
+        ],
+        [
+          10.600457,
+          -50.461294
+        ],
+        [
+          4.704697,
+          -48.045645
+        ],
+        [
+          -1.863162,
+          -47.656024
+        ],
+        [
+          -8.184302,
+          -49.44828
+        ],
+        [
+          -13.569606,
+          -53.233168
+        ],
+        [
+          -17.398022,
+          -58.576543
+        ],
+        [
+          -19.261184,
+          -64.877278
+        ],
+        [
+          -18.937896,
+          -71.445187
+        ],
+        [
+          -17.057718,
+          -76.109519
+        ],
+        [
+          -12.131824,
+          -82.488193
+        ],
+        [
+          -6.406215,
+          -85.727626
+        ],
+        [
+          0.059553,
+          -86.896494
+        ],
+        [
+          6.363677,
+          -85.928003
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/360172402",
+    "note": "The mapped cathedral ring and projecting east room fix the placement. The aerial image also fixes the west and south room outlines. The visitor museum remains in the host map.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b97046b065fb719c187796f0100a82b75ac54aaa0e05fc45cb800f046449b183"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "tufa": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.98
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "slate": {
+        "slot": "foundation",
+        "graph": "stone_basalt",
+        "roughness": 0.95
+      },
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 2.32,
+    "module": "content/worldgen/source/places/sz/szp/zvartnots_cathedral/models/zvartnots-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "tufa": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "slate": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.95
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.58
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "tufa": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "slate": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.95
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "tufa": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "slate": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.95
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -6,
+        3,
+        -61
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stepped-ring-and-adjacent-foundations",
+      "position": [
+        72,
+        91,
+        -26
+      ],
+      "lookAt": [
+        -11,
+        1,
+        -57
+      ],
+      "fov": 56
+    },
+    {
+      "name": "tufa-arcade-and-carved-capitals",
+      "position": [
+        4,
+        4.81,
+        -39.1
+      ],
+      "lookAt": [
+        -4,
+        5.59,
+        -70
+      ],
+      "fov": 58
+    },
+    {
+      "name": "open-sanctuary-and-eastern-projection",
+      "position": [
+        27,
+        11.2,
+        -69
+      ],
+      "lookAt": [
+        1,
+        4.2,
+        -64
+      ],
+      "fov": 64
+    }
+  ],
+  "limitations": [
+    "Current ruins. The surviving arch profile, capitals, and heights of excavated walls are interpreted from photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -61.38722229003906,
+      -0.3800170123577118,
+      -88.25849914550781
+    ],
+    "max": [
+      27.159330368041992,
+      7.340000152587891,
+      -13.615767478942871
+    ]
+  },
+  "size": [
+    88.54655265808105,
+    7.720017164945602,
+    74.64273166656494
+  ],
+  "mesh": {
+    "triangles": 5212,
+    "vertices": 10386,
+    "materials": 4,
+    "bytes": 439368,
+    "sha256": "sha256:3dc983fa45b002bcfadd0ddfd4511b152822a5dd277001ed147783d4a9513585"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

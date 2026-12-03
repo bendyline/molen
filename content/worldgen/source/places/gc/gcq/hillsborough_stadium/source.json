@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hillsborough_stadium",
+  "kind": "static-structure",
+  "title": "Hillsborough Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hillsborough_stadium",
+        "output": "assets/places/gc/gcq/hillsborough_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d8db095cb4e956895d99a41e75e26efcba135961b7fa15ad19c20920b615ad6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hillsborough_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hillsborough-model",
+        "path": "models/hillsborough-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

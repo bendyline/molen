@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.samuil_fortress_citadel_gate_ohrid",
+  "kind": "static-structure",
+  "title": "Citadel Gate of Samuel’s Fortress, Ohrid",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.samuil_fortress_citadel_gate_ohrid",
+        "output": "assets/places/sr/srq/samuil_fortress_citadel_gate_ohrid/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f7bef8fd40f0c981d64c26f9e7c991807802a7d146439aab1a8dfd3702702893"
+      }
+    ],
+    "generators": [
+      {
+        "id": "samuil_fortress_citadel_gate_ohrid",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

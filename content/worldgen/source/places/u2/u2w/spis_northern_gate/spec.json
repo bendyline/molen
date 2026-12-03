@@ -1,0 +1,380 @@
+{
+  "id": "spis_northern_gate",
+  "planId": "spis_northern_gate",
+  "title": "Northern Gate, Spišská Kapitula",
+  "assetId": "molen.worldgen.structure.spis_northern_gate",
+  "category": "fortification",
+  "collectionId": "levoca_spis_castle_and_the_associated_cultural_monuments",
+  "mapFeatureId": "way/1561048390",
+  "wikidataId": "Q6535830",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.740542,
+    "latitude": 49.001528
+  },
+  "visualBrief": "The former northern passage is filled with stone, leaving the rounded arch readable in the surviving wall.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2w/spis_northern_gate/models/spis-northern-gate-fortified-town-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://medievalheritage.eu/en/main-page/heritage/slovakia/spisska-kapitula-cathedral/",
+    "https://whc.unesco.org/en/list/620/",
+    "https://www.pamiatky.sk/ochrana-a-obnova/zasady-ochrany-pamiatkovej-rezervacie/zasady-ochrany-pr-levoca",
+    "https://www.openstreetmap.org/way/1561048390"
+  ],
+  "geographicProposal": {
+    "id": "spis-northern-gate",
+    "title": "Northern Gate, Spišská Kapitula",
+    "asset": "molen.worldgen.structure.spis_northern_gate",
+    "anchor": [
+      20.740542,
+      49.001528
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 489.816593,
+    "bounds": [
+      20.740458113966774,
+      49.00146003439948,
+      20.740637386032688,
+      49.001583065769836
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q6535830",
+      "names": [
+        "Northern Gate, Spišská Kapitula",
+        "Northern Gate, Spišská Kapitula"
+      ],
+      "maxDistance": 44.25
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -0.934783,
+          5.565972
+        ],
+        [
+          4.966034,
+          2.883174
+        ],
+        [
+          1.774627,
+          -4.129955
+        ],
+        [
+          -1.825748,
+          -2.693932
+        ],
+        [
+          -4.12619,
+          -1.447154
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -0.934783,
+            5.565972
+          ],
+          [
+            4.966034,
+            2.883174
+          ],
+          [
+            1.774627,
+            -4.129955
+          ],
+          [
+            -1.825748,
+            -2.693932
+          ],
+          [
+            -4.12619,
+            -1.447154
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/1561048390",
+    "note": "The mapped historic building and its local terrain determine position and orientation. Unmapped curtain lengths follow the visible enclosure corners.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:4bb112fcf65d01ad032e7f3cd174f66698b08fd3406b23b8a740045f99a619ea"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.93
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.96
+      },
+      "wash": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "cladding": {
+        "slot": "wall",
+        "graph": "wood_painted_lap",
+        "roughness": 0.88
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.89
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.89
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.91
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/u2/u2w/spis_northern_gate/models/spis-northern-gate-fortified-town-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "wash": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.88
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.89
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "wash": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.88
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.89
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96
+          },
+          "wash": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "wood_painted_lap",
+            "roughness": 0.88
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.89
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 489.936593,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.12,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "roofline-and-rampart",
+      "position": [
+        28.269770981174354,
+        24.9,
+        -28.669177676939963
+      ],
+      "lookAt": [
+        0,
+        3.12,
+        0
+      ],
+      "fov": 61
+    },
+    {
+      "name": "masonry-and-entry",
+      "position": [
+        8.362871373986296,
+        5.82,
+        -20.114826034101323
+      ],
+      "lookAt": [
+        0,
+        3.12,
+        0
+      ],
+      "fov": 61
+    },
+    {
+      "name": "terrain-and-rear",
+      "position": [
+        -24.598753556858128,
+        26.080000000000002,
+        -27.570809263584543
+      ],
+      "lookAt": [
+        0,
+        3.12,
+        0
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Local roof details, opening heights and historical stonework are visually fitted. Interior fabric and inaccessible sections of the wall are outside the exterior scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.126190185546875,
+      -1.2621220350265503,
+      -4.208651542663574
+    ],
+    "max": [
+      5.138969898223877,
+      6.142611026763916,
+      5.565971851348877
+    ]
+  },
+  "size": [
+    9.265160083770752,
+    7.404733061790466,
+    9.774623394012451
+  ],
+  "mesh": {
+    "triangles": 102,
+    "vertices": 210,
+    "materials": 2,
+    "bytes": 10760,
+    "sha256": "sha256:3516a422ab4d9a1b70dbd3b09c02a46f93add0ad9be6e4c56aa77aca6ed9d1a8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

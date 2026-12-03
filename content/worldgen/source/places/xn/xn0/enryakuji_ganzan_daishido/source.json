@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.enryakuji_ganzan_daishido",
+  "kind": "static-structure",
+  "title": "Ganzan Daishi-dō, Enryaku-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.enryakuji_ganzan_daishido",
+        "output": "assets/places/xn/xn0/enryakuji_ganzan_daishido/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7cd3d293671d6e90e8a7bdc0a2d35de78bcdc7e9c4f94fd233506874fcb1d1a2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "enryakuji_ganzan_daishido",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "enryakuji-ganzan-daishido-model",
+        "path": "models/enryakuji-ganzan-daishido-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

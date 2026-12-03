@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_insula_iv_lower_bath_shelter",
+  "kind": "static-structure",
+  "title": "Lower Bath Shelter, Agrigento Insula IV",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "foundation-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_insula_iv_lower_bath_shelter",
+        "output": "assets/places/sq/sq9/agrigento_insula_iv_lower_bath_shelter/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:09910ca6a6c25c6e4c48b818292fc97a6dd63d705f26688cec33f1fb2d1a7eb9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_insula_iv_lower_bath_shelter",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

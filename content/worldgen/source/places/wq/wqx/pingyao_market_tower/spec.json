@@ -1,0 +1,388 @@
+{
+  "id": "pingyao_market_tower",
+  "planId": "pingyao_market_tower",
+  "title": "Pingyao Market Tower",
+  "assetId": "molen.worldgen.structure.pingyao_market_tower",
+  "category": "historic",
+  "mapFeatureId": "way/1420388662",
+  "wikidataId": "Q11061320",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.1789711,
+    "latitude": 37.203787425
+  },
+  "visualBrief": "Pingyao’s Market Tower carries three swept green-and-gold glazed roofs above South Street. Painted timber and layered brackets surround an open gallery, while the street still passes through the grey-brick base.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wq/wqx/pingyao_market_tower/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/812/",
+    "https://chiculture.org.hk/sc/china-five-thousand-years/3460",
+    "https://www.zgbk.com/c/2022-12-22/88958.shtml",
+    "https://www.wikidata.org/wiki/Q11061320",
+    "https://www.openstreetmap.org/way/1420388662"
+  ],
+  "geographicProposal": {
+    "id": "pingyao-market-tower",
+    "title": "Pingyao Market Tower",
+    "asset": "molen.worldgen.structure.pingyao_market_tower",
+    "anchor": [
+      112.1789711,
+      37.203787425
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 764.953,
+    "bounds": [
+      112.17887114413914,
+      37.20370645818934,
+      112.17907105586086,
+      37.203868391810666
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q11061320",
+      "names": [
+        "Pingyao Market Tower",
+        "Pingyao Market Tower",
+        "Shi Lou",
+        "Pingyao Shi Lou",
+        "Shilou",
+        "平遥市楼",
+        "平遙市樓",
+        "市楼",
+        "金井楼"
+      ],
+      "maxDistance": 17
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          3.150806963443756,
+          -6.34480369463563
+        ],
+        [
+          5.291166042909026,
+          4.594809370581061
+        ],
+        [
+          -3.032452592626214,
+          6.259533094242215
+        ],
+        [
+          -5.410629345104098,
+          -4.4422622923739254
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact raised tower polygon from archival Protomaps. The road centerline crosses its northern and southern sides and is retained."
+    },
+    "source": "https://www.openstreetmap.org/way/1420388662",
+    "note": "The named native tower and South Street are aligned, with an open passage under the main wooden frame. The surrounding old town remains native.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:060510787aa3a0d5e264504a910c71d094d67067f6b53d428e35cfb24b6eae85"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_stack",
+        "roughness": 0.95
+      },
+      "timber": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.88
+      },
+      "painted": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.85
+      },
+      "glazed": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.76
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "dark": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 0.37,
+    "module": "content/worldgen/source/places/wq/wqx/pingyao_market_tower/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "glazed": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.76
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "dark": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.128
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "glazed": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.76
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "dark": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.047
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85
+          },
+          "glazed": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.76
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "dark": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.016
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 764.953,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        8.8,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-street-and-three-roofs",
+      "position": [
+        7.225500515679089,
+        6.15,
+        31.196668769243956
+      ],
+      "lookAt": [
+        0,
+        9.22,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "open-south-street-passage",
+      "position": [
+        2.9290451526414536,
+        1.67,
+        12.67486183590319
+      ],
+      "lookAt": [
+        0.056662358450375316,
+        2.72,
+        -2.2512701842698544
+      ],
+      "fov": 56
+    },
+    {
+      "name": "north-entrance-and-timber-brackets",
+      "position": [
+        -9.162030490061408,
+        8.2,
+        -17.07630221386308
+      ],
+      "lookAt": [
+        0,
+        9.26,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "glazed-xieshan-roof-and-ridge",
+      "position": [
+        13.746504607737888,
+        22.2,
+        17.19204790213897
+      ],
+      "lookAt": [
+        0.06047121671981217,
+        13.66,
+        0.3142343583194325
+      ],
+      "fov": 53
+    },
+    {
+      "name": "overhead-footprint-and-street-axis",
+      "position": [
+        18.704773182822837,
+        31.26,
+        10.412927550845225
+      ],
+      "lookAt": [
+        0,
+        8.06,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The single raised market tower is modeled. Its passage, brackets and visible galleries are in scope. Shops, signs, street lanterns and the surrounding old town remain separate.",
+    "The archived footprint and named road supply the exact placement and approach. Roof proportions use the published 18.5 m height and photographs. Fine gilded plaques and ceramic figures are approximated."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.7001566886901855,
+      -0.5973536372184753,
+      -6.906339168548584
+    ],
+    "max": [
+      6.7001566886901855,
+      18.5,
+      6.906339168548584
+    ]
+  },
+  "size": [
+    13.400313377380371,
+    19.097353637218475,
+    13.812678337097168
+  ],
+  "mesh": {
+    "triangles": 22576,
+    "vertices": 45162,
+    "materials": 6,
+    "bytes": 1900584,
+    "sha256": "sha256:293ba8136c9e4d3fa82f8bbf1b16445d22f23b0f711dad7aa0c1fa995cf573fb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

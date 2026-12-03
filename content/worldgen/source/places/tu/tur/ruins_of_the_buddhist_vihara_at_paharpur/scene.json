@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Ruins of the Buddhist Vihara at Paharpur",
+  "seed": "ruins_of_the_buddhist_vihara_at_paharpur",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-191.32575, 268, -213.82125],
+    "lookAt": [-9.11355, 4, -8.12055],
+    "fov": 62
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.ruins_of_the_buddhist_vihara_at_paharpur",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.42, 0.79, 0.3],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -3, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [844, 1.18, 844] },
+          "materialRef": "palette:#949a66",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

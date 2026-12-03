@@ -145,7 +145,17 @@ const families = [
   ],
   ['render', ['stucco', 'plaster_lime', 'plaster_tadelakt']],
   ['concrete', ['concrete_plain', 'concrete_panel', 'concrete_boardformed']],
-  ['glazing', ['window_punched', 'window_grid', 'window_sliding', 'storefront']],
+  [
+    'glazing',
+    [
+      'window_punched',
+      'window_grid',
+      'window_grid_gold',
+      'window_grid_emerald',
+      'window_sliding',
+      'storefront',
+    ],
+  ],
 ];
 const familyByKey = new Map(families.flatMap(([family, keys]) => keys.map((key) => [key, family])));
 const variants = {

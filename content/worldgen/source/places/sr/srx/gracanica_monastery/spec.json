@@ -1,0 +1,321 @@
+{
+  "id": "gracanica_monastery",
+  "planId": "gracanica_monastery",
+  "title": "Gračanica Monastery",
+  "assetId": "molen.worldgen.structure.gracanica_monastery",
+  "category": "religious",
+  "mapFeatureId": "way/283107375",
+  "wikidataId": "Q1137661",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.1933333,
+    "latitude": 42.5983333
+  },
+  "visualBrief": "Gračanica’s Church of the Dormition uses a five-dome brick crown, a tripartite vaulted west narthex, high cross-in-square vaults, and articulated warm stone and brick.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srx/gracanica_monastery/models/gracanica-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:Gračanica_Monastery",
+    "https://www.openstreetmap.org/way/283107375"
+  ],
+  "geographicProposal": {
+    "id": "gracanica-monastery",
+    "title": "Gračanica Monastery",
+    "asset": "molen.worldgen.structure.gracanica_monastery",
+    "anchor": [
+      21.1933333,
+      42.5983333
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 585.452677,
+    "bounds": [
+      21.19323829312643,
+      42.598345333609224,
+      21.193645606865587,
+      42.59856726480548
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1137661",
+      "names": [
+        "Gračanica Monastery",
+        "Manastir Gračanica",
+        "Church of the Dormition of the Virgin",
+        "Gracanica Monastery"
+      ],
+      "maxDistance": 78
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.785257,
+          -16.864923
+        ],
+        [
+          -1.983048,
+          -3.339586
+        ],
+        [
+          23.591719,
+          -10.5197
+        ],
+        [
+          19.797705,
+          -24.045052
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/283107375",
+    "note": "The named church footprint fixes the narthex and main axis. The mapped monastery boundary identifies the site. The authored replacement covers the church, retaining the mapped monastic outbuildings and grounds.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:233b91a670c86a0f5a9880350837cb51011e4469c7b39556822b2b0539d06950"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.96
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.79
+      },
+      "shade": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.72
+      }
+    },
+    "errorMeters": 0.72,
+    "module": "content/worldgen/source/places/sr/srx/gracanica_monastery/models/gracanica-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.071
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.96
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.024
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        7.669432,
+        8.125337,
+        -13.34489
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "five-domed-church-overview",
+      "position": [
+        -12.554453,
+        31.125337,
+        25.567593
+      ],
+      "lookAt": [
+        7.669432,
+        8.125337,
+        -13.34489
+      ],
+      "fov": 54
+    },
+    {
+      "name": "triple-vaulted-glazed-narthex",
+      "position": [
+        -26.720694,
+        4.125337,
+        -2.654299
+      ],
+      "lookAt": [
+        -1.958555,
+        7.125337,
+        -10.642694
+      ],
+      "fov": 58
+    },
+    {
+      "name": "brick-drums-and-sanctuary",
+      "position": [
+        32.223355,
+        16.125337,
+        -36.854426
+      ],
+      "lookAt": [
+        10.557828,
+        10.125337,
+        -14.155549
+      ],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "Exterior of the church. Upper profiles and façade details are photo-based approximations."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.883962631225586,
+      -0.43466299772262573,
+      -24.118383407592773
+    ],
+    "max": [
+      23.591718673706055,
+      19.635337829589844,
+      -3.2712831497192383
+    ]
+  },
+  "size": [
+    29.47568130493164,
+    20.07000082731247,
+    20.847100257873535
+  ],
+  "mesh": {
+    "triangles": 8400,
+    "vertices": 16442,
+    "materials": 5,
+    "bytes": 695996,
+    "sha256": "sha256:bc5859bbf2f9fcf51e5abc824c80cee5e7112bad5371ff7a3a54f7363aa5a7f0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

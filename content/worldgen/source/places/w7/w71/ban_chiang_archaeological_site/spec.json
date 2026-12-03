@@ -1,0 +1,396 @@
+{
+  "id": "ban_chiang_archaeological_site",
+  "planId": "ban_chiang_archaeological_site",
+  "title": "Ban Chiang Archaeological Site",
+  "assetId": "molen.worldgen.structure.ban_chiang_archaeological_site",
+  "category": "archaeology",
+  "mapFeatureId": "node/685223269",
+  "wikidataId": "Q584125",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 103.24367,
+    "latitude": 17.40806
+  },
+  "visualBrief": "A low corrugated pavilion with open trusses protects the publicly visible Ban Chiang cut at Wat Pho Si Nai, including stepped worker cuts and viewing rails.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/w7/w71/ban_chiang_archaeological_site/models/ban-chiang-archaeological-site-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://omnitraveler.nl/udon-thani-ban-chiang-national-museum/",
+    "https://whc.unesco.org/en/list/575/",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://www.openstreetmap.org/node/685223269"
+  ],
+  "geographicProposal": {
+    "id": "ban-chiang-archaeological-site",
+    "title": "Ban Chiang Archaeological Site",
+    "asset": "molen.worldgen.structure.ban_chiang_archaeological_site",
+    "anchor": [
+      103.24367,
+      17.40806
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 174.947419,
+    "bounds": [
+      103.2436363713052,
+      17.407957733992763,
+      103.24385592868994,
+      17.408106666183514
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q584125",
+      "names": [
+        "Ban Chiang Archaeological Site",
+        "Ban Chiang Archaeological Site",
+        "Wat Pho Si Nai excavation pavilion"
+      ],
+      "maxDistance": 72
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.572069,
+          5.454654
+        ],
+        [
+          0.382395,
+          -3.19487
+        ],
+        [
+          17.749506,
+          0.734709
+        ],
+        [
+          15.795042,
+          9.384231
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -1.572069,
+            5.454654
+          ],
+          [
+            0.382395,
+            -3.19487
+          ],
+          [
+            17.749506,
+            0.734709
+          ],
+          [
+            15.795042,
+            9.384231
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          1.500924,
+          -1.567912
+        ],
+        [
+          16.042033,
+          1.72224
+        ],
+        [
+          14.676512,
+          7.757275
+        ],
+        [
+          0.135404,
+          4.467123
+        ]
+      ],
+      "additionalOutlines": [],
+      "minHeight": -2.083113,
+      "preservePaving": true,
+      "basis": "Open only the public excavations below the surveyed shelter roofs."
+    },
+    "source": "https://www.openstreetmap.org/node/685223269",
+    "note": "The standing roof and public archaeological excavation at Wat Pho Si Nai.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e73070c6e6ad92fccef065ba81c6e4606fbe96d4683db77d52181794b378fc52"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "ash": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      },
+      "adobe": {
+        "slot": "wall",
+        "graph": "earth_rammed",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.8
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.92
+      },
+      "deck": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/w7/w71/ban_chiang_archaeological_site/models/ban-chiang-archaeological-site-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ash": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.8
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.92
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ash": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.8
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.92
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "ash": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          },
+          "adobe": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.8
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.92
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 175.154306,
+    "scale": 1,
+    "focus": {
+      "center": [
+        8.088718,
+        1.206887,
+        3.094681
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "conservation-shelters-and-site",
+      "position": [
+        35.088718,
+        17.206887,
+        24.094681
+      ],
+      "lookAt": [
+        8.088718,
+        1.206887,
+        3.094681
+      ],
+      "fov": 64
+    },
+    {
+      "name": "preserved-excavation-and-steel-roof",
+      "position": [
+        5.088718,
+        2.486887,
+        5.894681
+      ],
+      "lookAt": [
+        8.088718,
+        -0.563113,
+        3.094681
+      ],
+      "fov": 67
+    },
+    {
+      "name": "viewing-rail-and-open-archaeology",
+      "position": [
+        20.088718,
+        7.406887,
+        -7.905319
+      ],
+      "lookAt": [
+        8.088718,
+        0.386887,
+        3.094681
+      ],
+      "fov": 67
+    }
+  ],
+  "limitations": [
+    "The standing temple and the separate museum remain map context. Excavated features are simplified in the standing visitor pavilion."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1.5720690488815308,
+      -1.8331129550933838,
+      -3.1948699951171875
+    ],
+    "max": [
+      17.7495059967041,
+      5.666886806488037,
+      9.384230613708496
+    ]
+  },
+  "size": [
+    19.321575045585632,
+    7.499999761581421,
+    12.579100608825684
+  ],
+  "mesh": {
+    "triangles": 764,
+    "vertices": 1548,
+    "materials": 6,
+    "bytes": 68732,
+    "sha256": "sha256:9c58f45fdc7ca5ffa4e07312fb40cccdecb2f9a73b03f049909f2e11babfb8e0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

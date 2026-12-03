@@ -1,0 +1,109 @@
+{
+  "format": "molen/structure-placement-fit@1",
+  "candidateId": "tour_et_poterne_saint_nazaire_carcassonne",
+  "modelHash": "sha256:a24042a47dd0c227c8a63daf2e89bf088c319bcf5971a732b7aadf3f20f3dc56",
+  "methodology": "The exact standing tower and both wing connections use native outlines. The bent and tagged native covered footway fixes both thresholds and the inside turn. Portable shared roof, passage and footing probes ran across four authored tiers.",
+  "detailChecks": {
+    "total": 3204,
+    "passed": 3204,
+    "levels": [
+      { "level": "Skyline", "triangles": 881, "groups": 3, "checks": 801, "failures": [] },
+      { "level": "District", "triangles": 1893, "groups": 4, "checks": 801, "failures": [] },
+      { "level": "Street", "triangles": 3743, "groups": 4, "checks": 801, "failures": [] },
+      { "level": "Closeup", "triangles": 3743, "groups": 4, "checks": 801, "failures": [] }
+    ]
+  },
+  "geographicFit": {
+    "origin": [2.36303060419714, 43.204776049864606],
+    "cityFrontBearing": 353.93,
+    "datumMetres": 150.339,
+    "nativeWay": 27666155,
+    "coveredPedestrianWay": 203504953,
+    "archiveCoveredWayCopies": 0,
+    "archivePoi": 35184399754987,
+    "archiveBuilding": 35184399754987,
+    "maskCoverageByClip": [0.9901095725923196],
+    "stockFoundationMetres": -4.146,
+    "stockGroundRangeMetres": [-0.6642931854322128, 0.390910646538198],
+    "passage": {
+      "nativeRouteLengthMetres": 12.372956121423389,
+      "photoScaledWidthMetres": 2.034,
+      "nativeGroundAtWaypointsMetres": [
+        0.23961270022135472, 0.14584872528522475, -0.06869177606619568, 0.06649399767631126
+      ],
+      "roofSpringMetres": 2.755,
+      "roofApexMetres": 3.99
+    }
+  },
+  "retainedHost": {
+    "independentNativeFeatures": [
+      {
+        "way": 27666162,
+        "minimumClearanceMetres": 5.262465550644583e-9,
+        "overlapSquareMetres": 3.4570574491965544e-7
+      },
+      {
+        "way": 33055653,
+        "minimumClearanceMetres": 5.642435262774649e-9,
+        "overlapSquareMetres": 5.9537741403659084e-8
+      },
+      {
+        "way": 26769991,
+        "minimumClearanceMetres": 6.145979569201866e-9,
+        "overlapSquareMetres": 0.000001620239434174664
+      },
+      { "way": 26769986, "minimumClearanceMetres": 18.5807963318054, "overlapSquareMetres": 0 }
+    ],
+    "roads": [{ "way": 25013986, "clearanceMetres": 4.76489772040177e-9 }],
+    "runtimeReplay": [
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 16598,
+          "y": 12014,
+          "hash": "sha256:6f6b05bb89e8e7c0fe71710779f37cdf60b1f5f89d86e3cbc76574b67c46f4ef"
+        },
+        "initial": 173,
+        "retained": 173,
+        "removed": []
+      },
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 16598,
+          "y": 12015,
+          "hash": "sha256:2cbd5b1b0b3f1b3fe0335aa33419f9c24777b33cf19249e9c63515d7e6b6981f"
+        },
+        "initial": 29,
+        "retained": 29,
+        "removed": []
+      },
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 16599,
+          "y": 12014,
+          "hash": "sha256:73259a4129e02ee2e9fc0decb74f0dd832fdfb4eda8ed78c289f3594d91581e6"
+        },
+        "initial": 178,
+        "retained": 178,
+        "removed": []
+      },
+      {
+        "tile": {
+          "zoom": 15,
+          "x": 16599,
+          "y": 12015,
+          "hash": "sha256:9b7495aa28c75c8cf24e7bb2f1c29f67d083888528829b2a44fb99c91406276e"
+        },
+        "initial": 73,
+        "retained": 72,
+        "removed": [35184399754987]
+      }
+    ],
+    "roadReplacement": false,
+    "groundCutout": false,
+    "waterCutout": false
+  },
+  "limitation": "The dedicated covered footway is present in native OSM but not emitted as its own PMTiles primitive at z15. The renderer leaves approaches with the host and the model geometry opens the native bend. Turret heights, sandstone courses and arch rises are photo-scaled."
+}

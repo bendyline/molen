@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.durdle_door_rock_arch",
+  "kind": "static-structure",
+  "title": "Durdle Door",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.durdle_door_rock_arch",
+        "output": "assets/places/gb/gby/durdle_door_rock_arch/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a20dd74bee8ec68e10208c662b0447ec143d613746e35e710c7643d9b3d78e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "durdle_door_rock_arch",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "arch",
+        "path": "models/arch.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

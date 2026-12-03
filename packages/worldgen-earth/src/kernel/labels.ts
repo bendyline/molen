@@ -47,6 +47,7 @@ export function landcoverLabel(feature: TerrainLandcoverFeature): string {
 }
 
 const PROTECTIONS = ['nature_reserve', 'national_park', 'protected_area'];
+const BURIAL_GROUNDS = ['cemetery', 'grave_yard'];
 // `other` is the Protomaps basemap's class for a neighbourhood outline. It reports that in place
 // of any land use mapped on the same outline, so the outline alone says nothing about the ground.
 const PLACE_OUTLINES = ['neighbourhood', 'other'];
@@ -69,6 +70,11 @@ export function isPlaceOutline(feature: TerrainLandcoverFeature): boolean {
 /** A protection boundary or a named place does not describe the physical ground under it. */
 export function isLandcoverDesignation(feature: TerrainLandcoverFeature): boolean {
   return onlyClassed(feature, PROTECTIONS) || isPlaceOutline(feature);
+}
+
+/** Burial grounds have a default scatter palette beneath any separately mapped physical cover. */
+export function isCemeteryOutline(feature: TerrainLandcoverFeature): boolean {
+  return feature.density === undefined && onlyClassed(feature, BURIAL_GROUNDS);
 }
 
 // Land use is stronger evidence of building use than a lawn or tree canopy polygon.

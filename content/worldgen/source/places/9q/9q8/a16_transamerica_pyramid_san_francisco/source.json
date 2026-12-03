@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.a16_transamerica_pyramid_san_francisco",
         "output": "assets/places/9q/9q8/a16_transamerica_pyramid_san_francisco/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:c7065d4032cd5659b193f551a656b27a1fbeee1d61a22d30aa858cccc8b3559e"
+        "sha256": "sha256:b8cbe3be27f9cbb9215ccfebf7cc7329d42e7a962a15929b2260e845e1cba965"
+      }
+    ],
+    "generators": [
+      {
+        "id": "a16_transamerica_pyramid_san_francisco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

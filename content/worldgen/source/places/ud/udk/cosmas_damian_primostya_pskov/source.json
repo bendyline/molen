@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cosmas_damian_primostya_pskov",
+  "kind": "static-structure",
+  "title": "Church of Cosmas and Damian from Primostye",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cosmas_damian_primostya_pskov",
+        "output": "assets/places/ud/udk/cosmas_damian_primostya_pskov/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a392a1d5fb20334310ab23708f9e62d20f3be2689e26b948a0ff90f2011c28e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cosmas_damian_primostya_pskov",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cosmas-damian-primostya-pskov-model",
+        "path": "models/cosmas-damian-primostya-pskov-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

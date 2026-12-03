@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eisinga_planetarium_franeker",
+  "kind": "static-structure",
+  "title": "Eisinga Planetarium in Franeker",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eisinga_planetarium_franeker",
+        "output": "assets/places/u1/u17/eisinga_planetarium_franeker/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a69dd41b621b4764fb7eefd409f2c51ef5805b783d9cf3a72dbc2f650db6633"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eisinga_planetarium_franeker",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

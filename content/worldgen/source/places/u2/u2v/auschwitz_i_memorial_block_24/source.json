@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auschwitz_i_memorial_block_24",
+  "kind": "static-structure",
+  "title": "Auschwitz I memorial Block 24",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auschwitz_i_memorial_block_24",
+        "output": "assets/places/u2/u2v/auschwitz_i_memorial_block_24/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c8336543ce49aeb02a9a26fb8237da05a25c4b9e90f1fa56308b9771725e662d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auschwitz_i_memorial_block_24",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "map-tags.json",
+      "import-report.json",
+      "source-review.json",
+      "qa.json",
+      "placement-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "preview.png"
+    ]
+  }
+}

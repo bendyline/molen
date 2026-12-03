@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.a20_oakland_tribune_tower",
         "output": "assets/places/9q/9q9/a20_oakland_tribune_tower/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:253a2484410071840720b114ec08273f0347fe99f9c3876758bc1df7b5cef2c5"
+        "sha256": "sha256:4277d4653f72d08329e94f72fb9a96a9e93980f45f257cbef5f09a7fa713f628"
+      }
+    ],
+    "generators": [
+      {
+        "id": "a20_oakland_tribune_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

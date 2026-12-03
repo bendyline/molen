@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bauhaus_dessau_balcony_house_peterholz_56",
+  "kind": "static-structure",
+  "title": "Balcony-access house at Peterholzstraße 56, Dessau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bauhaus_dessau_balcony_house_peterholz_56",
+        "output": "assets/places/u3/u30/bauhaus_dessau_balcony_house_peterholz_56/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:367ef31f5c3e6fdfc6da2df97f89ee9f576ab216a26ef7b59ea7b7742ade5456"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bauhaus_dessau_balcony_house_peterholz_56",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "peterholz-56",
+        "path": "models/peterholz-56.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

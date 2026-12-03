@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_medicea_della_petraia",
+  "kind": "static-structure",
+  "title": "Villa Medicea della Petraia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_medicea_della_petraia",
+        "output": "assets/places/sp/spz/villa_medicea_della_petraia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:026990fa3c37a3eaf4f0316c9e4004090ab5f0d273939408dc78bb413336a76b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_medicea_della_petraia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

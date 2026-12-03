@@ -1,0 +1,457 @@
+{
+  "id": "byblos_crusader_castle",
+  "planId": "byblos_crusader_castle",
+  "title": "Byblos Crusader Castle",
+  "assetId": "molen.worldgen.structure.byblos_crusader_castle",
+  "category": "castle",
+  "mapFeatureId": "relation/8211779",
+  "wikidataId": "Q1619788",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.64648002386093,
+    "latitude": 34.11984096317744
+  },
+  "visualBrief": "The standing Crusader castle at Byblos. Its angular stone curtains, four differently preserved bastions and roofed north range surround an exposed courtyard and the tall square keep. The keep retains its damaged upper chamber and genuine arch openings.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sy/sy1/byblos_crusader_castle/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/295/",
+    "https://whc.unesco.org/en/documents/225833",
+    "https://lcf.lau.edu.lb/images/byblos-archaeological-site-and-medieval-city.pdf",
+    "https://commons.wikimedia.org/wiki/File:Byblos_Castle_2009.jpg",
+    "https://commons.wikimedia.org/wiki/File:Crusader_castle,_Byblos,_2018.jpg",
+    "https://www.historischnieuwsblad.nl/cederhout-voor-de-farao/",
+    "https://www.openstreetmap.org/relation/8211779"
+  ],
+  "geographicProposal": {
+    "id": "byblos-crusader-castle",
+    "title": "Byblos Crusader Castle",
+    "asset": "molen.worldgen.structure.byblos_crusader_castle",
+    "anchor": [
+      35.64648002386093,
+      34.11984096317744
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 25.616470336914062,
+    "bounds": [
+      35.64611399805474,
+      34.11957983558794,
+      35.64677970194526,
+      34.12012036505775
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1619788",
+      "names": [
+        "Byblos Crusader Castle",
+        "Byblos Castle",
+        "Crusader Castle",
+        "قلعة جبيل",
+        "Château de Gibelet",
+        "Castello di Biblio"
+      ],
+      "maxDistance": 19
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -23.447101892547668,
+          -28.134576436187718
+        ],
+        [
+          -31.732073484474164,
+          -26.620626958476876
+        ],
+        [
+          -30.220688232999976,
+          -13.93017767465977
+        ],
+        [
+          -28.073415284678465,
+          -14.364324341225549
+        ],
+        [
+          -27.538900988066047,
+          18.77548030426062
+        ],
+        [
+          -28.829107910088148,
+          18.886799572109062
+        ],
+        [
+          -29.25303304197452,
+          27.06876217361871
+        ],
+        [
+          -20.54413631816165,
+          26.957443001911134
+        ],
+        [
+          -20.433547153435608,
+          21.46940622191285
+        ],
+        [
+          17.76579350146903,
+          21.146580430037716
+        ],
+        [
+          17.76579350146903,
+          24.16333137043813
+        ],
+        [
+          25.08310990237007,
+          24.16333137043813
+        ],
+        [
+          24.75134240819194,
+          17.595495979595544
+        ],
+        [
+          18.945411258765088,
+          17.38398934066879
+        ],
+        [
+          18.73344869314931,
+          -17.369955658058437
+        ],
+        [
+          25.50703503360162,
+          -17.15844823828024
+        ],
+        [
+          25.617624198327665,
+          -25.652144699598814
+        ],
+        [
+          16.798138310443573,
+          -26.08629190783632
+        ],
+        [
+          16.899511711333307,
+          -23.614992686484722
+        ],
+        [
+          -7.411673004652273,
+          -24.260647375467805
+        ],
+        [
+          -7.310299603762538,
+          -29.103058950659797
+        ],
+        [
+          -12.793679022192752,
+          -27.811748953640237
+        ],
+        [
+          -12.148575561509112,
+          -24.583474736666755
+        ],
+        [
+          -22.691409267137985,
+          -22.9693380438134
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The native outer circuit contains the full matching archived castle multipolygon, including its separate keep. Independently mapped archaeology and nearby structures are outside this footprint."
+    },
+    "source": "https://www.openstreetmap.org/relation/8211779",
+    "note": "The standing outer circuit and square donjon follow the precise native outlines. The courtyard remains an open void, while the nearby modern footbridge, service building, and separate archaeology remain in the map.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:352667ddddbe551fa25b856449a685e72a0325e3c430be33e3b62e69e9a0e195"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.99
+      },
+      "ashlar": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "weathered": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      },
+      "restored": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "court": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 1.68,
+    "module": "content/worldgen/source/places/sy/sy1/byblos_crusader_castle/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "weathered": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "restored": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.52
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "weathered": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "restored": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "weathered": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "restored": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -2.5062257093877527,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -2,
+        8,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-curtain-and-restored-southwest-bastion",
+      "position": [
+        -61,
+        12.5,
+        39
+      ],
+      "lookAt": [
+        -4,
+        7.4,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "exposed-keep-and-open-courtyard",
+      "position": [
+        65,
+        31,
+        -35
+      ],
+      "lookAt": [
+        1,
+        8,
+        -2
+      ],
+      "fov": 47
+    },
+    {
+      "name": "weathered-stone-and-western-arched-window",
+      "position": [
+        -46,
+        9,
+        4
+      ],
+      "lookAt": [
+        -8,
+        14.6,
+        -1
+      ],
+      "fov": 43
+    },
+    {
+      "name": "surviving-east-arch-and-terrace",
+      "position": [
+        13.5,
+        15,
+        6.8
+      ],
+      "lookAt": [
+        7.67,
+        18.9,
+        -0.84
+      ],
+      "fov": 65
+    },
+    {
+      "name": "north-range-and-bastion-roof",
+      "position": [
+        48,
+        20,
+        -53
+      ],
+      "lookAt": [
+        -3,
+        7.2,
+        -13
+      ],
+      "fov": 48
+    },
+    {
+      "name": "native-curtain-courtyard-and-separate-keep",
+      "position": [
+        4,
+        93,
+        -4
+      ],
+      "lookAt": [
+        -1,
+        5,
+        1
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The native relation supplies the standing circuit, courtyard void and independent keep footprint. Historic masonry heights, merlons, wall loss and the roof configuration follow the available photographs. Individual stone joints and larger repairs are interpreted.",
+    "The precise origin is the archive’s matching Byblos Castle point. The raw terrain fixture samples the Terrarium tile across the cliff. Detached archaeological remains, the footbridge and nearby service buildings are separate.",
+    "The exposed upper chamber and surviving visible elevations are included. Enclosed interior rooms and underground archaeology are outside the modeled extent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -31.918806076049805,
+      -5.53000020980835,
+      -29.18791389465332
+    ],
+    "max": [
+      25.844629287719727,
+      22.899999618530273,
+      27.309309005737305
+    ]
+  },
+  "size": [
+    57.76343536376953,
+    28.429999828338623,
+    56.497222900390625
+  ],
+  "mesh": {
+    "triangles": 28321,
+    "vertices": 64727,
+    "materials": 5,
+    "bytes": 2673428,
+    "sha256": "sha256:22eac0fe6a6eebb0d87113e2bd5bd3da4f7c95469174f457dcf840b89fe9bb59"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_la_magia_parterre_gate_and_steps",
+  "kind": "static-structure",
+  "title": "Villa La Magia parterre gate and steps",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_la_magia_parterre_gate_and_steps",
+        "output": "assets/places/sp/spz/villa_la_magia_parterre_gate_and_steps/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:616197f95fbbb144cffdaae7aadbc3eda470ede8e4958d7a4f6da2be99bc6f04"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_la_magia_parterre_gate_and_steps",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

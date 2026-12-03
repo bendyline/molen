@@ -1,0 +1,224 @@
+{
+  "id": "sammallahdenmaki_kirkonlaattia",
+  "planId": "sammallahdenmaki_kirkonlaattia",
+  "title": "Church Floor (Kirkonlaattia), Sammallahdenmäki",
+  "assetId": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
+  "category": "ruins",
+  "mapFeatureId": 17597979559948,
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.774631440639496,
+    "latitude": 61.12077559628776
+  },
+  "visualBrief": "Sammallahdenmäki’s distinct four-edged Bronze Age burial cairn. Gray angular granite and silver-green lichen cover a low stone field with a thicker irregular rim and thinner center.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6z/sammallahdenmaki_kirkonlaattia/models/cairn.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/579/",
+    "https://www.kyppi.fi/palveluikkuna/VARKL/asp/v_kohde_det.aspx?KOHDE_ID=406010010",
+    "https://www.maailmanperinto.fi/wp-content/uploads/Ilmakuva-1-1024x689.jpg",
+    "https://www.visitrauma.fi/wp-content/uploads/sites/2/2025/01/rauma_maailmanperintokohteet_2025_fi.pdf",
+    "https://www.openstreetmap.org/node/5793515532"
+  ],
+  "geographicProposal": {
+    "id": "sammallahdenmaki-kirkonlaattia",
+    "title": "Church Floor (Kirkonlaattia), Sammallahdenmäki",
+    "asset": "molen.worldgen.structure.sammallahdenmaki_kirkonlaattia",
+    "anchor": [
+      21.774631440639496,
+      61.12077559628776
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 62.89904785151964,
+    "bounds": [
+      21.774405673048797,
+      61.12069597767213,
+      21.7748980299645,
+      61.12094574001013
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Church Floor (Kirkonlaattia), Sammallahdenmäki",
+        "Kirkonlaattia",
+        "Church Floor"
+      ],
+      "maxDistance": 4
+    },
+    "source": "https://www.openstreetmap.org/node/5793515532",
+    "note": "Additive visible Church Floor stone cairn on stock terrain. Uses the exact named map point and preserves every mapped path and neighboring cairn.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:09e28c131cfaf37ef32c41bb09385b5953bedaa257a680359e33129fe129b200"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.98,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.21,
+    "module": "content/worldgen/source/places/u6/u6z/sammallahdenmaki_kirkonlaattia/models/cairn.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.047
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.018
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.68,
+    "focus": {
+      "center": [
+        0,
+        0.23,
+        -6.25
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "lichen-covered-cairn-and-edge",
+      "position": [
+        -19,
+        4.4,
+        7
+      ],
+      "lookAt": [
+        0,
+        0.3,
+        -6.25
+      ],
+      "fov": 52
+    },
+    {
+      "name": "low-shoulder-and-pale-granite",
+      "position": [
+        -10,
+        2.4,
+        2.7
+      ],
+      "lookAt": [
+        0,
+        0.2,
+        -5.8
+      ],
+      "fov": 52
+    },
+    {
+      "name": "irregular-four-edged-plan",
+      "position": [
+        4,
+        26,
+        -4
+      ],
+      "lookAt": [
+        0,
+        0.2,
+        -6.25
+      ],
+      "fov": 51
+    },
+    {
+      "name": "thin-interior-and-thicker-edge",
+      "position": [
+        19,
+        6,
+        -12
+      ],
+      "lookAt": [
+        0,
+        0.31,
+        -6.25
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The official published side lengths are retained. The shape is an interpretation of the north-up visitor map, visible aerial stone band and exact named PMTiles point. Tree cover and the schematic visitor map limit the precision of individual corners and border stones.",
+    "The named map point remains the fixed model origin. The observed slab lies primarily north of the point, with a separate mapped cairn south of the design. All paths, vegetation and other archaeological features remain independently mapped.",
+    "The fitted relief follows stock Terrarium terrain, with an estimated upper rim and lower stone-packed center. Stock terrain is not survey data. Individual stone locations, lichen and joints are modeled at the photographic scale."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.54958438873291,
+      -3.05007266998291,
+      -16.25646209716797
+    ],
+    "max": [
+      11.863689422607422,
+      2.4021525382995605,
+      6.197871685028076
+    ]
+  },
+  "size": [
+    21.413273811340332,
+    5.452225208282471,
+    22.454333782196045
+  ],
+  "mesh": {
+    "triangles": 32097,
+    "vertices": 96291,
+    "materials": 1,
+    "bytes": 3853216,
+    "sha256": "sha256:3e4f33973c82db0e7dadeed3adfa3499c172d25dae098e8604499dd694e80ecc"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

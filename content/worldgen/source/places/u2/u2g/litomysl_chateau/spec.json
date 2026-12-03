@@ -1,0 +1,231 @@
+{
+  "id": "litomysl_chateau",
+  "planId": "litomysl_chateau",
+  "title": "Litomyšl Chateau",
+  "assetId": "molen.worldgen.structure.litomysl_chateau",
+  "category": "landmark",
+  "mapFeatureId": "relation/3544957",
+  "wikidataId": "Q2164885",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": { "longitude": 16.3126488, "latitude": 49.8734378 },
+  "visualBrief": "Two mapped courtyards open through the roof of the Renaissance château. Three tiers of semicircular courtyard arcades contrast with the pale sgraffito façades, stepped gables, red tile roofs, and green copper turret.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2g/litomysl_chateau/models/litomysl-chateau-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/901/",
+    "https://commons.wikimedia.org/wiki/File:Litomy%C5%A1l_(Leitomischl)_chateau_-_by_Pudelek.jpg",
+    "https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Chateau_Litomy%C5%A1l_-_arcades_(1).jpg",
+    "https://www.openstreetmap.org/relation/3544957"
+  ],
+  "geographicProposal": {
+    "id": "litomysl-chateau",
+    "title": "Litomyšl Chateau",
+    "asset": "molen.worldgen.structure.litomysl_chateau",
+    "anchor": [16.3126488, 49.8734378],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 353.631675,
+    "bounds": [16.312298315560287, 49.87301672997573, 16.31375150104924, 49.873877207880916],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2164885",
+      "names": ["Litomyšl Chateau", "Zámek Litomyšl", "Litomyšl Castle"],
+      "maxDistance": 110
+    },
+    "buildingCutout": {
+      "outline": [
+        [61.146544, -7.502939],
+        [64.941748, -9.484429],
+        [70.071371, 0.378486],
+        [71.176213, -0.166979],
+        [75.136425, -0.044528],
+        [77.037615, 3.495431],
+        [74.899674, 6.890672],
+        [73.8594, 7.425005],
+        [74.612702, 8.872156],
+        [44.566741, 24.401177],
+        [16.988738, 38.594329],
+        [4.993312, 44.783645],
+        [-23.072543, -9.462165],
+        [35.562996, -42.513082],
+        [35.247327, -44.605905],
+        [36.60327, -46.598541],
+        [38.920568, -46.932502],
+        [40.79306, -45.585525],
+        [41.194821, -43.292324],
+        [39.716915, -41.52233]
+      ],
+      "outlines": [
+        [
+          [13.22441, -1.886625],
+          [22.845893, 16.779054],
+          [-9.482292, 16.779054],
+          [-23.144799, -9.391382],
+          [35.546252, -42.489286],
+          [35.161393, -44.606012],
+          [36.5084, -46.530309],
+          [39.009986, -46.915168],
+          [40.741853, -45.568161],
+          [41.126713, -43.259004],
+          [39.779705, -41.527137],
+          [61.139399, -7.467085],
+          [64.987992, -9.391382],
+          [69.991164, 0.422532],
+          [71.145742, -0.154757],
+          [75.186765, 0.037672],
+          [77.111062, 3.501406],
+          [74.994335, 6.96514],
+          [73.839757, 7.35],
+          [74.609476, 8.889437],
+          [59.215102, 16.779054],
+          [46.707173, 16.779054],
+          [54.59679, 12.738031],
+          [40.356994, -15.741561]
+        ],
+        [
+          [-22.18265, -7.851944],
+          [24.77019, -7.851944],
+          [13.22441, -1.886625],
+          [27.849065, 26.592967],
+          [54.59679, 12.738031],
+          [44.205587, -7.851944],
+          [60.946969, -7.851944],
+          [61.139399, -7.467085],
+          [61.716688, -7.851944],
+          [65.757711, -7.851944],
+          [69.991164, 0.422532],
+          [71.145742, -0.154757],
+          [75.186765, 0.037672],
+          [77.111062, 3.501406],
+          [74.994335, 6.96514],
+          [73.839757, 7.35],
+          [74.609476, 8.889437],
+          [4.949934, 44.873786]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the named palace multipolygon."
+    },
+    "source": "https://www.openstreetmap.org/relation/3544957",
+    "note": "The PMTiles replacement uses only the named château building. The mapped outer shell and both courtyard rings set the plan, and the covered footway sets the three gallery sides. The surrounding grounds and separately mapped buildings remain in World Explorer.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:db01698cf6d51cb90c6303b4fae61ca407aa6f53a20ee887ac8d13042298579c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": { "slot": "wall", "graph": "plaster_lime", "roughness": 0.92 },
+      "stone": { "slot": "trim", "graph": "stone_ashlar", "roughness": 0.94 },
+      "tile": { "slot": "roof", "graph": "tile_flat", "roughness": 0.91 },
+      "copper": { "slot": "roof", "graph": "metal_copper", "roughness": 0.87 },
+      "glazing": { "slot": "window", "graph": "window_grid", "roughness": 0.7 },
+      "timber": { "slot": "door", "graph": "wood_plain", "roughness": 0.94 }
+    },
+    "errorMeters": 1.25,
+    "module": "content/worldgen/source/places/u2/u2g/litomysl_chateau/models/litomysl-chateau-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": { "slot": "wall", "graph": "plaster_lime", "roughness": 0.92 },
+          "stone": { "slot": "trim", "graph": "stone_ashlar", "roughness": 0.94 },
+          "tile": { "slot": "roof", "graph": "tile_flat", "roughness": 0.91 },
+          "copper": { "slot": "roof", "graph": "metal_copper", "roughness": 0.87 },
+          "glazing": { "slot": "window", "graph": "window_grid", "roughness": 0.7 },
+          "timber": { "slot": "door", "graph": "wood_plain", "roughness": 0.94 }
+        },
+        "errorMeters": 0.65
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": { "slot": "wall", "graph": "plaster_lime", "roughness": 0.92 },
+          "stone": { "slot": "trim", "graph": "stone_ashlar", "roughness": 0.94 },
+          "tile": { "slot": "roof", "graph": "tile_flat", "roughness": 0.91 },
+          "copper": { "slot": "roof", "graph": "metal_copper", "roughness": 0.87 },
+          "glazing": { "slot": "window", "graph": "window_grid", "roughness": 0.7 },
+          "timber": { "slot": "door", "graph": "wood_plain", "roughness": 0.94 }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": { "slot": "wall", "graph": "plaster_lime", "roughness": 0.92 },
+          "stone": { "slot": "trim", "graph": "stone_ashlar", "roughness": 0.94 },
+          "tile": { "slot": "roof", "graph": "tile_flat", "roughness": 0.91 },
+          "copper": { "slot": "roof", "graph": "metal_copper", "roughness": 0.87 },
+          "glazing": { "slot": "window", "graph": "window_grid", "roughness": 0.7 },
+          "timber": { "slot": "door", "graph": "wood_plain", "roughness": 0.94 }
+        },
+        "errorMeters": 0.069
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": { "center": [26.947005, 10.266205, 4.086339] },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "sgraffito-and-stepped-gables",
+      "position": [0.304813, 33.266205, 117.268435],
+      "lookAt": [23.746453, 13.266205, 0.116899],
+      "fov": 44
+    },
+    {
+      "name": "court-of-honor-and-three-arcade-levels",
+      "position": [38.668338, 5.466205, -12.355457],
+      "lookAt": [34.113621, 9.916205, 19.973424],
+      "fov": 66
+    },
+    {
+      "name": "terracotta-roofs-and-two-open-courts",
+      "position": [41.649125, 74.266205, -75.787589],
+      "lookAt": [21.934361, 13.266205, -1.193185],
+      "fov": 52
+    },
+    {
+      "name": "south-front-and-courtyard-entrance",
+      "position": [49.390057, 4.816205, 34.108143],
+      "lookAt": [41.551036, 6.716205, 25.791913],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The gallery profiles and sgraffito pattern are photo-based approximations. This model represents the principal château building; the ancillary estate buildings remain represented by their separate map geometry."
+  ],
+  "importOptions": { "optimize": false },
+  "actualBounds": {
+    "min": [-23.35675621032715, 0.1662050038576126, -46.93250274658203],
+    "max": [77.03761291503906, 25.84620475769043, 45.06801986694336]
+  },
+  "size": [100.39436912536621, 25.679999753832817, 92.00052261352539],
+  "mesh": {
+    "triangles": 23763,
+    "vertices": 53003,
+    "materials": 6,
+    "bytes": 2197084,
+    "sha256": "sha256:d42f05dc2d061a6bce1e290fecc5247cf81a9670bea1de422cb92dbab5d35a89"
+  },
+  "sharedSurfaces": [
+    { "ref": "matgraph:molen.worldgen.material.plaster_lime", "slot": "wall", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.metal_copper", "slot": "roof", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.tile_flat", "slot": "roof", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.stone_ashlar", "slot": "trim", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.window_grid", "slot": "window", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.wood_plain", "slot": "door", "uv": "repeats" }
+  ]
+}

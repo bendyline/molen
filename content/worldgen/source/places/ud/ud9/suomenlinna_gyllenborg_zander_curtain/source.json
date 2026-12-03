@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_gyllenborg_zander_curtain",
+  "kind": "static-structure",
+  "title": "Gyllenborg–Zander Curtain, Suomenlinna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_gyllenborg_zander_curtain",
+        "output": "assets/places/ud/ud9/suomenlinna_gyllenborg_zander_curtain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a5db4ee092125f8a31b1379dfcdc68d64ff70f39bcfc70c3c2a0f6a76d30405"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_gyllenborg_zander_curtain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-gyllenborg-zander-curtain-model",
+        "path": "models/suomenlinna-gyllenborg-zander-curtain-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

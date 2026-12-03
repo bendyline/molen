@@ -1,0 +1,245 @@
+{
+  "id": "quseir_amra_qasr_garrison_ruins",
+  "planId": "quseir_amra_qasr_garrison_ruins",
+  "title": "Quseir Amra Qasr Ruins",
+  "assetId": "molen.worldgen.structure.quseir_amra_qasr_garrison_ruins",
+  "category": "archaeological-ruin",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.581528,
+    "latitude": 31.804806
+  },
+  "visualBrief": "The low limestone remains of the qasr northwest of the Quseir Amra bathhouse. Irregular buff rubble banks follow the exposed enclosure, two north returns and the southern gap above the wadi.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sv/svd/quseir_amra_qasr_garrison_ruins/models/garrison.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/327/",
+    "https://whc.unesco.org/document/127108#page=28",
+    "https://whc.unesco.org/document/127108#page=30",
+    "https://nabataea.net/explore/cities_and_sites/qusayr-amra/",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/106622/157709",
+    "https://whc.unesco.org/document/127108#page=28"
+  ],
+  "geographicProposal": {
+    "id": "quseir-amra-qasr-garrison-ruins",
+    "title": "Quseir Amra Qasr Ruins",
+    "asset": "molen.worldgen.structure.quseir_amra_qasr_garrison_ruins",
+    "anchor": [
+      36.581528,
+      31.804806
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 574.49384,
+    "bounds": [
+      36.58129545341653,
+      31.804617354811256,
+      36.581802827780464,
+      31.805048543814095
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Quseir Amra Qasr Ruins",
+        "Qusayr Amra qasr ruins",
+        "Quseir Amra northwest qasr"
+      ],
+      "maxDistance": 20
+    },
+    "source": "https://whc.unesco.org/document/127108#page=28",
+    "note": "An approximate source-map reconstruction of the standing low rubble at structure 3. Keeps Terrarium, the existing wadi, and reservoir geometry.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ec68f4e457da1c23c95c740ecb2e388f9473afe860eb7e27312ed4160c6ee2c1"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.98
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 1.12,
+    "module": "content/worldgen/source/places/sv/svd/quseir_amra_qasr_garrison_ruins/models/garrison.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.98
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.68,
+    "focus": {
+      "center": [
+        0,
+        -0.9,
+        0
+      ]
+    },
+    "cameraYaw": 0.29,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "surviving-qasr-perimeter-and-open-court",
+      "position": [
+        37,
+        21,
+        34
+      ],
+      "lookAt": [
+        1,
+        -0.45,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-projecting-foundations-and-warm-rubble",
+      "position": [
+        22,
+        8,
+        -34
+      ],
+      "lookAt": [
+        1,
+        -0.55,
+        -8
+      ],
+      "fov": 53
+    },
+    {
+      "name": "south-perimeter-and-low-access-gap",
+      "position": [
+        -6,
+        4.4,
+        27
+      ],
+      "lookAt": [
+        0,
+        -0.56,
+        4
+      ],
+      "fov": 59
+    },
+    {
+      "name": "site-plan-from-above",
+      "position": [
+        2,
+        45,
+        -4
+      ],
+      "lookAt": [
+        0,
+        -0.35,
+        -1
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The qasr is represented in its ruined present-day state. The recorded plan and ordinary overhead image support an approximate perimeter and north returns. Surviving stones and the height of the low banks are reconstructed within the photographed appearance.",
+    "The published layout is registered to an approximate survey position and the existing bathhouse. The independent highway crossing is 16.9 m from its transformed historic-map position. The model outlines and orientation are consequently approximate. The neighboring potential mosque, caves, tower, and separate hydraulic structures are outside this model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.711572647094727,
+      -2.205897331237793,
+      -22.13736915588379
+    ],
+    "max": [
+      19.650484085083008,
+      1.7876343727111816,
+      15.161648750305176
+    ]
+  },
+  "size": [
+    34.362056732177734,
+    3.9935317039489746,
+    37.299017906188965
+  ],
+  "mesh": {
+    "triangles": 18738,
+    "vertices": 35440,
+    "materials": 2,
+    "bytes": 1502704,
+    "sha256": "sha256:7bc47b50ee111e9f09752c3879b83242cb99f562a59377c603b9fb99a7e6774a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

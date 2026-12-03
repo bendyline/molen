@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.salts_mill_original_chimney",
+  "kind": "static-structure",
+  "title": "Original Chimney of Salts Mill, Saltaire",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.salts_mill_original_chimney",
+        "output": "assets/places/gc/gcw/salts_mill_original_chimney/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:217232310c48d7239515394df515db52d1782871b3342b669aa9f4cbf8ed8759"
+      }
+    ],
+    "generators": [
+      {
+        "id": "salts_mill_original_chimney",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chimney",
+        "path": "models/chimney.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

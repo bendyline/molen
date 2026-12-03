@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mahandrihono_palace_ambohimanga",
+  "kind": "static-structure",
+  "title": "Mahandrihono Palace, Ambohimanga",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mahandrihono_palace_ambohimanga",
+        "output": "assets/places/mh/mh9/mahandrihono_palace_ambohimanga/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:adb3c3d7ef9453ddf5e2ae738939886b7fc3e4cc604b20f2aa23bb25c0c40496"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mahandrihono_palace_ambohimanga",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

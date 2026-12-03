@@ -1,0 +1,398 @@
+{
+  "id": "boukoleon_palace",
+  "planId": "boukoleon_palace",
+  "title": "Boukoleon Palace",
+  "assetId": "molen.worldgen.structure.boukoleon_palace",
+  "category": "archaeological_site",
+  "mapFeatureId": "way/1184851395",
+  "wikidataId": "Q1003322",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.976181,
+    "latitude": 41.00241
+  },
+  "visualBrief": "Boukoleon Palace’s surviving Istanbul sea wall, large brick opening and mapped tower remains.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sx/sxk/boukoleon_palace/models/boukoleon-palace-surviving-sea-wall-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.ntv.com.tr/galeri/sanat/1610-yillik-bukoleon-sarayinda-restorasyon-calismalari-baslatildi%2CazSG7eXLr0GU8mVojOgnzQ",
+    "https://kultur.istanbul/istanbulun-yeni-acik-hava-muzesi-bukoleon-sarayi/",
+    "https://www.openstreetmap.org/way/1184851395"
+  ],
+  "geographicProposal": {
+    "id": "boukoleon-palace",
+    "title": "Boukoleon Palace",
+    "asset": "molen.worldgen.structure.boukoleon_palace",
+    "anchor": [
+      28.976181,
+      41.00241
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 11.006681,
+    "bounds": [
+      28.97507669353776,
+      41.002193035642804,
+      28.977098406464275,
+      41.002717564605284
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1003322",
+      "names": [
+        "Boukoleon Palace",
+        "Bukoleon Sarayı",
+        "Bucoleon Palace Ruins",
+        "Palace of Boukoleon"
+      ],
+      "maxDistance": 160
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -37.712454,
+          -19.191505
+        ],
+        [
+          -89.194281,
+          -7.647653
+        ],
+        [
+          -90.773685,
+          -0.467542
+        ],
+        [
+          -66.864207,
+          8.271034
+        ],
+        [
+          -46.785622,
+          15.618108
+        ],
+        [
+          -45.920311,
+          15.929802
+        ],
+        [
+          -39.720313,
+          16.141308
+        ],
+        [
+          -0.85691,
+          17.466007
+        ],
+        [
+          61.29429,
+          20.883507
+        ],
+        [
+          72.694558,
+          22.152545
+        ],
+        [
+          75.072064,
+          4.141084
+        ],
+        [
+          60.588599,
+          2.05941
+        ],
+        [
+          63.108924,
+          -15.428898
+        ],
+        [
+          51.406217,
+          -17.454917
+        ],
+        [
+          48.348224,
+          -1.135459
+        ],
+        [
+          7.779401,
+          -9.10594
+        ],
+        [
+          13.702164,
+          -32.238195
+        ],
+        [
+          -35.561778,
+          -19.736972
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            46.029525,
+            0.033396
+          ],
+          [
+            43.248767,
+            11.321183
+          ],
+          [
+            50.683724,
+            13.180216
+          ],
+          [
+            53.397273,
+            1.814507
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/1184851395",
+    "note": "The surviving wall axis and east tower footprint follow the map. The brick vault breaks the west portion of the exterior masonry.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:4f47b964ef21f5d6a26b8bf442b8ff1d82689900604260516b3128580e7d744f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.96
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.97
+      },
+      "shadow": {
+        "slot": "door",
+        "localRef": "masonry-void",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 1.38,
+    "module": "content/worldgen/source/places/sx/sxk/boukoleon_palace/models/boukoleon-palace-surviving-sea-wall-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "masonry-void",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.43
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "masonry-void",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97
+          },
+          "shadow": {
+            "slot": "door",
+            "localRef": "masonry-void",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.043
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 12.774367,
+    "scale": 1,
+    "focus": {
+      "center": [
+        8.553982999999999,
+        5.767686,
+        -11.347347
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "sea-facing-wall-and-square-tower",
+      "position": [
+        1.998849,
+        28.767686,
+        57.274289
+      ],
+      "lookAt": [
+        10.738387,
+        5.767686,
+        -8.517992
+      ],
+      "fov": 57
+    },
+    {
+      "name": "open-byzantine-brick-vault",
+      "position": [
+        -30.667306,
+        5.767686,
+        0.998842
+      ],
+      "lookAt": [
+        -17.446017,
+        4.767686,
+        -15.347347
+      ],
+      "fov": 60
+    },
+    {
+      "name": "tower-and-masonry-courses",
+      "position": [
+        14.894955,
+        13.767686,
+        29.530979
+      ],
+      "lookAt": [
+        46.697799,
+        5.767686,
+        0.195323
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The position and dimensions of the principal vault are estimated along the mapped wall. The model represents the surviving exterior, with the 2021 conservation photograph as its condition baseline."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -35.85551834106445,
+      -2.9887499809265137,
+      -20.94209861755371
+    ],
+    "max": [
+      66.92097473144531,
+      9.427685737609863,
+      13.194149017333984
+    ]
+  },
+  "size": [
+    102.77649307250977,
+    12.416435718536377,
+    34.136247634887695
+  ],
+  "mesh": {
+    "triangles": 2634,
+    "vertices": 5386,
+    "materials": 5,
+    "bytes": 228804,
+    "sha256": "sha256:88f31e9f38ba3bd60f9492463faa3fae47d4d0ce6adc0048f996711af6756d76"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

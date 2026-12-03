@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_mosque_of_ghardaia",
+  "kind": "static-structure",
+  "title": "Great Mosque of Ghardaïa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "mosque-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_mosque_of_ghardaia",
+        "output": "assets/places/sj/sjf/great_mosque_of_ghardaia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8d762866ac8f52d2117e67a4a01c8b4c068bb576543a9cd311c10f30837deb4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_mosque_of_ghardaia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

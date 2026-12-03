@@ -1,0 +1,294 @@
+{
+  "id": "saaz_steknik_village_north_hop_trellises",
+  "planId": "saaz_steknik_village_north_hop_trellises",
+  "title": "Stekník village north hop trellises",
+  "assetId": "molen.worldgen.structure.saaz_steknik_village_north_hop_trellises",
+  "category": "landmark",
+  "mapFeatureId": "way/303321859",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.61930787563324,
+    "latitude": 50.324387632040285
+  },
+  "visualBrief": "The mapped hop parcels use the planted row spacing and directions visible in the daylight orthophoto. Preserve the separate tilled alleys, farm tracks and trees along the plotted edge.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2c/saaz_steknik_village_north_hop_trellises/models/trellis-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1558/",
+    "https://whc.unesco.org/en/list/1558/maps/",
+    "https://zateckakrajina.cz/kulturni-krajina?lang=en",
+    "https://geoportal.gov.cz/php/micka/en/record/basic/CZ-CUZK-AGS-ORTOFOTO",
+    "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer",
+    "https://build.protomaps.com/20261130.pmtiles",
+    "https://www.openstreetmap.org/way/303321859",
+    "https://zatec-mapa.movisio.com/en"
+  ],
+  "geographicProposal": {
+    "id": "saaz-steknik-village-north-hop-trellises",
+    "title": "Stekník village north hop trellises",
+    "asset": "molen.worldgen.structure.saaz_steknik_village_north_hop_trellises",
+    "anchor": [
+      13.61930787563324,
+      50.324387632040285
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 191.9365974937425,
+    "bounds": [
+      13.617791108695647,
+      50.32388591193084,
+      13.620824642570833,
+      50.32488935707375
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Stekník village north hop trellises",
+        "Stekník village north hop trellises",
+        "Stekník hop fields"
+      ],
+      "maxDistance": 45
+    },
+    "source": "https://www.openstreetmap.org/way/303321859",
+    "note": "Registered PMTiles crop-block perimeters and orthophoto training rows, using the retained Terrarium grade. The planted volume stays within the mapped fields and preserves the independent roads, headlands and neighboring blocks.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:ea280061eccf88a9f3fe26c1e9173f99c0f725e86f7867e2153e374ec8a6af0d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "leaves": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "name": "hop bines",
+        "roughness": 0.94
+      },
+      "post": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "wire": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.36
+      }
+    },
+    "errorMeters": 1.55,
+    "module": "content/worldgen/source/places/u2/u2c/saaz_steknik_village_north_hop_trellises/models/trellis-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "leaves": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "hop bines",
+            "roughness": 0.94
+          },
+          "post": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wire": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.36
+          }
+        },
+        "errorMeters": 0.76
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "leaves": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "hop bines",
+            "roughness": 0.94
+          },
+          "post": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wire": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.36
+          }
+        },
+        "errorMeters": 0.27
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "leaves": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "hop bines",
+            "roughness": 0.94
+          },
+          "post": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wire": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.36
+          }
+        },
+        "errorMeters": 0.15
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "daylight-row-groups",
+      "position": [
+        -39.36,
+        129.56,
+        183.68
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "parallel-wires-and-open-lanes",
+      "position": [
+        -87.83674072864571,
+        7.04929055794873,
+        58.61757944794929
+      ],
+      "lookAt": [
+        -90.75217115719138,
+        2.726487176332264,
+        31.43320405662735
+      ],
+      "fov": 63
+    },
+    {
+      "name": "separate-headlands",
+      "position": [
+        -111.52000000000001,
+        119.72,
+        -83.64
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The canopy and galvanized grid represent the photographed growing season. Exact vine growth varies by row and season.",
+    "The mapped field boundaries and observed row directions are matched. Exact pole heights, cross-support spans, foliage texture and bare-period hardware positions are approximate. The native village, farm tracks and other field blocks stay separate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -100.02947998046875,
+      -0.5792543888092041,
+      -47.724578857421875
+    ],
+    "max": [
+      99.65504455566406,
+      9.707635879516602,
+      46.73988723754883
+    ]
+  },
+  "size": [
+    199.6845245361328,
+    10.286890268325806,
+    94.4644660949707
+  ],
+  "mesh": {
+    "triangles": 11330,
+    "vertices": 27540,
+    "materials": 4,
+    "bytes": 1130228,
+    "sha256": "sha256:19eaff7a0f1db30d38b80fd68fbf67de8cc0404f254dc54c17b487c1364a8cdb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

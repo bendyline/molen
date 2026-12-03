@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dominica_boiling_lake",
+  "kind": "static-structure",
+  "title": "Boiling Lake, Dominica",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dominica_boiling_lake",
+        "output": "assets/places/dd/dds/dominica_boiling_lake/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:34969fc3ed6c87018f62676b72ff8fcc66044b910d71d9650d28aece75b19871"
+      }
+    ],
+    "generators": [
+      {
+        "id": "dominica_boiling_lake",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "boiling-lake",
+        "path": "models/boiling-lake.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

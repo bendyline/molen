@@ -1,0 +1,342 @@
+{
+  "id": "congonhas_gethsemane_chapel",
+  "planId": "congonhas_gethsemane_chapel",
+  "title": "Garden of Gethsemane Chapel, Congonhas",
+  "assetId": "molen.worldgen.structure.congonhas_gethsemane_chapel",
+  "category": "brazilian-baroque-passion-chapel",
+  "mapFeatureId": "way/197820774",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -43.860680725,
+    "latitude": -20.50694535
+  },
+  "visualBrief": "The whitewashed Garden of Gethsemane chapel with a tall rounded vault, turned soapstone balustrade, dark blue paneled doorway and restrained rectangular inscription tablet.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/7h/7h2/congonhas_gethsemane_chapel/models/chapel.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/334/",
+    "https://servidor.congonhas.mg.gov.br/intranet02-uploads/documentos/EDO-1296_2024_12_27-02-2024.pdf",
+    "https://www.gov.br/iphan/pt-br/assuntos/noticias/esculturas-de-aleijadinho-retornam-as-capelas-dos-passos-em-congonhas-mg",
+    "https://www.congonhas.mg.leg.br/congonhas/passos-da-paixao-de-cristo/passos-da-paixao-de-cristo",
+    "https://www.google.com/maps/@-20.5071,-43.8605,20z/data=!3m1!1e3",
+    "https://www.openstreetmap.org/way/197820774"
+  ],
+  "geographicProposal": {
+    "id": "congonhas-gethsemane-chapel",
+    "title": "Garden of Gethsemane Chapel, Congonhas",
+    "asset": "molen.worldgen.structure.congonhas_gethsemane_chapel",
+    "anchor": [
+      -43.860680725,
+      -20.50694535
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 939.5899152929,
+    "bounds": [
+      -43.86074285616302,
+      -20.507006047186994,
+      -43.860616666344065,
+      -20.506884698131504
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Garden of Gethsemane Chapel, Congonhas",
+        "Passo do horto",
+        "Capela do Horto",
+        "Capela do Horto das Oliveiras"
+      ],
+      "maxDistance": 7
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.478114699944854,
+          3.638114250730723
+        ],
+        [
+          -3.0798101453110576,
+          -4.751713079400361
+        ],
+        [
+          4.4710344504565,
+          -3.633069433737546
+        ],
+        [
+          3.072729895822704,
+          4.756757895462215
+        ]
+      ],
+      "minimumCoverage": 0.993,
+      "basis": "Replace the exact occupied chapel shell. Preserve neighboring chapels, garden and route geometry."
+    },
+    "source": "https://www.openstreetmap.org/way/197820774",
+    "note": "Match the named PMTiles chapel outline and fit its garden-facing threshold to the retained terrain.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1962efbb3e7fe3b6629c6f7da208d84300470700a0dc4376d3ce729e28a2f5ed"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.88
+      },
+      "recess": {
+        "slot": "trim",
+        "graph": "window_punched",
+        "roughness": 0.91
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.86
+      }
+    },
+    "errorMeters": 0.17,
+    "module": "content/worldgen/source/places/7h/7h2/congonhas_gethsemane_chapel/models/chapel.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.88
+          },
+          "recess": {
+            "slot": "trim",
+            "graph": "window_punched",
+            "roughness": 0.91
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.058
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.88
+          },
+          "recess": {
+            "slot": "trim",
+            "graph": "window_punched",
+            "roughness": 0.91
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.025
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.88
+          },
+          "recess": {
+            "slot": "trim",
+            "graph": "window_punched",
+            "roughness": 0.91
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.009
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.12223292953547116,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.6,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden-path-and-domed-chapel",
+      "position": [
+        15.03834252293737,
+        4.1,
+        -8.879653943865925
+      ],
+      "lookAt": [
+        0.9867734884546201,
+        3.4,
+        0.16210515871834472
+      ],
+      "fov": 52
+    },
+    {
+      "name": "portal-and-carved-stone",
+      "position": [
+        9.626611794001324,
+        2.71,
+        1.8550593973225258
+      ],
+      "lookAt": [
+        4.045771302663942,
+        2.86,
+        0.6646311507452133
+      ],
+      "fov": 56
+    },
+    {
+      "name": "roof-cornice-and-finials",
+      "position": [
+        -12.569994548186365,
+        9.7,
+        9.893191449606395
+      ],
+      "lookAt": [
+        0,
+        4.2,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "garden-side-and-threshold",
+      "position": [
+        11.486825293391167,
+        2.35,
+        12.122410844345648
+      ],
+      "lookAt": [
+        0.7894187907636961,
+        3.15,
+        0.12968412697467577
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The exterior heights and carvings are photo-derived estimates. The separately scoped Passion tableau is preserved as a future interior subject."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.81316614151001,
+      -0.8716022968292236,
+      -5.147819519042969
+    ],
+    "max": [
+      4.81316614151001,
+      10.020000457763672,
+      5.147819519042969
+    ]
+  },
+  "size": [
+    9.62633228302002,
+    10.891602754592896,
+    10.295639038085938
+  ],
+  "mesh": {
+    "triangles": 4176,
+    "vertices": 8242,
+    "materials": 5,
+    "bytes": 350212,
+    "sha256": "sha256:2704239874c9632aa26add29b24a8be79aa9e3c4c44eff4de8f2b0b8ab38985a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holasovice_farmstead_30_south_range",
+  "kind": "static-structure",
+  "title": "No. 30 Annex and South Range, Holašovice",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holasovice_farmstead_30_south_range",
+        "output": "assets/places/u2/u2d/holasovice_farmstead_30_south_range/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e717e1b24bd9c184b5d906ee383bc742e309efac68d39ebccb190f1105b37b44"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holasovice_farmstead_30_south_range",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "id": "targu_jiu_alley_of_chairs",
+  "planId": "targu_jiu_alley_of_chairs",
+  "title": "Alley of Chairs, Târgu Jiu",
+  "assetId": "molen.worldgen.structure.targu_jiu_alley_of_chairs",
+  "category": "sculpture",
+  "mapFeatureId": "way/269780520",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.267953608146616,
+    "latitude": 45.03947209118846
+  },
+  "visualBrief": "Thirty square-ended Banpotoc travertine stools in ten triples on the public garden axis between the Gate of the Kiss and the Table of Silence.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u8/u80/targu_jiu_alley_of_chairs/models/chairs.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1473/",
+    "https://whc.unesco.org/document/199114#page=20",
+    "https://whc.unesco.org/archive/2024/whc24-46com-inf8B1-en.pdf#page=388",
+    "https://commons.wikimedia.org/wiki/File:RO_Tg_Jiu_30_scaune_p%C4%83trate_(3).jpg",
+    "https://build.protomaps.com/20261130.pmtiles",
+    "https://www.openstreetmap.org/way/269780520"
+  ],
+  "geographicProposal": {
+    "id": "targu-jiu-alley-of-chairs",
+    "title": "Alley of Chairs, Târgu Jiu",
+    "asset": "molen.worldgen.structure.targu_jiu_alley_of_chairs",
+    "anchor": [
+      23.267953608146616,
+      45.03947209118846
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 209.13119827564543,
+    "bounds": [
+      23.267472531720447,
+      45.03935520398457,
+      23.268434678191415,
+      45.039588986637604
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Alley of Chairs, Târgu Jiu",
+        "Aleea Scaunelor",
+        "The Stools’ Alley"
+      ],
+      "maxDistance": 45
+    },
+    "source": "https://www.openstreetmap.org/way/269780520",
+    "note": "Five paired station estimates register the documented 70 m band to the mapped gate and alley. The east end is estimated from the view through the Gate of the Kiss. Group station and seat spacing use photographed site proportions. The display datum includes the World Explorer gravel surface’s 0.18 m offset above the unaltered heightfield.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6098ef0e485e43ad511a24db136fa93fecb7c0603317d35e9b721ac298f9c2b3"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_travertine",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 0.1,
+    "module": "content/worldgen/source/places/u8/u80/targu_jiu_alley_of_chairs/models/chairs.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.045
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.016
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.005
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.3,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "ten-groups-and-path",
+      "position": [
+        12,
+        40,
+        48
+      ],
+      "lookAt": [
+        0,
+        0.25,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "north-three-travertine-stools",
+      "position": [
+        -5,
+        1.6,
+        -1.15
+      ],
+      "lookAt": [
+        -0.6,
+        0.34,
+        -4.4
+      ],
+      "fov": 55
+    },
+    {
+      "name": "south-recess",
+      "position": [
+        -5,
+        1.65,
+        1.1
+      ],
+      "lookAt": [
+        -1,
+        0.32,
+        4.4
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The ten triples follow the photographed arrangement and documented 70 by 10 m band. Individual station centers, spacing, and recess edges are photo estimates. Stock Terrarium controls height.",
+    "The central walk, landscaped park, Table of Silence, paired Gate benches and the Gate itself have separate placement and review scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -35.32002258300781,
+      -0.5855365991592407,
+      -10.62977409362793
+    ],
+    "max": [
+      35.319576263427734,
+      0.7138420343399048,
+      10.628937721252441
+    ]
+  },
+  "size": [
+    70.63959884643555,
+    1.2993786334991455,
+    21.25871181488037
+  ],
+  "mesh": {
+    "triangles": 17160,
+    "vertices": 33600,
+    "materials": 1,
+    "bytes": 1417080,
+    "sha256": "sha256:fd8058fa560771a76aee984227c26badf57d7e6e277f8e059287304699bf9481"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

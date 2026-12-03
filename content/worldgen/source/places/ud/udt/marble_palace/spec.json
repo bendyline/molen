@@ -1,0 +1,494 @@
+{
+  "id": "marble_palace",
+  "planId": "marble_palace",
+  "title": "Marble Palace",
+  "assetId": "molen.worldgen.structure.marble_palace",
+  "category": "palace",
+  "mapFeatureId": "relation/969622",
+  "wikidataId": "Q283120",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.326753,
+    "latitude": 59.944847
+  },
+  "visualBrief": "Rinaldi’s Marble Palace with the granite plinth, marble pilaster ranges, three enclosed air courts and the open court capped by its central clock pavilion.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ud/udt/marble_palace/models/marble-palace-court-and-embankment-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://en.rusmuseum.ru/museums/marble-palace/",
+    "https://spbcult.ru/events/vystavki/postoyannaya-ekspozitsiya-mramornogo-dvortsa/",
+    "https://www.afisha.ru/spb/museum/mramorniy-dvorec-7433/",
+    "https://www.openstreetmap.org/way/62289476"
+  ],
+  "geographicProposal": {
+    "id": "marble-palace",
+    "title": "Marble Palace",
+    "asset": "molen.worldgen.structure.marble_palace",
+    "anchor": [
+      30.326753,
+      59.944847
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        30.328134103498975,
+        59.94486496630569
+      ],
+      "modelHeight": 0,
+      "basis": "Use the open pavement east of the approach court to avoid rooftop elevations."
+    },
+    "bounds": [
+      30.325704827175876,
+      59.94468573643217,
+      30.32767177282495,
+      59.945668163649756
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q283120",
+      "names": [
+        "Marble Palace",
+        "The Marble Palace",
+        "Мраморный дворец"
+      ],
+      "maxDistance": 144
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -20.90162,
+          15.952049
+        ],
+        [
+          49.2239,
+          -17.499465
+        ],
+        [
+          37.510295,
+          -45.318443
+        ],
+        [
+          17.573194,
+          -34.475807
+        ],
+        [
+          14.679638,
+          -32.906188
+        ],
+        [
+          8.413055,
+          -44.015989
+        ],
+        [
+          1.087174,
+          -57.007152
+        ],
+        [
+          27.363337,
+          -71.523466
+        ],
+        [
+          20.606131,
+          -89.412898
+        ],
+        [
+          -53.946138,
+          -47.455804
+        ],
+        [
+          -56.438276,
+          -45.964104
+        ],
+        [
+          -45.995829,
+          -27.774317
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -20.90162,
+            15.952049
+          ],
+          [
+            49.2239,
+            -17.499465
+          ],
+          [
+            37.510295,
+            -45.318443
+          ],
+          [
+            17.573194,
+            -34.475807
+          ],
+          [
+            14.679638,
+            -32.906188
+          ],
+          [
+            8.413055,
+            -44.015989
+          ],
+          [
+            1.087174,
+            -57.007152
+          ],
+          [
+            27.363337,
+            -71.523466
+          ],
+          [
+            20.606131,
+            -89.412898
+          ],
+          [
+            -53.946138,
+            -47.455804
+          ],
+          [
+            -56.438276,
+            -45.964104
+          ],
+          [
+            -45.995829,
+            -27.774317
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -20.90162,
+          15.952049
+        ],
+        [
+          49.2239,
+          -17.499465
+        ],
+        [
+          37.510295,
+          -45.318443
+        ],
+        [
+          17.573194,
+          -34.475807
+        ],
+        [
+          14.679638,
+          -32.906188
+        ],
+        [
+          8.413055,
+          -44.015989
+        ],
+        [
+          1.087174,
+          -57.007152
+        ],
+        [
+          27.363337,
+          -71.523466
+        ],
+        [
+          20.606131,
+          -89.412898
+        ],
+        [
+          -53.946138,
+          -47.455804
+        ],
+        [
+          -56.438276,
+          -45.964104
+        ],
+        [
+          -45.995829,
+          -27.774317
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Suppress urban DSM roof heights inside the marble palace while retaining native paving."
+    },
+    "source": "https://www.openstreetmap.org/way/62289476",
+    "note": "The palace walls and enclosed air courts follow the native building relation. The flat fixture and open-square height reference avoid the rooftop bias in the raw downtown DEM.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:893243263e48c64beafcb92b15c2ba917ce5cc8820a918819bc8a209640c5f56"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.9
+      },
+      "pale": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.86
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.62
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.88
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.78
+      }
+    },
+    "errorMeters": 1.82,
+    "module": "content/worldgen/source/places/ud/udt/marble_palace/models/marble-palace-court-and-embankment-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.9
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.62
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.52
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.9
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.62
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.165
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.9
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.62
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.051
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -1,
+        13.14,
+        -31
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "open-court-and-clock",
+      "position": [
+        71,
+        11.14,
+        -78
+      ],
+      "lookAt": [
+        11,
+        13.14,
+        -48
+      ],
+      "fov": 64
+    },
+    {
+      "name": "neva-embankment-and-roofs",
+      "position": [
+        21,
+        57.14,
+        -138
+      ],
+      "lookAt": [
+        -8,
+        15.14,
+        -54
+      ],
+      "fov": 56
+    },
+    {
+      "name": "granite-base-and-marble-pilasters",
+      "position": [
+        83,
+        8.14,
+        -27
+      ],
+      "lookAt": [
+        26,
+        14.14,
+        -37
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "The model excludes the freestanding equestrian monument, interiors and fine sculptural relief. The roof pitches and overall elevations are fitted from exterior views. Host terrain sampled outside the footprint may still carry urban DSM artifacts."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -56.69845199584961,
+      -1.2999999523162842,
+      -89.6743392944336
+    ],
+    "max": [
+      49.500389099121094,
+      28.579999923706055,
+      16.222820281982422
+    ]
+  },
+  "size": [
+    106.1988410949707,
+    29.87999987602234,
+    105.89715957641602
+  ],
+  "mesh": {
+    "triangles": 20598,
+    "vertices": 41266,
+    "materials": 6,
+    "bytes": 1736604,
+    "sha256": "sha256:e877369dad43f9d579453ec6729020deeee91eca75a52a43822e7350dafbb9a9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

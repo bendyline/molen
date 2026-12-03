@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.elephanta_great_cave_north_portico",
+  "kind": "static-structure",
+  "title": "Elephanta Great Cave North Portico",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "cave-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.elephanta_great_cave_north_portico",
+        "output": "assets/places/te/te7/elephanta_great_cave_north_portico/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:83c60bcad8796df6fd43aaee4dfffea142dbc73bb0324650fc731604129ab610"
+      }
+    ],
+    "generators": [
+      {
+        "id": "elephanta_great_cave_north_portico",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

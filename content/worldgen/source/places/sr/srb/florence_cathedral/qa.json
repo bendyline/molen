@@ -39,7 +39,75 @@
       "shots/shared/north-nave-and-buttresses.png",
       "shots/shared/placement.png"
     ],
-    "notes": "All11 current shared/geographic frames inspected. Three existing256-square model graphs supply marble/tile/limestone with metricUVs and linear cream/green/pink tints; glass/doors/gold use simple colors. Each graph loads once; unloading leaves zero live model geometries. Fixture also uses its existing basalt outline material. Flat geographic fit is complemented by source-terrain views."
+    "notes": "All11 current shared/geographic frames inspected. Three existing256-square model graphs supply marble/tile/limestone with metricUVs and linear cream/green/pink tints; glass/doors/gold use simple colors. Each graph loads once; unloading leaves zero live model geometries. Fixture also uses its existing basalt outline material. Flat geographic fit is complemented by source-terrain views.",
+    "colorReview": {
+      "status": "passed",
+      "walls": "Pale cream marble with dark green outlines and pink marble insets. The insets cover larger, simpler areas in the model than in the photograph.",
+      "roof": "Rust-red terracotta dome and nave roofs with pale stone dome ribs and lantern.",
+      "accents": "Dark door and window recesses and a small gilded crown.",
+      "comparisons": [
+        "The fixed-camera authored and Neutral tone-mapped frames are byte identical. Neutral daylight still shows the red dome and pale ribs against the pale walls.",
+        "Shared marble and tile in the modeled west-front view preserve the green, pink and pale stone contrast. The same-camera district view keeps the green panel rhythm, while skyline retains the red and pale masses."
+      ],
+      "references": [
+        "https://duomo.firenze.it/en/discover/cathedral",
+        "https://2gbzzxp7mkrqpgpz.public.blob.vercel-storage.com/florence-brunelleschi/santa_maria_del_fiore_front_aerial_00.webp"
+      ],
+      "reviewedOn": "2026-12-02",
+      "inputHash": "sha256:199c2c58a6dddb739ccf45f1baa28eebc5e0313bd7e3a66b5beff4d08168605e",
+      "inspectedFrames": [
+        {
+          "path": "shots/shared/west-marble-front-and-portals.png",
+          "hash": "sha256:62697690d07216a1caf07e7b26d8d9f852fbf6812a7cbba183ddbf5a6ef82f35"
+        },
+        {
+          "path": "medium-fi/transition-skyline.png",
+          "hash": "sha256:3376303fb49cfd5322d9f190bf4e92e1051d21f62a5cf8a2999cdb935e42ba1b"
+        },
+        {
+          "path": "medium-fi/transition-district.png",
+          "hash": "sha256:2fe3ecc9ae631944c20321c001a9b20f44d0e7c42619529f35c2a92a671682c6"
+        }
+      ],
+      "portableComparison": {
+        "command": "node packages/worldgen/scripts/capture-structure-models.mjs --color-review --ids=florence_cathedral",
+        "sceneHash": "sha256:1c2cb610df127dc425d16087d6118d41e3c35fa6358a69da1a4a26d9c9ab4d5d",
+        "camera": {
+          "mode": "fixed",
+          "position": [
+            -211,
+            161,
+            191
+          ],
+          "lookAt": [
+            -3,
+            43,
+            0
+          ],
+          "fov": 43
+        },
+        "settings": {
+          "reflections": false,
+          "antialias": false,
+          "fitShadows": false,
+          "frontLight": false
+        },
+        "frames": [
+          {
+            "file": "01-authored-preview.png",
+            "hash": "sha256:62abed9cd50941e912a378ce79ce050d2a8b49c3f83043a5fd3bb888ff1c2164"
+          },
+          {
+            "file": "02-neutral-tone-mapping.png",
+            "hash": "sha256:62abed9cd50941e912a378ce79ce050d2a8b49c3f83043a5fd3bb888ff1c2164"
+          },
+          {
+            "file": "03-neutral-daylight.png",
+            "hash": "sha256:1b7a2d0e7181042db4a7204112d4e8822e54800b748a287ecb41f0bec0e78154"
+          }
+        ]
+      }
+    }
   },
   "mediumFiReview": {
     "status": "passed",

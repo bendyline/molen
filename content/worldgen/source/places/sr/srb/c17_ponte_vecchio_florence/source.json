@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.c17_ponte_vecchio_florence",
         "output": "assets/places/sr/srb/c17_ponte_vecchio_florence/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:e991dc8f923897fe6add2862d77760d30d3ee558bf21f424e475586da3ed6c41"
+        "sha256": "sha256:bd102a2062b7201e8aa4e33f46f3e47602c0dbf0665c1fbed54470e39afe8f99"
+      }
+    ],
+    "generators": [
+      {
+        "id": "c17_ponte_vecchio_florence",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

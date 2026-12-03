@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Hochzeitsturm, Darmstadt",
+  "seed": "darmstadt_wedding_tower",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-46.9776924622787, 16, 40.02619655824873],
+    "lookAt": [0, 23, 0],
+    "fov": 51
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.darmstadt_wedding_tower",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#e8f1f9", "ground": "#abb1b4", "intensity": 2.2 },
+          "sun": {
+            "direction": [-102.07247915626772, 150, 114.8965143026249],
+            "color": "#ffffff",
+            "intensity": 3.45,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.05,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

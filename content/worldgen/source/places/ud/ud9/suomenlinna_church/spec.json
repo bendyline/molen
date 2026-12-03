@@ -1,0 +1,404 @@
+{
+  "id": "suomenlinna_church",
+  "planId": "suomenlinna_church",
+  "title": "Suomenlinna Church",
+  "assetId": "molen.worldgen.structure.suomenlinna_church",
+  "category": "church",
+  "collectionId": "fortress_of_suomenlinna",
+  "mapFeatureId": "way/117426288",
+  "wikidataId": "Q3100829",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 24.986395,
+    "latitude": 60.147889
+  },
+  "visualBrief": "Suomenlinna’s cream-colored landmark church and lighthouse, with a square bell tower, green copper crown, lantern gallery, entry projection and rounded apse.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ud/ud9/suomenlinna_church/models/suomenlinna-church-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/583/",
+    "https://suomenlinna.fi/en/sights/",
+    "https://commons.wikimedia.org/wiki/File:Suomenlinna_Church.JPG",
+    "https://www.openstreetmap.org/way/117426288"
+  ],
+  "geographicProposal": {
+    "id": "suomenlinna-church",
+    "title": "Suomenlinna Church",
+    "asset": "molen.worldgen.structure.suomenlinna_church",
+    "anchor": [
+      24.986395,
+      60.147889
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 28.186616,
+    "bounds": [
+      24.986052205899746,
+      60.147687737263695,
+      24.98669219409985,
+      60.148022564480115
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q3100829",
+      "names": [
+        "Suomenlinna Church",
+        "Suomenlinnan kirkko",
+        "Sveaborgs kyrka"
+      ],
+      "maxDistance": 120
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          14.46774,
+          -1.948092
+        ],
+        [
+          3.657108,
+          18.579176
+        ],
+        [
+          -1.906129,
+          15.651487
+        ],
+        [
+          -4.410694,
+          20.404806
+        ],
+        [
+          -9.203721,
+          17.877867
+        ],
+        [
+          -14.140817,
+          15.284134
+        ],
+        [
+          -11.542054,
+          10.341566
+        ],
+        [
+          -16.994469,
+          7.46953
+        ],
+        [
+          -6.283576,
+          -12.868556
+        ],
+        [
+          -1.091591,
+          -10.152352
+        ],
+        [
+          0.387875,
+          -11.699697
+        ],
+        [
+          2.205347,
+          -12.423276
+        ],
+        [
+          4.061606,
+          -12.38988
+        ],
+        [
+          6.028687,
+          -12.067053
+        ],
+        [
+          7.862782,
+          -10.508575
+        ],
+        [
+          8.876798,
+          -8.73859
+        ],
+        [
+          8.982078,
+          -6.924079
+        ],
+        [
+          8.566498,
+          -5.109568
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/117426288",
+    "note": "The church follows its entire named Protomaps building outline. The entry projection and rounded apse align to the native map. Tower profile and trim are estimated from photographs.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:5d38c0843d287e45ee11676ffd025e181af44da7ee48b090492db7c438c9352e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.97
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.85
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.46
+      }
+    },
+    "errorMeters": 1.35,
+    "module": "content/worldgen/source/places/ud/ud9/suomenlinna_church/models/suomenlinna-church-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.46
+          }
+        },
+        "errorMeters": 0.48
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.46
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.46
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -1.562582,
+        22,
+        3.361843
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "porch-and-lighthouse",
+      "position": [
+        -49.262163,
+        24,
+        43.346215
+      ],
+      "lookAt": [
+        -1.562582,
+        22,
+        3.361843
+      ],
+      "fov": 52
+    },
+    {
+      "name": "open-grounds-and-main-entrance",
+      "position": [
+        -2.817155,
+        3,
+        26.174691
+      ],
+      "lookAt": [
+        -3.781563,
+        7,
+        7.842482
+      ],
+      "fov": 60
+    },
+    {
+      "name": "apse-copper-crown-and-lantern",
+      "position": [
+        32.814575,
+        29,
+        -11.974749
+      ],
+      "lookAt": [
+        -1.562582,
+        17,
+        3.361843
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "Exterior and entrance steps. Floor level, bell stages and roof profile are estimated from photographs and public terrain."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -17.18353271484375,
+      -0.5390380024909973,
+      -13.057929039001465
+    ],
+    "max": [
+      14.656804084777832,
+      43.819061279296875,
+      20.593902587890625
+    ]
+  },
+  "size": [
+    31.840336799621582,
+    44.35809928178787,
+    33.65183162689209
+  ],
+  "mesh": {
+    "triangles": 5884,
+    "vertices": 11450,
+    "materials": 6,
+    "bytes": 486540,
+    "sha256": "sha256:dab1a240b73a3269bf5cc9e6b0f56531470480f4115e3838c20aa8147aed7b23"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

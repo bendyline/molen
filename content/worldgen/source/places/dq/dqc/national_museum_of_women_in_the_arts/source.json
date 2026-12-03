@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_women_in_the_arts",
+  "kind": "static-structure",
+  "title": "National Museum of Women in the Arts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_women_in_the_arts",
+        "output": "assets/places/dq/dqc/national_museum_of_women_in_the_arts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:342eb369136feb6f20aee900a9ed7e8dd31cc353ecbcac154ceab02c90db7d5c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_women_in_the_arts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "women-in-the-arts-dc-model",
+        "path": "models/women-in-the-arts-dc-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

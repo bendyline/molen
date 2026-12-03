@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.djamaa_el_djazair",
+  "kind": "static-structure",
+  "title": "Djamaa El Djazaïr",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.djamaa_el_djazair",
+        "output": "assets/places/sn/snd/djamaa_el_djazair/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:81b712a19fcd39d890d0ccf671a1c5026768a894b26b038b43a7c431af2dac01"
+      }
+    ],
+    "generators": [
+      {
+        "id": "djamaa_el_djazair",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "djamaa-el-djazair-grand-mosque-model",
+        "path": "models/djamaa-el-djazair-grand-mosque-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

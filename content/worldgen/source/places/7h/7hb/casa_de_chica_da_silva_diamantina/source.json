@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casa_de_chica_da_silva_diamantina",
+  "kind": "static-structure",
+  "title": "Casa de Chica da Silva, Diamantina",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casa_de_chica_da_silva_diamantina",
+        "output": "assets/places/7h/7hb/casa_de_chica_da_silva_diamantina/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:00d022848fcb5b4665736660b6f91d78f0bd21c7598f8c9f639240471bedb4d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "casa_de_chica_da_silva_diamantina",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "capture-report.json",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

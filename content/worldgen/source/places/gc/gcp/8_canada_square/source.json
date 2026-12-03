@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.8_canada_square",
+  "kind": "static-structure",
+  "title": "8 Canada Square",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.8_canada_square",
+        "output": "assets/places/gc/gcp/8_canada_square/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:48d02e64575ff5217e6907c6a016fbe8f7618e6f77e039ff80ccd82695c81284"
+      }
+    ],
+    "generators": [
+      {
+        "id": "model-8_canada_square",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "canary-wharf-eight-canada-square-model",
+        "path": "models/canary-wharf-eight-canada-square-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

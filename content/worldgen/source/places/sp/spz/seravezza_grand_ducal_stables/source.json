@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.seravezza_grand_ducal_stables",
+  "kind": "static-structure",
+  "title": "Grand Ducal Stables, Seravezza",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.seravezza_grand_ducal_stables",
+        "output": "assets/places/sp/spz/seravezza_grand_ducal_stables/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4086fae3c88d66e7214defdead6fd3fc9d15fbc120fecf03da53bddaa49cb22f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "seravezza_grand_ducal_stables",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "stables-exterior",
+        "path": "models/stables-exterior.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png",
+      "QA-REVIEW.md"
+    ]
+  }
+}

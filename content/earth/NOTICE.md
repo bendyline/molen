@@ -1,6 +1,6 @@
 # Earth content attribution
 
-The region atlas and authored placement data use the repository's MIT license. The business
+The authored region atlas entries and placement data use the repository's MIT license. The business
 identity catalog includes BSD-3-Clause data from Name Suggestion Index; its complete copyright
 and license notice is in [businesses/README.md](businesses/README.md).
 
@@ -25,9 +25,14 @@ and [signs/README.md](signs/README.md) for pinned revisions, changes and reprodu
 The state boundary layer uses public-domain Natural Earth 1:50m admin-1 data; its upstream
 revision, source URL and hash are retained in `source/signs/us-state-boundaries.json`.
 
-The approach segment in `terrain/road-alignments.json` uses Protomaps geometry from
-© OpenStreetMap contributors under ODbL-1.0. The file records the two source snapshots
-and the local edit around the photographed Ọ̀ṣun–Òṣogbo gate.
+The approach segments in `terrain/road-alignments.json` use Protomaps geometry from
+© OpenStreetMap contributors under ODbL-1.0. The file records the source snapshots and
+the photographed passages at the Ọ̀ṣun–Òṣogbo gate and the Van Nelle boiler-house chimney.
+
+The Woodland Cemetery boundary in `world.atlas.json` derives from OpenStreetMap way 1349122414
+under ODbL-1.0. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+The attributed outline is retained in the repository's `source/landmark-regions.json`.
+
 # Airport data
 
 Runway endpoints and dimensions: OurAirports, public domain,

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tchogha_zanbil_ziggurat",
+  "kind": "static-structure",
+  "title": "Tchogha Zanbil Ziggurat",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tchogha_zanbil_ziggurat",
+        "output": "assets/places/tj/tjd/tchogha_zanbil_ziggurat/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e29df1f1b0d29d3ab445d318396066ae657c3411f4bdcbb1d897344d63f08667"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tchogha_zanbil_ziggurat",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

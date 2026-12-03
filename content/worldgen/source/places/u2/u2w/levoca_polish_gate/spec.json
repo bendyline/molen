@@ -1,0 +1,367 @@
+{
+  "id": "levoca_polish_gate",
+  "planId": "levoca_polish_gate",
+  "title": "Polish Gate, Levoča",
+  "assetId": "molen.worldgen.structure.levoca_polish_gate",
+  "category": "gate",
+  "collectionId": "levoca_spis_castle_and_the_associated_cultural_monuments",
+  "mapFeatureId": "way/451734899",
+  "wikidataId": "Q115169943",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.58414076,
+    "latitude": 49.02487962
+  },
+  "visualBrief": "A tall plastered tower on Levoča’s western wall with horizontal stone bands and a pointed pedestrian passage.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2w/levoca_polish_gate/models/levoca-polish-gate-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Leutschau_-_polska_brana.jpg",
+    "https://www.openstreetmap.org/way/451734899"
+  ],
+  "geographicProposal": {
+    "id": "levoca-polish-gate",
+    "title": "Polish Gate, Levoča",
+    "asset": "molen.worldgen.structure.levoca_polish_gate",
+    "anchor": [
+      20.58414076,
+      49.02487962
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 555.456593,
+    "bounds": [
+      20.584064201115073,
+      49.024830334202576,
+      20.5842457988898,
+      49.024950665622626
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q115169943",
+      "names": [
+        "Polish Gate, Levoča",
+        "Poľská brána",
+        "Brama Polska"
+      ],
+      "maxDistance": 65
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.639483,
+          -5.908842
+        ],
+        [
+          2.557768,
+          -5.007153
+        ],
+        [
+          5.667384,
+          -4.361499
+        ],
+        [
+          4.163673,
+          3.486525
+        ],
+        [
+          0.696379,
+          2.807477
+        ],
+        [
+          -1.967963,
+          2.295407
+        ],
+        [
+          -2.851211,
+          3.05238
+        ],
+        [
+          -3.588467,
+          2.072769
+        ],
+        [
+          -3.041,
+          1.560699
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/451734899",
+    "note": "The named tower footprint and PMTiles indoor corridor determine placement and the axis of its open pointed arch. The adjoining wall geometry follows its separate mapped traces.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:bb620d4fda805eaae5b83a05653556643538de8e1a20ce7ab77f7e6ad05c7080"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.98
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.96
+      },
+      "vault": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.78
+      }
+    },
+    "errorMeters": 0.48,
+    "module": "content/worldgen/source/places/u2/u2w/levoca_polish_gate/models/levoca-polish-gate-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "vault": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.165
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "vault": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.058
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "vault": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 0.021
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.585005,
+        7.3,
+        -1.114946
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stone-base-and-pointed-portal",
+      "position": [
+        4.49543,
+        6.8,
+        24.351294
+      ],
+      "lookAt": [
+        1.585005,
+        7.3,
+        -1.114946
+      ],
+      "fov": 53
+    },
+    {
+      "name": "mapped-corridor-through-pointed-arch",
+      "position": [
+        -1.238111,
+        2.1,
+        10.342436
+      ],
+      "lookAt": [
+        3.641707,
+        2.9,
+        -9.259293
+      ],
+      "fov": 59
+    },
+    {
+      "name": "watchtower-and-stringcourses",
+      "position": [
+        -13.694738,
+        19,
+        -26.581189
+      ],
+      "lookAt": [
+        1.585005,
+        9,
+        -1.114946
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "Roof slopes, wall heights and window placement follow the exterior photographs at medium-fi scale.",
+    "Exterior and passage. The image supports the open arch and exterior form; roof details are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.779280662536621,
+      -1.8221800327301025,
+      -6.168819904327393
+    ],
+    "max": [
+      5.9167633056640625,
+      16.24753761291504,
+      3.707036256790161
+    ]
+  },
+  "size": [
+    9.696043968200684,
+    18.06971764564514,
+    9.875856161117554
+  ],
+  "mesh": {
+    "triangles": 1188,
+    "vertices": 2368,
+    "materials": 6,
+    "bytes": 103240,
+    "sha256": "sha256:a79e4d0adb1d424d737dc0853b954e39de927648b5c24f95c2d69cb9c3f26259"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

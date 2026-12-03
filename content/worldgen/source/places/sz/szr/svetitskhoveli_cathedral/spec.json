@@ -1,0 +1,400 @@
+{
+  "id": "svetitskhoveli_cathedral",
+  "planId": "svetitskhoveli_cathedral",
+  "title": "Svetitskhoveli Cathedral",
+  "assetId": "molen.worldgen.structure.svetitskhoveli_cathedral",
+  "category": "cathedral",
+  "mapFeatureId": "way/20593299",
+  "wikidataId": "Q1152972",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.720988,
+    "latitude": 41.84227166
+  },
+  "visualBrief": "The cathedral’s long cruciform nave and layered gray roofs carry a tall sage-green window drum and slate spire. A deep open west portico and five carved eastern arches anchor the sandstone exterior.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sz/szr/svetitskhoveli_cathedral/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/708/",
+    "https://medievalblackseaproject.princeton.edu/svetitskhoveli-cathedral-erik-thuno/",
+    "https://www.wikidata.org/wiki/Q1152972",
+    "https://www.openstreetmap.org/way/20593299"
+  ],
+  "geographicProposal": {
+    "id": "svetitskhoveli-cathedral",
+    "title": "Svetitskhoveli Cathedral",
+    "asset": "molen.worldgen.structure.svetitskhoveli_cathedral",
+    "anchor": [
+      44.720988,
+      41.84227166
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 462.28,
+    "bounds": [
+      44.72056072826075,
+      41.84211528711495,
+      44.72140809532371,
+      41.84242995529799
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1152972",
+      "names": [
+        "Svetitskhoveli Cathedral",
+        "Cathedral of the Living Pillar",
+        "სვეტიცხოვლის საკათდრო ტაძარი",
+        "Swetizchoweli-Kathedrale"
+      ],
+      "maxDistance": 22
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          30.966527,
+          14.344615
+        ],
+        [
+          4.768547,
+          13.732359
+        ],
+        [
+          -23.179283,
+          13.075575
+        ],
+        [
+          -22.988541,
+          5.16077
+        ],
+        [
+          -31.820718,
+          4.960395
+        ],
+        [
+          -31.679735,
+          -0.995196
+        ],
+        [
+          -31.547045,
+          -6.661361
+        ],
+        [
+          -22.399729,
+          -6.449854
+        ],
+        [
+          -22.208987,
+          -14.342418
+        ],
+        [
+          4.387063,
+          -13.719027
+        ],
+        [
+          31.605097,
+          -13.084505
+        ],
+        [
+          31.289958,
+          0.618936
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The polygon of OpenStreetMap way 20593299 replaces the cathedral body and the fully contained cupola building part. The courtyard, enclosure and neighboring structures remain in the world map."
+    },
+    "source": "https://www.openstreetmap.org/way/20593299",
+    "note": "The principal cathedral’s long axis follows the standalone mapped building. Its west entrance fits the mapped porched projection, and the enclosure and palace retain their original placements.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0b0a3f292f4e489bd9308a391017a447518f77e81b268c5f4b7f0faef478bffc"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "ashlar": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.88
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.37
+      },
+      "timber": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.93
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.47,
+        "metallic": 0.38
+      }
+    },
+    "errorMeters": 0.48,
+    "module": "content/worldgen/source/places/sz/szr/svetitskhoveli_cathedral/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.37
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.47,
+            "metallic": 0.38
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.37
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.47,
+            "metallic": 0.38
+          }
+        },
+        "errorMeters": 0.078
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.37
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.93
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.47,
+            "metallic": 0.38
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        16.3,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "west-portico-overview",
+      "position": [
+        -67.55176446842519,
+        35,
+        -62.599992948900635
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "east-carved-faces",
+      "position": [
+        69.47310781124729,
+        17,
+        -19.377494447085066
+      ],
+      "lookAt": [
+        17.99505820887491,
+        18,
+        0.4217582947658247
+      ],
+      "fov": 48
+    },
+    {
+      "name": "under-west-portico",
+      "position": [
+        -43.472827177470045,
+        3.6,
+        -1.669070758782337
+      ],
+      "lookAt": [
+        -23.993410945166545,
+        5.6,
+        -0.5623443930210996
+      ],
+      "fov": 58
+    },
+    {
+      "name": "carved-drum-and-gables",
+      "position": [
+        39.09863961966084,
+        46,
+        38.9268079848822
+      ],
+      "lookAt": [
+        2.999176368145818,
+        33,
+        0.07029304912763745
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The principal cathedral and attached west portico are represented. The palace, enclosure, towers, gates, nearby monuments and interiors remain separate.",
+    "The mapped footprint and absolute 49 m maximum height guide the exterior proportions. Arches, the carved fan, rosette bands, and sculptures are medium-fi geometry rather than inscription or conservation records.",
+    "The 462.28 m threshold and shaded courtyard fixture reflect the coarse archived elevation samples. Actual platform height depends on the host terrain provider."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -33.53664779663086,
+      -2.5,
+      -14.732437133789062
+    ],
+    "max": [
+      31.903112411499023,
+      49.02000045776367,
+      14.734702110290527
+    ]
+  },
+  "size": [
+    65.43976020812988,
+    51.52000045776367,
+    29.46713924407959
+  ],
+  "mesh": {
+    "triangles": 27102,
+    "vertices": 53712,
+    "materials": 6,
+    "bytes": 2262616,
+    "sha256": "sha256:6276759839216885201e697162264fa436c0288b79afed1ddda767bcd4a22c9f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

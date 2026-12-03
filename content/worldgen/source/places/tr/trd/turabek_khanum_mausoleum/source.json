@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.turabek_khanum_mausoleum",
+  "kind": "static-structure",
+  "title": "Turabek Khanum Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "turabek-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.turabek_khanum_mausoleum",
+        "output": "assets/places/tr/trd/turabek_khanum_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:656d987956c2b7a8fa2380c6a0e29b1c2c94df2703c0a86ab26552249a9e3a9e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "turabek_khanum_mausoleum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

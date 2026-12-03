@@ -1,0 +1,379 @@
+{
+  "id": "halong_bay_trong_mai_islets",
+  "planId": "halong_bay_trong_mai_islets",
+  "title": "Hòn Trống Mái, Ha Long Bay",
+  "assetId": "molen.worldgen.structure.halong_bay_trong_mai_islets",
+  "category": "natural-feature",
+  "mapFeatureId": "way/480056722",
+  "wikidataId": "Q32198233",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 107.02622665,
+    "latitude": 20.8904914
+  },
+  "visualBrief": "Two folded limestone stacks rise above a low sea-cut shelf. Dark tidal notches lie beneath warm-gray fractured faces and scrub clinging to the upper ledges.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/w7/w7s/halong_bay_trong_mai_islets/models/trong-mai.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/672/",
+    "https://whc.unesco.org/en/list/672/maps/",
+    "https://halongbay.com.vn/en/places/5-hon-trong-mai",
+    "https://www.openstreetmap.org/way/480056722"
+  ],
+  "geographicProposal": {
+    "id": "halong-bay-trong-mai-islets",
+    "title": "Hòn Trống Mái, Ha Long Bay",
+    "asset": "molen.worldgen.structure.halong_bay_trong_mai_islets",
+    "anchor": [
+      107.02622665,
+      20.8904914
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      107.02599986592988,
+      20.890356653156193,
+      107.02645406921647,
+      20.890626146843804
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q32198233",
+      "names": [
+        "Hòn Trống Mái, Ha Long Bay",
+        "Hòn Gà chọi",
+        "Hòn Trống Mái",
+        "Fighting Cock Islet",
+        "Cock and Hen Islets",
+        "Les Marionnettes"
+      ],
+      "maxDistance": 43
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -9.311945769935846,
+          -8.445702731143683
+        ],
+        [
+          3.5199587401002645,
+          -8.445702731143683
+        ],
+        [
+          6.867412092164159,
+          -3.424522704910487
+        ],
+        [
+          21.651997722685337,
+          -2.029750474728644
+        ],
+        [
+          17.467681033536792,
+          5.780974007677287
+        ],
+        [
+          10.493819888681173,
+          2.154566212091595
+        ],
+        [
+          7.42532098479569,
+          6.0599284544587135
+        ],
+        [
+          -3.453902406617999,
+          1.5966573213227093
+        ],
+        [
+          -8.75403687544167,
+          2.991429547779262
+        ],
+        [
+          -16.006852470338345,
+          10.523199588060379
+        ],
+        [
+          -21.585941387340426,
+          10.24424514407292
+        ],
+        [
+          -21.585941387340426,
+          2.154566212091595
+        ]
+      ],
+      "preservePaving": true,
+      "minHeight": -1.1,
+      "basis": "Lower coarse terrain only within the mapped limestone shoal. Retain the surrounding host ocean and ferry path with the remaining terrain."
+    },
+    "source": "https://www.openstreetmap.org/way/480056722",
+    "note": "The exact paired shoreline anchors two photo-derived sea stacks and their low, partly submerged joint shoal.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:19b8126951d045e890d0e49a21b709a55c8bd8c3a172ed5745ecd4b93f69b370"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.98
+      },
+      "tide": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.91
+      },
+      "scree": {
+        "slot": "wall",
+        "graph": "gravel",
+        "roughness": 0.96
+      },
+      "leaf": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "name": "Coastal scrub color range",
+        "roughness": 0.98
+      },
+      "tidewater": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "name": "Flooded shoal",
+        "roughness": 0.44
+      }
+    },
+    "errorMeters": 1.01,
+    "module": "content/worldgen/source/places/w7/w7s/halong_bay_trong_mai_islets/models/trong-mai.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "tide": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.91
+          },
+          "scree": {
+            "slot": "wall",
+            "graph": "gravel",
+            "roughness": 0.96
+          },
+          "leaf": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "Coastal scrub color range",
+            "roughness": 0.98
+          },
+          "tidewater": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Flooded shoal",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "tide": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.91
+          },
+          "scree": {
+            "slot": "wall",
+            "graph": "gravel",
+            "roughness": 0.96
+          },
+          "leaf": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "Coastal scrub color range",
+            "roughness": 0.98
+          },
+          "tidewater": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Flooded shoal",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "tide": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.91
+          },
+          "scree": {
+            "slot": "wall",
+            "graph": "gravel",
+            "roughness": 0.96
+          },
+          "leaf": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "Coastal scrub color range",
+            "roughness": 0.98
+          },
+          "tidewater": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Flooded shoal",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.06,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.29926964507249776,
+        4.25,
+        0.02092079200654678
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "paired-limestone-stacks",
+      "position": [
+        30.9883155606332,
+        17,
+        44.268773404224994
+      ],
+      "lookAt": [
+        0,
+        4.9,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "ferry-view-through-tidal-notch",
+      "position": [
+        -34.01417467505444,
+        4.58,
+        27.69541335988479
+      ],
+      "lookAt": [
+        0.6484175643237452,
+        5.44,
+        0.04532838268085136
+      ],
+      "fov": 57
+    },
+    {
+      "name": "wet-ledges-and-jointed-face",
+      "position": [
+        -22.273858648822806,
+        3.1,
+        17.48928874746659
+      ],
+      "lookAt": [
+        -5.234063616737916,
+        3.83,
+        0.30574181254843424
+      ],
+      "fov": 52
+    },
+    {
+      "name": "reverse-sea-stack-and-connection",
+      "position": [
+        7.916738298791513,
+        12,
+        -41.54907044337391
+      ],
+      "lookAt": [
+        0.9975654835749926,
+        4,
+        0.06973597335515594
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "The combined bay shoreline and nominal sea level come from archived PMTiles and Terrarium. The roughly 12 m above-water faces, low shoal relief and vegetation are original approximations from public photographs.",
+    "This placement covers only the two named stacks. The host supplies the surrounding ocean, ferry network and other karst islands. An exact-bounds sub-waterline tint covers the shallow shoal where the merged archive coastline otherwise leaves a dry hole. Tide and waves depend on the host."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.176027297973633,
+      -1.7595292329788208,
+      -8.44570255279541
+    ],
+    "max": [
+      21.874488830566406,
+      13.130836486816406,
+      10.523200035095215
+    ]
+  },
+  "size": [
+    45.05051612854004,
+    14.890365719795227,
+    18.968902587890625
+  ],
+  "mesh": {
+    "triangles": 4660,
+    "vertices": 13956,
+    "materials": 5,
+    "bytes": 561532,
+    "sha256": "sha256:7bf84c2086b058de5d5ac0ca264a9bd2a995a0d65d28d9ce74a7eb386e31f950"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

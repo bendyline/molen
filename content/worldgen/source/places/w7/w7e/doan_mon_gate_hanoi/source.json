@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.doan_mon_gate_hanoi",
+  "kind": "static-structure",
+  "title": "Đoan Môn Gate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.doan_mon_gate_hanoi",
+        "output": "assets/places/w7/w7e/doan_mon_gate_hanoi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0eba254b18125a20a8b09f94b78ae60e2f0f7a4ab769ec43937dfddea5547f1b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "doan_mon_gate_hanoi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "doan-mon-five-arch-gate-and-pavilion-model",
+        "path": "models/doan-mon-five-arch-gate-and-pavilion-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

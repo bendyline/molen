@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pont_du_gard_roman_aqueduct",
+  "kind": "static-structure",
+  "title": "Pont du Gard (Roman Aqueduct)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pont_du_gard_roman_aqueduct",
+        "output": "assets/places/sp/spg/pont_du_gard_roman_aqueduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c214013f7c6f19880880da03f08cacd3db15c73b302944e56adc2063bf1715aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pont_du_gard_roman_aqueduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "aqueduct-model",
+        "path": "models/aqueduct-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

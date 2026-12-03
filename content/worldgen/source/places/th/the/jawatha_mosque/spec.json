@@ -1,0 +1,427 @@
+{
+  "id": "jawatha_mosque",
+  "planId": "jawatha_mosque",
+  "title": "Jawatha Historic Mosque",
+  "assetId": "molen.worldgen.structure.jawatha_mosque",
+  "category": "religious",
+  "mapFeatureId": "way/146812850",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 49.67846721410751,
+    "latitude": 25.469815090447085
+  },
+  "visualBrief": "The restored Jawatha Mosque has low lime-plastered walls, flat roofed prayer bays and three tapering corner turrets. A narrow stone stair rises beside the largest turret, and pointed plaster arches divide the shaded prayer hall into three aisles.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/th/the/jawatha_mosque/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1563/maps/",
+    "https://whc.unesco.org/document/160478",
+    "https://spa.gov.sa/en/N2280980",
+    "https://www.openstreetmap.org/way/146812850"
+  ],
+  "geographicProposal": {
+    "id": "jawatha-mosque",
+    "title": "Jawatha Historic Mosque",
+    "asset": "molen.worldgen.structure.jawatha_mosque",
+    "anchor": [
+      49.67846721410751,
+      25.469815090447085
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 140.743,
+    "bounds": [
+      49.67835544804062,
+      25.469694814965806,
+      49.67858970900743,
+      25.469920231443602
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Jawatha Historic Mosque",
+        "Jawatha mosque",
+        "Juwatha Mosque",
+        "Javatha Historical Mosque",
+        "مسجد جواثا"
+      ],
+      "maxDistance": 17
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.327947920188308,
+          7.858090320136398
+        ],
+        [
+          7.2949234284460545,
+          6.266222438775003
+        ],
+        [
+          5.516063374467194,
+          -7.737770271953195
+        ],
+        [
+          -7.096757918596268,
+          -6.134768774267286
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Suppress the exact named archived main prayer hall. The current contiguous attachments remain covered by the model bounds. All separate remains and paths remain host geometry."
+    },
+    "source": "https://www.openstreetmap.org/way/146812850",
+    "note": "The standing, restored prayer hall and its contiguous bays are installed over sampled local grade. The low archaeological perimeter and landscaping remain independent outside the model.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:44e232f34e20347d2a88b3b5f6492376fbc1b711c9093c5041c11e9e563963e3"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "patch": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.98
+      },
+      "limestone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.97
+      },
+      "pine": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.95
+      },
+      "shandal": {
+        "slot": "trim",
+        "graph": "wood_log",
+        "roughness": 0.96
+      },
+      "inset": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.43,
+    "module": "content/worldgen/source/places/th/the/jawatha_mosque/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "patch": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.98
+          },
+          "limestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.97
+          },
+          "pine": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          },
+          "shandal": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.96
+          },
+          "inset": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.155
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "patch": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.98
+          },
+          "limestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.97
+          },
+          "pine": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          },
+          "shandal": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.96
+          },
+          "inset": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.053
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "patch": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.98
+          },
+          "limestone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.97
+          },
+          "pine": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.95
+          },
+          "shandal": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.96
+          },
+          "inset": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.022
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 140.743,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.6599126070316914,
+        1.97,
+        1.2265868705805705
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "restored-mosque-and-rounded-turret-tops",
+      "position": [
+        27.212614123952967,
+        4.6,
+        23.75865384530099
+      ],
+      "lookAt": [
+        1.6283781142760607,
+        2.3,
+        1.708328047228266
+      ],
+      "fov": 41
+    },
+    {
+      "name": "stepped-approach-and-tapered-turret",
+      "position": [
+        17.826545643823998,
+        3.35,
+        13.35905200261829
+      ],
+      "lookAt": [
+        6.241982683760095,
+        2.1,
+        6.28315622721886
+      ],
+      "fov": 44
+    },
+    {
+      "name": "east-wooden-pointed-entrance",
+      "position": [
+        14.133812726029987,
+        2.1,
+        3.0221412649829618
+      ],
+      "lookAt": [
+        6.9248075343640245,
+        1.8,
+        2.3758873315069553
+      ],
+      "fov": 47
+    },
+    {
+      "name": "three-aisles-and-shandal-ceiling",
+      "position": [
+        -4.851817475701761,
+        1.55,
+        -2.800636924428977
+      ],
+      "lookAt": [
+        4.977692159999507,
+        1.15,
+        1.8874800026170997
+      ],
+      "fov": 60
+    },
+    {
+      "name": "flat-roof-and-adjacent-prayer-bays",
+      "position": [
+        -20.782593172202144,
+        21,
+        26.83437759737939
+      ],
+      "lookAt": [
+        0.9810733914634886,
+        2.15,
+        0.5809431990843241
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Standing post-restoration mosque and three accessible-to-view prayer aisles only. The documented buried predecessor, surrounding enclosure and site fixtures remain separate.",
+    "Wing boundaries, turret dimensions and stair proportions are approximate photo fits. The named hall footprint controls building replacement.",
+    "Closed exterior doors and plain interior materials represent the documented standing form. No below-ground geometry is inferred."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.511510848999023,
+      -1.031999945640564,
+      -9.731193542480469
+    ],
+    "max": [
+      10.421798706054688,
+      3.884999990463257,
+      11.41467571258545
+    ]
+  },
+  "size": [
+    19.93330955505371,
+    4.916999936103821,
+    21.145869255065918
+  ],
+  "mesh": {
+    "triangles": 5565,
+    "vertices": 11295,
+    "materials": 8,
+    "bytes": 478044,
+    "sha256": "sha256:41407a5847a48a9c3423521c7f2050e8f05f28458ec032dbece248734f47eee7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_log",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tvrdosin_all_saints_wooden_church",
+  "kind": "static-structure",
+  "title": "All Saints Wooden Church, Tvrdošín",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tvrdosin_all_saints_wooden_church",
+        "output": "assets/places/u2/u2v/tvrdosin_all_saints_wooden_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:14c375db25f825105e554e45cc84ddedba2e3890e213bcffbbd159a0d9498407"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tvrdosin_all_saints_wooden_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cite_fruges_zigzag_house_27",
+  "kind": "static-structure",
+  "title": "Maison zig-zag, 27 Rue Xavier Arnozan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cite_fruges_zigzag_house_27",
+        "output": "assets/places/ez/ezz/cite_fruges_zigzag_house_27/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9b820bd3fd89bb55aa25a55352a2b95239c229275deb1fa64a2b27f9ce81bd28"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cite_fruges_zigzag_house_27",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "zigzag-house",
+        "path": "models/zigzag-house.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

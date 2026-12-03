@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alberobello_museo_storico",
+  "kind": "static-structure",
+  "title": "Museo del Territorio Casa Pezzolla",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alberobello_museo_storico",
+        "output": "assets/places/sr/srk/alberobello_museo_storico/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f5096ea0a383e36712feabdb8225ec50377ef1714a9ffa06aebcae3d9f91137"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alberobello_museo_storico",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "museo-storico",
+        "path": "models/museo-storico.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

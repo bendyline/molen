@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holasovice_farmstead_4",
+  "kind": "static-structure",
+  "title": "Farmhouse No. 4, Holašovice",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holasovice_farmstead_4",
+        "output": "assets/places/u2/u2d/holasovice_farmstead_4/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a6b286771f5cbb8e6e86b939e1dc4bc024000383eb7ff2527b7fe678e40fec2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holasovice_farmstead_4",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

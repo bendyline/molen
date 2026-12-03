@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.el_tajin_pyramid_of_the_niches",
+  "kind": "static-structure",
+  "title": "Pyramid of the Niches, El Tajín",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.el_tajin_pyramid_of_the_niches",
+        "output": "assets/places/9g/9gd/el_tajin_pyramid_of_the_niches/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5610e430d745a9dce3810dd03acd870a92fe69eec661b43cb26c064bf8224e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "el_tajin_pyramid_of_the_niches",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "pyramid",
+        "path": "models/pyramid.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

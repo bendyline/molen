@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.20_exchange_place",
+  "kind": "static-structure",
+  "title": "20 Exchange Place",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.20_exchange_place",
+        "output": "assets/places/dr/dr5/20_exchange_place/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f4428a424f7c01f3d67526efcf424ab01ec6e0560e3d2453f432289a2f241c87"
+      }
+    ],
+    "generators": [
+      {
+        "id": "model-20_exchange_place",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "exchange-place-art-deco-setbacks-model",
+        "path": "models/exchange-place-art-deco-setbacks-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

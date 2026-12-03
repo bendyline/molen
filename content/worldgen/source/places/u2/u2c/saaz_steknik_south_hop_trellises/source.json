@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saaz_steknik_south_hop_trellises",
+  "kind": "static-structure",
+  "title": "Stekník lower hop trellises",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saaz_steknik_south_hop_trellises",
+        "output": "assets/places/u2/u2c/saaz_steknik_south_hop_trellises/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c194bc4688bac4c2096464aa776b9c4ddaf3f26c12accff7abbea04304cbd7c1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saaz_steknik_south_hop_trellises",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "trellis-model",
+        "path": "models/trellis-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "site-preview.png",
+      "preview.png",
+      "qa.json",
+      "placement-report.json"
+    ]
+  }
+}

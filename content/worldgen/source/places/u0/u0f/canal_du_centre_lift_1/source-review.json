@@ -1,0 +1,224 @@
+{
+  "candidateId": "canal_du_centre_lift_1",
+  "unescoId": 856,
+  "status": "source-reviewed; geographic-fit-pending",
+  "geometry": {
+    "recipeHash": "sha256:77702bc62f595e1d316afe9066086847795828f5078f057a5df6aa0ff1f648bf",
+    "master": {
+      "triangles": 18550,
+      "vertices": 37126,
+      "materials": 5,
+      "bytes": 1562424,
+      "sha256": "sha256:72f20c1ad87585b41a6108a0691b486ab938ec62da4dc5e4d9326762dbd3bad7"
+    },
+    "isolatedImportHash": "sha256:8e43f154677dcb7faed3b3cd83ce45285499bed411f6c869a18dc1542842d584",
+    "gltf": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "tiers": [
+      {
+        "tier": "skyline",
+        "triangles": 964,
+        "vertices": 1944,
+        "draws": 5,
+        "bytes": 81200,
+        "hash": "sha256:3562ed7a34ba7af86ac2dbd2d8d1c38f476e86f8c43aee63c00acf71f787bdc7",
+        "caissonWaterRays": 6,
+        "throughBays": [
+          0,
+          0
+        ],
+        "ramIntersection": true
+      },
+      {
+        "tier": "district",
+        "triangles": 3872,
+        "vertices": 7760,
+        "draws": 5,
+        "bytes": 308056,
+        "hash": "sha256:a1c08a843f4d636d71ac0e2c66e76906418d2315775d9fdb54dc5560b1e8afa3",
+        "caissonWaterRays": 6,
+        "throughBays": [
+          0,
+          0
+        ],
+        "ramIntersection": true
+      },
+      {
+        "tier": "street",
+        "triangles": 14014,
+        "vertices": 28038,
+        "draws": 5,
+        "bytes": 1097788,
+        "hash": "sha256:48b7eb0e678453e930a05c6463354314d1d2beddd7b70ca56909586461392ee9",
+        "caissonWaterRays": 6,
+        "throughBays": [
+          0,
+          0
+        ],
+        "ramIntersection": true
+      },
+      {
+        "tier": "closeup",
+        "triangles": 17230,
+        "vertices": 34478,
+        "draws": 5,
+        "bytes": 1348356,
+        "hash": "sha256:672ef12e7ad8551b6aae768bc865600ac3269a3eed8eb192d6ebfdee622263d3",
+        "caissonWaterRays": 6,
+        "throughBays": [
+          0,
+          0
+        ],
+        "ramIntersection": true
+      }
+    ],
+    "checks": "Deterministic source regeneration, validated GLB master and four welded tiers, 24 tank-water surface rays, eight unobstructed bay rays and four hydraulic ram intersections. Isolated asset import/inspect, scene validation and one-tick simulation passed.",
+    "portableSceneSimulationHash": "sha256:f5aedd52d43dafc927b0dcb5eefda19dd85e80f7eaf087c8cf176f2fffd0bcb6"
+  },
+  "placement": {
+    "anchor": [
+      4.175837,
+      50.4874864
+    ],
+    "heading": -0.3776537637473372,
+    "terrainReference": {
+      "anchor": [
+        4.175651898913595,
+        50.48718952101012
+      ],
+      "modelHeight": 0,
+      "basis": "Downstream stock terrain sample used in the diagnostic preview only."
+    },
+    "mapIdentity": "node/372902114, Q64682720, archive attraction 17592558946530",
+    "streamSafety": {
+      "shardPath": "structures/placements/cells/u0.json",
+      "status": "draft",
+      "defaultQuery": [],
+      "proposalQuery": [],
+      "explicitDraftQuery": [
+        "canal-du-centre-lift-1"
+      ],
+      "hasReplacement": false
+    },
+    "method": "Photo-registered horizontal control. The historic level difference uses the published relative water stages. The stock diagnostic uses pixel-centered bilinear z15 Terrarium and the lower canal sample as zero.",
+    "outcome": "Stock head-to-tail rise is 2.6901 m. The historic water step is 15.397 m. Even the best common vertical offset leaves at least 6.3535 m of error at an end. In the replay the apron and lowered east caisson are lost in the native surface while the upper aqueduct remains above it.",
+    "finerTileCheck": {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/16/33528/22086.png",
+      "httpStatus": 404
+    },
+    "archiveOwnership": {
+      "replacementIds": [],
+      "untouchedBuildings": [
+        35185574175726,
+        35185574176045,
+        35185574176135,
+        35185574176187,
+        35185711216870,
+        35185711216871,
+        35185711216872,
+        35185722714963,
+        35185722714964
+      ],
+      "untouchedRoads": [
+        35184402532210,
+        35184405150186,
+        35184522564430,
+        35184405131910,
+        35184483174080,
+        35184606944460,
+        35184673418795,
+        35184673418830,
+        35184734228790
+      ],
+      "untouchedWater": [
+        35184405162560,
+        35184673418790,
+        35184673418800,
+        318576260,
+        3013299600
+      ],
+      "reason": "The lift is a point attraction. Nearby building polygons include small control cabins, the separate machine house and adjacent sideworks. Road and water features remain independent."
+    }
+  },
+  "daylightReview": {
+    "referenceNotes": "reference-observations.json",
+    "materialGraphs": [
+      "matgraph:molen.worldgen.material.brick",
+      "matgraph:molen.worldgen.material.concrete_plain",
+      "matgraph:molen.worldgen.material.metal_painted",
+      "matgraph:molen.worldgen.material.stone_granite"
+    ],
+    "color": {
+      "main": "Direct daylight in DSCF7857 shows pale, nearly neutral silver X braces against warmer red-orange brick. The first shared replay read dark grey and rust-red. The final palette raises the steel lightness and reduces brick saturation. The paint remains lighter than shaded hoppers and black rams, while gray stone copings and aprons keep a separate neutral band.",
+      "shaded": "DSCF7860 and DSCF7861 put the silver structure largely in shade. The final obliques retain lighter edges and rails around dark steel underframes and subdued blue-green water. The tank inserts use a stable local water color. Reflected sky, vegetation, and seasonal water color are outside this approximation.",
+      "distances": "At district and skyline scale the light open gantries, darker water strips, and muted brick wings remain distinct. Street and close-up views retain tank rims, bracing, and the dark raised-caisson ram."
+    },
+    "views": "Downstream frontal silhouette, both open tank interiors, raised ram, overhead approach and three cross frames, stock interference, and the four shared material tiers.",
+    "frames": [
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/shared-downstream-silver-gantries-and-brick-headworks.png",
+        "sha256": "sha256:3d4353bfeb49b81e1947f16bff49cf4e0b4e37c4091c94001bd7d5588f189224"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/shared-east-lowered-caisson-and-raised-ram.png",
+        "sha256": "sha256:321a161dd385dc3eb29322bc5c3d477a89c50624fb82c35d6e179fef912c6363"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/shared-upper-aqueduct-and-open-tanks.png",
+        "sha256": "sha256:f9c67ea29f8d9d7137a43bf32727e26d07d42fa16f31c81636e4a7ed475d9ef9"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/shared-plan-three-stations-and-two-caissons.png",
+        "sha256": "sha256:790d22ae2f0e588aaf765a6fc66ea318ab8b963d9458196c78ea5302a0fc7c53"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/shared-stock-at-downstream-reference.png",
+        "sha256": "sha256:47a573f9a2667255dec40b4baf079c19045b94e0ec13c1dda96e5338f294b4ae"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/shared-tier-skyline.png",
+        "sha256": "sha256:9231e7674470a5816ec5b43c13dc58ad13c4f5241f0adac138e6b704a50c6a4c"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/shared-tier-district.png",
+        "sha256": "sha256:20b4496fcdf56b67d945197aa099012db9b481effb82389974bffea66ab7e50b"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/shared-tier-street.png",
+        "sha256": "sha256:13b46879157dc9ee5fad9a93cb235f0d24425e9ef655d0cc39cc81d7e43f2a94"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/shared-tier-closeup.png",
+        "sha256": "sha256:2472b2a74c4a2ada198b542ffe12b4b1aef4f4c6a941ed7676a6b76f4b9c5ac4"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/portable-lit.png",
+        "sha256": "sha256:05b2e79a4334b74fb67138e41311075c4055a1abb15c89d377e7e773048f0a1d"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/portable-turntable/angle_0.png",
+        "sha256": "sha256:4c3958958e09e0dee03abd56acb197551285bbc6ba21846a54952c12d2b0356c"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/portable-turntable/angle_1.png",
+        "sha256": "sha256:be6cf1dd2ea2620516228db999cc5518f02089f4f09257ca15ebb71543dfdffb"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/portable-turntable/angle_2.png",
+        "sha256": "sha256:5475a8fd615d7340e789dc9acd8185f66282995587c0fd6896d90d79679c6f0b"
+      },
+      {
+        "path": ".artifacts/unesco-canal-du-centre-lift-1/portable-turntable/angle_3.png",
+        "sha256": "sha256:0024a27d93e5f90fc00819a74eb5ae1539e1337fc7f0f0ecd127e8bf009d323a"
+      }
+    ]
+  },
+  "limitations": [
+    "A static September 2018 arrangement shows the west caisson raised and the east caisson lowered. Subsurface works and animation are outside the scope.",
+    "Wallonia orthophotography registers the plan. Gantry heights and small fittings are photo estimates. The modeled 43 m by 5.8 m physical caissons and 15.397 m operational rise follow waterways documentation.",
+    "Stock z15 Terrarium shows only a 2.690 m head-to-tail rise, compared with the documented 15.397 m. A common vertical adjustment leaves at least 6.353 m of error at one end. The draft remains outside Earth streaming.",
+    "The map identity is an attraction point. Nearby independently mapped buildings, roads, towpaths, and both reaches remain outside replacement scope."
+  ]
+}

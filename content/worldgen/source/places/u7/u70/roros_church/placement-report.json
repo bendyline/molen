@@ -1,0 +1,123 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "candidateId": "roros_church",
+  "assetId": "molen.worldgen.structure.roros_church",
+  "placementId": "roros-church",
+  "placementHash": "sha256:f3f89b22a1e9833b663405225040e81dc47e035928ca09d98a1db42669468aed",
+  "runtimeShard": "structures/placements/cells/u7.json",
+  "anchor": [
+    11.38777846153846,
+    62.57737930769231
+  ],
+  "heading": 0,
+  "datum": "sea-level",
+  "elevation": 651.212,
+  "mapIdentity": {
+    "name": "Røros Church",
+    "wikidataId": "Q1616892",
+    "featureIds": [
+      "way/165624467"
+    ]
+  },
+  "archive": "https://build.protomaps.com/20261128.pmtiles",
+  "tiles": [
+    {
+      "zoom": 15,
+      "x": 17420,
+      "y": 9026,
+      "hash": "sha256:140a5159d2ff53f99c99e7fa04f463af80c17e464e9cd76bf081ab11f16b6372"
+    },
+    {
+      "zoom": 15,
+      "x": 17420,
+      "y": 9027,
+      "hash": "sha256:535b3bc0ab9af26cb41163e6e7a5f1cacf1479e8474798897703038d0dad7128"
+    }
+  ],
+  "terrain": [
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17420/9026.png",
+      "tile": {
+        "zoom": 15,
+        "x": 17420,
+        "y": 9026,
+        "hash": "sha256:49373d45a8cb68bf9cf60920e7fa140fcd1dc4f35c0ea4cf66bc089c11a959a8"
+      }
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17420/9027.png",
+      "tile": {
+        "zoom": 15,
+        "x": 17420,
+        "y": 9027,
+        "hash": "sha256:b4893f2ad198e194da51184a0310dd8581db1ef463b016a11f5c3b20fc56eef2"
+      }
+    }
+  ],
+  "replacementTest": {
+    "removed": [
+      35184537713299
+    ],
+    "originalCount": 296,
+    "preservedCount": 295,
+    "minimumCoverage": 0.84
+  },
+  "sourceFrames": {
+    "buildings": [
+      {
+        "id": 165624467,
+        "pmBuildingId": 35184537713299,
+        "pmCoverage": 0.9974763216209747,
+        "areaM2": 926.1563360938501
+      }
+    ],
+    "pmPoi": {
+      "layer": "pois",
+      "id": 35184537713299,
+      "properties": {
+        "name": "Røros kirke",
+        "kind_detail": "christian",
+        "name:en": "Røros Church",
+        "kind": "place_of_worship",
+        "min_zoom": 15
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.387790441513062,
+          62.57738761394177
+        ]
+      }
+    },
+    "separateChapel": {
+      "feature": "way/324548213",
+      "version": 8,
+      "name": "Røros kapell",
+      "latitudeRange": [
+        62.579015,
+        62.579204
+      ]
+    },
+    "aerialOrientation": {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/72217/139364",
+      "dateRead": "2026-11-29",
+      "attribution": "Esri World Imagery and its data providers",
+      "usage": "Visual orientation reference only. The copper tower roof and approach path identify the southeast projection as the principal entrance.",
+      "hash": "sha256:e92a13bd88b4303a191bffef6f4e719d7b00b4958cad5a007595dab1d5ea93d7"
+    },
+    "entranceAzimuth": 143.2470091451092
+  },
+  "mediumFiTerrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:e5466632b009eca41f97bb38b78b78efb31ae8c7c702c77d866115ef96edeb7b"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:6beda6db41bc079a5ca561c26d2093809f3694030096d7d25550901feb81a442"
+    }
+  },
+  "groundRestoration": true,
+  "rendererUnloadPassed": true,
+  "notes": "The exact native church ring matches 99.748 percent of its area in Protomaps. The aerial image confirms the 143.247 degree southeast tower entrance. The lit terrain follows the rising churchyard grade. The runtime keeps 295 other archived building fragments. The chapel is a separate way over 150 m away and lies outside the replacement."
+}

@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.a17_salesforce_tower_san_francisco",
         "output": "assets/places/9q/9q8/a17_salesforce_tower_san_francisco/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:2079b4274a577aed68b9d6312889009d49c36da3b70ba15ab278e294d4df8142"
+        "sha256": "sha256:a53bded21c4bea11b3cc17c33f2ac904fba1e91044c67d22fc4d410c812fb1a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "a17_salesforce_tower_san_francisco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

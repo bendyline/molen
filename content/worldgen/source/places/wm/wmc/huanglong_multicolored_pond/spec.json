@@ -1,0 +1,443 @@
+{
+  "id": "huanglong_multicolored_pond",
+  "planId": "huanglong_multicolored_pond",
+  "title": "Huanglong Multicolored Pond",
+  "assetId": "molen.worldgen.structure.huanglong_multicolored_pond",
+  "category": "natural-feature",
+  "mapFeatureId": "way/344950975",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 103.83302628993988,
+    "latitude": 32.72590662460368
+  },
+  "visualBrief": "Pale yellow travertine rims divide Huanglong’s upper pond into hundreds of shallow terraces. Clear turquoise, jade and sandy cells step through the valley, with low shrubs among the mineral deposits.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wm/wmc/huanglong_multicolored_pond/models/huanglong-pond.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/638/",
+    "https://whc.unesco.org/document/153934",
+    "https://build.protomaps.com/20261128.pmtiles",
+    "https://www.openstreetmap.org/way/344950975"
+  ],
+  "geographicProposal": {
+    "id": "huanglong-multicolored-pond",
+    "title": "Huanglong Multicolored Pond",
+    "asset": "molen.worldgen.structure.huanglong_multicolored_pond",
+    "anchor": [
+      103.83302628993988,
+      32.72590662460368
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 3560,
+    "bounds": [
+      103.83226464399031,
+      32.72517336700443,
+      103.83404811016389,
+      32.726736909111295
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Huanglong Multicolored Pond",
+        "Multicolored Pond",
+        "Multi-colored pool",
+        "五彩池"
+      ],
+      "maxDistance": 180
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -41.445876512356456,
+          73.34664207168439
+        ],
+        [
+          -56.01473007427569,
+          48.73030329292008
+        ],
+        [
+          -59.28016276918862,
+          17.08072486682474
+        ],
+        [
+          -69.32764798430534,
+          -13.815292170399927
+        ],
+        [
+          -56.26591720465361,
+          -29.640081385532596
+        ],
+        [
+          -36.17094677442018,
+          -44.962496337248155
+        ],
+        [
+          17.583099126454254,
+          -49.483864685365035
+        ],
+        [
+          75.10495198299745,
+          -90.42736693612628
+        ],
+        [
+          93.69279963096338,
+          -64.30390537604633
+        ],
+        [
+          85.15243719811416,
+          -22.606841732244426
+        ],
+        [
+          52.498110248984844,
+          13.815292172187068
+        ],
+        [
+          23.862777385902202,
+          32.65432694995099
+        ],
+        [
+          16.8295377353205,
+          65.55984102952554
+        ],
+        [
+          -17.583099126454254,
+          79.62632033133617
+        ]
+      ],
+      "minHeight": -14,
+      "preservePaving": true,
+      "basis": "Replace smoothed raster only within the archived water polygon. Retain the surrounding preserved trails, temple and valley."
+    },
+    "waterCutout": {
+      "outlines": [
+        [
+          [
+            -41.445876512356456,
+            73.34664207168439
+          ],
+          [
+            -56.01473007427569,
+            48.73030329292008
+          ],
+          [
+            -59.28016276918862,
+            17.08072486682474
+          ],
+          [
+            -69.32764798430534,
+            -13.815292170399927
+          ],
+          [
+            -56.26591720465361,
+            -29.640081385532596
+          ],
+          [
+            -36.17094677442018,
+            -44.962496337248155
+          ],
+          [
+            17.583099126454254,
+            -49.483864685365035
+          ],
+          [
+            75.10495198299745,
+            -90.42736693612628
+          ],
+          [
+            93.69279963096338,
+            -64.30390537604633
+          ],
+          [
+            85.15243719811416,
+            -22.606841732244426
+          ],
+          [
+            52.498110248984844,
+            13.815292172187068
+          ],
+          [
+            23.862777385902202,
+            32.65432694995099
+          ],
+          [
+            16.8295377353205,
+            65.55984102952554
+          ],
+          [
+            -17.583099126454254,
+            79.62632033133617
+          ]
+        ]
+      ],
+      "basis": "Replace the single flat native water surface for this exact terraced group. Other valley streams remain native."
+    },
+    "source": "https://www.openstreetmap.org/way/344950975",
+    "note": "A fixed geographic basin fits the archive outline and local stepped grade. Surrounding boardwalk and temple geometry are outside the model.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:3f657415d499c009453c807a261704d0835ef9e7b3e96d9caa4f839a188e0347"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "calcite": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.89
+      },
+      "silt": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.92
+      },
+      "pool": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "name": "Mineral-blue terrace water",
+        "roughness": 0.34
+      },
+      "leaf": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "name": "Alpine shrubs and grasses",
+        "roughness": 0.96
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_log",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 3.5,
+    "module": "content/worldgen/source/places/wm/wmc/huanglong_multicolored_pond/models/huanglong-pond.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "calcite": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.89
+          },
+          "silt": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.92
+          },
+          "pool": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Mineral-blue terrace water",
+            "roughness": 0.34
+          },
+          "leaf": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Alpine shrubs and grasses",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 1.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "calcite": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.89
+          },
+          "silt": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.92
+          },
+          "pool": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Mineral-blue terrace water",
+            "roughness": 0.34
+          },
+          "leaf": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Alpine shrubs and grasses",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.58
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "calcite": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.89
+          },
+          "silt": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.92
+          },
+          "pool": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "Mineral-blue terrace water",
+            "roughness": 0.34
+          },
+          "leaf": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Alpine shrubs and grasses",
+            "roughness": 0.96
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.19
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.54,
+    "focus": {
+      "center": [
+        5,
+        2,
+        3
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "upper-pond-overview",
+      "position": [
+        -103,
+        76,
+        116
+      ],
+      "lookAt": [
+        8,
+        2.2,
+        -4
+      ],
+      "fov": 51
+    },
+    {
+      "name": "across-the-calcite-lips",
+      "position": [
+        -48,
+        15,
+        73
+      ],
+      "lookAt": [
+        0,
+        2.3,
+        -20
+      ],
+      "fov": 55
+    },
+    {
+      "name": "turquoise-pools-downvalley",
+      "position": [
+        20,
+        33,
+        89
+      ],
+      "lookAt": [
+        19,
+        1,
+        -42
+      ],
+      "fov": 54
+    },
+    {
+      "name": "turn-in-the-boardwalk",
+      "position": [
+        -94,
+        25,
+        45
+      ],
+      "lookAt": [
+        -12,
+        2,
+        13
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The mapped outline anchors the upper terrace group. Individual pools, wet stage and exact calcite lips use photo-guided reconstruction.",
+    "The step grades use the local Terrarium slope and meet the host terrain at the perimeter. Huanglong Temple and the mapped boardwalk remain independently supplied by the host."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -69.32764434814453,
+      -5.21999979019165,
+      -90.4273681640625
+    ],
+    "max": [
+      93.69280242919922,
+      8.78335952758789,
+      79.6263198852539
+    ]
+  },
+  "size": [
+    163.02044677734375,
+    14.003359317779541,
+    170.0536880493164
+  ],
+  "mesh": {
+    "triangles": 28380,
+    "vertices": 77280,
+    "materials": 5,
+    "bytes": 3125824,
+    "sha256": "sha256:99283c31c70f45f33b6efb091ace1e3537cb2552c427d900f5c7a2e91c2c514f"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_log",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

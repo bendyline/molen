@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.montebello_castle_bellinzona",
+  "kind": "static-structure",
+  "title": "Montebello Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.montebello_castle_bellinzona",
+        "output": "assets/places/u0/u0n/montebello_castle_bellinzona/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:20abebb2174a78596c847050f50cdd3f0f25dad97b8b487bd615efd5d1d2ccea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "montebello_castle_bellinzona",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "montebello-castle-bellinzona-model",
+        "path": "models/montebello-castle-bellinzona-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

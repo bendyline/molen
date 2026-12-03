@@ -1,0 +1,255 @@
+{
+  "id": "levoca_east_fortification_walls",
+  "planId": "levoca_east_fortification_walls",
+  "title": "Eastern Fortification Walls, Levoča",
+  "assetId": "molen.worldgen.structure.levoca_east_fortification_walls",
+  "category": "fortification",
+  "collectionId": "levoca_spis_castle_and_the_associated_cultural_monuments",
+  "mapFeatureId": "way/472318839",
+  "wikidataId": "Q6535830",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.59275323,
+    "latitude": 49.02563553
+  },
+  "visualBrief": "Surviving mapped eastern Levoča wall runs, with weathered stone faces, coping and distinct levels for retaining walls and parapets.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2w/levoca_east_fortification_walls/models/levoca-east-fortification-walls-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.hrady-zriceniny.cz/SK_levoca.htm",
+    "https://www.hrady-zriceniny.cz/SK_levoca.htm",
+    "https://www.openstreetmap.org/way/472318839"
+  ],
+  "geographicProposal": {
+    "id": "levoca-east-fortification-walls",
+    "title": "Eastern Fortification Walls, Levoča",
+    "asset": "molen.worldgen.structure.levoca_east_fortification_walls",
+    "anchor": [
+      20.59275323,
+      49.02563553
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 561.889204,
+    "bounds": [
+      20.591445900697988,
+      49.02338220654557,
+      20.59403029930724,
+      49.02726037592084
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q6535830",
+      "names": [
+        "Eastern Fortification Walls, Levoča",
+        "Eastern Levočské hradby",
+        "Eastern Fortification Walls, Levoča"
+      ],
+      "maxDistance": 537.720178
+    },
+    "source": "https://www.openstreetmap.org/way/472318839",
+    "note": "OpenStreetMap wall traces set the alignment and endpoints. Nearby PMTiles roads and paths provide clearance at mapped crossings. Terrain tiles set the base grades.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1826207c1c116b0f66af343ccbafb99dbfa8af66d8316680cc1f2850829c3e9c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "foot": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.98
+      },
+      "cap": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 1.25,
+    "module": "content/worldgen/source/places/u2/u2w/levoca_east_fortification_walls/models/levoca-east-fortification-walls-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "foot": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.39
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "foot": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "foot": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.055
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.691284,
+        2.127508,
+        1.183326
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rampart-and-terrain",
+      "position": [
+        58.686298,
+        13.827508,
+        -23.241424
+      ],
+      "lookAt": [
+        1.691284,
+        2.127508,
+        1.183326
+      ],
+      "fov": 58
+    },
+    {
+      "name": "wall-stonework-and-preserved-gaps",
+      "position": [
+        30.299627,
+        4.027508,
+        2.433407
+      ],
+      "lookAt": [
+        1.691284,
+        1.527508,
+        1.183326
+      ],
+      "fov": 61
+    },
+    {
+      "name": "mapped-wall-runs-and-street-gaps",
+      "position": [
+        274.033512,
+        273.568422,
+        248.068339
+      ],
+      "lookAt": [
+        -1.104408,
+        -0.172492,
+        34.981251
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "Wall heights, thickness and coping profiles are estimated from reference photographs and sampled ground. Gaps in the mapped circuit remain open."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -93.97853088378906,
+      -14.211996078491211,
+      -178.9416961669922
+    ],
+    "max": [
+      91.24822998046875,
+      14.765478134155273,
+      249.24024963378906
+    ]
+  },
+  "size": [
+    185.2267608642578,
+    28.977474212646484,
+    428.18194580078125
+  ],
+  "mesh": {
+    "triangles": 2534,
+    "vertices": 5068,
+    "materials": 3,
+    "bytes": 215360,
+    "sha256": "sha256:bd35d8a93763c1851393f63060a6ad75b43be2545514906fb9d9b5098469560e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

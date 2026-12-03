@@ -1,0 +1,146 @@
+{
+  "format": "molen/structure-map-frame@1",
+  "source": "OpenStreetMap contributors and Protomaps PMTiles",
+  "sourceUrl": "https://www.openstreetmap.org/way/631074476",
+  "coordinateSpace": "model-local-xz",
+  "mappedIdentity": {
+    "name": "Japanese Covered Bridge, Hội An",
+    "wikidataId": "Q1091054",
+    "featureIds": [
+      "way/631074476",
+      "way/39268284",
+      "node/5959529650",
+      "node/6402094672",
+      "node/6402094674",
+      "node/6402094673",
+      "node/2999210413",
+      "node/14137061121",
+      "node/2987273573",
+      "node/5959529651",
+      "node/5959529652",
+      "node/470538283"
+    ]
+  },
+  "identityStatus": "named-native-bridge-and-footway",
+  "anchor": [108.32602299999999, 15.87711725],
+  "heading": 0,
+  "axis": "+X east, +Z south. The exact eastbound footway defines the fixed deck axis.",
+  "geometry": {
+    "outline": [
+      [-8.783538954332471, -4.750967935891822],
+      [-3.901284709572792, -4.463776509277523],
+      [-3.3269018568098545, -11.643562160898],
+      [5.288840923458338, -11.069179309066385],
+      [4.714458072558045, -3.6022022317629308],
+      [9.30952088907361, -3.3150108058471233],
+      [8.735138036310673, 3.2903919923119247],
+      [-9.357921805232763, 1.8544348641298711],
+      [-8.783538954332471, -4.750967935891822]
+    ],
+    "nativeBuildingOutline": [
+      [-8.790670651942492, -4.870228250976652],
+      [-3.8867398854345083, -4.469478000886738],
+      [-3.287132630124688, -11.760907285381109],
+      [5.225148940458894, -11.059594138059765],
+      [4.625541687011719, -3.734769227448851],
+      [9.42239972949028, -3.334018997848034],
+      [9.090474285185337, 0.7068787552416325],
+      [8.876328838989139, 3.244962921598926],
+      [-9.336741546168923, 1.7310180142521858],
+      [-9.090474279597402, -0.7068787775933743]
+    ],
+    "walkwayEndpoints": [
+      [-9.090474279597402, -0.7068787775933743],
+      [9.090474285185337, 0.7068787552416325]
+    ],
+    "deckProfile": [
+      [-9.090474, 0.10322, -0.706879],
+      [-8.080422, 0.204198, -0.628337],
+      [-7.070369, 0.30201, -0.549795],
+      [-6.060316, 0.393587, -0.471253],
+      [-5.050263, 0.476048, -0.39271],
+      [-4.040211, 0.546791, -0.314168],
+      [-3.030158, 0.603569, -0.235626],
+      [-2.020105, 0.644558, -0.157084],
+      [-1.010053, 0.668416, -0.078542],
+      [0, 0.67432, 0],
+      [1.010053, 0.661994, 0.078542],
+      [2.020105, 0.631713, 0.157084],
+      [3.030158, 0.584302, 0.235626],
+      [4.040211, 0.521102, 0.314168],
+      [5.050263, 0.443937, 0.39271],
+      [6.060316, 0.355053, 0.471253],
+      [7.070369, 0.257054, 0.549795],
+      [8.080422, 0.15282, 0.628337],
+      [9.090474, 0.04542, 0.706879]
+    ],
+    "shrinePlan": {
+      "extent": [-9.174441282423604, 9.135566847952687],
+      "deckNorth": -4.174061746958343,
+      "deckSouth": 2.5470472064746277,
+      "shrineWest": -4.189019553732904,
+      "shrineEast": 4.352012880326664,
+      "shrineNorth": -11.470671134759478
+    },
+    "waterBasis": {
+      "fixtureElevationMeters": 9.667,
+      "fixtureRelativeElevation": -1.77,
+      "coarseHostPredictedElevationMeters": 2.15,
+      "fixtureOffsetMeters": 7.517,
+      "basis": "The local fixture places water below the photographed masonry bridge opening, using the exact native river polygon with render-only terrain clipping. The native Thu Bồn river spans a broad tidal tile, whose sampled water renderer estimates 2.15 m. The approach raster is about 11.4 m by the bridge.",
+      "openIssue": "The host’s composite tidal river stage and coarse local terrain differ substantially. The layout and bridge proportions are reviewed with the bounded local fixture. Native water geometry and runtime hydrology remain host-owned.",
+      "hostHook": "TerrainSemanticsRendererOptions.waterFeatureStyle(feature, { polygon, context }) can supply an elevation. The same OSM river polygon also represents downstream water, so a site-level override requires a separate local water feature or a corrected source stage."
+    }
+  },
+  "elements": [
+    {
+      "type": "way",
+      "id": 631074476,
+      "nodeIds": [
+        5959529650, 6402094672, 6402094674, 6402094673, 2999210413, 14137061121, 2987273573,
+        5959529651, 5959529652, 470538283, 5959529650
+      ],
+      "tags": { "building": "bridge", "layer": "1", "name": "Chùa Cầu", "wikidata": "Q1091054" }
+    },
+    {
+      "type": "way",
+      "id": 39268284,
+      "nodeIds": [470538283, 2987273573],
+      "tags": {
+        "alt_name": "Lai Viễn Kiều",
+        "alt_name:zh": "日本廊桥",
+        "bridge": "yes",
+        "covered": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "maxheight:signed": "no",
+        "name": "Chùa Cầu",
+        "name:en": "Japanese Bridge",
+        "name:es": "Puente Japonés",
+        "name:fr": "Pont Japonais",
+        "name:ja": "来遠橋",
+        "name:pl": "Most Japoński",
+        "name:th": "สะพานญี่ปุ่น",
+        "name:vi": "Chùa Cầu",
+        "name:zh": "來遠橋",
+        "name:zh-Hans": "来远桥",
+        "name:zh-Hant": "來遠橋",
+        "surface": "wood",
+        "tourism": "attraction",
+        "vehicle": "no",
+        "wikidata": "Q1091054",
+        "wikipedia": "vi:Chùa Cầu"
+      }
+    },
+    { "type": "node", "id": 5959529650, "coordinate": [108.3259409, 15.877161] },
+    { "type": "node", "id": 6402094672, "coordinate": [108.3259867, 15.8771574] },
+    { "type": "node", "id": 6402094674, "coordinate": [108.3259923, 15.8772229] },
+    { "type": "node", "id": 6402094673, "coordinate": [108.3260718, 15.8772166] },
+    { "type": "node", "id": 2999210413, "coordinate": [108.3260662, 15.8771508] },
+    { "type": "node", "id": 14137061121, "coordinate": [108.326111, 15.8771472] },
+    { "type": "node", "id": 2987273573, "coordinate": [108.3261079, 15.8771109] },
+    { "type": "node", "id": 5959529651, "coordinate": [108.3261059, 15.8770881] },
+    { "type": "node", "id": 5959529652, "coordinate": [108.3259358, 15.8771017] },
+    { "type": "node", "id": 470538283, "coordinate": [108.3259381, 15.8771236] }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_nicolicchio_pantalica",
+  "kind": "static-structure",
+  "title": "San Nicolicchio, Pantalica",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_nicolicchio_pantalica",
+        "output": "assets/places/sq/sqd/san_nicolicchio_pantalica/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b753845767a6dfabdef35a3dcb042a2d6044fc778d0b48f55b7d34566b70a297"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_nicolicchio_pantalica",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-nicolicchio-pantalica-model",
+        "path": "models/san-nicolicchio-pantalica-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

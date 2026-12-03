@@ -1,0 +1,555 @@
+{
+  "id": "mercedes_benz_stadium",
+  "planId": "mercedes_benz_stadium",
+  "title": "Mercedes-Benz Stadium",
+  "assetId": "molen.worldgen.structure.mercedes_benz_stadium",
+  "category": "stadium",
+  "mapFeatureId": "way/536744534",
+  "wikidataId": "Q7007552",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.4008333,
+    "latitude": 33.7552778
+  },
+  "visualBrief": "Mercedes-Benz Stadium with eight parked roof petals, a circular opening, the inner halo scoreboard, angular metal cladding and the glazed wall facing downtown Atlanta.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dn/dn5/mercedes_benz_stadium/models/mercedes-benz-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.hok.com/projects/view/mercedes-benz-stadium/",
+    "https://www.mercedesbenzstadium.com/news/the-roof-at-mercedes-benz-stadium-closes-for-the-first-time",
+    "https://www.openstreetmap.org/way/536744534"
+  ],
+  "geographicProposal": {
+    "id": "mercedes-benz-stadium",
+    "title": "Mercedes-Benz Stadium",
+    "asset": "molen.worldgen.structure.mercedes_benz_stadium",
+    "anchor": [
+      -84.4008333,
+      33.7552778
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 307.44334,
+    "bounds": [
+      -84.40249740922,
+      33.754241745778685,
+      -84.39920499077849,
+      33.756589068409795
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q7007552",
+      "names": [
+        "Mercedes-Benz Stadium",
+        "Atlanta Stadium"
+      ],
+      "maxDistance": 145
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -21.712952,
+          -143.970583
+        ],
+        [
+          -77.485436,
+          -122.151659
+        ],
+        [
+          -115.867197,
+          -94.410527
+        ],
+        [
+          -124.058144,
+          -87.931671
+        ],
+        [
+          -143.966311,
+          -42.501876
+        ],
+        [
+          -152.018428,
+          10.775721
+        ],
+        [
+          -133.535579,
+          46.219741
+        ],
+        [
+          -132.906218,
+          51.084378
+        ],
+        [
+          -94.950201,
+          95.021844
+        ],
+        [
+          -42.86133,
+          111.474687
+        ],
+        [
+          18.973381,
+          113.333701
+        ],
+        [
+          73.644483,
+          91.871534
+        ],
+        [
+          121.448147,
+          57.396157
+        ],
+        [
+          125.261334,
+          46.297664
+        ],
+        [
+          141.550675,
+          11.265526
+        ],
+        [
+          148.705028,
+          -40.720757
+        ],
+        [
+          131.490156,
+          -80.963009
+        ],
+        [
+          94.200521,
+          -124.890154
+        ],
+        [
+          43.000159,
+          -138.627169
+        ],
+        [
+          39.955163,
+          -141.232083
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Only the native stadium footprint."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -21.712952,
+          -143.970583
+        ],
+        [
+          -77.485436,
+          -122.151659
+        ],
+        [
+          -115.867197,
+          -94.410527
+        ],
+        [
+          -124.058144,
+          -87.931671
+        ],
+        [
+          -143.966311,
+          -42.501876
+        ],
+        [
+          -152.018428,
+          10.775721
+        ],
+        [
+          -133.535579,
+          46.219741
+        ],
+        [
+          -132.906218,
+          51.084378
+        ],
+        [
+          -94.950201,
+          95.021844
+        ],
+        [
+          -42.86133,
+          111.474687
+        ],
+        [
+          18.973381,
+          113.333701
+        ],
+        [
+          73.644483,
+          91.871534
+        ],
+        [
+          121.448147,
+          57.396157
+        ],
+        [
+          125.261334,
+          46.297664
+        ],
+        [
+          141.550675,
+          11.265526
+        ],
+        [
+          148.705028,
+          -40.720757
+        ],
+        [
+          131.490156,
+          -80.963009
+        ],
+        [
+          94.200521,
+          -124.890154
+        ],
+        [
+          43.000159,
+          -138.627169
+        ],
+        [
+          39.955163,
+          -141.232083
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Replace coarse ground under the bowl with the authored field, concourse slab and exterior supports."
+    },
+    "source": "https://www.openstreetmap.org/way/536744534",
+    "note": "The mapped perimeter determines the wall location. The aerial roof center aligns the playing area and aperture. The match field is modeled broadly east–west, with its elevation estimated below the surrounding plazas.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:3dd9ad692eff7abf6570466e8d522a6bc4294c59d29fab98fbb8fe3925fc5e1f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.82
+      },
+      "membrane": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.76
+      },
+      "seats": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#e4edf4",
+        "roughness": 0.38
+      },
+      "turf": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.98
+      },
+      "mark": {
+        "slot": "trim",
+        "localRef": "palette:#fffef3",
+        "roughness": 0.93
+      }
+    },
+    "errorMeters": 6.4,
+    "module": "content/worldgen/source/places/dn/dn5/mercedes_benz_stadium/models/mercedes-benz-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#e4edf4",
+            "roughness": 0.38
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          },
+          "mark": {
+            "slot": "trim",
+            "localRef": "palette:#fffef3",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 1.6
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#e4edf4",
+            "roughness": 0.38
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          },
+          "mark": {
+            "slot": "trim",
+            "localRef": "palette:#fffef3",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.42
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#e4edf4",
+            "roughness": 0.38
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          },
+          "mark": {
+            "slot": "trim",
+            "localRef": "palette:#fffef3",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.11
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -3.72,
+        28.8,
+        -25.67
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "eight-petals-and-aperture",
+      "position": [
+        184.28,
+        308.8,
+        111.33
+      ],
+      "lookAt": [
+        -3.72,
+        36.8,
+        -25.67
+      ],
+      "fov": 58
+    },
+    {
+      "name": "window-to-the-city",
+      "position": [
+        213.28,
+        11.8,
+        65.33
+      ],
+      "lookAt": [
+        57.28,
+        29.8,
+        -30.67
+      ],
+      "fov": 59
+    },
+    {
+      "name": "football-field-and-halo",
+      "position": [
+        79.28,
+        22.8,
+        6.33
+      ],
+      "lookAt": [
+        -38.72,
+        27.8,
+        -34.67
+      ],
+      "fov": 69
+    }
+  ],
+  "limitations": [
+    "The retractable roof is shown open in a fixed position. Field elevation and finish details are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -152.30126953125,
+      -13.600000381469727,
+      -143.9705810546875
+    ],
+    "max": [
+      148.98809814453125,
+      85.4260025024414,
+      113.33370208740234
+    ]
+  },
+  "size": [
+    301.28936767578125,
+    99.02600288391113,
+    257.30428314208984
+  ],
+  "mesh": {
+    "triangles": 19760,
+    "vertices": 39804,
+    "materials": 8,
+    "bytes": 1674544,
+    "sha256": "sha256:89aaaa3de9e5e8c3451a87953ffea67205f08a19ad9aed174e1cd93553d382d3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

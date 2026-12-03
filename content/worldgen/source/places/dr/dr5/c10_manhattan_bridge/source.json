@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.c10_manhattan_bridge",
         "output": "assets/places/dr/dr5/c10_manhattan_bridge/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:176fb1cdeee1fc851c953914cb305c5eac669554a49ce5143d51577671832eba"
+        "sha256": "sha256:65bbe79c01ce86049ef58f233ba1452badce4901741ab4157d264bfa57d501fe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "c10_manhattan_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

@@ -1,0 +1,349 @@
+{
+  "id": "saint_stepanos_monastery",
+  "planId": "saint_stepanos_monastery",
+  "title": "Saint Stepanos Monastery",
+  "assetId": "molen.worldgen.structure.saint_stepanos_monastery",
+  "category": "religious",
+  "mapFeatureId": "way/376628062",
+  "wikidataId": "Q957628",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 45.473344,
+    "latitude": 38.97907
+  },
+  "visualBrief": "Saint Stepanos Monastery in the Aras foothills, with a faceted reddish church drum, scalloped umbrella roof, open belfry, masonry enclosure and ranges of cells.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tn/tnb/saint_stepanos_monastery/models/saint-stepanos-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Aras_-_Jolfa_-_St._Stepanos_Monastery_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saint_Stepanos_Monastery_in_Jolfa.jpg",
+    "https://commons.wikimedia.org/wiki/File:Detail_of_Church_of_St._Stephanos_-_14th-Century_Armenian_Church_-_Near_Jolfa_-_Iranian_Azerbaijan_-_Iran_(7421397910).jpg",
+    "https://www.openstreetmap.org/way/376628062"
+  ],
+  "geographicProposal": {
+    "id": "saint-stepanos-monastery",
+    "title": "Saint Stepanos Monastery",
+    "asset": "molen.worldgen.structure.saint_stepanos_monastery",
+    "anchor": [
+      45.473344,
+      38.97907
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 948.265003,
+    "bounds": [
+      45.473052505965725,
+      38.978851036207566,
+      45.47372356079328,
+      38.97935271981424
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q957628",
+      "names": [
+        "Saint Stepanos Monastery",
+        "Saint Stephanos Monastery",
+        "Surb Stepanos Vank",
+        "کلیسای سنت استپانوس"
+      ],
+      "maxDistance": 108
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -13.269623,
+          -19.551128
+        ],
+        [
+          19.601011,
+          -16.631978
+        ],
+        [
+          17.504531,
+          6.975114
+        ],
+        [
+          -15.366103,
+          4.055964
+        ]
+      ],
+      "minHeight": -0.22899,
+      "preservePaving": true,
+      "basis": "The paved central court sits on the modeled monastery terrace."
+    },
+    "source": "https://www.openstreetmap.org/way/376628062",
+    "note": "The mapped monastery area and west approach set the position and gate orientation. The court, church and cell ranges inside the site use photograph-based dimensions and Terrarium grades.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:fc88fd7accf0e47a00b2928c6c4e4891e30fc39170729aba9b8c7f9308021f72"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "court": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "shade": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.93
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      }
+    },
+    "errorMeters": 1.15,
+    "module": "content/worldgen/source/places/tn/tnb/saint_stepanos_monastery/models/saint-stepanos-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.39
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.112
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "court": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.606145,
+        6,
+        -6.182824
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "fortified-monastery-and-canyon",
+      "position": [
+        -93.332874,
+        52,
+        -33.688872
+      ],
+      "lookAt": [
+        1.606145,
+        6,
+        -6.182824
+      ],
+      "fov": 56
+    },
+    {
+      "name": "faceted-drum-and-open-belfry",
+      "position": [
+        -19.35393,
+        13,
+        15.046289
+      ],
+      "lookAt": [
+        3.863682,
+        11,
+        -8.994146
+      ],
+      "fov": 60
+    },
+    {
+      "name": "approach-gate-and-cell-courtyard",
+      "position": [
+        -36.480219,
+        2.8,
+        -18.199015
+      ],
+      "lookAt": [
+        -4.043035,
+        6.4,
+        -10.399074
+      ],
+      "fov": 63
+    }
+  ],
+  "limitations": [
+    "The map outlines the monastery site as a single area. The interior footprints of the detached buildings, wall towers and courtyard are estimated from photographs. Sculptures are simplified relief panels."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.6982421875,
+      -7.197641849517822,
+      -31.824600219726562
+    ],
+    "max": [
+      33.31928253173828,
+      23.351009368896484,
+      24.727262496948242
+    ]
+  },
+  "size": [
+    59.01752471923828,
+    30.548651218414307,
+    56.551862716674805
+  ],
+  "mesh": {
+    "triangles": 7740,
+    "vertices": 14874,
+    "materials": 6,
+    "bytes": 632140,
+    "sha256": "sha256:97d24982ea6a79806d298031e570f90c394416031729104d183bb343fb77a24d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

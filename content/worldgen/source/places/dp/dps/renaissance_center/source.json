@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.renaissance_center",
+  "kind": "static-structure",
+  "title": "Renaissance Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.renaissance_center",
+        "output": "assets/places/dp/dps/renaissance_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a688a7caeaf2cdc649614a5765d4c55a1c8647a7ef1c3cc895f5956e72683eb4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "renaissance_center",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "renaissance-center-seven-towers-and-waterfront-podium-model",
+        "path": "models/renaissance-center-seven-towers-and-waterfront-podium-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.engelsberg_west_slag_pavilion",
+  "kind": "static-structure",
+  "title": "West Slag-stone Pavilion, Engelsberg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.engelsberg_west_slag_pavilion",
+        "output": "assets/places/u6/u6e/engelsberg_west_slag_pavilion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f866e67aa4b924277aed91b53d1a04d88f1c128573571b8ae1330bfc909e4dce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "engelsberg_west_slag_pavilion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "west-slag-pavilion",
+        "path": "models/west-slag-pavilion.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

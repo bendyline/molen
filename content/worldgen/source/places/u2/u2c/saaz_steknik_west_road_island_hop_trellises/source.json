@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saaz_steknik_west_road_island_hop_trellises",
+  "kind": "static-structure",
+  "title": "Stekník west road island hop trellises",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saaz_steknik_west_road_island_hop_trellises",
+        "output": "assets/places/u2/u2c/saaz_steknik_west_road_island_hop_trellises/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0d4b9db67e5ad081baf22132bb15b66fe3768db3ceb95801c9c7a2783e2ebc0e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saaz_steknik_west_road_island_hop_trellises",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "trellis-model",
+        "path": "models/trellis-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

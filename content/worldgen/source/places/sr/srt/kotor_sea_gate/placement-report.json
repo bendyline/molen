@@ -1,0 +1,133 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "candidateId": "kotor_sea_gate",
+  "assetId": "molen.worldgen.structure.kotor_sea_gate",
+  "placementId": "kotor-sea-gate",
+  "placementHash": "sha256:014f571558b054114f9b1a3acc4bfc610c8d3ea17014745c3de245e71c9cb91c",
+  "anchor": [
+    18.769704401493073,
+    42.4247375331276
+  ],
+  "heading": 0,
+  "datum": "terrain",
+  "elevation": 0,
+  "heritage": [
+    {
+      "property": "125",
+      "url": "https://whc.unesco.org/en/list/125/"
+    },
+    {
+      "property": "1533",
+      "component": "1533-006",
+      "url": "https://whc.unesco.org/en/list/1533/maps/"
+    }
+  ],
+  "identity": "The mapped waterfront Sea Gate is OpenStreetMap node 421915233, coincident with the exact west endpoint of its historic pedestrian passage on way 146338061. It is part of the Fortified city of Kotor.",
+  "runtimeShard": "structures/placements/cells/srt.json",
+  "runtimeShardHash": "sha256:482d697c20e70065f66d536797d359bbe87bcad5d90581799e36de307e22952e",
+  "runtimePlacementHash": "sha256:394cbc7c63578d43bbbef9ec6210fca8e3f7c60edea1959361f60ea9928bf586",
+  "archive": {
+    "archive": "https://build.protomaps.com/20261128.pmtiles",
+    "tile": {
+      "zoom": 15,
+      "x": 18092,
+      "y": 12111,
+      "hash": "sha256:d2d96b3b7075a173e319ed9bbc083259cb05c79715315e5d53b986a013a0cf73"
+    },
+    "terrain": {
+      "tile": {
+        "zoom": 15,
+        "x": 18092,
+        "y": 12111,
+        "hash": "sha256:74b9b9dfc37868b68f87b24e28e5012cbd6e705d4110bd04187134d266d68bb1"
+      },
+      "source": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18092/12111.png"
+    }
+  },
+  "visualFixture": "geographic-flat-terrain",
+  "rendererUnloadPassed": true,
+  "nativeTerrainReview": {
+    "fixture": "Kotor archived PMTiles and stock Terrarium sampled by the production semantic renderer",
+    "proofHash": "sha256:87effbe2c3b0bd4e1ab85d4906b42c068b2ee1a8d41e3dc7ed8312c55f2c2b33",
+    "frames": [
+      {
+        "view": "stock",
+        "hash": "sha256:a70664aecbf4702e16d7f4d98a419c104ac1376bb766bff8f69b632c750f2616"
+      },
+      {
+        "view": "waterfront",
+        "hash": "sha256:739b96140b040a5e989186bd6a89e92a5cd8f7eef67e291e085222c354bd6114"
+      },
+      {
+        "view": "overhead",
+        "hash": "sha256:b19b2c371642d2f264f8b4f6728802246eaa82ed054b612053aaf2610d36a5fe"
+      },
+      {
+        "view": "passage",
+        "hash": "sha256:00a3333ba59c749f9da4bdf85420477f44e7802555bd110646347f729395d4a6"
+      },
+      {
+        "view": "vestibule",
+        "hash": "sha256:4af68dc27d33e21f9fd994d5373c7213cb579de323f83bcaf142ed39efc6ed8a"
+      },
+      {
+        "view": "square",
+        "hash": "sha256:87aac19ce69da72b4be1c24e07ae2a875bc4c4574ce27571dac055dac6895f1d"
+      }
+    ],
+    "datumMetres": 2.851767070439397,
+    "nativeRoute": {
+      "id": 35184518426893,
+      "sourceTunnel": true,
+      "residentTunnel": false,
+      "unloadedTunnel": true,
+      "nativeRoadCount": 39
+    },
+    "closestClearanceRays": [
+      {
+        "s": -0.7,
+        "original": 0.58731847797522,
+        "resident": null
+      },
+      {
+        "s": 0,
+        "original": 0.5583049591895988,
+        "resident": null
+      },
+      {
+        "s": 0.7,
+        "original": 0.5042441902391008,
+        "resident": null
+      }
+    ],
+    "nativeTower": {
+      "id": 35184537478559,
+      "beforeSquareMetres": 132.3246179658464,
+      "activeSquareMetres": 75.77434697135268,
+      "restoredSquareMetres": 132.3246179658464
+    },
+    "roofJoinProbeCount": 20,
+    "roofElevationDifferenceMetres": [
+      0.14681796699357363,
+      0.46019257287464654
+    ],
+    "palacePreserved": true,
+    "walk": {
+      "start": [
+        -1.9082929752546944,
+        3.215164367029065,
+        0.5986801488220451
+      ],
+      "end": [
+        13.55976854271487,
+        3.9864985010386373,
+        -4.239472991007512
+      ],
+      "exitStation": 14.207049688662895,
+      "grounded": true
+    },
+    "joinedRoofReference": "sha256:bfade691db2ac42b6e48941060513c3020f6f9aee5ad575eed00369e2211bdd1"
+  },
+  "uncertainty": "The gate axis and pedestrian line are exact to the archive. Physical portal size, carved details, the upper gallery and roof shape use exterior photos and the mapped guard-tower height. The retained portion of the adjacent guard tower and the palace use the existing procedural viewer surfaces.",
+  "notes": "The Sea Gate POI fixes the waterfront entrance of the exact archived public passage. The terrain reference follows the native height at that endpoint. The bounded mask clips the overlapping northern guard-tower volume only while the vault model is present. The authored gallery and cap fill the upper section over the vault and meet the retained tower. The Duke’s Palace, surrounding roads and original ground remain available."
+}

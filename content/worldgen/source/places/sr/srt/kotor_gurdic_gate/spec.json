@@ -1,0 +1,375 @@
+{
+  "id": "kotor_gurdic_gate",
+  "planId": "kotor_gurdic_gate",
+  "title": "Gurdić Gate, Kotor",
+  "assetId": "molen.worldgen.structure.kotor_gurdic_gate",
+  "category": "fortification",
+  "mapFeatureId": "node/6833249088",
+  "wikidataId": "Q136236521",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.771740198135376,
+    "latitude": 42.42226655611367
+  },
+  "visualBrief": "A rounded limestone bastion curves around the Gurdić spring. Three masonry portals span the bent pedestrian corridor between the waterfront landing and the streets of old Kotor.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srt/kotor_gurdic_gate/models/gurdic-gate.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/125/",
+    "https://whc.unesco.org/en/list/1533/maps/",
+    "https://tinawikarkitekter.se/wordpress/works/sodra-stadsporten-southern-gate-kotor-montenegro/",
+    "https://www.openstreetmap.org/node/6833249088",
+    "https://www.openstreetmap.org/way/305641943",
+    "https://www.openstreetmap.org/way/729386715",
+    "https://www.openstreetmap.org/node/6833249088"
+  ],
+  "geographicProposal": {
+    "id": "kotor-gurdic-gate",
+    "title": "Gurdić Gate, Kotor",
+    "asset": "molen.worldgen.structure.kotor_gurdic_gate",
+    "anchor": [
+      18.771740198135376,
+      42.42226655611367
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2.25,
+    "bounds": [
+      18.771434227973764,
+      42.422239157716,
+      18.77179495911923,
+      42.42251023917046
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q136236521",
+      "names": [
+        "Gurdić Gate, Kotor",
+        "Gurdić Gate",
+        "Gurdic Gate",
+        "Vrata od Gurdića",
+        "Južna vrata",
+        "South Gate"
+      ],
+      "maxDistance": 13
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -2.424524486064911,
+          -0.22041131416335702
+        ],
+        [
+          -5.510282923001796,
+          -5.510282921139151
+        ],
+        [
+          -10.359331894898787,
+          -7.053162141237408
+        ],
+        [
+          -11.240977162495255,
+          -10.579743212088943
+        ],
+        [
+          -18.734961937880144,
+          -10.359331894200295
+        ],
+        [
+          -22.702365642180666,
+          -11.681799795012921
+        ],
+        [
+          -23.143188275862485,
+          -14.767558231949806
+        ],
+        [
+          -22.702365642180666,
+          -16.971671401988715
+        ],
+        [
+          -21.600309057626873,
+          -18.955373253207654
+        ],
+        [
+          -19.837018522201106,
+          -20.718663790728897
+        ],
+        [
+          -13.004267698153853,
+          -23.363599590957165
+        ],
+        [
+          -9.477686627302319,
+          -24.46565617946908
+        ],
+        [
+          -3.306169753661379,
+          -25.126890128478408
+        ],
+        [
+          -3.085758436936885,
+          -21.82072037504986
+        ],
+        [
+          -1.1020565847866237,
+          -9.69809794286266
+        ],
+        [
+          1.7632905351929367,
+          -2.204113169107586
+        ]
+      ],
+      "basis": "Replace only the exact shared modeled outline of the mapped Gurdić bastion and gate. The surrounding city wall, eastern building and independent roads keep their geometry.",
+      "minimumCoverage": 0.985
+    },
+    "surfacePassageIds": [
+      35185101475547
+    ],
+    "source": "https://www.openstreetmap.org/node/6833249088",
+    "note": "The source placement stays provisional until the waterfront and cityward street grade is independently anchored. Its local review includes a proposed terrain treatment and retains the archived shoreline.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d5a06bb01ba89f98d5c330c1d497253714322b155c2747a19075d7227ff989d9"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "bastion": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7
+      }
+    },
+    "errorMeters": 0.7,
+    "module": "content/worldgen/source/places/sr/srt/kotor_gurdic_gate/models/gurdic-gate.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "bastion": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "bastion": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "bastion": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -9,
+        3.1,
+        -10
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "spring-facing-rounded-bastion",
+      "position": [
+        -37,
+        14,
+        28
+      ],
+      "lookAt": [
+        -11,
+        4.5,
+        -10
+      ],
+      "fov": 46
+    },
+    {
+      "name": "outer-drawbridge-portal",
+      "position": [
+        0,
+        2.1,
+        6.2
+      ],
+      "lookAt": [
+        -0.4,
+        2.32,
+        -1.37
+      ],
+      "fov": 53
+    },
+    {
+      "name": "middle-stone-vault",
+      "position": [
+        -1.82,
+        2,
+        -5.9
+      ],
+      "lookAt": [
+        -3.85,
+        2.2,
+        -9.6
+      ],
+      "fov": 53
+    },
+    {
+      "name": "cityward-vault-and-paved-passage",
+      "position": [
+        -6.11,
+        2.82,
+        -28
+      ],
+      "lookAt": [
+        -4.93,
+        2.8,
+        -18
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The archived PMTiles footprint and named walking line fix the plan. Arch heights, weathered courses, coping and the rounded batter follow available photographs.",
+    "The independently mapped approach, paved city street, harbor bridge and spring retain their exact map geometry. This bundle depicts the bounded stone gate and bastion, with the wooden drawbridge outside its scope.",
+    "Archived Terrarium lifts the waterfront threshold to 17.65 metres above its vertical datum. The isolated review uses an approximate 2.25 metre threshold above sea level, with a shallow rise inside. Its source-grade document is explicitly a draft pending a defensible elevation reference for the neighboring streets."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.206518173217773,
+      -2.75,
+      -25.20146369934082
+    ],
+    "max": [
+      1.9261813163757324,
+      10.581133842468262,
+      0.06466230005025864
+    ]
+  },
+  "size": [
+    27.132699489593506,
+    13.331133842468262,
+    25.26612599939108
+  ],
+  "mesh": {
+    "triangles": 5297,
+    "vertices": 10627,
+    "materials": 4,
+    "bytes": 449084,
+    "sha256": "sha256:d866f31f9b9fd6dbfe79ec54f71dd1b623347d131c188ff30f7a59f3721d20af"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

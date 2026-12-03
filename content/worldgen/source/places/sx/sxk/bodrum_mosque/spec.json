@@ -1,0 +1,355 @@
+{
+  "id": "bodrum_mosque",
+  "planId": "bodrum_mosque",
+  "title": "Bodrum Mosque",
+  "assetId": "molen.worldgen.structure.bodrum_mosque",
+  "category": "mosque",
+  "mapFeatureId": "way/198768798",
+  "wikidataId": "Q2305473",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.955722,
+    "latitude": 41.008474
+  },
+  "visualBrief": "The former Myrelaion church with raised Byzantine brick arches, curved buttresses, a compact drum and later stone minaret.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sx/sxk/bodrum_mosque/models/bodrum-mosque-byzantine-brick-drum-and-minaret-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://smarthistory.org/middle-byzantine-church-architecture/",
+    "https://commons.wikimedia.org/wiki/File:BodrumCamii20070529_01.jpg",
+    "https://www.openstreetmap.org/way/198768798"
+  ],
+  "geographicProposal": {
+    "id": "bodrum-mosque",
+    "title": "Bodrum Mosque",
+    "asset": "molen.worldgen.structure.bodrum_mosque",
+    "anchor": [
+      28.955722,
+      41.008474
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 27.304207,
+    "bounds": [
+      28.95557559135122,
+      41.00842433407891,
+      28.955838708643906,
+      41.00857116561623
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2305473",
+      "names": [
+        "Bodrum Mosque",
+        "Myrelaion",
+        "Bodrum Camii",
+        "Mesih Paşa Mosque"
+      ],
+      "maxDistance": 34
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.240339,
+          -8.816509
+        ],
+        [
+          7.803886,
+          -7.224639
+        ],
+        [
+          7.08146,
+          0.534334
+        ],
+        [
+          6.871452,
+          2.782987
+        ],
+        [
+          4.830177,
+          2.582612
+        ],
+        [
+          4.964582,
+          1.179987
+        ],
+        [
+          1.419652,
+          0.846028
+        ],
+        [
+          1.167643,
+          3.528827
+        ],
+        [
+          -4.250556,
+          3.02789
+        ],
+        [
+          -10.298778,
+          2.46016
+        ],
+        [
+          -9.987967,
+          -0.846028
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/198768798",
+    "note": "The former church follows its mapped footprint and irregular apsidal side. The minaret base is fitted to the projecting mapped corner.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:874be3bdfea7b1973589f5ccb7d7af0b7f367996ad498c503ca62b84a36550ba"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "brick_flemish",
+        "roughness": 0.93
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.79
+      }
+    },
+    "errorMeters": 1.25,
+    "module": "content/worldgen/source/places/sx/sxk/bodrum_mosque/models/bodrum-mosque-byzantine-brick-drum-and-minaret-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_flemish",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 0.37
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_flemish",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_flemish",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 0.036
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 27.609471000000003,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -1.776774,
+        7.305264,
+        -2.485024
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "byzantine-brick-walls-and-minaret",
+      "position": [
+        21.400844,
+        16.305264,
+        -25.037419
+      ],
+      "lookAt": [
+        -1.739963,
+        8.305264,
+        -3.094241
+      ],
+      "fov": 57
+    },
+    {
+      "name": "arched-windows-and-rolled-brickwork",
+      "position": [
+        -8.48514,
+        5.305264,
+        15.358471
+      ],
+      "lookAt": [
+        -1.832954,
+        6.305264,
+        -2.098574
+      ],
+      "fov": 63
+    },
+    {
+      "name": "central-drum-and-low-roofs",
+      "position": [
+        12.888823,
+        22.305264,
+        12.332964
+      ],
+      "lookAt": [
+        -0.744296,
+        9.305264,
+        -3.001249
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The arched bands, window frames and minaret crown are photo-derived. Interior vaults are outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.417173385620117,
+      -0.5732125043869019,
+      -8.893372535705566
+    ],
+    "max": [
+      7.880760192871094,
+      20.135263442993164,
+      3.6315674781799316
+    ]
+  },
+  "size": [
+    18.29793357849121,
+    20.708475947380066,
+    12.524940013885498
+  ],
+  "mesh": {
+    "triangles": 2449,
+    "vertices": 5169,
+    "materials": 5,
+    "bytes": 218876,
+    "sha256": "sha256:412f56c95ede7ded7d1755d7619721f7b814f9cb7357735a32c0c8e9310ed883"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

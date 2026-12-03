@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.blizne_all_saints_wooden_church",
+  "kind": "static-structure",
+  "title": "Church of All Saints, Blizne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.blizne_all_saints_wooden_church",
+        "output": "assets/places/u2/u2z/blizne_all_saints_wooden_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:998cd5dced92dbd7b0e580e11d46f729cc561f35b531806b180c9ed60b5799aa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "blizne_all_saints_wooden_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "blizne",
+        "path": "models/blizne.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/blizne-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

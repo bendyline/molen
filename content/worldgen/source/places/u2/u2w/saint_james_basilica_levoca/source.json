@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_james_basilica_levoca",
+  "kind": "static-structure",
+  "title": "Basilica of Saint James, Levoča",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_james_basilica_levoca",
+        "output": "assets/places/u2/u2w/saint_james_basilica_levoca/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa346c4b7c6b82de3080823eaf32aa83f7e6848821e5292f1e741e0569b0b002"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_james_basilica_levoca",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "levoca-basilica-model",
+        "path": "models/levoca-basilica-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

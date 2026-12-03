@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.reliant_stadium",
+  "kind": "static-structure",
+  "title": "Reliant Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.reliant_stadium",
+        "output": "assets/places/9v/9vk/reliant_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:805e7674de510cff6ad689d1ecdca341c9ef52cd26fbbe35248c4f247278e280"
+      }
+    ],
+    "generators": [
+      {
+        "id": "reliant_stadium",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "reliant-model",
+        "path": "models/reliant-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boboli_neptune_fountain",
+  "kind": "static-structure",
+  "title": "Neptune Fountain, Boboli Gardens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boboli_neptune_fountain",
+        "output": "assets/places/sr/srb/boboli_neptune_fountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f4579db0a6debd2a7e0ca3dcca6acf0c26f74694d474c9ed2e9b6bdc9fc8e00d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boboli_neptune_fountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sculpture",
+        "path": "models/sculpture.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

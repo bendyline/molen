@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.perivleptos_belfry_ohrid",
+  "kind": "static-structure",
+  "title": "Perivleptos Belfry",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.perivleptos_belfry_ohrid",
+        "output": "assets/places/sr/srq/perivleptos_belfry_ohrid/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:547f7e3087705a86c311d4d16d846f35c037dfa4d5d67623f88d357604e73b50"
+      }
+    ],
+    "generators": [
+      {
+        "id": "perivleptos_belfry_ohrid",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/aerial-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

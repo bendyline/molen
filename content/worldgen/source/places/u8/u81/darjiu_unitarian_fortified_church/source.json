@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.darjiu_unitarian_fortified_church",
+  "kind": "static-structure",
+  "title": "Dârjiu Unitarian Fortified Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.darjiu_unitarian_fortified_church",
+        "output": "assets/places/u8/u81/darjiu_unitarian_fortified_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:03851d4105012fc4c60e0981a80ba966036e0bc74a89059c3ec4f650333cb65d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "darjiu_unitarian_fortified_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.machu_picchu_temple_of_the_sun",
+  "kind": "static-structure",
+  "title": "Machu Picchu Temple of the Sun",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "torreon-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.machu_picchu_temple_of_the_sun",
+        "output": "assets/places/6m/6ms/machu_picchu_temple_of_the_sun/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1eeb16da25e63597d7019ccfaa571dc7bbc55450a3a349af9153e0c98dfc98e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "machu_picchu_temple_of_the_sun",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

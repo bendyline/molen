@@ -33,7 +33,7 @@ export interface StructureRoadReplacement {
   includeConnectedApproaches?: boolean;
   /** When present, only replace bridge centerlines with these source tile feature IDs. */
   bridgeFeatureIds?: (number | string)[];
-  /** Explicit mapped grade-road approaches that can be clipped without the bridge in the tile. */
+  /** Exact mapped paths, steps or roads clipped within the outline. A deck profile also grades the cut ends. */
   approachFeatureIds?: (number | string)[];
   /** IDs of mapped paving areas represented by the authored deck. */
   pavingAreaIds?: (number | string)[];
@@ -550,8 +550,8 @@ export function createStructureIndex(doc: StructureCatalogDoc): StructureIndex {
         )
           throw new Error(`invalid structure road IDs (${field}) ${entry.id}`);
       }
-      if (road.approachFeatureIds && (!road.outline || !road.deckProfile))
-        throw new Error(`structure road approach IDs require an outline and profile ${entry.id}`);
+      if (road.approachFeatureIds && !road.outline)
+        throw new Error(`structure road approach IDs require an outline ${entry.id}`);
       if (
         !Number.isFinite(road.length) ||
         road.length <= 0 ||

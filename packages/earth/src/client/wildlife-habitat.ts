@@ -312,6 +312,7 @@ export class WildlifeHabitatTiles {
             0.65,
             this.seaLevel,
             this.waterFeatureStyle?.(feature, { polygon: p, context })?.elevation,
+            feature.class,
           ),
         );
       if (style?.hideLines) continue;

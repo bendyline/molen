@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kunstkamera",
+  "kind": "static-structure",
+  "title": "Kunstkamera",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kunstkamera",
+        "output": "assets/places/ud/udt/kunstkamera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:14deb4f5644b78ad270139d6d634b2a04104d2cb03da879443b1aca7194a9ef5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kunstkamera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "kunstkamera-model",
+        "path": "models/kunstkamera-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "import-report.json",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

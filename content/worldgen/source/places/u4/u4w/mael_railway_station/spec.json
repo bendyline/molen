@@ -1,0 +1,413 @@
+{
+  "id": "mael_railway_station",
+  "planId": "mael_railway_station",
+  "title": "Mæl Railway Station",
+  "assetId": "molen.worldgen.structure.mael_railway_station",
+  "category": "other",
+  "mapFeatureId": "way/594183571",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 8.8111465,
+    "latitude": 59.9294855
+  },
+  "visualBrief": "The 1917 Mæl station building stands beside the preserved Rjukan Railway at Tinnsjå. Its red weatherboards, white-crossed windows, clock, raised open porch and silver gabled roof are specific to the railway terminal.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u4/u4w/mael_railway_station/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.nia.no/rjukanbanen/opplevelser/mael/",
+    "https://www.riksantikvaren.no/content/uploads/2020/11/Rjukanbanen-Beskrivelse-og-dokumentasjon-Del2.pdf#page=4",
+    "https://whc.unesco.org/en/list/1486/",
+    "https://www.openstreetmap.org/way/594183571"
+  ],
+  "geographicProposal": {
+    "id": "mael-railway-station",
+    "title": "Mæl Railway Station",
+    "asset": "molen.worldgen.structure.mael_railway_station",
+    "anchor": [
+      8.8111465,
+      59.9294855
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 192.011,
+    "bounds": [
+      8.81096101246365,
+      59.92938957933362,
+      8.811331987536349,
+      59.92958142066637
+    ],
+    "minLevel": 12,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Mæl Railway Station",
+        "Mæl stasjon",
+        "Mael Station",
+        "Mæl stasjonsbygning"
+      ],
+      "maxDistance": 15
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.848013908918151,
+          2.293180798467037
+        ],
+        [
+          0.2621582471284579,
+          8.170841584530427
+        ],
+        [
+          7.848013909017234,
+          -2.2931822226831566
+        ],
+        [
+          -0.2621582471284579,
+          -8.170859664340243
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact native 1917 station way 594183571 and both clipped PM candidate rows. The separate station name marker, original tracks, stationmaster house, warehouse and quay are left to the host."
+    },
+    "source": "https://www.openstreetmap.org/way/594183571",
+    "note": "Native named transport marker and protected building ref 165873602 distinguish the exact 1917 station. Model uses stock Terrarium 192.011 m and near 192.3 m front threshold. Other transport components and lake remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9e642524333189036ec7cc22af44880feefa047067004d196bd2e7582134515a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "boards": {
+        "slot": "wall",
+        "graph": "wood_board_batten",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.87
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "zinc": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.79
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.41
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 2.2,
+    "module": "content/worldgen/source/places/u4/u4w/mael_railway_station/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.87
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.79
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.41
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.55
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.87
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.79
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.41
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.87
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.79
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.41
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 192.011,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.3601806077428278,
+        3.12,
+        0.986057155706682
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "lakeside-station-clock-and-gabled-porch",
+      "position": [
+        26.231000507799276,
+        7,
+        -10.627069791802166
+      ],
+      "lookAt": [
+        0.880408174738109,
+        3.4,
+        -1.2144469711989534
+      ],
+      "fov": 46
+    },
+    {
+      "name": "white-trimmed-wooden-clock-gable",
+      "position": [
+        11.48387355798527,
+        5.8,
+        -12.67202620357955
+      ],
+      "lookAt": [
+        3.377314599620671,
+        3.53,
+        -4.999464580851541
+      ],
+      "fov": 49
+    },
+    {
+      "name": "railway-platform-threshold-and-track-facade",
+      "position": [
+        20.383713401032534,
+        3.9,
+        4.25377808360599
+      ],
+      "lookAt": [
+        3.3437773273677847,
+        2.3,
+        2.424057174445593
+      ],
+      "fov": 50
+    },
+    {
+      "name": "open-porch-and-entry-recess",
+      "position": [
+        1.8816461723722124,
+        3.9,
+        -19.633120171842197
+      ],
+      "lookAt": [
+        -0.10548045269183426,
+        2.25,
+        -6.499144087808787
+      ],
+      "fov": 49
+    },
+    {
+      "name": "weathered-zinc-roof-and-twin-chimneys",
+      "position": [
+        -20.361612676211884,
+        16,
+        2.5307566504758086
+      ],
+      "lookAt": [
+        0.46955102652699143,
+        4.64,
+        -0.6477050513061084
+      ],
+      "fov": 46
+    },
+    {
+      "name": "west-end-and-lakeside-eaves",
+      "position": [
+        0.535164787736095,
+        6.18,
+        23.114359144262842
+      ],
+      "lookAt": [
+        -0.5147779459746198,
+        3.45,
+        3.7768510251713865
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The model represents the 1917 station exterior and open corner porch. The original 1909 stationmaster house, rail lines, ferries and quay are independent parts of the wider Rjukan Railway setting. The hidden interiors and less documented west/rear elevation are interpreted from visible photos."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.3458251953125,
+      -0.47999998927116394,
+      -8.683691024780273
+    ],
+    "max": [
+      8.3458251953125,
+      9.220999717712402,
+      8.683691024780273
+    ]
+  },
+  "size": [
+    16.691650390625,
+    9.700999706983566,
+    17.367382049560547
+  ],
+  "mesh": {
+    "triangles": 2815,
+    "vertices": 5667,
+    "materials": 7,
+    "bytes": 242004,
+    "sha256": "sha256:bc60a04d67f949a9a96b307e3c0de2e96810f2521e20f2938760c8aafe27700b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_board_batten",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

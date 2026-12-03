@@ -1,0 +1,395 @@
+{
+  "id": "saschiz_fortified_church",
+  "planId": "saschiz_fortified_church",
+  "title": "Saschiz Fortified Church",
+  "assetId": "molen.worldgen.structure.saschiz_fortified_church",
+  "category": "church",
+  "mapFeatureId": "way/551425324",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 24.960140939010923,
+    "latitude": 46.194094228557894
+  },
+  "visualBrief": "Saschiz’s wide Gothic hall carries a steep clay roof, polygonal choir and high defensive arcade. Its layered western portico and northern sacristy are visible from the surrounding paths.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u8/u81/saschiz_fortified_church/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/596/maps/",
+    "https://www.cimec.ro/monumente/unesco/UNESCOen/Album/Transilvania/Saschiz/descriere.htm",
+    "https://visitmures.com/en/the-saxon-region/built-heritage/churches",
+    "https://www.openstreetmap.org/way/551425324"
+  ],
+  "geographicProposal": {
+    "id": "saschiz-fortified-church",
+    "title": "Saschiz Fortified Church",
+    "asset": "molen.worldgen.structure.saschiz_fortified_church",
+    "anchor": [
+      24.960140939010923,
+      46.194094228557894
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 414.991,
+    "bounds": [
+      24.95979396287666,
+      46.19391825418163,
+      24.960475037513334,
+      46.19428820226103
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Saschiz Fortified Church",
+        "Biserica fortificată din Saschiz",
+        "The Fortified Church of Saschiz",
+        "Szászkézdi erődtemplom",
+        "Kirchenburg von Keisd"
+      ],
+      "maxDistance": 10
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -16.74755887397497,
+          -12.497999765812715
+        ],
+        [
+          -21.41723167441002,
+          0.9939225185632621
+        ],
+        [
+          12.911798565849535,
+          12.726996847630087
+        ],
+        [
+          17.450473944330728,
+          10.06646101822501
+        ],
+        [
+          18.706508047562153,
+          5.212931219090439
+        ],
+        [
+          15.416161041254934,
+          -0.7426615383271136
+        ],
+        [
+          16.980424372001128,
+          -7.477490730910227
+        ],
+        [
+          9.621451559542317,
+          -9.982179273756776
+        ],
+        [
+          7.895367884255053,
+          -3.8818711781991126
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the rectangular hall, polygonal choir and attached sacristy. The detached Clock Tower, house ranges, fence and streets remain independently mapped."
+    },
+    "source": "https://www.openstreetmap.org/way/551425324",
+    "note": "Use stock terrain with the low foundation buried at the courtyard slope. The porch and arcades occupy the photographed footprint.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0afbe1339179dbd0c0cabb395f6ee790f5798a6037c4580d83f5938e99fd7786"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.91
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.72
+      }
+    },
+    "errorMeters": 0.403,
+    "module": "content/worldgen/source/places/u8/u81/saschiz_fortified_church/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.113
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.046
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 0.014
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 414.991,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.028459739402345193,
+        9.23,
+        0.02783959829362845
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "saschiz-church-and-red-clay-hip",
+      "position": [
+        23.364278267199094,
+        16.17,
+        41.70565670329252
+      ],
+      "lookAt": [
+        -0.19670471462327802,
+        9.6,
+        -0.055382806402120434
+      ],
+      "fov": 48
+    },
+    {
+      "name": "west-portico-triple-arches-and-oculus",
+      "position": [
+        -32.24371398089991,
+        5.68,
+        -10.57782154878403
+      ],
+      "lookAt": [
+        -19.132359956551547,
+        5.549,
+        -6.077962034509836
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south-portal-and-deep-defensive-arches",
+      "position": [
+        -15.938353882963042,
+        7.55,
+        16.240227076658655
+      ],
+      "lookAt": [
+        -8.89294731552721,
+        7.49,
+        4.25541208853589
+      ],
+      "fov": 51
+    },
+    {
+      "name": "polygonal-choir-under-clay-roof",
+      "position": [
+        24.818340216208952,
+        10.493,
+        20.505199070296914
+      ],
+      "lookAt": [
+        15.761288147709518,
+        9.28,
+        6.590570910389436
+      ],
+      "fov": 48
+    },
+    {
+      "name": "northern-sacristy-and-defense-gallery",
+      "position": [
+        23.81587777952695,
+        12.809,
+        -18.6777722063054
+      ],
+      "lookAt": [
+        10.719250301536166,
+        9.039,
+        -5.854002218398694
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "Roof height, step elevations, weathering and Gothic details are photo-scaled. The detached tower, neighboring ranges and hilltop Peasants’ Citadel are independent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -22.25100326538086,
+      -2.125999927520752,
+      -12.828109741210938
+    ],
+    "max": [
+      19.732301712036133,
+      23.864999771118164,
+      13.750187873840332
+    ]
+  },
+  "size": [
+    41.98330497741699,
+    25.990999698638916,
+    26.57829761505127
+  ],
+  "mesh": {
+    "triangles": 4912,
+    "vertices": 9730,
+    "materials": 6,
+    "bytes": 412976,
+    "sha256": "sha256:90cc8c1c2b1d92fc1d1ad73b93a349eed989b5de0b3cf6b03ffae106befd7964"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

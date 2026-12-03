@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.santa_lucia_alle_malve_matera",
+  "kind": "static-structure",
+  "title": "Santa Lucia alle Malve",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.santa_lucia_alle_malve_matera",
+        "output": "assets/places/sr/sr5/santa_lucia_alle_malve_matera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d89f83c9b0b04d6369f04dd1a2ffb64d3a7f7faca6420dd32caf7b6fe3f210be"
+      }
+    ],
+    "generators": [
+      {
+        "id": "santa_lucia_alle_malve_matera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "santa-lucia-alle-malve-matera-limestone-model",
+        "path": "models/santa-lucia-alle-malve-matera-limestone-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

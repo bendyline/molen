@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
+  "kind": "static-structure",
+  "title": "Hercules Monument and Grand Cascade",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bergpark_hercules_and_grand_cascade",
+        "output": "assets/places/u1/u1n/bergpark_hercules_and_grand_cascade/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c7be8cf6e2e6b0497002f2106a847aebcc616ec90f1836f4596f6fef45cf1014"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bergpark_hercules_and_grand_cascade",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "bergpark-hercules-and-grand-cascade-model",
+        "path": "models/bergpark-hercules-and-grand-cascade-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

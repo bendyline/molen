@@ -1,0 +1,413 @@
+{
+  "id": "santa_maria_del_naranco",
+  "planId": "santa_maria_del_naranco",
+  "title": "Santa María del Naranco",
+  "assetId": "molen.worldgen.structure.santa_maria_del_naranco",
+  "category": "asturian-preromanesque-palace",
+  "mapFeatureId": "way/66345216",
+  "wikidataId": "Q1246842",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.865988525,
+    "latitude": 43.37905485000629
+  },
+  "visualBrief": "The two-storey Asturian palace on Mount Naranco has open triple-arched end loggias, a terracotta gable, and two stone stairs meeting at the projecting north porch. A low southern foundation traces the lost projection.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ez/eze/santa_maria_del_naranco/models/naranco.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/312/maps/",
+    "https://www.openstreetmap.org/way/66345216",
+    "https://whc.unesco.org/en/list/312/",
+    "https://commons.wikimedia.org/wiki/File:Oviedo_-_Santa_Maria_del_Naranco_04.JPG",
+    "https://commons.wikimedia.org/wiki/File:Santa_Mar%C3%ADa_Naranco.JPG",
+    "https://www.openstreetmap.org/way/66345216"
+  ],
+  "geographicProposal": {
+    "id": "santa-maria-del-naranco",
+    "title": "Santa María del Naranco",
+    "asset": "molen.worldgen.structure.santa_maria_del_naranco",
+    "anchor": [
+      -5.865988525,
+      43.37905485000629
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 367.2065450805834,
+    "bounds": [
+      -5.866149944881718,
+      43.37898979331359,
+      -5.865821350174277,
+      43.37912741911461
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1246842",
+      "names": [
+        "Santa María del Naranco",
+        "Santa María del Naranco",
+        "Santa Maria del Naranco",
+        "Palacio del Naranco"
+      ],
+      "maxDistance": 12
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -10.843445643084124,
+          -3.655567689333111
+        ],
+        [
+          -2.3797747346106917,
+          -3.2215332835912704
+        ],
+        [
+          -2.162757531797979,
+          -4.957670905161649
+        ],
+        [
+          2.177586523757782,
+          -4.740653705783188
+        ],
+        [
+          2.177586523757782,
+          -2.7874988820403814
+        ],
+        [
+          11.07529183785664,
+          -2.3534644725732505
+        ],
+        [
+          10.858274634985719,
+          3.72301720501855
+        ],
+        [
+          1.7435521182487719,
+          3.0719655943103135
+        ],
+        [
+          1.7435521182487719,
+          5.242137625347823
+        ],
+        [
+          -2.8138091401779093,
+          5.0251204231753945
+        ],
+        [
+          -2.8138091401779093,
+          2.8549483930692077
+        ],
+        [
+          -11.060462845838629,
+          2.4209139896556735
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the named Naranco polygon. The surrounding paths, service structures, landscape and San Miguel de Lillo stay native."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -10.881790062810909,
+          -6.0784228037642345
+        ],
+        [
+          11.52609465990186,
+          -4.744441025421612
+        ],
+        [
+          11.38394625391312,
+          -2.3566684586399966
+        ],
+        [
+          -11.02393846879965,
+          -3.69065023698262
+        ]
+      ],
+      "minHeight": 0.035,
+      "preservePaving": true,
+      "basis": "Lower only the mapped north frontage beneath the double stair approach. Keep the surrounding hillside and mapped paths."
+    },
+    "source": "https://www.openstreetmap.org/way/66345216",
+    "note": "Placed on the lower published DEM approach datum. The long walls follow the named native axis and the north stairs rise from the narrow outer court. San Miguel de Lillo stays separate.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d2f3a8323355df4e9cea862a15324b71e511feb37e345ea2c4442badd2a56923"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.89
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.91
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "ground": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 0.76,
+    "module": "content/worldgen/source/places/ez/eze/santa_maria_del_naranco/models/naranco.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.36
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.055
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.1,
+    "scale": 1.12,
+    "focus": {
+      "center": [
+        0,
+        4.4,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-porch-and-double-stair",
+      "position": [
+        -17.837315658471827,
+        8,
+        -20.095526121503656
+      ],
+      "lookAt": [
+        0.059426591132416544,
+        4,
+        -0.9982326784204074
+      ],
+      "fov": 51
+    },
+    {
+      "name": "west-loggia-and-three-arches",
+      "position": [
+        -18.12269734851162,
+        4,
+        1.5257263235095617
+      ],
+      "lookAt": [
+        -8.984094105783667,
+        4,
+        -0.5348393201917488
+      ],
+      "fov": 57
+    },
+    {
+      "name": "east-loggia-and-terracotta-roof",
+      "position": [
+        21.069720058262718,
+        12,
+        16.280875181219276
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "south-buttresses-and-low-foundation",
+      "position": [
+        6.797329604714928,
+        6,
+        20.44006629746748
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "landing-and-vaulted-porch-entrance",
+      "position": [
+        7.5224680691346,
+        5,
+        -8.56810796785675
+      ],
+      "lookAt": [
+        -0.06473476855307689,
+        4.45,
+        -3.960847057100334
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "Exterior wall, vault mouth and stair profiles use photographic estimates. The south projection survives as a low foundation. Interior decoration and the separate San Miguel de Lillo church are outside this scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.377174377441406,
+      -1.4500000476837158,
+      -6.10398530960083
+    ],
+    "max": [
+      11.454229354858398,
+      11.101052284240723,
+      5.108650207519531
+    ]
+  },
+  "size": [
+    22.831403732299805,
+    12.551052331924438,
+    11.212635517120361
+  ],
+  "mesh": {
+    "triangles": 6759,
+    "vertices": 15463,
+    "materials": 5,
+    "bytes": 641176,
+    "sha256": "sha256:0d0dbb0a470840e4636307408e58424fe0fc5a03347e715f0c6b531edabcd4fa"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

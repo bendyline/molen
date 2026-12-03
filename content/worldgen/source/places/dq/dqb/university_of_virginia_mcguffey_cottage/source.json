@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.university_of_virginia_mcguffey_cottage",
+  "kind": "static-structure",
+  "title": "McGuffey Cottage",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.university_of_virginia_mcguffey_cottage",
+        "output": "assets/places/dq/dqb/university_of_virginia_mcguffey_cottage/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4ff09df86939265959c626f1b98de5c47c7095d62de96c27f24ee116267a4b4d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "university_of_virginia_mcguffey_cottage",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "uva-mcguffey-cottage",
+        "path": "models/uva-mcguffey-cottage.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

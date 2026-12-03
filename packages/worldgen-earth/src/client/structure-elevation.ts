@@ -17,21 +17,23 @@ export async function resolveStructureElevation(
 ): Promise<number | undefined> {
   if (context.signal.aborted) return undefined;
   if (entry.datum === 'sea-level') return entry.elevation ?? 0;
-  // An extended mesh is clipped independently in multiple tiles. A reference may
-  // lie outside any of them; do not publish only the tile that happens to own it.
-  if (entry.bounds && !sample) return undefined;
   const coordinate = entry.terrainReference?.anchor ?? entry.anchor;
   let height: number | undefined;
   if (sample) {
     height = await sample(coordinate, { entry, signal: context.signal });
-    if (context.signal.aborted || height === undefined) return undefined;
   } else {
     const [x, z] = wgs84ToWorld(metersPerUnit, ...coordinate);
-    const [ox, oz] = context.origin;
-    if (x < ox || z < oz || x > ox + context.tileSize || z > oz + context.tileSize)
-      return undefined;
-    height = context.heightfield.sampleHeight(x, z);
+    if (entry.bounds) {
+      // Every clipped piece uses the same source grid, regardless of its own tile or level.
+      height = await context.sampleSourceHeight?.(x, z);
+    } else {
+      const [ox, oz] = context.origin;
+      if (x < ox || z < oz || x > ox + context.tileSize || z > oz + context.tileSize)
+        return undefined;
+      height = context.heightfield.sampleHeight(x, z);
+    }
   }
+  if (context.signal.aborted || height === undefined) return undefined;
   if (!Number.isFinite(height)) throw new Error(`Invalid terrain elevation for ${entry.id}`);
   return (
     height -

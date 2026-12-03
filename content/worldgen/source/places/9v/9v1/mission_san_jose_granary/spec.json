@@ -1,0 +1,431 @@
+{
+  "id": "mission_san_jose_granary",
+  "planId": "mission_san_jose_granary",
+  "title": "Mission San José Granary",
+  "assetId": "molen.worldgen.structure.mission_san_jose_granary",
+  "category": "mission-granary",
+  "mapFeatureId": "way/801345583",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -98.48049914865666,
+    "latitude": 29.36271440251177
+  },
+  "visualBrief": "The independent standing Mission San José granary with its restored pale barrel vault, low masonry exterior, timber doors and flying buttresses.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9v/9v1/mission_san_jose_granary/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1466/",
+    "https://www.nps.gov/saan/planyourvisit/sanjose.htm",
+    "https://www.nps.gov/articles/000/then-now.htm",
+    "https://www.openstreetmap.org/way/801345583",
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/tx/tx0000/tx0028/data/tx0028data.pdf",
+    "https://www.thc.texas.gov/public/upload/preserve/survey/highway/San%20Antonio%20Missions%20Natl%20Historical%20Park.pdf#page=30"
+  ],
+  "geographicProposal": {
+    "id": "mission-san-jose-granary",
+    "title": "Mission San José Granary",
+    "asset": "molen.worldgen.structure.mission_san_jose_granary",
+    "anchor": [
+      -98.48049914865666,
+      29.36271440251177
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 178.6007486279271,
+    "bounds": [
+      -98.48065631787591,
+      29.36253534540653,
+      -98.48033249704763,
+      29.3628948446573
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Mission San José Granary",
+        "Granary",
+        "San José Granary",
+        "San Jose Granary"
+      ],
+      "maxDistance": 15
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.482283919592977,
+          13.42540224878201
+        ],
+        [
+          -3.2065956957819006,
+          17.377238803842808
+        ],
+        [
+          1.6055278200485803,
+          7.280571968654982
+        ],
+        [
+          5.243726043389253,
+          -0.33367886807338554
+        ],
+        [
+          9.192383847907184,
+          -8.626984210603162
+        ],
+        [
+          11.482023262019254,
+          -13.424858929447623
+        ],
+        [
+          11.200669266275767,
+          -13.558442477329104
+        ],
+        [
+          3.2063350382081786,
+          -17.376706221615354
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact granary building 35185173434415 only. Retain the independently mapped church and connected compound ranges and walks."
+    },
+    "source": "https://www.openstreetmap.org/way/801345583",
+    "note": "Standing Granary building only. Independent Church, quarter ranges, walls, plaza, paths and ground remain host features.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6a15292672d139641f242673719593cb5177b04cc71b18eccf1ef3e30e8feff7"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "main": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "blocks": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "plaster": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71,
+        "metallic": 0.25
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "granary-window-depth",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 0.56,
+    "module": "content/worldgen/source/places/9v/9v1/mission_san_jose_granary/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "main": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "blocks": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "plaster": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.25
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "granary-window-depth",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "main": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "blocks": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "plaster": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.25
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "granary-window-depth",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "main": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "blocks": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "plaster": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71,
+            "metallic": 0.25
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "granary-window-depth",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.019
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 178.6007486279271,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.25,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "western-granary-doors-and-battered-footings",
+      "position": [
+        -36.1877762339166,
+        3.9,
+        -7.285935166056609
+      ],
+      "lookAt": [
+        -2.3468174491921805,
+        3.18,
+        -1.1191281696781232
+      ],
+      "fov": 51
+    },
+    {
+      "name": "courtyard-flying-buttress-row",
+      "position": [
+        13.83191942166239,
+        4.72,
+        29.307644141292535
+      ],
+      "lookAt": [
+        4.341581473713689,
+        3.02,
+        1.3502482390679371
+      ],
+      "fov": 59
+    },
+    {
+      "name": "masonry-arch-open-beneath-vault",
+      "position": [
+        5.4268797110247595,
+        2.28,
+        19.7047171155048
+      ],
+      "lookAt": [
+        0.867206337720773,
+        2.37,
+        10.02997274013329
+      ],
+      "fov": 52
+    },
+    {
+      "name": "recessed-timber-door-and-upper-lights",
+      "position": [
+        -8.692104823220575,
+        2.75,
+        -13.717121190036398
+      ],
+      "lookAt": [
+        -1.4562927272322699,
+        3.28,
+        -7.5633399693925165
+      ],
+      "fov": 49
+    },
+    {
+      "name": "pale-barrel-vault-and-low-parapet",
+      "position": [
+        -4.867309943540311,
+        24,
+        -23.991275370715776
+      ],
+      "lookAt": [
+        0.19369526013659824,
+        5.65,
+        -0.40617994312941585
+      ],
+      "fov": 60
+    },
+    {
+      "name": "long-south-end-and-west-footings",
+      "position": [
+        -30.515129256590438,
+        6.38,
+        28.21253066375964
+      ],
+      "lookAt": [
+        -2.8090575879718087,
+        3.19,
+        2.8703998793648946
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "The mapped wall plan and 7.0 m barrel crown use the exact ring and recorded height. Buttress profiles and projections, vault details, opening sizes and limestone weathering are photo-scaled.",
+    "The model follows the standing restored exterior. Small unphotographed rear details and internal museum space are outside the modeled scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.838650703430176,
+      -0.36000001430511475,
+      -18.007648468017578
+    ],
+    "max": [
+      11.590536117553711,
+      7.400000095367432,
+      17.39439582824707
+    ]
+  },
+  "size": [
+    24.429186820983887,
+    7.760000109672546,
+    35.40204429626465
+  ],
+  "mesh": {
+    "triangles": 56252,
+    "vertices": 76378,
+    "materials": 6,
+    "bytes": 3428412,
+    "sha256": "sha256:f66c1889d80f394b3990431e8a3bc0cfffca169a9bad2250b6d95ff731e5cc5c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

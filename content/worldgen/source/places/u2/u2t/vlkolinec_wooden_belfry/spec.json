@@ -1,0 +1,394 @@
+{
+  "id": "vlkolinec_wooden_belfry",
+  "planId": "vlkolinec_wooden_belfry",
+  "title": "Vlkolínec wooden belfry",
+  "assetId": "molen.worldgen.structure.vlkolinec_wooden_belfry",
+  "category": "tower",
+  "mapFeatureId": "way/58542557",
+  "wikidataId": "Q112105989",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.27851305,
+    "latitude": 49.039310525000005
+  },
+  "visualBrief": "The 1770 log belfry has a rubble plinth on the slope, two tiers of wooden shingles, a four-post open bell chamber, weathered vertical boards and a slender wooden cross. The renewed warm shingles and original grayed timber follow the photographed 2023 finish.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2t/vlkolinec_wooden_belfry/models/belfry.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/622/",
+    "https://www.vlkolinec.sk/en/art/drevena-zrubova-zvonica/",
+    "https://www.ruzomberok.sk/projekty/oprava-a-obnova-zvonice-vo-vlkolinci/",
+    "https://www.openstreetmap.org/way/58542557",
+    "https://commons.wikimedia.org/wiki/File:Fatra_2023_P301_Vlkolinec_Bell_tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vlkolinec_-_Belfry.jpg"
+  ],
+  "geographicProposal": {
+    "id": "vlkolinec-wooden-belfry",
+    "title": "Vlkolínec wooden belfry",
+    "asset": "molen.worldgen.structure.vlkolinec_wooden_belfry",
+    "anchor": [
+      19.27851305,
+      49.039310525000005
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 717.7250484799494,
+    "bounds": [
+      19.27846050563199,
+      49.039278040419106,
+      19.27856559436801,
+      49.039343009580904
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q112105989",
+      "names": [
+        "Vlkolínec wooden belfry",
+        "Drevená zrubová zvonica",
+        "Drevená zvonica",
+        "Vlkolínec bell tower"
+      ],
+      "maxDistance": 4
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.4901736916040638,
+          1.2583606374342589
+        ],
+        [
+          -1.4901736916040638,
+          -1.4818993558796256
+        ],
+        [
+          1.641552014365767,
+          -1.2861664970591395
+        ],
+        [
+          1.4458191577426525,
+          1.454093493933751
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact Protomaps building from OSM way 58542557. The separate house immediately to the east retains its own shell."
+    },
+    "source": "https://www.openstreetmap.org/way/58542557",
+    "note": "Use the exact footprint center and observed north doorway. The grade-following stone plinth contacts the stock hillside. Replace only the generic shell of the mapped belfry.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a5ea80cc4f529ce4b9eabd9631a6b82a68e1e0201fb8837e5fc858724d04189c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99,
+        "metallic": 0
+      },
+      "timber": {
+        "slot": "wall",
+        "graph": "wood_log",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "boards": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "shingle": {
+        "slot": "roof",
+        "graph": "shingle_cedar",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "posts": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.66,
+        "metallic": 0.7
+      }
+    },
+    "errorMeters": 0.1,
+    "module": "content/worldgen/source/places/u2/u2t/vlkolinec_wooden_belfry/models/belfry.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "posts": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.66,
+            "metallic": 0.7
+          }
+        },
+        "errorMeters": 0.065
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "posts": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.66,
+            "metallic": 0.7
+          }
+        },
+        "errorMeters": 0.032
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_log",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "shingle": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "posts": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.66,
+            "metallic": 0.7
+          }
+        },
+        "errorMeters": 0.014
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "village-side-shingles-and-open-bell-chamber",
+      "position": [
+        -10.5,
+        5.05,
+        7.4
+      ],
+      "lookAt": [
+        0,
+        3.9,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-entry-and-shingled-doorhood",
+      "position": [
+        -5.8,
+        4,
+        -8.3
+      ],
+      "lookAt": [
+        0,
+        3.15,
+        -0.46
+      ],
+      "fov": 46
+    },
+    {
+      "name": "stone-plinth-and-chamfered-log-ends",
+      "position": [
+        -4.1,
+        1.95,
+        4.55
+      ],
+      "lookAt": [
+        0.18,
+        1.24,
+        0.15
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-cross-and-cedar-courses",
+      "position": [
+        -6.3,
+        7.2,
+        5.06
+      ],
+      "lookAt": [
+        0,
+        5.82,
+        0.08
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The measured footprint and north entry set the position and orientation. The height, shingle course widths, stone exposures and upper bell hardware are approximate exterior interpretations.",
+    "The model depicts the photographed 2023 finish of the renewed shingles. The neighboring house, paths, well and wider village use independent map features."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1.8383437395095825,
+      -0.5552399754524231,
+      -1.803999900817871
+    ],
+    "max": [
+      1.8383437395095825,
+      7.78480339050293,
+      1.6154048442840576
+    ]
+  },
+  "size": [
+    3.676687479019165,
+    8.340043365955353,
+    3.4194047451019287
+  ],
+  "mesh": {
+    "triangles": 976,
+    "vertices": 1932,
+    "materials": 6,
+    "bytes": 85108,
+    "sha256": "sha256:c15519008e7615af4aff225e90a761bc4410e27b04e8ce1e35351362fba54772"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_log",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -23,7 +23,9 @@ const check = process.argv.includes('--check');
 const indexOnly = process.argv.includes('--index-only');
 await assertSourceRegistryCurrent();
 const dirs = knownSourceEntries()
-  .filter((entry) => entry.collection === 'site-structures' && /^[a-e]\d{2}_/.test(entry.key))
+  .filter(
+    (entry) => entry.collection === 'site-structures' && /^[a-e](?:0[1-9]|1\d|20)_/.test(entry.key),
+  )
   .map((entry) => entry.key)
   .sort();
 if (dirs.length !== 97) throw new Error(`Expected 97 new source directories, found ${dirs.length}`);
@@ -33,17 +35,19 @@ const catalog = [];
 for (const key of dirs) {
   const dir = structureSourceDirectory(key);
   const spec = JSON.parse(await readFile(resolve(dir, 'spec.json'), 'utf8'));
-  if (!spec.id.endsWith(`.${key}`) || !key.startsWith(spec.planId.toLowerCase()))
+  const assetId = spec.assetId ?? spec.id;
+  if (!assetId.endsWith(`.${key}`) || !key.startsWith(spec.planId.toLowerCase()))
     throw new Error(`${key}: source key does not match asset id`);
-  const sidecarRelative = structureAssetSidecarPath(spec.id);
+  const sidecarRelative = structureAssetSidecarPath(assetId);
   const sourcePath = resolve(dir, 'models/source.glb');
   if (!check && !indexOnly) {
     const imported = await importAsset({
       path: sourcePath,
-      id: spec.id,
-      assetDir: structureAssetDirectory(spec.id),
+      id: assetId,
+      assetDir: structureAssetDirectory(assetId),
       projectPath,
       force: true,
+      ...(spec.importOptions?.optimize === false ? { optimize: false } : {}),
     });
     if (!imported.ok || imported.registered !== true)
       throw new Error(`${key}: ${imported.error ?? 'not registered'}`);
@@ -52,15 +56,15 @@ for (const key of dirs) {
     const sidecar = JSON.parse(await readFile(sidecarPath, 'utf8'));
     await writeIndex(sidecarPath, biomeJson(sidecar, sidecarPath));
   }
-  const inspected = await inspectAsset({ ref: spec.id, projectPath, verify: true });
+  const inspected = await inspectAsset({ ref: assetId, projectPath, verify: true });
   if (!inspected.ok || inspected.sidecar === undefined)
     throw new Error(`${key}: ${inspected.error ?? 'inspection failed'}`);
-  if (pack.assets[spec.id] !== undefined && pack.assets[spec.id] !== sidecarRelative)
+  if (pack.assets[assetId] !== undefined && pack.assets[assetId] !== sidecarRelative)
     throw new Error(`${key}: conflicting style pack registration`);
-  pack.assets[spec.id] = sidecarRelative;
+  pack.assets[assetId] = sidecarRelative;
   catalog.push({
     planId: spec.planId,
-    id: spec.id,
+    id: assetId,
     title: spec.title,
     triangles: inspected.sidecar.stats.triangles,
     bytes: inspected.sidecar.stats.sizeBytes,
@@ -119,7 +123,7 @@ const gallery = `<!doctype html>
   article div { padding: .7rem .85rem; }
   strong { color: #83cef5; margin-right: .45rem; }
 </style>
-<header><h1>100 Molen structure assets</h1><p>Lit Molen previews of the imported GLBs. Dimensions and geographic placement are provisional.</p><input id="filter" type="search" placeholder="Filter by ID or name" aria-label="Filter assets"></header>
+<header><h1>100 Molen structure assets</h1><p>Lit Molen previews of mapped landmarks and reusable structures.</p><input id="filter" type="search" placeholder="Filter by ID or name" aria-label="Filter assets"></header>
 <main id="gallery"></main>
 <script>
 const entries = ${JSON.stringify(galleryEntries)};

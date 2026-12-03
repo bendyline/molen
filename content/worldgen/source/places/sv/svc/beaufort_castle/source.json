@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beaufort_castle",
+  "kind": "static-structure",
+  "title": "Beaufort Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beaufort_castle",
+        "output": "assets/places/sv/svc/beaufort_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3244d7e0eb7c7a841a4c780a052514b6da734edbf64c1a73de343b38b466e67d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "beaufort_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "beaufort-lebanon-castle-ruins-model",
+        "path": "models/beaufort-lebanon-castle-ruins-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

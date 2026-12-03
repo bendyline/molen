@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stair_hole_lulworth",
+  "kind": "static-structure",
+  "title": "Stair Hole and the Lulworth Crumple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stair_hole_lulworth",
+        "output": "assets/places/gb/gby/stair_hole_lulworth/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:522ac6c61978cd5d48f3869fac90506b352cb34b6d390df4c768cc5c83c4054e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "stair_hole_lulworth",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cliff",
+        "path": "models/cliff.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

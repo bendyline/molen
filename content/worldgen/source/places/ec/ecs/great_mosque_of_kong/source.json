@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.great_mosque_of_kong",
+  "kind": "static-structure",
+  "title": "Great Mosque of Kong",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.great_mosque_of_kong",
+        "output": "assets/places/ec/ecs/great_mosque_of_kong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f925c448f962c98d120a25a49b1be7b3f5f5edd6c05d7555164160f1f6b34264"
+      }
+    ],
+    "generators": [
+      {
+        "id": "great_mosque_of_kong",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "great-mosque-of-kong-model",
+        "path": "models/great-mosque-of-kong-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

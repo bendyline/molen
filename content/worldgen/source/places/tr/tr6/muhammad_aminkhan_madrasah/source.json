@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.muhammad_aminkhan_madrasah",
+  "kind": "static-structure",
+  "title": "Muhammad Aminkhan Madrasah",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.muhammad_aminkhan_madrasah",
+        "output": "assets/places/tr/tr6/muhammad_aminkhan_madrasah/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f1c6c991fc4c202e1235d4ca3a91f141ed0941cd20bdb0f3ca0ecc75af95edf9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "muhammad_aminkhan_madrasah",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.biete_amanuel_lalibela",
+  "kind": "static-structure",
+  "title": "Biete Amanuel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.biete_amanuel_lalibela",
+        "output": "assets/places/sf/sf5/biete_amanuel_lalibela/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3556e82d18423d9164bc1e18939746fccef1086479ec91300de1b976b65bc1fa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "biete_amanuel_lalibela",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "biete-amanuel-lalibela-rock-cut-model",
+        "path": "models/biete-amanuel-lalibela-rock-cut-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

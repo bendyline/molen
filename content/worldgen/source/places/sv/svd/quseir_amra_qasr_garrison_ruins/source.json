@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quseir_amra_qasr_garrison_ruins",
+  "kind": "static-structure",
+  "title": "Quseir Amra Qasr Ruins",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quseir_amra_qasr_garrison_ruins",
+        "output": "assets/places/sv/svd/quseir_amra_qasr_garrison_ruins/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7bc47b50ee111e9f09752c3879b83242cb99f562a59377c603b9fb99a7e6774a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "quseir_amra_qasr_garrison_ruins",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "garrison",
+        "path": "models/garrison.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "garrison-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

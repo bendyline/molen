@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bauhaus_dessau_balcony_house_peterholz_48",
+  "kind": "static-structure",
+  "title": "Balcony-access house at Peterholzstraße 48, Dessau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bauhaus_dessau_balcony_house_peterholz_48",
+        "output": "assets/places/u3/u30/bauhaus_dessau_balcony_house_peterholz_48/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:616374ebf88a8b95b00cb83767748e08ba51d88f0730715a2a499fed897d56c7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bauhaus_dessau_balcony_house_peterholz_48",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "peterholz-48",
+        "path": "models/peterholz-48.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

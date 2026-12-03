@@ -1,0 +1,259 @@
+{
+  "id": "epidaurus_hestiatorion",
+  "planId": "epidaurus_hestiatorion",
+  "title": "Hestiatorion and Gymnasium, Epidaurus",
+  "assetId": "molen.worldgen.structure.epidaurus_hestiatorion",
+  "category": "archaeological-site",
+  "mapFeatureId": "relation/2022120",
+  "wikidataId": "Q66501168",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.07569056749344,
+    "latitude": 37.59755930873966
+  },
+  "visualBrief": "The present-day roofless Hestiatorion at the Sanctuary of Asklepios, Epidaurus. Low limestone perimeter courses, adjoining room partitions and scattered column bases encircle the open court and the independently modeled Roman Odeon.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_hestiatorion/models/hestiatorion.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/491/",
+    "https://perseus-aa.github.io/items/aa_209.html",
+    "https://www.didaktorika.gr/eadd/handle/10442/33252?locale=en",
+    "https://argolikivivliothiki.gr/2024/06/12/roman-conservatory/",
+    "https://pure.royalholloway.ac.uk/en/publications/reconstructing-building-height-the-early-hellenistic-hestiatorion/",
+    "https://www.wikidata.org/wiki/Q66501168",
+    "https://www.openstreetmap.org/relation/2022120",
+    "https://www.openstreetmap.org/way/150017969",
+    "https://www.openstreetmap.org/way/150017976",
+    "https://commons.wikimedia.org/wiki/File:Sanctuary_of_Asclepius_at_Epidaurus_-_Hestiatorion_or_Banqueting_Hall_-_52041150352.jpg",
+    "https://argolikivivliothiki.gr/2024/06/12/roman-conservatory/",
+    "https://commons.wikimedia.org/wiki/File:Hestiatorium.jpg"
+  ],
+  "geographicProposal": {
+    "id": "epidaurus-hestiatorion",
+    "title": "Hestiatorion and Gymnasium, Epidaurus",
+    "asset": "molen.worldgen.structure.epidaurus_hestiatorion",
+    "anchor": [
+      23.07569056749344,
+      37.59755930873966
+    ],
+    "heading": 0.3053298346671134,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        23.07569056749344,
+        37.59755930873966
+      ],
+      "modelHeight": 0,
+      "basis": "Standard z15 Terrarium bilinear sample at the Gymnasium POI, 330.997 m."
+    },
+    "bounds": [
+      23.07495019999474,
+      37.597173000989734,
+      23.075987000002097,
+      37.598027301462544
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q66501168",
+      "names": [
+        "Γυμνάσιον",
+        "Γυμνάσιο",
+        "Hestiatorion",
+        "Gymnasium"
+      ],
+      "maxDistance": 10
+    },
+    "source": "https://www.openstreetmap.org/relation/2022120",
+    "note": "Current ruin fabric within relation/2022120. The interior Odeon, adjoining Propylon and public approaches remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6b0a42499b607aa4ba144819c182cf4c462b3292d695fc2ad1485566df8ff547"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 0.55,
+    "module": "content/worldgen/source/places/sw/sw8/epidaurus_hestiatorion/models/hestiatorion.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.043
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -4.42,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -17,
+        -0.65,
+        -10
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-hall-courtyard",
+      "position": [
+        -30,
+        5,
+        34
+      ],
+      "lookAt": [
+        -21,
+        -0.15,
+        9
+      ],
+      "fov": 56
+    },
+    {
+      "name": "west-rooms-and-thresholds",
+      "position": [
+        -50,
+        1,
+        2
+      ],
+      "lookAt": [
+        -31,
+        -0.45,
+        4
+      ],
+      "fov": 54
+    },
+    {
+      "name": "north-approach-precinct",
+      "position": [
+        -21,
+        4,
+        -58
+      ],
+      "lookAt": [
+        -17,
+        -1,
+        -34
+      ],
+      "fov": 54
+    },
+    {
+      "name": "overhead-walls-and-odeon",
+      "position": [
+        -17,
+        100,
+        -2
+      ],
+      "lookAt": [
+        -17,
+        0,
+        -10
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Current visible roofless foundations and ashlar fragments represent the Hellenistic dining precinct. Crown heights and individual masonry breaks are estimated from daylight evidence. The historic colonnade and rooms survive only as bases and low courses in this model.",
+    "Relation/2022120 uses the mapped Odeon as its inner ring. The installed model keeps its own footprint, cavea, mound and ground mask. The directly adjoining Propylon of the Hestiatorion and north/south paths have independent map geometry.",
+    "Stock z15 Terrarium controls grade. Seasonal herbaceous cover and the elevation of individual excavated rooms vary in the photographs. The authored model preserves the stock ground, terrain vegetation and path layers."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -53.36393356323242,
+      -4.493651390075684,
+      -49.00739288330078
+    ],
+    "max": [
+      18.569713592529297,
+      2.09869122505188,
+      28.514190673828125
+    ]
+  },
+  "size": [
+    71.93364715576172,
+    6.5923426151275635,
+    77.5215835571289
+  ],
+  "mesh": {
+    "triangles": 9630,
+    "vertices": 19260,
+    "materials": 2,
+    "bytes": 810956,
+    "sha256": "sha256:ebe588639c53b6702b43b649c452b0f57de4b2fe392b5a54370beeb72df38ac4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sekowa_saints_philip_and_james_church",
+  "kind": "static-structure",
+  "title": "Church of Saints Philip and James, Sękowa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sekowa_saints_philip_and_james_church",
+        "output": "assets/places/u2/u2z/sekowa_saints_philip_and_james_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6430e25ce03cf0b828d45f852c314fd2608c8ce960facca0dce04c62f5717c6e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sekowa_saints_philip_and_james_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sekowa",
+        "path": "models/sekowa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/sekowa-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

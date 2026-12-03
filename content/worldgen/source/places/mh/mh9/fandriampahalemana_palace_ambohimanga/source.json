@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fandriampahalemana_palace_ambohimanga",
+  "kind": "static-structure",
+  "title": "Fandriampahalemana Palace, Ambohimanga",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fandriampahalemana_palace_ambohimanga",
+        "output": "assets/places/mh/mh9/fandriampahalemana_palace_ambohimanga/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:45546f4944f387feee2d9c583a182a4594bc4ab42f7d5fd582061e19f23ed837"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fandriampahalemana_palace_ambohimanga",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

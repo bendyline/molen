@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alberobello_aia_piccola_galilei_trulli",
+  "kind": "static-structure",
+  "title": "Aia Piccola trulli along Via Galileo Galilei",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alberobello_aia_piccola_galilei_trulli",
+        "output": "assets/places/sr/srk/alberobello_aia_piccola_galilei_trulli/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:187ff4efa85ee2eafdd017ad2d2d286f064f1a30e03a81c0368db4bc1d737bd3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alberobello_aia_piccola_galilei_trulli",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/galilei-controls.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

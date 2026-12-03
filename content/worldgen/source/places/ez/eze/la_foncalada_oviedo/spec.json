@@ -1,0 +1,353 @@
+{
+  "id": "la_foncalada_oviedo",
+  "planId": "la_foncalada_oviedo",
+  "title": "La Foncalada",
+  "assetId": "molen.worldgen.structure.la_foncalada_oviedo",
+  "category": "asturian-medieval-springhouse",
+  "mapFeatureId": "way/720268396",
+  "wikidataId": "Q155414",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -5.84599893540144,
+    "latitude": 43.36529659257972
+  },
+  "visualBrief": "The gabled stone edicule, open east arch and barrel vault, worn carved cross, and shallow wet outflow set into the sunken archaeological apron.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ez/eze/la_foncalada_oviedo/models/foncalada.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/312/maps/",
+    "https://www.openstreetmap.org/way/720268396",
+    "https://www.turismoasturias.es/descubre/cultura/prerromanico/la-foncalada",
+    "https://commons.wikimedia.org/wiki/File:La_Foncalada_2024_Oviedo_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ov-foncalada-lat%2Btrasera.JPG",
+    "https://commons.wikimedia.org/wiki/File:La_Foncalada_2024_Oviedo_04.jpg",
+    "https://www.openstreetmap.org/way/720268396"
+  ],
+  "geographicProposal": {
+    "id": "la-foncalada-oviedo",
+    "title": "La Foncalada",
+    "asset": "molen.worldgen.structure.la_foncalada_oviedo",
+    "anchor": [
+      -5.84599893540144,
+      43.36529659257972
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 215.80115128058344,
+    "bounds": [
+      -5.8460732044507004,
+      43.36524775621673,
+      -5.845874059992035,
+      43.36535832063606
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q155414",
+      "names": [
+        "La Foncalada",
+        "La Foncalada",
+        "Fuente de Foncalada",
+        "Fonte de Foncalada"
+      ],
+      "maxDistance": 14
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -4.010463027571054,
+          -1.0682632187272991
+        ],
+        [
+          -2.0749647265328237,
+          3.436483869254236
+        ],
+        [
+          7.086849920061381,
+          -0.043106966095790344
+        ],
+        [
+          8.10594640372531,
+          -1.7810201851558831
+        ],
+        [
+          7.317304642280689,
+          -4.2211316932852805
+        ],
+        [
+          5.67992844267482,
+          -4.871592438422326
+        ]
+      ],
+      "minHeight": -0.55,
+      "preservePaving": true,
+      "basis": "The excavated stone platform and shallow channel sit below the coarse Terrarium surface. Bound the local cut to the authored apron and retain the surrounding paths and surrounding native city."
+    },
+    "source": "https://www.openstreetmap.org/way/720268396",
+    "note": "The local cap covers only the archaeological apron. The lower spring chamber, original marker, roads and buildings retain independent roles.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0456daa4cf5a87031035d32bf2250fd4a20391f3060969385ee8667619554d00"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "slab": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "ruin": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.99
+      },
+      "wet": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.13
+      }
+    },
+    "errorMeters": 0.57,
+    "module": "content/worldgen/source/places/ez/eze/la_foncalada_oviedo/models/foncalada.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "slab": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ruin": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "wet": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.13
+          }
+        },
+        "errorMeters": 0.29
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "slab": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ruin": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "wet": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.13
+          }
+        },
+        "errorMeters": 0.135
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "slab": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "ruin": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "wet": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.13
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.05,
+    "scale": 0.74,
+    "focus": {
+      "center": [
+        1.9,
+        1.52,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stone-fountain-and-long-outflow",
+      "position": [
+        9.312069287255527,
+        3.4,
+        -0.8876179298281075
+      ],
+      "lookAt": [
+        1.770645135191021,
+        1.24,
+        -0.6890687957122786
+      ],
+      "fov": 63
+    },
+    {
+      "name": "open-barrel-vault-and-stone-cross",
+      "position": [
+        5.252485432657849,
+        2.09,
+        -1.6685013574214083
+      ],
+      "lookAt": [
+        0.5777894651675963,
+        1.7,
+        -0.22485402807453303
+      ],
+      "fov": 62
+    },
+    {
+      "name": "rear-wall-stone-slabs-and-recess",
+      "position": [
+        -7.694984119093339,
+        4.65,
+        -3.2291205314917106
+      ],
+      "lookAt": [
+        0.6150662048558284,
+        1.43,
+        -0.2393607395632126
+      ],
+      "fov": 57
+    },
+    {
+      "name": "bounded-archaeological-apron",
+      "position": [
+        5.334429987136323,
+        12,
+        5.435426083789637
+      ],
+      "lookAt": [
+        1.6774532859704412,
+        0.73,
+        -0.6528020169905798
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "The exact small building station, cut depth, ashlar arrangement and visible water are estimated from photographs and the mapped archaeological site. The broad medieval basin reconstruction and buried channels are outside this standing scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.123193740844727,
+      -2.200000047683716,
+      -4.98639440536499
+    ],
+    "max": [
+      8.10594654083252,
+      3.890000104904175,
+      3.551978349685669
+    ]
+  },
+  "size": [
+    12.229140281677246,
+    6.090000152587891,
+    8.53837275505066
+  ],
+  "mesh": {
+    "triangles": 1799,
+    "vertices": 3821,
+    "materials": 5,
+    "bytes": 162432,
+    "sha256": "sha256:327949933977d6e9939a2d7057f3d627d84da11a4b26d8ebf82fb098d3899056"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

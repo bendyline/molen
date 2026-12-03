@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Roman Theatre at Xanthos",
+  "seed": "xanthos_roman_theatre",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [45.16894380919547, 38, -35.39444186820499],
+    "lookAt": [-0.9068870221737257, 1, 4.917067818223872],
+    "fov": 48
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.xanthos_roman_theatre",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#888888", "intensity": 1.15 },
+          "sun": {
+            "direction": [0.42762835331565385, 0.8, -0.38888814772443553],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-portable.terrain.json",
+    "heightmap": "terrain-portable.height.png"
+  }
+}

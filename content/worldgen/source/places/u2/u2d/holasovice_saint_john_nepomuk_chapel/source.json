@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holasovice_saint_john_nepomuk_chapel",
+  "kind": "static-structure",
+  "title": "Chapel of St. John of Nepomuk, Holašovice",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holasovice_saint_john_nepomuk_chapel",
+        "output": "assets/places/u2/u2d/holasovice_saint_john_nepomuk_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:05e5040b3103cfca192ceeacf522fdd6420cd7511111b597a7922bb91d418dfa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holasovice_saint_john_nepomuk_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

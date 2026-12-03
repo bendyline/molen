@@ -1,0 +1,409 @@
+{
+  "id": "mandaeru_pavilion_byeongsanseowon",
+  "planId": "mandaeru_pavilion_byeongsanseowon",
+  "title": "Mandaeru Pavilion, Byeongsanseowon",
+  "assetId": "molen.worldgen.structure.mandaeru_pavilion_byeongsanseowon",
+  "category": "pavilion",
+  "mapFeatureId": "way/373013714",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 128.55269999469297,
+    "latitude": 36.540419349138475
+  },
+  "visualBrief": "The raised Mandaeru gallery frames the Nakdong River through seven open timber bays. Curved tiled eaves shelter a long wooden deck, while visitors pass between the supporting posts below.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wy/wy7/mandaeru_pavilion_byeongsanseowon/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1324/maps/",
+    "https://whc.unesco.org/en/list/1498/maps",
+    "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1123721040000&pageNo=1_1_1_0",
+    "https://www.openstreetmap.org/way/373013714"
+  ],
+  "geographicProposal": {
+    "id": "mandaeru-pavilion-byeongsanseowon",
+    "title": "Mandaeru Pavilion, Byeongsanseowon",
+    "asset": "molen.worldgen.structure.mandaeru_pavilion_byeongsanseowon",
+    "anchor": [
+      128.55269999469297,
+      36.540419349138475
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 87.454,
+    "bounds": [
+      128.552538727462,
+      36.54032415360855,
+      128.55285422472465,
+      36.54052547736641
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Mandaeru Pavilion, Byeongsanseowon",
+        "Mandaeru",
+        "Mandaeru Pavilion",
+        "Mandaeru of Byeongsanseowon",
+        "만대루",
+        "병산서원 만대루"
+      ],
+      "maxDistance": 5
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -11.724873689290273,
+          2.2095959877257587
+        ],
+        [
+          -8.335165816815234,
+          8.532543065098286
+        ],
+        [
+          2.1827667897971375,
+          2.888644881588763
+        ],
+        [
+          11.734766813900945,
+          -2.2209197461978647
+        ],
+        [
+          8.354002761140045,
+          -8.521602925151615
+        ],
+        [
+          -1.4484242276695467,
+          -3.289586857643653
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Only Mandaeru’s native roof extent. Lower access remains open. The Bongnyemun gate, Ipgyodang hall, dormitories and paths stay independent."
+    },
+    "source": "https://www.openstreetmap.org/way/373013714",
+    "note": "Keep the original stock slope and the open walk through the timber undercroft.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b76b0116fa70ca97b6505bd665bead7baf906637cae49c21bc4d9542d71f972c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_log",
+        "roughness": 0.96
+      },
+      "post": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.96
+      },
+      "plank": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.96
+      },
+      "rock": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.99
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.96
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.97
+      },
+      "shade": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.286,
+    "module": "content/worldgen/source/places/wy/wy7/mandaeru_pavilion_byeongsanseowon/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.96
+          },
+          "post": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.96
+          },
+          "plank": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.99
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.96
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.132
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.96
+          },
+          "post": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.96
+          },
+          "plank": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.99
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.96
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.048
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_log",
+            "roughness": 0.96
+          },
+          "post": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.96
+          },
+          "plank": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.99
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.96
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.019
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 87.454,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.310924209630383,
+        2.942,
+        0.20552161897406723
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "seven-bays-raised-on-timber-posts",
+      "position": [
+        33.03592500951103,
+        9.652,
+        11.03047522847332
+      ],
+      "lookAt": [
+        0.310924209630383,
+        2.942,
+        0.20552161897406723
+      ],
+      "fov": 46
+    },
+    {
+      "name": "river-approach-through-the-undercroft",
+      "position": [
+        5.529490691729101,
+        1.52,
+        10.891766463254767
+      ],
+      "lookAt": [
+        -2.3201142704816804,
+        1.52,
+        -3.737321202667394
+      ],
+      "fov": 62
+    },
+    {
+      "name": "open-timber-deck-framing-the-river",
+      "position": [
+        -5.979644767571498,
+        3.978,
+        0.9575893972130289
+      ],
+      "lookAt": [
+        3.0603195437709942,
+        3.371,
+        1.574309146900092
+      ],
+      "fov": 66
+    },
+    {
+      "name": "paired-academy-stairs-and-hipped-roof",
+      "position": [
+        -24.184713267483534,
+        7.976,
+        -5.040618828041461
+      ],
+      "lookAt": [
+        0.5569588499146445,
+        2.85,
+        0.3153440018483887
+      ],
+      "fov": 57
+    },
+    {
+      "name": "curved-tile-and-timber-truss",
+      "position": [
+        -8.955224698720095,
+        14.61,
+        16.819326252719925
+      ],
+      "lookAt": [
+        -0.2679246659032392,
+        4.68,
+        -0.2671336246162913
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The pavilion stands on approximate photo-scaled irregular posts, rails and roof timbers. The mapped river approach ends at the exterior academy gate; a photograph identifies the open lower alignment through the pavilion."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -11.699389457702637,
+      -0.6279505491256714,
+      -8.505008697509766
+    ],
+    "max": [
+      11.699389457702637,
+      6.683000087738037,
+      8.505008697509766
+    ]
+  },
+  "size": [
+    23.398778915405273,
+    7.3109506368637085,
+    17.01001739501953
+  ],
+  "mesh": {
+    "triangles": 11122,
+    "vertices": 22792,
+    "materials": 7,
+    "bytes": 958180,
+    "sha256": "sha256:a019bec2c676c59c89e4bc2bea1271f8fb615034e4edc9d09b989616bdcc8cde"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_log",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

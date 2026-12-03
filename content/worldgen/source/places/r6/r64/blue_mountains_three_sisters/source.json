@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.blue_mountains_three_sisters",
+  "kind": "static-structure",
+  "title": "Three Sisters, Blue Mountains",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.blue_mountains_three_sisters",
+        "output": "assets/places/r6/r64/blue_mountains_three_sisters/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d1d54d8a148a2e8b5838b5cf33501a427f779528392c8e563545eaaa9df77173"
+      }
+    ],
+    "generators": [
+      {
+        "id": "blue_mountains_three_sisters",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "three-sisters",
+        "path": "models/three-sisters.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

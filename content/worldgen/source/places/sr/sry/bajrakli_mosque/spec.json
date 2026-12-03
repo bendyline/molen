@@ -1,0 +1,444 @@
+{
+  "id": "bajrakli_mosque",
+  "planId": "bajrakli_mosque",
+  "title": "Bajrakli Mosque",
+  "assetId": "molen.worldgen.structure.bajrakli_mosque",
+  "category": "mosque",
+  "mapFeatureId": "way/392368105",
+  "wikidataId": "Q804208",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.457278,
+    "latitude": 44.822079
+  },
+  "visualBrief": "The small Ottoman stone mosque in Belgrade with a squat octagonal dome drum, pointed courtyard entrance and a single stone minaret with a green tapered cap.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sry/bajrakli_mosque/models/bajrakli-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://nasledje.gov.rs/index.cfm/spomenici/pregled_spomenika?spomenik_id=109066",
+    "https://www.openstreetmap.org/way/392368105"
+  ],
+  "geographicProposal": {
+    "id": "bajrakli-mosque",
+    "title": "Bajrakli Mosque",
+    "asset": "molen.worldgen.structure.bajrakli_mosque",
+    "anchor": [
+      20.457278,
+      44.822079
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 104.25657,
+    "bounds": [
+      20.457150370345154,
+      44.821973134677506,
+      20.457478529654715,
+      44.82216136562542
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q804208",
+      "names": [
+        "Bajrakli Mosque",
+        "Bajrakli džamija",
+        "Bayraklı Camii",
+        "Бајракли џамија"
+      ],
+      "maxDistance": 120
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          9.632976,
+          -7.168979
+        ],
+        [
+          13.833585,
+          5.488049
+        ],
+        [
+          0.931714,
+          9.784976
+        ],
+        [
+          -2.653016,
+          -1.013007
+        ],
+        [
+          -3.600522,
+          -0.679049
+        ],
+        [
+          -4.382215,
+          -0.734709
+        ],
+        [
+          -4.895447,
+          -1.324702
+        ],
+        [
+          -4.83228,
+          -2.103939
+        ],
+        [
+          -4.247985,
+          -2.616009
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          9.632976,
+          -7.168979
+        ],
+        [
+          13.833585,
+          5.488049
+        ],
+        [
+          0.931714,
+          9.784976
+        ],
+        [
+          -2.653016,
+          -1.013007
+        ],
+        [
+          -3.600522,
+          -0.679049
+        ],
+        [
+          -4.382215,
+          -0.734709
+        ],
+        [
+          -4.895447,
+          -1.324702
+        ],
+        [
+          -4.83228,
+          -2.103939
+        ],
+        [
+          -4.247985,
+          -2.616009
+        ]
+      ],
+      "additionalOutlines": [
+        [
+          [
+            -3.600522,
+            -0.679049
+          ],
+          [
+            -4.382215,
+            -0.734709
+          ],
+          [
+            -4.895447,
+            -1.324702
+          ],
+          [
+            -4.83228,
+            -2.103939
+          ],
+          [
+            -4.247985,
+            -2.616009
+          ],
+          [
+            -8.077487,
+            -1.458285
+          ],
+          [
+            -7.564255,
+            -0.868292
+          ],
+          [
+            -7.619526,
+            -0.089056
+          ]
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Clear the two attached foundation footprints while retaining adjacent courtyard paving."
+    },
+    "source": "https://www.openstreetmap.org/way/392368105",
+    "note": "The stone hall and attached minaret use their native outlines. The doorway faces the courtyard toward Gospodar Jevremova’s neighboring complex. The adjacent buildings retain their respective footprints.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9446008eaba22fea8d64c7b3fcd816d96e4fd163eb7b23844d85df0c239623ad"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.85
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.76
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.81
+      },
+      "timber": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 1.05,
+    "module": "content/worldgen/source/places/sr/sry/bajrakli_mosque/models/bajrakli-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.76
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.81
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.76
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.81
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.76
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.81
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        5.271882,
+        8.480027,
+        1.298764
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "courtyard-entrance-and-minaret",
+      "position": [
+        -4.310356,
+        2.480027,
+        -21.143231
+      ],
+      "lookAt": [
+        2.00849,
+        6.480027,
+        0.994343
+      ],
+      "fov": 61
+    },
+    {
+      "name": "stone-drum-and-street-walls",
+      "position": [
+        30.46328,
+        17.480027,
+        23.137626
+      ],
+      "lookAt": [
+        2.324473,
+        7.480027,
+        1.943108
+      ],
+      "fov": 55
+    },
+    {
+      "name": "minaret-balcony-and-copper-cap",
+      "position": [
+        -21.705737,
+        14.480027,
+        -10.079745
+      ],
+      "lookAt": [
+        -3.683283,
+        14.480027,
+        -0.272036
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Dome curvature, shaft height, individual stone courses and door joinery are photo-derived estimates."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.077486991882324,
+      -0.8732988238334656,
+      -7.349515438079834
+    ],
+    "max": [
+      14.01391315460205,
+      23.240026473999023,
+      9.965241432189941
+    ]
+  },
+  "size": [
+    22.091400146484375,
+    24.11332529783249,
+    17.314756870269775
+  ],
+  "mesh": {
+    "triangles": 3747,
+    "vertices": 7323,
+    "materials": 6,
+    "bytes": 312332,
+    "sha256": "sha256:31ad0beadc957b1f1919839c5a82403e6303083c1740be9b5dcc71f4c6923e31"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

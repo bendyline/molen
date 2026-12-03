@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_francisco_museum_of_modern_art",
+  "kind": "static-structure",
+  "title": "San Francisco Museum of Modern Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_francisco_museum_of_modern_art",
+        "output": "assets/places/9q/9q8/san_francisco_museum_of_modern_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f72a357b6e9e55e385c9114d3f97f57bce2e62d589de20ae2b30a8537547279a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_francisco_museum_of_modern_art",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sfmoma-model",
+        "path": "models/sfmoma-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

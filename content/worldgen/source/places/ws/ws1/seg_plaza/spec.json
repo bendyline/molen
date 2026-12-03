@@ -1,0 +1,436 @@
+{
+  "id": "seg_plaza",
+  "planId": "seg_plaza",
+  "title": "SEG Plaza",
+  "assetId": "molen.worldgen.structure.seg_plaza",
+  "category": "skyscraper",
+  "mapFeatureId": "way/64896107",
+  "wikidataId": "Q1368798",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.082407,
+    "latitude": 22.54412
+  },
+  "visualBrief": "Shenzhen’s current 291.6 m octagonal SEG Plaza with its etched blue-gray glazing, broad crown bands and attached electronics-market podium.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ws/ws1/seg_plaza/models/shenzhen-seg-plaza-and-podium-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.steelconstruction.info/SEG_Plaza%2C_Shenzhen",
+    "https://www.szft.gov.cn/en/life/shopping/content/post_12765323.html",
+    "https://www.eyeshenzhen.com/content/2021-09/09/content_24554642.htm",
+    "https://www.openstreetmap.org/way/64896107"
+  ],
+  "geographicProposal": {
+    "id": "seg-plaza",
+    "title": "SEG Plaza",
+    "asset": "molen.worldgen.structure.seg_plaza",
+    "anchor": [
+      114.082407,
+      22.54412
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 34.333654,
+    "bounds": [
+      114.08195344720085,
+      22.543702135786315,
+      114.08273345279754,
+      22.544418265510217
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1368798",
+      "names": [
+        "SEG Plaza",
+        "SEG Plaza Shenzhen",
+        "赛格广场"
+      ],
+      "maxDistance": 110
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          31.56358,
+          38.995168
+        ],
+        [
+          31.142047,
+          1.981487
+        ],
+        [
+          30.000823,
+          0.868292
+        ],
+        [
+          29.805479,
+          -14.371353
+        ],
+        [
+          14.249877,
+          -30.056292
+        ],
+        [
+          -2.025415,
+          -29.855916
+        ],
+        [
+          -3.361984,
+          -31.202885
+        ],
+        [
+          -39.418491,
+          -30.77987
+        ],
+        [
+          -44.631108,
+          -25.358601
+        ],
+        [
+          -43.983386,
+          31.325273
+        ],
+        [
+          -30.196168,
+          44.5166
+        ],
+        [
+          26.906153,
+          43.859817
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            31.56358,
+            38.995168
+          ],
+          [
+            31.142047,
+            1.981487
+          ],
+          [
+            30.000823,
+            0.868292
+          ],
+          [
+            29.805479,
+            -14.371353
+          ],
+          [
+            14.249877,
+            -30.056292
+          ],
+          [
+            -2.025415,
+            -29.855916
+          ],
+          [
+            -3.361984,
+            -31.202885
+          ],
+          [
+            -39.418491,
+            -30.77987
+          ],
+          [
+            -44.631108,
+            -25.358601
+          ],
+          [
+            -43.983386,
+            31.325273
+          ],
+          [
+            -30.196168,
+            44.5166
+          ],
+          [
+            26.906153,
+            43.859817
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/64896107",
+    "note": "The podium and tower use the two distinct mapped outlines and the current 291.6 m roof height. The rooftop masts removed in 2021 are excluded.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:4fbf95955b0f2b6f13a813d5938b09d6fe7020330dbbeff4dae5cf35ce37e04d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "panes": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.57
+      },
+      "glazed": {
+        "slot": "window",
+        "graph": "storefront",
+        "roughness": 0.63
+      },
+      "band": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.73
+      },
+      "panels": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.86
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_panel",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 2.26,
+    "module": "content/worldgen/source/places/ws/ws1/seg_plaza/models/shenzhen-seg-plaza-and-podium-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "panes": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.57
+          },
+          "glazed": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.63
+          },
+          "band": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.73
+          },
+          "panels": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.69
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "panes": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.57
+          },
+          "glazed": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.63
+          },
+          "band": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.73
+          },
+          "panels": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "panes": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.57
+          },
+          "glazed": {
+            "slot": "window",
+            "graph": "storefront",
+            "roughness": 0.63
+          },
+          "band": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.73
+          },
+          "panels": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.061
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 24.961119000000004,
+    "scale": 1,
+    "focus": {
+      "center": [
+        6.487498124999999,
+        115.627465,
+        -6.478805749999999
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "octagonal-shaft-and-podium",
+      "position": [
+        -96.026023,
+        140.627465,
+        446.234103
+      ],
+      "lookAt": [
+        6.487498,
+        128.627465,
+        -6.478806
+      ],
+      "fov": 57
+    },
+    {
+      "name": "mast-free-tiered-crown",
+      "position": [
+        -20.839647,
+        282.627465,
+        149.835708
+      ],
+      "lookAt": [
+        6.487498,
+        247.627465,
+        -6.478806
+      ],
+      "fov": 53
+    },
+    {
+      "name": "market-podium-and-chamfered-front",
+      "position": [
+        -84.639799,
+        5.627465,
+        49.528477
+      ],
+      "lookAt": [
+        -1.296322,
+        19.627465,
+        -10.001892
+      ],
+      "fov": 64
+    }
+  ],
+  "limitations": [
+    "Mall signs and electronic displays are simplified as facade bands. The roof equipment is generalized from current photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -44.76512908935547,
+      -17.228939056396484,
+      -31.336877822875977
+    ],
+    "max": [
+      31.697603225708008,
+      282.22747802734375,
+      44.650611877441406
+    ]
+  },
+  "size": [
+    76.46273231506348,
+    299.45641708374023,
+    75.98748970031738
+  ],
+  "mesh": {
+    "triangles": 1040,
+    "vertices": 2096,
+    "materials": 6,
+    "bytes": 91772,
+    "sha256": "sha256:198fc7af2cf517d774f62b86255c95871e9c063f0dd50ad0fcefcb513ed96a48"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.storefront",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

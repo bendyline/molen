@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wat_ratchaburana_main_prang",
+  "kind": "static-structure",
+  "title": "Wat Ratchaburana Main Prang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wat_ratchaburana_main_prang",
+        "output": "assets/places/w4/w4x/wat_ratchaburana_main_prang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1c07312b5da65de0ef7b487db089ec862e41b3d54365a38929e14e1bb7a4ff59"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wat_ratchaburana_main_prang",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

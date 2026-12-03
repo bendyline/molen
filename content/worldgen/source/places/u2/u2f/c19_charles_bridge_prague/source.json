@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.c19_charles_bridge_prague",
         "output": "assets/places/u2/u2f/c19_charles_bridge_prague/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:21169fb0bcc0465967fd094ff672e5a4f83eb1cd914f8a53e86033950d424c7c"
+        "sha256": "sha256:cbe8b927af1c9370c975966b181de8007eda148b02b3705c18cbdd7fdf489ee3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "c19_charles_bridge_prague",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

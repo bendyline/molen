@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.golden_gate_kyiv",
+  "kind": "static-structure",
+  "title": "Golden Gate, Kyiv",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.golden_gate_kyiv",
+        "output": "assets/places/u8/u8v/golden_gate_kyiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a8ace344becaab6366a30c61039da285747eb9f9e82ab37573c575c46567de9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "golden_gate_kyiv",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "golden-gate-kyiv-model",
+        "path": "models/golden-gate-kyiv-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

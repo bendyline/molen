@@ -1,0 +1,330 @@
+{
+  "id": "tomb_of_cyrus_pasargadae",
+  "planId": "tomb_of_cyrus_pasargadae",
+  "title": "Tomb of Cyrus at Pasargadae",
+  "assetId": "molen.worldgen.structure.tomb_of_cyrus_pasargadae",
+  "category": "ancient-mausoleum",
+  "mapFeatureId": "way/203390435",
+  "wikidataId": "Q2635530",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 53.167188275,
+    "latitude": 30.19395315
+  },
+  "visualBrief": "Six receding limestone tiers raise a gabled stone chamber over the plain at Pasargadae. The northwest entry sits in a narrow recessed opening under the truncated roof and worn relief.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tj/tjm/tomb_of_cyrus_pasargadae/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1106/",
+    "https://www.iranicaonline.org/articles/cyrus-v-tomb/",
+    "https://commons.wikimedia.org/wiki/File:Pasargadae_Legacy_of_Cyrus.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pasargad_Tomb_Cyrus_from_entrance.jpg",
+    "https://www.openstreetmap.org/way/203390435"
+  ],
+  "geographicProposal": {
+    "id": "tomb-of-cyrus-pasargadae",
+    "title": "Tomb of Cyrus at Pasargadae",
+    "asset": "molen.worldgen.structure.tomb_of_cyrus_pasargadae",
+    "anchor": [
+      53.167188275,
+      30.19395315
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1844.973332282153,
+    "bounds": [
+      53.167067813553096,
+      30.193850134254145,
+      53.1673087864469,
+      30.194056165819312
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2635530",
+      "names": [
+        "Tomb of Cyrus at Pasargadae",
+        "Tomb of Cyrus II",
+        "Tomb of Cyrus the Great",
+        "آرامگاه کوروش بزرگ"
+      ],
+      "maxDistance": 19
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.8834387706029452,
+          -9.467726781057031
+        ],
+        [
+          -9.590383623601866,
+          1.0964969286125634
+        ],
+        [
+          1.878627943205409,
+          9.467718603538037
+        ],
+        [
+          9.595194450315741,
+          -1.0964970393925153
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -1.9315454988238736,
+            -9.59578227221306
+          ],
+          [
+            9.681733693577069,
+            -1.0793775309894864
+          ],
+          [
+            1.9395475653097738,
+            9.501610176468072
+          ],
+          [
+            -9.673731627091168,
+            0.9852054370806281
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Retire the matching tomb platform and its nested chamber part. Keep the identically numbered POI and all nearby features in their own layers."
+    },
+    "source": "https://www.openstreetmap.org/way/203390435",
+    "note": "The six-tier Tomb of Cyrus at Pasargadae. The archaeological site and adjacent caravanserai and public approaches remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b54fc803eb03d71bbed7c0dfcff7e60844f6499660a11c25773e598295d6d147"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "worn": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.99
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.93
+      }
+    },
+    "errorMeters": 0.34,
+    "module": "content/worldgen/source/places/tj/tjm/tomb_of_cyrus_pasargadae/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "worn": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "worn": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.046
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "worn": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.018
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 1845.083332282153,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.95,
+        0
+      ]
+    },
+    "cameraYaw": 2.15,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "limestone-stepped-plinth-and-northwest-door",
+      "position": [
+        -8.866452981088157,
+        9.1,
+        -20.08447190080319
+      ],
+      "lookAt": [
+        0,
+        4.95,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "northwest-recess-cornice-and-truncated-rosette",
+      "position": [
+        -10.564653780698299,
+        8.1,
+        -7.236884032094004
+      ],
+      "lookAt": [
+        -1.4945535798062108,
+        7.55,
+        -1.0903254546640835
+      ],
+      "fov": 52
+    },
+    {
+      "name": "weathered-footing-and-six-courses",
+      "position": [
+        -19.998250125874797,
+        5.5,
+        0.26455982867524064
+      ],
+      "lookAt": [
+        -1.3469175769543993,
+        2.6,
+        0.9979043245177817
+      ],
+      "fov": 51
+    },
+    {
+      "name": "closed-southeast-gable-and-roof-loss",
+      "position": [
+        24.113764991399645,
+        10.2,
+        0.881100413998821
+      ],
+      "lookAt": [
+        -0.05893651106292343,
+        5.1,
+        0.08078667998952492
+      ],
+      "fov": 44
+    },
+    {
+      "name": "tight-survey-footprint-and-pitched-roof",
+      "position": [
+        -3.412293096321683,
+        31,
+        0.6051907342279608
+      ],
+      "lookAt": [
+        -0.005893651106292343,
+        4,
+        0.008078667998952491
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The model depicts the present standing tomb exterior and a shaded entrance recess. Tomb contents, lost crown stone, reconstructed inscriptions, other archaeological complexes and the modern approach remain outside this asset.",
+    "OSM and the named PMTiles footprint fix the yaw and center. The tightly aligned survey footprint is larger than the documented 12.30 × 13.35 m plinth. The visible six tiers use the archaeological dimensions; the replacement mask follows the exact archive building.",
+    "The lower footing meets the standard Terrarium samples across the base. The source terrain’s coarser sloping surface can expose differing amounts of footing. No terrain or paving is modified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.017264366149902,
+      -1.159999966621399,
+      -8.902393341064453
+    ],
+    "max": [
+      9.017106056213379,
+      10.590999603271484,
+      8.902393341064453
+    ]
+  },
+  "size": [
+    18.03437042236328,
+    11.750999569892883,
+    17.804786682128906
+  ],
+  "mesh": {
+    "triangles": 1840,
+    "vertices": 3840,
+    "materials": 3,
+    "bytes": 162836,
+    "sha256": "sha256:0894d044650fd0ccbe6148ba9599fe58b880f3a32e45615c075c5c7c6901faff"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "id": "seravezza_medici_chapel",
+  "planId": "seravezza_medici_chapel",
+  "title": "Medici Chapel, Seravezza",
+  "assetId": "molen.worldgen.structure.seravezza_medici_chapel",
+  "category": "chapels",
+  "mapFeatureId": "way/694832064",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.23176615,
+    "latitude": 43.99358525
+  },
+  "visualBrief": "Detached garden chapel with a shallow terracotta gable, ivory plaster and cool marble oculus and door surrounds. The north wall has recessed windows with iron grilles and a warm panelled double door.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/spz/seravezza_medici_chapel/models/chapel-exterior.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/175/maps/",
+    "https://www.palazzomediceo.it/palazzo.php",
+    "https://www.openstreetmap.org/way/694832064",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://commons.wikimedia.org/wiki/File:Palazzo_mediceo_di_seravezza,_1555,_cappella.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cappella_medicea.JPG"
+  ],
+  "geographicProposal": {
+    "id": "seravezza-medici-chapel",
+    "title": "Medici Chapel, Seravezza",
+    "asset": "molen.worldgen.structure.seravezza_medici_chapel",
+    "anchor": [
+      10.23176615,
+      43.99358525
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 70.1864389926279,
+    "bounds": [
+      10.231693149555008,
+      43.99352786879401,
+      10.231839655887802,
+      43.99364291519589
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Medici Chapel, Seravezza",
+        "Cappella Medicea di Seravezza",
+        "Cappellina del Palazzo Mediceo"
+      ],
+      "maxDistance": 10
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.4166445720475167,
+          4.387700450606644
+        ],
+        [
+          -3.8462550489930436,
+          -3.9897038494236767
+        ],
+        [
+          3.242317820782773,
+          -4.4193143281154335
+        ],
+        [
+          3.886733536142856,
+          3.9580899756401777
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "The raw building way and its archived shell match the roof southeast of the lawn apron. Replace only this detached building and keep the palace, vegetation and paths independent."
+    },
+    "source": "https://www.openstreetmap.org/way/694832064",
+    "note": "Place the separate Medici Chapel on its detached garden footprint. The north entrance faces the lawn and palace. Preserve the existing palace placement, paths, and terrain.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:64f7ab82627e47c8168fc197312b84a5938d4a4b5198ba3b5a263ae0c0032c7f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "marble": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.93
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.83
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.79
+      },
+      "step": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.34,
+    "module": "content/worldgen/source/places/sp/spz/seravezza_medici_chapel/models/chapel-exterior.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.9,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-gable-and-oculus",
+      "position": [
+        -1.3495741293899326,
+        2.7,
+        -20.121246922871066
+      ],
+      "lookAt": [
+        -0.26428115146700293,
+        4.5,
+        -4.157784292474389
+      ],
+      "fov": 42
+    },
+    {
+      "name": "roof-and-window-recesses",
+      "position": [
+        -12.228879047506867,
+        11,
+        -19.4498867373993
+      ],
+      "lookAt": [
+        -0.26428115146700293,
+        4,
+        -4.157784292474389
+      ],
+      "fov": 46
+    },
+    {
+      "name": "door-marble-and-grilles",
+      "position": [
+        0.09870971384132132,
+        1.95,
+        -9.640551625829207
+      ],
+      "lookAt": [
+        -0.2624333711400164,
+        1.6,
+        -4.127841251415352
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-garden-footprint",
+      "position": [
+        13.450148771577155,
+        24,
+        7.018727322779763
+      ],
+      "lookAt": [
+        -0.017910441202135058,
+        3.1,
+        -0.16537881793606468
+      ],
+      "fov": 42
+    },
+    {
+      "name": "chapel-and-palace-garden",
+      "position": [
+        -41,
+        17,
+        -48
+      ],
+      "lookAt": [
+        7,
+        4.8,
+        -13
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The painted finish follows the 2015 daylight photo. Fine marble veining and the lesser eave fittings are simplified. The photo-backed north exterior has independent recesses and frames. Other faces and the interior have limited reference coverage.",
+    "The archive labels the small shell as a residential building. The orthophoto and both chapel front photos identify the unique detached roof at the southwest edge of the palace grounds and its north approach. The exact single footprint owns the stock replacement.",
+    "Native Terrarium slopes across the foundation. The threshold is sampled at the north entrance while the stone step, garden surface and nearby path remain separate pieces of the site."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.046364784240723,
+      -0.7842578887939453,
+      -4.7154741287231445
+    ],
+    "max": [
+      4.046364784240723,
+      8.989999771118164,
+      4.58917236328125
+    ]
+  },
+  "size": [
+    8.092729568481445,
+    9.77425765991211,
+    9.304646492004395
+  ],
+  "mesh": {
+    "triangles": 842,
+    "vertices": 1788,
+    "materials": 6,
+    "bytes": 78300,
+    "sha256": "sha256:079de7482dc07981aafbaa6abca76c511b32e3c532b025480cda7711d72dce92"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

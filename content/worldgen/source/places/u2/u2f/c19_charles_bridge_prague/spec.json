@@ -1,13 +1,416 @@
 {
+  "id": "c19_charles_bridge_prague",
   "planId": "C19",
-  "id": "molen.worldgen.structure.c19_charles_bridge_prague",
   "title": "Charles Bridge, Prague",
-  "visualBrief": "Repeating stone arches",
-  "size": [
-    520,
-    170,
-    11
+  "assetId": "molen.worldgen.structure.c19_charles_bridge_prague",
+  "category": "bridge",
+  "mapFeatureId": "way/119016167",
+  "wikidataId": "Q204871",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.41194,
+    "latitude": 50.08639
+  },
+  "visualBrief": "Sixteen repeating sandstone vaults and solid cutwater piers carry the pedestrian deck, with steep-roofed gateways and parapets at the two approaches.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2f/c19_charles_bridge_prague/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/119016167",
+    "https://www.openstreetmap.org/way/119016167"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "c19-charles-bridge-prague",
+    "title": "Charles Bridge, Prague",
+    "asset": "molen.worldgen.structure.c19_charles_bridge_prague",
+    "anchor": [
+      14.41194,
+      50.08639
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 187.5,
+    "bounds": [
+      14.407056645573533,
+      50.08602281178948,
+      14.414011243408375,
+      50.08714837190539
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q204871",
+      "names": [
+        "Charles Bridge, Prague"
+      ],
+      "maxDistance": 150
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -346.79910957249047,
+          -71.4959049658051
+        ],
+        [
+          -344.3393324275096,
+          -82.42245503419491
+        ],
+        [
+          145.94090157249045,
+          27.94908096580509
+        ],
+        [
+          143.48112442750957,
+          38.87563103419491
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -346.79910957249047,
+            -71.4959049658051
+          ],
+          [
+            -344.3393324275096,
+            -82.42245503419491
+          ],
+          [
+            145.94090157249045,
+            27.94908096580509
+          ],
+          [
+            143.48112442750957,
+            38.87563103419491
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "replaceRoads": {
+      "length": 503,
+      "width": 9.65,
+      "outline": [
+        [
+          -344.339332,
+          -82.422455
+        ],
+        [
+          145.940902,
+          27.949081
+        ],
+        [
+          143.481124,
+          38.875631
+        ],
+        [
+          -346.79911,
+          -71.495905
+        ]
+      ],
+      "deckHeight": 6.8,
+      "bridgeFeatureIds": [
+        119016167,
+        4053134,
+        132415117,
+        1234073376
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/119016167",
+    "note": "Deck geometry follows the public OpenStreetMap alignment and nearby Protomaps traces. Approximate elevations are recorded in the editable site profile.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6a023383ff37785e1f1d6db4bd91a4be3625b372d15bf36bcbc11a558c51af4c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.34
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "paving": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.87
+      },
+      "stripe": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35,
+        "metallic": 0.11
+      }
+    },
+    "errorMeters": 5,
+    "module": "content/worldgen/source/places/u2/u2f/c19_charles_bridge_prague/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 2.9
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.76
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.34
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 0.25
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -100.429104,
+        6.4,
+        -21.773412
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -142.07082100393745,
+        114.342,
+        438.0374729352786
+      ],
+      "lookAt": [
+        -100.429104,
+        3.5089999999999995,
+        -21.773412
+      ],
+      "fov": 48
+    },
+    {
+      "name": "span-detail",
+      "position": [
+        -51.65741331408722,
+        15.381,
+        115.88605056199627
+      ],
+      "lookAt": [
+        -100.429104,
+        3.872,
+        -21.773412
+      ],
+      "fov": 52
+    },
+    {
+      "name": "deck-level",
+      "position": [
+        -213.1894276341203,
+        15.8,
+        -0.23941164385516345
+      ],
+      "lookAt": [
+        -100.429104,
+        8.25,
+        -21.773412
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Bridge architecture and alignment are modeled at landmark scale. Entry grades and clearance heights are approximate and the asset represents a fixed span."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -346.63580322265625,
+      -3,
+      -81.69367980957031
+    ],
+    "max": [
+      145.77740478515625,
+      30.50064468383789,
+      38.14680862426758
+    ]
+  },
+  "size": [
+    492.4132080078125,
+    33.50064468383789,
+    119.84048843383789
+  ],
+  "mesh": {
+    "triangles": 13578,
+    "vertices": 27194,
+    "materials": 5,
+    "bytes": 1145300,
+    "sha256": "sha256:cbe8b927af1c9370c975966b181de8007eda148b02b3705c18cbdd7fdf489ee3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
 }

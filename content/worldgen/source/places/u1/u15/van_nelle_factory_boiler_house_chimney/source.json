@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.van_nelle_factory_boiler_house_chimney",
+  "kind": "static-structure",
+  "title": "Van Nelle Factory boiler house chimney",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.van_nelle_factory_boiler_house_chimney",
+        "output": "assets/places/u1/u15/van_nelle_factory_boiler_house_chimney/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:02eec00c52bf548ad5ece8c4cfc02744f0551b28fbfc77805829cf903810dfe4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "van_nelle_factory_boiler_house_chimney",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

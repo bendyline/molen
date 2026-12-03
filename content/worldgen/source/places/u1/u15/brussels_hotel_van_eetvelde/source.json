@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.brussels_hotel_van_eetvelde",
+  "kind": "static-structure",
+  "title": "Hôtel van Eetvelde, Brussels",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.brussels_hotel_van_eetvelde",
+        "output": "assets/places/u1/u15/brussels_hotel_van_eetvelde/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1a326453a7579b39260b3c2220d2279a037961bf93fea4a5f53c5da02b2f447a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "brussels_hotel_van_eetvelde",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.prince_s_palace_of_monaco",
+  "kind": "static-structure",
+  "title": "Prince's Palace of Monaco",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.prince_s_palace_of_monaco",
+        "output": "assets/places/sp/spv/prince_s_palace_of_monaco/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:941eac48c81207d06e30a6699f6c27d8784186def4894fbf08e671f794f9e6d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "prince_s_palace_of_monaco",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "princely-palace-model",
+        "path": "models/princely-palace-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

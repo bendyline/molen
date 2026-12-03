@@ -1,0 +1,263 @@
+{
+  "id": "blue_mountains_three_sisters",
+  "planId": "blue_mountains_three_sisters",
+  "title": "Three Sisters, Blue Mountains",
+  "assetId": "molen.worldgen.structure.blue_mountains_three_sisters",
+  "category": "natural-feature",
+  "mapFeatureId": "node/25840776",
+  "wikidataId": "Q2007217",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 150.3149627,
+    "latitude": -33.7353563
+  },
+  "visualBrief": "Meehni, Wimlah and Gunnedoo stand above the Jamison Valley, each with its own sandstone ledges, deep joints and eucalypt-covered crown.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/r6/r64/blue_mountains_three_sisters/models/three-sisters.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/917/",
+    "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/katoomba-area",
+    "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/giant-stairway",
+    "https://www.openstreetmap.org/node/25840776"
+  ],
+  "geographicProposal": {
+    "id": "blue-mountains-three-sisters",
+    "title": "Three Sisters, Blue Mountains",
+    "asset": "molen.worldgen.structure.blue_mountains_three_sisters",
+    "anchor": [
+      150.3149627,
+      -33.7353563
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 750,
+    "bounds": [
+      150.31419575077942,
+      -33.7363803853919,
+      150.31534077355943,
+      -33.73479934127809
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q2007217",
+      "names": [
+        "Three Sisters, Blue Mountains",
+        "Three Sisters",
+        "Three Sisters Rock Formation"
+      ],
+      "maxDistance": 42
+    },
+    "source": "https://www.openstreetmap.org/node/25840776",
+    "note": "The shared frame is the mapped Three Sisters attraction. Each crest uses its own geographic control and elevation. Model footings merge with native terrain; existing paths and the footbridge remain native.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2593f469f398aa2ee0c2f5741897b521e5110c5d2ddb908b57a5dd642ef27452"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "ledge": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "forest": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "Cliff-top heath and eucalypt foliage",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 3.4,
+    "module": "content/worldgen/source/places/r6/r64/blue_mountains_three_sisters/models/three-sisters.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "ledge": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "forest": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Cliff-top heath and eucalypt foliage",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 1.3
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "ledge": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "forest": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Cliff-top heath and eucalypt foliage",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.42
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "ledge": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "forest": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Cliff-top heath and eucalypt foliage",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.13
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.57,
+    "focus": {
+      "center": [
+        -17,
+        122,
+        17
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "western-sandstone-faces",
+      "position": [
+        -180,
+        191,
+        -61
+      ],
+      "lookAt": [
+        -23,
+        127,
+        20
+      ],
+      "fov": 48
+    },
+    {
+      "name": "southern-bluff-and-three-spines",
+      "position": [
+        -232,
+        132,
+        260
+      ],
+      "lookAt": [
+        -18,
+        105,
+        24
+      ],
+      "fov": 50
+    },
+    {
+      "name": "meehni-bridge-bearing",
+      "position": [
+        -80,
+        161,
+        -98
+      ],
+      "lookAt": [
+        -15,
+        137,
+        -24
+      ],
+      "fov": 55
+    },
+    {
+      "name": "eucalypt-crowns-from-east",
+      "position": [
+        182,
+        197,
+        102
+      ],
+      "lookAt": [
+        -22,
+        120,
+        22
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "The model reconstructs the three outlined pinnacles from mapped summit coordinates, archived cliff traces and a photograph. The forested Jamison Valley and escarpment retain their native terrain. The bridge, lookouts and steps remain independent map features."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -60.11997604370117,
+      0,
+      -44.85121154785156
+    ],
+    "max": [
+      17.8314208984375,
+      173.22764587402344,
+      100.35358428955078
+    ]
+  },
+  "size": [
+    77.95139694213867,
+    173.22764587402344,
+    145.20479583740234
+  ],
+  "mesh": {
+    "triangles": 13368,
+    "vertices": 40104,
+    "materials": 2,
+    "bytes": 1606076,
+    "sha256": "sha256:d1d54d8a148a2e8b5838b5cf33501a427f779528392c8e563545eaaa9df77173"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

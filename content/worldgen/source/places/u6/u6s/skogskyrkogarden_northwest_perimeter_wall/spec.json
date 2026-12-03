@@ -1,0 +1,248 @@
+{
+  "id": "skogskyrkogarden_northwest_perimeter_wall",
+  "planId": "skogskyrkogarden_northwest_perimeter_wall",
+  "title": "Skogskyrkogården northwest perimeter wall",
+  "assetId": "molen.worldgen.structure.skogskyrkogarden_northwest_perimeter_wall",
+  "category": "boundary-wall",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.09644363465557,
+    "latitude": 59.27752614804322
+  },
+  "visualBrief": "The granite perimeter wall between the Sockenvägen and Minneslundsvägen approaches. The model follows the grade and preserves the surveyed arrangement of open approaches.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6s/skogskyrkogarden_northwest_perimeter_wall/models/boundary-wall.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/558/",
+    "https://skogskyrkogarden.stockholm/en/visiting/outdoor-exhibition/the-wall/",
+    "https://commons.wikimedia.org/wiki/File:Skogskyrkogarden_CementeryWall1.jpg",
+    "https://www.openstreetmap.org/way/90342692",
+    "https://www.openstreetmap.org/way/90342693",
+    "https://www.openstreetmap.org/way/90342692"
+  ],
+  "geographicProposal": {
+    "id": "skogskyrkogarden-northwest-perimeter-wall",
+    "title": "Skogskyrkogården northwest perimeter wall",
+    "asset": "molen.worldgen.structure.skogskyrkogarden_northwest_perimeter_wall",
+    "anchor": [
+      18.09644363465557,
+      59.27752614804322
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 53.24619912066373,
+    "bounds": [
+      18.09540513264089,
+      59.275699408562936,
+      18.097482136670212,
+      59.27935288752351
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Skogskyrkogården northwest perimeter wall",
+        "Skogskyrkogården northwest perimeter wall"
+      ],
+      "maxDistance": 15
+    },
+    "source": "https://www.openstreetmap.org/way/90342692",
+    "note": "Place this bounded part of the stone wall along the surveyed lines. Retain the stock grade, routes, gaps and independently placed adjoining sections.",
+    "reviewSurface": "ground",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:4ef1373323fc77e8c3b818bff9c9b2fb04b52df217d3b81515e48bd1e524c36a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "face": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.96
+      },
+      "crown": {
+        "slot": "roof",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 1.35,
+    "module": "content/worldgen/source/places/u6/u6s/skogskyrkogarden_northwest_perimeter_wall/models/boundary-wall.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "face": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "crown": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.62
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "face": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "crown": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "face": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.96
+          },
+          "crown": {
+            "slot": "roof",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.09
+      }
+    },
+    "sharedGeometry": {
+      "path": "packages/worldgen/scripts/woodland-granite-wall.mjs",
+      "sha256": "sha256:1482aae1d02b096742b03683a7b5738dd61182560d3daaa6f606c46037c5aa39"
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -47.4582497195247,
+        -4.805706300000001,
+        101.8975114474094
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "along-the-weathered-granite-perimeter",
+      "position": [
+        -64.78940279685818,
+        -1.9274078000000001,
+        125.32030201321358
+      ],
+      "lookAt": [
+        -46.90427010647237,
+        -4.6075299,
+        96.15959701827175
+      ],
+      "fov": 49
+    },
+    {
+      "name": "stone-faces-and-open-joints",
+      "position": [
+        -37.88826741785909,
+        -2.6011915,
+        104.75193304906622
+      ],
+      "lookAt": [
+        -47.199725900100276,
+        -4.4681734,
+        99.21981804714517
+      ],
+      "fov": 52
+    },
+    {
+      "name": "surveyed-wall-run-and-stock-grade",
+      "position": [
+        -156.03479016065546,
+        157.0346711,
+        133.8850135378729
+      ],
+      "lookAt": [
+        -45.98097075138516,
+        -5.4516194,
+        86.59640630304237
+      ],
+      "fov": 58
+    },
+    {
+      "name": "connection-to-the-next-section",
+      "position": [
+        -27.045771551177552,
+        0.8983049500000009,
+        15.281885280492993
+      ],
+      "lookAt": [
+        -38.04577155117755,
+        -3.6516950499999994,
+        5.281885280492992
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "Native surveyed lines and stock terrain control placement. Wall elevations follow native tags where available and nearby photographed sections where tags are absent. The individual stones and exact width are representative.",
+    "Sources describe standing masonry at this side of the cemetery. The nearby roads, woodland, at-grade paths and documented breaks come from independent map geometry."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -57.52384948730469,
+      -10.871246337890625,
+      -201.86920166015625
+    ],
+    "max": [
+      57.47809982299805,
+      -2.141880989074707,
+      201.39649963378906
+    ]
+  },
+  "size": [
+    115.00194931030273,
+    8.729365348815918,
+    403.2657012939453
+  ],
+  "mesh": {
+    "triangles": 14542,
+    "vertices": 42628,
+    "materials": 2,
+    "bytes": 1711136,
+    "sha256": "sha256:6dfe3e1d18be4ee6d02f45b67df5368004c8aa36bc531d9765e434399b900a5b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

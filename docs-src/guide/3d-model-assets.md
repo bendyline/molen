@@ -269,6 +269,15 @@ Look at every PNG. Check silhouette, scale, origin, camera clipping, UV seams, m
 normal direction, texture repetition, transparent edges, light balance, and cast/contact shadows.
 Iterate until the screenshot—not merely the command exit code—matches the brief.
 
+For a real landmark, compare the dominant surfaces and recognizable accents with the daylight
+references during the placed, shared-material review. Record the comparison in the existing QA
+notes, including why a subdued palette is accurate when the photos show one. Check that the
+visible differences between materials survive the skyline and district levels. Use Neutral tone
+mapping, a white sun and a neutral ground for new portable color-review previews so the stage is
+consistent across assets. When a gallery image looks off, use the
+[medium-fi palette check](medium-fi.md#review-before-submitting) to trace the difference to the
+preview rig, authored color, or shared surface.
+
 For vehicles, include the [reference overlay review](medium-fi.md#vehicle-reference-overlays)
 throughout shape iteration: exterior silhouettes, then cabin/panel volumes and the operator's
 view. Inspect discrepancies before adding fine detail. Record calibration and independent

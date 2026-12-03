@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bellinzona_via_dogana_rampart",
+  "kind": "static-structure",
+  "title": "Via Dogana rampart, Bellinzona",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bellinzona_via_dogana_rampart",
+        "output": "assets/places/u0/u0n/bellinzona_via_dogana_rampart/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:354fbb46577981e8c527986f1063ba5318475a27dec49205cef4cd40159cb077"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bellinzona_via_dogana_rampart",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "dogana-rampart",
+        "path": "models/dogana-rampart.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

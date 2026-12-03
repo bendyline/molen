@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.enryakuji_konpon_chudo",
+  "kind": "static-structure",
+  "title": "Konpon Chūdō, Enryaku-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.enryakuji_konpon_chudo",
+        "output": "assets/places/xn/xn0/enryakuji_konpon_chudo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1ed8933b2abdd088a610227f5d48308be1724f82bd27617deaeb0da891fd8457"
+      }
+    ],
+    "generators": [
+      {
+        "id": "enryakuji_konpon_chudo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "enryakuji-konpon-chudo-model",
+        "path": "models/enryakuji-konpon-chudo-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

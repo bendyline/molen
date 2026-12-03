@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.madonna_de_idris_matera",
+  "kind": "static-structure",
+  "title": "Madonna de Idris and San Giovanni in Monterrone",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.madonna_de_idris_matera",
+        "output": "assets/places/sr/sr5/madonna_de_idris_matera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:749d88e94035194aaa5919b1859930e667213db106d1374c5505f0267221fa8c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "madonna_de_idris_matera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "madonna-de-idris-matera-limestone-model",
+        "path": "models/madonna-de-idris-matera-limestone-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Transfiguration Cathedral, Mirozh Monastery",
+  "seed": "transfiguration_cathedral_mirozh",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-26.26746383833313, 29.764929000000002, 38.16968098545602],
+    "lookAt": [-0.029654599999999975, 7.814929, -0.05121599999999982],
+    "fov": 61
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.transfiguration_cathedral_mirozh",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.51, 0.78, 0.4],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.41507099999999997, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [232, 1.18, 232] },
+          "materialRef": "palette:#aaa99b",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

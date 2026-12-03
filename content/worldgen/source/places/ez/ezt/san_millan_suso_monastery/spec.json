@@ -1,0 +1,426 @@
+{
+  "id": "san_millan_suso_monastery",
+  "planId": "san_millan_suso_monastery",
+  "title": "Monastery of San Millán de Suso",
+  "assetId": "molen.worldgen.structure.san_millan_suso_monastery",
+  "category": "monastery",
+  "mapFeatureId": "way/198504959",
+  "wikidataId": "Q2572709",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.87273266,
+    "latitude": 42.32939138
+  },
+  "visualBrief": "San Millán de Suso’s compact stone monastery lies against the wooded hillside. The exterior features eight deep downhill gallery arches, its arched approach door, lapped clay roofs and corbel bands, and the pale square bell stage.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ez/ezt/san_millan_suso_monastery/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/805/",
+    "https://whc.unesco.org/en/list/805/maps/",
+    "https://monasteriodesanmillan.com/suso/",
+    "https://www.openstreetmap.org/way/198504959"
+  ],
+  "geographicProposal": {
+    "id": "san-millan-suso-monastery",
+    "title": "Monastery of San Millán de Suso",
+    "asset": "molen.worldgen.structure.san_millan_suso_monastery",
+    "anchor": [
+      -2.87273266,
+      42.32939138
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 856.175,
+    "bounds": [
+      -2.872939702247789,
+      42.32923193512085,
+      -2.8724823977522114,
+      42.329521865369095
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2572709",
+      "names": [
+        "Monastery of San Millán de Suso",
+        "Monasterio de Suso",
+        "Monasterio de San Millán de Suso",
+        "Susoko monasterioa",
+        "San Millán de Suso Monastery"
+      ],
+      "maxDistance": 36
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -15.038938091863116,
+          0.2204125876004873
+        ],
+        [
+          -8.265902057253495,
+          15.749463845236441
+        ],
+        [
+          18.595810721429128,
+          0.7324822103750646
+        ],
+        [
+          9.4279344850861,
+          -12.525680307519638
+        ],
+        [
+          -4.718905057398616,
+          -4.1767085405763815
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the exact mapped Suso building polygon and retain the separate monument point, native footway and wooded hillside."
+    },
+    "source": "https://www.openstreetmap.org/way/198504959",
+    "note": "Place the connected Suso standing church and gallery on the stock wooded slope. Preserve the original approach, terrain, monument marker and independent archaeological context.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:575f4e4cd855a6bfa36c29f23d4040c3e19b4077ee72486925b4eec57a429e07"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "ashlar": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.94
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 0.28,
+    "module": "content/worldgen/source/places/ez/ezt/san_millan_suso_monastery/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.036
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "ashlar": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.016
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 856.175,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.65,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "arched-arrival-and-two-eaves",
+      "position": [
+        33.093037281281994,
+        4.7,
+        -10.480977220645038
+      ],
+      "lookAt": [
+        3.9794109498316974,
+        3.4,
+        -1.0790220073564716
+      ],
+      "fov": 49
+    },
+    {
+      "name": "south-gallery-eight-arches",
+      "position": [
+        25.037790386370183,
+        4.7,
+        28.392059674637707
+      ],
+      "lookAt": [
+        0.9759410563832451,
+        3,
+        1.7457202108200374
+      ],
+      "fov": 47
+    },
+    {
+      "name": "cliff-shoulder-and-roof-clearance",
+      "position": [
+        -0.4671922572419245,
+        15.5,
+        -29.5259501353432
+      ],
+      "lookAt": [
+        -2.3367716899848863,
+        4,
+        -2.1306097880384334
+      ],
+      "fov": 53
+    },
+    {
+      "name": "bell-tower-and-weathered-roofs",
+      "position": [
+        27.395340347304767,
+        15.5,
+        1.8695794327429596
+      ],
+      "lookAt": [
+        2.828897872366448,
+        6,
+        -2.7271481125381847
+      ],
+      "fov": 54
+    },
+    {
+      "name": "western-apse-and-stone-plinth",
+      "position": [
+        -18.86624523942622,
+        8.3,
+        27.732017426898956
+      ],
+      "lookAt": [
+        -5.378064945582697,
+        2,
+        4.725083855456386
+      ],
+      "fov": 48
+    },
+    {
+      "name": "open-terrace-approach",
+      "position": [
+        19.972701473457203,
+        1.75,
+        -13.457012887418978
+      ],
+      "lookAt": [
+        6.70107221703498,
+        2.5,
+        -0.3092428529196791
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "The photographed exterior roof heights and carved corbel profiles are scaled estimates. The caves, their interior geology, movable objects, and the wider archaeological site remain independent.",
+    "Stock Terrarium supplies the overall hillside grade. Small natural rock scarp detail beyond the mapped exterior is preserved as native terrain context."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15.442307472229004,
+      -3.44270396232605,
+      -12.95224666595459
+    ],
+    "max": [
+      18.99917984008789,
+      14.489999771118164,
+      16.148984909057617
+    ]
+  },
+  "size": [
+    34.441487312316895,
+    17.932703733444214,
+    29.101231575012207
+  ],
+  "mesh": {
+    "triangles": 4337,
+    "vertices": 8857,
+    "materials": 7,
+    "bytes": 375224,
+    "sha256": "sha256:1d58ab662b4c176b16904e4a717dea1037f0bc7922fa4260dc77da230dfc841d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

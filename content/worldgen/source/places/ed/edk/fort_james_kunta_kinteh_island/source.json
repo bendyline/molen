@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_james_kunta_kinteh_island",
+  "kind": "static-structure",
+  "title": "Fort James, Kunta Kinteh Island",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_james_kunta_kinteh_island",
+        "output": "assets/places/ed/edk/fort_james_kunta_kinteh_island/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b44ef06f071870a6fa97844e9b9acffaccc0eeeb6a466c9b3b5f98aec8fed937"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_james_kunta_kinteh_island",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chiquitos_santa_ana_de_velasco_mission_church",
+  "kind": "static-structure",
+  "title": "Santa Ana de Velasco Mission Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chiquitos_santa_ana_de_velasco_mission_church",
+        "output": "assets/places/6t/6th/chiquitos_santa_ana_de_velasco_mission_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10f0812895112eae04b693b1efb63203c981d34e8c740d8658b14e59b4f2163f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chiquitos_santa_ana_de_velasco_mission_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "santa-ana",
+        "path": "models/santa-ana.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

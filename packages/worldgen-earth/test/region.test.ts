@@ -35,7 +35,7 @@ describe('region atlas', () => {
     expect(validateByKind('region-atlas' as never, REGION_ATLAS_EXAMPLE).ok).toBe(true);
     const styleIds = new Set(Object.keys(pack.archstyles));
     const scatterIds = new Set(Object.keys(pack.scatters));
-    expect(atlas.regions).toHaveLength(61);
+    expect(atlas.regions).toHaveLength(62);
     for (const region of atlas.regions) {
       for (const rule of region.bindings.buildings) {
         expect(styleIds.has(rule.style), rule.style).toBe(true);

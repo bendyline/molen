@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.torre_de_cristal",
+  "kind": "static-structure",
+  "title": "Torre de Cristal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.torre_de_cristal",
+        "output": "assets/places/ez/ezj/torre_de_cristal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eed706f36aeb5a82f48600deb0b375c5ff320c79263564de0b463430e83654b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "torre_de_cristal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "torre-de-cristal-model",
+        "path": "models/torre-de-cristal-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

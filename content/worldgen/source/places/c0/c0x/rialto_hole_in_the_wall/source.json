@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rialto_hole_in_the_wall",
+  "kind": "static-structure",
+  "title": "Hole-in-the-Wall, Rialto Beach",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rialto_hole_in_the_wall",
+        "output": "assets/places/c0/c0x/rialto_hole_in_the_wall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7ef48e20c6633464b94724a1baedc0cbb249887050f08eab5d224327d9f16b6b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "rialto_hole_in_the_wall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "rialto-arch",
+        "path": "models/rialto-arch.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "native-water.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

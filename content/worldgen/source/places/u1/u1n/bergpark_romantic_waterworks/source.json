@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bergpark_romantic_waterworks",
+  "kind": "static-structure",
+  "title": "Bergpark Romantic Waterworks",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bergpark_romantic_waterworks",
+        "output": "assets/places/u1/u1n/bergpark_romantic_waterworks/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ac5f4c460bdb0949a3abb113ceb8955a01b6e96c8ba68383b059879798661d8b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bergpark_romantic_waterworks",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "bergpark-romantic-waterworks-model",
+        "path": "models/bergpark-romantic-waterworks-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

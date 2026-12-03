@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.horyuji_five_storied_pagoda",
+  "kind": "static-structure",
+  "title": "Hōryū-ji Five-Storied Pagoda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.horyuji_five_storied_pagoda",
+        "output": "assets/places/xn/xn0/horyuji_five_storied_pagoda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4df1b2db641ccb56b26ae7bfa0a7042312a0021b4806e5ad5c3eceaedfa53655"
+      }
+    ],
+    "generators": [
+      {
+        "id": "horyuji_five_storied_pagoda",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

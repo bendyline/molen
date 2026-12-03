@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Padre Tembleque Aqueduct — Tepeyahualco",
+  "seed": "padre_tembleque_tepeyahualco_arcade",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [806.382721, 478, 171.189479],
+    "lookAt": [-16.138111000000002, 19, 57.45653900000002],
+    "fov": 57
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.padre_tembleque_tepeyahualco_arcade",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.48, 0.7, -0.34],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -19.54596500000007, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [2380, 1.18, 2380] },
+          "materialRef": "palette:#929360",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

@@ -51,9 +51,12 @@ counts only current, verified completions and retains each candidate's original 
 3. For a new bundle, regenerate `index-structure-sources.mjs`, then import with
    `node packages/worldgen/scripts/import-and-register-structures.mjs --ids=roter_sand`.
 4. Capture portable and viewer/shared-material views, inspect the actual images, and record
-   QA bound to the model's `inputHash` (the readiness ledger lists it per model). Correct
-   location, compass orientation and elevation datum require their own
-   evidence. A flat test terrain capture verifies transforms, not real terrain or tides.
+   QA bound to the model's `inputHash` (the readiness ledger lists it per model). Check walls,
+   roofs and distinctive accents against the daylight references at the same time. For older
+   previews with a visible mismatch, use the
+   [focused color comparison](../../ASSET-PACKS.md#fast-authoring-loop). Correct location, compass
+   orientation and elevation datum require their own evidence. A flat test terrain capture
+   verifies transforms, not real terrain or tides.
 5. Regenerate the source and authoring indexes, readiness ledger and galleries. The commands are
    listed below. `pnpm source:check` checks the source bundles and authoring index. Refresh the
    ledger with `--ids=` for the models you changed: captured `shots/` stay on the machine that

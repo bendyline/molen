@@ -73,6 +73,7 @@ function fixture(): {
       lod: { levels: 1, distanceBands: [], skirts: false },
     },
     heightfield,
+    sampleSourceHeight: async () => 41,
     origin: [200, 400],
     tileSize: 100,
     surfaceResolution: 3,

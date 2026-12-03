@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arequipa_iglesia_de_la_compania",
+  "kind": "static-structure",
+  "title": "Iglesia de la Compañía de Jesús, Arequipa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "shelter-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arequipa_iglesia_de_la_compania",
+        "output": "assets/places/6m/6mj/arequipa_iglesia_de_la_compania/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:73ebcf0806d332d02b6fed48baaade47ff0b091b3b28c83757a7c3a12096f60f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arequipa_iglesia_de_la_compania",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

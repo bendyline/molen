@@ -1,0 +1,419 @@
+{
+  "id": "vlkolinec_stone_granary",
+  "planId": "vlkolinec_stone_granary",
+  "title": "Vlkolínec Stone Granary",
+  "assetId": "molen.worldgen.structure.vlkolinec_stone_granary",
+  "category": "building",
+  "mapFeatureId": "way/58544127",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.27752585,
+    "latitude": 49.038694425
+  },
+  "visualBrief": "The communal stone store, now a small gallery, has a weathered masonry west face, a raised rubble landing with side steps, pale door and shutter trim and a boarded gable under a dark roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2t/vlkolinec_stone_granary/models/stone-granary.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.gigaplaces.com/sk/clanok-vlkolinec-prehliadka/",
+    "https://www.openstreetmap.org/way/58544127",
+    "https://whc.unesco.org/en/list/622/maps/",
+    "https://visit.ruzomberok.sk/poi/vlkolinec/"
+  ],
+  "geographicProposal": {
+    "id": "vlkolinec-stone-granary",
+    "title": "Vlkolínec Stone Granary",
+    "asset": "molen.worldgen.structure.vlkolinec_stone_granary",
+    "anchor": [
+      19.27752585,
+      49.038694425
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 705.4595660126861,
+    "bounds": [
+      19.277415781652497,
+      49.038634000601846,
+      19.277622385367625,
+      49.03875747755913
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Vlkolínec Stone Granary",
+        "Sýpka",
+        "Kamenná sýpka",
+        "Granary 9065"
+      ],
+      "maxDistance": 5
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          2.630982160096706,
+          3.921655516652173
+        ],
+        [
+          -4.415487961720857,
+          1.7685674256986499
+        ],
+        [
+          -2.4581351501048676,
+          -3.9077557271878596
+        ],
+        [
+          4.196864409389498,
+          -1.9504029163439025
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact archived granary polygon 35184430632959, the same OSM way 58544127."
+    },
+    "source": "https://www.openstreetmap.org/way/58544127",
+    "note": "The raised front door faces the lane. Fit the projecting rubble landing and the side steps to the slope. Replace only the mapped granary shell.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:20af42056a0417b94e5bd00159ddaedab6d0b8695f9144d74e6b1998c60f2d74"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "terrace": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "lime": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "wood_plain",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "boards": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.86,
+        "metallic": 0.4
+      }
+    },
+    "errorMeters": 0.135,
+    "module": "content/worldgen/source/places/u2/u2t/vlkolinec_stone_granary/models/stone-granary.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "terrace": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "lime": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86,
+            "metallic": 0.4
+          }
+        },
+        "errorMeters": 0.076
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "terrace": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "lime": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86,
+            "metallic": 0.4
+          }
+        },
+        "errorMeters": 0.032
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "terrace": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "lime": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "boards": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.86,
+            "metallic": 0.4
+          }
+        },
+        "errorMeters": 0.015
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.2270483465875577,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stone-gable-and-raised-entry",
+      "position": [
+        -16.888961330776585,
+        6.627048346587558,
+        2.0887759974524025
+      ],
+      "lookAt": [
+        -0.47621721263988565,
+        2.8270483465875578,
+        -0.32881174915975553
+      ],
+      "fov": 47
+    },
+    {
+      "name": "stone-stairs-and-west-laneway",
+      "position": [
+        -5.3553173031283965,
+        2.5370483465875577,
+        -5.862642457357739
+      ],
+      "lookAt": [
+        -2.6363930592129416,
+        1.3270483465875578,
+        -1.2399321099696654
+      ],
+      "fov": 55
+    },
+    {
+      "name": "shutter-and-restored-door-surround",
+      "position": [
+        -8.128614627781472,
+        3.2670483465875577,
+        -3.190317262125676
+      ],
+      "lookAt": [
+        -3.1655125238975694,
+        2.2870483465875577,
+        -1.3549651143286465
+      ],
+      "fov": 47
+    },
+    {
+      "name": "roof-and-masonry-return",
+      "position": [
+        5.973392336173399,
+        7.427048346587558,
+        10.113287497057764
+      ],
+      "lookAt": [
+        0.09269307791227371,
+        3.127048346587558,
+        0.21519292113624267
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The west entrance uses the mapped shell and published photos. Unseen side and rear details and exact roof finish are exterior estimates.",
+    "The separate museum farmhouse, native lane and other village buildings retain their own scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.1779351234436035,
+      -0.770946741104126,
+      -4.5144243240356445
+    ],
+    "max": [
+      4.942525863647461,
+      6.969548225402832,
+      4.5144243240356445
+    ]
+  },
+  "size": [
+    10.120460987091064,
+    7.740494966506958,
+    9.028848648071289
+  ],
+  "mesh": {
+    "triangles": 1850,
+    "vertices": 3694,
+    "materials": 7,
+    "bytes": 159520,
+    "sha256": "sha256:b36f6eabc76c6fddc5bfb8c7312a44a28e6a9a593c3d618aac8ca03f480cabd7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

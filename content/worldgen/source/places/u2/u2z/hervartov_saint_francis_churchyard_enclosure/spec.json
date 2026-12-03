@@ -1,0 +1,400 @@
+{
+  "id": "hervartov_saint_francis_churchyard_enclosure",
+  "planId": "hervartov_saint_francis_churchyard_enclosure",
+  "title": "Saint Francis Churchyard Enclosure, Hervartov",
+  "assetId": "molen.worldgen.structure.hervartov_saint_francis_churchyard_enclosure",
+  "category": "fortification",
+  "mapFeatureId": "way/844848405",
+  "wikidataId": "Q112097339",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.20371752062536,
+    "latitude": 49.24669580476302
+  },
+  "visualBrief": "A low warm stone wall with weathered shingle coping encloses the raised churchyard at Hervartov. Its original entries stay open, with the mapped eastern steps and the inner route joined to the supplied terrain.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2z/hervartov_saint_francis_churchyard_enclosure/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1273/maps/",
+    "https://www.regionsaris.sk/en/nabozensky-turizmus/dreveny-rimskokatolicky-kostol-sv-frantiska-z-assisi-hervartov/",
+    "https://whc.unesco.org/uploads/nominations/1273.pdf#page=44",
+    "https://www.openstreetmap.org/way/844848405"
+  ],
+  "geographicProposal": {
+    "id": "hervartov-saint-francis-churchyard-enclosure",
+    "title": "Saint Francis Churchyard Enclosure, Hervartov",
+    "asset": "molen.worldgen.structure.hervartov_saint_francis_churchyard_enclosure",
+    "anchor": [
+      21.20371752062536,
+      49.24669580476302
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 465.411,
+    "bounds": [
+      21.203444478230672,
+      49.24655523527007,
+      21.204011021769336,
+      49.24683436504982
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q112097339",
+      "names": [
+        "Saint Francis Churchyard Enclosure, Hervartov",
+        "Churchyard Wall, Hervartov",
+        "Ohradný múr kostola svätého Františka z Assisi"
+      ],
+      "maxDistance": 4
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -17.84192159725353,
+          -3.5060348622500896
+        ],
+        [
+          -15.894372392212972,
+          -9.161071510985494
+        ],
+        [
+          6.328036078019068,
+          -12.27802333328873
+        ],
+        [
+          14.830396414967254,
+          -13.42461677081883
+        ],
+        [
+          19.328653720906004,
+          -3.461507038678974
+        ],
+        [
+          18.039947047863052,
+          3.7933513078062555
+        ],
+        [
+          18.567607334591365,
+          4.621460858772723
+        ],
+        [
+          17.488123184293592,
+          5.3092936649515945
+        ],
+        [
+          17.324468186710437,
+          5.052453667758886
+        ],
+        [
+          12.759308640146628,
+          7.80402097851038
+        ],
+        [
+          -0.49565311544574797,
+          13.64828284131363
+        ],
+        [
+          -14.528181158471853,
+          11.889438973739743
+        ],
+        [
+          -17.84192159725353,
+          8.583256254903972
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Inside exact native stone wall with the east path opening bounded by its 14 mapped steps. The authored terrace meets unchanged terrain at both original approaches."
+    },
+    "source": "https://www.openstreetmap.org/way/844848405",
+    "note": "Retain stock ground and mapped pedestrian route outside the wall. The interior terrace is divided from lower surrounding stock grade by the original retaining wall and led to the upper ground along both native entrances.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:363636e698acc915283703eefc65215f9c944f3eb1f8418ce5b60f649668bd0c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "cap": {
+        "slot": "roof",
+        "graph": "shingle_cedar",
+        "roughness": 0.96
+      },
+      "tread": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.95
+      },
+      "grass": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_vertical",
+        "roughness": 0.89
+      }
+    },
+    "errorMeters": 1.15,
+    "module": "content/worldgen/source/places/u2/u2z/hervartov_saint_francis_churchyard_enclosure/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.96
+          },
+          "tread": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.96
+          },
+          "tread": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "cap": {
+            "slot": "roof",
+            "graph": "shingle_cedar",
+            "roughness": 0.96
+          },
+          "tread": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_vertical",
+            "roughness": 0.89
+          }
+        },
+        "errorMeters": 0.082
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 465.411,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.55,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "churchyard-wall-and-openings",
+      "position": [
+        -17,
+        7,
+        25
+      ],
+      "lookAt": [
+        0,
+        0.3,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "eastern-stair-and-mapped-opening",
+      "position": [
+        21,
+        4,
+        8
+      ],
+      "lookAt": [
+        17,
+        -0.4,
+        3
+      ],
+      "fov": 49
+    },
+    {
+      "name": "north-entry-stones-and-cap",
+      "position": [
+        -19,
+        5,
+        -10
+      ],
+      "lookAt": [
+        -12,
+        1,
+        -6
+      ],
+      "fov": 54
+    },
+    {
+      "name": "retaining-wall-and-open-court",
+      "position": [
+        18,
+        10,
+        17
+      ],
+      "lookAt": [
+        3,
+        0,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-surface-and-native-plan",
+      "position": [
+        5,
+        30,
+        -14
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "ground-contact-and-original-gate",
+      "position": [
+        23.8,
+        2.8,
+        12.8
+      ],
+      "lookAt": [
+        16.17,
+        -0.02,
+        3.7
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The height of the restored court is estimated from ordinary exterior views and the 14 mapped steps tied to the stock lower threshold. Independent church timber and the exterior pedestrian bridges stay separate. Historical gate hardware is simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -18.18792152404785,
+      -2.819999933242798,
+      -13.801968574523926
+    ],
+    "max": [
+      19.68803596496582,
+      4.194181442260742,
+      14.003504753112793
+    ]
+  },
+  "size": [
+    37.87595748901367,
+    7.01418137550354,
+    27.80547332763672
+  ],
+  "mesh": {
+    "triangles": 7849,
+    "vertices": 17303,
+    "materials": 5,
+    "bytes": 720404,
+    "sha256": "sha256:b381df2671f8660f43a22e9ed2d139f5bfb0bf295f8167eba5406cd7c5d3e878"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

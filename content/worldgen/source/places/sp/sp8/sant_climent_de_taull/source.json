@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sant_climent_de_taull",
+  "kind": "static-structure",
+  "title": "Sant Climent de Taüll",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sant_climent_de_taull",
+        "output": "assets/places/sp/sp8/sant_climent_de_taull/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9812cb2ad2f1cb60fb4b1decb907041b313106387ab87684fd58deec963ba36c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sant_climent_de_taull",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sant-climent-de-taull-model",
+        "path": "models/sant-climent-de-taull-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

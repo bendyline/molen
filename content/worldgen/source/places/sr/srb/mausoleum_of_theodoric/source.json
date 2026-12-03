@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mausoleum_of_theodoric",
+  "kind": "static-structure",
+  "title": "Mausoleum of Theodoric",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mausoleum_of_theodoric",
+        "output": "assets/places/sr/srb/mausoleum_of_theodoric/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c781875379f88d2cc0ef0c2cb429589cd6725b72bd1e7bd4046e5979855216b4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mausoleum_of_theodoric",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "theodoric-tomb-model",
+        "path": "models/theodoric-tomb-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

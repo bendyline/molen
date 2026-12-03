@@ -1,0 +1,392 @@
+{
+  "id": "agrigento_san_nicola_church",
+  "planId": "agrigento_san_nicola_church",
+  "title": "Church of San Nicola, Agrigento",
+  "assetId": "molen.worldgen.structure.agrigento_san_nicola_church",
+  "category": "landmark",
+  "mapFeatureId": "way/129114689",
+  "wikidataId": "Q56049494",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.589222,
+    "latitude": 37.296613225
+  },
+  "visualBrief": "San Nicola’s south front pairs deeply recessed carved timber doors and nested stone archivolts with heavy pilasters, a projecting cornice, and a plain gabled upper wall. The long pale shell-stone nave ends in stepped rear roofs beside the former convent.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_san_nicola_church/models/san-nicola.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/831/",
+    "https://www2.regione.sicilia.it/beniculturali/dirbenicult/musei/cartedelleareearcheologiche/ValleDeiTempliAgrigento.pdf#page=27",
+    "https://www.visitsicily.info/wp-content/uploads/2017/09/Cartina_turistica_Agrigento.pdf",
+    "https://www.icomos.org/public/publications/secondac28.pdf",
+    "https://www.agrigentoierieoggi.it/la-chiesa-di-san-nicola-nella-valle-dei-templi-di-agrigento/",
+    "https://map.sitr.regione.sicilia.it/gis/rest/services/ortofoto/ortofoto_2019_20cm_sicilia/ImageServer",
+    "https://www.openstreetmap.org/way/129114689",
+    "https://commons.wikimedia.org/wiki/File:Agrigent_Kirche_S._Nicola.jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Nicola,_Agrigento,_Sicilia,_italia.jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Nicola_(Agrigento)_01_10_2023_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Nicola_(Agrigento)_01_10_2023_02.jpg",
+    "https://map.sitr.regione.sicilia.it/gis/rest/services/ortofoto/ortofoto_2019_20cm_sicilia/ImageServer"
+  ],
+  "geographicProposal": {
+    "id": "agrigento-san-nicola-church",
+    "title": "Church of San Nicola, Agrigento",
+    "asset": "molen.worldgen.structure.agrigento_san_nicola_church",
+    "anchor": [
+      13.589222,
+      37.296613225
+    ],
+    "bounds": [
+      13.5891309,
+      37.2964306,
+      13.5893132,
+      37.2968623
+    ],
+    "heading": 0.013704285505618762,
+    "orientation": "fixed",
+    "minLevel": 15,
+    "datum": "sea-level",
+    "elevation": 124.5165,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q56049494",
+      "names": [
+        "Chiesa di San Nicola",
+        "Church of San Nicola"
+      ],
+      "maxDistance": 15
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -6.228152536131585,
+          18.130274158835892
+        ],
+        [
+          -6.172591568492514,
+          -20.58915416859971
+        ],
+        [
+          -5.866733860239076,
+          -25.573453058046375
+        ],
+        [
+          1.9741058358832444,
+          -25.703540399114086
+        ],
+        [
+          6.232876996476919,
+          -24.45743744613133
+        ],
+        [
+          6.197424853938484,
+          -10.453431263071764
+        ],
+        [
+          6.040831598145898,
+          -10.444786032566533
+        ],
+        [
+          6.125235920787863,
+          18.06203194465396
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Retire the archived Q56049494 church shell and its wholly enclosed roof part. Trim the candidate mask to the independent east attachment and museum boundaries."
+    },
+    "source": "https://www.openstreetmap.org/way/129114689",
+    "note": "Current independent church shell. Anchor and heading follow the measured outline to the south entrance. Retain the separately mapped eastern attachment, museum, all nearby routes, and stock ground.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:aec12ee24d41b810cb35825e90e6f4b3e0f1e05f2ce9233d3047c9d30ff524ba"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "molding": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.93
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97
+      },
+      "covering": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.88
+      },
+      "tiles": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.94
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      }
+    },
+    "errorMeters": 0.48,
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_san_nicola_church/models/san-nicola.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "molding": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "covering": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "tiles": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "molding": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "covering": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "tiles": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "molding": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.93
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97
+          },
+          "covering": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "tiles": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.049
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.18,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.2,
+        -1.8
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-portal-and-pilasters",
+      "position": [
+        6.7,
+        6.9,
+        38.7
+      ],
+      "lookAt": [
+        0.18,
+        6.22,
+        15.7
+      ],
+      "fov": 45
+    },
+    {
+      "name": "west-ashlar-and-stepped-roofs",
+      "position": [
+        -35,
+        15.5,
+        31
+      ],
+      "lookAt": [
+        0,
+        6.25,
+        -1.3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-vault-roofs-and-museum-joint",
+      "position": [
+        -25,
+        23,
+        -37
+      ],
+      "lookAt": [
+        0,
+        6.8,
+        -9
+      ],
+      "fov": 49
+    },
+    {
+      "name": "timber-leaves-and-gothic-arch-orders",
+      "position": [
+        2.7,
+        4.95,
+        25.2
+      ],
+      "lookAt": [
+        0.25,
+        4.21,
+        16.7
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "The building’s mapped façade alignment and ownership are fixed. The roof height, arch proportions, smaller fittings, and rear joint are estimates from ordinary daylight photos and the regional aerial.",
+    "The aerial roof is shifted east relative to the ground polygons by parallax. The authored walls and roof stay within the church’s mapped outline and leave the separate eastern shell and museum intact.",
+    "The church is authored as a closed exterior. The modern approach terrace, interior furnishings, grounds and adjacent former convent galleries follow their separate sources.",
+    "Stock Terrarium rises toward the rear, obscuring the lowest wall course there. It leaves the south portal and approach clear."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.948999881744385,
+      -1,
+      -24.290000915527344
+    ],
+    "max": [
+      5.948999881744385,
+      14.942999839782715,
+      17.82900047302246
+    ]
+  },
+  "size": [
+    11.89799976348877,
+    15.942999839782715,
+    42.119001388549805
+  ],
+  "mesh": {
+    "triangles": 8565,
+    "vertices": 17117,
+    "materials": 6,
+    "bytes": 722852,
+    "sha256": "sha256:f5f5ebb358c5641ce4fd0c02ed60834733e9df00acc6b8f0a13edc781fe39d18"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.birkenau_memorial_gatehouse",
+  "kind": "static-structure",
+  "title": "Auschwitz II–Birkenau memorial gatehouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.birkenau_memorial_gatehouse",
+        "output": "assets/places/u2/u2v/birkenau_memorial_gatehouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e84cc4d8f39b64f9f031525118d5dac17c1e0b264cd4a4d5b65dc4e542a5a62"
+      }
+    ],
+    "generators": [
+      {
+        "id": "birkenau_memorial_gatehouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "gatehouse",
+        "path": "models/gatehouse.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "preview.png",
+      "qa.json",
+      "placement-report.json",
+      "capture-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

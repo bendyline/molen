@@ -1,0 +1,304 @@
+{
+  "id": "george_the_third_rock",
+  "planId": "george_the_third_rock",
+  "title": "George the Third Rock, Ladram Bay",
+  "assetId": "molen.worldgen.structure.george_the_third_rock",
+  "category": "natural-rock-formation",
+  "mapFeatureId": "way/259374959",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.2804364666666674,
+    "latitude": 50.65726225
+  },
+  "visualBrief": "The separate Smallstones Point stack, with a wide dark foot, ochre and rusty Otter Sandstone shelves, a stepped asymmetric upper block and small clumps of scrub.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcj/george_the_third_rock/models/ladram-sandstone.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1029/maps/",
+    "https://osmaps.com/place/united-kingdom/england/devon/george-the-third-rock",
+    "https://www.geograph.org.uk/photo/5166385",
+    "https://www.geograph.org.uk/photo/4036357",
+    "https://www.geograph.org.uk/photo/1831170",
+    "https://www.openstreetmap.org/way/259374959"
+  ],
+  "geographicProposal": {
+    "id": "george-the-third-rock",
+    "title": "George the Third Rock, Ladram Bay",
+    "asset": "molen.worldgen.structure.george_the_third_rock",
+    "anchor": [
+      -3.2804364666666674,
+      50.65726225
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -3.280616728345782,
+      50.657166417166955,
+      -3.2802703699665963,
+      50.65737918990718
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "George the Third Rock, Ladram Bay",
+        "George the Third Rock",
+        "George III Rock"
+      ],
+      "maxDistance": 12
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -10.721404195210198,
+          -5.717751169577241
+        ],
+        [
+          -3.52844073830056,
+          -11.017829504795372
+        ],
+        [
+          2.9073686704505235,
+          -5.339174144901335
+        ],
+        [
+          9.72175510332454,
+          4.882405504118651
+        ],
+        [
+          3.664522718579974,
+          8.668175746686757
+        ],
+        [
+          -2.0141326421289705,
+          8.668175746686757
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Remove the softened stock elevation only inside the matching PMTiles offshore dry ring. The sandstone surface closes the ring at the rendered sea line and preserves the rest of the terrain and the entire ocean polygon."
+    },
+    "source": "https://www.openstreetmap.org/way/259374959",
+    "note": "The sea-level foot follows the single detached dry ring of George the Third Rock near Smallstones Point. The previously modeled Ladram Rock, eastern sandstone cover, additional stacks, beach and coast route remain independent.",
+    "reviewSurface": "water",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a1704fc3e19b90684613c3dca2896b3d1ed504a82fca6a68e31dcca41c7e7fcb"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "wet": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.87
+      },
+      "growth": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 1.1,
+    "module": "content/worldgen/source/places/gc/gcj/george_the_third_rock/models/ladram-sandstone.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.54
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.09
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        8,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "detached-rock-and-smallstones-point",
+      "position": [
+        91,
+        33,
+        44
+      ],
+      "lookAt": [
+        0,
+        10,
+        -1
+      ],
+      "fov": 50
+    },
+    {
+      "name": "twin-shelves-and-scrub-crown",
+      "position": [
+        52,
+        14,
+        -56
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "scrub-crown-and-inclined-sandstone-beds",
+      "position": [
+        23,
+        55,
+        33
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "black-splash-band-and-pebble-shore",
+      "position": [
+        49,
+        8,
+        24
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The mapped dry PMTiles polygon defines the sea-level footprint and its orientation. Height and edge relief are estimated from the ordinary photographs. Tide and seasonal growth vary.",
+    "Only this independent offshore stack is modeled. The neighboring formations, mainland cliff and beach remain stock terrain and mapped shoreline."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.914389610290527,
+      -1.2799999713897705,
+      -11.238167762756348
+    ],
+    "max": [
+      9.896746635437012,
+      23.85787582397461,
+      8.865845680236816
+    ]
+  },
+  "size": [
+    20.81113624572754,
+    25.13787579536438,
+    20.104013442993164
+  ],
+  "mesh": {
+    "triangles": 12108,
+    "vertices": 25500,
+    "materials": 3,
+    "bytes": 1065800,
+    "sha256": "sha256:b146e42d936def64694c4a33cab074bbcbc3d4f1f08ae07483214654f8defb9c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

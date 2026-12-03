@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mauna_loa_mokuaweoweo_caldera",
+  "kind": "static-structure",
+  "title": "Mokuʻāweoweo Caldera, Mauna Loa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mauna_loa_mokuaweoweo_caldera",
+        "output": "assets/places/8e/8e3/mauna_loa_mokuaweoweo_caldera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e2269cc6a0f3178c062eeaffd3e3e411a2b51f51ea32d4fd9cc712cafc6535d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mauna_loa_mokuaweoweo_caldera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "summit-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

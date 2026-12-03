@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_mark_s_coptic_orthodox_cathedral",
+  "kind": "static-structure",
+  "title": "Saint Mark's Coptic Orthodox Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_mark_s_coptic_orthodox_cathedral",
+        "output": "assets/places/st/stt/saint_mark_s_coptic_orthodox_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3a492b78828161db76cb922990f66f35c5136da0f27bfe8b73850aa84cf6b92f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_mark_s_coptic_orthodox_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "saint-mark-alexandria-twin-bell-towers-and-portico-model",
+        "path": "models/saint-mark-alexandria-twin-bell-towers-and-portico-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aksum_ezanas_stele",
+  "kind": "static-structure",
+  "title": "King Ezana’s Stele",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aksum_ezanas_stele",
+        "output": "assets/places/sf/sfe/aksum_ezanas_stele/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:08ce191270ea139e2d214ef4eca7dc048a6d6baa48eac57ad14b2efeb75a6511"
+      }
+    ],
+    "generators": [
+      {
+        "id": "aksum_ezanas_stele",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

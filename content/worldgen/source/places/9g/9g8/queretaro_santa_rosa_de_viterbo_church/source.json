@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.queretaro_santa_rosa_de_viterbo_church",
+  "kind": "static-structure",
+  "title": "Santa Rosa de Viterbo Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.queretaro_santa_rosa_de_viterbo_church",
+        "output": "assets/places/9g/9g8/queretaro_santa_rosa_de_viterbo_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:57089e51c5ebfbad294c5a5b8fe9bb249172054f83880a4e7b1ab143ee6a6a35"
+      }
+    ],
+    "generators": [
+      {
+        "id": "queretaro_santa_rosa_de_viterbo_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "rosa",
+        "path": "models/rosa.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

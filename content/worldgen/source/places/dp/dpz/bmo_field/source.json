@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bmo_field",
+  "kind": "static-structure",
+  "title": "BMO Field",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bmo_field",
+        "output": "assets/places/dp/dpz/bmo_field/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:67db539805764c4f5ccdd632048d4e418e1d28fc2b63cec49e3b2132406d9699"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bmo_field",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "bmo-field-model",
+        "path": "models/bmo-field-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

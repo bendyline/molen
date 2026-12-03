@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kotor_gurdic_gate",
+  "kind": "static-structure",
+  "title": "Gurdić Gate, Kotor",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kotor_gurdic_gate",
+        "output": "assets/places/sr/srt/kotor_gurdic_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d866f31f9b9fd6dbfe79ec54f71dd1b623347d131c188ff30f7a59f3721d20af"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kotor_gurdic_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "gurdic-gate",
+        "path": "models/gurdic-gate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "site-grade.draft.json",
+      "draft-review.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

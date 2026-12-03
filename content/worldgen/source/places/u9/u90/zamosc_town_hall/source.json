@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zamosc_town_hall",
+  "kind": "static-structure",
+  "title": "Zamość Town Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zamosc_town_hall",
+        "output": "assets/places/u9/u90/zamosc_town_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c4f312237423c50a5f8cb76a61b306cf0c89f3394b972cfceb499a430c29492"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zamosc_town_hall",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "town-hall",
+        "path": "models/town-hall.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "zamosc-layout.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

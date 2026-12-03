@@ -1,0 +1,446 @@
+{
+  "id": "zeyrek_mosque",
+  "planId": "zeyrek_mosque",
+  "title": "Zeyrek Mosque",
+  "assetId": "molen.worldgen.structure.zeyrek_mosque",
+  "category": "mosque",
+  "mapFeatureId": "way/137519649",
+  "wikidataId": "Q197094",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.9572222,
+    "latitude": 41.0197222
+  },
+  "visualBrief": "The three historic volumes of Zeyrek Mosque in Istanbul, with five lead-covered domes, three projecting eastern apses, a ribbed west narthex, and a slender brick minaret.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sx/sxk/zeyrek_mosque/models/zeyrek-mosque-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Zeyrek_Mosque,_Istanbul,_Türkiye,_2026.jpg",
+    "https://commons.wikimedia.org/wiki/File:Molla_Zeyrek_Camii.jpg",
+    "https://commons.wikimedia.org/wiki/File:Zeyrek_Mosque_1344.jpg",
+    "https://www.archnet.org/sites/2032",
+    "https://mcid.mcah.columbia.edu/istanbul-documentation-project/zeyrek-kilise-camii-pantokrator-monastery",
+    "https://www.openstreetmap.org/way/137519649"
+  ],
+  "geographicProposal": {
+    "id": "zeyrek-mosque",
+    "title": "Zeyrek Mosque",
+    "asset": "molen.worldgen.structure.zeyrek_mosque",
+    "anchor": [
+      28.9572222,
+      41.0197222
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 37.717719,
+    "bounds": [
+      28.95685828728767,
+      41.019417136637244,
+      28.957495612714407,
+      41.019986464761445
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q197094",
+      "names": [
+        "Zeyrek Mosque",
+        "Zeyrek Molla Camii",
+        "Molla Zeyrek Mosque",
+        "Pantokrator Monastery"
+      ],
+      "maxDistance": 120
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -0.512331,
+          29.388287
+        ],
+        [
+          -12.589912,
+          23.978179
+        ],
+        [
+          -16.167833,
+          31.959756
+        ],
+        [
+          -28.564571,
+          26.404936
+        ],
+        [
+          -13.740558,
+          -7.425014
+        ],
+        [
+          -5.14851,
+          -27.418042
+        ],
+        [
+          19.342607,
+          -16.887186
+        ],
+        [
+          18.233956,
+          -14.304569
+        ],
+        [
+          20.96359,
+          -9.974233
+        ],
+        [
+          18.460726,
+          -4.185614
+        ],
+        [
+          13.706963,
+          -3.662412
+        ],
+        [
+          12.31275,
+          -0.40075
+        ],
+        [
+          15.025586,
+          3.840521
+        ],
+        [
+          12.925867,
+          8.716311
+        ],
+        [
+          8.079717,
+          9.540074
+        ],
+        [
+          7.265026,
+          11.465899
+        ],
+        [
+          9.742694,
+          16.130176
+        ],
+        [
+          7.298622,
+          21.818588
+        ],
+        [
+          2.410477,
+          22.864988
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/137519649",
+    "note": "The named Protomaps building matches the surveyed outline of the former Pantokrator church complex. The apses point east-southeast and the narthex follows the continuous west side. The viewer retains the surrounding streets, park paths and neighboring buildings.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f4790fd77e324c563d77cecdf53adfb6db28e6011a0d730f52a92de0f53ed768"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.94
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.87
+      },
+      "glass": {
+        "slot": "window",
+        "name": "zeyrek-deep-openings",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.72
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.2
+      }
+    },
+    "errorMeters": 0.69,
+    "module": "content/worldgen/source/places/sx/sxk/zeyrek_mosque/models/zeyrek-mosque-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.94
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "name": "zeyrek-deep-openings",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.94
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "name": "zeyrek-deep-openings",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 0.072
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.94
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "name": "zeyrek-deep-openings",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -1.27,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -2.646617,
+        8.7,
+        6.155113
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-apses-five-domes-and-minaret",
+      "position": [
+        30.518897,
+        27,
+        63.194912
+      ],
+      "lookAt": [
+        -2.646617,
+        8.7,
+        6.155113
+      ],
+      "fov": 55
+    },
+    {
+      "name": "layered-east-apses-and-brickwork",
+      "position": [
+        32.471823,
+        5.17,
+        15.617013
+      ],
+      "lookAt": [
+        6.166569,
+        6.6,
+        8.442501
+      ],
+      "fov": 65
+    },
+    {
+      "name": "western-arcade-and-domed-chapels",
+      "position": [
+        -53.953567,
+        11,
+        -11.225535
+      ],
+      "lookAt": [
+        -10.24315,
+        8.01,
+        1.038211
+      ],
+      "fov": 63
+    },
+    {
+      "name": "south-gable-and-pale-stucco",
+      "position": [
+        -0.716006,
+        6.8,
+        49.764318
+      ],
+      "lookAt": [
+        -8.359674,
+        9.38,
+        19.264494
+      ],
+      "fov": 62
+    },
+    {
+      "name": "five-domes-and-lead-roof-seams",
+      "position": [
+        50.058001,
+        59,
+        -25.282335
+      ],
+      "lookAt": [
+        -3.851936,
+        10.9,
+        3.8952
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "Exterior only. Dome dimensions, masonry ornament and smaller openings are photo-fit. The finishes follow the restored exterior photographs."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -28.60670280456543,
+      -2.5899999141693115,
+      -27.489980697631836
+    ],
+    "max": [
+      21.02910614013672,
+      26.579999923706055,
+      32.00173568725586
+    ]
+  },
+  "size": [
+    49.63580894470215,
+    29.169999837875366,
+    59.491716384887695
+  ],
+  "mesh": {
+    "triangles": 20019,
+    "vertices": 39101,
+    "materials": 6,
+    "bytes": 1651624,
+    "sha256": "sha256:7b8b3bf840856478bfbebf423dfeaacf0c61fdf666e5aa40c5cfd580fd22f9e3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

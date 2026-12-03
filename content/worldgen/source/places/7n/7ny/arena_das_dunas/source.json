@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arena_das_dunas",
+  "kind": "static-structure",
+  "title": "Arena das Dunas",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arena_das_dunas",
+        "output": "assets/places/7n/7ny/arena_das_dunas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4baecf27e8fa02202d78b2e4e9944b067f3096c0c13b6bf6374e8221bd4d7d07"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arena_das_dunas",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "dunas-model",
+        "path": "models/dunas-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

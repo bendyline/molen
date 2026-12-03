@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fasilides_palace_gondar",
+  "kind": "static-structure",
+  "title": "Fasilides Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fasilides_palace_gondar",
+        "output": "assets/places/sf/sf4/fasilides_palace_gondar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:428d311d71286f6be6e037b9750cd1da641418de16e20d1092db695796d53c92"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fasilides_palace_gondar",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "palace",
+        "path": "models/palace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

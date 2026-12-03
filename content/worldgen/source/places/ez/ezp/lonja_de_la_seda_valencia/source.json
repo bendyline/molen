@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lonja_de_la_seda_valencia",
+  "kind": "static-structure",
+  "title": "La Lonja de la Seda, València",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lonja_de_la_seda_valencia",
+        "output": "assets/places/ez/ezp/lonja_de_la_seda_valencia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f8b97976b1712c971eae8e38264d318c15f2d32167297c5904732ee3f3676055"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lonja_de_la_seda_valencia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

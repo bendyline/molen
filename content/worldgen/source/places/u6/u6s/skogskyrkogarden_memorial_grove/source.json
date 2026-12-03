@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skogskyrkogarden_memorial_grove",
+  "kind": "static-structure",
+  "title": "Memorial Grove, Skogskyrkogården",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skogskyrkogarden_memorial_grove",
+        "output": "assets/places/u6/u6s/skogskyrkogarden_memorial_grove/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:885571f2cbc0f41f69a6b184537847dd5b89c8cf830a66fa678f6174735c41a4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skogskyrkogarden_memorial_grove",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "memorial",
+        "path": "models/memorial.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "grove-controls.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

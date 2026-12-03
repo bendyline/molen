@@ -1,0 +1,331 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.alta_hjemmeluft_west_boardwalk",
+  "inputHash": "sha256:4779470414f9d1976a8ca0ed7230136b387400cebebe4e13b63ad203014b72c3",
+  "sourceHash": "sha256:7f325175a5180be9c46ac8b771299ca7e9e19b026fe7947a19203f173115c1a7",
+  "runtimeHash": "sha256:6ee2292d4ffdcfef2be5b1ce77c63c8e0db74deea0cb5dc31b500ff577f7c411",
+  "reviewedOn": "2026-12-02",
+  "captureReportHash": "sha256:d4222f01b377dd4f4939186589a9d7bbdaa3fe575dcc9674e36989fd3e3d1975",
+  "visualReview": {
+    "status": "passed",
+    "inputHash": "sha256:4779470414f9d1976a8ca0ed7230136b387400cebebe4e13b63ad203014b72c3",
+    "captureReportHash": "sha256:d4222f01b377dd4f4939186589a9d7bbdaa3fe575dcc9674e36989fd3e3d1975",
+    "inspectedFrames": [
+      "shots/review/portable-route.png",
+      "shots/review/portable-middle-path-opening.png",
+      "shots/review/portable-western-loop.png"
+    ],
+    "notes": "Only the mapped 565.95 m western Hjemmeluft visitor boardwalk, merged from two clipped lines of archived feature 35184571210150. A continuous 1.8 m deck, pale 1.02 m railings, low terrain-following posts and the one-sided middle-path opening are reconstructed at medium fidelity from the existing Museum aerial. Construction dimensions and spacing are photo estimates; route coordinates are archived map evidence."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "inputHash": "sha256:4779470414f9d1976a8ca0ed7230136b387400cebebe4e13b63ad203014b72c3",
+    "captureReportHash": "sha256:4e9ae82f7c627b83fac9facc6a4f3596548c5308ff02ac38a5d4329729540c19",
+    "inspectedFrames": [
+      "shots/review/native-east-arrival.png",
+      "shots/review/native-western-rock-loop.png",
+      "shots/review/native-south-landing.png",
+      "shots/review/native-whole-western-route.png",
+      "shots/review/native-middle-access-opening.png"
+    ],
+    "inspectedFrameHashes": [
+      {
+        "view": "east-arrival",
+        "path": "shots/review/native-east-arrival.png",
+        "hash": "sha256:2d81300ffb7a508ba6d04c84ba946899809397e308531f49971bcbfbe0c40445"
+      },
+      {
+        "view": "western-rock-loop",
+        "path": "shots/review/native-western-rock-loop.png",
+        "hash": "sha256:93a21742c699a04fd50a955b8e3129c1b25971a02dd268db448ca908b5163c0c"
+      },
+      {
+        "view": "south-landing",
+        "path": "shots/review/native-south-landing.png",
+        "hash": "sha256:84961d815c169cb75542a97f322d8c068ad41d8fcf7f6e0469a908d6fd9486f7"
+      },
+      {
+        "view": "whole-western-route",
+        "path": "shots/review/native-whole-western-route.png",
+        "hash": "sha256:fecaa79f37563e0b1dfb0cf676c368c9061cfef9eacf12a1e7908d55ae83e943"
+      },
+      {
+        "view": "middle-access-opening",
+        "path": "shots/review/native-middle-access-opening.png",
+        "hash": "sha256:95396a12dee4f8ac41188214cfebc783ef9228485d8b60f0abc79445ec3351fc"
+      }
+    ],
+    "materialGraphs": {
+      "matgraph:molen.worldgen.material.wood_plain": {
+        "path": "materials/wood_plain.matgraph.json",
+        "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
+      }
+    },
+    "placementHash": "sha256:b9ba0634011f2e9e558e6b52ba24af76f009f13728b0b4a14246f8c7ecff167d",
+    "notes": "Compared the cached ordinary Alta Museum daylight aerial (Karin Tansem) with all five native views and three isolated views. The weathered medium-gray deck (#93948e), pale warm-gray rails (#cbc9bf) and darker supports (#777970) retain the photographed contrast. The shared neutral wood_plain grain repeats in metres across all slots and tiers; no copied photograph, embedded texture image, golden fresh-timber tint or concrete material replaces the timber. The stronger isolated lighting brightens the rails, while the normal July Earth view keeps them pale gray. Existing rock, shoreline and woodland colors were not altered or approved by this model pass.",
+    "colorReview": {
+      "status": "passed",
+      "notes": "Compared the cached ordinary Alta Museum daylight aerial (Karin Tansem) with all five native views and three isolated views. The weathered medium-gray deck (#93948e), pale warm-gray rails (#cbc9bf) and darker supports (#777970) retain the photographed contrast. The shared neutral wood_plain grain repeats in metres across all slots and tiers; no copied photograph, embedded texture image, golden fresh-timber tint or concrete material replaces the timber. The stronger isolated lighting brightens the rails, while the normal July Earth view keeps them pale gray. Existing rock, shoreline and woodland colors were not altered or approved by this model pass.",
+      "reference": "reference-observations.json",
+      "simplifications": [
+        "This target is only the western565.95m visitor boardwalk, joining the exact two clipped Protomaps lines. The separately mapped eastern network and wider UNESCO rock-art property remain outside this model.",
+        "The1.8m deck width,1.02m pale railing, post/picket spacing and weathered-gray palette are medium-fi estimates from the existing ordinary Alta Museum aerial. The route is mapped; these construction dimensions are not a measured survey.",
+        "Deck elevation follows the retained z14 Terrarium grid without changing terrain or shore. The two ends and middle path opening include the actual native paving lift0.43m; exact bridge-grade rows prevent the generic3m inferred bridge rise. A host with different terrain should replay the contact check.",
+        "The rock terraces, nearby museum architecture, tree-cover omission and shore palette remain independent scopes. The boardwalk does not repair or claim to review them.",
+        "The current structure streamer selects detail by instance-anchor distance. Near the western end of this long asset it can choose the sparse district rails despite a nearby deck; all four authored levels remain valid, but more local detail selection is a separate engine improvement.",
+        "The wider UNESCO rock-art property, eastern boardwalk network, woodland omission, rock terrace fidelity and independent museum architecture remain outside this reviewed target. Native proof uses the normal Earth viewer with current installed content overrides against the cached stock archives; hosted public packs are refreshed separately at the batch boundary."
+      ]
+    }
+  },
+  "colorReview": {
+    "status": "passed",
+    "inputHash": "sha256:4779470414f9d1976a8ca0ed7230136b387400cebebe4e13b63ad203014b72c3",
+    "notes": "Compared the cached ordinary Alta Museum daylight aerial (Karin Tansem) with all five native views and three isolated views. The weathered medium-gray deck (#93948e), pale warm-gray rails (#cbc9bf) and darker supports (#777970) retain the photographed contrast. The shared neutral wood_plain grain repeats in metres across all slots and tiers; no copied photograph, embedded texture image, golden fresh-timber tint or concrete material replaces the timber. The stronger isolated lighting brightens the rails, while the normal July Earth view keeps them pale gray. Existing rock, shoreline and woodland colors were not altered or approved by this model pass.",
+    "reference": "reference-observations.json"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "inputHash": "sha256:4779470414f9d1976a8ca0ed7230136b387400cebebe4e13b63ad203014b72c3",
+    "notes": "Only the mapped 565.95 m western Hjemmeluft visitor boardwalk, merged from two clipped lines of archived feature 35184571210150. A continuous 1.8 m deck, pale 1.02 m railings, low terrain-following posts and the one-sided middle-path opening are reconstructed at medium fidelity from the existing Museum aerial. Construction dimensions and spacing are photo estimates; route coordinates are archived map evidence."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:d7c1682d20394daca6b7959fd08f4bf252e76efdc846cd1d9db513d381594ffe",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:05b6f05a6e8ee0e85a6086a79b1edf8d03b3370aadbce68a46b59df9bf4ea126",
+        "bytes": 77912,
+        "gzipBytes": 33874,
+        "triangles": 978,
+        "cpuBytes": 75204,
+        "gpuBytes": 75204,
+        "errorMeters": 0.7,
+        "drawCalls": 2
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:9152e632c242c7601c08d16a205cf0d6b6b6c199a21c286ca12dafffc954e554",
+        "bytes": 211812,
+        "gzipBytes": 68282,
+        "triangles": 2688,
+        "cpuBytes": 209088,
+        "gpuBytes": 209088,
+        "errorMeters": 0.35,
+        "drawCalls": 2
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:742685dadeec04c554693b2a82b64c8b3e1dbbee4d17637cc9a974a8d3ad02cd",
+        "bytes": 758800,
+        "gzipBytes": 192207,
+        "triangles": 9688,
+        "cpuBytes": 754872,
+        "gpuBytes": 754872,
+        "errorMeters": 0.16,
+        "drawCalls": 3
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:75a5e411f36cba7127152d697d39336eaa7808ecc3800ce5e7a2bde07bb5d9e9",
+        "bytes": 5118560,
+        "gzipBytes": 1232183,
+        "triangles": 62600,
+        "cpuBytes": 5114592,
+        "gpuBytes": 5114592,
+        "errorMeters": 0.03,
+        "drawCalls": 3
+      }
+    ],
+    "initialBytes": 289724
+  },
+  "geographicReview": {
+    "status": "passed",
+    "inputHash": "sha256:4779470414f9d1976a8ca0ed7230136b387400cebebe4e13b63ad203014b72c3",
+    "placementId": "alta-hjemmeluft-west-boardwalk",
+    "placementHash": "sha256:b9ba0634011f2e9e558e6b52ba24af76f009f13728b0b4a14246f8c7ecff167d",
+    "compiledPlacementHash": "sha256:77de01f60385bd44300f264b49bf9bb1a1d2ab18e6b0e94f55763cc2ce2ed9cd",
+    "reportHash": "sha256:c43ae5a5447b05ec1d6d9de73f2e2cc0936051cd8a354dd41f7b9cc1b50c1342",
+    "notes": "Retained stock z14 Terrarium determines the absolute deck profile; no bare-terrain or water adjustment is installed. Two exact source-grade rows (41 and 24 vertices) replace the generic 3 m inferred bridge rise only on their matching western line geometry. The narrow model mask removes only that bridge strip. All unrelated road geometry/properties, buildings, landcover and water pass before/after comparison; 15 independent eastern bridge lines across the compared tile levels remain unchanged. The east footway retains its geometry and receives only a 20 m junction-height hint. Across five native views, 407 ground contacts agree with authored samples within 1.4 cm; the middle, south and east access steps are -1.21 mm, -4.48 mm and +0.002 mm after the native 0.43 m paving lift. The middle railing is open toward its actual path. The cached package is the tested elevation basis; a different host terrain source should replay these contacts."
+  },
+  "geometryValidation": {
+    "status": "passed",
+    "inputHash": "sha256:4779470414f9d1976a8ca0ed7230136b387400cebebe4e13b63ad203014b72c3",
+    "results": [
+      {
+        "file": "content/worldgen/source/places/us/us2/alta_hjemmeluft_west_boardwalk/models/source.glb",
+        "hash": "sha256:7f325175a5180be9c46ac8b771299ca7e9e19b026fe7947a19203f173115c1a7",
+        "errors": 0,
+        "warnings": 0,
+        "issues": [
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/1/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/2/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "content/worldgen/assets/places/us/us2/alta_hjemmeluft_west_boardwalk/model.glb",
+        "hash": "sha256:6ee2292d4ffdcfef2be5b1ce77c63c8e0db74deea0cb5dc31b500ff577f7c411",
+        "errors": 0,
+        "warnings": 0,
+        "issues": [
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/1/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/2/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "content/worldgen/assets/places/us/us2/alta_hjemmeluft_west_boardwalk/model.skyline.glb",
+        "hash": "sha256:05b6f05a6e8ee0e85a6086a79b1edf8d03b3370aadbce68a46b59df9bf4ea126",
+        "errors": 0,
+        "warnings": 0,
+        "issues": [
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/1/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "content/worldgen/assets/places/us/us2/alta_hjemmeluft_west_boardwalk/model.district.glb",
+        "hash": "sha256:9152e632c242c7601c08d16a205cf0d6b6b6c199a21c286ca12dafffc954e554",
+        "errors": 0,
+        "warnings": 0,
+        "issues": [
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/1/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "content/worldgen/assets/places/us/us2/alta_hjemmeluft_west_boardwalk/model.street.glb",
+        "hash": "sha256:742685dadeec04c554693b2a82b64c8b3e1dbbee4d17637cc9a974a8d3ad02cd",
+        "errors": 0,
+        "warnings": 0,
+        "issues": [
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/1/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/2/attributes/TEXCOORD_0"
+          }
+        ]
+      },
+      {
+        "file": "content/worldgen/assets/places/us/us2/alta_hjemmeluft_west_boardwalk/model.closeup.glb",
+        "hash": "sha256:75a5e411f36cba7127152d697d39336eaa7808ecc3800ce5e7a2bde07bb5d9e9",
+        "errors": 0,
+        "warnings": 0,
+        "issues": [
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/1/attributes/TEXCOORD_0"
+          },
+          {
+            "code": "UNUSED_OBJECT",
+            "message": "This object may be unused.",
+            "severity": 2,
+            "pointer": "/meshes/0/primitives/2/attributes/TEXCOORD_0"
+          }
+        ]
+      }
+    ],
+    "deckRayProof": {
+      "path": ".artifacts/unesco-alta-boardwalk/deck-ray-proof.json",
+      "hash": "sha256:9e97a2242800281fa1e3ca8122d62883bbb499cbd8035abce49515c9e66d2915",
+      "rays": 1620,
+      "failures": 0
+    }
+  },
+  "commands": [
+    "node content/worldgen/source/places/us/us2/alta_hjemmeluft_west_boardwalk/models/generate.mjs --check",
+    "node packages/worldgen/scripts/import-structure-models.mjs --ids=alta_hjemmeluft_west_boardwalk --check",
+    "node packages/tooling/scripts/generate-landmark-lods.mjs --one=content/worldgen/assets/places/us/us2/alta_hjemmeluft_west_boardwalk/asset.json",
+    "node .artifacts/unesco-alta-boardwalk/validate-installed.mjs",
+    "node .artifacts/unesco-alta-boardwalk/raycast-installed.mjs",
+    "node .artifacts/unesco-alta-boardwalk/capture-installed.mjs --candidate",
+    "node .artifacts/unesco-alta-boardwalk/capture-portable.mjs",
+    "node .artifacts/unesco-alta-boardwalk/analyze-native.mjs",
+    "node .artifacts/unesco-alta-boardwalk/finalize.mjs --check"
+  ],
+  "limitations": [
+    "This target is only the western565.95m visitor boardwalk, joining the exact two clipped Protomaps lines. The separately mapped eastern network and wider UNESCO rock-art property remain outside this model.",
+    "The1.8m deck width,1.02m pale railing, post/picket spacing and weathered-gray palette are medium-fi estimates from the existing ordinary Alta Museum aerial. The route is mapped; these construction dimensions are not a measured survey.",
+    "Deck elevation follows the retained z14 Terrarium grid without changing terrain or shore. The two ends and middle path opening include the actual native paving lift0.43m; exact bridge-grade rows prevent the generic3m inferred bridge rise. A host with different terrain should replay the contact check.",
+    "The rock terraces, nearby museum architecture, tree-cover omission and shore palette remain independent scopes. The boardwalk does not repair or claim to review them.",
+    "The current structure streamer selects detail by instance-anchor distance. Near the western end of this long asset it can choose the sparse district rails despite a nearby deck; all four authored levels remain valid, but more local detail selection is a separate engine improvement.",
+    "The wider UNESCO rock-art property, eastern boardwalk network, woodland omission, rock terrace fidelity and independent museum architecture remain outside this reviewed target. Native proof uses the normal Earth viewer with current installed content overrides against the cached stock archives; hosted public packs are refreshed separately at the batch boundary."
+  ]
+}

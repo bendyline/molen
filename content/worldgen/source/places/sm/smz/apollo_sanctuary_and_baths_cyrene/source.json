@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.apollo_sanctuary_and_baths_cyrene",
+  "kind": "static-structure",
+  "title": "Apollo Sanctuary and Baths, Cyrene",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.apollo_sanctuary_and_baths_cyrene",
+        "output": "assets/places/sm/smz/apollo_sanctuary_and_baths_cyrene/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ca8a715a96f3dc81cd58e61b143e149e9095d82654e9d15613a373c6ffe7a14f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "apollo_sanctuary_and_baths_cyrene",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "apollo-sanctuary-and-baths-cyrene-ruins",
+        "path": "models/apollo-sanctuary-and-baths-cyrene-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

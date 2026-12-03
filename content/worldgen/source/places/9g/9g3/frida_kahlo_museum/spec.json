@@ -1,0 +1,413 @@
+{
+  "id": "frida_kahlo_museum",
+  "planId": "frida_kahlo_museum",
+  "title": "Frida Kahlo Museum",
+  "assetId": "molen.worldgen.structure.frida_kahlo_museum",
+  "category": "museum",
+  "mapFeatureId": "way/176482295",
+  "wikidataId": "Q2663377",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -99.162356,
+    "latitude": 19.355141
+  },
+  "visualBrief": "The Casa Azul in Coyoacán has cobalt courtyard walls, rust-red trim, green barred windows and a low garden threaded between painted and dark volcanic-stone wings.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9g/9g3/frida_kahlo_museum/models/casa-azul-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.museofridakahlo.org.mx/",
+    "https://www.openstreetmap.org/way/176482295"
+  ],
+  "geographicProposal": {
+    "id": "frida-kahlo-museum",
+    "title": "Frida Kahlo Museum",
+    "asset": "molen.worldgen.structure.frida_kahlo_museum",
+    "anchor": [
+      -99.162356,
+      19.355141
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2254.036569,
+    "bounds": [
+      -99.16255034254836,
+      19.35495063436963,
+      -99.16216235745557,
+      19.355331865810786
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2663377",
+      "names": [
+        "Frida Kahlo Museum",
+        "Casa Azul",
+        "Museo Frida Kahlo",
+        "Museo Frida Kahlo Casa Azul"
+      ],
+      "maxDistance": 120
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -18.411406,
+          -13.313816
+        ],
+        [
+          -12.078218,
+          19.19147
+        ],
+        [
+          18.337886,
+          13.269278
+        ],
+        [
+          11.994196,
+          -19.24715
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -18.411406,
+          -13.313816
+        ],
+        [
+          -12.078218,
+          19.19147
+        ],
+        [
+          18.337886,
+          13.269278
+        ],
+        [
+          11.994196,
+          -19.24715
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "The restored courtyard and house occupy only the native museum envelope, leaving both public pavements available."
+    },
+    "source": "https://www.openstreetmap.org/way/176482295",
+    "note": "The combined four-sided envelope follows the native site. The street facade aligns to Calle Londres with its corner on Calle Ignacio Allende. Separate roof ranges preserve the center court; garden paths, interior exterior-wall positions and heights are estimated from the photos.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:5a858d963e0f6b4f4c1bbd7a49c0209f9d26bb0aad5cce9990531e3947d2112f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.89
+      },
+      "basalt": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.97
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.91
+      },
+      "timber": {
+        "slot": "door",
+        "graph": "wood_painted_lap",
+        "roughness": 0.84
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "clay_fired",
+        "roughness": 0.92
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.72
+      },
+      "garden": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.91
+      }
+    },
+    "errorMeters": 1.05,
+    "module": "content/worldgen/source/places/9g/9g3/frida_kahlo_museum/models/casa-azul-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.89
+          },
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.84
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "clay_fired",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.32
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.89
+          },
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.84
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "clay_fired",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.89
+          },
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.97
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.91
+          },
+          "timber": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.84
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "clay_fired",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.424517,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "londres-facade-and-green-door",
+      "position": [
+        8.182483,
+        4.804517,
+        45.809959
+      ],
+      "lookAt": [
+        4.417309,
+        2.704517,
+        14.960916
+      ],
+      "fov": 56
+    },
+    {
+      "name": "open-courtyard-and-blue-galleries",
+      "position": [
+        2.196081,
+        13.804517,
+        8.26195
+      ],
+      "lookAt": [
+        -0.985929,
+        2.804517,
+        -2.325061
+      ],
+      "fov": 66
+    },
+    {
+      "name": "corner-and-volcanic-stone-wing",
+      "position": [
+        -33.750648,
+        18.804517,
+        38.692901
+      ],
+      "lookAt": [
+        0.951223,
+        2.804517,
+        2.391658
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "The map provides one combined polygon. Pavilion divisions, plantings and details inside the courtyard are approximate, and the museum interiors are outside this exterior model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -18.46525764465332,
+      -1.9608337879180908,
+      -19.288436889648438
+    ],
+    "max": [
+      18.38951873779297,
+      9.2545166015625,
+      19.24938201904297
+    ]
+  },
+  "size": [
+    36.85477638244629,
+    11.21535038948059,
+    38.537818908691406
+  ],
+  "mesh": {
+    "triangles": 3410,
+    "vertices": 6830,
+    "materials": 8,
+    "bytes": 291332,
+    "sha256": "sha256:aed669c984be1be7df22431c6e0dd6c52396ebc483d689e6f53d48290fde05a4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

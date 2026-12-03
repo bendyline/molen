@@ -68,6 +68,37 @@ it('preserves physical habitat beneath nature reserve and national park designat
   expect(tile.landcover).toHaveLength(3); // Protection evidence stays on the source for wildlife.
 });
 
+it('uses mapped woodland inside the outline of a cemetery for scatter', () => {
+  const tile = createEmptyTerrainSemanticTile();
+  const polygon = {
+    outer: [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [0, 1],
+    ] as [number, number][],
+  };
+  tile.landcover.push(
+    { class: 'forest', polygons: [polygon] },
+    { class: 'cemetery', polygons: [polygon] },
+    { class: 'grave_yard', subclass: 'grass', density: 0, polygons: [polygon] },
+  );
+  const request = scatterRequestFromTile(
+    tile,
+    geometryAt(18.1, 59.27),
+    { roads: 2, buildings: 2, water: 1 },
+    1,
+  );
+  expect(request.polygons.map((p) => p.label)).toEqual([
+    'open_ground',
+    'cemetery',
+    'forest',
+    'grave_yard grass',
+  ]);
+  expect(request.polygons[3]?.density).toBe(0);
+  expect(tile.landcover.map((f) => f.class)).toEqual(['forest', 'cemetery', 'grave_yard']);
+});
+
 it('reads a named neighbourhood outline as a place, not as ground or a land use', () => {
   const polygon = {
     outer: [

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_savoye_gardeners_lodge",
+  "kind": "static-structure",
+  "title": "Villa Savoye Gardener’s Lodge, Poissy",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_savoye_gardeners_lodge",
+        "output": "assets/places/u0/u09/villa_savoye_gardeners_lodge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:770ad1a7d124d61625067851825cedff4dda9bf2d0cb6714f418414106961618"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_savoye_gardeners_lodge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "lodge",
+        "path": "models/lodge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

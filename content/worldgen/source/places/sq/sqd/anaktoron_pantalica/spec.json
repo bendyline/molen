@@ -1,0 +1,254 @@
+{
+  "id": "anaktoron_pantalica",
+  "planId": "anaktoron_pantalica",
+  "title": "Anaktoron, Pantalica",
+  "assetId": "molen.worldgen.structure.anaktoron_pantalica",
+  "category": "ruins",
+  "collectionId": "necropolis_of_pantalica",
+  "mapFeatureId": "way/1160817256",
+  "wikidataId": "Q3614949",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.025594,
+    "latitude": 37.134248
+  },
+  "visualBrief": "Visible low foundations and open room divisions follow the mapped Bronze Age palace outline.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sqd/anaktoron_pantalica/models/anaktoron-pantalica-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://siracusapantalica.it/en/places/7-anaktron-di-pantalica/",
+    "https://whc.unesco.org/en/list/1200/",
+    "https://www.openstreetmap.org/way/1160817256"
+  ],
+  "geographicProposal": {
+    "id": "anaktoron-pantalica",
+    "title": "Anaktoron, Pantalica",
+    "asset": "molen.worldgen.structure.anaktoron_pantalica",
+    "anchor": [
+      15.025594,
+      37.134248
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 407.013262,
+    "bounds": [
+      15.025399863890739,
+      37.13402843541784,
+      15.02579403610642,
+      37.13437046557017
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q3614949",
+      "names": [
+        "Anaktoron, Pantalica",
+        "Anaktoron, Pantalica"
+      ],
+      "maxDistance": 52.5
+    },
+    "source": "https://www.openstreetmap.org/way/1160817256",
+    "note": "Mapped identity anchors the model. Copernicus GLO-30 supplies the local cliff slopes and foundations where Terrarium has missing elevations.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:8a6dff0a19c3e6b9f4e688c6ba44673c726ca6f845732434515d5a2428caad9a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.98
+      },
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 1
+      },
+      "soil": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/sq/sqd/anaktoron_pantalica/models/anaktoron-pantalica-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 407.193262,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.98,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "rock-ledge-in-context",
+      "position": [
+        -31.72251833136042,
+        16.18,
+        4.2459193016945225
+      ],
+      "lookAt": [
+        0,
+        1.16,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "accessible-limestone-face",
+      "position": [
+        -9.651795546274341,
+        3.96,
+        19.687123780098474
+      ],
+      "lookAt": [
+        0,
+        1.16,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "slope-and-upper-bench",
+      "position": [
+        -4.368362814821914,
+        34.11,
+        39.62753848421677
+      ],
+      "lookAt": [
+        0,
+        1.16,
+        0
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "The photograph-fitted height of the wall remains is approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15.617843627929688,
+      -1.5072489976882935,
+      -12.049331665039062
+    ],
+    "max": [
+      16.168926239013672,
+      2.020815134048462,
+      22.8857479095459
+    ]
+  },
+  "size": [
+    31.78676986694336,
+    3.5280641317367554,
+    34.93507957458496
+  ],
+  "mesh": {
+    "triangles": 1102,
+    "vertices": 2210,
+    "materials": 3,
+    "bytes": 95248,
+    "sha256": "sha256:81afa29475169a3033dac7c2ca70666414624e9180088e6bd25e43a99e01c7b4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

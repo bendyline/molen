@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saints_clement_and_panteleimon_plaosnik",
+  "kind": "static-structure",
+  "title": "Church of Saints Clement and Panteleimon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saints_clement_and_panteleimon_plaosnik",
+        "output": "assets/places/sr/srq/saints_clement_and_panteleimon_plaosnik/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dd9fa61df06fea95212bb8a60d2e019031f62dda07b486521893d89976f361c3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saints_clement_and_panteleimon_plaosnik",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

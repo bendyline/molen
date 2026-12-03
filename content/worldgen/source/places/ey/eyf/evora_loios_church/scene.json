@@ -1,0 +1,81 @@
+{
+  "format": "molen/scene@3",
+  "name": "Church of São João Evangelista, Évora",
+  "seed": "evora_loios_church",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -34.360884703659,
+      8.9,
+      15.502567606104904
+    ],
+    "lookAt": [
+      -9.710295745247254,
+      7,
+      10.085145340540864
+    ],
+    "fov": 55
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.evora_loios_church",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#e5ecf4",
+            "ground": "#888e96",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              -0.7299298130624975,
+              0.87,
+              -0.07811829492857275
+            ],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

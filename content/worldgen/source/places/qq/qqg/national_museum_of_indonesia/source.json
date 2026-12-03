@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_indonesia",
+  "kind": "static-structure",
+  "title": "National Museum of Indonesia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_indonesia",
+        "output": "assets/places/qq/qqg/national_museum_of_indonesia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5922802ef4eb399166a15ccb48bfc32a285b9edf16bbb9772c75c538aff3fe10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_indonesia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "national-museum-of-indonesia-model",
+        "path": "models/national-museum-of-indonesia-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

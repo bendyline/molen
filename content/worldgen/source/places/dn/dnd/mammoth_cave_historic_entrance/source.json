@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mammoth_cave_historic_entrance",
+  "kind": "static-structure",
+  "title": "Mammoth Cave Historic Entrance",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mammoth_cave_historic_entrance",
+        "output": "assets/places/dn/dnd/mammoth_cave_historic_entrance/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d94351271ca3f414bf6c3529a919987e6c6bcc34de48fde059d2650da787d365"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mammoth_cave_historic_entrance",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mammoth-entrance",
+        "path": "models/mammoth-entrance.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

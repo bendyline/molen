@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Kirchensaal der Brüdergemeine, Herrnhut",
+  "seed": "herrnhut_moravian_church_hall",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [48.99895079492036, 8, -29.395625882041934],
+    "lookAt": [2.2693465573862985, 11, -0.24508407226695905],
+    "fov": 48
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.herrnhut_moravian_church_hall",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#e8f1f9", "ground": "#abb1b4", "intensity": 2.2 },
+          "sun": {
+            "direction": [75.488228497172, 150, -122.37045132857341],
+            "color": "#ffffff",
+            "intensity": 3.45,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.05,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

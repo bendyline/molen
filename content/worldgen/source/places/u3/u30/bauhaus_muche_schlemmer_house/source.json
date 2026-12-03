@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bauhaus_muche_schlemmer_house",
+  "kind": "static-structure",
+  "title": "Muche–Schlemmer House, Dessau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bauhaus_muche_schlemmer_house",
+        "output": "assets/places/u3/u30/bauhaus_muche_schlemmer_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5f4c2d432839f828ba6b5cb0a5d7f549d7bca5e755b8c0ca20626ed3b2fdea2e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bauhaus_muche_schlemmer_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "muche-schlemmer",
+        "path": "models/muche-schlemmer.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.osu_castle",
+  "kind": "static-structure",
+  "title": "Osu Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.osu_castle",
+        "output": "assets/places/eb/ebz/osu_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9f634fc31366ce778fdd8cdb535094e41a90f885e7c544b18e90e10b89898c66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "osu_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "osu-castle-coastal-fort-and-court-model",
+        "path": "models/osu-castle-coastal-fort-and-court-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

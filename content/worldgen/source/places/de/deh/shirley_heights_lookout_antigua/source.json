@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shirley_heights_lookout_antigua",
+  "kind": "static-structure",
+  "title": "Shirley Heights Lookout",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shirley_heights_lookout_antigua",
+        "output": "assets/places/de/deh/shirley_heights_lookout_antigua/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd4f6821d2356cc602232a810a0564677089d00fc96a069e3f670ec42aae3c41"
+      }
+    ],
+    "generators": [
+      {
+        "id": "shirley_heights_lookout_antigua",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "shirley-heights-lookout-antigua-coastal-model",
+        "path": "models/shirley-heights-lookout-antigua-coastal-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

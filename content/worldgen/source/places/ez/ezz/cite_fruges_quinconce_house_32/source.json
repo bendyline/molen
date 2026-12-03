@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cite_fruges_quinconce_house_32",
+  "kind": "static-structure",
+  "title": "Maison quinconce, 32 Rue Henry Frugès",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cite_fruges_quinconce_house_32",
+        "output": "assets/places/ez/ezz/cite_fruges_quinconce_house_32/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b238ce1f5a9439fea83573773b30d08856bb3ee4568e7d519eba009a86cb8b1a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cite_fruges_quinconce_house_32",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "quinconce-house",
+        "path": "models/quinconce-house.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

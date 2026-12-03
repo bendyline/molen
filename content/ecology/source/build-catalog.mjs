@@ -271,9 +271,25 @@ const plants = [
   plant('fruit_tree', 'Cultivated fruit tree form', 'broadleaf', 'round', 4.5, 4.5, '#7d9853', {
     crownBase: 0.3,
   }),
+  plant('citrus', 'Evergreen citrus orchard tree', 'broadleaf', 'round', 3.7, 4, '#557746', {
+    bark: '#70634f',
+    crownBase: 0.24,
+    stemRadius: 0.14,
+    taxa: ['citrus'],
+  }),
   plant('spruce', 'Boreal spruce form', 'conifer', 'columnar', 17, 5, '#426b56'),
   plant('fir', 'Mountain fir form', 'conifer', 'columnar', 20, 6, '#1f393a'),
   plant('pine', 'Temperate pine form', 'conifer', 'round', 18, 7, '#69844e', { crownBase: 0.32 }),
+  // Reuse the same broad crown with needle sprays as stone pine. Stacked fir skirts have a
+  // different silhouette from the open, high crowns of these mature plantation trees.
+  plant('scots_pine_woodland', 'Mature Scots pine', 'broadleaf', 'umbrella', 20, 6.6, '#516f45', {
+    crownBase: 0.59,
+    stemRadius: 0.31,
+    lean: 0.015,
+    bark: '#937251',
+    leafType: 'needleleaved',
+    taxa: ['pinus sylvestris'],
+  }),
   plant('cedar', 'Pacific coastal conifer form', 'conifer', 'columnar', 29, 9, '#1a3436', {
     crownBase: 0.12,
   }),
@@ -522,6 +538,7 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     homeTrees = parkTrees,
     parkDensity = 19,
     crownScale = 1,
+    treeAltitude,
     orchard = ['fruit_tree'],
     wetland = ['reeds'],
     grasslandTrees = 0,
@@ -553,6 +570,16 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
   brush.shrubs = joined(brush.shrubs, garden.forestShrubs);
   brush.herbs = joined(brush.herbs, garden.forestHerbs);
   const rules = [];
+  const treeRules = [
+    'forest',
+    'park',
+    'home_canopy',
+    'residential_trees',
+    'open_trees',
+    'open_woodland',
+    'supported_climbers',
+    'riparian',
+  ];
   const add = (ruleId, classes, names, density, layer = 'canopy', extra = {}) => {
     if (!names.length || density <= 0) return;
     rules.push({
@@ -561,6 +588,7 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
       densityPerHectare: density,
       minSpacing: layer === 'groundcover' ? 0.35 : 1.8,
       slopeMax: layer === 'groundcover' ? 0.7 : 0.85,
+      ...(treeAltitude && treeRules.includes(ruleId) ? { altitude: treeAltitude } : {}),
       populations: populations(names).map((p) =>
         layer === 'canopy'
           ? {
@@ -1194,7 +1222,8 @@ habitat(
   ['podocarp', 'southern_beech'],
   ['scrub'],
   ['fern'],
-  { priority: 40, surface: wet, forestDensity: 170 },
+  // New Zealand DOC's Investigating Alpine Environments guide puts the northern treeline at ~1,500 m.
+  { priority: 40, surface: wet, forestDensity: 170, treeAltitude: { max: 1500 } },
 );
 habitat(
   'nz_tussock',
@@ -1453,6 +1482,67 @@ habitat(
   ['fern', 'grass'],
   { priority: 40, forestDensity: 145, parkTrees: ['maple', 'oak'] },
 );
+
+// Tall Scots pines are part of the Woodland Cemetery's inscribed landscape. Apply them only to
+// mapped forest, with the surrounding temperate palette still used for lawns and gardens.
+const temperate = scatters.find(({ id }) => id === 'molen.ecology.scatter.temperate');
+const stockholmWoodland = 'molen.ecology.scatter.stockholm_woodland';
+const cemeteryRules = new Set([
+  'forest',
+  'scrub',
+  'park',
+  'open',
+  'open_trees',
+  'brush_layer',
+  'open_brush',
+  'understory',
+  'herb_patches',
+  'forest_floor',
+  'forest_debris',
+  'meadow',
+  'wetland',
+  'wetland_floor',
+  'lawn_flowers',
+  'park_shrubs',
+  'park_beds',
+  'verge_brush',
+  'verge_grass',
+]);
+scatters.push({
+  ...temperate,
+  id: stockholmWoodland,
+  title: 'Woodland Cemetery Scots pine forest',
+  doc: 'https://whc.unesco.org/en/list/558/',
+  rules: temperate.rules
+    .filter(({ id }) => cemeteryRules.has(id))
+    .map((rule) => {
+      if (rule.id === 'forest')
+        return {
+          ...rule,
+          populations: populations([['scots_pine_woodland', 8], 'birch', 'spruce']),
+        };
+      // Managed burial areas are open between the trunks, with low shrubs and ground plants.
+      if (rule.id === 'brush_layer')
+        return {
+          ...rule,
+          densityPerHectare: 300,
+          populations: rule.populations.map((entry) => ({
+            ...entry,
+            scale: { min: 0.5, max: 0.82 },
+          })),
+        };
+      return rule;
+    }),
+});
+profiles.push({
+  id: 'molen.ecology.habitat.stockholm_woodland',
+  title: 'Woodland Cemetery, Stockholm',
+  priority: 50,
+  match: { regions: ['site.stockholm.skogskyrkogarden'] },
+  scatter: stockholmWoodland,
+  // Every habitat carries a farmland mix; this one keeps the surrounding temperate defaults.
+  agriculture: agricultureForHabitat('temperate'),
+});
 
 const agriculturalProfiles = agricultureOverrides(
   JSON.parse(await readFile(new URL('ecoregions.json', root), 'utf8')).regions,

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.university_of_virginia_mews",
+  "kind": "static-structure",
+  "title": "The Mews, University of Virginia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.university_of_virginia_mews",
+        "output": "assets/places/dq/dqb/university_of_virginia_mews/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:360e1cf59eeef5aebd0a07d151b82c3fe3d2fc2679920bcf2f099575a76a7565"
+      }
+    ],
+    "generators": [
+      {
+        "id": "university_of_virginia_mews",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "uva-mews",
+        "path": "models/uva-mews.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

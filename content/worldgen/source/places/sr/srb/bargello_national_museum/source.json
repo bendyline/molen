@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bargello_national_museum",
+  "kind": "static-structure",
+  "title": "Bargello National Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bargello_national_museum",
+        "output": "assets/places/sr/srb/bargello_national_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:657488c2561a4032ab47a44007b2587954fc9289199ee77d84316e6b03909935"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bargello_national_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "bargello-model",
+        "path": "models/bargello-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

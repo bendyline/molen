@@ -1,0 +1,289 @@
+{
+  "id": "boboli_ocean_fountain",
+  "planId": "boboli_ocean_fountain",
+  "title": "Fontana dell'Oceano, Boboli Gardens",
+  "assetId": "molen.worldgen.structure.boboli_ocean_fountain",
+  "category": "landmark",
+  "mapFeatureId": 35185615079074,
+  "wikidataId": "Q3747376",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.2456414103508,
+    "latitude": 43.76155795423492
+  },
+  "visualBrief": "The Ocean Fountain on Boboli’s island. Oceanus stands above three reclining river figures, urns and drapery. Warm ivory marble sits in a wide cool granite bowl and the low fountain rim meets the independent stock water.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/spz/boboli_ocean_fountain/models/sculpture.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/175/maps/",
+    "https://www.uffizi.it/en/boboli-garden",
+    "https://www.regione.toscana.it/it/-/giardino-di-bobo-1",
+    "https://www.wikidata.org/wiki/Q3747376",
+    "https://www.openstreetmap.org/way/1242990242"
+  ],
+  "geographicProposal": {
+    "id": "boboli-ocean-fountain",
+    "title": "Fontana dell'Oceano, Boboli Gardens",
+    "asset": "molen.worldgen.structure.boboli_ocean_fountain",
+    "anchor": [
+      11.2456414103508,
+      43.76155795423492
+    ],
+    "heading": 1.9320077669810793,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 54.78311761730664,
+    "bounds": [
+      11.245541432151944,
+      43.76149155956071,
+      11.24573870634064,
+      43.76163209747213
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q3747376",
+      "names": [
+        "Fontana dell'Oceano, Boboli Gardens",
+        "Fontana dell'Oceano",
+        "Ocean Fountain",
+        "Fountain of Oceanus",
+        "Isolotto Ocean Fountain"
+      ],
+      "maxDistance": 15
+    },
+    "source": "https://www.openstreetmap.org/way/1242990242",
+    "note": "The exact fountain point and mapped center basin fix the model on the Isolotto. Its viewing axis follows the Viottolone-side island crossing. The moat, garden and paths remain independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a30d567744dbb5c1678122a8b0b3eb69fd222a35b8c04af33165136ba25aecd0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "granite": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.77,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.44,
+    "module": "content/worldgen/source/places/sp/spz/boboli_ocean_fountain/models/sculpture.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.77,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.77,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.072
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "granite": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.77,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.79,
+    "focus": {
+      "center": [
+        0.4,
+        4.6,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "oceanus-from-the-island-crossing",
+      "position": [
+        5.8,
+        3.7,
+        24
+      ],
+      "lookAt": [
+        0.4,
+        4.55,
+        0
+      ],
+      "fov": 36
+    },
+    {
+      "name": "ivory-oceanus-and-curled-drapery",
+      "position": [
+        -5.6,
+        8.4,
+        10.9
+      ],
+      "lookAt": [
+        0.1,
+        7.68,
+        0.1
+      ],
+      "fov": 33
+    },
+    {
+      "name": "river-figures-and-granite-bowl",
+      "position": [
+        -6.4,
+        5.3,
+        12
+      ],
+      "lookAt": [
+        0.48,
+        4.3,
+        0.4
+      ],
+      "fov": 40
+    },
+    {
+      "name": "inner-rim-and-island-moat",
+      "position": [
+        -15,
+        17.7,
+        27
+      ],
+      "lookAt": [
+        0.4,
+        1.9,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Represents the standing fountain and its outdoor copy. The sculpture, figure poses, granite profile and relative heights are hand-shaped from daylight and aerial photographs. Exact face and urn details and the sculptural rotation are approximate.",
+    "The PMTiles geometry and stock terrain supply the surrounding moat, the island and the central water basin. Display water levels are renderer estimates. The authored model uses the basin ring and contains no replacement pool or moat water.",
+    "The secondary figures in the moat, island balustrade, planted pots, garden terraces and perimeter structures remain separate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.506415367126465,
+      -0.23999999463558197,
+      -5.6855854988098145
+    ],
+    "max": [
+      6.367068290710449,
+      9.876259803771973,
+      6.165470600128174
+    ]
+  },
+  "size": [
+    11.873483657836914,
+    10.116259798407555,
+    11.851056098937988
+  ],
+  "mesh": {
+    "triangles": 60868,
+    "vertices": 178836,
+    "materials": 3,
+    "bytes": 7171028,
+    "sha256": "sha256:aa353517ef4ca76ec9325bc15460dedb038c8a3f709ff4cc075b6754a4e68cb8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

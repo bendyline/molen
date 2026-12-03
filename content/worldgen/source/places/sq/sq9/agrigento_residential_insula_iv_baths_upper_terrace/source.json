@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_residential_insula_iv_baths_upper_terrace",
+  "kind": "static-structure",
+  "title": "Upper Terrace Baths, Agrigento Insula IV",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "foundation-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_residential_insula_iv_baths_upper_terrace",
+        "output": "assets/places/sq/sq9/agrigento_residential_insula_iv_baths_upper_terrace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52a4dfe504d6ece3936689f80cb678a46f4f68a464e230e726a15d72431d94ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_residential_insula_iv_baths_upper_terrace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

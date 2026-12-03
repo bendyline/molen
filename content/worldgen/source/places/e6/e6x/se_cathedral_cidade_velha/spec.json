@@ -1,0 +1,368 @@
+{
+  "id": "se_cathedral_cidade_velha",
+  "planId": "se_cathedral_cidade_velha",
+  "title": "Sé Cathedral Ruins, Cidade Velha",
+  "assetId": "molen.worldgen.structure.se_cathedral_cidade_velha",
+  "category": "historic",
+  "mapFeatureId": "way/160660898",
+  "wikidataId": "Q55453752",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -23.603825569152832,
+    "latitude": 14.913555237950405
+  },
+  "visualBrief": "The roofless Sé Cathedral at Cidade Velha retains dark volcanic masonry, pierced chancel wall fragments, low transepts, and warm pale nave piers. The open ruin follows the cruciform archaeological footprint above the coastal road.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/e6/e6x/se_cathedral_cidade_velha/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1310/",
+    "https://visitcidadevelha.cv/en/tms/places/se-catedral-5",
+    "https://www.wikidata.org/wiki/Q55453752",
+    "https://www.openstreetmap.org/way/160660898"
+  ],
+  "geographicProposal": {
+    "id": "se-cathedral-cidade-velha",
+    "title": "Sé Cathedral Ruins, Cidade Velha",
+    "asset": "molen.worldgen.structure.se_cathedral_cidade_velha",
+    "anchor": [
+      -23.603825569152832,
+      14.913555237950405
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 22.386,
+    "bounds": [
+      -23.604123111483496,
+      14.913373984924359,
+      -23.603517297986112,
+      14.913796103603921
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q55453752",
+      "names": [
+        "Sé Cathedral Ruins, Cidade Velha",
+        "Sé Catedral",
+        "Sé Catedral (Cidade Velha)",
+        "Cidade Velha Cathedral",
+        "Se Cathedral (Cidade Velha)"
+      ],
+      "maxDistance": 28
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -20.485237203538418,
+          -24.813104219501838
+        ],
+        [
+          -1.1540978709235787,
+          -14.426223384449258
+        ],
+        [
+          1.1540978704579175,
+          -18.754090399248526
+        ],
+        [
+          14.714747849851847,
+          -11.540978705976158
+        ],
+        [
+          10.386880835518241,
+          -3.4622936139348894
+        ],
+        [
+          31.160642506554723,
+          7.5016361572779715
+        ],
+        [
+          25.39015315286815,
+          18.177041460759938
+        ],
+        [
+          4.904915949795395,
+          7.213111688848585
+        ],
+        [
+          0,
+          16.157370186410844
+        ],
+        [
+          -13.56064997985959,
+          8.9442584940698
+        ],
+        [
+          -10.675405303481966,
+          3.4622936099767685
+        ],
+        [
+          -30.006544636096805,
+          -6.924587226007134
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact Protomaps polygon for the named Sé Catedral ruins, checked against adjacent independent buildings."
+    },
+    "source": "https://www.openstreetmap.org/way/160660898",
+    "note": "OpenStreetMap ruin identity and cruciform footprint locate the independently authored roofless native fit. Exterior paving, roads, surrounding ruins, and coast remain native.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c7e2437ae37f8963fdc4fd3fa311f314b6db35ea851f8bd139553b54e1c08492"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.98
+      },
+      "basalt": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.99
+      },
+      "cut": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.96
+      },
+      "mortar": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 0.73,
+    "module": "content/worldgen/source/places/e6/e6x/se_cathedral_cidade_velha/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "basalt": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "mortar": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "basalt": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "mortar": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.087
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.98
+          },
+          "basalt": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.99
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "mortar": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.028
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 22.386,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.3067301574621923,
+        2,
+        -0.32008794975574295
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "open-nave-and-chancel-walls",
+      "position": [
+        -29.50722603039355,
+        6.8,
+        -8.460118911177656
+      ],
+      "lookAt": [
+        6.3001859444449675,
+        2.63,
+        3.0636672576208563
+      ],
+      "fov": 57
+    },
+    {
+      "name": "volcanic-masonry-and-windows",
+      "position": [
+        -2.0194824107307063,
+        6.24,
+        1.1405659966653823
+      ],
+      "lookAt": [
+        14.714284755222657,
+        4.19,
+        2.188772291085164
+      ],
+      "fov": 53
+    },
+    {
+      "name": "chancel-steps-and-column-bases",
+      "position": [
+        -6.483380130722631,
+        2.5,
+        -6.317102348430886
+      ],
+      "lookAt": [
+        5.535561508256839,
+        1.2,
+        2.5851806103839783
+      ],
+      "fov": 53
+    },
+    {
+      "name": "south-collapsed-wall",
+      "position": [
+        3.4995798661427706,
+        11.8,
+        33.656395243110765
+      ],
+      "lookAt": [
+        0.8686686217972557,
+        3.36,
+        4.30230343252366
+      ],
+      "fov": 57
+    },
+    {
+      "name": "cruciform-plan-and-slope",
+      "position": [
+        -41.478093422330886,
+        39,
+        21.773154710523514
+      ],
+      "lookAt": [
+        2.2276145330144144,
+        2.69,
+        0.015280454933479515
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "Present exterior ruins only. The presumed missing roof, towers and historical furnishings are outside scope. Surviving wall ends, pier blocks and individual rubble courses are photo-based approximations.",
+    "The wall footprint is contained within the original mapped ruins, and footings follow the sampled local slope. The visitor surroundings, mapped roads, sea, and other historic structures remain native."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -29.750682830810547,
+      -2.044187307357788,
+      -24.261302947998047
+    ],
+    "max": [
+      30.63809585571289,
+      8.715132713317871,
+      17.633373260498047
+    ]
+  },
+  "size": [
+    60.38877868652344,
+    10.75932002067566,
+    41.894676208496094
+  ],
+  "mesh": {
+    "triangles": 21106,
+    "vertices": 59312,
+    "materials": 4,
+    "bytes": 2391452,
+    "sha256": "sha256:f31c70ba440ba72e01f2d767aa183e99d09be9988cd411a1e509a4763ff755c6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

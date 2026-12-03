@@ -1,0 +1,504 @@
+{
+  "id": "padua_nineteenth_century_greenhouses",
+  "planId": "padua_nineteenth_century_greenhouses",
+  "title": "Nineteenth-century Greenhouses, Botanical Garden of Padua",
+  "assetId": "molen.worldgen.structure.padua_nineteenth_century_greenhouses",
+  "category": "historic-glasshouse",
+  "mapFeatureId": "way/131987912",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.88139655,
+    "latitude": 45.39959745
+  },
+  "visualBrief": "The restored nineteenth-century rooms with French-style angled glazing, evergreen iron frames, pale plaster and stone bases, the low connecting rooms and the adjoining clay-tiled return within the historic greenhouse footprint.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u20/padua_nineteenth_century_greenhouses/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/824/",
+    "https://ortobotanico1545.it/scopri/i-luoghi/serre-ottocentesche/",
+    "https://guide.machineria.it/ortobotanicopd/t04/en/8.-home-of-the-praefectus-and-the-19th-century-greenhouses",
+    "https://build.protomaps.com/20261130.pmtiles",
+    "https://www.openstreetmap.org/way/131987912",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ],
+  "geographicProposal": {
+    "id": "padua-nineteenth-century-greenhouses",
+    "title": "Nineteenth-century Greenhouses, Botanical Garden of Padua",
+    "asset": "molen.worldgen.structure.padua_nineteenth_century_greenhouses",
+    "anchor": [
+      11.88139655,
+      45.39959745
+    ],
+    "heading": -0.03262730019,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 13.52741,
+    "bounds": [
+      11.88105461273189,
+      45.39957033393169,
+      11.88182678726931,
+      45.400019762568554
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Nineteenth-century Greenhouses, Botanical Garden of Padua",
+        "Serre ottocentesche",
+        "19th-century greenhouses"
+      ],
+      "maxDistance": 18
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -24.687464,
+          0.023658
+        ],
+        [
+          -24.765168,
+          -8.783866
+        ],
+        [
+          16.338921,
+          -9.076641
+        ],
+        [
+          15.149491,
+          -26.238379
+        ],
+        [
+          11.698626,
+          -35.565059
+        ],
+        [
+          16.051098,
+          -37.175455
+        ],
+        [
+          14.035292,
+          -41.095143
+        ],
+        [
+          15.987074,
+          -45.56385
+        ],
+        [
+          17.28535,
+          -44.347653
+        ],
+        [
+          25.849723,
+          -26.168098
+        ],
+        [
+          26.410533,
+          -8.985841
+        ],
+        [
+          27.870476,
+          -9.243255
+        ],
+        [
+          27.804558,
+          -4.836074
+        ],
+        [
+          31.583122,
+          -4.749639
+        ],
+        [
+          31.530882,
+          0.076625
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the independently mapped greenhouse only. Keep the west museum and library owner, Goethe palm shelter, garden walls and paths."
+    },
+    "source": "https://www.openstreetmap.org/way/131987912",
+    "note": "The southern glass face follows the independently mapped named greenhouse outline. The tile roof turns north along the existing boundary.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:37e47af150914005d24d51550983ea349bdddd0f475af041e7eb8b0d6022d978"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.89
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.91
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.96
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.14
+      },
+      "pavement": {
+        "slot": "foundation",
+        "graph": "tile_flat",
+        "roughness": 0.93
+      },
+      "dirt": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.97
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "historic-greenhouse-glass",
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.31
+        ],
+        "doubleSided": true,
+        "roughness": 0.3,
+        "metallic": 0.07
+      },
+      "leaves": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "name": "greenhouse-plant-leaves",
+        "doubleSided": true,
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 0.65,
+    "module": "content/worldgen/source/places/u2/u20/padua_nineteenth_century_greenhouses/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.14
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "dirt": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "historic-greenhouse-glass",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.31
+            ],
+            "doubleSided": true,
+            "roughness": 0.3,
+            "metallic": 0.07
+          },
+          "leaves": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "greenhouse-plant-leaves",
+            "doubleSided": true,
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.14
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "dirt": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "historic-greenhouse-glass",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.31
+            ],
+            "doubleSided": true,
+            "roughness": 0.3,
+            "metallic": 0.07
+          },
+          "leaves": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "greenhouse-plant-leaves",
+            "doubleSided": true,
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.14
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "tile_flat",
+            "roughness": 0.93
+          },
+          "dirt": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "historic-greenhouse-glass",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.31
+            ],
+            "doubleSided": true,
+            "roughness": 0.3,
+            "metallic": 0.07
+          },
+          "leaves": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "greenhouse-plant-leaves",
+            "doubleSided": true,
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        5,
+        2.6,
+        -12
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "greenhouse-south-glazing-and-pilasters",
+      "position": [
+        4,
+        3.7,
+        19
+      ],
+      "lookAt": [
+        3,
+        2.4,
+        -3
+      ],
+      "fov": 63
+    },
+    {
+      "name": "low-glass-roofs-and-tiled-return",
+      "position": [
+        44,
+        47,
+        26
+      ],
+      "lookAt": [
+        5,
+        3,
+        -15
+      ],
+      "fov": 53
+    },
+    {
+      "name": "west-end-and-separate-museum",
+      "position": [
+        -38,
+        8,
+        21
+      ],
+      "lookAt": [
+        -12,
+        2.6,
+        -3
+      ],
+      "fov": 66
+    },
+    {
+      "name": "north-return-and-connected-sheds",
+      "position": [
+        49,
+        27,
+        -55
+      ],
+      "lookAt": [
+        16,
+        2.8,
+        -22
+      ],
+      "fov": 52
+    }
+  ],
+  "limitations": [
+    "Glazing subdivisions, eave heights and service openings are reconstructed from daylight photos and the standard map. Tree shadows and partial canopy in the aerial image limit exact interpretation of the west glass bays.",
+    "The interior provides representative planting benches, pots and walk surfaces. Individual accession plants, heating equipment, room access and use are simplified.",
+    "The adjoining Prefect’s House and Botanical Museum, the Goethe palm shelter and the newer Biodiversity Garden greenhouse are independent structures."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -24.80208969116211,
+      -0.8725568652153015,
+      -45.554779052734375
+    ],
+    "max": [
+      31.51259994506836,
+      6.26604700088501,
+      0.23999999463558197
+    ]
+  },
+  "size": [
+    56.31468963623047,
+    7.138603866100311,
+    45.79477904736996
+  ],
+  "mesh": {
+    "triangles": 4243,
+    "vertices": 8807,
+    "materials": 8,
+    "bytes": 372548,
+    "sha256": "sha256:4751f4d77dd0758227896114a328aee9dfc87fd1d263577801df26a81272fe1d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

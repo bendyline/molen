@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.santiago_de_jalpan_mission_church",
+  "kind": "static-structure",
+  "title": "Santiago de Jalpan Mission Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.santiago_de_jalpan_mission_church",
+        "output": "assets/places/9g/9gc/santiago_de_jalpan_mission_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f60e3dd636fb75705bdd6ec86dca5c29179fa220b663ec59a6ec4d8b3fba5934"
+      }
+    ],
+    "generators": [
+      {
+        "id": "santiago_de_jalpan_mission_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mission",
+        "path": "models/mission.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

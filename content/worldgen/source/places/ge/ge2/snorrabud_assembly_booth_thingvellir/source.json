@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
+  "kind": "static-structure",
+  "title": "Snorrabúð Assembly Booth, Þingvellir",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.snorrabud_assembly_booth_thingvellir",
+        "output": "assets/places/ge/ge2/snorrabud_assembly_booth_thingvellir/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:88e74e60ea98dbe83f6ac18e4aabd0c65b868609f25a418d265de1a5c4e78640"
+      }
+    ],
+    "generators": [
+      {
+        "id": "snorrabud_assembly_booth_thingvellir",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "booth",
+        "path": "models/booth.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "booth-site.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

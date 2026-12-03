@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.haghpat_monastery",
+  "kind": "static-structure",
+  "title": "Haghpat Monastery",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.haghpat_monastery",
+        "output": "assets/places/sz/szr/haghpat_monastery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:17a232a2ee6cc2ceb3dda7aff1fc7e04e81017cc788e5d12d3c894d302521a94"
+      }
+    ],
+    "generators": [
+      {
+        "id": "haghpat_monastery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "haghpat-model",
+        "path": "models/haghpat-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

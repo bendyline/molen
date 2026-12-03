@@ -1,13 +1,392 @@
 {
+  "id": "b01_empire_state_building_new_york",
   "planId": "B01",
-  "id": "molen.worldgen.structure.b01_empire_state_building_new_york",
   "title": "Empire State Building, New York",
-  "visualBrief": "Setbacks and spire",
-  "size": [
-    60,
-    381,
-    58
+  "assetId": "molen.worldgen.structure.b01_empire_state_building_new_york",
+  "category": "tower",
+  "mapFeatureId": "way/34633854",
+  "wikidataId": "Q9188",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.98568,
+    "latitude": 40.74844
+  },
+  "visualBrief": "The stepped limestone and aluminum Midtown silhouette carries the projecting 86th-floor deck, an enclosed observation lantern, and a broadcast antenna.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/b01_empire_state_building_new_york/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.esbnyc.com/about/facts-figures",
+    "https://www.openstreetmap.org/way/34633854"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "b01-empire-state-building-new-york",
+    "title": "Empire State Building, New York",
+    "asset": "molen.worldgen.structure.b01_empire_state_building_new_york",
+    "anchor": [
+      -73.98568,
+      40.74844
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 14.607135,
+    "bounds": [
+      -73.98652491529977,
+      40.74790753969229,
+      -73.98479288469156,
+      40.748976464293406
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q9188",
+      "names": [
+        "Empire State Building, New York"
+      ],
+      "maxDistance": 125
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -69.254856,
+          -5.677296
+        ],
+        [
+          43.836671,
+          57.273656
+        ],
+        [
+          72.81374,
+          5.220882
+        ],
+        [
+          -40.260921,
+          -57.719381
+        ],
+        [
+          -54.41212,
+          -32.293855
+        ],
+        [
+          -56.958999,
+          -27.718605
+        ],
+        [
+          -67.795883,
+          -8.293307
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -69.254856,
+            -5.677296
+          ],
+          [
+            -67.795883,
+            -8.293307
+          ],
+          [
+            -56.958999,
+            -27.718605
+          ],
+          [
+            -54.41212,
+            -32.293855
+          ],
+          [
+            -40.260921,
+            -57.719381
+          ],
+          [
+            72.81374,
+            5.220882
+          ],
+          [
+            43.836671,
+            57.273656
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/34633854",
+    "note": "The source uses the named OpenStreetMap outline and Protomaps building features in the east/south frame. The foundation datum is sampled from Terrarium.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a1cfb7b9eaf2886c5e0660d346d75d9ad2922579976bc72e3663e5ac29bc4b07"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.84
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.89
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.27,
+        "metallic": 0.12
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 7,
+    "module": "content/worldgen/source/places/dr/dr5/b01_empire_state_building_new_york/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.52
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.15
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1.779442,
+        159.552,
+        -0.228207
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -362.6082076824657,
+        239.328,
+        368.70203124957555
+      ],
+      "lookAt": [
+        1.779442,
+        208.30399999999997,
+        -0.228207
+      ],
+      "fov": 45
+    },
+    {
+      "name": "upper-elevation",
+      "position": [
+        158.78010253032892,
+        327.96799999999996,
+        143.12745284739498
+      ],
+      "lookAt": [
+        1.779442,
+        319.104,
+        -0.228207
+      ],
+      "fov": 52
+    },
+    {
+      "name": "entry",
+      "position": [
+        -75.69602846750233,
+        28,
+        51.82483119918269
+      ],
+      "lookAt": [
+        1.779442,
+        28,
+        -0.228207
+      ],
+      "fov": 64
+    }
+  ],
+  "limitations": [
+    "Exterior follows the visible silhouette and mapped components. The cladding and sculptural trim are reconstructed at landmark scale."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -69.25485229492188,
+      -2.5,
+      -57.71937942504883
+    ],
+    "max": [
+      72.8137435913086,
+      443.20001220703125,
+      57.27365493774414
+    ]
+  },
+  "size": [
+    142.06859588623047,
+    445.70001220703125,
+    114.99303436279297
+  ],
+  "mesh": {
+    "triangles": 11521,
+    "vertices": 22997,
+    "materials": 3,
+    "bytes": 968504,
+    "sha256": "sha256:aa7a38b59b8b7929f0f67f6ab191ca0971b0257a43bc62356620199bd8c8c27e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
 }

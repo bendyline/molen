@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tongariro_emerald_lakes",
+  "kind": "static-structure",
+  "title": "Emerald Lakes / Ngā Rotopounamu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tongariro_emerald_lakes",
+        "output": "assets/places/rc/rch/tongariro_emerald_lakes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d667188b15aabd56d12d37e1a96adfb12534a3e50a3a426257e47c104d003d19"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tongariro_emerald_lakes",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "lakes",
+        "path": "models/lakes.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-fit.json",
+      "lake-shape.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paphos_tombs_of_the_kings_tomb_3",
+  "kind": "static-structure",
+  "title": "Tomb 3, Tombs of the Kings, Paphos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paphos_tombs_of_the_kings_tomb_3",
+        "output": "assets/places/sw/swp/paphos_tombs_of_the_kings_tomb_3/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d755b6dfc5bdb3b9320ff672f316037baecd43082e670cc5e96cc87c0d130b44"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paphos_tombs_of_the_kings_tomb_3",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "tomb",
+        "path": "models/tomb.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "id": "kerkouane_north_defensive_tower",
+  "planId": "kerkouane_north_defensive_tower",
+  "title": "Kerkouane North Tower ruins",
+  "assetId": "molen.worldgen.structure.kerkouane_north_defensive_tower",
+  "category": "landmark",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.099833846092224,
+    "latitude": 36.94720162391572
+  },
+  "visualBrief": "Present North Tower masonry at Kerkouane with irregular pale ashlar courses, darker rubble, a narrow diagonal opening and unroofed compartments.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sn/snx/kerkouane_north_defensive_tower/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/332/maps/",
+    "https://www.patrimoinedetunisie.com.tn/en/sites/kerkouane/",
+    "https://zaherkammoun.com/2015/09/15/le-site-archeologique-de-kerkouane/",
+    "https://zaherkammoun.com/2017/02/21/kerkouane/",
+    "https://www.openstreetmap.org/way/30021363",
+    "https://build.protomaps.com/20261130.pmtiles",
+    "https://www.nabeul.gov.tn/fr/kerkouane/"
+  ],
+  "geographicProposal": {
+    "id": "kerkouane-north-defensive-tower",
+    "title": "Kerkouane North Tower ruins",
+    "asset": "molen.worldgen.structure.kerkouane_north_defensive_tower",
+    "anchor": [
+      11.099833846092224,
+      36.94720162391572
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "elevation": 0,
+    "bounds": [
+      11.09975235688008,
+      36.94713692767359,
+      11.099919358666456,
+      36.94728025338561
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Kerkouane North Tower ruins",
+        "Tour nord de Kerkouane",
+        "North Tower"
+      ],
+      "maxDistance": 14
+    },
+    "source": "https://www.openstreetmap.org/way/30021363",
+    "note": "Shared limestone model of the surviving North Tower walls, open chambers and diagonal passage. The mapped sea edge anchors a local terrain estimate of 2.5 m above the shore with a 5 m bluff transition. The height is approximate and based on the official 2–3 m site description. Keep archived paths, water and neighboring buildings. The remainder of the town and the separate necropolis retain their own review scope.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:cb890932bc4122093c467530b7d4897912ed3665ef929f096e2932370dc88ff0",
+    "terrainReference": {
+      "anchor": [
+        11.099833846092224,
+        36.94720162391572
+      ],
+      "modelHeight": 0,
+      "basis": "The model floor follows the bounded northern terrace estimate of 2.5 m above sea level. The individual historic thresholds remain unsurveyed."
+    }
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "ashlar": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 0.64,
+    "module": "content/worldgen/source/places/sn/snx/kerkouane_north_defensive_tower/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.29
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.2,
+        0.7,
+        -0.7
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northern-ashlar-and-open-chambers",
+      "position": [
+        13,
+        13,
+        -15
+      ],
+      "lookAt": [
+        0,
+        0.62,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "west-ashlar-and-broken-returns",
+      "position": [
+        -10,
+        4.7,
+        3
+      ],
+      "lookAt": [
+        -0.67,
+        0.98,
+        -1.3
+      ],
+      "fov": 50
+    },
+    {
+      "name": "diagonal-opening-and-seaward-return",
+      "position": [
+        4,
+        9,
+        12
+      ],
+      "lookAt": [
+        0.32,
+        0.5,
+        -0.68
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The official Nabeul description gives a coastal terrace 2–3 m above the sea. The installed bounded northern terrace adopts 2.5 m, tied to the mapped water edge. The individual thresholds and 5 m bluff width remain approximate; stock Terrarium is still zero here.",
+    "The feature outline and present divisions are registered to aerial imagery and corroborated by the site plan and the captioned North Tower photographs. Wall heights, exact individual stones and surface weathering are exterior estimates.",
+    "Other town structures, ancient streets, the separately inscribed necropolis, and the remaining coastline are outside this feature scope. The bounded northern grade does not reconstruct the whole town."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.13254451751709,
+      -0.1849261075258255,
+      -6.843393325805664
+    ],
+    "max": [
+      5.4547247886657715,
+      1.7119649648666382,
+      5.306797981262207
+    ]
+  },
+  "size": [
+    10.587269306182861,
+    1.8968910723924637,
+    12.150191307067871
+  ],
+  "mesh": {
+    "triangles": 19776,
+    "vertices": 37000,
+    "materials": 2,
+    "bytes": 1571364,
+    "sha256": "sha256:a05876bb0f36f1f731f32848d7fa0cf0abf26ec3cf0420f43ea09fa8b9f5d60e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

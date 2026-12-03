@@ -1,0 +1,368 @@
+{
+  "id": "thingvallakirkja",
+  "planId": "thingvallakirkja",
+  "title": "Þingvallakirkja",
+  "assetId": "molen.worldgen.structure.thingvallakirkja",
+  "category": "church",
+  "mapFeatureId": "way/169907367",
+  "wikidataId": "Q15958427",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -21.121090799999998,
+    "latitude": 64.25740765
+  },
+  "visualBrief": "A small white Icelandic timber church with a steep charcoal standing-seam roof, painted green window shutters and corner trim, and an offset belltower with a tapered spire.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ge/ge2/thingvallakirkja/models/church.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1152/",
+    "https://www.thingvellir.is/en/service/thingvallakirkja",
+    "https://www.openstreetmap.org/way/169907367",
+    "https://www.openstreetmap.org/way/169907367"
+  ],
+  "geographicProposal": {
+    "id": "thingvallakirkja",
+    "title": "Þingvallakirkja",
+    "asset": "molen.worldgen.structure.thingvallakirkja",
+    "anchor": [
+      -21.121090799999998,
+      64.25740765
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 169.3976,
+    "bounds": [
+      -21.121230565678488,
+      64.2573636345032,
+      -21.120951034321507,
+      64.25745166552134
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q15958427",
+      "names": [
+        "Þingvallakirkja",
+        "Þingvallakirkja",
+        "Thingvallakirkja",
+        "Church of Þingvellir"
+      ],
+      "maxDistance": 6
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.680208498022702,
+          2.8998713702245906
+        ],
+        [
+          -4.718887907188773,
+          0.09462156704404201
+        ],
+        [
+          -4.757567316201067,
+          -2.7662905888349387
+        ],
+        [
+          4.680208498022702,
+          -2.899874101927559
+        ],
+        [
+          4.757567316201067,
+          2.7662881031759214
+        ]
+      ],
+      "minimumCoverage": 0.93,
+      "basis": "Exact source church outline and PMTiles building 35184541996199. Preserve the separate farmhouse, cemetery, roads and river."
+    },
+    "source": "https://www.openstreetmap.org/way/169907367",
+    "note": "Aligned to the recorded church walls and west entrance. Only the matched native building footprint is superseded by the church. PMTiles roads, river, cemetery and farmhouse stay independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2c9da65b4517b027b3fac29fb366e4d85b37ef68363075e57d13c0ea09c07dfe"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "siding": {
+        "slot": "wall",
+        "graph": "wood_board_batten",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "painted": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.68,
+        "metallic": 0.12
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.12
+      }
+    },
+    "errorMeters": 0.34,
+    "module": "content/worldgen/source/places/ge/ge2/thingvallakirkja/models/church.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "siding": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.124
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "siding": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.071
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "siding": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.031
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.121,
+    "focus": {
+      "center": [
+        -1,
+        4,
+        0
+      ]
+    },
+    "cameraYaw": 0.3,
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-arch-and-black-roof-from-the-southwest",
+      "position": [
+        -14,
+        5.1,
+        15
+      ],
+      "lookAt": [
+        -1,
+        4.8,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "east-gable-and-south-arched-windows",
+      "position": [
+        12,
+        4.1,
+        13
+      ],
+      "lookAt": [
+        -1,
+        4.25,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "green-belfry-and-weather-vane",
+      "position": [
+        -10.8,
+        8.55,
+        -8.6
+      ],
+      "lookAt": [
+        -3.7,
+        7.4,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "church-in-the-old-assembly-landscape",
+      "position": [
+        -19.5,
+        12.4,
+        27.5
+      ],
+      "lookAt": [
+        1.15,
+        3.2,
+        2.4
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The former assembly site and the adjacent Þingvallabær, cemetery, river and paths retain independent geometry. Only the present timber church and its small entrance steps are authored.",
+    "Roof and bell tower heights, step dimensions and the secondary window frames are visual estimates. The north and east sides are simplified. Interior space and cemetery structures are outside this model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -5.4849467277526855,
+      -0.30000001192092896,
+      -3.1225197315216064
+    ],
+    "max": [
+      4.95208215713501,
+      10.90999984741211,
+      3.1225197315216064
+    ]
+  },
+  "size": [
+    10.437028884887695,
+    11.209999859333038,
+    6.245039463043213
+  ],
+  "mesh": {
+    "triangles": 3449,
+    "vertices": 6821,
+    "materials": 5,
+    "bytes": 290332,
+    "sha256": "sha256:29b716edb35cf43a0ee76b619a2c7868791a1807eab526f8fb01e053badad0a9"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_board_batten",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

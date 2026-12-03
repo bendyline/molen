@@ -1,0 +1,377 @@
+{
+  "id": "musee_oceanographique_de_monaco",
+  "planId": "musee_oceanographique_de_monaco",
+  "title": "Musée océanographique de Monaco",
+  "assetId": "molen.worldgen.structure.musee_oceanographique_de_monaco",
+  "category": "museum",
+  "mapFeatureId": "way/23715051",
+  "wikidataId": "Q851527",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.4252778,
+    "latitude": 43.7308333
+  },
+  "visualBrief": "The Oceanographic Museum’s carved street entrance, stone cornices and tall arcaded sea façade set over Monaco’s coastal cliff.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/spv/musee_oceanographique_de_monaco/models/monaco-oceanographic-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Oc%C3%A9anographique_de_Monaco_(fa%C3%A7ade).jpg",
+    "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_oc%C3%A9anographique_de_Monaco_01.jpg",
+    "https://www.openstreetmap.org/way/23715051"
+  ],
+  "geographicProposal": {
+    "id": "musee-oceanographique-de-monaco",
+    "title": "Musée océanographique de Monaco",
+    "asset": "molen.worldgen.structure.musee_oceanographique_de_monaco",
+    "anchor": [
+      7.4252778,
+      43.7308333
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 47.130932,
+    "bounds": [
+      7.424943536412577,
+      43.730294640453785,
+      7.426123863575474,
+      43.73103056493101
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q851527",
+      "names": [
+        "Musée océanographique de Monaco",
+        "Musée Océanographique de Monaco",
+        "Oceanographic Museum of Monaco"
+      ],
+      "maxDistance": 115
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          4.174781,
+          21.996695
+        ],
+        [
+          -3.651928,
+          12.033626
+        ],
+        [
+          7.979542,
+          2.894306
+        ],
+        [
+          18.645745,
+          -5.410129
+        ],
+        [
+          25.177387,
+          2.97223
+        ],
+        [
+          50.765012,
+          -16.942848
+        ],
+        [
+          52.574888,
+          -18.356609
+        ],
+        [
+          54.609993,
+          -19.959615
+        ],
+        [
+          66.056453,
+          -5.398997
+        ],
+        [
+          -14.575535,
+          57.963807
+        ],
+        [
+          -24.887807,
+          44.83934
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/23715051",
+    "note": "The named museum footprint matches the street projection and long seaward wall. The deep masonry base meets the sample coastal terrain where the footprint crosses the cliff.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:46e1d29a815c77779671bd929fb4b2b0dd0129d7ee100cf469a143c958816002"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.91
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.67
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 1.07,
+    "module": "content/worldgen/source/places/sp/spv/musee_oceanographique_de_monaco/models/monaco-oceanographic-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.67
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.37
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.67
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.116
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.67
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.049
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        23,
+        -7,
+        24
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "museum-and-mediterranean-cliff",
+      "position": [
+        159,
+        43,
+        201
+      ],
+      "lookAt": [
+        23,
+        -7,
+        24
+      ],
+      "fov": 51
+    },
+    {
+      "name": "landward-entry-and-corinthian-stonework",
+      "position": [
+        -29,
+        9,
+        -18
+      ],
+      "lookAt": [
+        8,
+        7,
+        3
+      ],
+      "fov": 57
+    },
+    {
+      "name": "seaward-arcades-and-cliff-pedestal",
+      "position": [
+        102,
+        -8,
+        128
+      ],
+      "lookAt": [
+        24,
+        -3,
+        25
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "Exterior. Façade reliefs and floor heights are photo estimates. The cliff comes from the terrain layer."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -25.20233154296875,
+      -22.465023040771484,
+      -20.206823348999023
+    ],
+    "max": [
+      66.51185607910156,
+      20.440000534057617,
+      58.379249572753906
+    ]
+  },
+  "size": [
+    91.71418762207031,
+    42.9050235748291,
+    78.58607292175293
+  ],
+  "mesh": {
+    "triangles": 5993,
+    "vertices": 11373,
+    "materials": 6,
+    "bytes": 485100,
+    "sha256": "sha256:3d4b3fe77450f617bbea4ebc94b462bd0053aa770a0007cd2b862d89ebb24a70"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

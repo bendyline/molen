@@ -1,0 +1,98 @@
+{
+  "status": "reviewed-medium-fi-exterior",
+  "model": "auschwitz_i_memorial_block_24",
+  "scope": "The model represents the preserved present-day brick exterior of Auschwitz I Block 24, with its half-hip roof, two storeys, entrance projection and framed windows.",
+  "sourceHash": "sha256:c8336543ce49aeb02a9a26fb8237da05a25c4b9e90f1fa56308b9771725e662d",
+  "runtimeHash": "sha256:b3d5c8e7f89350c4c50d9b7a7ee2ab8801b460330c399c1cbea8ab310b52f231",
+  "levels": [
+    {
+      "name": "skyline",
+      "file": "model.skyline.glb",
+      "hash": "sha256:9ebda4c7ebcf6b5310b894195dc5750e6ea614fb649de97c43231a0ab467cae8",
+      "bytes": 25500,
+      "gzipBytes": 5769,
+      "triangles": 248,
+      "cpuBytes": 19416,
+      "gpuBytes": 19416,
+      "errorMeters": 0.5,
+      "drawCalls": 5
+    },
+    {
+      "name": "district",
+      "file": "model.district.glb",
+      "hash": "sha256:bcbb9b43a2bf1db4c1e4ffeec55b28a403dba67036392fb9e51a9e8ca383d9ac",
+      "bytes": 294536,
+      "gzipBytes": 51243,
+      "triangles": 3710,
+      "cpuBytes": 288372,
+      "gpuBytes": 288372,
+      "errorMeters": 0.2,
+      "drawCalls": 5
+    },
+    {
+      "name": "street",
+      "file": "model.street.glb",
+      "hash": "sha256:02f644c1c441d091811fa1cedf3b650a27053308c9de590b98b91a27693e7bbb",
+      "bytes": 517196,
+      "gzipBytes": 88110,
+      "triangles": 6542,
+      "cpuBytes": 509844,
+      "gpuBytes": 509844,
+      "errorMeters": 0.08,
+      "drawCalls": 6
+    },
+    {
+      "name": "closeup",
+      "file": "model.closeup.glb",
+      "hash": "sha256:aedd22846bac013d1081600fdc74be672edec32a8de7f73834bddb53cc57bd6b",
+      "bytes": 586944,
+      "gzipBytes": 99009,
+      "triangles": 7436,
+      "cpuBytes": 579576,
+      "gpuBytes": 579576,
+      "errorMeters": 0.03,
+      "drawCalls": 6
+    }
+  ],
+  "geographicReview": {
+    "status": "passed",
+    "placement": "content/earth/source/placements/u2/u2v/auschwitz-i-memorial-block-24.json",
+    "placementHash": "sha256:95414d2f5c73c95d27e2b2677d6b9a98d7802740df67b9b6f49f028b58a995e1",
+    "compiledPlacementHash": "sha256:10e52af130f7ce7d7a826f8d0f1b2feb5dbec6f9d00a83eaca88054e09c74358",
+    "notes": "The exact full west-tile polygon and named POI identify Block 24 and its southwest entrance projection. Native +Z follows the ridge southeast away from the gate. The production renderer removes exactly the full and clipped east-tile records of the same way, retaining all eighteen independent building records, the reviewed gate and guardhouse, and every mapped path. Six terrain-contact probes, twenty gate-passage rays per LOD and 2303 nearby path probes pass against stock Terrarium. All model geometry is disposed on unload while the ground remains."
+  },
+  "colorReview": {
+    "status": "passed",
+    "reference": "reference-observations.json",
+    "notes": "Compared the three portable and thirteen native views with the ordinary Museum color photographs and the attributed entrance close-up. The brick reads as muted warm red-brown, the tiled roof as lighter faded terracotta, the frames and door as dark brown, and the glazing bars, lintels and drains as gray-beige. The shared brick and tile graphs preserve those separate surfaces. Noon, afternoon and shadow-free views keep the same color relationships; skyline and district retain the warm brick/roof silhouette. Individual repaired bricks and stains are simplified by the shared medium-fi palette.",
+    "inspectedFrames": [
+      "shots/review/stock.png",
+      "shots/review/context.png",
+      "shots/review/map.png",
+      "shots/review/front.png",
+      "shots/review/oblique.png",
+      "shots/review/reverse.png",
+      "shots/review/passage.png",
+      "shots/review/skyline.png",
+      "shots/review/district.png",
+      "shots/review/street.png",
+      "shots/review/closeup.png",
+      "shots/review/afternoon.png",
+      "shots/review/economy.png",
+      "shots/review/portable-front.png",
+      "shots/review/portable-oblique.png",
+      "shots/review/portable-reverse.png"
+    ]
+  },
+  "preview": {
+    "path": "preview.png",
+    "hash": "sha256:bfaaffd193adab84c3f57c0a63d62b243a4c500448daa21b7cadf54eb793445b",
+    "origin": "sha256:c404f3d6519503e0982186f27d5d6b574533b1995096d3f605647c51e1b4c32f"
+  },
+  "limitations": [
+    "The exact OSM way records total height 12 m, roof height 5 m and two storeys. These tagged values set the 7 m eaves and 12 m ridge; photographs supply opening sizes, roof half-hips and smaller details.",
+    "The references cover the public entrance, corner and gate-side views. The full long-facade window cadence, remote roof fittings and less-visible cross-gable details are medium-fi exterior approximations.",
+    "Weathered brick and roof tile variation use canonical shared surfaces. Individual replacement bricks, roof tiles and conservation staining are not copied as unique artwork.",
+    "The model represents the preserved present-day exterior. Interiors, fences, adjacent blocks, entrance gate and guardhouse remain outside its asset scope."
+  ]
+}

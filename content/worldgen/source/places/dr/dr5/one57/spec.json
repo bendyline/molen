@@ -1,0 +1,427 @@
+{
+  "id": "one57",
+  "planId": "one57",
+  "title": "One57",
+  "assetId": "molen.worldgen.structure.one57",
+  "category": "skyscraper",
+  "mapFeatureId": "way/260283692",
+  "wikidataId": "Q2023928",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.979006,
+    "latitude": 40.765529
+  },
+  "visualBrief": "One57’s 306 m silhouette with fourteen mapped shaft and podium volumes, sloped blue glass at the crown, rounded setback shoulders and vertical dark glazing strips.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr5/one57/models/one57-setback-glass-tower-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://divisare.com/projects/312538-atelier-christian-de-portzamparc-fernando-alda-one57-new-york",
+    "https://www.metalocus.es/en/news/one-57-tower-atelier-christian-de-portzamparc",
+    "https://www.openstreetmap.org/way/260283692"
+  ],
+  "geographicProposal": {
+    "id": "one57",
+    "title": "One57",
+    "asset": "molen.worldgen.structure.one57",
+    "anchor": [
+      -73.979006,
+      40.765529
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 23.341038,
+    "bounds": [
+      -73.97945002140258,
+      40.76515423746892,
+      -73.97863337860431,
+      40.76592476440051
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2023928",
+      "names": [
+        "One57",
+        "One 57",
+        "157 West 57th Street",
+        "Carnegie 57"
+      ],
+      "maxDistance": 115
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          29.416474,
+          13.224744
+        ],
+        [
+          14.704022,
+          39.718688
+        ],
+        [
+          13.607965,
+          39.217753
+        ],
+        [
+          -8.979233,
+          26.683234
+        ],
+        [
+          -20.032543,
+          20.549549
+        ],
+        [
+          -31.13644,
+          14.393596
+        ],
+        [
+          -35.436355,
+          12.200606
+        ],
+        [
+          -20.580572,
+          -14.838903
+        ],
+        [
+          -5.733219,
+          -42.056623
+        ],
+        [
+          14.307755,
+          -30.601791
+        ],
+        [
+          16.592612,
+          -29.299348
+        ],
+        [
+          17.697099,
+          -28.943124
+        ],
+        [
+          12.073486,
+          -18.401135
+        ],
+        [
+          2.959353,
+          -1.235646
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            29.416474,
+            13.224744
+          ],
+          [
+            14.704022,
+            39.718688
+          ],
+          [
+            13.607965,
+            39.217753
+          ],
+          [
+            -8.979233,
+            26.683234
+          ],
+          [
+            -20.032543,
+            20.549549
+          ],
+          [
+            -31.13644,
+            14.393596
+          ],
+          [
+            -35.436355,
+            12.200606
+          ],
+          [
+            -20.580572,
+            -14.838903
+          ],
+          [
+            -5.733219,
+            -42.056623
+          ],
+          [
+            14.307755,
+            -30.601791
+          ],
+          [
+            16.592612,
+            -29.299348
+          ],
+          [
+            17.697099,
+            -28.943124
+          ],
+          [
+            12.073486,
+            -18.401135
+          ],
+          [
+            2.959353,
+            -1.235646
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/260283692",
+    "note": "The street perimeter and 14 adjoining building parts follow the native survey. Mapped part and roof heights drive the cascaded roof profiles.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c7f1e81216bec5fa87fe5ced934de5e78c02dd07ea9d7f08d9d1c1959078bfb0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "clear": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.55
+      },
+      "frit": {
+        "slot": "window",
+        "graph": "glass_frit_triangular",
+        "roughness": 0.63
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.73
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_panel",
+        "roughness": 0.93
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_travertine",
+        "roughness": 0.91
+      }
+    },
+    "errorMeters": 2.18,
+    "module": "content/worldgen/source/places/dr/dr5/one57/models/one57-setback-glass-tower-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "clear": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.55
+          },
+          "frit": {
+            "slot": "window",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.63
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.73
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.68
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "clear": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.55
+          },
+          "frit": {
+            "slot": "window",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.63
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.73
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "clear": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.55
+          },
+          "frit": {
+            "slot": "window",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.63
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.73
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.061
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 23.521038,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        143.18,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "stepped-tower-from-57th-street",
+      "position": [
+        -492.447452,
+        155.18,
+        -29.824612
+      ],
+      "lookAt": [
+        0,
+        148.18,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "asymmetric-glass-crown",
+      "position": [
+        -192.307706,
+        313.18,
+        37.332912
+      ],
+      "lookAt": [
+        1.456444,
+        258.18,
+        -2.622741
+      ],
+      "fov": 59
+    },
+    {
+      "name": "podium-and-curved-setback",
+      "position": [
+        -52.657763,
+        15.18,
+        -76.139083
+      ],
+      "lookAt": [
+        0,
+        56.18,
+        0
+      ],
+      "fov": 69
+    }
+  ],
+  "limitations": [
+    "Glass reflectivity and individual panes are approximated using shared material graphs. The shape of the curved shoulders is photo-fitted within surveyed part outlines."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -35.43635559082031,
+      -1.6810734272003174,
+      -42.05662155151367
+    ],
+    "max": [
+      29.416473388671875,
+      306.17999267578125,
+      39.71868896484375
+    ]
+  },
+  "size": [
+    64.85282897949219,
+    307.86106610298157,
+    81.77531051635742
+  ],
+  "mesh": {
+    "triangles": 1710,
+    "vertices": 3502,
+    "materials": 5,
+    "bytes": 149988,
+    "sha256": "sha256:613cad0988b1942ca210e73e6c9a3777c1df57178c6644bc278e290bd1c34bf4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.glass_frit_triangular",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

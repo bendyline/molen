@@ -1,0 +1,319 @@
+{
+  "id": "medinet_habu",
+  "planId": "medinet_habu",
+  "title": "Medinet Habu",
+  "assetId": "molen.worldgen.structure.medinet_habu",
+  "category": "landmark",
+  "collectionId": "theban_necropolis",
+  "mapFeatureId": "way/89828345",
+  "wikidataId": "Q656040",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.60065,
+    "latitude": 25.71965
+  },
+  "visualBrief": "Medinet Habu’s surviving Ramesses III temple, twin eroded sandstone pylons, open axial courts, roofless sanctuary chambers, palace foundations, Eastern High Gate and runs of the enclosing mudbrick walls.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ss/ssx/medinet_habu/models/medinet-habu-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/87/",
+    "https://egymonuments.gov.eg/monuments/the-temple-of-medinet-habu/",
+    "https://www.openstreetmap.org/way/89828345"
+  ],
+  "geographicProposal": {
+    "id": "medinet-habu",
+    "title": "Medinet Habu",
+    "asset": "molen.worldgen.structure.medinet_habu",
+    "anchor": [
+      32.60065,
+      25.71965
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 82.523853,
+    "bounds": [
+      32.59907205755046,
+      25.718032116144844,
+      32.60289504199626,
+      25.72136957124463
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q656040",
+      "names": [
+        "Medinet Habu",
+        "Mortuary Temple of Ramesses III",
+        "Temple of Medinet Habu"
+      ],
+      "maxDistance": 75
+    },
+    "source": "https://www.openstreetmap.org/way/89828345",
+    "note": "The named Medinet Habu precinct and mapped Ramesses III building and first pylon align with the traced aerial axis. Each gateway and the roofless sanctuary use local Terrarium grades. The courtyard remains and surrounding curtains follow the aerial trace.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a5380db625896172574b006f18821b98d13f667c1f06e8934843a5ad9a0b5cd0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "broken": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      },
+      "earth": {
+        "slot": "wall",
+        "graph": "earth_rammed",
+        "roughness": 0.98
+      },
+      "pavers": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 6,
+    "module": "content/worldgen/source/places/ss/ssx/medinet_habu/models/medinet-habu-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "broken": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "earth": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "pavers": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 1.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "broken": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "earth": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "pavers": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "broken": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          },
+          "earth": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 0.98
+          },
+          "pavers": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.11
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        16.458896,
+        8,
+        -15.823459
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "first-pylon-and-open-gateway",
+      "position": [
+        95.797194,
+        7,
+        74.20736
+      ],
+      "lookAt": [
+        55.466892,
+        10,
+        28.441694
+      ],
+      "fov": 57
+    },
+    {
+      "name": "aligned-courts-and-porticoes",
+      "position": [
+        35.847949,
+        6,
+        13.741292
+      ],
+      "lookAt": [
+        12.581085,
+        6,
+        -21.736409
+      ],
+      "fov": 66
+    },
+    {
+      "name": "roofless-sanctuary-and-pillar-stumps",
+      "position": [
+        17.21451,
+        34,
+        -95.129694
+      ],
+      "lookAt": [
+        -21.887949,
+        2,
+        -59.338355
+      ],
+      "fov": 62
+    },
+    {
+      "name": "eastern-high-gate",
+      "position": [
+        146.743358,
+        7,
+        142.607258
+      ],
+      "lookAt": [
+        123.38739,
+        8,
+        108.540966
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "Exterior heights and eroded wall profiles are estimated from photographs and aerial imagery. Reliefs are simplified and the model covers the visible main precinct and temple, including the surviving gate and ruins."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -157.6416015625,
+      -5.713213920593262,
+      -189.38504028320312
+    ],
+    "max": [
+      210.14503479003906,
+      20.28256607055664,
+      179.214111328125
+    ]
+  },
+  "size": [
+    367.78663635253906,
+    25.995779991149902,
+    368.5991516113281
+  ],
+  "mesh": {
+    "triangles": 10784,
+    "vertices": 22388,
+    "materials": 5,
+    "bytes": 938796,
+    "sha256": "sha256:7be3a1cec317efdb0d9a0366aca20ea8080cca6d74a6a36eb46531463b3fe8b3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

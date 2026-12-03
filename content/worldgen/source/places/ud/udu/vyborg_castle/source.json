@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vyborg_castle",
+  "kind": "static-structure",
+  "title": "Vyborg Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vyborg_castle",
+        "output": "assets/places/ud/udu/vyborg_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:591725e3f2a0ac37fdc931a45d7907b62355d8735abb3887bb8dc8f8aa16b503"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vyborg_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "vyborg-castle-island-and-st-olaf-tower-model",
+        "path": "models/vyborg-castle-island-and-st-olaf-tower-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

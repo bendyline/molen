@@ -1,13 +1,421 @@
 {
+  "id": "a16_transamerica_pyramid_san_francisco",
   "planId": "A16",
-  "id": "molen.worldgen.structure.a16_transamerica_pyramid_san_francisco",
   "title": "Transamerica Pyramid, San Francisco",
-  "visualBrief": "Pyramid tower and wings",
-  "size": [
-    65,
-    260,
-    55
+  "assetId": "molen.worldgen.structure.a16_transamerica_pyramid_san_francisco",
+  "category": "tower",
+  "mapFeatureId": "way/24222973",
+  "wikidataId": "Q216865",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.40278,
+    "latitude": 37.7952
+  },
+  "visualBrief": "A quartz-colored tapered pyramid with deep horizontal glazing, open diagonal ground-floor trusses, projecting elevator wings, and a white tapering crown.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9q/9q8/a16_transamerica_pyramid_san_francisco/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://transamericapyramid.com/",
+    "https://www.openstreetmap.org/way/24222973"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "a16-transamerica-pyramid-san-francisco",
+    "title": "Transamerica Pyramid, San Francisco",
+    "asset": "molen.worldgen.structure.a16_transamerica_pyramid_san_francisco",
+    "anchor": [
+      -122.40278,
+      37.7952
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 5.396022,
+    "bounds": [
+      -122.40316263621584,
+      37.79486743661709,
+      -122.40240896378097,
+      37.79546516492315
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q216865",
+      "names": [
+        "Transamerica Pyramid, San Francisco"
+      ],
+      "maxDistance": 130
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -31.658736,
+          -18.979995
+        ],
+        [
+          -23.073316,
+          35.021037
+        ],
+        [
+          27.735481,
+          26.939273
+        ],
+        [
+          30.638338,
+          26.482864
+        ],
+        [
+          28.386425,
+          12.311926
+        ],
+        [
+          28.228087,
+          11.298921
+        ],
+        [
+          25.043741,
+          -8.694057
+        ],
+        [
+          24.709472,
+          -10.80913
+        ],
+        [
+          24.61271,
+          -11.421388
+        ],
+        [
+          22.052918,
+          -27.518224
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -31.658736,
+            -18.979995
+          ],
+          [
+            22.052918,
+            -27.518224
+          ],
+          [
+            24.61271,
+            -11.421388
+          ],
+          [
+            24.64323825011263,
+            -11.228221619008934
+          ],
+          [
+            26.55002627777821,
+            0.7631842735122545
+          ],
+          [
+            28.228087,
+            11.298921
+          ],
+          [
+            28.386425,
+            12.311926
+          ],
+          [
+            30.638338,
+            26.482864
+          ],
+          [
+            27.735481,
+            26.939273
+          ],
+          [
+            -23.073316,
+            35.021037
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/24222973",
+    "note": "Fit to the named OpenStreetMap outline and the corroborating raster terrain and Protomaps building features. Model axes remain east and south.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f1f41425d94e75f86aa46a551010254c1b2be9177c33dd4394a4057b50324003"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.84
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.89
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.27,
+        "metallic": 0.12
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 5,
+    "module": "content/worldgen/source/places/9q/9q8/a16_transamerica_pyramid_san_francisco/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 1.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.15
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.508516,
+        45.36,
+        3.751167
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -341.884516,
+        206.1456,
+        -252.28083299999997
+      ],
+      "lookAt": [
+        -0.508516,
+        108,
+        3.751167
+      ],
+      "fov": 43
+    },
+    {
+      "name": "street-elevation",
+      "position": [
+        -133.64515600000001,
+        72.72,
+        -96.101313
+      ],
+      "lookAt": [
+        -0.508516,
+        80.28,
+        3.751167
+      ],
+      "fov": 57
+    },
+    {
+      "name": "opposite",
+      "position": [
+        282.833564,
+        172.00799999999998,
+        216.257727
+      ],
+      "lookAt": [
+        -0.508516,
+        108,
+        3.751167
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "The exterior follows the mapped footprint and photograph. Interior rooms and minor equipment are outside the modeled scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -31.658735275268555,
+      -3,
+      -27.518224716186523
+    ],
+    "max": [
+      30.638338088989258,
+      259.8999938964844,
+      35.02103805541992
+    ]
+  },
+  "size": [
+    62.29707336425781,
+    262.8999938964844,
+    62.539262771606445
+  ],
+  "mesh": {
+    "triangles": 19572,
+    "vertices": 39160,
+    "materials": 4,
+    "bytes": 1647460,
+    "sha256": "sha256:b8cbe3be27f9cbb9215ccfebf7cc7329d42e7a962a15929b2260e845e1cba965"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
 }

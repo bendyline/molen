@@ -1,0 +1,50 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.puente_bolognesi_arequipa",
+  "kind": "static-structure",
+  "title": "Puente Bolognesi, Arequipa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.puente_bolognesi_arequipa",
+        "output": "assets/places/6m/6mj/puente_bolognesi_arequipa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:290a2b53e8db0b609ca958434ad4bb5aca6812f5069d0d3d74e46c44e24ded19"
+      }
+    ],
+    "generators": [
+      {
+        "id": "puente_bolognesi_arequipa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json"
+    ]
+  }
+}

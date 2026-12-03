@@ -1,0 +1,60 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ohrid_ancient_theatre",
+  "kind": "static-structure",
+  "title": "Ancient Theatre of Ohrid",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ohrid_ancient_theatre",
+        "output": "assets/places/sr/srq/ohrid_ancient_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21e02c00d136753201b4459d721349a054ee1dfdfdcbdb702997e5b093e9eec0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ohrid_ancient_theatre",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      },
+      {
+        "id": "portable-heightfield",
+        "path": "portable-terrain.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

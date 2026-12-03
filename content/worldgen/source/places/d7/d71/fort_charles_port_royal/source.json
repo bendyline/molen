@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_charles_port_royal",
+  "kind": "static-structure",
+  "title": "Fort Charles, Port Royal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_charles_port_royal",
+        "output": "assets/places/d7/d71/fort_charles_port_royal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a2f9e4f265211d2a0dcefc80cbbe7ccdd34a1abe5eec6973f34c4fb274aea026"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_charles_port_royal",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "fort-charles-port-royal-coastal-model",
+        "path": "models/fort-charles-port-royal-coastal-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

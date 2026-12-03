@@ -834,6 +834,16 @@ const MATERIALS = {
     seed: 23,
     ...glass(1, 2, 0.045, '#b8bcbf', '#4a6175', 0.07),
   },
+  window_grid_gold: {
+    doc: 'Warm bronze-gold hotel and office glazing with pale metal mullions.',
+    seed: 23,
+    ...glass(1, 2, 0.042, '#dac591', '#a08342', 0.11),
+  },
+  window_grid_emerald: {
+    doc: 'Emerald curtain wall glazing with muted green mullions.',
+    seed: 23,
+    ...glass(1, 2, 0.042, '#799587', '#326f51', 0.09),
+  },
   window_sliding: {
     doc: 'Two sliding panes.',
     seed: 24,

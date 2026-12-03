@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.c15_akashi_kaikyo_bridge",
         "output": "assets/places/xn/xn0/c15_akashi_kaikyo_bridge/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:8f162fd7b4e511dcb11aa866c530462bdb2f5363fc70c39fabe013ca69eb7b11"
+        "sha256": "sha256:6a5b7934c1ab8342ee18da94edaa07e8b16d007112e2f237b4c71138df930e1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "c15_akashi_kaikyo_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

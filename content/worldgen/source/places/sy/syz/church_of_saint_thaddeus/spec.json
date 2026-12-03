@@ -1,0 +1,360 @@
+{
+  "id": "church_of_saint_thaddeus",
+  "planId": "church_of_saint_thaddeus",
+  "title": "Church of Saint Thaddeus",
+  "assetId": "molen.worldgen.structure.church_of_saint_thaddeus",
+  "category": "religious",
+  "mapFeatureId": "way/238740637",
+  "wikidataId": "Q842826",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.544444,
+    "latitude": 39.092222
+  },
+  "visualBrief": "The dark basalt church and white stone extension with banded conical domes inside the monastery’s hillside enclosure.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sy/syz/church_of_saint_thaddeus/models/saint-thaddeus-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Qara_kelisa_iran.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ghare_Kelisa.jpg",
+    "https://www.openstreetmap.org/way/238740637"
+  ],
+  "geographicProposal": {
+    "id": "church-of-saint-thaddeus",
+    "title": "Church of Saint Thaddeus",
+    "asset": "molen.worldgen.structure.church_of_saint_thaddeus",
+    "anchor": [
+      44.544444,
+      39.092222
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1843.819823,
+    "bounds": [
+      44.5436757514858,
+      39.091924736356916,
+      44.54509734852023,
+      39.092655664458746
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q842826",
+      "names": [
+        "Church of Saint Thaddeus",
+        "Saint Thaddeus Monastery",
+        "Qara Kelisa",
+        "Black Church",
+        "قره کلیسا"
+      ],
+      "maxDistance": 103
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -64.375612,
+          -35.177038
+        ],
+        [
+          47.916675,
+          -46.275649
+        ],
+        [
+          54.448411,
+          3.016758
+        ],
+        [
+          -16.061504,
+          12.156079
+        ],
+        [
+          -17.694438,
+          31.091472
+        ],
+        [
+          -53.930019,
+          23.91139
+        ],
+        [
+          -59.805125,
+          18.679388
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/238740637",
+    "note": "The mapped perimeter fixes the site and axis. Relative church geometry comes from photographs, and wall footings follow the sampled hillside.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:93a063daa0e902b649867844943a593759834a5c5dee31a9600f22fe1f32d2e9"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "basalt": {
+        "slot": "wall",
+        "graph": "stone_basalt",
+        "roughness": 0.96
+      },
+      "fieldstone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.98
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.95
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.93
+      },
+      "recess": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83
+      }
+    },
+    "errorMeters": 1.1,
+    "module": "content/worldgen/source/places/sy/syz/church_of_saint_thaddeus/models/saint-thaddeus-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.96
+          },
+          "fieldstone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 0.44
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.96
+          },
+          "fieldstone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "basalt": {
+            "slot": "wall",
+            "graph": "stone_basalt",
+            "roughness": 0.96
+          },
+          "fieldstone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.98
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83
+          }
+        },
+        "errorMeters": 0.057
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        1,
+        4,
+        -13
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "monastery-enclosure-and-two-domes",
+      "position": [
+        96,
+        77,
+        83
+      ],
+      "lookAt": [
+        1,
+        4,
+        -13
+      ],
+      "fov": 54
+    },
+    {
+      "name": "dark-church-and-pale-stone-annex",
+      "position": [
+        44,
+        6,
+        12
+      ],
+      "lookAt": [
+        13,
+        11,
+        -14
+      ],
+      "fov": 58
+    },
+    {
+      "name": "west-entrance-and-carved-stone",
+      "position": [
+        -27,
+        5,
+        6
+      ],
+      "lookAt": [
+        -4,
+        9,
+        -14
+      ],
+      "fov": 57
+    }
+  ],
+  "limitations": [
+    "Interior courtyard structures and church dimensions are photo-estimated within the mapped enclosure. No cell interiors."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -64.3756103515625,
+      -5.95251989364624,
+      -46.27565002441406
+    ],
+    "max": [
+      54.44841003417969,
+      23.22511863708496,
+      31.091472625732422
+    ]
+  },
+  "size": [
+    118.82402038574219,
+    29.1776385307312,
+    77.36712265014648
+  ],
+  "mesh": {
+    "triangles": 7852,
+    "vertices": 15336,
+    "materials": 6,
+    "bytes": 650052,
+    "sha256": "sha256:3788cf5e38fbd2338164ed8a95e19b786f6f963cde23735b7a37d61a93b5c22a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

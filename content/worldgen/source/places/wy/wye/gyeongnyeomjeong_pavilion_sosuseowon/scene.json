@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Gyeongnyeomjeong Pavilion, Sosuseowon",
+  "seed": "gyeongnyeomjeong_pavilion_sosuseowon",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-7.138806024824788, 3.405, -7.855315304933679],
+    "lookAt": [-0.29014552489068063, 2.145, -0.036572864064924285],
+    "fov": 50
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.gyeongnyeomjeong_pavilion_sosuseowon",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.20913524977276868, 0.77, -0.604774707889212],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -0.4202509375249998, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [112, 1.18, 112] },
+          "materialRef": "palette:#aaa082",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

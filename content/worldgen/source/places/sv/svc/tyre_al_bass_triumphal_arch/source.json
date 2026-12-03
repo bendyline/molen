@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tyre_al_bass_triumphal_arch",
+  "kind": "static-structure",
+  "title": "Tyre Al Bass Triumphal Arch",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "arch-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tyre_al_bass_triumphal_arch",
+        "output": "assets/places/sv/svc/tyre_al_bass_triumphal_arch/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:acfd329181ff94887b52d522710203ac231f1f7c313a685f0557d8c0c348e42e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tyre_al_bass_triumphal_arch",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

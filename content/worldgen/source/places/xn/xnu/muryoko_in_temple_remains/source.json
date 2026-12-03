@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.muryoko_in_temple_remains",
+  "kind": "static-structure",
+  "title": "Muryōkō-in Temple Remains",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.muryoko_in_temple_remains",
+        "output": "assets/places/xn/xnu/muryoko_in_temple_remains/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b19d71b71a5b31efa0bc22d703e5b6aa050ddb06b01b32cf8868edff97f71eec"
+      }
+    ],
+    "generators": [
+      {
+        "id": "muryoko_in_temple_remains",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "hiraizumi-garden-shore-model",
+        "path": "models/hiraizumi-garden-shore-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

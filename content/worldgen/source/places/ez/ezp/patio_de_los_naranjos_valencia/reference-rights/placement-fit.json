@@ -1,0 +1,76 @@
+{
+  "format": "molen/structure-placement-fit@1",
+  "candidateId": "patio_de_los_naranjos_valencia",
+  "modelHash": "sha256:41797f7110a079ec2e8b0722738a62b07ba9250d81b23e1dd1fbac5d0de3c771",
+  "geographicFit": {
+    "anchor": [-0.3784806412076301, 39.47451679469757],
+    "nativeWay": 814294484,
+    "bedWays": [814294477, 814294478, 814294479, 814294480, 814294481, 814294482, 814294483],
+    "terrainDatum": 20.299,
+    "pavedArea": 323.5048890552041,
+    "surfaceFits": [
+      {
+        "name": "coarse",
+        "triangles": 131,
+        "surfaceArea": 323.50489122784904,
+        "outside": 0.000024650883050369998
+      },
+      {
+        "name": "fine",
+        "triangles": 547,
+        "surfaceArea": 323.5048867454841,
+        "outside": 0.000021233806180243064
+      }
+    ],
+    "fountainFit": 0.9998585137454848,
+    "courtyardWalkClearance": 1.7245534080271137,
+    "stockTests": 2712,
+    "minPavingAboveStock": 0.04213571432256616,
+    "treeTrunksInsideBeds": 10,
+    "stockTerrainHash": "sha256:9b063604812daaf6d9264e363cefbd3f9b50951994a38e27f01fbd0b3ae23f99"
+  },
+  "retainedHost": {
+    "stockReplay": {
+      "source": "https://build.protomaps.com/20261128.pmtiles",
+      "tile": {
+        "zoom": 15,
+        "x": 16349,
+        "y": 12467,
+        "hash": "sha256:07b57808d7b3f9368c86db4136f3edb3a24fd6d6305ed77f146f35154002eeb9"
+      },
+      "stockDecoder": "createProtomapsTerrainMvtDecoder",
+      "mappedPropFunction": "mappedPropRequests",
+      "landcover": [
+        { "id": 35185655339895, "class": "grass" },
+        { "id": 35185655339896, "class": "grass" },
+        { "id": 35185655339897, "class": "grass" },
+        { "id": 35185655339898, "class": "grass" },
+        { "id": 35185655339899, "class": "grass" },
+        { "id": 35185655339900, "class": "grass" },
+        { "id": 35185655339901, "class": "grass" }
+      ],
+      "pathFeatures": 0,
+      "waterFeatures": 0,
+      "pointFeatures": 0,
+      "mappedPropRequests": 0,
+      "scatterAreas": ["grass", "grass", "grass", "grass", "grass", "grass", "grass"],
+      "note": "Seven ordinary grass beds are supplied as physical cover and grass scatter areas. The stock tile does not specify a fountain, privet volumes, a stone walkway, benches or individual orange-tree points."
+    },
+    "parentAsset": "molen.worldgen.structure.lonja_de_la_seda_valencia",
+    "parentSourceHash": "sha256:f8b97976b1712c971eae8e38264d318c15f2d32167297c5904732ee3f3676055",
+    "buildingFootprintOverlap": 0,
+    "groundReplacement": false,
+    "waterReplacement": false,
+    "roadReplacement": false
+  },
+  "detailChecks": {
+    "results": [
+      { "name": "Skyline", "triangles": 883, "materialGroups": 5, "passed": 47 },
+      { "name": "District", "triangles": 3801, "materialGroups": 5, "passed": 47 },
+      { "name": "Street", "triangles": 11723, "materialGroups": 5, "passed": 47 },
+      { "name": "Closeup", "triangles": 18763, "materialGroups": 5, "passed": 47 }
+    ],
+    "passed": 188
+  },
+  "limitation": "The stone basin fits the exact fountain location. The seven re-formed hedges follow their native outlines. Individual tree positions are photo-aligned inside the right beds. Paving conforms to the existing stock surface; external plaza and attached building remain independent."
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_juno_west_burial_cuts",
+  "kind": "static-structure",
+  "title": "West Juno burial cuts, Agrigento",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_juno_west_burial_cuts",
+        "output": "assets/places/sq/sq9/agrigento_juno_west_burial_cuts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e5f239a64358a77a578dfb8df624f6eee5d7ab373a6d7d2d35cb443604add945"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_juno_west_burial_cuts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

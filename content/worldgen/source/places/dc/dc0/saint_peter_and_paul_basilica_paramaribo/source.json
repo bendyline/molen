@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo",
+  "kind": "static-structure",
+  "title": "Cathedral-Basilica of Saints Peter and Paul, Paramaribo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_peter_and_paul_basilica_paramaribo",
+        "output": "assets/places/dc/dc0/saint_peter_and_paul_basilica_paramaribo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1696aabdae1285449a06f7421855d73f013ef2203df9f880448498e35315909d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "saint_peter_and_paul_basilica_paramaribo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

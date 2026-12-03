@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alalakh",
+  "kind": "static-structure",
+  "title": "Alalakh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alalakh",
+        "output": "assets/places/sy/sy3/alalakh/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:110b5604c44381cad66737ae77bb7b4ffef49abbfd9f8b37eab6a4b54e9a3568"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alalakh",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "alalakh-surviving-palace-traces-and-dig-shelters-model",
+        "path": "models/alalakh-surviving-palace-traces-and-dig-shelters-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

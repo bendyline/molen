@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
         "output": "assets/places/xn/xn7/b15_tokyo_tower/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:73787e5b21f7a45f413359af738da25c6b242891fb0bc7e6dacbfee83adb1d60"
+        "sha256": "sha256:f61190d3a903b8b9c81a1e3b4fcd2422be657ac64552f0d63d65c8dfb35626f4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b15_tokyo_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

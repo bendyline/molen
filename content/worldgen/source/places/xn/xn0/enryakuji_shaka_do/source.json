@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.enryakuji_shaka_do",
+  "kind": "static-structure",
+  "title": "Shaka-dō, Enryaku-ji",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.enryakuji_shaka_do",
+        "output": "assets/places/xn/xn0/enryakuji_shaka_do/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:34932d46c4c0722f67487731995adae4577505976514af004f1d899efbefb809"
+      }
+    ],
+    "generators": [
+      {
+        "id": "enryakuji_shaka_do",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "enryakuji-shaka-do-model",
+        "path": "models/enryakuji-shaka-do-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

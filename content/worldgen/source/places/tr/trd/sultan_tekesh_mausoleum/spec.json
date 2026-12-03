@@ -1,0 +1,444 @@
+{
+  "id": "sultan_tekesh_mausoleum",
+  "planId": "sultan_tekesh_mausoleum",
+  "title": "Sultan Tekesh Mausoleum",
+  "assetId": "molen.worldgen.structure.sultan_tekesh_mausoleum",
+  "category": "historic-mausoleum",
+  "mapFeatureId": "way/327404492",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 59.143822325,
+    "latitude": 42.307408699999996
+  },
+  "visualBrief": "The standing Sultan Tekesh Mausoleum at Kunya-Urgench has a deeply vaulted entrance, terracotta relief, a 24-rib clerestory and a weathered turquoise conical roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tr/trd/sultan_tekesh_mausoleum/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1199/",
+    "https://whc.unesco.org/uploads/nominations/1199.pdf",
+    "https://afghanistan.tmembassy.gov.tm/index.php/en/news/85400",
+    "https://www.orientalarchitecture.com/sid/1311/turkmenistan/konye-urgench/sultan-tekesh-mausoleum",
+    "https://www.openstreetmap.org/way/327404492"
+  ],
+  "geographicProposal": {
+    "id": "sultan-tekesh-mausoleum",
+    "title": "Sultan Tekesh Mausoleum",
+    "asset": "molen.worldgen.structure.sultan_tekesh_mausoleum",
+    "anchor": [
+      59.143822325,
+      42.307408699999996
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 70.94946783067175,
+    "bounds": [
+      59.14361200624043,
+      42.307233635280866,
+      59.14403269375956,
+      42.3075837651112
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Sultan Tekesh Mausoleum",
+        "Tekesh Mausoleum",
+        "Mausoleum of Sultan Tekesh",
+        "Sultan Tekeş Türbesi",
+        "Gokgumbaz"
+      ],
+      "maxDistance": 14
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          10.741441615020156,
+          17.488270180916953
+        ],
+        [
+          15.318748790784994,
+          -13.658914832472243
+        ],
+        [
+          3.4473873741493057,
+          -15.406634462212523
+        ],
+        [
+          -10.745557898792475,
+          -17.488313825670666
+        ],
+        [
+          -15.314632508182594,
+          13.65888820897348
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact native OSM way 327404492 and its PMTiles row 35184699493324. The adjacent tombs, ruins and footpaths are independent."
+    },
+    "source": "https://www.openstreetmap.org/way/327404492",
+    "note": "Removes the exact underlying procedural tomb extrusion. Adjacent path geometry, ruins and Kutlug Timur Minaret stay independent.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:adb5912a28a738ba6b2fd856acb6dbd28ebe121683b49c628c48a09c7c638331"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "carved": {
+        "slot": "trim",
+        "graph": "brick_stack",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "brick_longformat",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "brick_glazed",
+        "roughness": 0.67,
+        "metallic": 0.035
+      },
+      "foot": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "shadow": {
+        "slot": "window",
+        "localRef": "color:#4f4033",
+        "name": "Recessed tomb interior",
+        "roughness": 1
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "color:#514536",
+        "name": "Dark wooden portal door",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 1.3,
+    "module": "content/worldgen/source/places/tr/trd/sultan_tekesh_mausoleum/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "brick_glazed",
+            "roughness": 0.67,
+            "metallic": 0.035
+          },
+          "foot": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "color:#4f4033",
+            "name": "Recessed tomb interior",
+            "roughness": 1
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "color:#514536",
+            "name": "Dark wooden portal door",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.54
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "brick_glazed",
+            "roughness": 0.67,
+            "metallic": 0.035
+          },
+          "foot": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "color:#4f4033",
+            "name": "Recessed tomb interior",
+            "roughness": 1
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "color:#514536",
+            "name": "Dark wooden portal door",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.197
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "brick_glazed",
+            "roughness": 0.67,
+            "metallic": 0.035
+          },
+          "foot": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "color:#4f4033",
+            "name": "Recessed tomb interior",
+            "roughness": 1
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "color:#514536",
+            "name": "Dark wooden portal door",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 70.94946783067175,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        14,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northwestern-portal-and-turquoise-cone",
+      "position": [
+        -32.01511014480605,
+        19,
+        -57.26283893081041
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "muqarnas-and-recessed-main-door",
+      "position": [
+        4.65527498264561,
+        7,
+        -30.648832193673446
+      ],
+      "lookAt": [
+        1.7445943207318817,
+        7.5,
+        -11.872505660393262
+      ],
+      "fov": 52
+    },
+    {
+      "name": "eastern-flank-and-ribbed-drum",
+      "position": [
+        39.36916679403804,
+        16,
+        -13.418968140032696
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "tilework-and-lower-lozenges",
+      "position": [
+        25.957918886852397,
+        26,
+        15.943225742100985
+      ],
+      "lookAt": [
+        0.8702387287778972,
+        22,
+        1.6439843536162468
+      ],
+      "fov": 44
+    },
+    {
+      "name": "western-door-and-entry-stones",
+      "position": [
+        -22.84440961169309,
+        6,
+        -16.496452633617455
+      ],
+      "lookAt": [
+        -4.1319613188709425,
+        5,
+        0.6057191257953657
+      ],
+      "fov": 62
+    },
+    {
+      "name": "southern-shoulders-and-drum",
+      "position": [
+        16.504172866464508,
+        14,
+        45.88695106447863
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The model represents the standing mausoleum, its paired lateral arched recesses, ribbed drum, narrow blue cone and projecting entrance. Temporary scaffold, neighboring ruins and buried structures are independent.",
+    "The native polygon defines the north axis and extent of the underlying procedural footprint. A narrower photo-led exterior fits within it. The 30 m profile follows the published measurement. The fine stature of the portal, individual losses of tile and ornaments are approximate.",
+    "Muqarnas and geometric tiling are authored relief. Fine inscription characters and the inner protected tomb are outside this exterior model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.94295597076416,
+      -0.6499999761581421,
+      -14.592812538146973
+    ],
+    "max": [
+      10.521345138549805,
+      30,
+      12.546542167663574
+    ]
+  },
+  "size": [
+    21.464301109313965,
+    30.649999976158142,
+    27.139354705810547
+  ],
+  "mesh": {
+    "triangles": 5358,
+    "vertices": 11462,
+    "materials": 7,
+    "bytes": 481032,
+    "sha256": "sha256:92c2b6689856cabc4457f6a8ad99efc6bfdb5b2b5b853c8f2bf04dc6ba121f28"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

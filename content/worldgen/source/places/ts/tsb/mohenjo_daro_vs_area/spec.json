@@ -1,0 +1,250 @@
+{
+  "id": "mohenjo_daro_vs_area",
+  "planId": "mohenjo_daro_vs_area",
+  "title": "V.S. Excavations, Mohenjo-daro",
+  "assetId": "molen.worldgen.structure.mohenjo_daro_vs_area",
+  "category": "ruins",
+  "collectionId": "archaeological_ruins_at_moenjodaro",
+  "mapFeatureId": "node/253161850",
+  "wikidataId": "Q5725",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 68.1365933,
+    "latitude": 27.321657
+  },
+  "visualBrief": "The V.S. precinct retains parallel runs of shallow brick walls and room enclosures divided by two wider streets.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ts/tsb/mohenjo_daro_vs_area/models/mohenjo-daro-vs-area-brick-remains.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://whc.unesco.org/en/list/138/",
+    "https://doam.gov.pk/public/world-heritage-sites/20",
+    "https://www.openstreetmap.org/node/253161850"
+  ],
+  "geographicProposal": {
+    "id": "mohenjo-daro-vs-area",
+    "title": "V.S. Excavations, Mohenjo-daro",
+    "asset": "molen.worldgen.structure.mohenjo_daro_vs_area",
+    "anchor": [
+      68.1365933,
+      27.321657
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 56.956947,
+    "bounds": [
+      68.1355935285929,
+      27.32122769155455,
+      68.13749182656983,
+      27.32213475138791
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q5725",
+      "names": [
+        "V.S. Excavations, Mohenjo-daro",
+        "V.S. Excavations, Mohenjo-daro"
+      ],
+      "maxDistance": 126
+    },
+    "source": "https://www.openstreetmap.org/node/253161850",
+    "note": "Mapped named remains anchor the site. Registered aerial wall traces follow the visible plan, and sampled terrain fits the adjacent ground.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:5919606b00876371e7932c660c710c36e764677a002f3ee4575fc77d3808632e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.98
+      },
+      "bed": {
+        "slot": "foundation",
+        "graph": "brick_flemish",
+        "roughness": 0.99
+      },
+      "soil": {
+        "slot": "foundation",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/ts/tsb/mohenjo_daro_vs_area/models/mohenjo-daro-vs-area-brick-remains.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.98
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "brick_flemish",
+            "roughness": 0.99
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.98
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "brick_flemish",
+            "roughness": 0.99
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.98
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "brick_flemish",
+            "roughness": 0.99
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 56.956947,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -6.316622190476198,
+        0.63,
+        -11.434832952380953
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "surviving-masonry-layout",
+      "position": [
+        118.40657780952381,
+        107.52,
+        86.00516704761904
+      ],
+      "lookAt": [
+        -6.316622190476198,
+        0,
+        -11.434832952380953
+      ],
+      "fov": 61
+    },
+    {
+      "name": "brick-remains-at-ground-level",
+      "position": [
+        -52.7166221904762,
+        9.3,
+        46.56516704761905
+      ],
+      "lookAt": [
+        -6.316622190476198,
+        0,
+        -11.434832952380953
+      ],
+      "fov": 61
+    },
+    {
+      "name": "opposite-rise",
+      "position": [
+        100.86737780952382,
+        80.64,
+        -108.87483295238096
+      ],
+      "lookAt": [
+        -6.316622190476198,
+        0,
+        -11.434832952380953
+      ],
+      "fov": 61
+    }
+  ],
+  "limitations": [
+    "The exterior wall traces follow visible aerial edges. Wall widths, remaining heights and breaks obscured by shadows are approximate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -96.88993072509766,
+      -4.289730072021484,
+      -51.30348205566406
+    ],
+    "max": [
+      87.50825500488281,
+      2.7090530395507812,
+      45.847713470458984
+    ]
+  },
+  "size": [
+    184.39818572998047,
+    6.998783111572266,
+    97.15119552612305
+  ],
+  "mesh": {
+    "triangles": 18860,
+    "vertices": 37720,
+    "materials": 2,
+    "bytes": 1586240,
+    "sha256": "sha256:7dd2a7c11907d6b5c98769933e5dbb97b55f46693ca6e01857ca38fc6a6bd95a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "id": "agrigento_san_nicola_roman_temple",
+  "planId": "agrigento_san_nicola_roman_temple",
+  "title": "Roman temple podium at San Nicola, Agrigento",
+  "assetId": "molen.worldgen.structure.agrigento_san_nicola_roman_temple",
+  "category": "ruins",
+  "mapFeatureId": "node/14286489250",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.589214499999999,
+    "latitude": 37.29825725
+  },
+  "visualBrief": "The surviving low Roman podium and adjoining southern apron, with pale coursed limestone edges, an open weathered bed and broken lower returns.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_san_nicola_roman_temple/models/podium.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/831/maps/",
+    "https://www2.regione.sicilia.it/beniculturali/dirbenicult/musei/cartedelleareearcheologiche/ValleDeiTempliAgrigento.pdf#page=28",
+    "https://map.sitr.regione.sicilia.it/gis/rest/services/ortofoto/ortofoto_2019_20cm_sicilia/ImageServer",
+    "https://www.openstreetmap.org/node/14286489250"
+  ],
+  "geographicProposal": {
+    "id": "agrigento-san-nicola-roman-temple",
+    "title": "Roman temple podium at San Nicola, Agrigento",
+    "asset": "molen.worldgen.structure.agrigento_san_nicola_roman_temple",
+    "anchor": [
+      13.589214499999999,
+      37.29825725
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 123.46158,
+    "bounds": [
+      13.5891204148481,
+      37.298107034809156,
+      13.589344585151899,
+      37.29835296570958
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Roman temple podium at San Nicola, Agrigento",
+        "Tempio romano",
+        "Roman temple at San Nicola",
+        "Roman temple podium"
+      ],
+      "maxDistance": 5
+    },
+    "source": "https://www.openstreetmap.org/node/14286489250",
+    "note": "The fitted standing podium and adjoining apron are independent of the council chamber and preserve all native paths, terrain and buildings.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1681ca84cea0f91afa0cc35207fd129ca3e6c61845c025806c4abc844f45c58d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "course": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "bed": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.38,
+    "module": "content/worldgen/source/places/sq/sq9/agrigento_san_nicola_roman_temple/models/podium.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "course": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "course": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "course": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "bed": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.048
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.68,
+    "focus": {
+      "center": [
+        0,
+        0.48,
+        3.2
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "podium-and-southern-apron",
+      "position": [
+        16,
+        11,
+        22
+      ],
+      "lookAt": [
+        0,
+        0.4,
+        3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "west-courses-and-raised-north-rim",
+      "position": [
+        -15,
+        4,
+        8
+      ],
+      "lookAt": [
+        -1,
+        0.65,
+        -0.6
+      ],
+      "fov": 43
+    },
+    {
+      "name": "weathered-footing-and-broken-east-return",
+      "position": [
+        14,
+        3,
+        -8
+      ],
+      "lookAt": [
+        2,
+        0.55,
+        -2
+      ],
+      "fov": 44
+    },
+    {
+      "name": "open-foundation-bed-and-apron",
+      "position": [
+        -9,
+        21,
+        13
+      ],
+      "lookAt": [
+        0.7,
+        0.35,
+        2.2
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The 2019 orthophoto and regional field plan locate the independently visible podium. The OSM/PMTiles point is an interpretation board 53.63 m away from the actual podium.",
+    "Stone heights, individual block positions, apron edges, colors and weathering are photographic estimates. The open foundation bed and fragmentary attached apron represent the exposed ruin. Lost columns, roof, conjectural stair rebuild and the detached precinct are outside the scope.",
+    "The footing uses the stock Terrarium slope and no ground, building or route mask. Sub-metre excavation or present finish after local conservation may differ."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.394957065582275,
+      -0.893161416053772,
+      -8.479015350341797
+    ],
+    "max": [
+      9.067327499389648,
+      1.263917088508606,
+      14.654464721679688
+    ]
+  },
+  "size": [
+    15.462284564971924,
+    2.157078504562378,
+    23.133480072021484
+  ],
+  "mesh": {
+    "triangles": 4368,
+    "vertices": 7584,
+    "materials": 3,
+    "bytes": 327968,
+    "sha256": "sha256:210c6357a948372f14824a5630d276119263920637571841d41dc277fda51c53"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

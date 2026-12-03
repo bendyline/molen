@@ -1,0 +1,347 @@
+{
+  "id": "spis_lower_gate",
+  "planId": "spis_lower_gate",
+  "title": "Lower Gate, Spišská Kapitula",
+  "assetId": "molen.worldgen.structure.spis_lower_gate",
+  "category": "gate",
+  "collectionId": "levoca_spis_castle_and_the_associated_cultural_monuments",
+  "mapFeatureId": "way/436544939",
+  "wikidataId": "Q6535830",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.7448844,
+    "latitude": 49.00097802
+  },
+  "visualBrief": "The Lower Gate at the east entrance to Spišská Kapitula, with a red two-stage hipped roof, pale plaster tower and an open vaulted passage over the road.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2w/spis_lower_gate/models/spis-lower-gate-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Doln%C3%A1_Br%C3%A1na.jpg",
+    "https://commons.wikimedia.org/wiki/File:CulHer14Slovakia171.JPG",
+    "https://www.openstreetmap.org/way/436544939"
+  ],
+  "geographicProposal": {
+    "id": "spis-lower-gate",
+    "title": "Lower Gate, Spišská Kapitula",
+    "asset": "molen.worldgen.structure.spis_lower_gate",
+    "anchor": [
+      20.7448844,
+      49.00097802
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 472.307259,
+    "bounds": [
+      20.744796914271486,
+      49.0009187343107,
+      20.744988485728502,
+      49.00104136569225
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q6535830",
+      "names": [
+        "Lower Gate, Spišská Kapitula",
+        "Dolná brána",
+        "Dolná Brána, Spišská Kapitula",
+        "Lower Gate"
+      ],
+      "maxDistance": 50
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.389146,
+          -4.239048
+        ],
+        [
+          0.56964,
+          -4.673194
+        ],
+        [
+          4.820028,
+          -5.051681
+        ],
+        [
+          5.265515,
+          -0.020038
+        ],
+        [
+          5.601456,
+          3.775956
+        ],
+        [
+          3.63693,
+          3.954067
+        ],
+        [
+          -3.607718,
+          4.599719
+        ],
+        [
+          -3.717264,
+          3.364074
+        ],
+        [
+          -3.950962,
+          0.703539
+        ],
+        [
+          -4.228479,
+          -2.413407
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/436544939",
+    "note": "The tower uses its mapped footprint. The true opening follows the tunneled PMTiles street segment through the gate in both directions.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f9db9b126578545cc098f28c6131cd017c87b5031aa81c2d846d3624e48a3d0a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.96
+      },
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "coping": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.8
+      }
+    },
+    "errorMeters": 0.4,
+    "module": "content/worldgen/source/places/u2/u2w/spis_lower_gate/models/spis-lower-gate-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.134
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.048
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.96
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "coping": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 0.022
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.689214,
+        4.6,
+        0.335998
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "lower-gate-and-street-axis",
+      "position": [
+        22.746073,
+        6.7,
+        -10.54361
+      ],
+      "lookAt": [
+        0.689214,
+        4.6,
+        0.335998
+      ],
+      "fov": 52
+    },
+    {
+      "name": "barrel-vault-and-open-passage",
+      "position": [
+        13.540204,
+        2.49,
+        -0.787813
+      ],
+      "lookAt": [
+        -3.028199,
+        2.41,
+        0.642337
+      ],
+      "fov": 53
+    },
+    {
+      "name": "double-hipped-roof-and-inside-face",
+      "position": [
+        -16.240648,
+        17,
+        14.853941
+      ],
+      "lookAt": [
+        1.488876,
+        5.9,
+        0.29805
+      ],
+      "fov": 53
+    }
+  ],
+  "limitations": [
+    "Exterior and open passage. Roof and arch heights are estimated from photographs. The adjoining defensive walls are separate from this bundle."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.537267684936523,
+      -1.2783279418945312,
+      -5.271883487701416
+    ],
+    "max": [
+      5.888304233551025,
+      12.514694213867188,
+      4.908726215362549
+    ]
+  },
+  "size": [
+    10.425571918487549,
+    13.793022155761719,
+    10.180609703063965
+  ],
+  "mesh": {
+    "triangles": 388,
+    "vertices": 794,
+    "materials": 5,
+    "bytes": 36484,
+    "sha256": "sha256:50ca25c6751e92898b3a7643da0be256b169feb1b18e4d6e6a9d0ac310915ed2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

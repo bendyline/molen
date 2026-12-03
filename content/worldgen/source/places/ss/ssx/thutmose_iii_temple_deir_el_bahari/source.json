@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thutmose_iii_temple_deir_el_bahari",
+  "kind": "static-structure",
+  "title": "Temple of Thutmose III at Deir el-Bahari",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thutmose_iii_temple_deir_el_bahari",
+        "output": "assets/places/ss/ssx/thutmose_iii_temple_deir_el_bahari/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5bc638f873602e044cd571f31aa50bc5810b26eb840ea0ccea23cef5e702ed6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "thutmose_iii_temple_deir_el_bahari",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "thutmose-iii-temple-deir-el-bahari-remains-model",
+        "path": "models/thutmose-iii-temple-deir-el-bahari-remains-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

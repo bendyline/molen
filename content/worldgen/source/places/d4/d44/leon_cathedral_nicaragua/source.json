@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.leon_cathedral_nicaragua",
+  "kind": "static-structure",
+  "title": "León Cathedral, Nicaragua",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.leon_cathedral_nicaragua",
+        "output": "assets/places/d4/d44/leon_cathedral_nicaragua/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37de748ec9f02e5088623523a90465fe7e2e6b4aeb2348c7e6f0918e49d315f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "leon_cathedral_nicaragua",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

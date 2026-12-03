@@ -1,0 +1,204 @@
+{
+  "id": "barnhouse_stone_orkney",
+  "planId": "barnhouse_stone_orkney",
+  "title": "Barnhouse Stone",
+  "assetId": "molen.worldgen.structure.barnhouse_stone_orkney",
+  "category": "historic",
+  "mapFeatureId": "node/5522405525",
+  "wikidataId": "Q56661429",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.1975143,
+    "latitude": 58.9911274
+  },
+  "visualBrief": "The Barnhouse monolith broadens above its narrow foot, with a lichen-darkened crown and an asymmetrical swell halfway up the slab.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gf/gfm/barnhouse_stone_orkney/models/stone.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/514/",
+    "https://sobt.co.uk/barnhouse-stone/",
+    "https://www.openstreetmap.org/node/5522405525"
+  ],
+  "geographicProposal": {
+    "id": "barnhouse-stone-orkney",
+    "title": "Barnhouse Stone",
+    "asset": "molen.worldgen.structure.barnhouse_stone_orkney",
+    "anchor": [
+      -3.1975143,
+      58.9911274
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 8.21,
+    "bounds": [
+      -3.197569227280629,
+      58.991099103479385,
+      -3.1974593727193708,
+      58.99115569652062
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q56661429",
+      "names": [
+        "Barnhouse Stone",
+        "Barnhouse Standing Stone",
+        "Barnhouse Stone, Orkney"
+      ],
+      "maxDistance": 2.5
+    },
+    "source": "https://www.openstreetmap.org/node/5522405525",
+    "note": "The named prehistoric stone stands at the exact native OSM point, matched to the PMTiles point within 0.09 m. The photographed orientation is estimated in the local geographic frame; the surrounding host terrain and roads remain intact.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b81370bb834759b1eaab3d6e6b0738c742fb5444a017a6af7613c6082c80128f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.126,
+    "module": "content/worldgen/source/places/gf/gfm/barnhouse_stone_orkney/models/stone.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.061
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.022
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.006
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 8.21,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.2546,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "monument-overview",
+      "position": [
+        3.4,
+        1.7,
+        -6
+      ],
+      "lookAt": [
+        0,
+        1.4687999999999999,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "weathered-profile",
+      "position": [
+        -4,
+        1.8,
+        -4
+      ],
+      "lookAt": [
+        0,
+        1.4687999999999999,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "crown-and-ground",
+      "position": [
+        5.6,
+        5,
+        2.8
+      ],
+      "lookAt": [
+        0,
+        1.4687999999999999,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The model places the named surviving upright. The orientation and stone surface contours are estimated from the photographs; the point anchor is directly mapped."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -0.4595180153846741,
+      -0.5699999928474426,
+      -0.599271297454834
+    ],
+    "max": [
+      0.6473214626312256,
+      3.113032579421997,
+      0.827983558177948
+    ]
+  },
+  "size": [
+    1.1068394780158997,
+    3.6830325722694397,
+    1.427254855632782
+  ],
+  "mesh": {
+    "triangles": 208,
+    "vertices": 624,
+    "materials": 1,
+    "bytes": 26480,
+    "sha256": "sha256:d774648fc9688ccdc3036f5492d2281d8ab5d12d78361f9052c9fede721561de"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

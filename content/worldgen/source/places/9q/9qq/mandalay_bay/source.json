@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mandalay_bay",
+  "kind": "static-structure",
+  "title": "Mandalay Bay",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mandalay_bay",
+        "output": "assets/places/9q/9qq/mandalay_bay/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4174ad679125d5212eaccbc9aa42b37bd71f33394a1565c67ba2b7d0bfb4ab85"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mandalay_bay",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mandalay-bay-gold-hotel-model",
+        "path": "models/mandalay-bay-gold-hotel-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

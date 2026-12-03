@@ -1,13 +1,389 @@
 {
+  "id": "b06_washington_monument",
   "planId": "B06",
-  "id": "molen.worldgen.structure.b06_washington_monument",
   "title": "Washington Monument",
-  "visualBrief": "Obelisk taper",
-  "size": [
-    60,
-    169,
-    58
+  "assetId": "molen.worldgen.structure.b06_washington_monument",
+  "category": "monument",
+  "mapFeatureId": "way/766761337",
+  "wikidataId": "Q178114",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.03525,
+    "latitude": 38.88948
+  },
+  "visualBrief": "The tapering marble obelisk has a visible change in stone color above the first construction campaign, inset heightside windows, and a steep pyramidal cap.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dq/dqc/b06_washington_monument/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.nps.gov/wamo/learn/historyculture/index.htm",
+    "https://www.openstreetmap.org/way/766761337"
   ],
-  "scaleBasis": "Stylized provisional dimensions in meters, pending measured site geometry and orientation.",
-  "geometrySource": "Original deterministic Molen mesh generator; no third-party model or bitmap texture."
+  "geographicProposal": {
+    "id": "b06-washington-monument",
+    "title": "Washington Monument",
+    "asset": "molen.worldgen.structure.b06_washington_monument",
+    "anchor": [
+      -77.03525,
+      38.88948
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 12.387904,
+    "bounds": [
+      -77.0353642823085,
+      38.88938043444411,
+      -77.03512081769523,
+      38.88957006570507
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q178114",
+      "names": [
+        "Washington Monument"
+      ],
+      "maxDistance": 125
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          9.141202,
+          -4.074294
+        ],
+        [
+          9.175861,
+          5.109563
+        ],
+        [
+          9.19319,
+          9.083665
+        ],
+        [
+          -7.85017,
+          9.028006
+        ],
+        [
+          -7.902158,
+          -7.981612
+        ],
+        [
+          9.123873,
+          -8.026139
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -7.902158,
+            -7.981612
+          ],
+          [
+            9.123873,
+            -8.026139
+          ],
+          [
+            9.141202,
+            -4.074294
+          ],
+          [
+            9.175861,
+            5.109563
+          ],
+          [
+            9.19319,
+            9.083665
+          ],
+          [
+            -7.85017,
+            9.028006
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/766761337",
+    "note": "The source uses the named OpenStreetMap outline and Protomaps building features in the east/south frame. The foundation datum is sampled from Terrarium.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:417261bcd898c9647ad14da3dc88328424268612873da9936ffdf12963b0de60"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.84
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.89
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.27,
+        "metallic": 0.12
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      }
+    },
+    "errorMeters": 4,
+    "module": "content/worldgen/source/places/dq/dqc/b06_washington_monument/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.52
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.12
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 0.15
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.645516,
+        60.945840000000004,
+        0.551026
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "overview",
+      "position": [
+        -138.5436599145834,
+        91.41876,
+        141.47538465122665
+      ],
+      "lookAt": [
+        0.645516,
+        79.56818,
+        0.551026
+      ],
+      "fov": 45
+    },
+    {
+      "name": "upper-elevation",
+      "position": [
+        60.61679267829762,
+        125.27756000000001,
+        55.31017103205073
+      ],
+      "lookAt": [
+        0.645516,
+        121.89168000000001,
+        0.551026
+      ],
+      "fov": 52
+    },
+    {
+      "name": "entry",
+      "position": [
+        -28.948645320679923,
+        28,
+        20.434300027284372
+      ],
+      "lookAt": [
+        0.645516,
+        28,
+        0.551026
+      ],
+      "fov": 64
+    }
+  ],
+  "limitations": [
+    "Exterior follows the visible silhouette and mapped components. The cladding and sculptural trim are reconstructed at landmark scale."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.902157783508301,
+      -2,
+      -8.033697128295898
+    ],
+    "max": [
+      9.350358963012695,
+      169.29400634765625,
+      9.135748863220215
+    ]
+  },
+  "size": [
+    17.252516746520996,
+    171.29400634765625,
+    17.169445991516113
+  ],
+  "mesh": {
+    "triangles": 131,
+    "vertices": 265,
+    "materials": 4,
+    "bytes": 13888,
+    "sha256": "sha256:4ed2bb33f159a42d40bd1733272e8e7d9b3c1568c51c47fb7f36e9f41054a1a7"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
 }

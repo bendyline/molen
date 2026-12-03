@@ -1,0 +1,105 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "candidateId": "bab_mansour_meknes",
+  "assetId": "molen.worldgen.structure.bab_mansour_meknes",
+  "placementId": "bab-mansour-meknes",
+  "placementHash": "sha256:7f47c2298cfc8287b6273e29dcf1ade1931e57bff3ee50502d631e0f322a1f63",
+  "runtimeShard": "structures/placements/cells/ey.json",
+  "anchor": [
+    -5.564596225,
+    33.8925596
+  ],
+  "heading": 0,
+  "datum": "sea-level",
+  "elevation": 521.86,
+  "mapIdentity": {
+    "name": "Bab Mansour",
+    "wikidataId": "Q2877688",
+    "featureIds": [
+      "way/1491842180",
+      "node/1544541381"
+    ]
+  },
+  "archive": "https://build.protomaps.com/20261128.pmtiles",
+  "tiles": [
+    {
+      "zoom": 15,
+      "x": 15877,
+      "y": 13101,
+      "hash": "sha256:450d768cc9aaa67480a1e1d6eb688741c5f68f94a79d9bf7a7a4b0453556ddef"
+    }
+  ],
+  "terrain": [
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/15877/13101.png",
+      "tile": {
+        "zoom": 15,
+        "x": 15877,
+        "y": 13101,
+        "hash": "sha256:3ef6c35586ad07c84787f7a68f46fbce5357098f78722c955e6bc03810a310f3"
+      }
+    }
+  ],
+  "replacementTest": {
+    "removed": [
+      35185863931012
+    ],
+    "originalCount": 65,
+    "preservedCount": 64,
+    "minimumCoverage": 0.84
+  },
+  "sourceFrames": {
+    "buildings": [
+      {
+        "id": 1491842180,
+        "pmBuildingId": 35185863931012,
+        "pmCoverage": 0.9951104202712465,
+        "areaM2": 661.56876851875
+      }
+    ],
+    "pmPoi": {
+      "layer": "pois",
+      "id": 35185863931012,
+      "properties": {
+        "name": "Bab Mansour",
+        "kind": "city_gate",
+        "min_zoom": 15
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.564602017402649,
+          33.89256502899708
+        ]
+      }
+    },
+    "namedPoint": {
+      "id": 1544541381,
+      "version": 11,
+      "coordinate": [
+        -5.5646391,
+        33.8925842
+      ],
+      "wikidata": "Q2877688"
+    },
+    "neighboringIds": [
+      35185863931013,
+      35185863931022,
+      52776580453108
+    ],
+    "entranceAzimuth": 321.76766015531973
+  },
+  "mediumFiTerrainFixture": {
+    "descriptor": {
+      "path": "terrain-review.terrain.json",
+      "hash": "sha256:6e738528f4ef21e8946f55fb434cd26c5fad6de8fcf0af6cefb1e1bbd04b9548"
+    },
+    "heightmap": {
+      "path": "terrain-review.height.png",
+      "hash": "sha256:77278ceb5b7a1f5c5479fb66ea0cd3cb117243d404ddf4859901c9a0f12915dd"
+    }
+  },
+  "groundRestoration": true,
+  "rendererUnloadPassed": true,
+  "notes": "The three portal faces turn 321.768 degrees toward Place el-Hedim. The exact mapped geometry agrees with 99.511 percent of the gate footprint in the PMTiles snapshot. The target replaces only the exact building while nearby mapped structures and plaza paving remain in the host."
+}

@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.epidaurus_hestiatorion_propylon",
+  "kind": "static-structure",
+  "title": "Hestiatorion Propylon at Epidaurus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.epidaurus_hestiatorion_propylon",
+        "output": "assets/places/sw/sw8/epidaurus_hestiatorion_propylon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8376cab67e492b909118e90a53f28204eaba8bfc3ddaa2349409392552fd99a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "epidaurus_hestiatorion_propylon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

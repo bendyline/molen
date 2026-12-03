@@ -1,0 +1,370 @@
+{
+  "id": "stoclet_house_garden",
+  "planId": "stoclet_house_garden",
+  "title": "Stoclet House Garden",
+  "assetId": "molen.worldgen.structure.stoclet_house_garden",
+  "category": "formal-garden",
+  "mapFeatureId": "way/1131113351",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 4.416173994541168,
+    "latitude": 50.83497493849387
+  },
+  "visualBrief": "White marble pergolas flank a stone-lined garden basin and octagonal fountain. A limestone terrace, gravel walks, clipped hedges and topiary continue the axis of the independently modeled Stoclet House.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u1/u15/stoclet_house_garden/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1298/maps/",
+    "https://doc.patrimoine.brussels/REGISTRE/AG/037_002.pdf",
+    "https://www.openstreetmap.org/way/1131113351"
+  ],
+  "geographicProposal": {
+    "id": "stoclet-house-garden",
+    "title": "Stoclet House Garden",
+    "asset": "molen.worldgen.structure.stoclet_house_garden",
+    "anchor": [
+      4.416173994541168,
+      50.83497493849387
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 92.26001,
+    "bounds": [
+      4.415461583606151,
+      50.834563976589955,
+      4.416977600624524,
+      50.835441800701396
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Stoclet House Garden",
+        "Jardin du Palais Stoclet",
+        "Stoclet Garden"
+      ],
+      "maxDistance": 25
+    },
+    "source": "https://www.openstreetmap.org/way/1131113351",
+    "note": "Place the principal garden hardscape and clipped plants inside the mapped parcel. All footprints, routes and existing terrain remain in their native layers.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:117cfa99786de3ffc425681c85eabe0670fcd880ec09dea67104ab9bb04cc9e6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_marble",
+        "roughness": 0.84
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "gravel": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.97
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "lawn": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.99
+      },
+      "foliage": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.96
+      },
+      "water": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.29,
+        "metallic": 0.09
+      }
+    },
+    "errorMeters": 3,
+    "module": "content/worldgen/source/places/u1/u15/stoclet_house_garden/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "gravel": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "foliage": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29,
+            "metallic": 0.09
+          }
+        },
+        "errorMeters": 1.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "gravel": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "foliage": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29,
+            "metallic": 0.09
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "gravel": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.99
+          },
+          "foliage": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "water": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29,
+            "metallic": 0.09
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.35,
+    "focus": {
+      "center": [
+        0,
+        1,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden-axes-and-parterres",
+      "position": [
+        -94.30460658400654,
+        75,
+        48.565843728239194
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "marble-pergolas-and-basin",
+      "position": [
+        11.647231601413772,
+        11,
+        37.6476027925156
+      ],
+      "lookAt": [
+        0.952704674145431,
+        1,
+        -2.844706277256309
+      ],
+      "fov": 55
+    },
+    {
+      "name": "from-the-terrace",
+      "position": [
+        0.022346241966640257,
+        4,
+        -15.811372509857263
+      ],
+      "lookAt": [
+        -4.450424394405339,
+        1,
+        16.437570462500894
+      ],
+      "fov": 53
+    },
+    {
+      "name": "west-topiary-and-clipped-hedges",
+      "position": [
+        -52.81043110776259,
+        9,
+        0.2415910020285672
+      ],
+      "lookAt": [
+        -23.070749194372286,
+        1,
+        -9.835676469382799
+      ],
+      "fov": 53
+    },
+    {
+      "name": "fountain-and-trellis-detail",
+      "position": [
+        7.885574637158656,
+        4,
+        14.241408379854857
+      ],
+      "lookAt": [
+        1.5789026267890622,
+        1,
+        1.5833718751823902
+      ],
+      "fov": 55
+    }
+  ],
+  "limitations": [
+    "Terrace, basin and pergola fine dimensions are interpreted at the scale of the property from the photographed arrangement. Tree crowns hide sections of the rear enclosure, where host vegetation and terrain supply context.",
+    "The design retains the visible formal precinct. Seasonal planting, the obscured outer grove and the private interior use their existing host context. The fountain has a still water surface and an interpreted umbrella catchment."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -40.6868896484375,
+      -0.6154335141181946,
+      -32.91029739379883
+    ],
+    "max": [
+      25.74024200439453,
+      3.369999885559082,
+      31.68083381652832
+    ]
+  },
+  "size": [
+    66.42713165283203,
+    3.9854333996772766,
+    64.59113121032715
+  ],
+  "mesh": {
+    "triangles": 6006,
+    "vertices": 12540,
+    "materials": 7,
+    "bytes": 527532,
+    "sha256": "sha256:24df1d7d12fead64ef9840985147fb5a274f6842f07b0b21363fe14ff1fc9560"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sabanc_merkez_camii",
+  "kind": "static-structure",
+  "title": "Sabancı Merkez Camii",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sabanc_merkez_camii",
+        "output": "assets/places/sy/sy9/sabanc_merkez_camii/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d4149d0e04ddaccdce23d2b7bfdb0c12689de8e5a1597fe7eb9411d61ef70529"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sabanc_merkez_camii",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "adana-sabanci-mosque-domes-and-six-minarets-model",
+        "path": "models/adana-sabanci-mosque-domes-and-six-minarets-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agrigento_ancient_gymnasium_south_course_shelter_long",
+  "kind": "static-structure",
+  "title": "Ancient Gymnasium South Course Shelter, Long",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "foundation-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agrigento_ancient_gymnasium_south_course_shelter_long",
+        "output": "assets/places/sq/sq9/agrigento_ancient_gymnasium_south_course_shelter_long/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0bcf18e2d666ee02286bdd0baada1eff1de38a61e9661eba5888c74c50e21d9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agrigento_ancient_gymnasium_south_course_shelter_long",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "shelter",
+        "path": "models/shelter.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "source-review.json",
+      "site-preview.png",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gatchina_palace",
+  "kind": "static-structure",
+  "title": "Gatchina Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gatchina_palace",
+        "output": "assets/places/ud/udt/gatchina_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:551c088ce69e4c3c4737e5621f75b9df585643bbbc13c3a50a97e7bfca842df2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gatchina_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "great-gatchina-palace-model",
+        "path": "models/great-gatchina-palace-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

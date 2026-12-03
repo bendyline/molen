@@ -1,0 +1,253 @@
+{
+  "id": "ruins_of_loropeni",
+  "planId": "ruins_of_loropeni",
+  "title": "Ruins of Loropéni",
+  "assetId": "molen.worldgen.structure.ruins_of_loropeni",
+  "category": "archaeological_site",
+  "mapFeatureId": "way/83179261",
+  "wikidataId": "Q1269931",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.562991,
+    "latitude": 10.310194
+  },
+  "visualBrief": "The roofless Loropéni enclosure with weathered laterite walls, breaks in the enclosure and surviving internal wall traces.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ec/ecv/ruins_of_loropeni/models/loropeni-standing-laterite-enclosure-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1225/",
+    "https://www.unesco.org/sites/default/files/medias/fichiers/2025/01/Enhanced-Protection-List-2024_Eng_compressed.pdf",
+    "https://www.openstreetmap.org/way/83179261"
+  ],
+  "geographicProposal": {
+    "id": "ruins-of-loropeni",
+    "title": "Ruins of Loropéni",
+    "asset": "molen.worldgen.structure.ruins_of_loropeni",
+    "anchor": [
+      -3.562991,
+      10.310194
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 361.377785,
+    "bounds": [
+      -3.5635203611666446,
+      10.309681334895334,
+      -3.5624810388375168,
+      10.310702765883532
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "wikidata": "Q1269931",
+      "names": [
+        "Ruins of Loropéni",
+        "Ruines de Loropéni"
+      ],
+      "maxDistance": 134
+    },
+    "source": "https://www.openstreetmap.org/way/83179261",
+    "note": "The body aligns to the named enclosure and exact OSM ruins traces. Satellite imagery shows the enclosure around the updated coordinate, consistent with UNESCO’s Enhanced Protection register.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c2de2f75804cb163b0c4a65f813c11e7dff711af413e22c5b1928287cb7da90a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.99
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.99
+      },
+      "crest": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 2.72,
+    "module": "content/worldgen/source/places/ec/ecv/ruins_of_loropeni/models/loropeni-standing-laterite-enclosure-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "crest": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.64
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "crest": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "crest": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.065
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 362.062119,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.6843339999999998,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "laterite-enclosure-and-open-compartments",
+      "position": [
+        -118,
+        98.684334,
+        109
+      ],
+      "lookAt": [
+        0,
+        0.684334,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "curved-corner-and-low-wall-ruins",
+      "position": [
+        68,
+        12.684334,
+        78
+      ],
+      "lookAt": [
+        13,
+        2.684334,
+        29
+      ],
+      "fov": 65
+    },
+    {
+      "name": "standing-west-wall-and-collapsed-gap",
+      "position": [
+        -70,
+        4.684334,
+        -20
+      ],
+      "lookAt": [
+        -41,
+        2.684334,
+        -2
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "Standing heights, individual fallen stones and crest erosion are approximated. Vegetation and the approach path come from host data."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -57.120235443115234,
+      -3.829771041870117,
+      -55.53063201904297
+    ],
+    "max": [
+      54.74320983886719,
+      5.828778266906738,
+      55.968936920166016
+    ]
+  },
+  "size": [
+    111.86344528198242,
+    9.658549308776855,
+    111.49956893920898
+  ],
+  "mesh": {
+    "triangles": 3140,
+    "vertices": 8700,
+    "materials": 3,
+    "bytes": 353344,
+    "sha256": "sha256:84d1b5d9d1d5b470a66c42ea80db9d661961dcf8cbf821264e0fcc04797fc748"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

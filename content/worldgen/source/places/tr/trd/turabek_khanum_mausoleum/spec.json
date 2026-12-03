@@ -1,0 +1,503 @@
+{
+  "id": "turabek_khanum_mausoleum",
+  "planId": "turabek_khanum_mausoleum",
+  "title": "Turabek Khanum Mausoleum",
+  "assetId": "molen.worldgen.structure.turabek_khanum_mausoleum",
+  "category": "historic-mausoleum",
+  "mapFeatureId": "way/327393110",
+  "wikidataId": "Q18401485",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 59.13708581114424,
+    "latitude": 42.31120150772787
+  },
+  "visualBrief": "Turabek Khanum’s standing polygonal brick chamber rises behind its south-facing pishtaq. Part of the turquoise roof survives above the lower intact interior dome with blue geometric mosaic.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tr/trd/turabek_khanum_mausoleum/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1199/maps/",
+    "https://whc.unesco.org/uploads/nominations/1199.pdf#page=217",
+    "https://turkmenistan.gov.tm/en/post/55891/mausoleum-turabek-khanym-another-masterpiece-architecture-city-kunya-urgench",
+    "https://www.openstreetmap.org/way/327393110"
+  ],
+  "geographicProposal": {
+    "id": "turabek-khanum-mausoleum",
+    "title": "Turabek Khanum Mausoleum",
+    "asset": "molen.worldgen.structure.turabek_khanum_mausoleum",
+    "anchor": [
+      59.13708581114424,
+      42.31120150772787
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 70.17688134791919,
+    "bounds": [
+      59.136958104795866,
+      42.31105434048702,
+      59.13721539520378,
+      42.31136006517693
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q18401485",
+      "names": [
+        "Turabek Khanum Mausoleum",
+        "Turabeg Khanym Mausoleum",
+        "Törebeg Hanym Mausoleum",
+        "Turabek-Khanym Mausoleum",
+        "Toʻrabekxonim maqbarasi"
+      ],
+      "maxDistance": 9
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.5991173615876,
+          13.12541348581038
+        ],
+        [
+          -1.0299260637016012,
+          13.236732747012548
+        ],
+        [
+          6.066117670030535,
+          13.348052005596461
+        ],
+        [
+          5.119429701023746,
+          5.667018995568684
+        ],
+        [
+          8.198223617497671,
+          2.0046104360958132
+        ],
+        [
+          8.667451567597352,
+          -1.613272239211556
+        ],
+        [
+          8.23115189448215,
+          -4.741350765438082
+        ],
+        [
+          6.560041827722345,
+          -7.646791502371576
+        ],
+        [
+          3.2425179012099425,
+          -9.52809285084033
+        ],
+        [
+          4.740754513070074,
+          -15.439167241541634
+        ],
+        [
+          -4.0675596337986955,
+          -15.650674704101489
+        ],
+        [
+          -2.4129137052386698,
+          -10.118086869107072
+        ],
+        [
+          -5.574028315051178,
+          -7.07906160780591
+        ],
+        [
+          -8.084809450471985,
+          -3.494571968027981
+        ],
+        [
+          -8.51287705360991,
+          1.9600826605031494
+        ],
+        [
+          -5.886846948450966,
+          5.065894318050421
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Native way 327393110, Q18401485 and the named archive tomb 35184699481942 confirm the individual mapped structure. Seyit Ahmet and the public approach are independent."
+    },
+    "source": "https://www.openstreetmap.org/way/327393110",
+    "note": "Replaces only the named Turabek Khanum extrusion. The public footway remains mapped and walkable into the open portal. The independent Seyit Ahmet Mausoleum stays separate.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9178163055e3c554e034e00dede5188897f1c7f9731d26d84490886fb66fcbf4"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "brick_stack",
+        "roughness": 0.955,
+        "metallic": 0
+      },
+      "tile": {
+        "slot": "trim",
+        "graph": "brick_glazed",
+        "roughness": 0.82,
+        "metallic": 0.03
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "plaster": {
+        "slot": "roof",
+        "graph": "plaster_lime",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "beam": {
+        "slot": "window",
+        "localRef": "color:#51544d",
+        "name": "Historic iron grille",
+        "roughness": 0.96
+      },
+      "aperture": {
+        "slot": "door",
+        "localRef": "color:#51493d",
+        "name": "Deep shadow backing",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 1.32,
+    "module": "content/worldgen/source/places/tr/trd/turabek_khanum_mausoleum/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.955,
+            "metallic": 0
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "brick_glazed",
+            "roughness": 0.82,
+            "metallic": 0.03
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "plaster": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "beam": {
+            "slot": "window",
+            "localRef": "color:#51544d",
+            "name": "Historic iron grille",
+            "roughness": 0.96
+          },
+          "aperture": {
+            "slot": "door",
+            "localRef": "color:#51493d",
+            "name": "Deep shadow backing",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.52
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.955,
+            "metallic": 0
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "brick_glazed",
+            "roughness": 0.82,
+            "metallic": 0.03
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "plaster": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "beam": {
+            "slot": "window",
+            "localRef": "color:#51544d",
+            "name": "Historic iron grille",
+            "roughness": 0.96
+          },
+          "aperture": {
+            "slot": "door",
+            "localRef": "color:#51493d",
+            "name": "Deep shadow backing",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.185
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.955,
+            "metallic": 0
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "brick_glazed",
+            "roughness": 0.82,
+            "metallic": 0.03
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "plaster": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "beam": {
+            "slot": "window",
+            "localRef": "color:#51544d",
+            "name": "Historic iron grille",
+            "roughness": 0.96
+          },
+          "aperture": {
+            "slot": "door",
+            "localRef": "color:#51493d",
+            "name": "Deep shadow backing",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.064
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 70.17688134791919,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        10,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southern-portal-and-surviving-crown",
+      "position": [
+        -32.54961952361067,
+        23,
+        33.474203035594186
+      ],
+      "lookAt": [
+        -0.01954820183325619,
+        10,
+        1.1998407676875653
+      ],
+      "fov": 51
+    },
+    {
+      "name": "southern-portal-and-footway",
+      "position": [
+        1.8480615382405547,
+        5.4,
+        40.03541767673813
+      ],
+      "lookAt": [
+        -0.18733693423537182,
+        9.2,
+        11.498474023672502
+      ],
+      "fov": 50
+    },
+    {
+      "name": "polygonal-galleries-and-recesses",
+      "position": [
+        -28.992893852143954,
+        11,
+        -0.6723883389182855
+      ],
+      "lookAt": [
+        0.06516067277752063,
+        8,
+        -3.999469225625218
+      ],
+      "fov": 55
+    },
+    {
+      "name": "surviving-turquoise-crown",
+      "position": [
+        -22.736305356234922,
+        27,
+        -16.372550770971614
+      ],
+      "lookAt": [
+        0.03420935320819833,
+        15.3,
+        -2.0997213434532394
+      ],
+      "fov": 48
+    },
+    {
+      "name": "north-chamber-and-rear-facets",
+      "position": [
+        28.53386012979107,
+        13,
+        -32.5394964019654
+      ],
+      "lookAt": [
+        0.11403117736066111,
+        9,
+        -6.999071144844131
+      ],
+      "fov": 54
+    },
+    {
+      "name": "vestibule-open-to-interior",
+      "position": [
+        -0.8752242263288073,
+        2.5,
+        16.88798337734992
+      ],
+      "lookAt": [
+        -0.3374275787689657,
+        4.7,
+        2.294807754276186
+      ],
+      "fov": 69
+    },
+    {
+      "name": "interior-stellar-tilework",
+      "position": [
+        -0.37062461981263756,
+        6.65,
+        -1.8062772188091
+      ],
+      "lookAt": [
+        -0.2157574733933778,
+        18,
+        -2.1037938855018345
+      ],
+      "fov": 72
+    }
+  ],
+  "limitations": [
+    "The current standing above-ground masonry includes the south portal and accessible hall, the exposed inner crown and the surviving turquoise fragments. The absent conical exterior crown is represented by surviving masonry only.",
+    "The mapped footprint and alignment determine the wall faces and threshold. Individual brick repairs, relief, intact dome height, and decorative stars were proportioned from the visual records.",
+    "The decorative pattern represents the colors and radial arrangement of the mosaic using shared material and geometry. Archeological substructure and separately mapped buildings are outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.63209342956543,
+      -2.2200000286102295,
+      -15.77675724029541
+    ],
+    "max": [
+      8.779945373535156,
+      20.956655502319336,
+      14.36263370513916
+    ]
+  },
+  "size": [
+    17.412038803100586,
+    23.176655530929565,
+    30.13939094543457
+  ],
+  "mesh": {
+    "triangles": 18719,
+    "vertices": 41343,
+    "materials": 7,
+    "bytes": 1717092,
+    "sha256": "sha256:656d987956c2b7a8fa2380c6a0e29b1c2c94df2703c0a86ab26552249a9e3a9e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

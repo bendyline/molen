@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yangseongdang_lecture_hall_donamseowon",
+  "kind": "static-structure",
+  "title": "Yangseongdang Lecture Hall, Donamseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yangseongdang_lecture_hall_donamseowon",
+        "output": "assets/places/wy/wy6/yangseongdang_lecture_hall_donamseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c8825746e7ff387b8b299ed7c49718d73574fe81bbd99e526e72aa9d9e49c317"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yangseongdang_lecture_hall_donamseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "reference-rights/aerial-identity.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

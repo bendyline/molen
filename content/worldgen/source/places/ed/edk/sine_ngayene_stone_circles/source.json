@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sine_ngayene_stone_circles",
+  "kind": "static-structure",
+  "title": "Sine Ngayène Stone Circles",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "stone-layout.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sine_ngayene_stone_circles",
+        "output": "assets/places/ed/edk/sine_ngayene_stone_circles/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a7ff341b48d3076b65ff537a604cfdd24202fbe7b3b6be729a579a619559006f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sine_ngayene_stone_circles",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

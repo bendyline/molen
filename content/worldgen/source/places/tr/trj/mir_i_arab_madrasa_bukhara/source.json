@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mir_i_arab_madrasa_bukhara",
+  "kind": "static-structure",
+  "title": "Mir-i Arab Madrasa at Bukhara",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mir_i_arab_madrasa_bukhara",
+        "output": "assets/places/tr/trj/mir_i_arab_madrasa_bukhara/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d34bc8c2cb81a87253a47543611d468927f43aa9c966d49b668c9782b5c743b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mir_i_arab_madrasa_bukhara",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

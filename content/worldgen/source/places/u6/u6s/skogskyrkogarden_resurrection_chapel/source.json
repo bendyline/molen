@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.skogskyrkogarden_resurrection_chapel",
+  "kind": "static-structure",
+  "title": "Chapel of Resurrection, Skogskyrkogården",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.skogskyrkogarden_resurrection_chapel",
+        "output": "assets/places/u6/u6s/skogskyrkogarden_resurrection_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5feb5dfab3c61b8a7799f843a6749060dfb63c3ec50b6a959ce4dd68ba78036d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "skogskyrkogarden_resurrection_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "resurrection-chapel",
+        "path": "models/resurrection-chapel.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

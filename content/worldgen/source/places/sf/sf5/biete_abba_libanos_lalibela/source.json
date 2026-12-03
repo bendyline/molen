@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.biete_abba_libanos_lalibela",
+  "kind": "static-structure",
+  "title": "Biete Abba Libanos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.biete_abba_libanos_lalibela",
+        "output": "assets/places/sf/sf5/biete_abba_libanos_lalibela/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fc682753abe61a939286699f9da9cc10e2d84005b381370921482084acd8c0b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "biete_abba_libanos_lalibela",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "biete-abba-libanos-lalibela-rock-cut-model",
+        "path": "models/biete-abba-libanos-lalibela-rock-cut-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

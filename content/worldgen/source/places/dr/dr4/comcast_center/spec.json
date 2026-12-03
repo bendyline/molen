@@ -1,0 +1,424 @@
+{
+  "id": "comcast_center",
+  "planId": "comcast_center",
+  "title": "Comcast Center",
+  "assetId": "molen.worldgen.structure.comcast_center",
+  "category": "skyscraper",
+  "mapFeatureId": "way/42785026",
+  "wikidataId": "Q1113808",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.168667,
+    "latitude": 39.954744
+  },
+  "visualBrief": "Philadelphia’s Comcast Center rises above a glass atrium with a faceted blue-silver crown, sloping shoulder walls and a dark service slot below the roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/dr/dr4/comcast_center/models/comcast-center-silver-obelisk-and-atrium-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.ramsa.com/index.php/projects/project/comcast-center",
+    "https://www.openstreetmap.org/way/42785026"
+  ],
+  "geographicProposal": {
+    "id": "comcast-center",
+    "title": "Comcast Center",
+    "asset": "molen.worldgen.structure.comcast_center",
+    "anchor": [
+      -75.168667,
+      39.954744
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 9.342235,
+    "bounds": [
+      -75.16914353782,
+      39.95436783738407,
+      -75.16811586217811,
+      39.955046664685554
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1113808",
+      "names": [
+        "Comcast Center",
+        "Comcast Center",
+        "Comcast Tower"
+      ],
+      "maxDistance": 152.25
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          35.848044,
+          -22.464306
+        ],
+        [
+          14.122474,
+          -25.892958
+        ],
+        [
+          -2.611164,
+          -28.542371
+        ],
+        [
+          -2.850094,
+          -27.050684
+        ],
+        [
+          -20.232257,
+          -29.844814
+        ],
+        [
+          -31.735034,
+          -31.692725
+        ],
+        [
+          -33.492877,
+          -20.449418
+        ],
+        [
+          -33.637941,
+          -19.44754
+        ],
+        [
+          -35.609114,
+          -6.868416
+        ],
+        [
+          -36.837898,
+          0.823764
+        ],
+        [
+          -38.664006,
+          12.501169
+        ],
+        [
+          -32.613955,
+          13.469646
+        ],
+        [
+          -31.27424,
+          5.009375
+        ],
+        [
+          -19.080273,
+          6.935201
+        ],
+        [
+          -18.073353,
+          0.623389
+        ],
+        [
+          -13.832345,
+          1.302438
+        ],
+        [
+          -15.931516,
+          14.571707
+        ],
+        [
+          -9.821733,
+          15.540185
+        ],
+        [
+          -11.75024,
+          27.718503
+        ],
+        [
+          -12.70596,
+          33.774259
+        ],
+        [
+          25.830048,
+          39.874537
+        ],
+        [
+          26.785768,
+          33.818786
+        ],
+        [
+          28.714275,
+          21.618214
+        ],
+        [
+          35.395784,
+          22.675747
+        ],
+        [
+          37.631487,
+          8.560464
+        ],
+        [
+          41.693298,
+          9.194984
+        ],
+        [
+          45.029786,
+          -11.989119
+        ],
+        [
+          36.863497,
+          -13.280427
+        ],
+        [
+          37.145093,
+          -15.094938
+        ],
+        [
+          34.738726,
+          -15.484557
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features."
+    },
+    "source": "https://www.openstreetmap.org/way/42785026",
+    "note": "The named parcel and native part outlines set the office tower shoulder directions, podium volumes and measured roof heights.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:3bf632ef7ecc0b7eec1724351ed979dcda28017945b0a8faa424c32795295ee5"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.49
+      },
+      "lowGlass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.58
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless",
+        "roughness": 0.64
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.93
+      }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/dr/dr4/comcast_center/models/comcast-center-silver-obelisk-and-atrium-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.49
+          },
+          "lowGlass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.49
+          },
+          "lowGlass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.49
+          },
+          "lowGlass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 9.562907000000001,
+    "scale": 1,
+    "focus": {
+      "center": [
+        14.935405200000002,
+        144.220672,
+        -5.626098933333334
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "faceted-comcast-center",
+      "position": [
+        210,
+        128.220672,
+        212
+      ],
+      "lookAt": [
+        0,
+        133.220672,
+        0
+      ],
+      "fov": 61
+    },
+    {
+      "name": "atrium-and-plaza-entry",
+      "position": [
+        8,
+        8.220672,
+        82
+      ],
+      "lookAt": [
+        10,
+        27.220672,
+        0
+      ],
+      "fov": 66
+    },
+    {
+      "name": "faceted-crown-and-service-slot",
+      "position": [
+        -85,
+        263.220672,
+        129
+      ],
+      "lookAt": [
+        8,
+        263.220672,
+        0
+      ],
+      "fov": 59
+    }
+  ],
+  "limitations": [
+    "Reflectivity is approximated with shared glass. Interior screen, lobby installations and sky reflections are outside scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -38.82054138183594,
+      -0.8369050025939941,
+      -31.849111557006836
+    ],
+    "max": [
+      45.07720184326172,
+      296.9466857910156,
+      40.031005859375
+    ]
+  },
+  "size": [
+    83.89774322509766,
+    297.7835907936096,
+    71.88011741638184
+  ],
+  "mesh": {
+    "triangles": 3273,
+    "vertices": 6623,
+    "materials": 4,
+    "bytes": 280612,
+    "sha256": "sha256:359aa869f4cc282af0917eb5472b63850f5e39329efeb6bd95899172fea2bb06"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

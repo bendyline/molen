@@ -1,0 +1,59 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.grand_aghlabid_basin",
+  "kind": "static-structure",
+  "title": "Grand Aghlabid Basin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.grand_aghlabid_basin",
+        "output": "assets/places/sn/snr/grand_aghlabid_basin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2004a12417fb3a825566ff62cd19a57a1fcf4ccccb41fd3db5161f8b2feac5a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "grand_aghlabid_basin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      },
+      {
+        "id": "basin-geometry",
+        "path": "models/basin-geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

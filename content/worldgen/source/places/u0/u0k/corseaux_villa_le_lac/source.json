@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.corseaux_villa_le_lac",
+  "kind": "static-structure",
+  "title": "Villa Le Lac, Corseaux",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.corseaux_villa_le_lac",
+        "output": "assets/places/u0/u0k/corseaux_villa_le_lac/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c949b572ad58548d16307c20a4000c05b8dbab1afe66782ed487690788ea0d15"
+      }
+    ],
+    "generators": [
+      {
+        "id": "corseaux_villa_le_lac",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "le-lac",
+        "path": "models/le-lac.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

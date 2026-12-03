@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ladomirova_saint_michael_wooden_church",
+  "kind": "static-structure",
+  "title": "Wooden Church of Saint Michael the Archangel, Ladomirová",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ladomirova_saint_michael_wooden_church",
+        "output": "assets/places/u2/u2z/ladomirova_saint_michael_wooden_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee96c6b06091a4b42aeb0ae48986e65bd5f28ee7c8b69ea194ef5d7e8eeb06b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ladomirova_saint_michael_wooden_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/native-placement-features.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,450 @@
+{
+  "id": "padua_goethe_palm_greenhouse",
+  "planId": "padua_goethe_palm_greenhouse",
+  "title": "Goethe’s Palm Greenhouse, Botanical Garden of Padua",
+  "assetId": "molen.worldgen.structure.padua_goethe_palm_greenhouse",
+  "category": "historic-glasshouse",
+  "mapFeatureId": "way/131987890",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.881022809375,
+    "latitude": 45.399399296875
+  },
+  "visualBrief": "The current 13-metre protective octagonal greenhouse with pale masonry piers, dark green sashes, lightly reflective glass, raised ventilation band and an interior representation of the historic multi-stem fan palm.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u20/padua_goethe_palm_greenhouse/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/824/",
+    "https://ortobotanico1545.it/en/goethes-palm/",
+    "https://www.giuseppezaccaria.it/site/palma-di-goethe-una-nuova-serra-per-valorizzarla/",
+    "https://ilregistrodeglialberi.it/3248-palma-di-goethe-palma-di-san-pietro-padova-pd-veneto",
+    "https://commons.wikimedia.org/wiki/File:Padova,_Orto_botanico,_Palma_di_Goethe_(1).jpg",
+    "https://build.protomaps.com/20261130.pmtiles",
+    "https://www.openstreetmap.org/way/131987890"
+  ],
+  "geographicProposal": {
+    "id": "padua-goethe-palm-greenhouse",
+    "title": "Goethe’s Palm Greenhouse, Botanical Garden of Padua",
+    "asset": "molen.worldgen.structure.padua_goethe_palm_greenhouse",
+    "anchor": [
+      11.881022809375,
+      45.399399296875
+    ],
+    "heading": -0.618506315174,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 13.98331,
+    "bounds": [
+      11.880951805200253,
+      45.399349440988075,
+      11.881093813549748,
+      45.39944915276193
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Goethe’s Palm Greenhouse, Botanical Garden of Padua",
+        "Goethe Palm greenhouse",
+        "Serra della Palma di Goethe"
+      ],
+      "maxDistance": 8
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.82778,
+          -2.80158
+        ],
+        [
+          0.3666,
+          -3.33393
+        ],
+        [
+          1.65765,
+          -2.9661
+        ],
+        [
+          2.72864,
+          -2.18434
+        ],
+        [
+          3.40875,
+          -0.86709
+        ],
+        [
+          3.45486,
+          0.64404
+        ],
+        [
+          3.08704,
+          1.93509
+        ],
+        [
+          2.0129,
+          2.95683
+        ],
+        [
+          0.7449,
+          3.34457
+        ],
+        [
+          -0.76622,
+          3.39068
+        ],
+        [
+          -2.54352,
+          2.3396
+        ],
+        [
+          -3.22363,
+          1.02234
+        ],
+        [
+          -3.26974,
+          -0.48878
+        ],
+        [
+          -2.7311,
+          -1.9014
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the exact independently mapped greenhouse polygon. Retain the garden walls, footpaths, aquatic beds and all other buildings."
+    },
+    "source": "https://www.openstreetmap.org/way/131987890",
+    "note": "Anchor within the independently mapped greenhouse footprint by the named Goethe’s Palm. Orient the glazed approach toward the garden using the daylight photographs and adjacent mapped path.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:43cec2135d5936333c1fa705b151ed0923856e9b0daad07856b3005a62a329c9"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.89
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.18
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "greenhouse-glazing",
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.28
+        ],
+        "doubleSided": true,
+        "roughness": 0.32,
+        "metallic": 0.07
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.94
+      },
+      "leaf": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "name": "fan-palm-fronds",
+        "doubleSided": true,
+        "roughness": 0.94
+      },
+      "soil": {
+        "slot": "foundation",
+        "graph": "gravel",
+        "roughness": 0.97
+      }
+    },
+    "errorMeters": 0.72,
+    "module": "content/worldgen/source/places/u2/u20/padua_goethe_palm_greenhouse/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.89
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "greenhouse-glazing",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.28
+            ],
+            "doubleSided": true,
+            "roughness": 0.32,
+            "metallic": 0.07
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "leaf": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "fan-palm-fronds",
+            "doubleSided": true,
+            "roughness": 0.94
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.89
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "greenhouse-glazing",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.28
+            ],
+            "doubleSided": true,
+            "roughness": 0.32,
+            "metallic": 0.07
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "leaf": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "fan-palm-fronds",
+            "doubleSided": true,
+            "roughness": 0.94
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.89
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "greenhouse-glazing",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.28
+            ],
+            "doubleSided": true,
+            "roughness": 0.32,
+            "metallic": 0.07
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "leaf": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "fan-palm-fronds",
+            "doubleSided": true,
+            "roughness": 0.94
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "gravel",
+            "roughness": 0.97
+          }
+        },
+        "errorMeters": 0.026
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5.9,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "greenhouse-pale-piers-and-green-sashes",
+      "position": [
+        6.4,
+        4.15,
+        12
+      ],
+      "lookAt": [
+        0,
+        6.1,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "raised-clerestory-and-octagonal-roof",
+      "position": [
+        8.4,
+        15.9,
+        13
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "entrance-and-interior-palm-from-path",
+      "position": [
+        -3.8,
+        1.7,
+        8.5
+      ],
+      "lookAt": [
+        0,
+        4.05,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "rear-masonry-and-glazed-side",
+      "position": [
+        -8.7,
+        8,
+        -7.1
+      ],
+      "lookAt": [
+        0,
+        6.9,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "limitations": [
+    "The greenhouse shell retains its observed 2015 restored appearance. Glazing elevations, detailed hardware and the back wall divisions are estimated from photographs. No moving panels or HVAC equipment.",
+    "The palm uses simplified branching and leaf geometry with no individual plant survey. The nineteenth-century range, perimeter garden enclosure and historic collections are separate."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.1388025283813477,
+      -0.23999999463558197,
+      -3.1418473720550537
+    ],
+    "max": [
+      3.1388025283813477,
+      13,
+      3.1388025283813477
+    ]
+  },
+  "size": [
+    6.277605056762695,
+    13.239999994635582,
+    6.280649900436401
+  ],
+  "mesh": {
+    "triangles": 18392,
+    "vertices": 43304,
+    "materials": 6,
+    "bytes": 1783304,
+    "sha256": "sha256:abf171d4988dafc876ef2f90f8b985352a81b6de50786433ac659c32dbb5b63d"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

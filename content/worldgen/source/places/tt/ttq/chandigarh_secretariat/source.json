@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chandigarh_secretariat",
+  "kind": "static-structure",
+  "title": "Secretariat, Chandigarh",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chandigarh_secretariat",
+        "output": "assets/places/tt/ttq/chandigarh_secretariat/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:24bbec567a48108dbbda978bad0e8131c4dea781793e2fb988e1e265a3a39415"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chandigarh_secretariat",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "secretariat",
+        "path": "models/secretariat.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

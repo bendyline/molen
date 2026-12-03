@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Igreja Matriz de Nossa Senhora dos Remédios, Paraty",
+  "seed": "igreja_matriz_nossa_senhora_dos_remedios_paraty",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [67.60470038157112, 5.58, -0.942328137114379],
+    "lookAt": [25.80952060824403, 8.27, -0.28279139418822574],
+    "fov": 43
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.igreja_matriz_nossa_senhora_dos_remedios_paraty",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [0.7192214027015519, 0.81, -0.5445370271120343],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

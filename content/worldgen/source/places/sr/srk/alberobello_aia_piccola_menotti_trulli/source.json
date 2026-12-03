@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alberobello_aia_piccola_menotti_trulli",
+  "kind": "static-structure",
+  "title": "Aia Piccola trulli along Via Ciro Menotti",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alberobello_aia_piccola_menotti_trulli",
+        "output": "assets/places/sr/srk/alberobello_aia_piccola_menotti_trulli/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8892a4d54500c0cafdb7bd0d2e08ba90ad73520086e62420e84cae799fd9da0d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alberobello_aia_piccola_menotti_trulli",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/verdi-controls.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "format": "molen/world-heritage-terrain-review@1",
+  "targetId": "alberobello_piazza_del_mercato_stock_paving",
+  "unescoId": "787",
+  "componentId": "787-002",
+  "status": "reviewed",
+  "reviewedOn": "2026-11-30",
+  "scope": "The mapped paved pedestrian core of Piazza Ventisette Maggio, historically Piazza del Mercato, and its surrounding native street approach. The reviewed surface covers roughly 203.32 m² inside and beside the broader inscribed market area.",
+  "references": [
+    "https://whc.unesco.org/en/list/787/maps/",
+    "https://whc.unesco.org/en/documents/101254",
+    "https://www.openstreetmap.org/way/364902356",
+    "https://www.comune.alberobello.ba.it/vivere-il-comune/luoghi/museo-del-territorio-ex-casa-pezzolla/",
+    "https://www.borghistoriciditalia.it/alberobello/museo-del-territorio-casa-pezzolla"
+  ],
+  "referencesSeen": [
+    {
+      "source": "https://www.comune.alberobello.ba.it/vivere-il-comune/luoghi/museo-del-territorio-ex-casa-pezzolla/",
+      "author": "Comune di Alberobello",
+      "observation": "The current square is the former Piazza delle Erbe market area beside the museum. This establishes the historical market name and relation to the current mapped public space."
+    },
+    {
+      "source": "https://www.borghistoriciditalia.it/alberobello/museo-del-territorio-casa-pezzolla",
+      "author": "Borghi storici d’Italia reference photograph",
+      "license": "Local reference observation only.",
+      "sha256": "sha256:ccbf832433e026a70a82af507fc64f41c536ab86b295430eaf74c73d550f3f3e",
+      "observation": "The adjacent approach shows subdued warm-gray and cream stone paving beside darker road and white limewashed trulli. The checked stock plaza is subdued warm-gray under daylight, with simplified paving detail."
+    }
+  ],
+  "sources": {
+    "vectorArchive": "https://build.protomaps.com/20261128.pmtiles",
+    "tiles": [
+      {
+        "zoom": 15,
+        "x": 17952,
+        "y": 12311,
+        "hash": "sha256:d3982aeeb7f5e20e5318478081aea9bcb84037e71bd429239b7a310d1d9c5be5"
+      },
+      {
+        "zoom": 15,
+        "x": 17953,
+        "y": 12311,
+        "hash": "sha256:a15c317cc34ded702c5a46681fbf10d3fc9e895de784c2c226263e1de2c5c745"
+      }
+    ],
+    "terrain": [
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17952/12311.png",
+        "hash": "sha256:0cbfcdab783eebce58568d07f43a24680a67ae0022f45953d9b1bbbeb7bbcaf2"
+      },
+      {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17953/12311.png",
+        "hash": "sha256:d1765511d21c45ae117e92d8901d9c144205ed0062442294124aa34a1b25f13d"
+      }
+    ],
+    "nativePedestrianArea": {
+      "type": "way",
+      "id": 364902356,
+      "version": 4,
+      "archiveFeatureId": 35184736991188,
+      "surface": "paving_stones"
+    },
+    "nativeStreet": { "archiveFeatureId": 35184486215760, "name": "Piazza Ventisette Maggio" }
+  },
+  "relatedAssets": [
+    {
+      "id": "molen.worldgen.structure.alberobello_museo_storico",
+      "review": "content/worldgen/source/places/sr/srk/alberobello_museo_storico/placement-report.json",
+      "placementHash": "sha256:50421d5c4ea3fc4f4e46ba5b6be723ba23aa5cc0dbcf455988b8c0c12a058af3",
+      "sourceHash": "sha256:1f5096ea0a383e36712feabdb8225ec50377ef1714a9ffa06aebcae3d9f91137",
+      "closeupHash": "sha256:7faebbea79cbc7e4f8c875cc16d2f650602aebc5df6ff15a334d7f2be5603b35"
+    }
+  ],
+  "fit": {
+    "phases": ["native before load", "museum loaded", "native restored"],
+    "buildingCounts": [71, 69, 71],
+    "sourceArraysUnchanged": true,
+    "unalteredNativeSource": true,
+    "exactPavingVerticesUnchanged": true,
+    "areaSquareMetres": 203.32278252748242,
+    "pedestrianSurfaceMesh": "surface:areas",
+    "surfaceAndGroundProbeCount": 230,
+    "originalGroundElevationRangeMetres": [423.02499244459995, 423.36309287914344],
+    "standardRenderOffsetMetres": [0.3798545090721177, 0.38001284261957835],
+    "nativeBoundary": [
+      { "coordinate": [17.238597571849827, 40.78407530231456], "height": 423.24029685110645 },
+      { "coordinate": [17.238737046718597, 40.78416669302177], "height": 423.3827211974453 },
+      { "coordinate": [17.238766551017758, 40.78416466211854], "height": 423.3358093882696 },
+      { "coordinate": [17.23884701728821, 40.78406920959628], "height": 423.0351870899243 },
+      { "coordinate": [17.238841652870175, 40.784036715089314], "height": 422.9875483734139 },
+      { "coordinate": [17.238610982894897, 40.784036715089314], "height": 423.15228320338315 }
+    ],
+    "retainedStreetIds": [35184486215760, 35184688502980],
+    "streetGradeProbeCount": 48
+  },
+  "runtimeProofHash": "sha256:6496180ec5b54dc160975370d521a3b2532fc9642867153471ac9b19231c2908",
+  "views": [
+    {
+      "name": "stock-square-before-museum",
+      "sha256": "sha256:227659a0bcbedf0c96d87c40625c0ddcd0a7e4495ab44b2c7d8c419615e1c8aa",
+      "cameraLocalMetres": [-51, 4.05, 14.7],
+      "lookAtLocalMetres": [-38, 0.8, 5.6]
+    },
+    {
+      "name": "same-paving-with-museum",
+      "sha256": "sha256:f45910fb190c928ed2eeee8045a24451b0d0688a62868635dee026de6f93c84e",
+      "cameraLocalMetres": [-51, 4.05, 14.7],
+      "lookAtLocalMetres": [-38, 0.8, 5.6]
+    },
+    {
+      "name": "mapped-paved-island-overhead",
+      "sha256": "sha256:df291207c3bf26d0e9c0ccf3dff4094e961ac719ca6e51c8d19d0b9b709a87e5",
+      "cameraLocalMetres": [-37, 18.57, 16.51],
+      "lookAtLocalMetres": [-36.61, 0.38, 4.53]
+    },
+    {
+      "name": "market-approach-and-trulli",
+      "sha256": "sha256:3378e4cc3cb2b4cbc0c619ac3643f321b795fad4cbf0757bfed47a1357400a94",
+      "cameraLocalMetres": [-49.6, 11.91, 21.6],
+      "lookAtLocalMetres": [-30.1, 1.83, 3.14]
+    },
+    {
+      "name": "stock-approach-from-above",
+      "sha256": "sha256:b55d00bd7edc9bcafe4020383c54f7f46eecb8e5255b4c25f020264c67faf0f7",
+      "cameraLocalMetres": [-47, 31.65, 37.3],
+      "lookAtLocalMetres": [-24, 0.5, 5]
+    }
+  ],
+  "limitations": [
+    "The source separates the 203.32 m² mapped pedestrian polygon from surrounding street surfaces. This is a bounded review of the stock paving and access beside Museo Storico. The broader 0.1 ha architectural and public-space inscription still requires additional coverage.",
+    "The stock terrain and road surfaces preserve the square’s grade, edges, and walkability. Detailed stone joint patterns, light fixtures, trees, benches and historic signage are outside this review.",
+    "The attached museum model is already reviewed independently under serial component 787-003. This review uses its load and removal to verify that the plaza stays unchanged."
+  ]
+}

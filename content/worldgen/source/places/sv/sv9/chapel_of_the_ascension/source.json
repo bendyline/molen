@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chapel_of_the_ascension",
+  "kind": "static-structure",
+  "title": "Chapel of the Ascension",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chapel_of_the_ascension",
+        "output": "assets/places/sv/sv9/chapel_of_the_ascension/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c315ddb76d17cf052b505f29f9937a657ea17a58893dd42dc7038288de4c6a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "chapel_of_the_ascension",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mount-of-olives-ascension-chapel-model",
+        "path": "models/mount-of-olives-ascension-chapel-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

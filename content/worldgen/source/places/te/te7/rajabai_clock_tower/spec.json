@@ -1,0 +1,420 @@
+{
+  "id": "rajabai_clock_tower",
+  "planId": "rajabai_clock_tower",
+  "title": "Rajabai Clock Tower",
+  "assetId": "molen.worldgen.structure.rajabai_clock_tower",
+  "category": "clock-tower",
+  "mapFeatureId": "way/1466720480",
+  "wikidataId": "Q7285587",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 72.83003569747953,
+    "latitude": 18.92966431279008
+  },
+  "visualBrief": "A Gothic carriage porch and warm masonry shaft carry four opal clock dials, a louvred octagonal lantern and a tapering crocketed spire above the University of Mumbai’s Fort Campus.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/te/te7/rajabai_clock_tower/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1480/",
+    "https://whc.unesco.org/en/decisions/7132",
+    "https://whc.unesco.org/document/160656",
+    "https://mu.ac.in/old/library.html",
+    "https://commons.wikimedia.org/wiki/File:Rajabai_Clock_Tower_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Rajabai_Clock_Tower._Fort_campus_of_the_University_of_Mumbai.jpg",
+    "https://www.openstreetmap.org/way/1466720480"
+  ],
+  "geographicProposal": {
+    "id": "rajabai-clock-tower",
+    "title": "Rajabai Clock Tower",
+    "asset": "molen.worldgen.structure.rajabai_clock_tower",
+    "anchor": [
+      72.83003569747953,
+      18.92966431279008
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 18.021252516307868,
+    "bounds": [
+      72.82996930647765,
+      18.929592833916818,
+      72.83010229352234,
+      18.929731366112215
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q7285587",
+      "names": [
+        "Rajabai Clock Tower",
+        "Rajabai Tower",
+        "Rajabai Clock Tower, Mumbai",
+        "राजाबाई घड्याळ टॉवर"
+      ],
+      "maxDistance": 9
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.614246873185039,
+          6.090605616569519
+        ],
+        [
+          -4.896680953912437,
+          -5.489191710948944
+        ],
+        [
+          4.988511887378991,
+          -5.489191710948944
+        ],
+        [
+          4.988511887378991,
+          4.960869291098788
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Retire the exact Rajabai Clock Tower block and its nested octagonal map part. Campus, University Library, adjacent halls and road features remain in the host."
+    },
+    "source": "https://www.openstreetmap.org/way/1466720480",
+    "note": "The tall Victorian Gothic clock tower forming a separate west projection from the Fort Campus library grounds.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:aa39934917efbf8f1ed638771607209f3ebb49259b60c9ad9be33220f6875dd2"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.95
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.93
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.92
+      },
+      "carving": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.88
+      },
+      "louvers": {
+        "slot": "window",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "dial": {
+        "slot": "window",
+        "localRef": "rajabai-opal-dial-and-tracery",
+        "roughness": 0.5
+      }
+    },
+    "errorMeters": 1.22,
+    "module": "content/worldgen/source/places/te/te7/rajabai_clock_tower/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "carving": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88
+          },
+          "louvers": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "dial": {
+            "slot": "window",
+            "localRef": "rajabai-opal-dial-and-tracery",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.4
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "carving": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88
+          },
+          "louvers": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "dial": {
+            "slot": "window",
+            "localRef": "rajabai-opal-dial-and-tracery",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.92
+          },
+          "carving": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.88
+          },
+          "louvers": {
+            "slot": "window",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "dial": {
+            "slot": "window",
+            "localRef": "rajabai-opal-dial-and-tracery",
+            "roughness": 0.5
+          }
+        },
+        "errorMeters": 0.043
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -0.08502730752613241,
+        41.8,
+        0.15170328024092417
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "full-height-from-the-oval-maidan",
+      "position": [
+        -74.28921293943817,
+        29.4,
+        35.34085693168215
+      ],
+      "lookAt": [
+        -0.08502730752613241,
+        42.7,
+        0.15170328024092417
+      ],
+      "fov": 55
+    },
+    {
+      "name": "north-and-west-gothic-dials",
+      "position": [
+        -25.8032873081062,
+        41.2,
+        -14.85152312418834
+      ],
+      "lookAt": [
+        -0.4031930791160178,
+        53.6,
+        0.2923110388768295
+      ],
+      "fov": 49
+    },
+    {
+      "name": "roman-dial-and-quatrefoil-canopy",
+      "position": [
+        -15.569729770635407,
+        53.2,
+        8.36744972405098
+      ],
+      "lookAt": [
+        -3.756555804946124,
+        49.67,
+        1.0516913316243324
+      ],
+      "fov": 57
+    },
+    {
+      "name": "lantern-louvers-and-crocketed-spire",
+      "position": [
+        13.216345188865098,
+        71.5,
+        -16.485775185928368
+      ],
+      "lookAt": [
+        -0.060404601449767115,
+        72.61,
+        0.19959610168085362
+      ],
+      "fov": 51
+    },
+    {
+      "name": "open-carriage-porch-and-arch-reveal",
+      "position": [
+        -17.825627710584705,
+        3.1,
+        5.758422226201924
+      ],
+      "lookAt": [
+        -0.20727561287285684,
+        7.3,
+        0.8764483056394115
+      ],
+      "fov": 57
+    },
+    {
+      "name": "library-edge-and-tower-plan",
+      "position": [
+        12.153450889519208,
+        104.5,
+        -6.491138838946153
+      ],
+      "lookAt": [
+        -0.002024188158631035,
+        38.2,
+        0.0735337070345663
+      ],
+      "fov": 40
+    }
+  ],
+  "limitations": [
+    "The separate mapped clock tower is the placement scope. The University Library, Convocation Hall, campus boundaries, trees, and neighboring streets remain independent.",
+    "The University of Mumbai and the 1480 inventory give 280 feet, which fixes the finial at 85.344 m. A separate older nomination gives 268 feet. Individual tracery, statue likenesses and small ornament are photo-based estimates.",
+    "The clock hands are fixed at a display time. The tower has an open carriage porch and modeled exterior levels above it."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.707960605621338,
+      -1.1029248237609863,
+      -4.69917631149292
+    ],
+    "max": [
+      4.537905693054199,
+      85.34400177001953,
+      5.002583026885986
+    ]
+  },
+  "size": [
+    9.245866298675537,
+    86.44692659378052,
+    9.701759338378906
+  ],
+  "mesh": {
+    "triangles": 33988,
+    "vertices": 71800,
+    "materials": 7,
+    "bytes": 2996920,
+    "sha256": "sha256:8c5af985f7ee29274f3f92a772660c5bbbf6351f3380d00b49ee6b95d227bc62"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

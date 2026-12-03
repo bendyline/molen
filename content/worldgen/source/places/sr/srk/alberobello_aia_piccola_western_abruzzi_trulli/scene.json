@@ -1,0 +1,48 @@
+{
+  "format": "molen/scene@3",
+  "name": "Aia Piccola trulli on western Via Duca degli Abruzzi",
+  "seed": "alberobello_aia_piccola_western_abruzzi_trulli",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [66.22846679999998, 54.61237319999999, 85.16961839999999],
+    "lookAt": [-3.278190000000002, 1, 9.04328],
+    "fov": 49
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.alberobello_aia_piccola_western_abruzzi_trulli",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#e5ecf4", "ground": "#888e96", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.69, 0.82, -0.61],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
+}

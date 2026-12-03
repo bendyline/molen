@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.castel_del_monte_andria",
+  "kind": "static-structure",
+  "title": "Castel del Monte",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.castel_del_monte_andria",
+        "output": "assets/places/sr/sr7/castel_del_monte_andria/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9dec711e72e141d327a6facf498e3b2f927f2a16dd2797fd72fd24cabdd3303f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "castel_del_monte_andria",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "castle",
+        "path": "models/castle.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

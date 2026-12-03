@@ -1,0 +1,386 @@
+{
+  "id": "cusco_cathedral",
+  "planId": "cusco_cathedral",
+  "title": "Cusco Cathedral",
+  "assetId": "molen.worldgen.structure.cusco_cathedral",
+  "category": "cathedral",
+  "mapFeatureId": "way/448924553",
+  "wikidataId": "Q2942242",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.97785426000002,
+    "latitude": -13.516251399999998
+  },
+  "visualBrief": "The cathedral above Plaza de Armas with warm ashlar walls, paired open bell towers, green doors and a carved central pediment.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6m/6ms/cusco_cathedral/models/cathedral.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/273/",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_at_Cuszo_Peru.jpg",
+    "https://commons.wikimedia.org/wiki/File:La_catedral_de_Cusco.jpg",
+    "https://www.openstreetmap.org/way/448924553"
+  ],
+  "geographicProposal": {
+    "id": "cusco-cathedral",
+    "title": "Cusco Cathedral",
+    "asset": "molen.worldgen.structure.cusco_cathedral",
+    "anchor": [
+      -71.97785426000002,
+      -13.516251399999998
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 3407.7,
+    "bounds": [
+      -71.97838137179548,
+      -13.516719056006393,
+      -71.97736062195277,
+      -13.515872633189757
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q2942242",
+      "names": [
+        "Cusco Cathedral",
+        "Cuzco Cathedral",
+        "Catedral del Cusco",
+        "Catedral Basílica de la Virgen de la Asunción"
+      ],
+      "maxDistance": 70
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -49.97705,
+          9.05028
+        ],
+        [
+          -30.91663,
+          -5.73295
+        ],
+        [
+          -3.17565,
+          -27.23987
+        ],
+        [
+          1.02392,
+          -22.13031
+        ],
+        [
+          26.39452,
+          -40.16404
+        ],
+        [
+          51.42958,
+          -5.29881
+        ],
+        [
+          47.1326,
+          -2.13733
+        ],
+        [
+          14.15299,
+          20.86128
+        ],
+        [
+          -20.2337,
+          46.05291
+        ],
+        [
+          -35.83056,
+          26.73896
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The exact native cathedral way, with its two independently mapped side churches excluded."
+    },
+    "source": "https://www.openstreetmap.org/way/448924553",
+    "note": "Replace only the independently mapped cathedral. Preserve the neighboring churches, stairs outside the facade apron, surrounding roads, and original terrain.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:dbb0abe4b79438cdf61583a345b0813ba13aa3238b66e86b186f10c605f9cc0c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "stone_ashlar",
+        "roughness": 0.9
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_painted_lap",
+        "roughness": 0.84
+      },
+      "recess": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 1
+      },
+      "bell": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "Bronze and clock details",
+        "roughness": 0.73
+      }
+    },
+    "errorMeters": 1.65,
+    "module": "content/worldgen/source/places/6m/6ms/cusco_cathedral/models/cathedral.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.84
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "bell": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Bronze and clock details",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.48
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.84
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "bell": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Bronze and clock details",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.27
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_painted_lap",
+            "roughness": 0.84
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          },
+          "bell": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Bronze and clock details",
+            "roughness": 0.73
+          }
+        },
+        "errorMeters": 0.12
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 3403.93,
+    "scale": 1.6,
+    "focus": {
+      "center": [
+        -14.676069844005525,
+        10,
+        11.467054715624911
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "plaza-de-armas-facade",
+      "position": [
+        -96.86185103103841,
+        17,
+        65.64539591599916
+      ],
+      "lookAt": [
+        -34.55978422199553,
+        10,
+        27.113039754955004
+      ],
+      "fov": 55
+    },
+    {
+      "name": "belfries-and-green-portals",
+      "position": [
+        -87.58652459542196,
+        10,
+        21.319241678003173
+      ],
+      "lookAt": [
+        -37.44690014157157,
+        11,
+        24.63858794298489
+      ],
+      "fov": 69
+    },
+    {
+      "name": "above-the-vaults-and-towers",
+      "position": [
+        -39.21573358801726,
+        61,
+        76.70714952511926
+      ],
+      "lookAt": [
+        -10.473177049803652,
+        10,
+        5.5226714708764675
+      ],
+      "fov": 57
+    },
+    {
+      "name": "upper-terrace-and-rear-wall",
+      "position": [
+        74.27309858731681,
+        26,
+        -11.951098661266954
+      ],
+      "lookAt": [
+        7.14756127617332,
+        10,
+        -6.075155086174895
+      ],
+      "fov": 66
+    }
+  ],
+  "limitations": [
+    "Rear vault profiles, bell and ornamental scales, and the stair rise are approximated. Interior rooms and individual carved figures are outside the model scope.",
+    "The footprint covers the cathedral only. El Triunfo and Sagrada Familia are independent mapped buildings."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -54.64310836791992,
+      -4.349999904632568,
+      -40.164039611816406
+    ],
+    "max": [
+      51.42958068847656,
+      26.1200008392334,
+      49.72991943359375
+    ]
+  },
+  "size": [
+    106.07268905639648,
+    30.470000743865967,
+    89.89395904541016
+  ],
+  "mesh": {
+    "triangles": 8625,
+    "vertices": 16681,
+    "materials": 6,
+    "bytes": 707648,
+    "sha256": "sha256:3ead6d4c285bd456e616f0dc29d0ea973f7680b9657bfdef8d9085d0df587cea"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

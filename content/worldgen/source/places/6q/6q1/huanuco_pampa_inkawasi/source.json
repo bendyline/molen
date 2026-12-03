@@ -1,0 +1,57 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.huanuco_pampa_inkawasi",
+  "kind": "static-structure",
+  "title": "Inkawasi Residence at Huánuco Pampa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "shelter-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.huanuco_pampa_inkawasi",
+        "output": "assets/places/6q/6q1/huanuco_pampa_inkawasi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e19d2009faa3d085206fecfb31bf4b7071bccea6362cd7da9ded9ef3e8d53e03"
+      }
+    ],
+    "generators": [
+      {
+        "id": "huanuco_pampa_inkawasi",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

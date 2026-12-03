@@ -138,10 +138,10 @@ const scene = {
       id: 'environment',
       components: {
         environment: {
-          ambient: { sky: '#dce5ed', ground: '#6c7473', intensity: 1.15 },
-          sun: { direction: [-8, 15, 12], color: '#fff1d3', intensity: 2.2, castShadow: true },
+          ambient: { sky: '#e5ecf4', ground: '#888e96', intensity: 1.15 },
+          sun: { direction: [-8, 15, 12], color: '#ffffff', intensity: 2.2, castShadow: true },
           background: '#b5d2df',
-          toneMapping: 'agx',
+          toneMapping: 'neutral',
           exposure: 1.08,
           shadows: 'high',
         },

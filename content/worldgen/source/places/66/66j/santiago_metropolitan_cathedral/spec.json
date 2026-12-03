@@ -1,0 +1,207 @@
+{
+  "id": "santiago_metropolitan_cathedral",
+  "planId": "santiago_metropolitan_cathedral",
+  "title": "Santiago Metropolitan Cathedral",
+  "assetId": "molen.worldgen.structure.santiago_metropolitan_cathedral",
+  "category": "cathedral",
+  "mapFeatureId": "relation/17172819",
+  "wikidataId": "Q15042373",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": { "longitude": -70.651918, "latitude": -33.437852 },
+  "visualBrief": "A pale stone cathedral with twin open bell towers, a sculptural plaza facade, chapel dome and dark gabled nave roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/66/66j/santiago_metropolitan_cathedral/models/santiago-metropolitan-cathedral-plaza-and-twin-belfries-model.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://punta.app/digital-nomad-guides/santiago-chile/top-activities-to-do",
+    "https://www.openstreetmap.org/relation/17172819"
+  ],
+  "geographicProposal": {
+    "id": "santiago-metropolitan-cathedral",
+    "title": "Santiago Metropolitan Cathedral",
+    "asset": "molen.worldgen.structure.santiago_metropolitan_cathedral",
+    "anchor": [-70.651918, -33.437852],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 574.910259,
+    "bounds": [-70.65249422984152, -33.438090367959774, -70.65128847015913, -33.437412132185216],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q15042373",
+      "names": [
+        "Santiago Metropolitan Cathedral",
+        "Catedral Metropolitana de Santiago de Chile",
+        "Cathedral of Santiago",
+        "Santiago Metropolitan Cathedral"
+      ],
+      "maxDistance": 108.75
+    },
+    "buildingCutout": {
+      "outline": [
+        [36.804736, -9.729319],
+        [22.313219, -7.925944],
+        [6.047421, -5.933327],
+        [7.3851, 4.875795],
+        [11.834738, 4.341461],
+        [13.60902, 18.579241],
+        [3.204855, 19.859418],
+        [-13.042365, 21.896569],
+        [-12.884444, 23.176746],
+        [-21.347118, 24.223152],
+        [-21.47717, 23.19901],
+        [-31.221786, 24.378999],
+        [-32.47586, 24.534847],
+        [-33.079673, 19.736966],
+        [-33.999327, 12.512319],
+        [-34.584561, 7.758972],
+        [-35.522794, 0.077924],
+        [-45.174515, 1.291306],
+        [-47.116007, 1.536209],
+        [-51.528488, -34.130496],
+        [52.169459, -46.965579],
+        [52.327379, -45.663147],
+        [53.804399, -33.763143],
+        [55.021315, -23.933661],
+        [56.479756, -12.167213],
+        [43.065814, -10.508554]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "The replacement mask selects only modeled building features.",
+      "holes": [
+        [
+          [-24.496236, -1.970355],
+          [-23.232873, 8.282174],
+          [-7.524441, 6.367477],
+          [-8.787804, -3.896181]
+        ]
+      ]
+    },
+    "source": "https://www.openstreetmap.org/relation/17172819",
+    "note": "The named cathedral relation, exact nave and two 44.25 m tower footprints determine the fit. The separately mapped Sagrario and open rear court remain distinct.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:336791f98b8d471b2b368a7200a9f681de1cd53cc8fd74bd0c39ce0dc49f427c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.93 },
+      "trim": { "slot": "trim", "graph": "stone_limestone", "roughness": 0.88 },
+      "plinth": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.96 },
+      "roof": { "slot": "roof", "graph": "slate", "roughness": 0.91 },
+      "glass": { "slot": "window", "graph": "window_grid", "roughness": 0.74 },
+      "wood": { "slot": "door", "graph": "wood_plain", "roughness": 0.92 },
+      "copper": { "slot": "roof", "graph": "metal_painted", "roughness": 0.85 }
+    },
+    "errorMeters": 3.15,
+    "module": "content/worldgen/source/places/66/66j/santiago_metropolitan_cathedral/models/santiago-metropolitan-cathedral-plaza-and-twin-belfries-model.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.93 },
+          "trim": { "slot": "trim", "graph": "stone_limestone", "roughness": 0.88 },
+          "plinth": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.96 },
+          "roof": { "slot": "roof", "graph": "slate", "roughness": 0.91 },
+          "glass": { "slot": "window", "graph": "window_grid", "roughness": 0.74 },
+          "wood": { "slot": "door", "graph": "wood_plain", "roughness": 0.92 },
+          "copper": { "slot": "roof", "graph": "metal_painted", "roughness": 0.85 }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.93 },
+          "trim": { "slot": "trim", "graph": "stone_limestone", "roughness": 0.88 },
+          "plinth": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.96 },
+          "roof": { "slot": "roof", "graph": "slate", "roughness": 0.91 },
+          "glass": { "slot": "window", "graph": "window_grid", "roughness": 0.74 },
+          "wood": { "slot": "door", "graph": "wood_plain", "roughness": 0.92 },
+          "copper": { "slot": "roof", "graph": "metal_painted", "roughness": 0.85 }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": { "slot": "wall", "graph": "stone_limestone_weathered", "roughness": 0.93 },
+          "trim": { "slot": "trim", "graph": "stone_limestone", "roughness": 0.88 },
+          "plinth": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.96 },
+          "roof": { "slot": "roof", "graph": "slate", "roughness": 0.91 },
+          "glass": { "slot": "window", "graph": "window_grid", "roughness": 0.74 },
+          "wood": { "slot": "door", "graph": "wood_plain", "roughness": 0.92 },
+          "copper": { "slot": "roof", "graph": "metal_painted", "roughness": 0.85 }
+        },
+        "errorMeters": 0.062
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 575.037119,
+    "scale": 1,
+    "focus": { "center": [47.82479060000001, 15.12686, -27.874354000000004] },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "plaza-de-armas-facade-and-belfries",
+      "position": [103, 25.12686, -24],
+      "lookAt": [47, 17.12686, -28],
+      "fov": 54
+    },
+    {
+      "name": "stone-entry-windows-and-open-tower-bays",
+      "position": [85, 8.12686, -39],
+      "lookAt": [47, 13.12686, -29],
+      "fov": 62
+    },
+    {
+      "name": "nave-and-chapel-dome",
+      "position": [-80, 70.12686, 63],
+      "lookAt": [7, 16.12686, 0],
+      "fov": 60
+    }
+  ],
+  "limitations": [
+    "Individual carved reliefs and bells are simplified. Stained-glass imagery and interiors are outside the exterior scope."
+  ],
+  "importOptions": { "optimize": false },
+  "actualBounds": {
+    "min": [-51.52848815917969, -2.307305097579956, -46.965579986572266],
+    "max": [56.74650955200195, 44.376861572265625, 24.534847259521484]
+  },
+  "size": [108.27499771118164, 46.68416666984558, 71.50042724609375],
+  "mesh": {
+    "triangles": 7824,
+    "vertices": 15156,
+    "materials": 7,
+    "bytes": 643824,
+    "sha256": "sha256:d734043bc5ac176468fa08289b36d8e965a61f5c18d41d0a512d678a4398aa29"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    { "ref": "matgraph:molen.worldgen.material.metal_painted", "slot": "roof", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.slate", "slot": "roof", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.stone_limestone", "slot": "trim", "uv": "repeats" },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    { "ref": "matgraph:molen.worldgen.material.window_grid", "slot": "window", "uv": "repeats" },
+    { "ref": "matgraph:molen.worldgen.material.wood_plain", "slot": "door", "uv": "repeats" }
+  ]
+}

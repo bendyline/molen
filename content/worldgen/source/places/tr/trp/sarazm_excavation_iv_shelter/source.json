@@ -1,0 +1,62 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sarazm_excavation_iv_shelter",
+  "kind": "static-structure",
+  "title": "Sarazm Excavation IV Shelter",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "terrain-portable.terrain.json",
+      "sarazm-plan.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sarazm_excavation_iv_shelter",
+        "output": "assets/places/tr/trp/sarazm_excavation_iv_shelter/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:33a03e3281bc789e6424ccaa7863f2b4a54584dac37a1b6ca06286251fc82b0c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sarazm_excavation_iv_shelter",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      },
+      {
+        "id": "portable-heightfield",
+        "path": "terrain-portable.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "detail-preview.webp"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.namib_deadvlei_pan",
+  "kind": "static-structure",
+  "title": "Deadvlei, Namib Sand Sea",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.namib_deadvlei_pan",
+        "output": "assets/places/k7/k7d/namib_deadvlei_pan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e2a3b4cf60d134fe5993bbd2e9a01ed0777097603c47efe2405c6dc0877dcae"
+      }
+    ],
+    "generators": [
+      {
+        "id": "namib_deadvlei_pan",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "deadvlei-pan",
+        "path": "models/deadvlei-pan.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

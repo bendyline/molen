@@ -1,0 +1,361 @@
+{
+  "id": "vigan_archbishops_palace",
+  "planId": "vigan_archbishops_palace",
+  "title": "Archbishop’s Palace of Nueva Segovia, Vigan",
+  "assetId": "molen.worldgen.structure.vigan_archbishops_palace",
+  "category": "palace",
+  "mapFeatureId": "way/149320127",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.38840621709824,
+    "latitude": 17.575663318217266
+  },
+  "visualBrief": "The Archbishop’s Palace faces Plaza Salcedo with timber capiz-style windows over pale plaster and grey-blue pilasters. A pair of stone arches frames the open axial passage to the inner courtyard under the L-shaped terracotta roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/we/wej/vigan_archbishops_palace/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/502/",
+    "https://www.vigan.ph/heritage/plaza-salcedo.html",
+    "https://www.openstreetmap.org/way/149320127",
+    "https://www.openstreetmap.org/way/149320127"
+  ],
+  "geographicProposal": {
+    "id": "vigan-archbishops-palace",
+    "title": "Archbishop’s Palace of Nueva Segovia, Vigan",
+    "asset": "molen.worldgen.structure.vigan_archbishops_palace",
+    "anchor": [
+      120.38840621709824,
+      17.575663318217266
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 18,
+    "bounds": [
+      120.38817975394177,
+      17.57533123488502,
+      120.38874034605826,
+      17.575854665859847
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Archbishop’s Palace of Nueva Segovia, Vigan",
+        "Archbishop’s Palace",
+        "Archbishop's Residence",
+        "Arzobispado Nueva Segovia",
+        "Palacio de Arzobispado de Nueva Segovia",
+        "Archbishop’s Palace of Nueva Segovia"
+      ],
+      "maxDistance": 32
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -7.663894200697541,
+          -19.300781016936526
+        ],
+        [
+          18.90930182300508,
+          -8.090900669107214
+        ],
+        [
+          12.181104429066181,
+          7.872314397478476
+        ],
+        [
+          33.45876338519156,
+          16.84465984837152
+        ],
+        [
+          25.81790829822421,
+          34.96744963317178
+        ],
+        [
+          -22.032946679741144,
+          14.785250885877758
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the exact OSM palace footprint. Keep the main plaza, courtyard, roads, cathedral and detached belfry."
+    },
+    "source": "https://www.openstreetmap.org/way/149320127",
+    "note": "Place the palace’s observed exterior to the independently mapped L plan. Keep the approach and courtyard open through the ground-level arched passage.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9533beabe923584526599b797fdd873fecb6c9f70f8cb2f795a8c63808fc7f87"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.97
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.93
+      },
+      "wood": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.95
+      },
+      "inset": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.87
+      }
+    },
+    "errorMeters": 1.9,
+    "module": "content/worldgen/source/places/we/wej/vigan_archbishops_palace/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "inset": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "inset": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.21
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "inset": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 18,
+    "scale": 1,
+    "focus": {
+      "center": [
+        8.965128961986537,
+        7.63,
+        6.277456705939928
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "capiz-gallery-and-plaza-facade",
+      "position": [
+        20.60892783886664,
+        14,
+        90.09035516264981
+      ],
+      "lookAt": [
+        6.781945836134105,
+        6.3,
+        14.798824638319868
+      ],
+      "fov": 47
+    },
+    {
+      "name": "open-arched-entrance-and-courtyard",
+      "position": [
+        3.7465619345891845,
+        1.65,
+        40.651270259000356
+      ],
+      "lookAt": [
+        12.356402618713442,
+        2.16,
+        17.149980009441748
+      ],
+      "fov": 55
+    },
+    {
+      "name": "capiz-window-grids-and-ornament",
+      "position": [
+        6.4245622969741,
+        9.95,
+        43.95139359897816
+      ],
+      "lookAt": [
+        8.035504780453996,
+        7.65,
+        27.265924941642833
+      ],
+      "fov": 57
+    },
+    {
+      "name": "hipped-roof-and-court-return",
+      "position": [
+        52.58874627078825,
+        29,
+        -11.464020484396148
+      ],
+      "lookAt": [
+        9.113670171131009,
+        6,
+        9.270437746505653
+      ],
+      "fov": 54
+    },
+    {
+      "name": "independent-l-shaped-footprint",
+      "position": [
+        4.161908760530401,
+        83,
+        15.86437882392564
+      ],
+      "lookAt": [
+        8.580893078328124,
+        4,
+        7.960419208703801
+      ],
+      "fov": 50
+    }
+  ],
+  "limitations": [
+    "The verified palace exterior and photographed gateway are included. Other portions of the archdiocesan site, the cathedral and belfry are separate.",
+    "The passage remains open between its photographed arches. The finish and length of its occluded centre are estimated within the mapped footprint.",
+    "The visible capiz-paned elevations, shutters, ornament and roof patch colours follow photographs. Interiors beyond the passage are outside the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -22.57005500793457,
+      -1.659999966621399,
+      -19.83519744873047
+    ],
+    "max": [
+      33.99793243408203,
+      13.944000244140625,
+      35.50455856323242
+    ]
+  },
+  "size": [
+    56.5679874420166,
+    15.604000210762024,
+    55.33975601196289
+  ],
+  "mesh": {
+    "triangles": 20944,
+    "vertices": 41660,
+    "materials": 5,
+    "bytes": 1754416,
+    "sha256": "sha256:ab2dc4c6b2c98b81302661a758f86cfbbeaf1ee55c130fcff29c75eb5a61d318"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

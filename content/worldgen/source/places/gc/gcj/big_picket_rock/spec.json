@@ -1,0 +1,300 @@
+{
+  "id": "big_picket_rock",
+  "planId": "big_picket_rock",
+  "title": "Big Picket Rock",
+  "assetId": "molen.worldgen.structure.big_picket_rock",
+  "category": "natural-rock-formation",
+  "mapFeatureId": "node/529895086",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.268572885638512,
+    "latitude": 50.664342187248664
+  },
+  "visualBrief": "The detached High Peak sandstone stack, with a long landward buttress, steep brick-red beds above the black tidal apron and a broken olive-gray crown.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcj/big_picket_rock/models/picket-sandstone.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1029/maps/",
+    "https://southwestcoastphotos.com/photo_16761348.html",
+    "https://www.geograph.org.uk/photo/7144308",
+    "https://www.openstreetmap.org/node/529895086"
+  ],
+  "geographicProposal": {
+    "id": "big-picket-rock",
+    "title": "Big Picket Rock",
+    "asset": "molen.worldgen.structure.big_picket_rock",
+    "anchor": [
+      -3.268572885638512,
+      50.664342187248664
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "bounds": [
+      -3.268895479223556,
+      50.664168186473525,
+      -3.2682755269791413,
+      50.66451694321034
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Big Picket Rock"
+      ],
+      "maxDistance": 32
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -21.941725396002546,
+          -14.04499482532185
+        ],
+        [
+          -19.50958100270729,
+          -18.41492716421755
+        ],
+        [
+          18.476742757116256,
+          -2.500939760157047
+        ],
+        [
+          20.20551365415249,
+          11.236965266362429
+        ],
+        [
+          12.576372298616938,
+          18.528244429846602
+        ],
+        [
+          -4.960877480224847,
+          13.76621314926957
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "Open only the larger northern High Peak dry ring and its fine native bank seam. The 1.4 m radial allowance clears the stock triangulated vertical bank, while the sandstone foot follows the original dry ring. Preserve mapped water, routes, Little Picket and the mainland."
+    },
+    "source": "https://www.openstreetmap.org/node/529895086",
+    "note": "Connect the red sandstone foot to the northern High Peak dry ring without masking native roads, water or the smaller independent ring. The named map point is just outside the mapped base.",
+    "reviewSurface": "water",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2ad31c7dbfa9d2a8998b4cba28ea19e718b4f1a1482aa125d5a943a4f190b906"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.97
+      },
+      "wet": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.87
+      },
+      "growth": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 1.1,
+    "module": "content/worldgen/source/places/gc/gcj/big_picket_rock/models/picket-sandstone.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.54
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.97
+          },
+          "wet": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.87
+          },
+          "growth": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.09
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        14,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "brick-red-stack-and-cliff-gap",
+      "position": [
+        71,
+        26,
+        26
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "shouldered-stack-from-northeast",
+      "position": [
+        68,
+        26,
+        -50
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "split-summit-and-seaward-slope",
+      "position": [
+        14,
+        53,
+        45
+      ],
+      "lookAt": [
+        -1,
+        13,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "black-tidal-foot-and-laminated-face",
+      "position": [
+        55,
+        11,
+        34
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The exact detached PMTiles dry ring controls the base and orientation. The near 33 m summit profile and the high-level fracture placement are visual estimates from daylight pictures. Coastline and biological growth vary with seasonal conditions.",
+    "This model covers the larger named northern stack. Little Picket, mainland sea cliff, coastal trail and exposed low-tide ledges outside the dry ring remain stock. The water check uses the current fixed rendered level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -20.915407180786133,
+      -1.25,
+      -17.799245834350586
+    ],
+    "max": [
+      18.98199462890625,
+      33.616416931152344,
+      17.369884490966797
+    ]
+  },
+  "size": [
+    39.89740180969238,
+    34.866416931152344,
+    35.16913032531738
+  ],
+  "mesh": {
+    "triangles": 27664,
+    "vertices": 57876,
+    "materials": 3,
+    "bytes": 2417980,
+    "sha256": "sha256:57a25d913dde619923d72a8919ea2d0f5abc2d9d6d8300df0b8a8ac065c578f6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

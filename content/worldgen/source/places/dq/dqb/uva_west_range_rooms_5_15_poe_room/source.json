@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uva_west_range_rooms_5_15_poe_room",
+  "kind": "static-structure",
+  "title": "West Range 5–15 and the Poe Room",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uva_west_range_rooms_5_15_poe_room",
+        "output": "assets/places/dq/dqb/uva_west_range_rooms_5_15_poe_room/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f66f1fca9eee3387c26894a7a13a3e986af258cb0d8c94fb3bd2b6b76be4060"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uva_west_range_rooms_5_15_poe_room",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "uva-poe-room",
+        "path": "models/uva-poe-room.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

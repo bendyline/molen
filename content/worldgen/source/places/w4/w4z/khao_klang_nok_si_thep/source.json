@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.khao_klang_nok_si_thep",
+  "kind": "static-structure",
+  "title": "Khao Klang Nok",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.khao_klang_nok_si_thep",
+        "output": "assets/places/w4/w4z/khao_klang_nok_si_thep/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:64f229cb8d3ec463b2b6b5f0e18ef70571bf2e1c5724b8c8f39dad5883b60efa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "khao_klang_nok_si_thep",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

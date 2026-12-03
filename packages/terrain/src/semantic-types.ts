@@ -26,12 +26,22 @@ export interface TerrainStructureIdentity {
   heading?: number;
 }
 
+/** Half-open world-space bounds for a land-cover appearance palette. */
+export interface TerrainLandcoverPaletteArea {
+  bounds: readonly [number, number, number, number];
+  colors: Readonly<Record<string, string>>;
+  /** [brush, bare] ground detail, each in [0, 1]. */
+  detail?: Readonly<Record<string, readonly [number, number]>>;
+}
+
 export interface TerrainLandcoverFeature {
   id?: string | number;
   class: string;
   /** Finer source category when the schema carries one (e.g. Protomaps `kind_detail`). */
   subclass?: string;
   polygons: TerrainSemanticPolygon[];
+  /** Reviewed display overrides supplied by the host. They do not classify the feature. */
+  landcoverPaletteAreas?: readonly TerrainLandcoverPaletteArea[];
   /** Optional normalized vegetation/decorator density multiplier. */
   density?: number;
   /** Optional observed cultivation tags. Absence is unknown, never inferred irrigation. */
@@ -124,6 +134,8 @@ export interface TerrainTransportationFeature extends TerrainStructureIdentity {
   /** Sampled bridge deck or bounded, connected approach grading. Points are normalized tile coordinates;
    * elevation is absolute Y and flatness (0..1) suppresses terrain crossfall at the deck. */
   bridgeApproachProfile?: TerrainBridgeProfileSample[];
+  /** Use the absolute approach profile as a ceiling on the graded ground bench. */
+  cutGroundToGrade?: boolean;
   tunnel?: boolean;
   /** Surveyed tunnel road-floor height in absolute world Y units. Otherwise inferred from portals. */
   tunnelFloorElevation?: number;

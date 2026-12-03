@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guindang_lecture_hall_oksanseowon",
+  "kind": "static-structure",
+  "title": "Guindang Lecture Hall, Oksanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guindang_lecture_hall_oksanseowon",
+        "output": "assets/places/wy/wy7/guindang_lecture_hall_oksanseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93a9063c4779650e93e86ec49e33c1792830c5579de46ef1eb36376a4e931177"
+      }
+    ],
+    "generators": [
+      {
+        "id": "guindang_lecture_hall_oksanseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

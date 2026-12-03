@@ -1,0 +1,58 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wieliczka_danilowicz_shaft",
+  "kind": "static-structure",
+  "title": "Daniłowicz Shaft Headhouse, Wieliczka",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wieliczka_danilowicz_shaft",
+        "output": "assets/places/u2/u2y/wieliczka_danilowicz_shaft/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5c219cfe5004233252e2917e9808974379927dce5388d5e8957bf907f75bfcdd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wieliczka_danilowicz_shaft",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "headhouse",
+        "path": "models/headhouse.mjs"
+      },
+      {
+        "id": "window-bays",
+        "path": "models/bays.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

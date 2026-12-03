@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sant_agostino_matera",
+  "kind": "static-structure",
+  "title": "Convent of Sant’Agostino",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sant_agostino_matera",
+        "output": "assets/places/sr/sr5/sant_agostino_matera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e527f4879f14827b97d44339e5a505a3a641d2f96a43661657f0bb47e4204f12"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sant_agostino_matera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "sant-agostino-matera-limestone-model",
+        "path": "models/sant-agostino-matera-limestone-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

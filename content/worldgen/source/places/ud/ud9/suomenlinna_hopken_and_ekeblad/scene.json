@@ -1,0 +1,57 @@
+{
+  "format": "molen/scene@3",
+  "name": "Bastion Höpken and Ekeblad Pavilion, Suomenlinna",
+  "seed": "suomenlinna_hopken_and_ekeblad",
+  "tickRate": 30,
+  "physics": { "engine": "none" },
+  "camera": {
+    "mode": "fixed",
+    "position": [-45.521679, 6.54658, -2.773547],
+    "lookAt": [-1.071689, -2.4534200000000004, 13.633721],
+    "fov": 54
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.suomenlinna_hopken_and_ekeblad",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "sun": {
+            "direction": [-0.48, 0.77, 0.41],
+            "color": "#fff1d3",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "agx",
+          "exposure": 1.08,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": { "pos": [0, -7.23342, 0], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [290, 1.18, 290] },
+          "materialRef": "palette:#8c9472",
+          "shadows": { "receive": true }
+        }
+      }
+    }
+  ]
+}

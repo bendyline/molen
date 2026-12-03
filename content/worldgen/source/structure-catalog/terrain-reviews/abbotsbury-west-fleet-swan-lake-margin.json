@@ -1,0 +1,211 @@
+{
+  "format": "molen/world-heritage-terrain-review@1",
+  "targetId": "abbotsbury_west_fleet_swan_lake_margin",
+  "unescoId": "1029",
+  "componentId": "1029bis-005",
+  "status": "reviewed",
+  "coverage": "partial",
+  "reviewedOn": "2026-11-30",
+  "scope": "The western Fleet lagoon head near Swan Lake at Abbotsbury, two independently mapped wet meadows and the waterside Swannery access. This is a local verification of stock geography within the wider Chesil and Portland serial section.",
+  "references": [
+    "https://whc.unesco.org/en/list/1029/maps/",
+    "https://whc.unesco.org/en/documents/227219",
+    "https://www.openstreetmap.org/relation/2396690",
+    "https://www.openstreetmap.org/way/148855606",
+    "https://abbotsbury.org.uk/things-to-do/chesil-beach-and-the-fleet",
+    "https://commons.wikimedia.org/wiki/File:Chesil_Beach_and_Fleet_Lagoon_-_geograph.org.uk_-_7280187.jpg"
+  ],
+  "referencesSeen": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Chesil_Beach_and_Fleet_Lagoon_-_geograph.org.uk_-_7280187.jpg",
+      "credit": "David Dixon",
+      "license": "CC BY-SA 2.0",
+      "photographedOn": "2022-09-09",
+      "sha256": "sha256:b3c1c77139f8312da0e2d0569763168296c5efecbdd150606cbfc60c2fb8bf1f",
+      "observation": "Blue-gray water follows the indented wet margin behind the pale shingle barrier. Adjacent meadow reads muted olive with darker banks and hedges. The basin remains open behind those shelves."
+    }
+  ],
+  "sources": {
+    "vectorArchive": "https://build.protomaps.com/20261128.pmtiles",
+    "terrain": "Mapzen Terrarium z15",
+    "extent": {
+      "west": -2.642,
+      "south": 50.628,
+      "east": -2.573,
+      "north": 50.673
+    },
+    "metersPerSample": 3.029,
+    "archiveReceipt": "sha256:802ee7ab55b4a5c26727209aad118539d31a08749927b720bd369b551d4f08f3",
+    "nativeReceipt": "sha256:0c9c1b39307ddfe9bc40e844e4befe480fc282f7959d4f1d9f88e94c37594cb9",
+    "fixtureArchives": [
+      {
+        "path": "elevation.pmtiles",
+        "sha256": "e23cf59c627127c51d3739c7028d126fed520923bc6ce0fc06c62dc4c68c8a3b",
+        "bytes": 2856377
+      },
+      {
+        "path": "world.pmtiles",
+        "sha256": "9606930ae2b6d06b07f3f63c2d47a81b7dcec89fbf7249a73705bc2f4c74e266",
+        "bytes": 79473
+      }
+    ]
+  },
+  "geographicFit": {
+    "anchor": [
+      -2.60665,
+      50.65342
+    ],
+    "nativeTerrainWaterAndPathsUnmodified": true,
+    "shorelineSamples": 4107,
+    "terrainSourceRangeMetres": [
+      -19,
+      196.34765625
+    ],
+    "lagoon": {
+      "nativeRelation": 2396690,
+      "archivePolygon": 23966903,
+      "archiveMarineOverlay": 1,
+      "checkedWetProbes": 1110,
+      "probeRangeMetres": [
+        0.567,
+        1.681
+      ],
+      "stockRenderedWaterStageMetres": 2.15,
+      "wetProbesBelowStage": 1110
+    },
+    "swanLake": {
+      "nativeWay": 148855606,
+      "nativeWayVersion": 3,
+      "archivePointId": 1488556062,
+      "independentNativeWaterRelation": 7679313,
+      "independentArchiveWaterPolygon": 76793130,
+      "nativeOutlineAreaSquareMetres": 3888.457,
+      "coordinateProbeCount": 14,
+      "pointsInIndependentPool": 14,
+      "pointsInArchivedLagoon": 0,
+      "probeRangeMetres": [
+        0.71,
+        1.1
+      ]
+    },
+    "meadows": [
+      {
+        "nativeWay": 1198138783,
+        "archiveId": 35185570227615,
+        "tag": "wet_meadow"
+      },
+      {
+        "nativeWay": 1198138784,
+        "archiveId": 35185570227616,
+        "tag": "wet_meadow"
+      }
+    ],
+    "retainedLocalWaterIds": [
+      1,
+      23966903,
+      6118852200,
+      76793130,
+      5119752612
+    ],
+    "retainedStreamIds": [
+      35184536176825,
+      35184534664170,
+      35184901567019
+    ],
+    "pedestrianFeatures": [
+      {
+        "nativeWay": 32007141,
+        "archiveId": 35184404095970,
+        "kind": "path",
+        "access": "customers"
+      },
+      {
+        "nativeWay": 611885041,
+        "archiveId": 35184983973873,
+        "kind": "track",
+        "access": "customers"
+      },
+      {
+        "nativeWay": 610467953,
+        "archiveId": 35184982556785,
+        "kind": "footway",
+        "bridge": true
+      }
+    ],
+    "nativeCrossSections": 3,
+    "sectionAndFeatureProof": "sha256:3db20cfe589877a1f34222eae5221ac4e5650bfde85b14837e800f7c2e3e3955",
+    "projectedWaterControl": [
+      {
+        "view": "west-fleet-full-head",
+        "fieldOfView": 60,
+        "projectedLagoonPoints": 1110,
+        "waterColored": 1099
+      },
+      {
+        "view": "swannery-shore-and-swan-lake",
+        "fieldOfView": 60,
+        "projectedLagoonPoints": 658,
+        "waterColored": 579
+      }
+    ]
+  },
+  "fixture": {
+    "terrainZoom": 15,
+    "vectorZoom": 15,
+    "residentTiles": 49,
+    "settledViews": 3,
+    "pageErrors": 0
+  },
+  "views": [
+    {
+      "name": "west-fleet-full-head",
+      "frame": "viewer-west-fleet-full-head.png",
+      "sha256": "sha256:4f6d9ba0ac6835e77c01b67f617801cbde1be756da1b17e4ffd61a830359ab1c",
+      "renderer": "Molen World Explorer",
+      "position": [
+        -2.6116,
+        50.65749999999999,
+        144
+      ],
+      "yaw": 0.7732349186910722,
+      "pitch": -0.17439223708495816,
+      "partialRangeResponses": 117
+    },
+    {
+      "name": "swannery-shore-and-swan-lake",
+      "frame": "viewer-swannery-shore-and-swan-lake.png",
+      "sha256": "sha256:895858525a1bab5cc6fa63fbec989eacfa69ef5111be8ee9bca257f774753837",
+      "renderer": "Molen World Explorer",
+      "position": [
+        -2.60082,
+        50.655319999999996,
+        13
+      ],
+      "yaw": 2.6849369023992162,
+      "pitch": -0.028657401283303078,
+      "partialRangeResponses": 124
+    },
+    {
+      "name": "west-fleet-path-above-water",
+      "frame": "viewer-west-fleet-path-above-water.png",
+      "sha256": "sha256:7151c5bc534e8f05e1331ff2df49391386e58e61495bcc9c8b8e4a69acc0f9dc",
+      "renderer": "Molen World Explorer",
+      "position": [
+        -2.61024,
+        50.65583999999999,
+        3.8753605673261866
+      ],
+      "yaw": 0.35703046736821004,
+      "pitch": -0.006205104056658391,
+      "partialRangeResponses": 109
+    }
+  ],
+  "observations": [
+    "The native water draws around meadow points and remains visibly distinct from Lyme Bay behind the exposed shingle barrier. The ground-level shore view includes native pedestrian ribbons, the small ponds and the larger lagoon. All fourteen samples in the named Swan Lake outline fall inside its independent archived pool.",
+    "The stock +2.15 metre display plane is above every checked archived lagoon terrain probe. In the settled overview, 1,099 of 1,110 projected probes land on water-colored pixels. The lower view partly occludes or mixes pixels with real banks, vegetation and paths.",
+    "The muted gray-green stock meadow remains lighter and more uniform than the patchy olive in the daylight photograph. The two mapped wetlands are wet meadows. A bare color overlay or a speculative reed or grade correction would misrepresent the verified scope."
+  ],
+  "openFidelityWork": [
+    "The exact reed beds and behavior of the seasonal intertidal margin remain separate. This local replay does not establish the wider Fleet, all identified paths or the full Portland extent."
+  ]
+}

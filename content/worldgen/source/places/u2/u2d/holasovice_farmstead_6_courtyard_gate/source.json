@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holasovice_farmstead_6_courtyard_gate",
+  "kind": "static-structure",
+  "title": "Farmstead No. 6 Courtyard Gate, Holašovice",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holasovice_farmstead_6_courtyard_gate",
+        "output": "assets/places/u2/u2d/holasovice_farmstead_6_courtyard_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b742257244ebe29f85413b3f2158f56c4a56dd3be909ad25cfe926e86d9df27f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holasovice_farmstead_6_courtyard_gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "id": "holasovice_blacksmith_house",
+  "planId": "holasovice_blacksmith_house",
+  "title": "Blacksmith’s House, Holašovice",
+  "assetId": "molen.worldgen.structure.holasovice_blacksmith_house",
+  "category": "vernacular",
+  "mapFeatureId": "way/134670698",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.272429123520851,
+    "latitude": 48.9697411461774
+  },
+  "visualBrief": "One-storey blacksmith’s house, today Koloniál. Reproduce the east gable with three windows, two vents and pale Folk Baroque trim, the pair of mapped pond-side entries and the uninterrupted terracotta roof with a plaster chimney.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2d/holasovice_blacksmith_house/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/861/",
+    "https://www.holasovice.eu/kolonial",
+    "https://pamatkovykatalog.cz/kovarna-a-dum-kovare-681910",
+    "https://www.openstreetmap.org/way/134670698",
+    "https://www.openstreetmap.org/node/13993275315",
+    "https://www.openstreetmap.org/node/13093164966",
+    "https://www.openstreetmap.org/node/13093164968"
+  ],
+  "geographicProposal": {
+    "id": "holasovice-blacksmith-house",
+    "title": "Blacksmith’s House, Holašovice",
+    "asset": "molen.worldgen.structure.holasovice_blacksmith_house",
+    "anchor": [
+      14.272429123520851,
+      48.9697411461774
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 507.69572082519534,
+    "bounds": [
+      14.272296478243499,
+      48.969674319569734,
+      14.272560427693696,
+      48.969807092443745
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Blacksmith’s House, Holašovice",
+        "Koloniál",
+        "Dům kováře",
+        "Obydlí kováře",
+        "Blacksmith’s house, Holašovice"
+      ],
+      "maxDistance": 10
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          6.2232060556397135,
+          5.4391785384528735
+        ],
+        [
+          7.595251485229571,
+          -2.4010810612243727
+        ],
+        [
+          -6.125202810669009,
+          -5.341178408488572
+        ],
+        [
+          -7.693254730200276,
+          2.303074696722584
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Exact archive building ring 35184506759530, matching the independent raw way within 0.067 m."
+    },
+    "source": "https://www.openstreetmap.org/way/134670698",
+    "note": "Replace archive building 35184506759530 only. Keep the Koloniál POI, historic forge, chapel, village green, ponds, and mapped approaches.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2d53b8e8ec692726d503fb9364e7c6ea768164f480384a6afaf3023ee5e7a09c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.85,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.4,
+    "module": "content/worldgen/source/places/u2/u2d/holasovice_blacksmith_house/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.065
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.85,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.28,
+    "focus": {
+      "center": [
+        0,
+        2.75,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "village-green-gable-and-two-entrances",
+      "position": [
+        13.7045998302604,
+        4.4,
+        16.83549653239923
+      ],
+      "lookAt": [
+        0.5118877571086563,
+        2.78,
+        0.9316495715247601
+      ],
+      "fov": 39
+    },
+    {
+      "name": "scalloped-gable-and-limewash",
+      "position": [
+        15.876832586209348,
+        3.2,
+        3.695427854725494
+      ],
+      "lookAt": [
+        6.2995442587728725,
+        2.9,
+        1.3850061847377215
+      ],
+      "fov": 46
+    },
+    {
+      "name": "pond-side-shop-and-service-doors",
+      "position": [
+        -3.764002804555349,
+        3.55,
+        14.325930437053627
+      ],
+      "lookAt": [
+        -0.962473665243298,
+        2.56,
+        3.6791499621125983
+      ],
+      "fov": 55
+    },
+    {
+      "name": "continuous-tile-roof-and-chimney",
+      "position": [
+        -18.47713927160734,
+        9.7,
+        7.20036973617507
+      ],
+      "lookAt": [
+        0,
+        2.4,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "limitations": [
+    "Exterior only. The modern salesroom, furnishings, benches and advertising are outside this placement.",
+    "The wall and roof heights, chimney, wood and relief scale follow exterior photographs. Quiet rear and forge-facing walls cover the evidenced envelope.",
+    "The register and Q31855245 describe the wider forge-and-house property. The separate OSM building way and archived building owner identify this house."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -7.8657145500183105,
+      -0.7135528326034546,
+      -5.7616658210754395
+    ],
+    "max": [
+      7.786861419677734,
+      6.572999954223633,
+      5.864917278289795
+    ]
+  },
+  "size": [
+    15.652575969696045,
+    7.286552786827087,
+    11.626583099365234
+  ],
+  "mesh": {
+    "triangles": 1529,
+    "vertices": 3141,
+    "materials": 5,
+    "bytes": 134792,
+    "sha256": "sha256:4063882486598bddb2f52f6d1064fde244ec6d50dab7fccac7e994f4c57a6d88"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

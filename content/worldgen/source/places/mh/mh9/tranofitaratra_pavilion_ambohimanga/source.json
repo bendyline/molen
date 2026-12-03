@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tranofitaratra_pavilion_ambohimanga",
+  "kind": "static-structure",
+  "title": "Tranofitaratra Glass Pavilion, Ambohimanga",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tranofitaratra_pavilion_ambohimanga",
+        "output": "assets/places/mh/mh9/tranofitaratra_pavilion_ambohimanga/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c3752ad241e40af7a28c7dbe4aa950b9b3d5fae23f452d25bb5f7b11b3705004"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tranofitaratra_pavilion_ambohimanga",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

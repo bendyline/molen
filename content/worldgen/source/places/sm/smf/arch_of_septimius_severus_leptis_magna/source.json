@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arch_of_septimius_severus_leptis_magna",
+  "kind": "static-structure",
+  "title": "Arch of Septimius Severus, Leptis Magna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arch_of_septimius_severus_leptis_magna",
+        "output": "assets/places/sm/smf/arch_of_septimius_severus_leptis_magna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7349521e74345657924a5c7f4f96a82c697f84e52b27a843a2d63be4206d3d27"
+      }
+    ],
+    "generators": [
+      {
+        "id": "arch_of_septimius_severus_leptis_magna",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "arch-of-septimius-severus-leptis-magna-ruins",
+        "path": "models/arch-of-septimius-severus-leptis-magna-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

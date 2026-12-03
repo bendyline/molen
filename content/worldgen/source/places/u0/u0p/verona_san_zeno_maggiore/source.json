@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.verona_san_zeno_maggiore",
+  "kind": "static-structure",
+  "title": "Basilica di San Zeno Maggiore",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.verona_san_zeno_maggiore",
+        "output": "assets/places/u0/u0p/verona_san_zeno_maggiore/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a2e95725ee0e5f6bc9cceedf53775f5e900c9063cd20bac219f5a20511740987"
+      }
+    ],
+    "generators": [
+      {
+        "id": "verona_san_zeno_maggiore",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "san-zeno",
+        "path": "models/san-zeno.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

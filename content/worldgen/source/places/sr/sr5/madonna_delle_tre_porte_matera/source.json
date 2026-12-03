@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
+  "kind": "static-structure",
+  "title": "Madonna delle Tre Porte",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.madonna_delle_tre_porte_matera",
+        "output": "assets/places/sr/sr5/madonna_delle_tre_porte_matera/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:da85e3e86d604d4bfe184b31ddaf0d4231437da1e913f112fece3632140b2ee5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "madonna_delle_tre_porte_matera",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "madonna-delle-tre-porte-matera-limestone-model",
+        "path": "models/madonna-delle-tre-porte-matera-limestone-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "id": "kalyan_minaret_bukhara",
+  "planId": "kalyan_minaret_bukhara",
+  "title": "Kalyan Minaret at Bukhara",
+  "assetId": "molen.worldgen.structure.kalyan_minaret_bukhara",
+  "category": "other",
+  "mapFeatureId": "way/544425752",
+  "wikidataId": "Q4294007",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 64.41500958297033,
+    "latitude": 39.77568399912463
+  },
+  "visualBrief": "The Kalyan Minaret rises from the Poi Kalon square in a tapered brick shaft with fourteen geometric relief bands, a turquoise tile ring and a projecting crown with sixteen open arches.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tr/trj/kalyan_minaret_bukhara/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/602/",
+    "https://whc.unesco.org/document/185697",
+    "https://dome.mit.edu/entities/picture/bd836a6e-b32f-4e7d-b145-6876f1445071",
+    "https://www.openstreetmap.org/way/544425752"
+  ],
+  "geographicProposal": {
+    "id": "kalyan-minaret-bukhara",
+    "title": "Kalyan Minaret at Bukhara",
+    "asset": "molen.worldgen.structure.kalyan_minaret_bukhara",
+    "anchor": [
+      64.41500958297033,
+      39.77568399912463
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 236.656,
+    "bounds": [
+      64.41493342326959,
+      39.77562623412544,
+      64.4150857767304,
+      39.77574176589754
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q4294007",
+      "names": [
+        "Kalyan Minaret at Bukhara",
+        "Kalyan Minaret",
+        "Kalan Minaret",
+        "Kalon Minaret",
+        "Minorai Kalon",
+        "Minaret Kalon",
+        "Минарет Калян"
+      ],
+      "maxDistance": 12
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          4.5187696274369955,
+          0.12235399475321174
+        ],
+        [
+          4.125215873122215,
+          -1.8480012151412666
+        ],
+        [
+          2.9103325475007296,
+          -3.451002436224371
+        ],
+        [
+          1.1307851392775774,
+          -4.374954680912197
+        ],
+        [
+          -0.8797612115740776,
+          -4.430614460725337
+        ],
+        [
+          -2.719197235070169,
+          -3.6068497970700264
+        ],
+        [
+          -4.019635724835098,
+          -2.0706402538344264
+        ],
+        [
+          -4.515855675563216,
+          -0.12254888564348221
+        ],
+        [
+          -4.1223019221797585,
+          1.8478058795444667
+        ],
+        [
+          -2.9159741112962365,
+          3.450805992819369
+        ],
+        [
+          -1.127871185541153,
+          4.374757294077426
+        ],
+        [
+          0.8826751643791795,
+          4.430417009629309
+        ],
+        [
+          2.7221111860126257,
+          3.6066532097756863
+        ],
+        [
+          4.013994161970913,
+          2.070444805547595
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Use the exact lowest minaret ring to replace its seven stacked PMTiles building parts. Preserve the separate Kalon Mosque and Mir-i Arab Madrasa map features."
+    },
+    "source": "https://www.openstreetmap.org/way/544425752",
+    "note": "The minaret retains the adjacent square, neighboring mosque and madrasa, and the alignment of the narrow western access connection.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:351745e6a5d37b5707cf855fab9077d112cb1010009af99ec9eeae292220dc63"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.96
+      },
+      "carved": {
+        "slot": "trim",
+        "graph": "brick_stack",
+        "roughness": 0.95
+      },
+      "tile": {
+        "slot": "trim",
+        "graph": "tile_glazed",
+        "roughness": 0.66
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "stone_sandstone",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.7,
+    "module": "content/worldgen/source/places/tr/trj/kalyan_minaret_bukhara/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.66
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.66
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.068
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.96
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.95
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.66
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.019
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 236.656,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        22,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "tapered-brick-shaft-and-crown",
+      "position": [
+        25,
+        15,
+        48
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "sixteen-open-crown-arches",
+      "position": [
+        9,
+        38,
+        13
+      ],
+      "lookAt": [
+        0,
+        39.5,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "brick-bands-and-glazed-ring",
+      "position": [
+        13,
+        30,
+        17
+      ],
+      "lookAt": [
+        0,
+        28.3,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "west-shaft-access",
+      "position": [
+        -12,
+        7,
+        -4
+      ],
+      "lookAt": [
+        0,
+        7.8,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "corbel-gallery-and-cap",
+      "position": [
+        19,
+        54,
+        -13
+      ],
+      "lookAt": [
+        0,
+        39,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "limitations": [
+    "Current freestanding exterior and shallow west access only. The internal stair and neighboring elevated access span are separate scopes.",
+    "Inscription and individual brick patterns are approximated from photographs. The mapped highest marker is 46.5 m and the visual model follows the approximately 45.6 m surveyed height."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.445820331573486,
+      -0.3199999928474426,
+      -4.445706367492676
+    ],
+    "max": [
+      4.439724445343018,
+      45.619998931884766,
+      4.443630695343018
+    ]
+  },
+  "size": [
+    8.885544776916504,
+    45.93999892473221,
+    8.889337062835693
+  ],
+  "mesh": {
+    "triangles": 9408,
+    "vertices": 19470,
+    "materials": 4,
+    "bytes": 816740,
+    "sha256": "sha256:149248f8c72b5f17ea369ccb4123e59f5dec8040000042dc9d885b6e788d35d6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.baeza_cathedral",
+  "kind": "static-structure",
+  "title": "Cathedral of the Nativity of Our Lady, Baeza",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.baeza_cathedral",
+        "output": "assets/places/ey/eyv/baeza_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a442aded685e720976127428a524d1bd63c0e641c6f8fa5995eca67c6bf6b4f6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "baeza_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "baeza-cathedral",
+        "path": "models/baeza-cathedral.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

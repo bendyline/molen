@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.glamis_castle",
+  "kind": "static-structure",
+  "title": "Glamis Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.glamis_castle",
+        "output": "assets/places/gf/gfj/glamis_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb77525c75d472d5ac9b194ab531138b72c62006da0ec70908294413c96c345e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "glamis_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "glamis-castle-red-sandstone-and-corner-turrets-model",
+        "path": "models/glamis-castle-red-sandstone-and-corner-turrets-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

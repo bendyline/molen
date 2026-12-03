@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.litomysl_chateau",
+  "kind": "static-structure",
+  "title": "Litomyšl Chateau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.litomysl_chateau",
+        "output": "assets/places/u2/u2g/litomysl_chateau/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d42f05dc2d061a6bce1e290fecc5247cf81a9670bea1de422cb92dbab5d35a89"
+      }
+    ],
+    "generators": [
+      {
+        "id": "litomysl_chateau",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "litomysl-chateau-model",
+        "path": "models/litomysl-chateau-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

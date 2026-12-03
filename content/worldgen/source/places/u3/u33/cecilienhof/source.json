@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cecilienhof",
+  "kind": "static-structure",
+  "title": "Cecilienhof",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cecilienhof",
+        "output": "assets/places/u3/u33/cecilienhof/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52cafd0c8ba3286896e21d02409f40f4a49d8468df29f03c28fa04c3afef429d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cecilienhof",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cecilienhof-model",
+        "path": "models/cecilienhof-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.las_medulas_cuevona_entrance",
+  "kind": "static-structure",
+  "title": "La Cuevona visible entrance and rock lip",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.las_medulas_cuevona_entrance",
+        "output": "assets/places/ez/eze/las_medulas_cuevona_entrance/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bc7f02f9d1b86c8641da1148857bcfb227cfb11bd66347e0145031ba3567e578"
+      }
+    ],
+    "generators": [
+      {
+        "id": "las_medulas_cuevona_entrance",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "placement-report.json",
+      "qa.json"
+    ]
+  }
+}

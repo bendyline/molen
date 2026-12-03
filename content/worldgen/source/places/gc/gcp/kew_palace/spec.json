@@ -1,0 +1,395 @@
+{
+  "id": "kew_palace",
+  "planId": "kew_palace",
+  "title": "Kew Palace, the Dutch House",
+  "assetId": "molen.worldgen.structure.kew_palace",
+  "category": "landmark",
+  "mapFeatureId": "way/19830757",
+  "wikidataId": "Q1050082",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.2950549,
+    "latitude": 51.483831699999996
+  },
+  "visualBrief": "The compact Dutch House with vermilion Flemish-bond brickwork, shaped gables, grouped chimneys, cream-white sash windows, dark pantiles and pale garden loggia.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/gc/gcp/kew_palace/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1084/",
+    "https://historicengland.org.uk/listing/the-list/list-entry/1263073",
+    "https://historicengland.org.uk/listing/the-list/list-entry/1002019",
+    "https://www.hrp.org.uk/kew-palace/visit/accessibility/",
+    "https://www.openstreetmap.org/way/19830757",
+    "https://build.protomaps.com/20261130.pmtiles",
+    "https://commons.wikimedia.org/wiki/File:The_Dutch_House_at_Kew_Palace.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kew_Palace_-_Queen%27s_Garden.jpeg"
+  ],
+  "geographicProposal": {
+    "id": "kew-palace-dutch-house",
+    "title": "Kew Palace, the Dutch House",
+    "asset": "molen.worldgen.structure.kew_palace",
+    "anchor": [
+      -0.2950549,
+      51.483831699999996
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 5.692666337639434,
+    "bounds": [
+      -0.2952945506226945,
+      51.4836974353148,
+      -0.2948152493773055,
+      51.4839659649818
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1050082",
+      "names": [
+        "Kew Palace, the Dutch House",
+        "Kew Palace",
+        "The Dutch House",
+        "Dutch House"
+      ],
+      "maxDistance": 22
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          4.422781489024839,
+          7.079914677069984
+        ],
+        [
+          -7.029311018604753,
+          12.946440269399327
+        ],
+        [
+          -14.613202788188788,
+          -1.8590358370645592
+        ],
+        [
+          7.029311018608602,
+          -12.946473288246228
+        ],
+        [
+          14.613202788188788,
+          1.859035155327102
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Archive building geometry and the exact source footprint establish the coverage-limited replacement."
+    },
+    "source": "https://www.openstreetmap.org/way/19830757",
+    "note": "Replace only the Dutch House owner. Leave the mapped entry paths and ramp, Royal Kitchens, Queen’s Garden and Thames independently represented.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e7fcaf08b58f2e73c82afe062a3464e6671698826f804d9f3d905ee5ea93acf6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.96,
+        "tint": "multiply"
+      },
+      "rubbed": {
+        "slot": "trim",
+        "graph": "clay_fired",
+        "roughness": 0.89,
+        "tint": "multiply"
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.91,
+        "tint": "multiply"
+      },
+      "sash": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.88,
+        "tint": "multiply"
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95,
+        "tint": "multiply"
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.5,
+        "metallic": 0.05
+      }
+    },
+    "errorMeters": 0.48,
+    "module": "content/worldgen/source/places/gc/gcp/kew_palace/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96,
+            "tint": "multiply"
+          },
+          "rubbed": {
+            "slot": "trim",
+            "graph": "clay_fired",
+            "roughness": 0.89,
+            "tint": "multiply"
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91,
+            "tint": "multiply"
+          },
+          "sash": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88,
+            "tint": "multiply"
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "tint": "multiply"
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5,
+            "metallic": 0.05
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96,
+            "tint": "multiply"
+          },
+          "rubbed": {
+            "slot": "trim",
+            "graph": "clay_fired",
+            "roughness": 0.89,
+            "tint": "multiply"
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91,
+            "tint": "multiply"
+          },
+          "sash": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88,
+            "tint": "multiply"
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "tint": "multiply"
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5,
+            "metallic": 0.05
+          }
+        },
+        "errorMeters": 0.075
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.96,
+            "tint": "multiply"
+          },
+          "rubbed": {
+            "slot": "trim",
+            "graph": "clay_fired",
+            "roughness": 0.89,
+            "tint": "multiply"
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91,
+            "tint": "multiply"
+          },
+          "sash": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88,
+            "tint": "multiply"
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95,
+            "tint": "multiply"
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.5,
+            "metallic": 0.05
+          }
+        },
+        "errorMeters": 0.031
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        6.9,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "vermilion-dutch-gables-and-pantile-roof",
+      "position": [
+        43.15811393105186,
+        29,
+        22.833685683970245
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "front-sash-orders-and-stone-steps",
+      "position": [
+        10.443034831620707,
+        6.5,
+        15.998219385467767
+      ],
+      "lookAt": [
+        3.465209027471014,
+        5.5,
+        6.764046599184056
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rear-loggia-and-roof-chimneys",
+      "position": [
+        -36.428340492463,
+        19,
+        -20.66339780784324
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "corner-moulded-brickwork-and-white-sashes",
+      "position": [
+        22.425281134955945,
+        7.3,
+        6.488972647360218
+      ],
+      "lookAt": [
+        8.381757527066494,
+        5.9,
+        1.8857732518688972
+      ],
+      "fov": 43
+    }
+  ],
+  "limitations": [
+    "The archived building outline determines its orientation and footprint. Courses, window frames and chimney stacks reproduce the exterior at medium fidelity.",
+    "The Queen’s Garden elements, accessible approach ramp, Royal Kitchens and interiors remain separate from this standing exterior."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.79239559173584,
+      -1.083351969718933,
+      -13.167193412780762
+    ],
+    "max": [
+      14.79239559173584,
+      16.729999542236328,
+      13.167193412780762
+    ]
+  },
+  "size": [
+    29.58479118347168,
+    17.81335151195526,
+    26.334386825561523
+  ],
+  "mesh": {
+    "triangles": 14416,
+    "vertices": 29108,
+    "materials": 6,
+    "bytes": 1224652,
+    "sha256": "sha256:6b8663ab8a872916bccaf2c7acb5c7f4246400a2bc0864b6047f4a23c1edec4a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

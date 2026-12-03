@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pantalica_south_necropolis",
+  "kind": "static-structure",
+  "title": "South Necropolis, Pantalica",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pantalica_south_necropolis",
+        "output": "assets/places/sq/sqd/pantalica_south_necropolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba63dfa2508147ba0a383603233e0749be8bf328d092591424c385c7677c1b48"
+      }
+    ],
+    "generators": [
+      {
+        "id": "pantalica_south_necropolis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "pantalica-south-necropolis-model",
+        "path": "models/pantalica-south-necropolis-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

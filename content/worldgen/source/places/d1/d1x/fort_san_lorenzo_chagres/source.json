@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fort_san_lorenzo_chagres",
+  "kind": "static-structure",
+  "title": "Fort San Lorenzo at the Chagres River",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fort_san_lorenzo_chagres",
+        "output": "assets/places/d1/d1x/fort_san_lorenzo_chagres/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:452747a4c5bbbf6ca9aa1093eb78747e764e6eb64b2544bf38dfcb8f2f96b708"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fort_san_lorenzo_chagres",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

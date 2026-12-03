@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palmyra_tetrapylon_remains",
+  "kind": "static-structure",
+  "title": "Tetrapylon Remains at Palmyra",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palmyra_tetrapylon_remains",
+        "output": "assets/places/sy/sy5/palmyra_tetrapylon_remains/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:32d314018126b6d43e223e3a62851458b9986021de15068379fb967712435b16"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palmyra_tetrapylon_remains",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

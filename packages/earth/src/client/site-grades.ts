@@ -1,4 +1,7 @@
-import type { TerrainPyramidStreamOptions } from '@bendyline/molen-terrain/client';
+import type {
+  TerrainPyramidStreamOptions,
+  TerrainRoadGroundCorrection,
+} from '@bendyline/molen-terrain/client';
 import {
   Heightfield,
   type TerrainPackageDescriptor,
@@ -20,6 +23,8 @@ export type EarthSiteGrades = readonly {
   /** Regular absolute elevation samples over bounds, ordered by increasing local Z then X. */
   elevationGrid?: number[][];
   blend: number;
+  /** Correct the provider surface before grading roads and sample the correction in road profiles. */
+  beforeRoads?: boolean;
   repairBelow?: number;
   validFrom?: string;
   validUntil?: string;
@@ -39,6 +44,7 @@ export function readEarthSiteGrades(value: unknown): EarthSiteGrades {
       elevationProfile,
       elevationGrid,
       blend,
+      beforeRoads,
       repairBelow,
       validFrom,
       validUntil,
@@ -57,6 +63,7 @@ export function readEarthSiteGrades(value: unknown): EarthSiteGrades {
         (elevationProfile !== undefined || !validElevationGrid(elevationGrid))) ||
       !finite(blend) ||
       blend <= 0 ||
+      (beforeRoads !== undefined && typeof beforeRoads !== 'boolean') ||
       ((validFrom !== undefined || validUntil !== undefined) &&
         !isStructureViewingDateRange(validFrom, validUntil)) ||
       (repairBelow !== undefined &&
@@ -83,6 +90,7 @@ export function readEarthSiteGrades(value: unknown): EarthSiteGrades {
       ...(elevationProfile !== undefined ? { elevationProfile } : {}),
       ...(elevationGrid !== undefined ? { elevationGrid } : {}),
       blend,
+      ...(beforeRoads === undefined ? {} : { beforeRoads }),
       ...(repairBelow === undefined ? {} : { repairBelow }),
       ...(typeof validFrom === 'string' && typeof validUntil === 'string'
         ? { validFrom, validUntil }
@@ -139,12 +147,11 @@ function profileElevation(
   return low + ((station - start) / (end - start)) * (high - low);
 }
 
-/** Grade a small, mapped site with a smooth tie to its provider's terrain. */
-export function createEarthSiteGrading(
+function createSiteSampler(
   grades: EarthSiteGrades | undefined,
   terrain: TerrainPackageDescriptor,
   viewingDate?: string,
-): Grading | undefined {
+) {
   const activeGrades = grades?.filter(
     ({ validFrom, validUntil }) =>
       (validFrom === undefined && validUntil === undefined) ||
@@ -170,14 +177,17 @@ export function createEarthSiteGrading(
     );
     return { site, field };
   });
-  return ({ heightfield, pyramid, origin, tileSize, signal }) => {
-    if (signal.aborted) return heightfield;
+  return (
+    pyramid: Parameters<TerrainRoadGroundCorrection>[0],
+    [left, top, right, bottom]: Parameters<TerrainRoadGroundCorrection>[1],
+    spacing = 0,
+  ) => {
     const scale = pyramid.metersPerUnit ?? 1;
     const sites = prepared.flatMap(({ site, field }) => {
       const factor = scale / Math.cos((site.anchor[1] * Math.PI) / 180);
       const blend = site.blend * factor;
       // A coarse grid can spread one corrected sample beyond the site's shoulder.
-      if (Math.max(...heightfield.cellSize) > blend / 2) return [];
+      if (spacing > blend / 2) return [];
       const [ax, az] = wgs84ToWorld(scale, ...site.anchor);
       const [west, north, east, south] = site.bounds.map((v) => v * factor) as [
         number,
@@ -190,12 +200,7 @@ export function createEarthSiteGrading(
           Math.max(Math.abs(west), Math.abs(east)),
           Math.max(Math.abs(north), Math.abs(south)),
         ) + blend;
-      if (
-        ax + radius < origin[0] ||
-        ax - radius > origin[0] + tileSize ||
-        az + radius < origin[1] ||
-        az - radius > origin[1] + tileSize
-      )
+      if (ax + radius < left || ax - radius > right || az + radius < top || az - radius > bottom)
         return [];
       return [
         {
@@ -219,49 +224,64 @@ export function createEarthSiteGrading(
         },
       ];
     });
-    if (!sites.length) return heightfield;
+    if (!sites.length) return undefined;
+    return (x: number, z: number, original: number) => {
+      let weight = 0;
+      let elevation = original;
+      for (const site of sites) {
+        const dx = x - site.ax;
+        const dz = z - site.az;
+        const u = site.co * dx - site.si * dz;
+        const v = site.si * dx + site.co * dz;
+        const distance = Math.hypot(
+          Math.max(0, site.west - u, u - site.east),
+          Math.max(0, site.north - v, v - site.south),
+        );
+        const t = Math.min(1, distance / site.blend);
+        const influence = 1 - t * t * (3 - 2 * t);
+        // Repairs target void pixels in a retained field and preserve neighboring slopes.
+        if (influence <= weight || (site.repairBelow !== undefined && original >= site.repairBelow))
+          continue;
+        weight = influence;
+        elevation = site.field
+          ? site.field.sampleHeight(u / site.factor, v / site.factor)
+          : site.elevationProfile
+            ? profileElevation(site.elevationProfile, v, site.elevation)
+            : site.elevation;
+      }
+      return original + (elevation - original) * weight;
+    };
+  };
+}
+
+function gradeHeightfield(sampler: ReturnType<typeof createSiteSampler>): Grading | undefined {
+  if (!sampler) return undefined;
+  return ({ heightfield, pyramid, origin, tileSize, signal }) => {
+    if (signal.aborted) return heightfield;
+    const [x0, z0] = origin;
+    const correct = sampler(
+      pyramid,
+      [x0, z0, x0 + tileSize, z0 + tileSize],
+      Math.max(...heightfield.cellSize),
+    );
+    if (!correct) return heightfield;
     const { min, max } = heightfield.heightRange;
-    let grid: Float32Array | undefined;
+    const range = max - min;
+    const grid = heightfield.copySamples();
+    let changed = false;
     for (let row = 0; row < heightfield.rows; row++) {
-      const z = origin[1] + row * heightfield.cellSize[1];
+      const z = z0 + row * heightfield.cellSize[1];
       for (let col = 0; col < heightfield.cols; col++) {
-        const x = origin[0] + col * heightfield.cellSize[0];
-        let weight = 0;
-        let elevation = 0;
-        for (const site of sites) {
-          const dx = x - site.ax;
-          const dz = z - site.az;
-          const u = site.co * dx - site.si * dz;
-          const v = site.si * dx + site.co * dz;
-          const distance = Math.hypot(
-            Math.max(0, site.west - u, u - site.east),
-            Math.max(0, site.north - v, v - site.south),
-          );
-          const t = Math.min(1, distance / site.blend);
-          const influence = 1 - t * t * (3 - 2 * t);
-          // Repairs target void pixels in a retained field and preserve neighboring slopes.
-          if (
-            site.repairBelow !== undefined &&
-            influence > weight &&
-            heightfield.sampleHeight(x, z) >= site.repairBelow
-          )
-            continue;
-          if (influence > weight) {
-            weight = influence;
-            elevation = site.field
-              ? site.field.sampleHeight(u / site.factor, v / site.factor)
-              : site.elevationProfile
-                ? profileElevation(site.elevationProfile, v, site.elevation)
-                : site.elevation;
-          }
-        }
-        if (weight === 0) continue;
-        grid ??= heightfield.copySamples();
+        const x = x0 + col * heightfield.cellSize[0];
         const i = row * heightfield.cols + col;
-        grid[i] = (grid[i] as number) * (1 - weight) + ((elevation - min) / (max - min)) * weight;
+        const original = min + (grid[i] as number) * range;
+        const elevation = correct(x, z, original);
+        if (elevation === original) continue;
+        grid[i] = (elevation - min) / range;
+        changed = true;
       }
     }
-    return grid
+    return changed
       ? new Heightfield(grid, heightfield.cols, heightfield.rows, {
           origin: heightfield.origin,
           worldSize: heightfield.worldSize,
@@ -269,5 +289,40 @@ export function createEarthSiteGrading(
           validated: true,
         })
       : heightfield;
+  };
+}
+
+/** Grade a small, mapped site with a smooth tie to its provider's terrain. */
+export function createEarthSiteGrading(
+  grades: EarthSiteGrades | undefined,
+  terrain: TerrainPackageDescriptor,
+  viewingDate?: string,
+): Grading | undefined {
+  return gradeHeightfield(createSiteSampler(grades, terrain, viewingDate));
+}
+
+/** Apply provider surface corrections before roads and preserve finished site grades afterward. */
+export function createEarthSiteGradingStages(
+  grades: EarthSiteGrades | undefined,
+  terrain: TerrainPackageDescriptor,
+  viewingDate?: string,
+): {
+  beforeRoads: Grading | undefined;
+  afterRoads: Grading | undefined;
+  correctReferenceGround: TerrainRoadGroundCorrection | undefined;
+} {
+  const correction = createSiteSampler(
+    grades?.filter((site) => site.beforeRoads),
+    terrain,
+    viewingDate,
+  );
+  return {
+    beforeRoads: gradeHeightfield(correction),
+    afterRoads: createEarthSiteGrading(
+      grades?.filter((site) => !site.beforeRoads),
+      terrain,
+      viewingDate,
+    ),
+    correctReferenceGround: correction,
   };
 }

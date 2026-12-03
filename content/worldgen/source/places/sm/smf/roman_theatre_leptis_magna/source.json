@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.roman_theatre_leptis_magna",
+  "kind": "static-structure",
+  "title": "Roman Theatre, Leptis Magna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.roman_theatre_leptis_magna",
+        "output": "assets/places/sm/smf/roman_theatre_leptis_magna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:78a174f872baf257239ae32aa0336539c696d344ed454d9832a25b570fb9ad5c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "roman_theatre_leptis_magna",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "roman-theatre-leptis-magna-ruins",
+        "path": "models/roman-theatre-leptis-magna-ruins.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

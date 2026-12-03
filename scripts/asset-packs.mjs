@@ -23,7 +23,7 @@ import {
   writeFile,
 } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { dirname, join, posix, relative, resolve, sep } from 'node:path';
 import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -973,11 +973,12 @@ async function localAttachment(
 }
 
 /**
- * Put `manifest`'s GLBs (those under `prefix`) on disk: keep files whose bytes already match,
- * restore the rest from cached or downloaded archives, and remove outputs of the `previous`
- * bundle that this one no longer has. Local work outside both bundles stays. An archive's own hash
- * is checked when it is found or downloaded and every file's before it is moved into place, so
- * members this bundle does not list (dead files of a carried archive) are never written.
+ * Put `manifest`'s GLBs (those under `prefix` that `keep` selects) on disk: keep files whose bytes
+ * already match, restore the rest from cached or downloaded archives, and remove outputs of the
+ * `previous` bundle that this one no longer has. Local work outside both bundles stays. An
+ * archive's own hash is checked when it is found or downloaded and every file's before it is moved
+ * into place, so members this bundle does not list (dead files of a carried archive) are never
+ * written.
  */
 async function installBundle({
   root,
@@ -989,12 +990,13 @@ async function installBundle({
   force,
   keepArchives = true,
   prefix = '',
+  keep = () => true,
   concurrency = Math.min(4, availableParallelism()),
   fetchImpl,
   retry,
   log,
 }) {
-  const files = manifest.files.filter((f) => f.path.startsWith(prefix));
+  const files = manifest.files.filter((f) => f.path.startsWith(prefix) && keep(f.path));
   if (!files.length) throw new Error(`No assets match prefix: ${prefix}`);
   const byPath = new Map(manifest.files.map((f) => [f.path, f]));
   const wanted = new Set();
@@ -1185,6 +1187,25 @@ async function restoreRecords(root, path) {
   });
 }
 
+/** Every directory above each input path. */
+function inputDirectories(inputs) {
+  const found = new Set();
+  for (const [path] of inputs)
+    for (let dir = posix.dirname(path); dir !== '.' && !found.has(dir); dir = posix.dirname(dir))
+      found.add(dir);
+  return found;
+}
+
+/**
+ * Directories that held inputs of the seed's build and hold none of this checkout's: sources that
+ * were removed, or that live on another branch. Their GLBs would only be removed again by the
+ * build, and they leave folders behind that a generator listing its bundles takes for one.
+ */
+function removedSources(seedInputs, currentInputs) {
+  const kept = inputDirectories(currentInputs);
+  return new Set([...inputDirectories(seedInputs)].filter((dir) => !kept.has(dir)));
+}
+
 /**
  * Before a source build on a machine with no GLBs (a CI runner), install an earlier bundle and the
  * job records that built it, so the build reruns only jobs whose recorded inputs or outputs
@@ -1252,6 +1273,12 @@ export async function seedAssets({
       log(`Warning: ${release} cannot seed this build: ${error.message}`);
     }
     if (!manifest) continue;
+    const removed = inputs ? removedSources(inputs, current.inputs) : new Set();
+    const ours = (path) => {
+      for (let dir = posix.dirname(path); dir !== '.'; dir = posix.dirname(dir))
+        if (removed.has(dir)) return false;
+      return true;
+    };
     let files;
     let restored;
     try {
@@ -1264,6 +1291,7 @@ export async function seedAssets({
         offline: false,
         force: false,
         keepArchives,
+        keep: ours,
         fetchImpl,
         retry,
         log,
@@ -1284,8 +1312,9 @@ export async function seedAssets({
       inputs: inputs ?? [],
       files,
     });
+    const left = manifest.files.length - files.length;
     log(
-      `Seeded with ${files.length} GLBs of ${release} (${inputs ? `${distance} inputs differ` : 'without job records, the newest published bundle'}; ${restored} restored).`,
+      `Seeded with ${files.length} GLBs of ${release} (${inputs ? `${distance} inputs differ` : 'without job records, the newest published bundle'}; ${restored} restored${left ? `; ${left} of sources not in this checkout left out` : ''}).`,
     );
     return release;
   }

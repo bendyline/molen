@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.suomenlinna_susisaari_east_ramparts",
+  "kind": "static-structure",
+  "title": "Susisaari Eastern Ramparts, Suomenlinna",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.suomenlinna_susisaari_east_ramparts",
+        "output": "assets/places/ud/ud9/suomenlinna_susisaari_east_ramparts/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a1e8569bbee85d5782a66009532224a75f118ab9d592b675f29737243aca180"
+      }
+    ],
+    "generators": [
+      {
+        "id": "suomenlinna_susisaari_east_ramparts",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "suomenlinna-susisaari-east-ramparts-model",
+        "path": "models/suomenlinna-susisaari-east-ramparts-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kerkouane_north_defensive_tower",
+  "kind": "static-structure",
+  "title": "Kerkouane North Tower ruins",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kerkouane_north_defensive_tower",
+        "output": "assets/places/sn/snx/kerkouane_north_defensive_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a05876bb0f36f1f731f32848d7fa0cf0abf26ec3cf0420f43ea09fa8b9f5d60e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kerkouane_north_defensive_tower",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/tower-controls.json",
+      "stock-grade-hold.json",
+      "source-review.json",
+      "preview.png",
+      "import-report.json",
+      "terrace-evidence.json",
+      "qa.json",
+      "placement-report.json",
+      "capture-report.json",
+      "shared-capture-report.json"
+    ]
+  }
+}

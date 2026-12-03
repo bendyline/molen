@@ -1,0 +1,259 @@
+{
+  "id": "apennine_colossus",
+  "planId": "apennine_colossus",
+  "title": "Apennine Colossus, Pratolino",
+  "assetId": "molen.worldgen.structure.apennine_colossus",
+  "category": "landmark",
+  "mapFeatureId": 17594116359711,
+  "wikidataId": "Q22683776",
+  "fidelityTarget": "medium-fi",
+  "quality": "medium-fi-exterior",
+  "referenceCoordinate": {
+    "longitude": 11.30456417798996,
+    "latitude": 43.85944557709274
+  },
+  "visualBrief": "Giambologna’s crouching Apennine giant with a downturned face, rough head and beard, raised knee and extended arm above the creature-headed fountain and rocky grotto mouth.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srb/apennine_colossus/models/sculpture.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/node/1930315295",
+    "https://www.wikidata.org/wiki/Q22683776",
+    "https://whc.unesco.org/en/list/175/maps/",
+    "https://www.italia.it/it/toscana/firenze/parco-mediceo-di-pratolino",
+    "https://commons.wikimedia.org/wiki/File:Apennine_Colossus_panorama_(81988p).jpg",
+    "https://commons.wikimedia.org/wiki/File:Parco_di_pratolino,_appennino_del_giambologna_10.JPG",
+    "https://commons.wikimedia.org/wiki/File:Appennino.jpg"
+  ],
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "sculpture": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "mineral": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.5,
+    "module": "content/worldgen/source/places/sr/srb/apennine_colossus/models/sculpture.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sculpture": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "mineral": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.24
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sculpture": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "mineral": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.11
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sculpture": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "mineral": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.036
+      }
+    }
+  },
+  "geographicProposal": {
+    "id": "apennine-colossus",
+    "title": "Apennine Colossus, Pratolino",
+    "asset": "molen.worldgen.structure.apennine_colossus",
+    "anchor": [
+      11.30456417798996,
+      43.85944557709274
+    ],
+    "heading": -0.2315857462656883,
+    "datum": "sea-level",
+    "elevation": 439.7091369628906,
+    "bounds": [
+      11.304402042565718,
+      43.85934135415811,
+      11.30471411864234,
+      43.859545237598475
+    ],
+    "orientation": "fixed",
+    "status": "source-map-preview",
+    "minLevel": 15,
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/node/1930315295",
+    "mapIdentity": {
+      "wikidata": "Q22683776",
+      "names": [
+        "Colosso dell'Appennino",
+        "Apennine Colossus"
+      ],
+      "maxDistance": 14
+    },
+    "note": "The exact named artwork point is centered on its grotto. The front axis is registered to the archived pond and the geolocated frontal daylight view. Native pond, paths and park remain separate.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c1ee605497c9fd882359e947f2412fc85def86008bbf693886b28c5529feeca6"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.67,
+    "focus": {
+      "center": [
+        0,
+        4,
+        1
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "pond-view-of-crouching-colossus",
+      "position": [
+        0,
+        1.6,
+        41.5
+      ],
+      "lookAt": [
+        0,
+        4.4,
+        0.4
+      ],
+      "fov": 34
+    },
+    {
+      "name": "hand-and-grotto-under-the-beard",
+      "position": [
+        8.5,
+        3.5,
+        17.2
+      ],
+      "lookAt": [
+        0,
+        3.8,
+        2.1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "weathered-head-and-long-hair",
+      "position": [
+        -6.8,
+        8.8,
+        13.6
+      ],
+      "lookAt": [
+        0.05,
+        8.3,
+        2.2
+      ],
+      "fov": 32
+    },
+    {
+      "name": "bank-profile-and-bent-knee",
+      "position": [
+        -17,
+        9.6,
+        13.8
+      ],
+      "lookAt": [
+        0,
+        3.8,
+        1.4
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The visible crouching statue and its grotto/front stone base are present-day interpretations built from daylight photographs. The sculptural shoulder, face, mineral strands, small outlets, stone joints and the approximate fourteen-meter total scale are modeled without an anatomical or geodetic survey.",
+    "The archive identifies the named sculpture and neighboring pond separately. The placement follows the photographic axis and independent terrain. The original vegetation, water and routes are retained. The stock water stage and bank stand in for measured pond geometry.",
+    "The interior rooms, separate rear dragon and seasonal growth are outside this model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.257353782653809,
+      -3.1697139739990234,
+      -7.549379825592041
+    ],
+    "max": [
+      8.408014297485352,
+      10.990056991577148,
+      8.667326927185059
+    ]
+  },
+  "size": [
+    17.66536808013916,
+    14.159770965576172,
+    16.2167067527771
+  ],
+  "mesh": {
+    "triangles": 96236,
+    "vertices": 288708,
+    "materials": 2,
+    "bytes": 11550376,
+    "sha256": "sha256:dffc3e47602ec9dc87cd3d21bd670e30a4217fef578f22c451eb792b2af038c0"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

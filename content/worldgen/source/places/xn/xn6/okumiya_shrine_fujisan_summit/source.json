@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.okumiya_shrine_fujisan_summit",
+  "kind": "static-structure",
+  "title": "Okumiya Shrine, Fujisan Summit",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.okumiya_shrine_fujisan_summit",
+        "output": "assets/places/xn/xn6/okumiya_shrine_fujisan_summit/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4845d22f01ac92ca68f8e3cc8577249de312fb5e5387587432597585742aba13"
+      }
+    ],
+    "generators": [
+      {
+        "id": "okumiya_shrine_fujisan_summit",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "shrine-plan.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

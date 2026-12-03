@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wouda_steam_pumping_station_chimney",
+  "kind": "static-structure",
+  "title": "Wouda Steam Pumping Station Chimney",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wouda_steam_pumping_station_chimney",
+        "output": "assets/places/u1/u1k/wouda_steam_pumping_station_chimney/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c48b6382fe5f8f115db001d4bd86425a269c52b929b4b91ffbdc8040bec998cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "wouda_steam_pumping_station_chimney",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

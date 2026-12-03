@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.san_miguel_de_lillo",
+  "kind": "static-structure",
+  "title": "San Miguel de Lillo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.san_miguel_de_lillo",
+        "output": "assets/places/ez/eze/san_miguel_de_lillo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3da360e4a73361508b4760d54190ca1b5bb36ddc0bad7397985bfd8134b21d4b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "san_miguel_de_lillo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "lillo",
+        "path": "models/lillo.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "models/lillo-fit.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

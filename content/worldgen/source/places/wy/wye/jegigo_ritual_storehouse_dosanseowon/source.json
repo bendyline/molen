@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jegigo_ritual_storehouse_dosanseowon",
+  "kind": "static-structure",
+  "title": "Jegigo Ritual Storehouse, Dosanseowon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jegigo_ritual_storehouse_dosanseowon",
+        "output": "assets/places/wy/wye/jegigo_ritual_storehouse_dosanseowon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40926f5d865d221cb7cb88af669ef56f99afb693c237bd0f11e7b1b3698d781c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jegigo_ritual_storehouse_dosanseowon",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "reference-rights/placement-fit.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png"
+    ]
+  }
+}

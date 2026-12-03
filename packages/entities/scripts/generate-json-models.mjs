@@ -4,6 +4,7 @@
  */
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -107,6 +108,9 @@ for (const category of await readdir(sourceRoot, { withFileTypes: true })) {
   for (const thing of await readdir(resolve(sourceRoot, category.name), { withFileTypes: true })) {
     const directory = resolve(sourceRoot, category.name, thing.name);
     if (!thing.isDirectory()) continue;
+    // A bundle is a folder with a source.json, as the asset build reads them. A folder that holds
+    // only outputs, such as the ignored GLB of a removed bundle, is not one.
+    if (!existsSync(resolve(directory, 'source.json'))) continue;
     const manifest = JSON.parse(await readFile(resolve(directory, 'source.json'), 'utf8'));
     if (!manifest.files.models.some((model) => model.path === 'models/model.json')) continue;
     const model = JSON.parse(await readFile(resolve(directory, 'models/model.json'), 'utf8'));

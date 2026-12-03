@@ -6,7 +6,10 @@
   "files": {
     "definitions": [
       "spec.json",
-      "scene.json"
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
     ],
     "models": [
       {
@@ -14,14 +17,38 @@
         "assetId": "molen.worldgen.structure.b04_flatiron_building_new_york",
         "output": "assets/places/dr/dr5/b04_flatiron_building_new_york/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:af41ee14d19fa8647ec31f06c35a5164dcc393a09eb2670578190b0a85638aab"
+        "sha256": "sha256:45cbdbde44d2be4e94bd36aae4da6c625602189966ca52539eab76fe74f5ab01"
+      }
+    ],
+    "generators": [
+      {
+        "id": "b04_flatiron_building_new_york",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
       }
     ],
     "scripts": [],
-    "textures": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
     "sounds": [],
     "documents": [
       "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
       "preview.png"
     ]
   }

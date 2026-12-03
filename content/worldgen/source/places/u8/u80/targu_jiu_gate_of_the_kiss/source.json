@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.targu_jiu_gate_of_the_kiss",
+  "kind": "static-structure",
+  "title": "Poarta Sărutului, Târgu Jiu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.targu_jiu_gate_of_the_kiss",
+        "output": "assets/places/u8/u80/targu_jiu_gate_of_the_kiss/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d1f000d3e21027285ed6ba8f9ff1bc9fbded582fc7cd72e3e1d6435c43515514"
+      }
+    ],
+    "generators": [
+      {
+        "id": "targu_jiu_gate_of_the_kiss",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

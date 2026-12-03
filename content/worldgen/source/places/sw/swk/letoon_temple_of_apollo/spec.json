@@ -1,0 +1,290 @@
+{
+  "id": "letoon_temple_of_apollo",
+  "planId": "letoon_temple_of_apollo",
+  "title": "Temple of Apollo at Letoon",
+  "assetId": "molen.worldgen.structure.letoon_temple_of_apollo",
+  "category": "ruins",
+  "mapFeatureId": "way/1024659558",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 29.2889758,
+    "latitude": 36.33064555
+  },
+  "visualBrief": "The eastern temple at Letoon retains broken pale limestone courses, low steps, scattered drums and a weathered open cella. Its visible pavement replica has muted terracotta panels, a slate rosette and pale bow and lyre motifs.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/swk/letoon_temple_of_apollo/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/484/",
+    "https://www.kulturportali.gov.tr/portal/xanthosletoon",
+    "https://www.athensjournals.gr/tourism/2020-7-4-3-Yenel.pdf#page=23",
+    "https://www.openstreetmap.org/way/1024659558"
+  ],
+  "geographicProposal": {
+    "id": "letoon-temple-of-apollo",
+    "title": "Temple of Apollo at Letoon",
+    "asset": "molen.worldgen.structure.letoon_temple_of_apollo",
+    "anchor": [
+      29.2889758,
+      36.33064555
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 6.704503821798685,
+    "bounds": [
+      29.288816998549176,
+      36.330497834750346,
+      29.289134601450822,
+      36.330793265465736
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Temple of Apollo at Letoon",
+        "The Temple of Apollo",
+        "Apollo Temple, Letoon",
+        "Apollon Tapınağı",
+        "Temple of Apollo, Letoon",
+        "Natri Temple"
+      ],
+      "maxDistance": 9
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          1.531898084906252,
+          -14.44820059057115
+        ],
+        [
+          12.356252664296182,
+          -7.713046632033827
+        ],
+        [
+          -1.595137682473061,
+          14.416744952781471
+        ],
+        [
+          -12.178951048987658,
+          7.922132203544762
+        ]
+      ],
+      "minimumCoverage": 0.985,
+      "basis": "Exact eastern temple polygon 35185396748390. Preserve the independent Leto and Artemis ruins, stock grade, cliff boundary and paths."
+    },
+    "source": "https://www.openstreetmap.org/way/1024659558",
+    "note": "Replace the stock Apollo volume only. Model the surviving low perimeter and exposed pavement replica while retaining the neighboring temple assets and native topography.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:630834465b4faca70a08e01b779cc15a5e28dd94199671916a456cc5b7d167a6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "exposed": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.34,
+    "module": "content/worldgen/source/places/sw/swk/letoon_temple_of_apollo/models/landmark.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.17
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.068
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.023
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0.13191425514914673,
+        0.5,
+        -0.21236437857711876
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "eastern-temple-and-visible-cella-pavement",
+      "position": [
+        30.82417678850795,
+        15,
+        -7.929068375970013
+      ],
+      "lookAt": [
+        0.42212561647726954,
+        0.25,
+        -0.6795660114467801
+      ],
+      "fov": 47
+    },
+    {
+      "name": "the-in-situ-replica-bow-rosette-and-lyre",
+      "position": [
+        6.01174453287655,
+        3.1,
+        0.5558126225886868
+      ],
+      "lookAt": [
+        0.15829710617897608,
+        0.22,
+        -0.2548372542925425
+      ],
+      "fov": 49
+    },
+    {
+      "name": "light-limestone-and-dark-weathered-courses",
+      "position": [
+        -12.282111294697458,
+        3.1,
+        1.1998925554670103
+      ],
+      "lookAt": [
+        -4.468523469761608,
+        0.33,
+        1.697733194642103
+      ],
+      "fov": 54
+    },
+    {
+      "name": "uneven-eastern-remnants-and-stock-approach",
+      "position": [
+        5.972234006929005,
+        6.4,
+        13.127544361626843
+      ],
+      "lookAt": [
+        2.615335782344771,
+        0.39,
+        2.8017884905158468
+      ],
+      "fov": 52
+    },
+    {
+      "name": "three-independent-temples-of-letoon",
+      "position": [
+        10.361496952068249,
+        42,
+        28.803461266179113
+      ],
+      "lookAt": [
+        -9.396798359452884,
+        0,
+        -5.719281475131608
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Visible masonry heights, individual stones and the surviving terrace profiles are approximate. The adjacent cliff face and other sanctuary remains are geographic neighbors.",
+    "The color and design of the pavement represent the visible modern on-site replica documented in dated photographs. The historical original remains in Fethiye Museum. Individual tesserae are simplified."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -12.016351699829102,
+      -0.822106659412384,
+      -14.238375663757324
+    ],
+    "max": [
+      12.056238174438477,
+      1.0157899856567383,
+      14.24433708190918
+    ]
+  },
+  "size": [
+    24.072589874267578,
+    1.8378966450691223,
+    28.482712745666504
+  ],
+  "mesh": {
+    "triangles": 8221,
+    "vertices": 14217,
+    "materials": 2,
+    "bytes": 612504,
+    "sha256": "sha256:f0dbbeb3e96ee90e8a408d0285cab03dc6f9397f6dd75ccb54282afeee8e9581"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

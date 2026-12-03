@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.trencin_castle",
+  "kind": "static-structure",
+  "title": "Trenčín Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.trencin_castle",
+        "output": "assets/places/u2/u2s/trencin_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cdbee20097649568587692fa824c2c5fffcf48e07546bd3b13a27dee2570ff70"
+      }
+    ],
+    "generators": [
+      {
+        "id": "trencin_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "trencin-castle-tower-palaces-and-ramparts-model",
+        "path": "models/trencin-castle-tower-palaces-and-ramparts-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palau_guell",
+  "kind": "static-structure",
+  "title": "Palau Güell",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palau_guell",
+        "output": "assets/places/sp/sp3/palau_guell/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d780238b74975bac9528dc966dc442ea4441739d371b2a54455ca2c55f740bbd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "palau_guell",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "palau-guell-model",
+        "path": "models/palau-guell-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "preview.png",
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "reference-rights/photographs.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "QA-REVIEW.md"
+    ]
+  }
+}
