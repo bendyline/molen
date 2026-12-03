@@ -105,7 +105,12 @@ export {
   type EarthAudioOptions,
 } from './client/audio';
 export { EarthAudioTerrain, type EarthAudioTerrainSample } from './client/audio-terrain';
-export { EarthAvatar, type EarthAvatarFrame, type EarthAvatarOptions } from './client/avatar';
+export {
+  EarthAvatar,
+  type EarthAvatarFrame,
+  type EarthAvatarOptions,
+  type FigureWater,
+} from './client/avatar';
 export {
   type EarthBuildingSearchOptions,
   type EarthBuildingSearchSource,
@@ -516,7 +521,7 @@ export {
   type EarthViewInsetsOptions,
   viewInsetShift,
 } from './client/view-insets';
-export { EARTH_WATER_CONDITIONS, EarthWater } from './client/water';
+export { EARTH_WATER_CONDITIONS, type EarthWalkerWater, EarthWater } from './client/water';
 export { type EarthWaterFeatures, earthWaterMeshOptions } from './client/water-features';
 export { EarthWildlife, type EarthWildlifeStats } from './client/wildlife';
 export {

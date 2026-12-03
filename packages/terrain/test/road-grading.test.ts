@@ -360,6 +360,94 @@ describe('road grading across tiles', () => {
     worker.dispose?.();
   });
 
+  it('levels a divided road into twin bores, alike in the worker, and starts each bore where it arrives', async () => {
+    // A hillside that climbs 30% to the north, and a hill over the bores that begins at 1400 m
+    // east: two carriageways 14 m apart run into it, each to a tunnel of its own.
+    const bluff = (x: number, z: number): number =>
+      30 + (1400 - z) * 0.3 + Math.min(70, Math.max(0, x - 1400));
+    const side = pyramid.tileResolution;
+    const archive = {
+      async getZxy(level: number, x: number, y: number) {
+        const size = terrainPyramidTileSize(pyramid, level);
+        const data = new Float32Array(side * side);
+        for (let row = 0; row < side; row++)
+          for (let column = 0; column < side; column++)
+            data[row * side + column] =
+              (bluff((x + column / (side - 1)) * size, (y + row / (side - 1)) * size) - RANGE.min) /
+              (RANGE.max - RANGE.min);
+        return { data: encodePng16({ width: side, height: side, data }).slice().buffer };
+      },
+    };
+    const pkg = { tileMatrix: { scheme: 'xyz' } } as TerrainPackageDescriptor;
+    const direct = createTerrainPackagePyramidHeightSource(pkg, pyramid, archive);
+    const [host, thread] = ports();
+    installTerrainElevationWorker(thread);
+    const worker = createTerrainElevationWorkerSource(host, pkg, pyramid, archive);
+    const north = (1393 - 1200) / SIZE,
+      south = (1407 - 1200) / SIZE;
+    const coast = { name: 'Coast Road', oneway: true };
+    const roads = (): TerrainSemanticTileSource =>
+      featuresFor({
+        '3/3': [
+          way(
+            [
+              [0.1, north],
+              [0.5, north],
+            ],
+            coast,
+          ),
+          way(
+            [
+              [0.5, north],
+              [0.9, north],
+            ],
+            { ...coast, tunnel: true },
+          ),
+          way(
+            [
+              [0.9, south],
+              [0.5, south],
+            ],
+            { ...coast, tunnel: true },
+          ),
+          way(
+            [
+              [0.5, south],
+              [0.1, south],
+            ],
+            coast,
+          ),
+        ],
+      });
+    const address = { level: 3, x: 3, z: 3 };
+    const onMain = createTerrainRoadGrading({ features: roads() });
+    const inWorker = createTerrainRoadGrading({ features: roads() });
+    const graded = await onMain.transformHeightfield(await context(direct, address), direct);
+    const ground = renderedGroundSampler(graded, [1200, 1200], SIZE, 65);
+    // Each read its own profile 4 m from the other's; they are graded to one bench between.
+    for (const x of [1280, 1330, 1380]) {
+      expect(Math.abs(ground(x, 1393) - ground(x, 1407))).toBeLessThan(0.15);
+      for (const z of [1393, 1407])
+        expect(Math.abs(ground(x, z - 5) - ground(x, z + 5))).toBeLessThan(0.15);
+    }
+    expect(ground(1300, 1400)).toBeCloseTo(bluff(1300, 1400), 0);
+    // And they come to their portals on it: not up the hill that stands over the bores.
+    expect(ground(1395, 1393) - ground(1340, 1393)).toBeLessThan(0.3);
+    // Each bore begins at the height its carriageway arrives at, which is the other's too.
+    const upper = await onMain.tunnelPortalGround(3, 1400, 1393),
+      lower = await onMain.tunnelPortalGround(3, 1400, 1407);
+    if (upper === undefined || lower === undefined) throw new Error('Missing portal ground');
+    expect(Math.abs(upper - lower)).toBeLessThan(0.15);
+    expect(Math.abs(upper - ground(1392, 1393))).toBeLessThan(0.3);
+    expect(Math.abs(lower - ground(1392, 1407))).toBeLessThan(0.3);
+    // The worker grades the same.
+    const elsewhere = await inWorker.transformHeightfield(await context(worker, address), worker);
+    expect(elsewhere.copySamples()).toEqual(graded.copySamples());
+    onMain.dispose();
+    inWorker.dispose();
+    worker.dispose?.();
+  });
+
   it('grades bridges in the elevation worker to the profiles the main thread makes', async () => {
     // Flat ground that climbs 20 m to a bank in the easternmost tile, as an elevation archive,
     // so the worker and the main thread read the same stored heights.

@@ -92,10 +92,13 @@ export { WalkCollision, type WalkCollisionOptions } from './navigation/walk-coll
 export {
   CLIMB_OUT_RISE,
   RUN_SPEED,
+  SWIM_DEPTH,
   SWIM_SPEED,
   WALK_EYE_HEIGHT,
   WALK_PLACEMENT_RADIUS,
   WALK_SPEED,
+  WALK_WATER_HYSTERESIS,
   WalkController,
   type WalkInput,
+  type WalkWater,
 } from './navigation/walk-controller';

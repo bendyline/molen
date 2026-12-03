@@ -659,18 +659,25 @@ describe('mountEarthView', () => {
       expect(view.waterAt(47.6, -122.33)).toBeNull();
       wet = true;
       expect(view.setMode('walk')).toBe(true);
-      await pump(30);
+      await pump(60);
       expect(view.walker.ready).toBe(true);
       expect(view.walker.pose()?.swimming).toBe(true);
+      expect(view.walker.pose()?.water).toBe('swimming');
+      // The host's water gives no depth and nothing is under it: afloat, the feet 1.25 m down.
+      expect(view.walker.pose()?.immersion).toBeCloseTo(1.25, 2);
       expect(view.walker.pose()?.grounded).toBe(false);
-      expect(view.getCamera().altitude).toBeCloseTo(104.45);
+      // In first person a swimmer's eye rides low over the water, on its swell (±8 cm).
+      expect(view.getCamera().altitude).toBeGreaterThan(104.28 - 0.09);
+      expect(view.getCamera().altitude).toBeLessThan(104.28 + 0.09);
       expect(view.input.map.activeProfile).toBe('walk');
       view.input.map.setVirtual('test', 'nav-forward', 1);
-      await pump(10);
-      expect(view.walker.pose()?.speed).toBeCloseTo(1.2);
+      // Gliding up to swimming speed.
+      await pump(70);
+      expect(view.walker.pose()?.speed).toBeCloseTo(1.2, 1);
       wet = false;
       await pump(90);
       expect(view.walker.pose()?.swimming).toBe(false);
+      expect(view.walker.pose()?.water).toBe('dry');
       expect(view.walker.pose()?.grounded).toBe(true);
       expect(view.getCamera().altitude).toBeCloseTo(101.7, 0);
     } finally {

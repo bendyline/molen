@@ -26,6 +26,11 @@ export interface FollowControllerOptions {
   recenter?: number;
   /** Minimum height above the ground under the camera, meters (default 0.6). */
   minClearance?: number;
+  /**
+   * Minimum height above the water under the camera, where the environment knows it, meters
+   * (default 0.35): a swimmer's chase camera tilted down stays above the surface.
+   */
+  waterClearance?: number;
 }
 
 export class FollowController {
@@ -38,6 +43,7 @@ export class FollowController {
   private readonly smoothing: number;
   private readonly recenter: number;
   private readonly minClearance: number;
+  private readonly waterClearance: number;
 
   constructor(options: FollowControllerOptions = {}) {
     this.distance = options.distance ?? 6;
@@ -46,6 +52,7 @@ export class FollowController {
     this.smoothing = options.smoothing ?? 0.18;
     this.recenter = options.recenter ?? 1.5;
     this.minClearance = options.minClearance ?? 0.6;
+    this.waterClearance = options.waterClearance ?? 0.35;
   }
 
   /** Snap next frame instead of easing (after a teleport or a subject change). */
@@ -95,6 +102,10 @@ export class FollowController {
     const ground = environment.groundHeight(this.position[0], this.position[2]);
     if (ground !== undefined && this.position[1] < ground + this.minClearance) {
       this.position[1] = ground + this.minClearance;
+    }
+    const water = environment.waterHeight?.(this.position[0], this.position[2]);
+    if (water != null && this.position[1] < water + this.waterClearance) {
+      this.position[1] = water + this.waterClearance;
     }
     const dx = lookAt[0] - this.position[0];
     const dy = lookAt[1] - this.position[1];

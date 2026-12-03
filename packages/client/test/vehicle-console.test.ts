@@ -14,6 +14,8 @@ import {
   type ConsoleLayoutItem,
   type ConsoleOnFootSubject,
   type ConsoleSubject,
+  consoleJumpLabel,
+  consoleOnFootStickTip,
   consoleUseLabel,
   itemTip,
   keyName,
@@ -511,6 +513,22 @@ describe('on foot', () => {
     expect(use({ kind: 'walk', use: 'Departures' })).toBe('Departures');
     expect(use({ kind: 'walk', use: '  ' })).toBe('Use');
     expect(consoleUseLabel({ kind: 'walk', use: 'Check in' })).toBe('Check in');
+  });
+  it('swims on the stick and climbs out on Jump while afloat; a wader still walks and jumps', () => {
+    const deck = (water?: 'wading' | 'swimming') =>
+      onFootDeck({ kind: 'walk', ...(water !== undefined ? { water } : {}) });
+    const tip = (water?: 'wading' | 'swimming') => itemTip(deck(water)[0] as ConsoleItem);
+    const jump = (water?: 'wading' | 'swimming') =>
+      deck(water).find((entry) => entry.id === 'jump')?.button;
+    expect(tip('swimming')?.hint).toMatch(/swim/);
+    expect(tip('swimming')?.actions).toContain('nav-sprint');
+    expect(tip('wading')?.hint).toMatch(/walk/);
+    expect(jump('swimming')).toMatchObject({ label: 'Climb out', action: 'nav-jump' });
+    expect(jump('swimming')?.hint).toBeTruthy();
+    expect(jump('wading')?.label).toBe('Jump');
+    expect(jump()?.label).toBe('Jump');
+    expect(consoleJumpLabel({ kind: 'walk', water: 'swimming' }).label).toBe('Climb out');
+    expect(consoleOnFootStickTip({ kind: 'free' }).actions).not.toContain('nav-sprint');
   });
   it('offers the view and leaving at the top when mounted, the view on foot, nothing when free', () => {
     const actions = (subject: ConsoleSubject) => subjectButtons(subject).map((b) => b.action);

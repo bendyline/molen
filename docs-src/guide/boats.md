@@ -63,13 +63,16 @@ leeward as their sails fill.
 With nothing to step off onto, **R** says so ("Come alongside a dock or the shore to step off —
 again to swim"); pressing it again within six seconds puts you over the side into the water,
 beside your seat, or across the hull when a dock, a wall or another boat lies on that side. The
-boat must be at rest. It stays where it lies, anchored, and you can swim back and board it.
+boat must be at rest. It stays where it lies, anchored, and you can swim back and board it. Close
+in to a beach, where the water is shallow, you stand in it instead.
 
 The hull samples water across its footprint, preventing its bow and sides from crossing land.
 Missing water tiles pause it. Known depth below its draft grounds it. Earth uses the rendered
 water polygons and their actual elevations, including inland lakes. Elevation DEMs are not
-bathymetry: when depth is unavailable, the host checks water coverage without inventing a depth.
-A host can supply measured depths through `waterAt`.
+bathymetry: when depth is unavailable, the host checks water coverage without inventing a depth
+for the boat. (Someone on foot is given a bed shelving from the shore, so they wade in and swim;
+boats never see it, or they would ground on every shelving beach.) A host can supply measured
+depths through `waterAt`.
 
 Swells lift, pitch and roll the hull, and turns produce a small bank. Currents carry an unanchored
 boat; the helm needs forward motion or propeller wash to turn. Rendered water uses the same

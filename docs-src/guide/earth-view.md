@@ -387,7 +387,7 @@ geographic (`viewer`, poses, places) is stable across re-anchors.
 ```ts
 view.setMode('walk', { at: { latitude, longitude, heading } }); // start here, facing heading
 view.walker.place({ latitude, longitude });                       // teleport (enters walk mode if needed)
-view.walker.pose();   // { latitude, longitude, altitude, heading, speed, grounded, swimming } | undefined
+view.walker.pose();   // { latitude, longitude, altitude, heading, speed, grounded, swimming, water, immersion } | undefined
 view.walker.ready;    // placed on streamed ground or water
 await view.walker.whenPlaced({ signal, timeoutMs: 30_000 });   // the pose, once standing
 ```
@@ -400,15 +400,36 @@ done. `whenPlaced` resolves with the pose on the frame the walker lands (at once
 stand), across that re-anchor; it rejects when `signal` aborts or after `timeoutMs` (60 s) of wall
 time, whether or not frames are drawn.
 
-Walking into deep water automatically starts surface swimming; reaching shallow ground returns
-to walking. The same movement controls apply, with Shift swimming faster. The camera stays above
-the water, and `view.walker.pose()?.swimming` reports the transition without changing the `walk`
-navigation mode. A bank never keeps a swimmer in: swimming into it, or the jump key facing it,
-climbs out onto the shore's ground however high the bank stands (the shore wall the view draws
-where a lake's bank stands above it is often taller than a jump, metres tall where the elevation
-runs over a forest canopy), and onto a jetty, deck or boat up to 3 m over the water. A walk start
-on dry ground is never moved into the water to make room. Water coverage comes from rendered water surfaces or the `waterAt` option,
-including lakes above sea level.
+Walking into water wades, and swimming starts where it is deeper than the walker's chest; finding
+the bottom again stands them up. Map data carries no depth, so the view makes up a bed from the
+distance to the shore: 5 cm at the waterline (or at the foot of a beach's sloping face), then a
+tenth of a metre deeper a metre out from a beach and about a sixth off any other bank. Walking out
+from a beach wades for 13 m or so before it swims, and water narrower than about 15 m bank to
+bank (a creek, a small river, a pond) is waded all the way across. Some kinds of mapped water have
+beds of their own: fountains, reflecting and paddling pools stay under knee deep wherever you
+stand, basins, ditches and drains about knee deep, a swimming pool is deep from its wall, and a
+canal or dock a stride from the quay. Streams drawn as lines are waded on the ground beneath them.
+A model's own pool keeps its real floor.
+
+`view.walker.pose()` reports `water` (`'dry'`, `'wading'` or `'swimming'`) and `immersion` (how
+deep the feet are under the surface, meters); `swimming` stays true only afloat. None of this
+changes the `walk` navigation mode, and the same movement controls apply: a wader slows as the
+water deepens, Shift swims faster, and in the water speed glides rather than stopping dead. The
+viewer's figure wades with its hands lifted clear of deep water, and afloat it treads water when
+still, swims a head-up breaststroke, and a head-up front crawl with Shift, easing between them
+and back onto its feet. Rings spread around a swimmer, its strokes and a wader's steps, a wake
+trails a swimmer under way, and going in from above splashes (with the sound pack: splashing
+steps, the swim itself, the splash and the drips of climbing out). Afloat in first person the eye
+rides low over the water, and a third-person camera tilted down stays above it. On a touch screen
+the stick swims and the Jump button reads "Climb out" while afloat.
+
+A bank never keeps a swimmer in: swimming into it, or the jump key facing it, climbs out onto the
+shore's ground however high the bank stands (the shore wall the view draws where a lake's bank
+stands above it is often taller than a jump, metres tall where the elevation runs over a forest
+canopy), and onto a jetty, deck or boat up to 3 m over the water. A walk start on dry ground is
+never moved into the water to make room. Water coverage comes from rendered water surfaces or the
+`waterAt` option, including lakes above sea level; a `waterAt` that gives a `depth` sets the bed
+there. The view's actors wade and swim by the same rules, and their poses report `water` too.
 
 ```ts
 view.walker.setAvatar({ figure: { preset: 'human.adult', height: 1.7, palette: { top: '#2f5a3b' } } });
@@ -914,8 +935,9 @@ What stands there:
   1 to 64 rings in its own x and z (meters, turned and scaled with it) where the terrain is cut
   away while it is drawn (`features.modelGroundCutout`). Still water in a model is a material with
   the glTF extras `molenWater: true` (a flat surface): the walker passes through it, wades where
-  the floor is shallow and swims where it is 1.25 m or more below the surface, as in the terrain's
-  own water (`features.modelWater`).
+  the model's own floor is shallow and swims where it is deeper than the walker's chest (1.25 m
+  for an adult), as in the terrain's own water (`features.modelWater`). Unlike map water, whose
+  bed is made up from its shores, a model's water keeps the floor the model draws.
 - **`props`** are small things drawn many at a time: a `kind` (`tree`, `street_lamp`, `bench`,
   `bike_rack`, `charger`) or a `model` ref with an optional `scale` and `color`. At most 1024.
   A plain box, `{ model: 'builtin:box', scale: [width, height, depth], color }`, stands on the

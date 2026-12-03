@@ -243,3 +243,9 @@ loudness-normalized and re-encoded as MP3 by `tools/build.mjs`.
 | [DR0000_0029.mp3](https://freesound.org/people/drewkelly/sounds/127095/) | drewkelly | freesound | `aircraft.piston.flat` |
 | [ATR 72 (AT72) plane flyby at 300 m altitude landing towards airport](https://freesound.org/people/Hoscalegeek/sounds/315660/) | Hoscalegeek | freesound | `aircraft.turboprop.large` |
 | [Skydive plane Pilatus PC6](https://freesound.org/people/Astounded/sounds/483072/) | Astounded | freesound | `aircraft.turboprop` |
+| [Splashing Footsteps Shallow Water](https://freesound.org/people/ChristopherJngs/sounds/861369/) | ChristopherJngs | freesound | `footstep.water` |
+| [wet footsteps.mp3](https://freesound.org/people/Bia12/sounds/583756/) | Bia12 | freesound | `footstep.water.deep` |
+| [Creek Swimming.mp3](https://freesound.org/people/JazzyBay/sounds/435055/) | JazzyBay | freesound | `water.swim` |
+| [water splash](https://freesound.org/people/audiosmedia/sounds/243519/) | audiosmedia | freesound | `water.splash` |
+| [200620 Splashes, jumping in pool, water, Mineral Springs Rd, Hamilton, 3pm.flac](https://freesound.org/people/TRP/sounds/567942/) | TRP | freesound | `water.splash` |
+| [water movement body step out of pool splash drips.flac](https://freesound.org/people/kyles/sounds/637948/) | kyles | freesound | `water.climb-out` |

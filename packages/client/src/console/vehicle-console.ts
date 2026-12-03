@@ -19,6 +19,8 @@ import {
   type ConsoleItem,
   type ConsoleSubject,
   type ConsoleTip,
+  consoleJumpLabel,
+  consoleOnFootStickTip,
   consoleUseLabel,
   itemTip,
   onFootDeck,
@@ -656,6 +658,7 @@ export function createVehicleConsole(
         return;
       }
       const useBefore = subject?.kind === 'walk' ? consoleUseLabel(subject) : undefined;
+      const swimmingBefore = subject?.kind === 'walk' && subject.water === 'swimming';
       subject = next;
       if (showsGauges(next) !== gaugesBefore) relayout();
       // On foot, the Use button names what the interact key would do: relabel it in place.
@@ -666,6 +669,18 @@ export function createVehicleConsole(
           slot.item.button.label = use;
           slot.button?.setAttribute('aria-label', use);
         }
+      // Afloat, the stick swims and Jump climbs out: relabel them in place too.
+      if (next?.kind === 'walk' && (next.water === 'swimming') !== swimmingBefore) {
+        const jump = consoleJumpLabel(next);
+        for (const slot of slots) {
+          if (slot.item.id === 'stick') slot.item.tip = consoleOnFootStickTip(next);
+          if (slot.item.id !== 'jump' || slot.item.button === undefined) continue;
+          slot.item.button.label = jump.label;
+          if (jump.hint !== undefined) slot.item.button.hint = jump.hint;
+          else delete slot.item.button.hint;
+          slot.button?.setAttribute('aria-label', jump.label);
+        }
+      }
     },
     setVisible(next) {
       if (next === visible) return;

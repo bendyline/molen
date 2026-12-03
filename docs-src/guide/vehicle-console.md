@@ -66,6 +66,8 @@ or `{ kind: 'free' }` (a free camera with up and down buttons), or `undefined` t
 `setSubject` every frame is cheap: the same vehicle keeps its parts. On foot, `use` names the Use
 button after what the interact key would do (`{ kind: 'walk', use: 'Departures' }`; "Use" without
 it): a change relabels the button in place. The Earth view passes a host offer's title this way.
+`water: 'swimming'` relabels the stick ("Drag to swim, push to the top to swim fast") and the Jump
+button ("Climb out") in place too; `'wading'` keeps them as on land.
 
 ## What each vehicle shows
 
@@ -94,7 +96,7 @@ Each control is drawn from the best source the vehicle has:
 | Car | steering wheel, pedals | handbrake | speedometer |
 | Motorcycle, bicycle, snowmobile | handlebars | brake | speedometer |
 | Boat | helm | anchor | speedometer (knots) |
-| On foot | plain stick (to the top to run) | jump, use | |
+| On foot | plain stick (to the top to run, or swim fast) | jump (climb out, afloat), use | |
 
 Mounted, two buttons at the top corner change the view and leave the vehicle; on foot, one changes
 the view.

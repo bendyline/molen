@@ -32,17 +32,17 @@ import { isTerrainMonorail } from './rail-features';
 import {
   beginRoadEarthworks,
   clipRoadLine,
-  isRoadEarthworkGraded,
   ROAD_CARRIAGEWAY_REACH,
   ROAD_PROFILE_WINDOW,
   type RoadEarthworkLine,
   roadCarriagewayKey,
-  roadCarriageways,
   roadEarthworkLineReaches,
   roadEarthworkLines,
   roadEarthworkWater,
   roadGradedHalfWidth,
+  roadOpenEnds,
   roadProfileHeight,
+  roadProfiles,
   roadReferenceGround,
 } from './road-earthworks';
 import {
@@ -132,6 +132,8 @@ interface TileRoads {
   water: readonly TerrainWaterFeature[];
   /** The tile's ways to grade the ground for, with the profiles read for them so far. */
   lines?: RoadEarthworkLine[];
+  /** The ends of the tile's bridges, which carry its ways on (`roadOpenEnds`). */
+  open?: Float64Array;
 }
 
 /** One graded way of a solve: what kind of road it is, and its stations (see `SOLVED_STRIDE`). */
@@ -406,25 +408,26 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         referenceLevel(pyramid, address.level),
       );
       if (!ground) return undefined;
-      // An approach that is a carriageway of a divided road, or runs into one, is graded with
-      // it (see `roadCarriageways`): its bore begins at that height, not at its own profile's.
-      const divided = roadCarriageways(
+      // An approach is graded as the ways around it read their profiles together (where it
+      // ends, the divided road it is part of or runs into: `roadProfiles`), and its bore begins
+      // at that height.
+      const open: number[] = [];
+      const profiles = roadProfiles(
+        ground,
         around.flatMap(({ dx, dz, roads: tile }) => {
-          tile.lines ??= roadEarthworkLines(
-            tile.transportation,
-            [origin[0] + dx * tileSize, origin[1] + dz * tileSize],
-            tileSize,
-          );
-          return tile.lines.filter((line) => line.carriageway !== undefined);
+          const corner: [number, number] = [origin[0] + dx * tileSize, origin[1] + dz * tileSize];
+          tile.lines ??= roadEarthworkLines(tile.transportation, corner, tileSize);
+          tile.open ??= roadOpenEnds(tile.transportation, corner, tileSize);
+          for (const value of tile.open) open.push(value);
+          return tile.lines;
         }),
+        Float64Array.from(open),
       );
       return seeds.map((seed) => {
-        if (!divided || !isRoadEarthworkGraded(seed.approach))
-          return terrainTunnelCutting(seed, ground);
         const road = roadCarriagewayKey(seed.approach);
         const halfWidth = roadGradedHalfWidth(seed.approach);
-        return terrainTunnelCutting(seed, ground, (x, z, dx, dz) =>
-          divided.profile(ground, road, halfWidth, x, z, dx, dz),
+        return terrainTunnelCutting(seed, ground, (x, z, dx, dz, behind) =>
+          profiles.at(road, halfWidth, x, z, dx, dz, behind),
         );
       });
     })().catch(() => undefined);
@@ -1067,14 +1070,14 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       const around = await neighborhood(address);
       if (signal.aborted || around.length === 0) return heightfield;
       let lines: RoadEarthworkLine[] = [];
+      const open: number[] = [];
       for (const { dx, dz, roads: tile } of around) {
         // Built once for a tile, then graded into it and each tile around it.
-        tile.lines ??= roadEarthworkLines(
-          tile.transportation,
-          [origin[0] + dx * tileSize, origin[1] + dz * tileSize],
-          tileSize,
-        );
+        const corner: [number, number] = [origin[0] + dx * tileSize, origin[1] + dz * tileSize];
+        tile.lines ??= roadEarthworkLines(tile.transportation, corner, tileSize);
         for (const line of tile.lines) lines.push(line);
+        tile.open ??= roadOpenEnds(tile.transportation, corner, tileSize);
+        for (const value of tile.open) open.push(value);
       }
       // Approaches to tunnel portals go down their cuttings.
       const cut = (await cuttingsOf(address, pyramid, source))?.filter((c) => c.depth > 0) ?? [];
@@ -1104,6 +1107,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
             water: lakes,
             referenceLevel: referenceLevel(pyramid, address.level),
             reach,
+            open: Float64Array.from(open),
           },
           signal,
         );
@@ -1122,19 +1126,18 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       );
       if (signal.aborted || !ground) return heightfield;
       const water = roadEarthworkWater(lakes, origin, tileSize);
-      // The divided roads near enough to move a profile the tile reads.
-      const carriageways = roadCarriageways(
-        lines.filter(
-          (line) =>
-            line.carriageway !== undefined &&
-            roadEarthworkLineReaches(line, origin, [tileSize, tileSize], spacing),
-        ),
-      );
       const pass = beginRoadEarthworks(heightfield, ground, {
         surfaceResolution: side,
         maxSpacing,
         ...(water ? { water } : {}),
-        ...(carriageways ? { carriageways } : {}),
+        // Read together, the ways near enough to move a profile the tile reads.
+        profiles: roadProfiles(
+          ground,
+          lines.filter((line) =>
+            roadEarthworkLineReaches(line, origin, [tileSize, tileSize], spacing),
+          ),
+          Float64Array.from(open),
+        ),
       });
       if (!pass) return heightfield;
       // A town tile is thousands of stations: a few milliseconds of work, taken a slice at a

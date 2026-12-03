@@ -77,8 +77,12 @@ describe('walking and swimming transitions', () => {
     advance(walker, collision, 2, {}, 60, () => 12.1);
     expect(walker.swimming).toBe(true);
     expect(walker.feet.y + WALK_EYE_HEIGHT).toBeCloseTo(12.45);
+    // From still, the swimmer glides up to speed.
     advance(walker, collision, 1, { forward: 1 }, 60, () => 12.1);
-    expect(walker.feet.x).toBeCloseTo(3 + SWIM_SPEED);
+    expect(walker.feet.x - 3).toBeGreaterThan(0.6 * SWIM_SPEED);
+    expect(walker.feet.x - 3).toBeLessThan(SWIM_SPEED);
+    advance(walker, collision, 2, { forward: 1 }, 60, () => 12.1);
+    expect(walker.velocity.x).toBeCloseTo(SWIM_SPEED, 2);
   });
 
   it('places and stays afloat without rendered ground, including lakes above sea level', () => {
@@ -91,7 +95,9 @@ describe('walking and swimming transitions', () => {
     expect(walker.swimming).toBe(true);
     advance(walker, collision, 5, { forward: 1, jump: true }, 60, () => undefined);
     expect(walker.feet.y + WALK_EYE_HEIGHT).toBeCloseTo(48.45);
-    expect(walker.feet.x).toBeCloseTo(SWIM_SPEED * 5);
+    expect(walker.velocity.x).toBeCloseTo(SWIM_SPEED, 3);
+    expect(walker.feet.x).toBeGreaterThan(SWIM_SPEED * 4.5);
+    expect(walker.feet.x).toBeLessThan(SWIM_SPEED * 5);
     expect(walker.velocity.y).toBe(0);
     expect(walker.waitingForTerrain).toBe(false);
     walker.reset(0, 0);
@@ -304,8 +310,25 @@ describe('walking and swimming transitions', () => {
     walker.sampleWaterHeight = () => 0;
     advance(walker, collision, 1, { forward: 1 });
     expect(walker.waitingForTerrain).toBe(false);
-    expect(walker.feet.x - before.x).toBeCloseTo(SWIM_SPEED);
+    // Paused, it stopped: it glides back up to speed.
+    expect(walker.feet.x - before.x).toBeGreaterThan(0.6 * SWIM_SPEED);
+    expect(walker.feet.x - before.x).toBeLessThan(SWIM_SPEED);
     expect(walker.swimming).toBe(true);
+  });
+
+  it('swims as deep as the host says the body hangs', () => {
+    const collision = new WalkCollision();
+    collision.update(new THREE.Group(), 0, 0);
+    const walker = new WalkController();
+    walker.swimDepth = 1;
+    walker.sampleWaterHeight = () => 3;
+    walker.reset(0, 0);
+    expect(walker.place(collision, () => undefined)).toBe(true);
+    advance(walker, collision, 1, {}, 60, () => undefined);
+    expect(walker.water).toBe('swimming');
+    expect(walker.feet.y).toBeCloseTo(2, 3);
+    expect(walker.immersion).toBeCloseTo(1, 3);
+    expect(walker.waterSurface).toBe(3);
   });
 
   it('agrees across frame rates while crossing the shoreline in both directions', () => {
@@ -316,6 +339,206 @@ describe('walking and swimming transitions', () => {
       advance(b.walker, b.collision, 4, { forward, sprint: true }, 120);
       expect(a.walker.feet.distanceTo(b.walker.feet)).toBeLessThan(0.001);
       expect(a.walker.swimming).toBe(b.walker.swimming);
+    }
+  });
+});
+
+/** The bed under map water: 5 cm at the waterline (x = 0), 17 cm deeper a metre out. */
+const shelf = (x: number): number => 0.05 + 0.17 * Math.max(0, x);
+/** The map's elevation: the land's top, and under the water the water's own level (no bed). */
+const surfaceGround = (): number => 0;
+
+/**
+ * Dry land west of x = 0 (its top at the water's level), and map water east of it with no ground
+ * under it at all: only the made-up bed `sampleWaterDepth` gives.
+ */
+function shelvingShore(extra: THREE.Mesh[] = []) {
+  const root = new THREE.Group();
+  const land = new THREE.Mesh(new THREE.BoxGeometry(30, 2, 40));
+  land.position.set(-15, -1, 0);
+  root.add(land, ...extra);
+  const collision = new WalkCollision();
+  collision.update(root, 4, 0);
+  const walker = new WalkController();
+  walker.sampleWaterHeight = (x) => (x > 0 ? 0 : null);
+  walker.sampleWaterDepth = (x) => shelf(x);
+  walker.reset(-3, 0);
+  expect(walker.place(collision, surfaceGround)).toBe(true);
+  expect(walker.water).toBe('dry');
+  return { walker, collision };
+}
+
+describe('map water with a made-up bed', () => {
+  /** Walk `seconds` one way, recording each change of water state and the largest drop or rise. */
+  function cross(
+    walker: WalkController,
+    collision: WalkCollision,
+    seconds: number,
+    forward: number,
+    hz = 60,
+  ): { states: string[]; step: number } {
+    const states: string[] = [walker.water];
+    let step = 0;
+    let y = walker.feet.y;
+    for (let i = 0; i < seconds * hz; i++) {
+      walker.update(1 / hz, { ...STILL, forward }, collision, surfaceGround);
+      if (walker.water !== states.at(-1)) states.push(walker.water);
+      step = Math.max(step, Math.abs(walker.feet.y - y));
+      y = walker.feet.y;
+      // Settled in water, it always stands or swims (a host waits on one or the other).
+      if (walker.immersion > 0.2) expect(walker.grounded || walker.swimming).toBe(true);
+    }
+    return { states, step };
+  }
+
+  it('wades out until it is deep enough to swim, and back, never jumping in height', () => {
+    const { walker, collision } = shelvingShore();
+    const out = cross(walker, collision, 22, 1);
+    expect(out.states).toEqual(['dry', 'wading', 'swimming']);
+    expect(out.step).toBeLessThan(0.05);
+    // Swimming starts past where the bed is as deep as the body hangs, give or take hysteresis.
+    expect(walker.feet.x).toBeGreaterThan((1.25 - 0.05) / 0.17);
+    expect(walker.immersion).toBeCloseTo(1.25, 3);
+    const back = cross(walker, collision, 30, -1);
+    expect(back.states).toEqual(['swimming', 'wading', 'dry']);
+    expect(back.step).toBeLessThan(0.05);
+    expect(walker.feet.x).toBeLessThan(0);
+    expect(walker.grounded).toBe(true);
+  });
+
+  it('does not flicker between wading and swimming along the depth where they meet', () => {
+    const { walker, collision } = shelvingShore();
+    // Out to where the bed is just as deep as the body hangs, then to and fro across it.
+    cross(walker, collision, 22, 1);
+    const changes: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      walker.feet.x = (1.25 - 0.05) / 0.17 + (i % 2 === 0 ? 0.2 : -0.2);
+      const before = walker.water;
+      advance(walker, collision, 0.5, {}, 60, surfaceGround);
+      if (walker.water !== before) changes.push(walker.water);
+    }
+    // 0.2 m either side of it is 3.4 cm of depth, inside the hysteresis: it stays afloat.
+    expect(changes).toEqual([]);
+    expect(walker.water).toBe('swimming');
+  });
+
+  it('slows a wader as the water deepens, and fades running to walking', () => {
+    const speedAt = (depth: number, sprint: boolean): number => {
+      const collision = new WalkCollision();
+      collision.update(new THREE.Group(), 0, 0);
+      const walker = new WalkController();
+      walker.sampleWaterHeight = () => 0;
+      walker.sampleWaterDepth = () => depth;
+      walker.reset(0, 0);
+      expect(walker.place(collision, () => 0)).toBe(true);
+      expect(walker.water).toBe('wading');
+      advance(walker, collision, 3, { forward: 1, sprint }, 60, () => 0);
+      expect(walker.feet.y).toBeCloseTo(-depth, 3);
+      return walker.velocity.x;
+    };
+    expect(speedAt(0.2, false)).toBeCloseTo(1.5, 2);
+    expect(speedAt(0.2, true)).toBeCloseTo(4, 2);
+    expect(speedAt(0.8, true)).toBeLessThan(1.5);
+    // Chest deep, a little over half walking speed.
+    expect(speedAt(1.1, false)).toBeLessThan(0.9);
+    expect(speedAt(1.1, false)).toBeGreaterThan(0.7);
+  });
+
+  it('stands where a host puts it in shallow water off a boat, and swims where it is deep', () => {
+    const collision = new WalkCollision();
+    collision.update(new THREE.Group(), 0, 0);
+    const walker = new WalkController();
+    walker.sampleWaterHeight = () => 0;
+    walker.sampleWaterDepth = (x) => shelf(x);
+    walker.float(2, 0, 0, shelf(2));
+    expect(walker.water).toBe('wading');
+    expect(walker.grounded).toBe(true);
+    advance(walker, collision, 1, {}, 60, () => 0);
+    expect(walker.water).toBe('wading');
+    expect(walker.feet.y).toBeCloseTo(-shelf(2), 3);
+    walker.float(20, 0, 0, shelf(20));
+    expect(walker.water).toBe('swimming');
+    advance(walker, collision, 1, {}, 60, () => 0);
+    expect(walker.water).toBe('swimming');
+    expect(walker.feet.y).toBeCloseTo(-1.25, 3);
+  });
+
+  it('is never lifted onto a branch by the elevation under the water while wading', () => {
+    // A branch over the water at chest height, above a wader's head: the map's elevation there
+    // (the water's own level) stands above the wader's feet.
+    const branch = new THREE.Mesh(new THREE.BoxGeometry(2, 0.2, 2));
+    branch.position.set(4, 1.4, 0);
+    const { walker, collision } = shelvingShore([branch]);
+    walker.float(4, 0, 0, shelf(4));
+    advance(walker, collision, 1, {}, 60, () => 0.4);
+    expect(walker.water).toBe('wading');
+    expect(walker.feet.y).toBeCloseTo(-shelf(4), 2);
+  });
+
+  it('pauses when water coverage unloads while wading, and resumes', () => {
+    const { walker, collision } = shelvingShore();
+    cross(walker, collision, 4, 1);
+    expect(walker.water).toBe('wading');
+    const before = walker.feet.clone();
+    walker.sampleWaterHeight = () => undefined;
+    advance(walker, collision, 1, { forward: 1 }, 60, () => undefined);
+    expect(walker.waitingForTerrain).toBe(true);
+    expect(walker.feet.equals(before)).toBe(true);
+    walker.sampleWaterHeight = (x) => (x > 0 ? 0 : null);
+    advance(walker, collision, 1, { forward: 1 }, 60, surfaceGround);
+    expect(walker.waitingForTerrain).toBe(false);
+    expect(walker.water).toBe('wading');
+    expect(walker.feet.x).toBeGreaterThan(before.x);
+  });
+
+  it('climbs a bank from its foot by pushing, but jumps rather than haul onto a car in a creek', () => {
+    // A lake shore: the bank's ground 0.4 m above the water, east of x = 6; the made-up bed is
+    // only a hand's depth at its foot.
+    const root = new THREE.Group();
+    const bank = new THREE.Mesh(new THREE.BoxGeometry(20, 4, 20));
+    bank.position.set(16, 0.4 - 2, 0);
+    root.add(bank);
+    const collision = new WalkCollision();
+    collision.update(root, 5, 0);
+    const walker = new WalkController();
+    walker.sampleWaterHeight = (x) => (x < 6 ? 0 : null);
+    walker.sampleWaterDepth = (x) => shelf(6 - x);
+    const sample = (x: number) => (x >= 6 ? 0.4 : 0);
+    walker.reset(4.5, 0);
+    expect(walker.place(collision, sample)).toBe(true);
+    expect(walker.water).toBe('wading');
+    advance(walker, collision, 3, { forward: 1 }, 60, sample);
+    expect(walker.water).toBe('dry');
+    expect(walker.feet.y).toBeCloseTo(0.42, 1);
+    expect(walker.feet.x).toBeGreaterThan(6);
+
+    // A creek, shin deep on real ground, beside a car's roof 1.5 m up: a jump press jumps.
+    const creek = new THREE.Group();
+    const bed = new THREE.Mesh(new THREE.BoxGeometry(20, 1, 20));
+    bed.position.set(0, -0.5, 0);
+    const car = new THREE.Mesh(new THREE.BoxGeometry(2, 1.5, 4));
+    car.position.set(1.4, 0.75, 0);
+    creek.add(bed, car);
+    const near = new WalkCollision();
+    near.update(creek, 0, 0);
+    const wader = new WalkController();
+    wader.sampleWaterHeight = () => 0.4;
+    wader.reset(0, 0);
+    expect(wader.place(near, () => 0)).toBe(true);
+    expect(wader.water).toBe('wading');
+    advance(wader, near, 0.1, { jump: true }, 60, () => 0);
+    expect(wader.feet.y).toBeLessThan(1.4);
+    expect(wader.velocity.y).toBeGreaterThan(0);
+  });
+
+  it('agrees across frame rates while wading out and swimming back', () => {
+    const a = shelvingShore();
+    const b = shelvingShore();
+    for (const forward of [1, -1]) {
+      cross(a.walker, a.collision, 14, forward, 30);
+      cross(b.walker, b.collision, 14, forward, 120);
+      expect(a.walker.feet.distanceTo(b.walker.feet)).toBeLessThan(0.001);
+      expect(a.walker.water).toBe(b.walker.water);
     }
   });
 });

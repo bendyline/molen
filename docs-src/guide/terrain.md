@@ -250,8 +250,9 @@ Walk mode uses gravity and a 1.8-meter capsule against a bounded neighborhood of
 roads, buildings, and props, including instanced geometry. Collision follows tile residency and
 layer visibility and remains stable across floating-origin changes. Missing terrain pauses movement
 until coverage arrives. Ground placement waits for streaming and searches up to 16 meters for an
-open spot; if none is available, use Fly to choose another location. Water is not a solid floor;
-swimming and building interiors are not modeled.
+open spot; if none is available, use Fly to choose another location. Water is not a solid floor:
+the walker wades in, on a bed made up from the distance to the shore, and swims where it is deep
+(see [navigation](navigation.md) and the water section below). Building interiors are not modeled.
 
 ## 5. Installable tiled-world packages
 
@@ -567,6 +568,20 @@ materials draw lighter shallows near the shore, foam at the water's edge that sw
 arrives, and on exposed shores lines of breaking surf that roll in parallel to the shore, all
 within 40 m of it. Geometry without the attribute reads as open water. Beaches also get a band of
 wet sand above the waterline.
+
+Map water has no bed (the ground under it is cut away, and the elevation there is the water's
+surface, not its bottom), so each tile's water mesh keeps its shores for how deep a walker finds
+it: `terrainWaterShores(mesh)` returns them, `terrainWaterShoreDepth(shores, x, z)` the depth at a
+point in the tile's metres. The bed shelves from 5 cm at the waterline (or the foot of a beach's
+face), `TERRAIN_WATER_BED` a tenth of a metre deeper per metre out from a beach and about a sixth
+off any other bank, so narrow water is waded and wide water swum. `TERRAIN_WATER_BEDS` gives some
+kinds their own beds, looked up by the feature's finer class first (Protomaps' `kind_detail`,
+kept as `TerrainWaterFeature.subclass`): fountains, reflecting and paddling pools stay shallow,
+basins, ditches and drains about knee deep, swimming pools deep from the wall, canals and docks a
+stride from the quay. A shore whose land side lies inside another of the tile's waters (a river's
+mouth drawn over the sea) is no shore. Ground wholly under a water body's lowest surface is left
+uncut only when it is more than 2 m down, deeper than anyone stands. Streams drawn as ribbons are
+tagged `waterway`, not `water`: waded on the ground beneath them, and never sailed.
 
 For the standard path, `createTerrainPackageSemanticLayers` opens every optional sidecar and returns
 classification, hydrology, and human-feature layers ready for

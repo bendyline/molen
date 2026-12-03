@@ -1018,7 +1018,7 @@ type MolenCuesData = {
     } | {
       figure: {
         target?: string;
-        mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'custom' | null;
+        mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom' | null;
         lookAt?: string | [number, number, number] | null;
       };
     } | {
@@ -1269,7 +1269,7 @@ type MolenFigureAttachmentData = {
 };
 /** Optional authored control of a figure: a forced mode, a look-at target, joint overrides, and IK goals. */
 type MolenFigureIntentData = {
-  mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'custom';
+  mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom';
   lookAt?: {
     pos: [number, number, number];
   } | {
@@ -1281,7 +1281,7 @@ type MolenFigureIntentData = {
 };
 /** Kernel-owned locomotion state of a figure (mode, quantized speed, tick-anchored gait phase). Read it; the figures systems write it. */
 type MolenFigureStateData = {
-  mode: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'custom';
+  mode: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom';
   gait?: 'walk' | 'trot' | 'gallop';
   speed: number;
   travel?: number;
@@ -1289,7 +1289,7 @@ type MolenFigureStateData = {
   phaseAt: number;
   phaseAtTick: number;
   modeAtTick: number;
-  prevMode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'custom';
+  prevMode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom';
   lookAtTick?: number;
 };
 /** Continuous force/torque applied every tick while present. */
@@ -1701,7 +1701,7 @@ type MolenRulesData = {
     } | {
       figure: {
         target?: string;
-        mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'custom' | null;
+        mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom' | null;
         lookAt?: string | [number, number, number] | null;
       };
     } | {

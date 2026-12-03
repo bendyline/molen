@@ -172,4 +172,23 @@ describe('follow navigation', () => {
     follow.reset();
     expect(follow.update(1 / 60, at(-10), input(), flat).position[2]).toBeCloseTo(-4, 1);
   });
+
+  it('keeps out of the water as well as the ground, tilted all the way down', () => {
+    // A swimmer's feet hang 1.25 m under the surface at 0, over a bed far below.
+    const subject = { position: [0, -1.25, 0] as [number, number, number], heading: 0 };
+    const deep = { groundHeight: () => -20 };
+    const wet = { ...deep, waterHeight: () => 0 };
+    const tilted = (environment: typeof deep) => {
+      const follow = new FollowController({ distance: 4.5, height: 1.9, smoothing: 0 });
+      let pose = follow.update(1 / 60, subject, input({ look: [0, -1000] }), environment);
+      for (let i = 0; i < 10; i++)
+        pose = follow.update(1 / 60, subject, input({ look: [0, -1000] }), environment);
+      return pose.position[1];
+    };
+    // Without the water's height it dips under the surface.
+    expect(tilted(deep)).toBeLessThan(0);
+    expect(tilted(wet)).toBeCloseTo(0.35, 6);
+    // Dry ground leaves it where it was.
+    expect(tilted({ ...deep, waterHeight: () => null } as typeof wet)).toBeCloseTo(tilted(deep), 6);
+  });
 });

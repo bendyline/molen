@@ -89,6 +89,7 @@ interface EarthworksMessage {
   water: TerrainSemanticPolygon[];
   referenceLevel: number;
   reach: number;
+  open?: Float64Array;
 }
 type Request =
   | {

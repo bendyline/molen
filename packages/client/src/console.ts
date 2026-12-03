@@ -22,6 +22,8 @@ export {
   type ConsoleTip,
   type ConsoleVehicleSubject,
   type ConsoleZone,
+  consoleJumpLabel,
+  consoleOnFootStickTip,
   consoleUseLabel,
   type DeckContext,
   itemTip,

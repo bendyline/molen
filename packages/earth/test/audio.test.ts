@@ -1,3 +1,4 @@
+import { createRecordingBackend } from '@bendyline/molen-client/audio';
 import { AircraftState } from '@bendyline/molen-kernel/aircraft';
 import { Mounted } from '@bendyline/molen-kernel/vehicles';
 import { World } from '@bendyline/molen-kernel/world';
@@ -69,6 +70,62 @@ describe('createEarthAudio', () => {
     ).toBeLessThan(0.01);
     audio.dispose();
   });
+  it('splashes a wader’s steps, sounds a swim by its speed, and splashes going in', async () => {
+    const watery = {
+      ...bank,
+      sounds: {
+        ...bank.sounds,
+        ...Object.fromEntries(
+          ['footstep.grass', 'footstep.water', 'water.swim', 'water.splash', 'water.climb-out'].map(
+            (id) => [id, { clips: [`${id}.mp3`], source: { license: 'CC0-1.0' } }],
+          ),
+        ),
+      },
+    };
+    const backend = createRecordingBackend();
+    const audio = await createEarthAudio(
+      { ...packs, readJson: async <T>() => watery as T },
+      renderer,
+      { onWarning: () => {}, backend },
+    );
+    if (!audio) throw new Error('no audio');
+    const heard = new Set<string>();
+    let nowMs = 0;
+    /** Walk north for `seconds`, in water as `water` says, noting every sound started. */
+    const walk = (seconds: number, water?: { state: 'wading' | 'swimming'; depth: number }) => {
+      for (let t = 0; t < seconds * 30; t++) {
+        nowMs += 1000 / 30;
+        audio.update({
+          mode: 'walk',
+          nowMs,
+          position: [0, 2, -nowMs / 1000],
+          heightAboveGround: 1.7,
+          grounded: water?.state !== 'swimming',
+          ...(water ? { water: { ...water, speed: 1 } } : {}),
+        });
+        for (const cmd of backend.log) if (cmd.op === 'start') heard.add(cmd.sound);
+        backend.log.length = 0;
+      }
+    };
+    walk(2);
+    expect(heard.has('footstep.grass')).toBe(true);
+    expect(heard.has('footstep.water')).toBe(false);
+    // Wading in from the shore: water underfoot, and no splash.
+    walk(3, { state: 'wading', depth: 0.3 });
+    expect(heard.has('footstep.water')).toBe(true);
+    expect(heard.has('water.splash')).toBe(false);
+    // Afloat: the swim, and no steps.
+    walk(3, { state: 'swimming', depth: 1.25 });
+    const swim = audio.layer.director.voices().find((voice) => voice.sound === 'water.swim');
+    expect(swim?.gain ?? 0).toBeGreaterThan(0.2);
+    // Out onto a bank from the swim, then over the side of a boat into deep water.
+    walk(1);
+    expect(heard.has('water.climb-out')).toBe(true);
+    walk(1, { state: 'swimming', depth: 1.25 });
+    expect(heard.has('water.splash')).toBe(true);
+    audio.dispose();
+  });
+
   it('is silent without a sound bank', async () => {
     const empty = { ...packs, provided: () => [] };
     expect(await createEarthAudio(empty, renderer)).toBeUndefined();

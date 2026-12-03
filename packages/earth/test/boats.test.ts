@@ -4,7 +4,7 @@ import { createTypeLibrary } from '@bendyline/molen-kernel/content';
 import { Mounted, mountEntity } from '@bendyline/molen-kernel/vehicles';
 import { Transform } from '@bendyline/molen-kernel/world';
 import type { BoatData } from '@bendyline/molen-schema';
-import { tagTerrainObject } from '@bendyline/molen-terrain/client';
+import { setTerrainWaterShores, tagTerrainObject } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import type { EarthBerthState, EarthMooredBoat } from '../src/client/harbors';
@@ -472,5 +472,70 @@ describe('Earth boats', () => {
     expect(field.sample(1000, 2000)).toBeNull();
     water.geometry.dispose();
     (water.material as THREE.Material).dispose();
+  });
+  it('gives a walker a bed shelving from the shore, streams to wade, and boats no depth', () => {
+    const root = new THREE.Group();
+    root.position.set(-1000, 0, -2000);
+    // A tile at (900, 1900): a 200 m lake surface at 48 m whose one shore is its north edge (tile
+    // z = 0, world z = 1900).
+    const tile = new THREE.Group();
+    tile.position.set(900, 0, 1900);
+    root.add(tile);
+    const lake = new THREE.Mesh(
+      new THREE.PlaneGeometry(200, 200).rotateX(-Math.PI / 2).translate(100, 48, 100),
+      new THREE.MeshBasicMaterial(),
+    );
+    tagTerrainObject('water', lake);
+    setTerrainWaterShores(lake, {
+      size: 200,
+      segments: new Float32Array([0, 0, 200, 0]),
+      faces: new Float32Array([0, 0]),
+      body: new Uint16Array([0]),
+      flags: new Uint8Array([0]),
+      bodies: [{ class: 'water', subclass: 'lake', sea: false, bounds: [0, 0, 200, 200] }],
+    });
+    tile.add(lake);
+    // A model's pool beside it: a real floor, no made-up bed.
+    const pool = new THREE.Mesh(
+      new THREE.PlaneGeometry(10, 10).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial(),
+    );
+    pool.position.set(1300, 50, 2000);
+    tagTerrainObject('water', pool);
+    root.add(pool);
+    // A creek's ribbon north of the lake, over dry ground.
+    const creek = new THREE.Mesh(
+      new THREE.PlaneGeometry(2, 40).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial(),
+    );
+    creek.position.set(1000, 40.5, 1850);
+    tagTerrainObject('waterway', creek);
+    root.add(creek);
+    const field = new EarthWater(root, () => 40);
+    field.sync();
+    // At the shore the bed is just under the surface; it deepens out into the lake.
+    const near = field.sampleWalker(1000, 1901);
+    expect(near).toMatchObject({ height: expect.closeTo(48, 4), kind: 'area' });
+    expect(near?.depth).toBeLessThan(0.3);
+    const out = field.sampleWalker(1000, 1920);
+    expect(out?.depth).toBeGreaterThan(1.4);
+    // Past the reach of every shore it is open water.
+    expect(field.sampleWalker(1000, 2050)?.depth).toBe(Number.POSITIVE_INFINITY);
+    // The pool has its own floor: no made-up bed.
+    expect(field.sampleWalker(1300, 2000)).toEqual({ height: expect.closeTo(50, 4), kind: 'area' });
+    // The creek is water to a walker, on the ground under it; to a boat it is dry land.
+    expect(field.sampleWalker(1000, 1850)).toEqual({
+      height: expect.closeTo(40.5, 4),
+      kind: 'waterway',
+    });
+    expect(field.sample(1000, 1850)).toBeNull();
+    // Boats never get the made-up depth: they would ground on a shelving shore.
+    expect(field.sample(1000, 1901)).toEqual({ height: expect.closeTo(48, 4) });
+    // Dry land.
+    expect(field.sampleWalker(1200, 1850)).toBeNull();
+    for (const mesh of [lake, pool, creek]) {
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
+    }
   });
 });

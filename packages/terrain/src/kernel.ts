@@ -214,8 +214,13 @@ export {
   type RoadEarthworkLine,
   type RoadEarthworkOptions,
   type RoadEarthworkPass,
+  type RoadProfiles,
+  roadCarriagewayKey,
   roadEarthworkLines,
+  roadGradedHalfWidth,
+  roadOpenEnds,
   roadProfileHeight,
+  roadProfiles,
 } from './road-earthworks';
 export { registerTerrainSchemas } from './schema';
 export {

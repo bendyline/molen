@@ -117,6 +117,39 @@ describe('AmbientFigures for host characters', () => {
     expect(far.count).toBe(0);
   });
 
+  it('swims with its head above the surface at its position, and never as a stand-in', () => {
+    // A swimmer's position is on the water's surface.
+    const swimmer = draw(new AmbientFigures(), [walker({ mode: 'swim', speed: 1.2 })]);
+    if (swimmer === undefined) throw new Error('no figure drawn');
+    expect(joint(swimmer, 'head').y).toBeGreaterThan(AT[1]);
+    expect(joint(swimmer, 'hips').y).toBeLessThan(AT[1]);
+    // Lying out: the feet trail behind the hips (facing +Z), not under them.
+    expect(joint(swimmer, 'hips').z - joint(swimmer, 'foot.l').z).toBeGreaterThan(0.5);
+    // Its culling bounds take in the trailing legs.
+    const bounds = (swimmer.boundingSphere as THREE.Sphere).clone();
+    expect(bounds.containsPoint(swimmer.worldToLocal(joint(swimmer, 'foot.l')))).toBe(true);
+    // Halfway afloat, it is between standing and swimming.
+    const half = draw(new AmbientFigures(), [walker({ water: { swim: 0.5 }, speed: 0.6 })]);
+    if (half === undefined) throw new Error('no figure drawn');
+    expect(joint(half, 'hips').z - joint(half, 'foot.l').z).toBeGreaterThan(0.1);
+    // Past the animated tiers, a swimmer is not drawn rigid and upright.
+    const far = new AmbientFigures();
+    far.setBudget({ radius: 3.5 });
+    far.update([walker({ id: 'a' })], CAMERA, 30, 30);
+    expect(far.count).toBe(1);
+    far.update([walker({ id: 'a', water: { swim: 0.3 } })], CAMERA, 31, 30);
+    expect(far.count).toBe(0);
+  });
+
+  it('holds a wader’s hands clear of deep water', () => {
+    const dry = draw(new AmbientFigures(), [walker()]);
+    const wet = draw(new AmbientFigures(), [walker({ water: { depth: 1.1 } })]);
+    if (dry === undefined || wet === undefined) throw new Error('no figure drawn');
+    expect(joint(dry, 'hand.l').y).toBeLessThan(AT[1] + 1.1);
+    expect(joint(wet, 'hand.l').y).toBeGreaterThan(AT[1] + 1.1);
+    expect(joint(wet, 'foot.l').y).toBeCloseTo(joint(dry, 'foot.l').y, 4);
+  });
+
   it('keeps seated feet on the floor of the seat', () => {
     const seated = { mode: 'sit', anchor: 'eye' } as const;
     const hanging = draw(new AmbientFigures(), [walker(seated)]);

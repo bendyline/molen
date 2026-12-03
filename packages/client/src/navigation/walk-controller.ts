@@ -7,8 +7,38 @@ export const WALK_EYE_HEIGHT: number = 1.7;
 export const WALK_SPEED: number = 1.5;
 export const RUN_SPEED: number = 4;
 export const SWIM_SPEED: number = 1.2;
-// Keep the eyes 45 cm above the water datum, clear of the default small swells.
-const SWIM_DEPTH = WALK_EYE_HEIGHT - 0.45;
+/**
+ * How deep a swimmer's feet hang under the water's surface by default, meters: the eyes 45 cm above
+ * it, clear of the default small swells. Water shallower than this (by `WALK_WATER_HYSTERESIS`) is
+ * waded; deeper, swum. Hosts set `WalkController.swimDepth` from their figure's chest height.
+ */
+export const SWIM_DEPTH: number = WALK_EYE_HEIGHT - 0.45;
+/**
+ * How far a bed must rise above (or fall below) the swimmer's float level before a swimmer stands
+ * up (or a wader swims), meters: along the depth where the two meet, nobody flickers between them.
+ */
+export const WALK_WATER_HYSTERESIS: number = 0.08;
+/** Water up to this deep costs a wader nothing, meters; deeper it slows them. */
+const WADE_FREE = 0.3;
+/** Share of walking speed left to a wader in water as deep as `swimDepth`. */
+const WADE_PACE_DEEP = 0.45;
+/** Running fades to walking between these depths, meters (knee to thigh). */
+const WADE_RUN_FROM = 0.3;
+const WADE_RUN_TO = 0.6;
+/**
+ * In the water, speed follows the stick with this time constant, seconds: a swimmer glides on a
+ * moment and comes up to speed, rather than starting and stopping dead.
+ */
+const WATER_GLIDE = 0.25;
+/** A wader this far above a bed that falls away (walking out down it) still stands on it, meters. */
+const BED_SNAP = 0.1;
+/**
+ * A wader climbs out over a bank, rather than jumping, only in water this deep, meters: shin-deep
+ * in a creek, a jump press is a jump, not a haul onto the wall or the parked car beside it.
+ */
+const CLIMB_OUT_IMMERSION = 0.6;
+/** A push into a bank from the water climbs ledges this far above the feet, meters. */
+const CLIMB_OUT_PUSH_RISE = 0.1;
 const BODY_HEIGHT = 1.8;
 const BODY_RADIUS = 0.3;
 /** `place` tries rings of landing spots this far apart, out to this many rings. */
@@ -55,13 +85,18 @@ export interface WalkInput {
   jump: boolean;
 }
 
+/** Where the walker is with respect to water: on dry ground, standing in it, or afloat. */
+export type WalkWater = 'dry' | 'wading' | 'swimming';
+
 /**
  * First-person walking over streamed geometry: a 1.8 m capsule with gravity, jumping, wall
  * sliding and a 50° walkable-slope limit, integrated at a fixed 120 Hz so results agree across
  * frame rates. `feet` is the world position; put the camera `WALK_EYE_HEIGHT` above it. Missing
  * terrain pauses movement (it is never a bottomless pit) until coverage arrives. Set
- * `sampleWaterHeight` to float in deep water and automatically walk again in the shallows. In the
- * water, pushing into a bank (or a jump press facing it) climbs out onto the walkable surface
+ * `sampleWaterHeight` to float in deep water and automatically walk again in the shallows, and
+ * `sampleWaterDepth` where the water has no bed to stand on, so the body wades out and back over a
+ * made-up one. A wader slows with depth; in the water, speed glides rather than starting and
+ * stopping dead. In deep water, pushing into a bank (or a jump press facing it) climbs out onto the walkable surface
  * ahead: the shore's ground however high its bank, or a jetty, deck or boat up to
  * `CLIMB_OUT_RISE` above the surface. The lowest such surface with room for the body is taken (the
  * ground under a crown overhanging the bank, not the crown), and nothing may be overhead, so a
@@ -73,9 +108,19 @@ export class WalkController {
   readonly feet: THREE.Vector3 = new THREE.Vector3();
   readonly velocity: THREE.Vector3 = new THREE.Vector3();
   grounded: boolean = false;
+  /** Afloat: held up by the water, not standing (a wader is not swimming). */
   swimming: boolean = false;
+  /** How deep the feet hang under the surface afloat, meters (see `SWIM_DEPTH`). */
+  swimDepth: number = SWIM_DEPTH;
   /** Water surface in world meters; null means dry, undefined means coverage is loading. */
   sampleWaterHeight?: (x: number, z: number) => number | null | undefined;
+  /**
+   * The depth of the bed under the water `sampleWaterHeight` gave at the same point, meters, for
+   * water that has no bed to stand on (map water, whose ground is cut away): the body stands on it
+   * where it is shallower than `swimDepth` and swims where it is deeper. Undefined where the water's
+   * bed is real geometry (a model's pool), Infinity where it has none.
+   */
+  sampleWaterDepth?: (x: number, z: number) => number | undefined;
   /**
    * Share of walking and running speed left at the feet (world meters): what the ground costs,
    * such as deep snow (`snowWalkingPace`). Default 1; values are kept within 0.1–1, and swimming
@@ -87,7 +132,16 @@ export class WalkController {
   private accumulator = 0;
   private jumpHeld = false;
   /** The water's surface at the feet while they are under it (swimming or wading), else undefined. */
-  private waterSurface: number | undefined;
+  private surface: number | undefined;
+  /** The made-up bed's depth at the feet when the last step had one (see `sampleWaterDepth`). */
+  private bedDepth: number | undefined;
+  /** Whether the last step ended held at the water's level: afloat, or standing on that bed. */
+  private held = false;
+  /**
+   * The horizontal velocity the walker means to have (x, z), which glides toward the stick's in the
+   * water: kept apart from `velocity`, which collision bends along slopes and walls each step.
+   */
+  private readonly drift = new THREE.Vector2();
   /** The horizontal normal of the wall the body last touched, cleared each step. */
   private readonly wall = new THREE.Vector2();
   private touchingWall = false;
@@ -95,16 +149,34 @@ export class WalkController {
   private climbWait = 0;
   private readonly capsule = new Capsule();
 
+  /** The water's surface while the feet are under it (wading or swimming), meters. */
+  get waterSurface(): number | undefined {
+    return this.surface;
+  }
+
+  /** How deep the feet are under the water's surface, meters: 0 on dry ground. */
+  get immersion(): number {
+    return this.surface === undefined ? 0 : Math.max(0, this.surface - this.feet.y);
+  }
+
+  /** On dry ground, standing in water, or afloat. */
+  get water(): WalkWater {
+    return this.swimming ? 'swimming' : this.surface !== undefined ? 'wading' : 'dry';
+  }
+
   reset(x: number, z: number): void {
     this.feet.set(x, 0, z);
     this.velocity.set(0, 0, 0);
+    this.drift.set(0, 0);
     this.grounded = false;
     this.swimming = false;
     this.ready = false;
     this.waitingForTerrain = true;
     this.accumulator = 0;
     this.jumpHeld = false;
-    this.waterSurface = undefined;
+    this.surface = undefined;
+    this.bedDepth = undefined;
+    this.held = false;
     this.touchingWall = false;
     this.climbWait = 0;
   }
@@ -118,26 +190,39 @@ export class WalkController {
   stand(x: number, y: number, z: number): void {
     this.feet.set(x, y + 0.02, z);
     this.velocity.set(0, 0, 0);
+    this.drift.set(0, 0);
     this.ready = true;
     this.grounded = true;
     this.swimming = false;
     this.waitingForTerrain = false;
     this.accumulator = 0;
     this.jumpHeld = false;
-    this.waterSurface = undefined;
+    this.surface = undefined;
+    this.bedDepth = undefined;
+    this.held = false;
     this.touchingWall = false;
     this.climbWait = 0;
   }
 
   /**
-   * Put the body afloat in water whose surface is at `surface`, swimming: as off a boat's side.
+   * Put the body in water whose surface is at `level`, as off a boat's side: afloat, swimming, or
+   * standing on the bed where `depth` (see `sampleWaterDepth`) is shallower than `swimDepth`.
    * Nothing is searched; the host knows there is water at X/Z.
    */
-  float(x: number, z: number, surface: number): void {
-    this.stand(x, surface - SWIM_DEPTH - 0.02, z);
+  float(x: number, z: number, level: number, depth?: number): void {
+    if (depth !== undefined && depth < this.swimDepth) {
+      this.stand(x, level - depth - 0.02, z);
+      this.surface = level;
+      this.bedDepth = depth;
+      this.held = true;
+      return;
+    }
+    this.stand(x, level - this.swimDepth - 0.02, z);
     this.grounded = false;
     this.swimming = true;
-    this.waterSurface = surface;
+    this.surface = level;
+    this.bedDepth = depth;
+    this.held = true;
   }
 
   /**
@@ -164,6 +249,8 @@ export class WalkController {
           const ground = sampleHeight(x, z);
           const water = this.sampleWaterHeight?.(x, z);
           if (ground === undefined && water == null) continue;
+          // Wading in the shallows is in the water too.
+          if ((pass === 'dry' && water != null) || (pass === 'water' && water == null)) continue;
           const ray = new THREE.Ray(
             new THREE.Vector3(
               x - groundCollision.origin.x,
@@ -173,12 +260,23 @@ export class WalkController {
             DOWN,
           );
           const hit = groundCollision.octree.rayIntersect(ray);
+          const hitY = hit ? hit.position.y : -Infinity;
+          // Map water's made-up bed (see sampleWaterDepth), or no bed at all.
+          const depth = water != null ? this.sampleWaterDepth?.(x, z) : undefined;
+          const bed = water != null && depth !== undefined ? water - depth : -Infinity;
+          const floor = Math.max(hitY, bed);
+          const afloat = water != null && floor < water - this.swimDepth;
           // Small offsets cover terrain-draped roads. Roofs require another landing position.
-          const afloat = water != null && (!hit || hit.position.y < water - SWIM_DEPTH);
-          // Wading in the shallows is in the water too.
-          if ((pass === 'dry' && water != null) || (pass === 'water' && water == null)) continue;
-          if (!afloat && (!hit || hit.position.y > (ground ?? water ?? 0) + 3)) continue;
-          this.feet.set(x, afloat ? water - SWIM_DEPTH : hit ? hit.position.y + 0.02 : 0, z);
+          if (
+            !afloat &&
+            (floor === -Infinity || (hitY >= bed && hitY > (ground ?? water ?? 0) + 3))
+          )
+            continue;
+          this.feet.set(
+            x,
+            afloat ? (water as number) - this.swimDepth : hitY >= bed ? hitY + 0.02 : bed,
+            z,
+          );
           this.setCapsule(collision);
           const overlap = collision.octree.capsuleIntersect(this.capsule);
           if (overlap && (overlap.normal.y < FLOOR_NORMAL || overlap.depth > 0.15)) continue;
@@ -186,8 +284,11 @@ export class WalkController {
           this.waitingForTerrain = false;
           this.grounded = !afloat;
           this.swimming = afloat;
-          this.waterSurface = afloat ? water : undefined;
+          this.surface = water != null && this.feet.y < water ? water : undefined;
+          this.bedDepth = this.surface !== undefined ? depth : undefined;
+          this.held = this.surface !== undefined && (afloat || hitY < bed);
           this.velocity.set(0, 0, 0);
+          this.drift.set(0, 0);
           return true;
         }
       }
@@ -206,9 +307,16 @@ export class WalkController {
     const ground = sampleHeight(this.feet.x, this.feet.z);
     // A finer streamed surface can arrive above the old one. Recover from below it instead
     // of falling through its back face. Downward refinements still settle under gravity. Not
-    // afloat: the water holds a swimmer up, and the elevation under a lake (not its bed) often
-    // stands above their feet, which would lift them onto whatever hangs over the water.
-    if (!this.swimming && ground !== undefined && ground > this.feet.y + BODY_RADIUS) {
+    // afloat, nor wading on map water's made-up bed: the water holds a swimmer up, and the
+    // elevation under a lake (not its bed) often stands above their feet, which would lift them
+    // onto whatever hangs over the water.
+    const onMadeBed = this.surface !== undefined && this.bedDepth !== undefined;
+    if (
+      !this.swimming &&
+      !onMadeBed &&
+      ground !== undefined &&
+      ground > this.feet.y + BODY_RADIUS
+    ) {
       const support = collision.octree.rayIntersect(
         new THREE.Ray(
           new THREE.Vector3(
@@ -235,7 +343,7 @@ export class WalkController {
     // (the way it moves, or faces when still); with no bank in reach, a wader jumps as on land.
     const climbed =
       jump &&
-      this.waterSurface !== undefined &&
+      this.surface !== undefined &&
       (this.touchingWall
         ? this.climbOut(-this.wall.x, -this.wall.y, collision, sampleHeight)
         : forwardX !== 0 || forwardZ !== 0
@@ -249,6 +357,7 @@ export class WalkController {
     while (this.accumulator >= STEP) {
       this.accumulator -= STEP;
       const moving = input.forward !== 0 || input.right !== 0;
+      const inWater = this.surface !== undefined;
       const pace =
         this.swimming || !moving || this.paceAt === undefined
           ? 1
@@ -256,28 +365,46 @@ export class WalkController {
       const speed =
         (this.swimming
           ? SWIM_SPEED * (input.sprint ? 1.5 : 1)
-          : (input.sprint ? RUN_SPEED : WALK_SPEED) * pace) * boostSpeedMultiplier(this.boostMode);
-      const vx = forwardX * speed;
-      const vz = forwardZ * speed;
+          : this.wadingSpeed(input.sprint) * pace) * boostSpeedMultiplier(this.boostMode);
+      // In the water speed glides toward the stick's; on land it follows it at once.
+      const follow = inWater ? 1 - Math.exp(-STEP / WATER_GLIDE) : 1;
+      const vx = this.drift.x + (forwardX * speed - this.drift.x) * follow;
+      const vz = this.drift.y + (forwardZ * speed - this.drift.y) * follow;
       const nextX = this.feet.x + vx * STEP;
       const nextZ = this.feet.z + vz * STEP;
       const water = this.sampleWaterHeight?.(nextX, nextZ);
+      const depth = water != null ? this.sampleWaterDepth?.(nextX, nextZ) : undefined;
       // A missing tile is not a bottomless pit. Resume as soon as coverage is resident.
       this.waitingForTerrain =
         (sampleHeight(nextX, nextZ) === undefined && water == null) ||
-        (this.swimming && this.sampleWaterHeight !== undefined && water === undefined);
+        (inWater && this.sampleWaterHeight !== undefined && water === undefined);
       if (this.waitingForTerrain) {
         this.velocity.set(0, 0, 0);
+        this.drift.set(0, 0);
         this.accumulator = 0;
         break;
       }
+      this.drift.set(vx, vz);
       this.velocity.x = vx;
       this.velocity.z = vz;
       this.velocity.y = Math.max(-35, this.velocity.y - GRAVITY * STEP);
       this.feet.addScaledVector(this.velocity, STEP);
-      const floatingFeet = water == null ? -Infinity : water - SWIM_DEPTH;
-      if (this.feet.y <= floatingFeet) {
-        this.feet.y = floatingFeet;
+      // The water holds the body up at its float level, or map water's made-up bed holds it where
+      // that is higher (see sampleWaterDepth). The height is continuous; only whether the body
+      // swims has hysteresis: afloat until the bed rises clear above the float level, standing
+      // until it falls clear below.
+      const floating = water == null ? -Infinity : water - this.swimDepth;
+      const bed = water == null || depth === undefined ? -Infinity : water - depth;
+      const deep = this.swimming
+        ? bed < floating + WALK_WATER_HYSTERESIS
+        : bed < floating - WALK_WATER_HYSTERESIS;
+      const level = Math.max(floating, bed);
+      // Walking out down the bed, the feet stay on it rather than fall a little each step.
+      if (
+        this.feet.y <= level ||
+        (this.held && this.velocity.y <= 0 && this.feet.y - level <= BED_SNAP)
+      ) {
+        this.feet.y = level;
         this.velocity.y = 0;
       }
       this.setCapsule(collision);
@@ -310,20 +437,47 @@ export class WalkController {
       }
       this.feet.copy(this.capsule.start).add(collision.origin);
       this.feet.y -= BODY_RADIUS;
-      this.swimming = !this.grounded && this.feet.y <= floatingFeet + 0.05;
-      this.waterSurface = water != null && this.feet.y < water ? water : undefined;
-      // Pushing into the bank from the water climbs out over it.
+      // Held at the water's level (nothing solid lifted the body off it): afloat where the bed is
+      // deep, else standing in the water on it.
+      this.held = water != null && this.feet.y <= level + 0.05;
+      this.swimming = !this.grounded && this.held && deep;
+      if (this.held && !deep) this.grounded = true;
+      this.surface = water != null && this.feet.y < water ? water : undefined;
+      this.bedDepth = this.surface !== undefined ? depth : undefined;
+      // Pushing into the bank from the water climbs out over it, even a low one a wader's feet
+      // are just under.
       if (this.climbWait > 0) this.climbWait--;
       else if (
-        this.waterSurface !== undefined &&
+        this.surface !== undefined &&
         this.touchingWall &&
         moving &&
         -(forwardX * this.wall.x + forwardZ * this.wall.y) / Math.hypot(forwardX, forwardZ) >=
           CLIMB_OUT_PUSH &&
-        !this.climbOut(-this.wall.x, -this.wall.y, collision, sampleHeight)
+        !this.climbOut(-this.wall.x, -this.wall.y, collision, sampleHeight, CLIMB_OUT_PUSH_RISE)
       )
         this.climbWait = CLIMB_OUT_RETRY_STEPS;
     }
+  }
+
+  /** Swimming, or wading deep enough to haul out onto a deck or a boat rather than jump. */
+  private deepInWater(): boolean {
+    return this.surface !== undefined && (this.swimming || this.immersion >= CLIMB_OUT_IMMERSION);
+  }
+
+  /**
+   * Walking (or running) speed on foot, slowed by the water a wader stands in: none to the knee,
+   * to `WADE_PACE_DEEP` of it as deep as `swimDepth`, and running fades to walking from knee to
+   * thigh deep.
+   */
+  private wadingSpeed(sprint: boolean): number {
+    const deep = this.immersion;
+    const clamp01 = (value: number): number => Math.min(1, Math.max(0, value));
+    const run = sprint ? 1 - clamp01((deep - WADE_RUN_FROM) / (WADE_RUN_TO - WADE_RUN_FROM)) : 0;
+    const wade =
+      1 -
+      (1 - WADE_PACE_DEEP) *
+        clamp01((deep - WADE_FREE) / Math.max(0.01, this.swimDepth - WADE_FREE));
+    return (WALK_SPEED + (RUN_SPEED - WALK_SPEED) * run * run * (3 - 2 * run)) * wade;
   }
 
   /**
@@ -331,17 +485,21 @@ export class WalkController {
    * CLIMB_OUT_REACH that has one: the lowest surface there above the water with room for the body
    * over it, where the body fits, that is the shore's ground (any height) or no more than
    * CLIMB_OUT_RISE above the surface, and that nothing over the swimmer's head stands below.
-   * True when the body moved there.
+   * Ledges less than `minRise` above the feet are stepped or jumped onto instead. A deck, a jetty or
+   * a boat is hauled onto only from deep water (see deepInWater): shin deep in a creek, the wall or
+   * the parked car beside it is jumped at, not climbed. True when the body moved there.
    */
   private climbOut(
     dirX: number,
     dirZ: number,
     collision: WalkCollision,
     sampleHeight: (x: number, z: number) => number | undefined,
+    minRise: number = CLIMB_OUT_STEP,
   ): boolean {
-    const surface = this.waterSurface;
+    const surface = this.surface;
     const length = Math.hypot(dirX, dirZ);
     if (surface === undefined || length === 0) return false;
+    const decksToo = this.deepInWater();
     const { octree, origin } = collision;
     const fromX = this.feet.x;
     const fromY = this.feet.y;
@@ -366,14 +524,14 @@ export class WalkController {
         );
         // Under the water (its bed), or a step to walk onto: nothing lower will do either.
         if (!hit || hit.position.y < surface - CLIMB_OUT_BELOW) break;
-        if (hit.position.y < fromY + CLIMB_OUT_STEP) break;
+        if (hit.position.y < fromY + minRise) break;
         const ledge = hit.position.y;
         top = ledge - 0.01;
         // A floor faces up, and is not too steep to stand on.
         if (hit.triangle.getNormal(normal).y < FLOOR_NORMAL) continue;
         const isGround = ground !== undefined && Math.abs(ledge - ground) <= CLIMB_OUT_GROUND;
-        // A deck, a jetty or a boat only as high as one can haul out onto.
-        if (!isGround && ledge > surface + CLIMB_OUT_RISE) continue;
+        // A deck, a jetty or a boat only as high as one can haul out onto, and from deep water.
+        if (!isGround && (!decksToo || ledge > surface + CLIMB_OUT_RISE)) continue;
         // Room for the body over it (not under a low branch or a deck).
         const above = octree.rayIntersect(
           new THREE.Ray(new THREE.Vector3(x - origin.x, ledge + 0.05, z - origin.z), UP),
@@ -398,9 +556,12 @@ export class WalkController {
         const overlap = octree.capsuleIntersect(this.capsule);
         if (!overlap || (overlap.normal.y >= FLOOR_NORMAL && overlap.depth <= 0.15)) {
           this.velocity.set(0, 0, 0);
+          this.drift.set(0, 0);
           this.grounded = true;
           this.swimming = false;
-          this.waterSurface = undefined;
+          this.surface = undefined;
+          this.bedDepth = undefined;
+          this.held = false;
           this.touchingWall = false;
           return true;
         }

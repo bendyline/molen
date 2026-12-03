@@ -82,6 +82,11 @@ export interface TerrainCultivation {
 export interface TerrainWaterFeature {
   id?: string | number;
   class?: string;
+  /**
+   * Finer source category when the schema carries one (Protomaps `kind_detail`: `lake`, `river`,
+   * `basin`), which says how deep a walker finds it.
+   */
+  subclass?: string;
   polygons?: TerrainSemanticPolygon[];
   lines?: TerrainSemanticLine[];
   /** Suggested rendered width for linear waterways, in world units. */
@@ -548,6 +553,7 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
         2,
       );
     }
+    if (feature.subclass !== undefined) assertClass(feature.subclass, `/water/${index}/subclass`);
     if (feature.width !== undefined) {
       assertFinite(feature.width, `/water/${index}/width`);
       if (feature.width <= 0) throw new Error(`/water/${index}/width must be positive`);

@@ -48,6 +48,7 @@ export interface TerrainMvtSemanticPropertyNames {
   landcoverSubclass: readonly string[];
   landcoverDensity: readonly string[];
   waterClass: readonly string[];
+  waterSubclass: readonly string[];
   waterWidth: readonly string[];
   transportationClass: readonly string[];
   transportationSubclass: readonly string[];
@@ -114,6 +115,7 @@ const DEFAULT_PROPERTIES: TerrainMvtSemanticPropertyNames = {
   landcoverSubclass: ['kind_detail', 'subclass'],
   landcoverDensity: ['density'],
   waterClass: ['kind', 'class', 'waterway', 'natural'],
+  waterSubclass: ['kind_detail', 'subclass'],
   waterWidth: ['width'],
   transportationClass: ['kind', 'class', 'highway', 'kind_detail'],
   transportationSubclass: ['kind_detail', 'subclass', 'highway'],
@@ -398,9 +400,11 @@ function decodeWater(
     const lines = featureLines(feature, budget);
     if (polygons.length === 0 && lines.length === 0) return;
     const width = numberProperty(feature.properties, properties.waterWidth, linearUnitScale);
+    const subclass = optionalStringProperty(feature.properties, properties.waterSubclass);
     const decoded: TerrainWaterFeature = {
       ...(featureId(feature) !== undefined ? { id: featureId(feature) } : {}),
       class: stringProperty(feature.properties, properties.waterClass, 'water'),
+      ...(subclass !== undefined ? { subclass } : {}),
       ...(polygons.length > 0 ? { polygons } : {}),
       ...(lines.length > 0 ? { lines } : {}),
       ...(width !== undefined && width > 0 ? { width } : {}),

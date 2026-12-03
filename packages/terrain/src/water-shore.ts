@@ -15,6 +15,11 @@ import type {
   TerrainSemanticPoint,
   TerrainSemanticPolygon,
 } from './semantic-types';
+import {
+  TERRAIN_WATER_SHORE_BEACH,
+  TERRAIN_WATER_SHORE_WET,
+  type TerrainWaterShores,
+} from './water-depth';
 
 /**
  * The water's shore attribute, four floats a vertex: closeness to the waterline
@@ -57,6 +62,8 @@ const WET_ALPHA = 0.6;
 const WET_FACE_TOP = 0.45;
 /** Tiles with shore cells wider than this are seen from too far for wet sand to show. */
 const WET_SAND_MAX_CELL = 40;
+/** A shore is tested for water on its land side in at most this many pieces (see `shores`). */
+const SHORE_WET_PIECES = 16;
 
 /** A water body as the tile draws it: its outline (tile units) and flat level. */
 export interface WaterShoreBody {
@@ -66,6 +73,9 @@ export interface WaterShoreBody {
   fixedStage?: boolean;
   /** At sea level: exposed to the open sea's surf. */
   sea?: boolean;
+  /** The mapped feature's class and finer class (`TerrainWaterFeature`), for its depth. */
+  class?: string;
+  subclass?: string;
 }
 
 export const waterEdgeKey = (a: readonly [number, number], b: readonly [number, number]): string =>
@@ -332,6 +342,92 @@ export class WaterShore {
 
   get cellSize(): number {
     return this.cell;
+  }
+
+  /**
+   * The tile's shores as a compact record a walker's depth is read from (see water-depth.ts), kept
+   * with the water mesh once this and the decoded polygons are gone. Each shore carries how far a
+   * dry beach's face runs into the water at its two ends, and is marked wet where the land side of
+   * it lies inside another of the tile's waters (overlapping map polygons: a river's mouth drawn
+   * over the sea), which is no shore to wade out from.
+   */
+  shores(): TerrainWaterShores {
+    const size = this.size;
+    const bounds = this.bodies.map(({ polygon }) => polygonBounds(polygon));
+    const segments: number[] = [];
+    const faces: number[] = [];
+    const body: number[] = [];
+    const flags: number[] = [];
+    // Whether the land side of a shore's point at t lies in another of the tile's waters.
+    const wetAt = (s: ShoreSegment, t: number): boolean => {
+      // A metre onto the land side.
+      const u = (s.ax + s.dx * t - s.nx) / size,
+        v = (s.az + s.dz * t - s.nz) / size;
+      for (const [other, { polygon }] of this.bodies.entries()) {
+        const box = bounds[other] as readonly number[];
+        if (
+          other !== s.body &&
+          u >= (box[0] as number) &&
+          u <= (box[2] as number) &&
+          v >= (box[1] as number) &&
+          v <= (box[3] as number) &&
+          pointInPolygon([u, v], polygon)
+        )
+          return true;
+      }
+      return false;
+    };
+    for (const s of this.segments) {
+      const owner = this.bodies[s.body] as WaterShoreBody;
+      const sea = owner.sea === true;
+      const face0 = s.beach ? waterBeachRun(this.ground(s.ax, s.az) - owner.height, sea) : 0;
+      const face1 = s.beach
+        ? waterBeachRun(this.ground(s.ax + s.dx, s.az + s.dz) - owner.height, sea)
+        : 0;
+      const emit = (t0: number, t1: number, wet: boolean): void => {
+        segments.push(s.ax + s.dx * t0, s.az + s.dz * t0, s.dx * (t1 - t0), s.dz * (t1 - t0));
+        faces.push(face0 + (face1 - face0) * t0, face0 + (face1 - face0) * t1);
+        body.push(s.body);
+        flags.push((s.beach ? TERRAIN_WATER_SHORE_BEACH : 0) | (wet ? TERRAIN_WATER_SHORE_WET : 0));
+      };
+      if (this.bodies.length < 2) {
+        emit(0, 1, false);
+        continue;
+      }
+      // Tested along its length, a coarse tile's long edge can run from a bank into the sea.
+      const pieces = Math.max(1, Math.min(SHORE_WET_PIECES, Math.ceil(Math.sqrt(s.length2) / 24)));
+      let start = 0;
+      let wet = wetAt(s, 0.5 / pieces);
+      for (let k = 1; k < pieces; k++) {
+        const next = wetAt(s, (k + 0.5) / pieces);
+        if (next === wet) continue;
+        emit(start, k / pieces, wet);
+        start = k / pieces;
+        wet = next;
+      }
+      emit(start, 1, wet);
+    }
+    return {
+      size,
+      segments: new Float32Array(segments),
+      faces: new Float32Array(faces),
+      body: new Uint16Array(body),
+      flags: new Uint8Array(flags),
+      bodies: this.bodies.map((water, index) => {
+        const box = bounds[index] as readonly number[];
+        return {
+          ...(water.class !== undefined ? { class: water.class } : {}),
+          ...(water.subclass !== undefined ? { subclass: water.subclass } : {}),
+          sea: water.sea === true,
+          bounds: [
+            (box[0] as number) * size,
+            (box[1] as number) * size,
+            (box[2] as number) * size,
+            (box[3] as number) * size,
+          ],
+        };
+      }),
+    };
   }
 
   /** The nearest shore point within the band's reach of (x, z), or undefined. */

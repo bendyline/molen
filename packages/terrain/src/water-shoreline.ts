@@ -4,6 +4,7 @@ import { ringSignedArea } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { renderedGroundSampler } from './rendered-ground';
 import type { TerrainSemanticPolygon } from './semantic-types';
+import { TERRAIN_WATER_BED_LIP } from './water-depth';
 import {
   coLevelWaterEdges,
   ringMiters,
@@ -90,7 +91,8 @@ export function buildTerrainWaterBanks(
   const p = { top: 0, bottom: 0, inset: 0, beach: false };
   const q = { top: 0, bottom: 0, inset: 0, beach: false };
   for (const [body, { polygon, height, fixedStage, sea }] of waters.entries()) {
-    const bottom = height - 0.05;
+    // Where a walker's bed starts: just under the surface (see water-depth.ts).
+    const bottom = height - TERRAIN_WATER_BED_LIP;
     const rim = (ground: number, beach: boolean, out: typeof p): void => {
       out.beach = false;
       out.inset = 0;

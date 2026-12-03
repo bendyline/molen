@@ -148,7 +148,7 @@ Schema + example, generated from the registry) live in [schemas/](schemas/README
 - `molen schema list | schema get <kind>` · `molen components | component <name>`
 - `molen docs search <query> [-k N] [--design]` · `molen describe [op]`
 - `molen worldgen preview [style.json] [--pack p] [--style id] [--batch f] [--angles N] --out p.png` — generate buildings and render them headlessly · `worldgen bake [batch.json] [--outline "x,z;…" --style id] --out <assets-dir> [--id id]` — bake to a glTF asset + sidecar · `worldgen stats <terrain-package.json> [--tile z/x/y | --auto] [--dump batch.json]` — generate one real tile and report
-- `molen figure preview [descriptor.figure.json | look.json] [--preset id[,id]] [--lineup humans|bodies|species|looks|all] [--mode idle|walk|run|sit|jump|fall] [--angles N|review] --out p.png` — render figures headlessly · `figure presets [--json]` — list the shipped presets
+- `molen figure preview [descriptor.figure.json | look.json] [--preset id[,id]] [--lineup humans|bodies|species|looks|all] [--mode idle|walk|run|sit|jump|fall|swim] [--angles N|review] --out p.png` — render figures headlessly · `figure presets [--json]` — list the shipped presets
 - `molen network bake <terrain-package.json> (--tile z/x/y [--radius N] | --bbox w,s,e,n) --out network.json [--classes road,rail,path] [--heights]` — bake mapped roads, railways and paths into a transport network for ambient traffic
 - `molen mcp` — start the MCP server (stdio)
 

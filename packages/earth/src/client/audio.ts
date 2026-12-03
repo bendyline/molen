@@ -248,6 +248,28 @@ const CABIN_LAYERS: NonNullable<AudioEnvironmentData['ambience']> = [
   },
 ];
 
+/**
+ * The walker's own swim, a bed whose level follows `host.swimming` (0 out of the water, a little
+ * treading water, more as it strokes faster), where the bank has one.
+ */
+const SWIM_LAYERS: NonNullable<AudioEnvironmentData['ambience']> = [
+  {
+    sound: 'water.swim',
+    when: { 'listener.mode': 'walk' },
+    gainFrom: {
+      signal: 'host.swimming',
+      curve: [
+        [0, 0],
+        [0.3, 0.35],
+        [1, 1],
+      ],
+      smoothS: 0.4,
+    },
+    gain: 0.7,
+    fadeS: 0.4,
+  },
+];
+
 export interface EarthAudioOptions {
   /** Replace the default rules (EARTH_AUDIO_ENVIRONMENT). */
   environment?: AudioEnvironmentData;
@@ -321,7 +343,19 @@ export interface EarthAudioFrame {
   reverb?: AudioReverb;
   /** The driver is holding the horn. */
   horn?: boolean;
+  /**
+   * The walker in water: standing in it (`wading`: its steps splash, heavier past the knee) or
+   * afloat (`swimming`: a swim heard by its speed through the water). Going in from above or
+   * straight into deep water splashes (`fall` is how fast it was falling, m/s); climbing out of
+   * deep water onto a bank drips.
+   */
+  water?: { state: 'wading' | 'swimming'; depth: number; speed: number; fall?: number };
 }
+
+/** Deeper than this (meters), a wader's steps are the heavy slosh of water past the knee. */
+const DEEP_WADE = 0.45;
+/** Falling faster than this (m/s), going into water splashes even where it is waded. */
+const SPLASH_FALL = 2.5;
 
 export interface EarthAudio {
   readonly layer: AudioLayer;
@@ -398,11 +432,27 @@ export async function createEarthAudio(
   );
   const categories = [...new Set(clips.map((c) => c.category))];
   const birdLayer = EARTH_AUDIO_ENVIRONMENT.ambience?.find((a) => a.sound === 'ambience.birds');
+  // Water underfoot: its own steps where the bank has them, else the nearest thing it does (mud).
+  const waterStep = sounds.has('footstep.water') ? 'footstep.water' : 'footstep.mud';
+  const footsteps = EARTH_AUDIO_ENVIRONMENT.footsteps;
   const environment = {
     ...EARTH_AUDIO_ENVIRONMENT,
+    ...(footsteps !== undefined
+      ? {
+          footsteps: {
+            ...footsteps,
+            surfaces: {
+              ...footsteps.surfaces,
+              water: waterStep,
+              'water-deep': sounds.has('footstep.water.deep') ? 'footstep.water.deep' : waterStep,
+            },
+          },
+        }
+      : {}),
     ambience: [
       ...(EARTH_AUDIO_ENVIRONMENT.ambience ?? []),
       ...CABIN_LAYERS.filter((layer) => sounds.has(layer.sound)),
+      ...SWIM_LAYERS.filter((layer) => sounds.has(layer.sound)),
       ...birdProfiles.map((p, i) => ({
         ...birdLayer,
         sound: p.sound,
@@ -485,6 +535,8 @@ export async function createEarthAudio(
   let streetDist = Number.POSITIVE_INFINITY;
   let crowd = 0;
   let streetCheckedAt = Number.NEGATIVE_INFINITY;
+  /** Where the walker was last frame with respect to water, for the splash going in. */
+  let lastWater: 'dry' | 'wading' | 'swimming' = 'dry';
   let startedAt: number | undefined;
   return {
     layer,
@@ -507,13 +559,34 @@ export async function createEarthAudio(
         weather?.precipitation?.kind === 'rain' ? (weather.precipitation.intensity ?? 0) : 0;
       const mapped = frame.surface ?? frame.terrain?.surface;
       const baseSurface = mapped ?? (urban ? 'concrete' : 'grass');
-      const surface =
-        frame.surface ??
-        (snow && !frame.indoors
-          ? 'snow'
-          : rain > 0.5 && ['dirt', 'leaves'].includes(baseSurface)
-            ? 'mud'
-            : baseSurface);
+      // A wader's steps are in the water, whatever is under it.
+      const wading = frame.mode === 'walk' && frame.water?.state === 'wading';
+      const surface = wading
+        ? (frame.water?.depth ?? 0) > DEEP_WADE
+          ? 'water-deep'
+          : 'water'
+        : (frame.surface ??
+          (snow && !frame.indoors
+            ? 'snow'
+            : rain > 0.5 && ['dirt', 'leaves'].includes(baseSurface)
+              ? 'mud'
+              : baseSurface));
+      // Into the water and out of it: a splash going in from above (or straight into deep water,
+      // off a boat), drips climbing out from a swim.
+      const waterState = frame.mode === 'walk' ? (frame.water?.state ?? 'dry') : 'dry';
+      if (waterState !== lastWater) {
+        const splash =
+          lastWater === 'dry' &&
+          (waterState === 'swimming' || (frame.water?.fall ?? 0) > SPLASH_FALL);
+        if (splash && sounds.has('water.splash'))
+          layer.play('water.splash', {
+            position: [...position],
+            gain: Math.min(1, 0.55 + 0.08 * (frame.water?.fall ?? 0)),
+          });
+        if (waterState === 'dry' && lastWater === 'swimming' && sounds.has('water.climb-out'))
+          layer.play('water.climb-out', { position: [...position], gain: 0.8 });
+        lastWater = waterState;
+      }
       const daylight = renderer.sky?.frame?.daylight ?? 1;
       const hour = frame.solarHour ?? 12;
       const dawn = hour >= 4 && hour <= 9 ? 1 : 0.65;
@@ -680,6 +753,11 @@ export async function createEarthAudio(
           ),
           regionalBirds: Math.max(0, Math.min(1, frame.regionalAmbience?.birds ?? 1)),
           regionalInsects: Math.max(0, Math.min(1, frame.regionalAmbience?.insects ?? 1)),
+          // The walker's swim: a little treading water, up to full as it strokes along.
+          swimming:
+            waterState === 'swimming'
+              ? 0.3 + 0.7 * Math.min(1, Math.max(0, (frame.water?.speed ?? 0) / 1.5))
+              : 0,
           // Once a curated catalog is present, uncovered places/seasons stay quiet.
           genericBirds: !curatedBirds,
           ...Object.fromEntries(birdsong.map((level, i) => [`birdsong${i}`, level])),

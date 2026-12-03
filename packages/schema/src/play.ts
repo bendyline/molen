@@ -151,7 +151,7 @@ export type PlayAction =
   | {
       figure: {
         target?: string;
-        mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'custom' | null;
+        mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom' | null;
         lookAt?: string | PlayVec3 | null;
       };
     }
@@ -306,7 +306,7 @@ export const playActionSchema: z.ZodType<PlayAction> = z.union([
       .strictObject({
         target: target.optional(),
         mode: z
-          .enum(['idle', 'walk', 'run', 'jump', 'fall', 'sit', 'custom'])
+          .enum(['idle', 'walk', 'run', 'jump', 'fall', 'sit', 'swim', 'custom'])
           .nullable()
           .describe('Force a figure mode, or null to derive it from motion again.')
           .optional(),

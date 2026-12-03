@@ -1,0 +1,92 @@
+// Rings, splashes and wakes around people in water (swim-effects.ts).
+import * as THREE from 'three';
+import { describe, expect, it } from 'vitest';
+import { SwimEffects, type SwimEffectsSubject } from '../src/client/swim-effects';
+
+const DT = 1 / 60;
+
+const subject = (over: Partial<SwimEffectsSubject> = {}): SwimEffectsSubject => ({
+  id: 'walker',
+  water: 'dry',
+  x: 0,
+  z: 0,
+  speed: 0,
+  heading: 0,
+  ...over,
+});
+
+/** Run `seconds` of frames for one subject that `at(t)` describes, returning the rings seen. */
+function run(effects: SwimEffects, seconds: number, at: (t: number) => SwimEffectsSubject): number {
+  let most = 0;
+  for (let i = 0; i < seconds * 60; i++) {
+    effects.update([at(i * DT)], DT);
+    most = Math.max(most, effects.active);
+  }
+  return most;
+}
+
+describe('swim effects', () => {
+  it('draws nothing around someone on dry ground, and builds nothing until someone swims', () => {
+    const effects = new SwimEffects();
+    expect(run(effects, 3, () => subject({ speed: 1.5 }))).toBe(0);
+    expect(effects.group.children).toHaveLength(0);
+    effects.dispose();
+  });
+
+  it('lets go of everything it drew when disposed', () => {
+    const effects = new SwimEffects();
+    run(effects, 1, (t) =>
+      subject({ water: 'swimming', surface: 0, speed: 1.2, z: -1.2 * t, stroke: (0.6 * t) % 1 }),
+    );
+    const parent = new THREE.Group();
+    parent.add(effects.group);
+    expect(effects.group.children.length).toBeGreaterThan(0);
+    effects.dispose();
+    expect(effects.group.parent).toBeNull();
+    expect(effects.group.children).toHaveLength(0);
+    expect(effects.active).toBe(0);
+    // Updates after a dispose do nothing.
+    effects.update([subject({ water: 'swimming', surface: 0 })], DT);
+    expect(effects.group.children).toHaveLength(0);
+  });
+
+  it('splashes where someone goes in, harder for a fall, then rings as they tread', () => {
+    const effects = new SwimEffects();
+    run(effects, 0.5, () => subject());
+    // Falling in from a jetty, 6 m/s.
+    effects.update([subject({ water: 'swimming', surface: 2, fall: 6 })], DT);
+    const splash = run(effects, 0.3, () => subject({ water: 'swimming', surface: 2 }));
+    expect(splash).toBeGreaterThanOrEqual(3);
+    // Treading water: a ring every so often, at the surface.
+    const treading = run(effects, 4, () => subject({ water: 'swimming', surface: 2 }));
+    expect(treading).toBeGreaterThan(0);
+    for (const ring of effects.group.children)
+      if (ring.visible) expect(ring.position.y).toBeCloseTo(2.03, 3);
+    effects.dispose();
+  });
+
+  it('rings each stroke and leaves a wake swimming, but no wake treading', () => {
+    const effects = new SwimEffects();
+    const swimming = (t: number) =>
+      subject({ water: 'swimming', surface: 0, speed: 1.2, z: -1.2 * t, stroke: (0.6 * t) % 1 });
+    run(effects, 2, swimming);
+    expect(effects.active).toBeGreaterThan(2);
+    expect(effects.wakesShown).toBe(1);
+    run(effects, 1, () => subject({ water: 'swimming', surface: 0, speed: 0 }));
+    expect(effects.wakesShown).toBe(0);
+    effects.dispose();
+  });
+
+  it('rings a wader’s steps, and forgets everyone on a clear', () => {
+    const effects = new SwimEffects();
+    run(effects, 0.2, () => subject());
+    const wading = run(effects, 3, (t) =>
+      subject({ water: 'wading', surface: 0, speed: 1, z: -t }),
+    );
+    expect(wading).toBeGreaterThan(1);
+    effects.clear();
+    expect(effects.active).toBe(0);
+    expect(effects.group.children.every((child) => !child.visible)).toBe(true);
+    effects.dispose();
+  });
+});

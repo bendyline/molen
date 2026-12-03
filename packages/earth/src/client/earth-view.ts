@@ -1,4 +1,4 @@
-import type { BoatEnvironment } from '@bendyline/molen-kernel/boats';
+import { type BoatEnvironment, sampleWaves } from '@bendyline/molen-kernel/boats';
 import {
   type InputSettings,
   type LiveryData,
@@ -18,7 +18,7 @@ import {
 } from './crash-cam';
 import { selectLivery } from './liveries';
 import { EarthNightLighting } from './night-lighting';
-import { EARTH_WATER_CONDITIONS, EarthWater } from './water';
+import { EARTH_WATER_CONDITIONS, type EarthWalkerWater, EarthWater } from './water';
 
 // mountEarthView: one call that turns a canvas into an explorable real-world 3D view. It composes
 // the viewer, the streamed terrain pyramid (in a metric frame at the viewed latitude), semantic
@@ -78,6 +78,7 @@ import {
   type NavigationKeyTarget,
   type NavigationPose,
   OrbitController,
+  SWIM_DEPTH,
   type TouchJoystick,
   VEHICLE_FLYBY,
   ViewZoom,
@@ -88,7 +89,7 @@ import {
   WalkController,
   zoomedFov,
 } from '@bendyline/molen-client/navigation';
-import type { FigureData } from '@bendyline/molen-figures/client';
+import { FIGURE_STROKE_LENGTH, type FigureData } from '@bendyline/molen-figures/client';
 import { Aircraft, AircraftState } from '@bendyline/molen-kernel/aircraft';
 import {
   Mountable,
@@ -202,7 +203,7 @@ import {
 import { type EarthCredit, earthCredits, regionalEarthAttribution } from './attribution';
 import { createEarthAudio, type EarthAudio, type EarthAudioOptions } from './audio';
 import { EarthAudioTerrain, type EarthAudioTerrainSample } from './audio-terrain';
-import type { EarthAvatarFrame } from './avatar';
+import { type EarthAvatarFrame, figureSwimDepth } from './avatar';
 import { type EarthBuildingSearchSource, findEarthBuildings } from './building-search';
 import {
   type EarthBuildingChange,
@@ -316,6 +317,7 @@ import { createEarthSiteGrading } from './site-grades';
 import { EarthSiteSurvey, surveyEarth } from './site-survey';
 import { createSnowPace } from './snow';
 import { EarthStage, type EarthStageEvent, type EarthViewStage, earthViewStage } from './stage';
+import { SwimEffects } from './swim-effects';
 import { type EarthSailStatus, EarthVehicles } from './vehicles';
 import {
   type EarthViewInsets,
@@ -850,6 +852,14 @@ export interface EarthWalkerPose {
   grounded: boolean;
   /** Floating at the water surface; walk controls remain active. */
   swimming: boolean;
+  /**
+   * On dry ground, standing in water (`wading`: shallows, a creek, a fountain), or afloat
+   * (`swimming`, as `swimming` says). Water deepens away from its shore, so walking out from a
+   * beach wades and then swims, and narrow water is only ever waded.
+   */
+  water: 'dry' | 'wading' | 'swimming';
+  /** How deep the feet are under the water's surface, meters (0 on dry ground). */
+  immersion: number;
 }
 
 /** On-foot control beyond `setMode('walk')`. */
@@ -1574,6 +1584,12 @@ const VERTICAL_FOV = THREE.MathUtils.degToRad(VERTICAL_FOV_DEGREES);
 const PLAYER_ID = 'world-player';
 /** The vehicle console on foot: the plain stick with jump and use. */
 const ON_FOOT: ConsoleSubject = { kind: 'walk' };
+/** Share of the water's swell (the one boats ride) a swimmer bobs on. */
+const SWIMMER_SWELL = 0.3;
+/** A first-person swimmer's eye over the water, meters (on foot it is WALK_EYE_HEIGHT up). */
+const SWIMMER_EYE = 0.28;
+/** Seconds a first-person eye takes to settle to the water as the walker floats off, or to rise. */
+const SWIM_EYE_EASE = 0.6;
 /** The package with its bare-ground surface layers recolored by name (others untouched). */
 function withGroundColors(
   pkg: TerrainPackageDescriptor,
@@ -2886,12 +2902,70 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           : current.walkWater?.sample(x, z);
       return water == null ? water : water.height;
     };
+    /**
+     * Water as the walker finds it: map water with the depth of its made-up bed (so narrow water is
+     * waded and wide water swum), model pools on their own floors, and streams drawn as ribbons,
+     * waded on the ground beneath them. A host's `waterAt` may give a depth of its own.
+     */
+    const walkerWaterAt = (x: number, z: number): EarthWalkerWater | null | undefined => {
+      const current = stack;
+      if (!current) return undefined;
+      if (options.waterAt) {
+        const water = options.waterAt(x, z);
+        return water == null
+          ? water
+          : {
+              height: water.height,
+              ...(water.depth !== undefined ? { depth: water.depth } : {}),
+              kind: 'area',
+            };
+      }
+      return current.vehicles
+        ? current.vehicles.walkerWaterAt(x, z)
+        : current.walkWater?.sampleWalker(x, z);
+    };
+    /**
+     * The walker asks for the water's height and then its depth at one spot each step: read once.
+     * Forgotten each frame, since the water list changes as tiles stream.
+     */
+    const walkerWater: { x: number; z: number; value: EarthWalkerWater | null | undefined } = {
+      x: Number.NaN,
+      z: Number.NaN,
+      value: undefined,
+    };
+    const walkerWaterNear = (x: number, z: number): EarthWalkerWater | null | undefined => {
+      if (x !== walkerWater.x || z !== walkerWater.z) {
+        walkerWater.x = x;
+        walkerWater.z = z;
+        walkerWater.value = walkerWaterAt(x, z);
+      }
+      return walkerWater.value;
+    };
     walker.sampleWaterHeight = (x, z) => {
       const current = stack;
       if (!current) return undefined;
       if (sampleTerrainTunnel(current.stream.object, x, walker.feet.y, z)) return null;
-      return waterSurfaceAt(x, z);
+      const water = walkerWaterNear(x, z);
+      return water == null ? water : water.height;
     };
+    walker.sampleWaterDepth = (x, z) => walkerWaterNear(x, z)?.depth;
+    /**
+     * The walker's swell (meters, about the surface), a gentler copy of the one boats ride: what a
+     * swimmer bobs on, in first person and as drawn. Zero on a ribbon's stream.
+     */
+    const walkerSwell = (current: EarthStack): number => {
+      const swell = sampleWaves(
+        options.water ?? EARTH_WATER_CONDITIONS,
+        walker.feet.x,
+        walker.feet.z,
+        current.world.tick * current.world.dt,
+      ).height;
+      return Math.max(-0.08, Math.min(0.08, SWIMMER_SWELL * swell));
+    };
+    /** The figure the walker's swim depth was last set for. */
+    let swimFigure: FigureData | undefined;
+    /** 0 on foot to 1 afloat, eased: lowers a first-person swimmer's eye toward the water. */
+    let swimEye = 0;
     /** When `waterAt` or the flyby last refreshed the walker's water list outside walk mode, ms. */
     let walkWaterQueried = -Infinity;
     /**
@@ -3009,6 +3083,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // The camera rig the recorder last saw (see the frame loop): a change of it is a cut.
     let recordedRig = '';
     const follow = new FollowController({ distance: 4.5, height: 1.9, lookHeight: 1.4 });
+    /**
+     * The walk camera's world: the ground, and while the walker is in water its surface, which a
+     * swimmer's chase camera tilted down keeps above (nothing is drawn under the water).
+     */
+    const walkEnvironment = {
+      groundHeight,
+      waterHeight: (x: number, z: number): number | null | undefined => {
+        if (walker.waterSurface === undefined) return undefined;
+        const water = walkerWaterAt(x, z);
+        return water == null ? water : water.height;
+      },
+    };
     // The crash camera (crash-cam.ts), with a collision neighborhood of its own for its line of
     // sight: trees as boxes, the vehicles left out, built round a wreck only when a camera is set
     // up there.
@@ -3562,7 +3648,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         } else if (left !== undefined && mode === 'drive') {
           // Over a boat's side the driver lands in the water, afloat.
           const water = walker.sampleWaterHeight?.(feet[0], feet[2]);
-          if (water != null && feet[1] <= water + 0.05) walker.float(feet[0], feet[2], water);
+          // Over shallows (a boat close in to a beach) they stand on the bed instead.
+          if (water != null && feet[1] <= water + 0.05)
+            walker.float(feet[0], feet[2], water, walker.sampleWaterDepth?.(feet[0], feet[2]));
           else {
             walker.feet.fromArray(feet);
             walker.velocity.set(0, 0, 0);
@@ -4101,12 +4189,23 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         flare: frameInput.jump,
       });
       if (landed !== undefined) {
-        walker.feet.fromArray(landed);
-        walker.velocity.set(0, 0, 0);
-        walker.ready = true;
-        walker.grounded = true;
-        walker.swimming = false;
-        walker.waitingForTerrain = false;
+        // Down in water, afloat (or standing, in the shallows); else on the ground.
+        const splash = walker.sampleWaterHeight?.(landed[0], landed[2]);
+        if (typeof splash === 'number' && landed[1] <= splash + 0.05)
+          walker.float(
+            landed[0],
+            landed[2],
+            splash,
+            walker.sampleWaterDepth?.(landed[0], landed[2]),
+          );
+        else {
+          walker.feet.fromArray(landed);
+          walker.velocity.set(0, 0, 0);
+          walker.ready = true;
+          walker.grounded = true;
+          walker.swimming = false;
+          walker.waitingForTerrain = false;
+        }
         // Facing the way the canopy flew: its heading 0 faces +Z.
         look.yaw = Math.atan2(Math.cos(parachute.heading), Math.sin(parachute.heading));
         look.pitch = 0;
@@ -4260,6 +4359,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         toWorld: (latitude, longitude) => toWorld(latitude, longitude),
         toGeo: (x, z) => toLatLon(x, z),
         groundHeight: (x, z) => groundHeight(x, z),
+        // Actors wade and swim as the viewer does; not in water over a tunnel they walk through.
+        waterAt: (x, z, feet) => {
+          const current = stack;
+          if (current === undefined) return undefined;
+          if (feet !== undefined && sampleTerrainTunnel(current.stream.object, x, feet, z))
+            return null;
+          return walkerWaterAt(x, z);
+        },
         paceAt: snowPace,
         ...(content?.types !== undefined ? { types: content.types } : {}),
         prepare: (object) => {
@@ -4286,6 +4393,41 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       actorDirector.setAvatar('figure' in options.avatar ? options.avatar.figure : options.avatar);
     actorDirector.attach(actorStack(stack));
     disposers.push(() => actorDirector.dispose());
+    // Rings, splashes and wakes around the walker and the actors in water.
+    const swimEffects = new SwimEffects();
+    disposers.push(() => swimEffects.dispose());
+    /** How far the walker has swum (for a ring as each stroke lands), and how fast it was falling. */
+    let walkerStroke = 0;
+    let walkerFall = 0;
+    const updateSwimEffects = (current: EarthStack, dt: number): void => {
+      // The effects live in the streamed frame: a new frame (a re-anchor) starts them afresh.
+      if (swimEffects.group.parent !== current.stream.object) {
+        swimEffects.clear();
+        current.stream.object.add(swimEffects.group);
+      }
+      const subjects = actorDirector.swimmers();
+      if (mode === 'walk' && walker.ready && rideNow === undefined && !underCanopy()) {
+        const speed = Math.hypot(walker.velocity.x, walker.velocity.z);
+        walkerStroke += speed * Math.max(0, dt);
+        const surface = walker.waterSurface;
+        subjects.push({
+          id: PLAYER_ID,
+          water: walker.water,
+          ...(surface !== undefined ? { surface } : {}),
+          x: walker.feet.x,
+          z: walker.feet.z,
+          speed,
+          heading:
+            speed > 0.1
+              ? compass(Math.atan2(walker.velocity.x, -walker.velocity.z))
+              : compass(look.yaw + Math.PI / 2),
+          stroke: (walkerStroke / ((FIGURE_STROKE_LENGTH * walker.swimDepth) / 0.715)) % 1,
+          fall: walkerFall,
+        });
+        walkerFall = walker.water === 'dry' ? Math.max(0, -walker.velocity.y) : 0;
+      }
+      swimEffects.update(subjects, dt);
+    };
     const dioramaDirector = new EarthDioramaDirector(
       {
         prepareObject: (object, signal, parent) => renderer.prepareObject(object, signal, parent),
@@ -4385,15 +4527,26 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           visible: rides.status()?.view === 'outside',
           seat: { pos: rideNow.seat, rot: rideNow.rotation },
         };
-      if (mode === 'walk')
-        return walker.ready
-          ? {
-              visible: walkView === 'third',
-              feet: [walker.feet.x, walker.feet.y, walker.feet.z],
-              velocity: [walker.velocity.x, walker.velocity.z],
-              heading: compass(look.yaw + Math.PI / 2),
-            }
-          : { visible: false };
+      if (mode === 'walk') {
+        if (!walker.ready) return { visible: false };
+        const surface = walker.waterSurface;
+        return {
+          visible: walkView === 'third',
+          feet: [walker.feet.x, walker.feet.y, walker.feet.z],
+          velocity: [walker.velocity.x, walker.velocity.z],
+          heading: compass(look.yaw + Math.PI / 2),
+          // In water: a swimmer is drawn at the surface, riding its swell; a wader by its feet.
+          ...(surface !== undefined
+            ? {
+                water: {
+                  surface: surface + (walker.swimming ? walkerSwell(current) : 0),
+                  swimming: walker.swimming,
+                  depth: walker.immersion,
+                },
+              }
+            : {}),
+        };
+      }
       if (mode === 'drive') return { visible: current.vehicles?.view === 'chase' };
       // Never a pilot alone in the sky: only once the aircraft around them is drawn.
       if (mode === 'fly')
@@ -4453,6 +4606,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             speed: 0,
             grounded: false,
             swimming: false,
+            water: 'dry',
+            immersion: 0,
           };
         }
         if (underCanopy() && chute !== undefined) {
@@ -4467,6 +4622,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             speed: Math.hypot(velocity.x, velocity.z),
             grounded: false,
             swimming: false,
+            water: 'dry',
+            immersion: 0,
           };
         }
         const geo = toLatLon(walker.feet.x, walker.feet.z);
@@ -4478,6 +4635,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           speed: Math.hypot(walker.velocity.x, walker.velocity.z),
           grounded: walker.grounded,
           swimming: walker.swimming,
+          water: walker.water,
+          immersion: walker.immersion,
         };
       },
       get ready() {
@@ -5349,6 +5508,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         follow.reset();
       }
       current.walkWater?.sync();
+      walkerWater.x = Number.NaN;
+      // A figure afloat hangs with the water at its collarbones, however tall it is.
+      const figure = actorDirector.avatarFigure;
+      if (figure !== swimFigure) {
+        swimFigure = figure;
+        walker.swimDepth = figureSwimDepth(figure, SWIM_DEPTH);
+      }
       collision.update(current.stream.object, walker.feet.x, walker.feet.z);
       // Land once ground-level detail around the landing spot is on screen, not the whole view.
       // Placement must see everything that has streamed in there, not a tree up to 200 ms old.
@@ -5392,8 +5558,20 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         walkView = walkView === 'first' ? 'third' : 'first';
         follow.reset();
       }
+      // Afloat, a first-person eye settles low over the water and rides its swell (the walker's
+      // own eye, for reach and doors, stays where it was: see walkerEye).
+      const surface = walker.waterSurface;
+      swimEye =
+        walker.swimming && surface !== undefined
+          ? Math.min(1, swimEye + Math.max(0, dt) / SWIM_EYE_EASE)
+          : Math.max(0, swimEye - Math.max(0, dt) / SWIM_EYE_EASE);
       if (walkView === 'third') return thirdPersonPose(dt, frameInput, current, eyeY);
-      const position: [number, number, number] = [walker.feet.x, eyeY, walker.feet.z];
+      const sink = swimEye * swimEye * (3 - 2 * swimEye);
+      const eye =
+        sink > 0 && surface !== undefined
+          ? eyeY + (surface + SWIMMER_EYE + walkerSwell(current) - eyeY) * sink
+          : eyeY;
+      const position: [number, number, number] = [walker.feet.x, eye, walker.feet.z];
       current.worldgen?.updateInteriors(position);
       const direction = cameraForward(look.yaw, look.pitch);
       return {
@@ -5423,7 +5601,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         dt,
         { position: feet, heading: compass(look.yaw + Math.PI / 2) },
         { ...frameInput, look: [0, frameInput.look[1]] },
-        environment,
+        walkEnvironment,
       );
       let position = view.position;
       const from = new THREE.Vector3(
@@ -5715,6 +5893,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     /** The camera is inside a tunnel bore: its walls ring. */
     let audioInTunnel = false;
     let audioSilentAt = Number.NEGATIVE_INFINITY;
+    /** How fast the walker was falling last frame out of the water (its splash going in), m/s. */
+    let audioFall = 0;
     if (options.audio !== false && content !== undefined) {
       void createEarthAudio(content.packs, renderer, options.audio ?? {})
         .then((started) => {
@@ -6412,6 +6592,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           current.aircraft?.render(pose.position, renderer.shadowTexelSize);
         }
         actorDirector.update(dt, now, pose.position, actorViewer(current), avatarFrame(current));
+        updateSwimEffects(current, dt);
         cockpitPointer.update();
         current.ambient?.update(dt);
         current.ambient?.render(pose.position, dt);
@@ -6451,16 +6632,29 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         ) {
           interactableAt = now;
           const found = interactable();
+          // In water the stick swims and Jump climbs out: the console relabels them.
+          const water = mode === 'walk' && walker.water !== 'dry' ? walker.water : undefined;
           const key = `${found.kind}|${found.id ?? ''}|${found.open ?? ''}|${found.title ?? ''}`;
-          if (key !== interactableKey) {
-            interactableKey = key;
-            walkConsole =
+          if (`${key}|${water ?? ''}` !== interactableKey) {
+            const changed = !interactableKey.startsWith(`${key}|`);
+            interactableKey = `${key}|${water ?? ''}`;
+            const use =
               found.kind === 'host' && found.title !== undefined
-                ? { kind: 'walk', use: found.title }
+                ? found.title
                 : found.kind === 'ride'
-                  ? { kind: 'walk', use: found.riding === true ? 'Get off' : 'Ride' }
-                  : ON_FOOT;
-            if (listeners.interactablechange.size > 0) emit('interactablechange', found);
+                  ? found.riding === true
+                    ? 'Get off'
+                    : 'Ride'
+                  : undefined;
+            walkConsole =
+              use === undefined && water === undefined
+                ? ON_FOOT
+                : {
+                    kind: 'walk',
+                    ...(use !== undefined ? { use } : {}),
+                    ...(water !== undefined ? { water } : {}),
+                  };
+            if (changed && listeners.interactablechange.size > 0) emit('interactablechange', found);
           }
         }
         sceneryLight(
@@ -6570,7 +6764,19 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             : {}),
           ...(ground !== undefined ? { heightAboveGround: pose.position[1] - ground } : {}),
           ...(mode === 'walk' ? { grounded: walker.grounded } : {}),
+          // Wading steps splash, a swim is heard, and going in from above splashes.
+          ...(mode === 'walk' && walker.ready && walker.water !== 'dry' && rideNow === undefined
+            ? {
+                water: {
+                  state: walker.water,
+                  depth: walker.immersion,
+                  speed: Math.hypot(walker.velocity.x, walker.velocity.z),
+                  fall: audioFall,
+                },
+              }
+            : {}),
         });
+        audioFall = walker.water === 'dry' ? Math.max(0, -walker.velocity.y) : 0;
       }
       sceneryDraw(current);
       instrumentDisplay?.update(

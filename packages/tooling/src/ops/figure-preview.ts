@@ -18,6 +18,7 @@ import {
   type FigureStateData,
   type FigureTier,
   figureStrideRate,
+  figureStrokeRate,
   generateFigureBody,
   type ResolvedFigureDescriptor,
   resolveFigureDescriptor,
@@ -162,11 +163,21 @@ function widthOf(d: ResolvedFigureDescriptor): number {
 /** The state a figure carries for a pose mode at a steady reference speed. */
 function stateFor(mode: FigureMode, d: ResolvedFigureDescriptor): FigureStateData {
   const rig = deriveRig(d);
-  const speed = mode === 'run' ? (d.archetype === 'biped' ? 4 : 8) : mode === 'walk' ? 1.4 : 0;
+  // A swimmer at a breaststroke's pace (its origin on the water's surface).
+  const speed =
+    mode === 'run'
+      ? d.archetype === 'biped'
+        ? 4
+        : 8
+      : mode === 'walk'
+        ? 1.4
+        : mode === 'swim'
+          ? 1.2
+          : 0;
   return {
     mode,
     speed,
-    strideRate: figureStrideRate(rig, speed),
+    strideRate: mode === 'swim' ? figureStrokeRate(rig, speed) : figureStrideRate(rig, speed),
     phaseAt: 0,
     phaseAtTick: 0,
     modeAtTick: 0,

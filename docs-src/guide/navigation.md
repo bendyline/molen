@@ -106,20 +106,38 @@ bamboo, cacti, logs and rocks stay solid for everyone.
 
 Set `walker.sampleWaterHeight = (x, z) => ...` to enable automatic surface swimming. Return the
 water height in world meters, `null` on dry land, or `undefined` while water coverage is loading.
-The walker wades on shallow ground, floats with its eyes 45 cm above deep water, and resumes
-walking when its capsule meets the shore. `walker.swimming` reports this state; the walk input
-profile stays active, with Shift swimming faster and jumping available again on land. Solid
-walls and bridges still collide normally. In the water (swimming or wading), pushing into a bank
-or a jump press facing one climbs out onto the walkable surface ahead: the ground (a surface at
-the `sampleHeight` the walker is given) however high the bank, or anything else, such as a jetty,
-deck or boat, up to `CLIMB_OUT_RISE` (3 m) above the surface. It takes the lowest upward-facing
-surface there with room for the body (the ground under a crown overhanging the bank, never the
-crown's inside), and nothing overhead may be in the way: a jetty is climbed from its edge, never
-up through its deck. A swimmer is held by the water, so the recovery that lifts a walker onto
-finer ground streamed in above them leaves swimmers alone. Water also supports initial placement
-without a rendered lake bed, and `place` keeps a walker asked onto dry ground out of the water
-nearby unless no dry spot fits. Earth view and world explorer supply this callback from their boat water
-coverage automatically, excluding tunnels beneath water.
+The walker wades on shallow ground, floats with its feet `walker.swimDepth` (default
+`SWIM_DEPTH`, 1.25 m: the eyes 45 cm above the water) under deep water, and resumes walking when
+it finds its feet again. `walker.water` reports `'dry'`, `'wading'` or `'swimming'`,
+`walker.immersion` how deep the feet are under the surface, `walker.waterSurface` the surface
+itself, and `walker.swimming` is true afloat (not wading). The walk input profile stays active,
+with Shift swimming faster and jumping available again on land. A wader slows as the water
+deepens, to a little over half walking speed at chest depth, and running fades to walking between
+knee and thigh depth. In the water, speed glides toward the stick's over a quarter second instead
+of starting and stopping dead.
+
+Water whose bed is not geometry (map water, whose ground is cut away) also needs
+`walker.sampleWaterDepth = (x, z) => ...`: the depth of the bed under the surface at that point,
+`undefined` where the bed is real geometry, `Infinity` in open water. The walker stands on that
+bed where it is shallower than `swimDepth` and swims where it is deeper, with 8 cm of hysteresis
+(`WALK_WATER_HYSTERESIS`) either way, so walking out from a beach wades in and then swims, and
+coming back stands up again, its height continuous throughout. `walker.float(x, z, surface, depth)`
+puts the body in water a host knows is there (over a boat's side): afloat, or standing on the bed
+where `depth` is shallow.
+
+Solid walls and bridges still collide normally. In the water, pushing into a bank or a jump press
+facing one climbs out onto the walkable surface ahead: the ground (a surface at the `sampleHeight`
+the walker is given) however high the bank, from a ledge a hand's height above the feet, or, from
+waist-deep water or afloat, anything else, such as a jetty, deck or boat, up to `CLIMB_OUT_RISE`
+(3 m) above the surface. Shin deep in a creek, a jump press beside a wall or a parked car is a
+jump. It takes the lowest upward-facing surface there with room for the body (the ground under a
+crown overhanging the bank, never the crown's inside), and nothing overhead may be in the way: a
+jetty is climbed from its edge, never up through its deck. A swimmer is held by the water, and a
+wader by its made-up bed, so the recovery that lifts a walker onto finer ground streamed in above
+them leaves them alone. Water also supports initial placement without a rendered lake bed, and
+`place` keeps a walker asked onto dry ground out of the water nearby unless no dry spot fits.
+Earth view and world explorer supply both callbacks automatically, from the terrain's water (its
+made-up bed included) and the streams drawn as ribbons, excluding tunnels beneath water.
 
 An aircraft can pass `instanceBounds: true`, which collides with each instance of an instanced mesh
 as its bounding box rather than its triangles. A missing terrain tile pauses movement until it
@@ -135,7 +153,9 @@ the walker out of the bore. Initial placement still uses the surface height to l
 `FollowController` trails a subject, given its position and compass heading, at a set distance
 and height. It eases after turns and bumps instead of welding to them. Look input swings the camera
 around the subject, and it drifts back behind the subject after the input stops. Call `reset()`
-after a teleport. For the cockpit and chase views of a mounted vehicle, see
+after a teleport. It keeps `minClearance` above the ground and, where the environment's optional
+`waterHeight(x, z)` knows of water, `waterClearance` (default 0.35 m) above its surface, so a
+swimmer's camera tilted down stays out of the water. For the cockpit and chase views of a mounted vehicle, see
 [vehicles](vehicles.md) (`vehicleCameraPose`).
 
 ## Flyby

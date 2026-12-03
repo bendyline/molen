@@ -989,6 +989,14 @@ interface Cutter {
 }
 
 /**
+ * Ground wholly under a shoreline's water is left uncut (the water hides it) only this far below
+ * the water's lowest surface, metres. Ground nearer it would be a floor a walker stands on: a tile
+ * wholly inside a lake whose elevation data is the lake's surface lay 0.65 m under the water, and
+ * people waded in the middle of the lake. Deeper than anyone stands, it is no floor to them.
+ */
+const UNDERWATER_GROUND_KEPT = 2;
+
+/**
  * An owner's openings in world space, kept while what they are made from stays the same: its
  * placement, the registered outline lists (replaced, never mutated) and its options.
  */
@@ -1449,7 +1457,8 @@ export class TerrainGroundCutoutController {
             (!c.shoreline || shorelineSurfaces.has(mesh)) &&
             worldBox &&
             (c.minHeight === undefined || worldBox.max.y > c.minHeight) &&
-            (c.minimumHeight === undefined || worldBox.max.y > c.minimumHeight) &&
+            (c.minimumHeight === undefined ||
+              worldBox.max.y > c.minimumHeight - UNDERWATER_GROUND_KEPT) &&
             overlaps([worldBox.min.x, worldBox.min.z, worldBox.max.x, worldBox.max.z], c.bounds),
         );
         if (!nearby.length) {

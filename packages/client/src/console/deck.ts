@@ -90,11 +90,37 @@ export interface ConsoleOnFootSubject {
    * host's offer ("Departures"). A change relabels the button without rebuilding the console.
    */
   use?: string;
+  /**
+   * In the water: standing in it, or swimming. Swimming relabels the stick and the Jump button
+   * (which climbs out) without rebuilding the console.
+   */
+  water?: 'wading' | 'swimming';
 }
 
 /** The Use button's label for an on-foot subject. */
 export function consoleUseLabel(subject: ConsoleOnFootSubject): string {
   return subject.use !== undefined && subject.use.trim() !== '' ? subject.use : 'Use';
+}
+
+/** The stick's tooltip for an on-foot subject: walking, swimming, or flying a free camera. */
+export function consoleOnFootStickTip(subject: ConsoleOnFootSubject): ConsoleTip {
+  if (subject.kind === 'free')
+    return { label: 'Move', hint: 'Drag to fly around', actions: MOVE_ACTIONS };
+  return {
+    label: 'Move',
+    hint:
+      subject.water === 'swimming'
+        ? 'Drag to swim, push to the top to swim fast'
+        : 'Drag to walk, push to the top to run',
+    actions: [...MOVE_ACTIONS, A.sprint],
+  };
+}
+
+/** The Jump button's label and hint for an on-foot subject: a swimmer's climbs out. */
+export function consoleJumpLabel(subject: ConsoleOnFootSubject): { label: string; hint?: string } {
+  return subject.water === 'swimming'
+    ? { label: 'Climb out', hint: 'Facing a bank, a jetty or a boat' }
+    : { label: 'Jump' };
 }
 
 export type ConsoleSubject = ConsoleAircraftSubject | ConsoleVehicleSubject | ConsoleOnFootSubject;
@@ -1051,14 +1077,7 @@ export function onFootDeck(subject: ConsoleOnFootSubject): ConsoleItem[] {
       side: 'left',
       size: [160, 168],
       zone: { kind: 'stick' },
-      tip:
-        subject.kind === 'free'
-          ? { label: 'Move', hint: 'Drag to fly around', actions: MOVE_ACTIONS }
-          : {
-              label: 'Move',
-              hint: 'Drag to walk, push to the top to run',
-              actions: [...MOVE_ACTIONS, A.sprint],
-            },
+      tip: consoleOnFootStickTip(subject),
     },
   ];
   if (subject.kind === 'free') {
@@ -1078,7 +1097,18 @@ export function onFootDeck(subject: ConsoleOnFootSubject): ConsoleItem[] {
     );
   } else {
     items.push(
-      { id: 'jump', side: 'right', size: [68, 68], button: button('Jump', 'jump', A.jump, 'hold') },
+      {
+        id: 'jump',
+        side: 'right',
+        size: [68, 68],
+        button: button(
+          consoleJumpLabel(subject).label,
+          'jump',
+          A.jump,
+          'hold',
+          consoleJumpLabel(subject).hint,
+        ),
+      },
       {
         id: 'use',
         side: 'right',

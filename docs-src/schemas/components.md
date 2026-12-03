@@ -4638,6 +4638,7 @@ Required: none
         "jump",
         "fall",
         "sit",
+        "swim",
         "custom"
       ],
       "description": "Force a mode instead of deriving it from motion."
@@ -4762,6 +4763,7 @@ Required: `mode`, `speed`, `strideRate`, `phaseAt`, `phaseAtTick`, `modeAtTick`
         "jump",
         "fall",
         "sit",
+        "swim",
         "custom"
       ],
       "description": "Current locomotion mode."
@@ -4816,6 +4818,7 @@ Required: `mode`, `speed`, `strideRate`, `phaseAt`, `phaseAtTick`, `modeAtTick`
         "jump",
         "fall",
         "sit",
+        "swim",
         "custom"
       ],
       "description": "Mode being blended out of."
@@ -10429,6 +10432,7 @@ Required: `cues`
                                 "jump",
                                 "fall",
                                 "sit",
+                                "swim",
                                 "custom"
                               ]
                             },
@@ -11775,6 +11779,7 @@ Required: `rules`
                                 "jump",
                                 "fall",
                                 "sit",
+                                "swim",
                                 "custom"
                               ]
                             },

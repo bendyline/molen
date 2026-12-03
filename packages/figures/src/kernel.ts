@@ -103,6 +103,7 @@ export type {
   SkinnedMeshBuffers,
 } from './kernel/skinned-mesh-builder';
 export { FIGURE_REGIONS, SkinnedMeshBuilder } from './kernel/skinned-mesh-builder';
+export { FIGURE_STROKE_LENGTH, figureStrokeRate } from './kernel/swim';
 export type {
   FigureAge,
   FigureArchetype,

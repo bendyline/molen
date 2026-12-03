@@ -270,9 +270,21 @@ Standing, a person shifts their weight onto one leg every few seconds with the f
 put, breathes, glances and nods, each from the figure's seed so a crowd is not in step. Seated,
 the hands rest on the thighs.
 
+Swimming (`swim`, only ever a forced mode or a host's choice) is at the surface: the figure's
+origin is a point on the water, with the collarbones just under it and the head above, the neck a
+little ahead of the origin and the legs trailing behind. Still, a person treads water, upright
+with the hands sculling and the legs eggbeating; at a swimming pace they swim a head-up
+breaststroke (glide, pull, kick), and past about 1.5 m/s a head-up front crawl, rolling toward
+the arm that pulls. The three blend by speed, and a stroke cycle covers `FIGURE_STROKE_LENGTH`
+(1.15) statures of water (`figureStrokeRate(rig, speed)` gives cycles a second, for a state's
+`strideRate`). A quadruped paddles low in the water with its head up. A host easing a figure
+between standing and swimming passes `water: { swim }` (0..1) to `evaluatePose`, and
+`water: { depth }` for a figure standing in deep water: from about mid-thigh it leans into it, and
+from the waist it holds its hands just clear of the surface.
+
 State is written only when something changes: speed is quantized to 0.05 m/s, the gait phase is
 anchored to a tick, so a steadily walking figure sends no deltas. `figureIntent.mode` forces a
-mode; `lookAt` aims the head at a point or an entity.
+mode (`swim` among them); `lookAt` aims the head at a point or an entity.
 
 Pedestrians in [ambient life](ambient-life.md) are figures moved this way: the ambient kernel
 writes their transform along footways and `speedSource: 'transform'` animates the gait. The Earth

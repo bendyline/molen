@@ -505,6 +505,24 @@ the terrain, everything draped on it and everything that drives on it agree:
   road's own direction, weighted toward the point: bumps shorter than a block go, the hill
   stays. It is read from one elevation level, two below the finest (about the resolution
   elevation is surveyed at), so every tile and every level of detail gets the same answer.
+- **Ends.** Where a road stops (no other road carries on from its end within 60 degrees of
+  straight on) its profile reads nothing past the end, and the road comes to the ground at its
+  end. A street that ends at a road cut into a hillside otherwise read the cutting's face
+  beyond it, and a road at a tunnel's mouth the hill over the bore, and each arrived meters
+  high: a hump in the road it joined, a ramp up to the portal. On a plain slope nothing
+  changes. A bridge carries a road on, so the road at an abutment reads on as before.
+- **Divided roads.** The two carriageways of one road are graded to one bench: each takes the
+  mean of its own profile and the other's across from it. Each read its profile along its own
+  line, so on a hillside the uphill one stood meters above the other a lane's width away,
+  closer than the ground grid can step, and both were drawn tilted across the slope between
+  them (Cabrillo Highway south of the Tom Lantos Tunnels: 18-25 degrees of crossfall). The two
+  are told by the map: one-way ways with the same class and the same name or route number,
+  that are not ramps, running side by side. They are leveled fully while their graded edges are
+  within 12 m, less and less up to 30 m, and by no more than 4 m each, so a split-level
+  motorway keeps what is left of its step. What meets a leveled carriageway meets it where it
+  now is: a street comes to the junction over its last 30 m, a way lying on the carriageway
+  (it joins, crosses or merges) takes its height there, and a lane along its edge runs level
+  with it. A tunnel's bore starts at the height its carriageway arrives at.
 - **Cross-section.** The road is level from edge to edge at that height: the carriageway with
   its curbs and sidewalks, a freeway with its shoulders, a track with its ballast.
 - **Bench.** A road draped on the ground grid is only as level as the grid vertices around
@@ -522,7 +540,12 @@ the terrain, everything draped on it and everything that drives on it agree:
   `sampleSurfaceHeight`) make the same choice.
 - Bridges and tunnels are not graded for (the ground under a deck is the river's or the lower
   road's), nor are footpaths, which take the ground as they find it. Mapped water keeps its
-  bed beside a road. No point moves more than 12 m.
+  bed beside a road.
+- **Depth.** Beside a road the ground is cut or filled as far as the level cross-section asks,
+  up to 40 m (`maxBenchChange`): along a slope steeper than one in two the edge of the bench
+  is more than a dozen meters off the hill, and held to 12 m the road was drawn tilted
+  instead. Past the end of a road, where nothing runs beside the ground moved, no point moves
+  more than 12 m (`maxChange`): the hill over a tunnel's mouth is not dug back to road level.
 - **Cuttings.** A way that runs into a tunnel goes down a cutting to its portal (see
   [Tunnels](#tunnels)): below its profile by as much as the bore needs at the portal, and less
   by its class's grade every meter back from it. A footpath into a tunnel is graded along its
@@ -613,8 +636,11 @@ coarsest grid that is leveled. A host with its own transform (an airport's level
 the road grading first; `composeEarthGroundGrading(roads, airports)` from
 `@bendyline/molen-earth/client` does that. The pieces are public for custom hosts:
 `createTerrainRoadGrading` and `withTerrainRoadGrading` (client), and the pure
-`gradeRoadEarthworks`, `roadProfileHeight` and `gradeTransportSeparations` (kernel), which need
-neither three.js nor a tile stream.
+`gradeRoadEarthworks`, `roadProfileHeight`, `roadProfiles` and `gradeTransportSeparations`
+(kernel), which need neither three.js nor a tile stream. `gradeRoadEarthworks` reads the lines
+it is given together (ends, divided roads); a host that grades line by line with
+`beginRoadEarthworks` passes `profiles: roadProfiles(reference, lines, roadOpenEnds(...))` to
+get the same.
 
 Both passes do their heavy part in the elevation worker when the stream has one: the ground by
 the source's `gradeEarthworks`, a tile's bridges by its `gradeSeparations`. The main thread

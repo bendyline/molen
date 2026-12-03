@@ -67,6 +67,7 @@ import {
 } from './surface-client';
 import type { TerrainSurfaceOptions } from './surface-styles';
 import { tagTerrainObject } from './tagged-objects';
+import { setTerrainWaterShores } from './water-depth';
 import {
   WATER_NORMAL_VARIANCE,
   WATER_RIPPLE_AREA,
@@ -1045,6 +1046,9 @@ function createWaterwayMesh(
   mesh.userData.shadowReceiver = false;
   mesh.renderOrder = 1;
   mesh.userData.terrainOwnedGeometry = true;
+  // Not 'water': the ground under a ribbon is not cut, so a walker wades it on the ground, and a
+  // boat (which floats only on 'water') never finds a creek to sail.
+  tagTerrainObject('waterway', mesh);
   return mesh;
 }
 
@@ -1616,6 +1620,8 @@ function* waterMeshSteps(
           !fixedStage &&
           options.seaLevel !== undefined &&
           height === options.seaLevel + SEA_MARGIN + offset,
+        ...(feature.class !== undefined ? { class: feature.class } : {}),
+        ...(feature.subclass !== undefined ? { subclass: feature.subclass } : {}),
       });
       yield* pauseWhenDue(clock);
       // The water's ground openings, as its triangles merged into convex pieces: ground is cut
@@ -1662,6 +1668,9 @@ function* waterMeshSteps(
   mesh.userData.terrainWaterSurface = true;
   tagTerrainObject('water', mesh);
   setTerrainShorelineCutouts(mesh, shoreline, shorelineLevels);
+  yield* pauseWhenDue(clock);
+  // Its shores, for how deep a walker finds it (water-depth.ts).
+  setTerrainWaterShores(mesh, shore.shores());
   yield* pauseWhenDue(clock);
   const bankGeometry = buildTerrainWaterBanks(waters, context, groundOffset, shore);
   if (bankGeometry) {

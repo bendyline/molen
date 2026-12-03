@@ -59,6 +59,7 @@ import {
   type EarthRoadSigns,
   EarthVehicles,
   type EarthView,
+  type EarthWalkerWater,
   EarthWildlife,
   type EarthWorldgen,
   earthAdmission,
@@ -1961,11 +1962,24 @@ async function main(): Promise<void> {
     const requested = params.get('train');
     if (isTrainRequest(requested)) explorerTrains.request(requested);
   }
+  // Water as someone on foot finds it: map water's made-up bed (narrow water is waded, wide water
+  // swum), and streams drawn as ribbons. Read once for the height and depth each step asks for.
+  let walkerWater: { x: number; z: number; value: EarthWalkerWater | null | undefined } = {
+    x: Number.NaN,
+    z: Number.NaN,
+    value: undefined,
+  };
+  const walkerWaterAt = (x: number, z: number): EarthWalkerWater | null | undefined => {
+    if (x !== walkerWater.x || z !== walkerWater.z)
+      walkerWater = { x, z, value: vehicles.walkerWaterAt(x, z) };
+    return walkerWater.value;
+  };
   walker.sampleWaterHeight = (x, z) => {
     if (sampleTerrainTunnel(stream.object, x, walker.feet.y, z)) return null;
-    const water = vehicles.boatEnvironment.waterAt(x, z);
+    const water = walkerWaterAt(x, z);
     return water == null ? water : water.height;
   };
+  walker.sampleWaterDepth = (x, z) => walkerWaterAt(x, z)?.depth;
   // Lying snow (the Snow level control) slows the walk, less on a ploughed road or footway.
   walker.paceAt = createSnowPace({
     snowCover: () => weatherControls.snowCover(),
@@ -2207,10 +2221,10 @@ async function main(): Promise<void> {
     'W/S thrust / reverse · A/D helm · Space opposing thrust · hold Shift to anchor slowly · R dockside exit · V view';
   const standAt = (feet: readonly [number, number, number]): void => {
     leavePortals();
-    // Over a boat's side the driver lands in the water, afloat.
+    // Over a boat's side the driver lands in the water: afloat, or standing in the shallows.
     const water = walker.sampleWaterHeight?.(feet[0], feet[2]);
     const afloat = water != null && feet[1] <= water + 0.05;
-    if (afloat) walker.float(feet[0], feet[2], water);
+    if (afloat) walker.float(feet[0], feet[2], water, walker.sampleWaterDepth?.(feet[0], feet[2]));
     else {
       walker.feet.fromArray(feet);
       walker.velocity.set(0, 0, 0);
@@ -3135,6 +3149,8 @@ async function main(): Promise<void> {
         walkCollision.invalidate();
         ride = undefined;
       }
+      // The water list changes as tiles stream: read the water afresh each frame.
+      walkerWater = { x: Number.NaN, z: Number.NaN, value: undefined };
       walker.update(
         dt,
         {
@@ -3215,8 +3231,8 @@ async function main(): Promise<void> {
             camera.pos,
             viewDirection,
             walkObstruction,
-            // Swimming, the eye is a little above the water: keep the camera above it too.
-            walker.swimming ? camera.pos[1] - 0.2 : undefined,
+            // In water, keep the camera above it too (nothing is drawn under the surface).
+            walker.waterSurface !== undefined ? walker.waterSurface + 0.3 : undefined,
           )
         : undefined;
     const viewPosition = watching?.position ?? behind?.position ?? camera.pos;
@@ -3232,6 +3248,16 @@ async function main(): Promise<void> {
               feet: [walker.feet.x, walker.feet.y, walker.feet.z] as const,
               velocity: [walker.velocity.x, walker.velocity.z] as const,
               heading: camera.yaw + Math.PI / 2,
+              // In water: a swimmer is drawn swimming at the surface, a wader by its feet.
+              ...(walker.waterSurface !== undefined
+                ? {
+                    water: {
+                      surface: walker.waterSurface,
+                      swimming: walker.swimming,
+                      depth: walker.immersion,
+                    },
+                  }
+                : {}),
             }
           : {}),
       },
@@ -3703,8 +3729,10 @@ async function main(): Promise<void> {
                             ? 'Waiting for terrain…'
                             : walker.swimming
                               ? 'Swimming · Return to shore to walk'
-                              : (liftStatus(walker.feet) ??
-                                `Walk mode · ${WALK_EYE_HEIGHT.toFixed(1)}m eye height · ${walker.grounded ? 'On ground' : 'In air'}${replacePrompt !== undefined ? ` · ${replacePrompt}` : ''}`)
+                              : walker.water === 'wading'
+                                ? `Wading · ${walker.immersion.toFixed(1)}m deep`
+                                : (liftStatus(walker.feet) ??
+                                  `Walk mode · ${WALK_EYE_HEIGHT.toFixed(1)}m eye height · ${walker.grounded ? 'On ground' : 'In air'}${replacePrompt !== undefined ? ` · ${replacePrompt}` : ''}`)
                         : 'Fly mode · Explore from above')));
       if (navigationStatus.textContent !== navigationText)
         navigationStatus.textContent = navigationText;
@@ -3715,6 +3743,10 @@ async function main(): Promise<void> {
       navigationStatus.dataset.transit = transit?.phase ?? '';
       navigationStatus.dataset.standingOn = portals.standingOn ?? '';
       navigationStatus.dataset.feetY = walker.ready ? walker.feet.y.toFixed(2) : '';
+      // On foot: dry, wading or swimming, and how deep the feet are under the water.
+      navigationStatus.dataset.water = navigation === 'walk' && walker.ready ? walker.water : '';
+      navigationStatus.dataset.immersion =
+        navigation === 'walk' && walker.ready ? walker.immersion.toFixed(2) : '';
       const waterHere = vehicles.boatEnvironment.waterAt(camera.pos[0], camera.pos[2]);
       navigationStatus.dataset.waterHeight = waterHere ? String(waterHere.height) : '';
       navigationStatus.dataset.boat = String(

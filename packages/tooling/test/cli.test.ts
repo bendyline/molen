@@ -216,9 +216,10 @@ describe('molen CLI surface', () => {
     expect((await cli('help', 'shto')).code).toBe(2);
   });
 
-  it('documents figure preview --mode jump|fall, which the code accepts', async () => {
+  it('documents figure preview --mode jump|fall|swim, which the code accepts', async () => {
     const figure = await cli('help', 'figure');
     expect(figure.out).toContain('jump');
     expect(figure.out).toContain('fall');
+    expect(figure.out).toContain('swim');
   });
 });

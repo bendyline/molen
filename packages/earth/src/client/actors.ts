@@ -18,6 +18,7 @@ import { AmbientFigures, type WalkerView } from '@bendyline/molen-ambient/client
 import type { AmbientHandle } from '@bendyline/molen-ambient/kernel';
 import {
   RUN_SPEED,
+  SWIM_DEPTH,
   WALK_PLACEMENT_RADIUS,
   WALK_SPEED,
   WalkCollision,
@@ -43,12 +44,16 @@ import type { EarthPlace } from './airfields';
 import {
   AvatarMotion,
   type EarthAvatarFrame,
+  figureSwimDepth,
   headingRotation,
   RIDE_SEATED,
+  SwimEase,
   seatedPose,
   turnToward,
 } from './avatar';
+import type { SwimEffectsSubject } from './swim-effects';
 import type { EarthVehicles } from './vehicles';
+import type { EarthWalkerWater } from './water';
 
 /** What an actor does. Set it with {@link EarthActors.setBehaviour}; distances are meters. */
 export type EarthActorBehaviour =
@@ -130,6 +135,8 @@ export interface EarthActorPose {
   ride?: string;
   /** Its entity exists in the current terrain frame (false until its ground has streamed). */
   placed: boolean;
+  /** On foot in water: standing in it, or swimming (absent on dry ground or seated). */
+  water?: 'wading' | 'swimming';
 }
 
 /** What an actor's head turns toward: a place, the viewer, another actor, or nothing. */
@@ -183,6 +190,12 @@ export interface EarthActorHost {
   toWorld(latitude: number, longitude: number): [number, number];
   toGeo(x: number, z: number): { latitude: number; longitude: number };
   groundHeight(x: number, z: number): number | undefined;
+  /**
+   * Water as someone on foot finds it (see `EarthWater.sampleWalker`): an actor that walks into
+   * it wades, and swims where it is deep, as the viewer does. `feet` is the height of the feet
+   * asking (water over a tunnel they walk through is not theirs). Without it, water is ground.
+   */
+  waterAt?(x: number, z: number, feet?: number): EarthWalkerWater | null | undefined;
   /** Share of walking pace left at a place (deep snow); see `WalkController.paceAt`. */
   paceAt?(x: number, y: number, z: number): number;
   types?: TypeLibrary;
@@ -350,6 +363,9 @@ interface Actor {
   face: number | undefined;
   walker: WalkController | undefined;
   collision: WalkCollision | undefined;
+  /** How deep it hangs afloat (by its stature), and its ease between standing and swimming. */
+  swimDepth: number;
+  water: SwimEase;
   /** Meters walked, for follow progress. */
   travelled: number;
   progress: { key: unknown; best: number; at: number } | undefined;
@@ -691,7 +707,34 @@ export class EarthActorDirector {
       ...(actor.seat !== undefined ? { mounted: { ...actor.seat } } : {}),
       ...(actor.ride !== undefined ? { ride: actor.ride } : {}),
       placed,
+      ...(placed &&
+      actor.seat === undefined &&
+      actor.ride === undefined &&
+      actor.water.water !== 'dry'
+        ? { water: actor.water.water }
+        : {}),
     };
+  }
+
+  /** Actors on foot, as the swim effects follow them in and out of water (see SwimEffects). */
+  swimmers(): SwimEffectsSubject[] {
+    const out: SwimEffectsSubject[] = [];
+    for (const actor of this.actors.values()) {
+      if (!actor.placed || actor.seat !== undefined || actor.ride !== undefined) continue;
+      const surface = actor.water.surfaceHeight;
+      out.push({
+        id: actor.id,
+        water: actor.water.water,
+        ...(surface !== undefined ? { surface } : {}),
+        x: actor.pos[0],
+        z: actor.pos[2],
+        speed: actor.speed,
+        heading: actor.heading,
+        // About a stroke every two meters (FIGURE_STROKE_LENGTH of an adult).
+        stroke: (actor.travelled / 2) % 1,
+      });
+    }
+    return out;
   }
 
   private setBehaviour(id: string, behaviour: EarthActorBehaviour): void {
@@ -780,6 +823,8 @@ export class EarthActorDirector {
       face: undefined,
       walker: undefined,
       collision: undefined,
+      swimDepth: figureSwimDepth(figure, SWIM_DEPTH),
+      water: new SwimEase(),
       travelled: 0,
       progress: undefined,
       raised: new Set(),
@@ -827,8 +872,7 @@ export class EarthActorDirector {
     // Resolve a supported, unoccupied spot before drawing the figure; gravity is not placement.
     const collision = new WalkCollision();
     collision.update(stack.root, x, z);
-    const walker = new WalkController();
-    if (this.host.paceAt) walker.paceAt = (px, py, pz) => this.host.paceAt?.(px, py, pz) ?? 1;
+    const walker = this.controller(actor);
     walker.reset(x, z);
     const groundCollision = new WalkCollision({ ignoreVehicles: true });
     groundCollision.update(stack.root, x, z);
@@ -887,14 +931,43 @@ export class EarthActorDirector {
 
   private activate(actor: Actor): void {
     if (actor.walker !== undefined) return;
-    const walker = new WalkController();
-    if (this.host.paceAt) walker.paceAt = (px, py, pz) => this.host.paceAt?.(px, py, pz) ?? 1;
+    const walker = this.controller(actor);
     walker.feet.set(actor.pos[0], actor.pos[1], actor.pos[2]);
     walker.ready = true;
     walker.grounded = true;
     walker.waitingForTerrain = false;
     actor.walker = walker;
     actor.collision = new WalkCollision({ radius: 12, rebuildDistance: 4, rescanIntervalMs: 250 });
+  }
+
+  /** A walk controller for an actor: the view's pace, and its water (wading, then swimming). */
+  private controller(actor: Actor): WalkController {
+    const walker = new WalkController();
+    if (this.host.paceAt) walker.paceAt = (px, py, pz) => this.host.paceAt?.(px, py, pz) ?? 1;
+    const waterAt = this.host.waterAt;
+    if (waterAt !== undefined) {
+      // Asked for the height and then the depth at one spot each step: read once a frame.
+      let x = Number.NaN;
+      let z = Number.NaN;
+      let at = Number.NaN;
+      let last: EarthWalkerWater | null | undefined;
+      const read = (px: number, pz: number): EarthWalkerWater | null | undefined => {
+        if (px !== x || pz !== z || at !== this.now) {
+          x = px;
+          z = pz;
+          at = this.now;
+          last = waterAt(px, pz, walker.feet.y);
+        }
+        return last;
+      };
+      walker.sampleWaterHeight = (px, pz) => {
+        const water = read(px, pz);
+        return water == null ? water : water.height;
+      };
+      walker.sampleWaterDepth = (px, pz) => read(px, pz)?.depth;
+    }
+    walker.swimDepth = actor.swimDepth;
+    return walker;
   }
 
   private deactivate(actor: Actor): void {
@@ -1344,6 +1417,13 @@ export class EarthActorDirector {
       actor.pos = [walker.feet.x, walker.feet.y, walker.feet.z];
       vx = walker.velocity.x;
       vz = walker.velocity.z;
+      const surface = walker.waterSurface;
+      actor.water.update(
+        surface !== undefined
+          ? { surface, swimming: walker.swimming, depth: walker.immersion }
+          : undefined,
+        dt,
+      );
     } else if (steer.goal !== undefined && steer.speed > 0 && dt > 0) {
       const dx = steer.goal[0] - actor.pos[0];
       const dz = steer.goal[1] - actor.pos[2];
@@ -1355,11 +1435,25 @@ export class EarthActorDirector {
       const ground = this.host.groundHeight(x, z);
       // Unstreamed ground is not walked onto, as the walker never steps off the loaded terrain.
       if (ground !== undefined && distance > 1e-6) {
-        actor.pos = [x, ground, z];
+        // Over water, on its bed where that is shallow, else afloat (no collision out here).
+        const water = this.host.waterAt?.(x, z, actor.pos[1]);
+        const depth = water == null ? 0 : Math.max(0, water.depth ?? water.height - ground);
+        const feet = water == null ? ground : water.height - Math.min(depth, actor.swimDepth);
+        actor.pos = [x, feet, z];
+        actor.water.update(
+          water == null
+            ? undefined
+            : {
+                surface: water.height,
+                swimming: depth >= actor.swimDepth,
+                depth: Math.min(depth, actor.swimDepth),
+              },
+          dt,
+        );
         vx = (dx / distance) * (step / dt);
         vz = (dz / distance) * (step / dt);
       }
-    }
+    } else actor.water.update(undefined, dt);
     actor.travelled += Math.hypot(actor.pos[0] - before[0], actor.pos[2] - before[2]);
     actor.speed = Math.hypot(vx, vz);
     const turn = Math.max(0, dt);
@@ -1383,8 +1477,9 @@ export class EarthActorDirector {
       actor,
       actor.speed > 0.15 ? (steer.run && actor.speed > 2.2 ? 'run' : 'walk') : 'idle',
     );
+    // A swimmer is drawn from the surface (its feet stay where they are for everything else).
     world.patch(actor.id, Transform, {
-      pos: [...actor.pos],
+      pos: [actor.pos[0], actor.water.drawnY(actor.pos[1]), actor.pos[2]],
       rot: headingRotation(actor.heading),
     });
   }
@@ -1481,6 +1576,8 @@ export class EarthActorDirector {
       }
       const actor = this.actors.get(id);
       const look = actor !== undefined ? this.lookPoint(actor) : undefined;
+      const water =
+        seated === undefined && actor?.ride === undefined ? actor?.water.view() : undefined;
       walkers.push({
         id,
         figure: figure as FigureData,
@@ -1495,6 +1592,7 @@ export class EarthActorDirector {
             : actor !== undefined
               ? { mode: actor.mode }
               : {})),
+        ...(water !== undefined ? { water } : {}),
         ...(look !== undefined ? { lookAt: look } : {}),
       });
     }

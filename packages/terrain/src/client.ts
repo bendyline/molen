@@ -451,3 +451,21 @@ export {
 } from './surface-lights';
 export type { SurfaceSign } from './surface-sign-mesh';
 export { taggedTerrainObjects, tagTerrainObject, terrainRootOffset } from './tagged-objects';
+export {
+  nearestTerrainWaterShore,
+  setTerrainWaterShores,
+  TERRAIN_WATER_BED,
+  TERRAIN_WATER_BED_LIP,
+  TERRAIN_WATER_BEDS,
+  TERRAIN_WATER_SHORE_BEACH,
+  TERRAIN_WATER_SHORE_REACH,
+  TERRAIN_WATER_SHORE_WET,
+  type TerrainWaterBed,
+  type TerrainWaterBodyInfo,
+  type TerrainWaterShoreHit,
+  type TerrainWaterShores,
+  terrainWaterBed,
+  terrainWaterDepth,
+  terrainWaterShoreDepth,
+  terrainWaterShores,
+} from './water-depth';

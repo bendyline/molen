@@ -31,6 +31,7 @@ import {
 import { bipedRunFor, figureStrideRate, froude, idleThresholds, quadrupedGaitFor } from './gait';
 import { figurePhase } from './pose';
 import type { FigureRuntime } from './runtime';
+import { figureStrokeRate } from './swim';
 
 const Velocity: ComponentType<JsonObject> = componentHandle('velocity');
 
@@ -202,7 +203,9 @@ export function installLocomotion(
         }
         if (mode !== 'walk' && mode !== 'run') gait = undefined;
 
-        const moving = mode === 'walk' || mode === 'run';
+        // A swimmer (only ever a forced mode) strokes at its speed through the water, or treads.
+        const swimming = mode === 'swim';
+        const moving = mode === 'walk' || mode === 'run' || swimming;
         const prevSpeed = state?.speed ?? 0;
         let speed = 0;
         if (moving) {
@@ -212,7 +215,11 @@ export function installLocomotion(
             dmath.abs(v - prevSpeed) <= SPEED_THRESHOLD;
           speed = keep ? prevSpeed : dmath.round(v / SPEED_QUANTUM) * SPEED_QUANTUM;
         }
-        const strideRate = moving ? figureStrideRate(rig, speed) : 0;
+        const strideRate = swimming
+          ? figureStrokeRate(rig, speed)
+          : moving
+            ? figureStrideRate(rig, speed)
+            : 0;
 
         const yaw = yawOf(t.rot);
         let travel: number | undefined;

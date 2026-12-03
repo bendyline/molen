@@ -90,7 +90,7 @@ import { Livery, markLivery, selectLivery, tintLivery } from './liveries';
 import { EarthMapScreen, type EarthMovingMap } from './moving-map';
 import { gradedSupport } from './pavement-edges';
 import { type SailState, SailTrimmer, type SailTrimTarget, sailTrimTarget } from './sail-trim';
-import { EARTH_WATER_CONDITIONS, EarthWater, shownUnder } from './water';
+import { EARTH_WATER_CONDITIONS, type EarthWalkerWater, EarthWater, shownUnder } from './water';
 
 const PLAYER = 'world-player';
 type ContactCar = Parameters<typeof vehicleObstacleContacts>[1]['cars'][number];
@@ -763,6 +763,14 @@ export class EarthVehicles {
     return this.world.get(id, VehicleState) ?? this.world.get(id, BoatState);
   }
   /** Whether `id` is a boat: an entity, or a moored boat {@link nearest} offered. */
+  /**
+   * Water as someone on foot finds it here: with the made-up bed of map water and the streams a
+   * boat never sails (see `EarthWater.sampleWalker`), from the same water list the boats keep.
+   */
+  walkerWaterAt(x: number, z: number): EarthWalkerWater | null | undefined {
+    return this.water.sampleWalker(x, z);
+  }
+
   isBoat(id: string): boolean {
     return this.world.has(id, Boat) || this.mooredParts(id) !== undefined;
   }
