@@ -295,12 +295,12 @@ export {
   type TerrainTileLoadState,
   type TerrainTileRetryOptions,
 } from './tile-retry';
-export type { TerrainTunnelPortal, TerrainTunnelPortalResolver } from './tunnel-portal';
 export {
   setTerrainTunnelNight,
   TERRAIN_TUNNEL_LINING,
   TERRAIN_TUNNEL_MESHES,
 } from './tunnel-fittings';
+export type { TerrainTunnelPortal, TerrainTunnelPortalResolver } from './tunnel-portal';
 export {
   createTerrainTunnelObject,
   isTerrainPlatform,

@@ -248,12 +248,19 @@ describe('geographic structure ground cutouts', () => {
         renderBuildings: false,
       }),
       water = native.getObjectByName('semantic:water') as THREE.Mesh;
+    // Ground deeper than a walker stands under the lake is left whole for the water to hide, so
+    // only the structure's opening cuts it; ground just under the surface is cut by the lake
+    // itself (terrain's UNDERWATER_GROUND_KEPT, 2 m), with or without the structure.
     const scene = new THREE.Group(),
       ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(100, 100).rotateX(-Math.PI / 2).translate(50, -3, 50),
+      ),
+      shallow = new THREE.Mesh(
         new THREE.PlaneGeometry(100, 100).rotateX(-Math.PI / 2).translate(50, 0, 50),
       );
     markTerrainGroundSurface(ground);
-    scene.add(ground, native);
+    markTerrainGroundSurface(shallow);
+    scene.add(ground, shallow, native);
     const originalWater = water.geometry,
       originalGround = ground.geometry,
       cuts = new TerrainGroundCutoutController();
@@ -266,6 +273,7 @@ describe('geographic structure ground cutouts', () => {
       cuts.update(scene);
       expect(area(water.geometry)).toBeCloseTo(mode === 'loaded' ? 6525 - 192 : 6525, 2);
       expect(area(ground.geometry)).toBeCloseTo(mode === 'loaded' ? 10000 - 192 : 10000, 2);
+      expect(area(shallow.geometry)).toBeCloseTo(10000 - 6525, 2);
       const remote = new THREE.Raycaster(
         new THREE.Vector3(87, 50, 87),
         new THREE.Vector3(0, -1, 0),
@@ -275,12 +283,14 @@ describe('geographic structure ground cutouts', () => {
       cuts.update(scene);
       expect(water.geometry).toBe(originalWater);
       expect(ground.geometry).toBe(originalGround);
+      expect(area(shallow.geometry)).toBeCloseTo(10000 - 6525, 2);
     } finally {
       cuts.dispose();
       renderers.dispose();
       models.dispose();
       water.geometry.dispose();
       ground.geometry.dispose();
+      shallow.geometry.dispose();
       warning.mockRestore();
     }
   });

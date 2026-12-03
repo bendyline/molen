@@ -4,13 +4,13 @@ Coverage runs from Mandalay Bay to the STRAT. It follows the [Las Vegas Conventi
 
 | Area | New models |
 | --- | --- |
-| South Strip | Mandalay Bay, W Las Vegas, Excalibur, New York-New York, MGM Grand, Signature at MGM Grand, Park MGM, T-Mobile Arena, Allegiant Stadium |
+| South Strip | W Las Vegas, Excalibur, New York-New York, Signature at MGM Grand, Park MGM, T-Mobile Arena, Allegiant Stadium |
 | CityCenter and Harmon | ARIA, Vdara, Veer Towers, Shops at Crystals, Waldorf Astoria, Cosmopolitan, Planet Hollywood and Miracle Mile, Elara, Polo Towers, Marriott's Grand Chateau |
 | Flamingo Road and LINQ | Paris Las Vegas, Horseshoe, The Vanderpump Hotel, Flamingo, The LINQ, High Roller, Harrah's |
-| Central and north resort venues | Sphere, The Venetian, The Palazzo, Wynn, Encore, Treasure Island, Caesars Palace, Hard Rock Guitar Hotel construction |
+| Central and north resort venues | Sphere, The Palazzo, Wynn, Encore, Treasure Island, Caesars Palace, Hard Rock Guitar Hotel construction |
 | North Strip and convention district | Trump International Hotel, Fashion Show, Resorts World, Circus Circus and Adventuredome, Fontainebleau, SAHARA, Westgate, Convention Center West Hall, Hilton Grand Vacations on the Boulevard, Sky Las Vegas |
 
-The [regional scene](las-vegas-strip.scene.json) also includes the existing Bellagio, Luxor and STRAT. Use the skyline tier for the whole-corridor view. It preserves the existing architecture without the lettering in two of the legacy close-detail models. The Hard Rock asset represents its visible November 2026 construction, including the retained Mirage tower. The remaining resorts use current exterior forms and approximate site layouts where reference measurements are unavailable.
+The [regional scene](las-vegas-strip.scene.json) also includes the existing Bellagio, Luxor and STRAT, and Mandalay Bay, MGM Grand and the Venetian Resort, which have their own place models ([Mandalay Bay](mandalay_bay/README.md), [MGM Grand](mgm_grand_las_vegas/README.md), [Venetian Resort](venetian_resort_las_vegas/README.md)); this generator no longer builds them. Use the skyline tier for the whole-corridor view. It preserves the existing architecture without the lettering in two of the legacy close-detail models. The Hard Rock asset represents its visible November 2026 construction, including the retained Mirage tower. The remaining resorts use current exterior forms and approximate site layouts where reference measurements are unavailable.
 
 ## Generate and review
 
@@ -39,7 +39,7 @@ Inspected the 47 structures in WebGL from the front and rear using the Molen lan
 
 ## Earth placement status
 
-The Strip scene contains all 47 structures at their reference coordinates. Bellagio, Luxor, the STRAT, the Cosmopolitan, W Las Vegas, Vdara, Veer Towers, T-Mobile Arena, Waldorf Astoria, Park MGM, The Shops at Crystals, Allegiant Stadium, ARIA, Elara, Mandalay Bay, Sky Las Vegas, Excalibur, the High Roller, Trump International Hotel, Westgate, the Convention Center West Hall, the Signature at MGM Grand, Polo Towers, Marriott’s Grand Chateau, the Sphere, Encore, the Vanderpump Hotel, the Palazzo, Wynn, the LINQ, Harrah’s Carnaval Tower, SAHARA’s Alexandria Tower, Horseshoe’s Resort Tower, Resorts World, the MGM Grand hotel core, the Paris Las Vegas Eiffel Tower replica, Flamingo’s L-shaped guestroom wing, New York–New York’s Empire Tower, Circus Circus’s Adventuredome, Fashion Show Las Vegas, Planet Hollywood, Treasure Island, the Venetian, Hilton Grand Vacations on the Boulevard, Fontainebleau and the Hard Rock Guitar Hotel construction study have active World Explorer preview placements. The other 1 geographic records remain drafts.
+The Strip scene contains all 47 structures at their reference coordinates. Bellagio, Luxor, the STRAT, the Cosmopolitan, W Las Vegas, Vdara, Veer Towers, T-Mobile Arena, Waldorf Astoria, Park MGM, The Shops at Crystals, Allegiant Stadium, ARIA, Elara, Sky Las Vegas, Excalibur, the High Roller, Trump International Hotel, Westgate, the Convention Center West Hall, the Signature at MGM Grand, Polo Towers, Marriott’s Grand Chateau, the Sphere, Encore, the Vanderpump Hotel, the Palazzo, Wynn, the LINQ, Harrah’s Carnaval Tower, SAHARA’s Alexandria Tower, Horseshoe’s Resort Tower, Resorts World, the Paris Las Vegas Eiffel Tower replica, Flamingo’s L-shaped guestroom wing, New York–New York’s Empire Tower, Circus Circus’s Adventuredome, Fashion Show Las Vegas, Planet Hollywood, Treasure Island, Hilton Grand Vacations on the Boulevard, Fontainebleau and the Hard Rock Guitar Hotel construction study have active World Explorer preview placements. The other 1 geographic records remain drafts.
 
 The retained standard map extracts cover the authored footprints of Vdara and the Cosmopolitan. Three settled World Explorer views confirm the Cosmopolitan foundation, street glazing and bounded replacement of the mapped podium and tower shapes. Vdara’s revised podium keeps the mapped pedestrian connector clear. The north connector and south canopy passed native placement review. [Cosmopolitan placement review](cosmopolitan_of_las_vegas/native-placement-review.json) · [Vdara placement review](vdara_hotel_spa/native-placement-review.json)
 
@@ -60,8 +60,6 @@ Allegiant Stadium’s fitted bowl follows the mapped stadium and clears the surr
 ARIA’s fitted podium and hotel wings follow the retained site and clear the tram and delivery corridors. [ARIA placement review](aria_resort_casino/native-placement-review.json)
 
 Elara’s tower follows the mapped hotel outline. Its base clears Miracle Mile Shops, and the upper tower spans the mapped shared corner at the proper level. [Elara placement review](elara_las_vegas/native-placement-review.json)
-
-Mandalay Bay’s fitted tower and podium preserve the tram, tunnels and surrounding service routes. [Mandalay Bay placement review](mandalay_bay/native-placement-review.json)
 
 Sky Las Vegas follows the mapped tower and podium and clears the named private drive, sidewalks and stairs. Its updated heading also appears in the dedicated scene. [Sky Las Vegas placement review](sky_las_vegas/native-placement-review.json)
 
@@ -101,8 +99,6 @@ Horseshoe’s original Resort Tower keeps the neighboring Versailles Tower and F
 
 Resorts World’s connected hotel towers fit their own mapped envelope and retain the casino, theatre and District corridor. [Resorts World placement review](resorts_world_las_vegas/native-placement-review.json)
 
-The four-wing MGM Grand hotel core follows its independent mapped envelope and preserves the casino, arena, monorail and separately mapped adjoining hotel parts. [MGM Grand placement review](mgm_grand_las_vegas/native-placement-review.json)
-
 The Paris Las Vegas Eiffel Tower replica follows its independent plan and keeps the casino, hotel blocks, Arc de Triomphe and sidewalk approaches. [Paris Las Vegas placement review](paris_las_vegas/native-placement-review.json)
 
 Flamingo’s main guestroom wing follows its independent mapped envelope. The other hotel wings, casino, habitat ponds and surrounding paths retain their mapped geometry. [Flamingo placement review](flamingo_las_vegas/native-placement-review.json)
@@ -116,8 +112,6 @@ Fashion Show replaces the retained mall, attached retail gallery and independent
 Planet Hollywood and the Miracle Mile Shops follow the retained podium, three hotel wings and open rear court. Four mapped service routes pass through openings below the podium, and the revised court footings reach the lower ground. The nearby Elara remains independent. [Planet Hollywood placement review](planet_hollywood_las_vegas/native-placement-review.json)
 
 Treasure Island follows the mapped casino, three-wing hotel, and Sirens’ Cove. The Song Ship sits within the retained shoreline and clears the independently mapped footbridge. The covered south arrival remains open for its mapped road, sidewalk and crossings. [Treasure Island placement review](treasure_island_las_vegas/native-placement-review.json)
-
-The Venetian and Venezia towers and casino fit their retained envelopes. The Campanile and Rialto frontage align with the outdoor canal and public routes. The separate Palazzo and Expo remain in place, and the mapped south service approaches remain open. [Venetian placement review](the_venetian_las_vegas/native-placement-review.json)
 
 Hilton Grand Vacations on the Boulevard uses its two separately located towers and the connecting lobby. The eastern approach and neighboring buildings remain independent. [Hilton placement review](hilton_grand_vacations_las_vegas_strip/native-placement-review.json)
 

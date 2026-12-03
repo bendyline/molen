@@ -389,14 +389,20 @@ if (process.argv.includes('--placement-drafts')) {
 if (process.argv.includes('--region-scene')) {
   assert(!selection && !district, 'The region scene requires all five districts');
   const previous = await Promise.all(
-    ['bellagio.hotel.casino', 'luxor.resort.casino', 'the.strat.hotel.casino.skypod'].map(
-      async (placement) => {
-        const { asset, anchor, heading } = JSON.parse(
-          await readFile(resolve(root, `content/earth/source/placements/9q/9qq/${placement}.json`)),
-        );
-        return { id: asset.split('.').at(-1), assetId: asset, anchor, heading };
-      },
-    ),
+    // Landmarks with place models of their own, at their placements.
+    [
+      'bellagio.hotel.casino',
+      'luxor.resort.casino',
+      'the.strat.hotel.casino.skypod',
+      'mandalay-bay',
+      'mgm-grand-las-vegas',
+      'venetian-resort-las-vegas',
+    ].map(async (placement) => {
+      const { asset, anchor, heading } = JSON.parse(
+        await readFile(resolve(root, `content/earth/source/placements/9q/9qq/${placement}.json`)),
+      );
+      return { id: asset.split('.').at(-1), assetId: asset, anchor, heading };
+    }),
   );
   const origin = [-115.17271, 36.11772];
   const metersPerDegreeLongitude = 111319.491 * Math.cos((origin[1] * Math.PI) / 180);
