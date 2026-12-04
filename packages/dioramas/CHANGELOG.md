@@ -1,3 +1,20 @@
+## @bendyline/molen-dioramas [0.0.14](https://github.com/bendyline/molen/compare/@bendyline/molen-dioramas@0.0.13...@bendyline/molen-dioramas@0.0.14) (2026-12-04)
+
+### Bug Fixes
+
+* Attractions ([aa8490d](https://github.com/bendyline/molen/commit/aa8490dc3e148304c1294e32565e5c862281ee80))
+* Data updates, perf fixes, diorama work ([e99c62b](https://github.com/bendyline/molen/commit/e99c62b3fa842d9cf241e8e2f208e4f37bf96894))
+* Diorama work ([01d0fa4](https://github.com/bendyline/molen/commit/01d0fa4e5a82de7da6abf9c9bd6a4112fa48279a))
+* Refresh worldgen assets and formatting policy ([14c6d2f](https://github.com/bendyline/molen/commit/14c6d2fa254defb797f4b177a6f674a78d6feae7))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.21
+* **@bendyline/molen-kernel:** upgraded to 0.0.15
+* **@bendyline/molen-schema:** upgraded to 0.0.14
+* **@bendyline/molen-client:** upgraded to 0.0.21
+
 ## @bendyline/molen-dioramas [0.0.13](https://github.com/bendyline/molen/compare/@bendyline/molen-dioramas@0.0.12...@bendyline/molen-dioramas@0.0.13) (2026-11-25)
 
 

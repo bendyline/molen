@@ -1,3 +1,21 @@
+## @bendyline/molen-ambient [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.22...@bendyline/molen-ambient@0.0.23) (2026-12-04)
+
+### Bug Fixes
+
+* Add wading and swimming across Earth view ([a69162b](https://github.com/bendyline/molen/commit/a69162bc2a1da1ccf6ae5fe26952a260ed79529d))
+* Airport and data updates ([e9cac84](https://github.com/bendyline/molen/commit/e9cac8428e0460a3b210433394416224283c9ff6))
+* Data updates, perf fixes, diorama work ([e99c62b](https://github.com/bendyline/molen/commit/e99c62b3fa842d9cf241e8e2f208e4f37bf96894))
+* Tunnel updates ([5b88767](https://github.com/bendyline/molen/commit/5b88767f4f1ba58a2040c8db55792633cff77d36))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.21
+* **@bendyline/molen-kernel:** upgraded to 0.0.15
+* **@bendyline/molen-schema:** upgraded to 0.0.14
+* **@bendyline/molen-terrain:** upgraded to 0.0.22
+* **@bendyline/molen-client:** upgraded to 0.0.21
+
 ## @bendyline/molen-ambient [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.21...@bendyline/molen-ambient@0.0.22) (2026-11-25)
 
 

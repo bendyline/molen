@@ -1,3 +1,26 @@
+## @bendyline/molen-kernel [0.0.15](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.14...@bendyline/molen-kernel@0.0.15) (2026-12-04)
+
+### Bug Fixes
+
+* Add stage authoring and data-only play layer ([24293a4](https://github.com/bendyline/molen/commit/24293a4d6a5bb527abf2b002f42e01195b68950d))
+* Add turf pipeline and remap navigation keys ([75eec53](https://github.com/bendyline/molen/commit/75eec53925de0ae7314a3ddc712cbff550b42dde))
+* Airport and data updates ([e9cac84](https://github.com/bendyline/molen/commit/e9cac8428e0460a3b210433394416224283c9ff6))
+* Asset and graphics updates ([9b77223](https://github.com/bendyline/molen/commit/9b77223534a6f190cf428731c4bacfb8aedc97ca))
+* Attractions ([aa8490d](https://github.com/bendyline/molen/commit/aa8490dc3e148304c1294e32565e5c862281ee80))
+* Data updates, perf fixes, diorama work ([e99c62b](https://github.com/bendyline/molen/commit/e99c62b3fa842d9cf241e8e2f208e4f37bf96894))
+* Diorama work ([01d0fa4](https://github.com/bendyline/molen/commit/01d0fa4e5a82de7da6abf9c9bd6a4112fa48279a))
+* Enable moored boat boarding in Earth ([f494eea](https://github.com/bendyline/molen/commit/f494eeae366aa54f643f8b2a7ab64a73fb4043a6))
+* File updates, make landings easier ([18b2efa](https://github.com/bendyline/molen/commit/18b2efa4c0ce9847723216a2abcbe74298984203))
+* Improve Earth surfaces, liveries, and signage ([b6e309d](https://github.com/bendyline/molen/commit/b6e309dfc2b5ee54a211d39ec95a761d2321de51))
+* Refresh worldgen assets and formatting policy ([14c6d2f](https://github.com/bendyline/molen/commit/14c6d2fa254defb797f4b177a6f674a78d6feae7))
+* Rendering and sound improvements ([2f87d89](https://github.com/bendyline/molen/commit/2f87d89db6e342c63251ade3dad693c19bf893b0))
+* Tunnel updates ([5b88767](https://github.com/bendyline/molen/commit/5b88767f4f1ba58a2040c8db55792633cff77d36))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.14
+
 ## @bendyline/molen-kernel [0.0.14](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.13...@bendyline/molen-kernel@0.0.14) (2026-11-25)
 
 ### Bug Fixes

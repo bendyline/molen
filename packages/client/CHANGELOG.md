@@ -1,3 +1,26 @@
+## @bendyline/molen-client [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.20...@bendyline/molen-client@0.0.21) (2026-12-04)
+
+### Bug Fixes
+
+* Add stage authoring and data-only play layer ([24293a4](https://github.com/bendyline/molen/commit/24293a4d6a5bb527abf2b002f42e01195b68950d))
+* Add turf pipeline and remap navigation keys ([75eec53](https://github.com/bendyline/molen/commit/75eec53925de0ae7314a3ddc712cbff550b42dde))
+* Add wading and swimming across Earth view ([a69162b](https://github.com/bendyline/molen/commit/a69162bc2a1da1ccf6ae5fe26952a260ed79529d))
+* Airport and data updates ([e9cac84](https://github.com/bendyline/molen/commit/e9cac8428e0460a3b210433394416224283c9ff6))
+* Asset and graphics updates ([9b77223](https://github.com/bendyline/molen/commit/9b77223534a6f190cf428731c4bacfb8aedc97ca))
+* Content updates ([2d839c2](https://github.com/bendyline/molen/commit/2d839c2f61852ded06234d4c50624cf1920f1c66))
+* Diorama work ([01d0fa4](https://github.com/bendyline/molen/commit/01d0fa4e5a82de7da6abf9c9bd6a4112fa48279a))
+* Enable moored boat boarding in Earth ([f494eea](https://github.com/bendyline/molen/commit/f494eeae366aa54f643f8b2a7ab64a73fb4043a6))
+* Improve Earth surfaces, liveries, and signage ([b6e309d](https://github.com/bendyline/molen/commit/b6e309dfc2b5ee54a211d39ec95a761d2321de51))
+* More GFX improvements ([88d926a](https://github.com/bendyline/molen/commit/88d926aa3c9fce65282c54b4778587c84b7a076b))
+* Rendering and sound improvements ([2f87d89](https://github.com/bendyline/molen/commit/2f87d89db6e342c63251ade3dad693c19bf893b0))
+* Tunnel updates ([5b88767](https://github.com/bendyline/molen/commit/5b88767f4f1ba58a2040c8db55792633cff77d36))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.15
+* **@bendyline/molen-schema:** upgraded to 0.0.14
+
 ## @bendyline/molen-client [0.0.20](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.19...@bendyline/molen-client@0.0.20) (2026-11-25)
 
 ### Bug Fixes

@@ -1,3 +1,30 @@
+## @bendyline/molen-tooling [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.21...@bendyline/molen-tooling@0.0.22) (2026-12-04)
+
+### Bug Fixes
+
+* Add stage authoring and data-only play layer ([24293a4](https://github.com/bendyline/molen/commit/24293a4d6a5bb527abf2b002f42e01195b68950d))
+* Add turf support to worldgen batches ([7089737](https://github.com/bendyline/molen/commit/7089737b2b5cc46b0d74f0cedbf6058d9505355c))
+* Add wading and swimming across Earth view ([a69162b](https://github.com/bendyline/molen/commit/a69162bc2a1da1ccf6ae5fe26952a260ed79529d))
+* Asset and graphics updates ([9b77223](https://github.com/bendyline/molen/commit/9b77223534a6f190cf428731c4bacfb8aedc97ca))
+* Content updates ([7e5c9f9](https://github.com/bendyline/molen/commit/7e5c9f94e5471de050f4e288b59d149436fb46bf))
+* Harden workspace runs and cleanup ([d9b1c3c](https://github.com/bendyline/molen/commit/d9b1c3ce4b28cb3e72d7530901c59362c0eb1623))
+* Update tests and regional catalog ([5456fb8](https://github.com/bendyline/molen/commit/5456fb8ec1fafdcb60f55a356702095a48bcfbff))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.23
+* **@bendyline/molen-client:** upgraded to 0.0.21
+* **@bendyline/molen-figures:** upgraded to 0.0.21
+* **@bendyline/molen-kernel:** upgraded to 0.0.15
+* **@bendyline/molen-materials:** upgraded to 0.0.15
+* **@bendyline/molen-pack:** upgraded to 0.0.15
+* **@bendyline/molen-physics-rapier:** upgraded to 0.0.15
+* **@bendyline/molen-schema:** upgraded to 0.0.14
+* **@bendyline/molen-terrain:** upgraded to 0.0.22
+* **@bendyline/molen-worldgen:** upgraded to 0.0.21
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.22
+
 ## @bendyline/molen-tooling [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.20...@bendyline/molen-tooling@0.0.21) (2026-11-25)
 
 ### Bug Fixes

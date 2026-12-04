@@ -1,3 +1,15 @@
+## @bendyline/molen-materials [0.0.15](https://github.com/bendyline/molen/compare/@bendyline/molen-materials@0.0.14...@bendyline/molen-materials@0.0.15) (2026-12-04)
+
+### Bug Fixes
+
+* Airport and data updates ([e9cac84](https://github.com/bendyline/molen/commit/e9cac8428e0460a3b210433394416224283c9ff6))
+* Diorama work ([01d0fa4](https://github.com/bendyline/molen/commit/01d0fa4e5a82de7da6abf9c9bd6a4112fa48279a))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.14
+
 ## @bendyline/molen-materials [0.0.14](https://github.com/bendyline/molen/compare/@bendyline/molen-materials@0.0.13...@bendyline/molen-materials@0.0.14) (2026-11-25)
 
 

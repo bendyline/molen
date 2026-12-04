@@ -1,3 +1,30 @@
+## @bendyline/molen-terrain [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.21...@bendyline/molen-terrain@0.0.22) (2026-12-04)
+
+### Bug Fixes
+
+* Add turf pipeline and remap navigation keys ([75eec53](https://github.com/bendyline/molen/commit/75eec53925de0ae7314a3ddc712cbff550b42dde))
+* Add wading and swimming across Earth view ([a69162b](https://github.com/bendyline/molen/commit/a69162bc2a1da1ccf6ae5fe26952a260ed79529d))
+* Airport and data updates ([e9cac84](https://github.com/bendyline/molen/commit/e9cac8428e0460a3b210433394416224283c9ff6))
+* Asset and graphics updates ([9b77223](https://github.com/bendyline/molen/commit/9b77223534a6f190cf428731c4bacfb8aedc97ca))
+* Content updates ([78c6c70](https://github.com/bendyline/molen/commit/78c6c70416726f1ce884234fe5f9f3acede1ddbc))
+* Data updates, perf fixes, diorama work ([e99c62b](https://github.com/bendyline/molen/commit/e99c62b3fa842d9cf241e8e2f208e4f37bf96894))
+* Enable moored boat boarding in Earth ([f494eea](https://github.com/bendyline/molen/commit/f494eeae366aa54f643f8b2a7ab64a73fb4043a6))
+* Handle tunnel rail bores, forks, and platforms ([d3ea648](https://github.com/bendyline/molen/commit/d3ea648468c2c5c09318ea3e77aad96b672a8ef3))
+* Improve Earth surfaces, liveries, and signage ([b6e309d](https://github.com/bendyline/molen/commit/b6e309dfc2b5ee54a211d39ec95a761d2321de51))
+* More GFX improvements ([88d926a](https://github.com/bendyline/molen/commit/88d926aa3c9fce65282c54b4778587c84b7a076b))
+* Rendering and sound improvements ([2f87d89](https://github.com/bendyline/molen/commit/2f87d89db6e342c63251ade3dad693c19bf893b0))
+* Tunnel updates ([5b88767](https://github.com/bendyline/molen/commit/5b88767f4f1ba58a2040c8db55792633cff77d36))
+* Updates from merge ([0ea3812](https://github.com/bendyline/molen/commit/0ea381207709ff8362384be16ba5059da5c1010f))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.15
+* **@bendyline/molen-pack:** upgraded to 0.0.15
+* **@bendyline/molen-schema:** upgraded to 0.0.14
+* **@bendyline/molen-client:** upgraded to 0.0.21
+* **@bendyline/molen-kernel:** upgraded to 0.0.15
+
 ## @bendyline/molen-terrain [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.20...@bendyline/molen-terrain@0.0.21) (2026-11-25)
 
 ### Bug Fixes

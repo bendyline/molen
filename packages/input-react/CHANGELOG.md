@@ -1,3 +1,18 @@
+## @bendyline/molen-input-react [0.0.20](https://github.com/bendyline/molen/compare/@bendyline/molen-input-react@0.0.19...@bendyline/molen-input-react@0.0.20) (2026-12-04)
+
+### Bug Fixes
+
+* Asset and graphics updates ([9b77223](https://github.com/bendyline/molen/commit/9b77223534a6f190cf428731c4bacfb8aedc97ca))
+* Enable moored boat boarding in Earth ([f494eea](https://github.com/bendyline/molen/commit/f494eeae366aa54f643f8b2a7ab64a73fb4043a6))
+* Ignore swim foam for walking and picking ([8d8db0b](https://github.com/bendyline/molen/commit/8d8db0b2833666ae32c6b384bf5887147f62ef1d))
+* Rendering and sound improvements ([2f87d89](https://github.com/bendyline/molen/commit/2f87d89db6e342c63251ade3dad693c19bf893b0))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.14
+* **@bendyline/molen-client:** upgraded to 0.0.21
+
 ## @bendyline/molen-input-react [0.0.19](https://github.com/bendyline/molen/compare/@bendyline/molen-input-react@0.0.18...@bendyline/molen-input-react@0.0.19) (2026-11-25)
 
 

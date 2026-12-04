@@ -1,3 +1,21 @@
+## @bendyline/molen-figures [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.20...@bendyline/molen-figures@0.0.21) (2026-12-04)
+
+### Bug Fixes
+
+* Add stage authoring and data-only play layer ([24293a4](https://github.com/bendyline/molen/commit/24293a4d6a5bb527abf2b002f42e01195b68950d))
+* Add wading and swimming across Earth view ([a69162b](https://github.com/bendyline/molen/commit/a69162bc2a1da1ccf6ae5fe26952a260ed79529d))
+* Data updates, perf fixes, diorama work ([e99c62b](https://github.com/bendyline/molen/commit/e99c62b3fa842d9cf241e8e2f208e4f37bf96894))
+* More molen work for AI usage ([94bf6a1](https://github.com/bendyline/molen/commit/94bf6a1aeaf67cb78e5c946aa7b7cbe4de99c3e0))
+* Rendering and sound improvements ([2f87d89](https://github.com/bendyline/molen/commit/2f87d89db6e342c63251ade3dad693c19bf893b0))
+* Tunnel updates ([5b88767](https://github.com/bendyline/molen/commit/5b88767f4f1ba58a2040c8db55792633cff77d36))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.15
+* **@bendyline/molen-schema:** upgraded to 0.0.14
+* **@bendyline/molen-client:** upgraded to 0.0.21
+
 ## @bendyline/molen-figures [0.0.20](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.19...@bendyline/molen-figures@0.0.20) (2026-11-25)
 
 

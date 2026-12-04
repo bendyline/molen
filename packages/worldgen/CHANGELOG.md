@@ -1,3 +1,37 @@
+## @bendyline/molen-worldgen [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.20...@bendyline/molen-worldgen@0.0.21) (2026-12-04)
+
+### Bug Fixes
+
+* Add turf pipeline and remap navigation keys ([75eec53](https://github.com/bendyline/molen/commit/75eec53925de0ae7314a3ddc712cbff550b42dde))
+* Add turf support to worldgen batches ([7089737](https://github.com/bendyline/molen/commit/7089737b2b5cc46b0d74f0cedbf6058d9505355c))
+* Airport and data updates ([e9cac84](https://github.com/bendyline/molen/commit/e9cac8428e0460a3b210433394416224283c9ff6))
+* Asset and graphics updates ([9b77223](https://github.com/bendyline/molen/commit/9b77223534a6f190cf428731c4bacfb8aedc97ca))
+* Attractions ([aa8490d](https://github.com/bendyline/molen/commit/aa8490dc3e148304c1294e32565e5c862281ee80))
+* Content updates ([99eb218](https://github.com/bendyline/molen/commit/99eb218e0643c99aa1bf2cd6c693aa66d778e170))
+* Content updates ([78c6c70](https://github.com/bendyline/molen/commit/78c6c70416726f1ce884234fe5f9f3acede1ddbc))
+* Data updates, perf fixes, diorama work ([e99c62b](https://github.com/bendyline/molen/commit/e99c62b3fa842d9cf241e8e2f208e4f37bf96894))
+* Diorama work ([01d0fa4](https://github.com/bendyline/molen/commit/01d0fa4e5a82de7da6abf9c9bd6a4112fa48279a))
+* Ignore swim foam for walking and picking ([8d8db0b](https://github.com/bendyline/molen/commit/8d8db0b2833666ae32c6b384bf5887147f62ef1d))
+* Improve Earth surfaces, liveries, and signage ([b6e309d](https://github.com/bendyline/molen/commit/b6e309dfc2b5ee54a211d39ec95a761d2321de51))
+* Model adds ([49f34da](https://github.com/bendyline/molen/commit/49f34da656b85d2a4985c8a226cc23ad59fe865c))
+* Model updates ([8b7b429](https://github.com/bendyline/molen/commit/8b7b429ad7678cd83efee3b9495e0e15090afb40))
+* More buildings and updates ([796714a](https://github.com/bendyline/molen/commit/796714abb61e3f32e3e030f44aa85d6726378b65))
+* More UNESCO sites ([b9e24eb](https://github.com/bendyline/molen/commit/b9e24ebcbde006638a9313e6822a83eb34dbcddd))
+* Refresh worldgen assets and formatting policy ([14c6d2f](https://github.com/bendyline/molen/commit/14c6d2fa254defb797f4b177a6f674a78d6feae7))
+* Rendering and sound improvements ([2f87d89](https://github.com/bendyline/molen/commit/2f87d89db6e342c63251ade3dad693c19bf893b0))
+* Stabilize entity asset checks ([cfdca87](https://github.com/bendyline/molen/commit/cfdca872776b0e6a4780897c32abaa25ef41a764))
+* Stale asset bundle seeding ([ea52106](https://github.com/bendyline/molen/commit/ea52106f95f70d7c05df1db5a4425924773dc4f3))
+* Update tests and regional catalog ([5456fb8](https://github.com/bendyline/molen/commit/5456fb8ec1fafdcb60f55a356702095a48bcfbff))
+* Updates from merge ([0ea3812](https://github.com/bendyline/molen/commit/0ea381207709ff8362384be16ba5059da5c1010f))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.15
+* **@bendyline/molen-materials:** upgraded to 0.0.15
+* **@bendyline/molen-schema:** upgraded to 0.0.14
+* **@bendyline/molen-client:** upgraded to 0.0.21
+
 ## @bendyline/molen-worldgen [0.0.20](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.19...@bendyline/molen-worldgen@0.0.20) (2026-11-25)
 
 ### Bug Fixes

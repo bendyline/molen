@@ -1,3 +1,18 @@
+## @bendyline/molen-schema [0.0.14](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.13...@bendyline/molen-schema@0.0.14) (2026-12-04)
+
+### Bug Fixes
+
+* Add stage authoring and data-only play layer ([24293a4](https://github.com/bendyline/molen/commit/24293a4d6a5bb527abf2b002f42e01195b68950d))
+* Add turf pipeline and remap navigation keys ([75eec53](https://github.com/bendyline/molen/commit/75eec53925de0ae7314a3ddc712cbff550b42dde))
+* Add wading and swimming across Earth view ([a69162b](https://github.com/bendyline/molen/commit/a69162bc2a1da1ccf6ae5fe26952a260ed79529d))
+* Airport and data updates ([e9cac84](https://github.com/bendyline/molen/commit/e9cac8428e0460a3b210433394416224283c9ff6))
+* Asset and graphics updates ([9b77223](https://github.com/bendyline/molen/commit/9b77223534a6f190cf428731c4bacfb8aedc97ca))
+* Attractions ([aa8490d](https://github.com/bendyline/molen/commit/aa8490dc3e148304c1294e32565e5c862281ee80))
+* Data updates, perf fixes, diorama work ([e99c62b](https://github.com/bendyline/molen/commit/e99c62b3fa842d9cf241e8e2f208e4f37bf96894))
+* Diorama work ([01d0fa4](https://github.com/bendyline/molen/commit/01d0fa4e5a82de7da6abf9c9bd6a4112fa48279a))
+* File updates, make landings easier ([18b2efa](https://github.com/bendyline/molen/commit/18b2efa4c0ce9847723216a2abcbe74298984203))
+* Rendering and sound improvements ([2f87d89](https://github.com/bendyline/molen/commit/2f87d89db6e342c63251ade3dad693c19bf893b0))
+
 ## @bendyline/molen-schema [0.0.13](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.12...@bendyline/molen-schema@0.0.13) (2026-11-25)
 
 ### Bug Fixes
