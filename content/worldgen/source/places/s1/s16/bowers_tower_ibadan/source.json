@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bowers_tower_ibadan",
+  "kind": "static-structure",
+  "title": "Bower's Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bowers_tower_ibadan",
+        "output": "assets/places/s1/s16/bowers_tower_ibadan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5cce2a7444ccb8183515e7d1d2295e53b934eb29644b57b06d9b0f45355ca384"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

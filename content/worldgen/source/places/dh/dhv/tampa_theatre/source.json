@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tampa_theatre",
+  "kind": "static-structure",
+  "title": "Tampa Theatre and Office Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tampa_theatre",
+        "output": "assets/places/dh/dhv/tampa_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:393c438f2e275afae3eca20e7ae68257bf17fb856e8a53f5e4856aeacd371ea4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

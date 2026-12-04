@@ -140,12 +140,17 @@ describe('independent landmark collections', () => {
     expect(structureImportArgs(['--ids=bank_of_america_plaza'])).toEqual([
       '--ids=bank_of_america_plaza',
     ]);
+    // --import-only is the wrapper's own flag: the import script never sees it.
+    expect(structureImportArgs(['--import-only', '--ids=bank_of_america_plaza'])).toEqual([
+      '--ids=bank_of_america_plaza',
+    ]);
     for (const args of [
       [],
       ['--ids=../bank_of_america_plaza'],
       ['--ids=bank_of_america_plaza', '--force'],
       ['--ids=bank_of_america_plaza', '--ids=seven_sisters'],
       ['--ids=bank_of_america_plaza', '--check', '--check'],
+      ['--ids=bank_of_america_plaza', '--import-only', '--import-only'],
     ])
       expect(() => structureImportArgs(args)).toThrow('Usage');
   });

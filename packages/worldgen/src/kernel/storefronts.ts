@@ -5,12 +5,38 @@ import type { MeshBufferBuilder } from './mesh-buffers';
 import { modelBox } from './model-primitives';
 import type { PropPlacement } from './props';
 import type { SignPlacement } from './sign-mesh';
-import type { StorefrontRequest, Vec2, Vec3 } from './types';
+import type { BuildingSignage, StorefrontRequest, Vec2, Vec3 } from './types';
+
+/** Frontages this wide and wider are not street shopfronts: no projecting sign, meters. */
+const BLADE_FRONTAGE = 14;
+/** A stacked tenants' column: how far along the edge from its start, and each board's width. */
+const STACK_INSET = 0.55;
+const STACK_WIDTH = 0.72;
+/** The narrowest bay worth a sign of its own where an edge is crowded, meters. */
+const BAY_MIN = 3.6;
+/** A tall board needs this much wall above the fascia, meters, and keeps this far below the top. */
+const TALL_WALL = 2.2;
+const TALL_HEADROOM = 0.4;
+
+/** What a building tells its storefronts beyond their bays: how they sign, and its floors. */
+export interface StorefrontLayout {
+  signage?: BuildingSignage;
+  /** The ground floor's height, the height of each floor above it, and how many floors. */
+  groundFloorHeight: number;
+  floorHeight: number;
+  floors: number;
+}
+
+const byIdentity = (a: StorefrontRequest, b: StorefrontRequest): number =>
+  a.identity < b.identity ? -1 : a.identity > b.identity ? 1 : 0;
+const byRank = (a: StorefrontRequest, b: StorefrontRequest): number =>
+  (a.rank ?? 0) - (b.rank ?? 0) || byIdentity(a, b);
 
 /**
  * Fascia, canopy, door and pilasters into `out`, and each storefront's sign: a model placement
  * (returned), or, for a storefront with a `sign` name when `named` collects them, a
- * {@link SignPlacement} for the batch's sign mesh.
+ * {@link SignPlacement} for the batch's sign mesh. With a `layout` whose signage caps the bays,
+ * the best-ranked storefronts of an edge take its bays and the rest may stack up its wall.
  */
 export function buildStorefronts(
   requests: readonly StorefrontRequest[],
@@ -22,12 +48,12 @@ export function buildStorefronts(
   out: MeshBufferBuilder,
   openEntrance = false,
   named?: SignPlacement[],
+  layout?: StorefrontLayout,
 ): PropPlacement[] {
+  const bays = layout?.signage?.baysPerEdge;
   const groups = new Map<number, Array<{ request: StorefrontRequest; t: number }>>();
   // A bounded number of identity markers per building, sorted independently of source order.
-  for (const request of [...requests]
-    .sort((a, b) => (a.identity < b.identity ? -1 : a.identity > b.identity ? 1 : 0))
-    .slice(0, 12)) {
+  for (const request of [...requests].sort(bays !== undefined ? byRank : byIdentity).slice(0, 12)) {
     let best: { edge: number; t: number; distance: number } | undefined;
     for (let edge = 0; edge < outline.length; edge++) {
       if (seams?.has(edge)) continue;
@@ -54,7 +80,23 @@ export function buildStorefronts(
   }
   const props: PropPlacement[] = [];
   const winding = ringSignedArea(outline) >= 0 ? 1 : -1;
-  for (const [edge, group] of [...groups.entries()].sort((a, b) => a[0] - b[0])) {
+  for (const [edge, all] of [...groups.entries()].sort((a, b) => a[0] - b[0])) {
+    // Past the edge's bays, the best-ranked keep theirs and the others stack (or show nothing).
+    let group = all;
+    let stacked: StorefrontRequest[] = [];
+    const edgeLength = Math.hypot(
+      (outline[(edge + 1) % outline.length] as Vec2)[0] - (outline[edge] as Vec2)[0],
+      (outline[(edge + 1) % outline.length] as Vec2)[1] - (outline[edge] as Vec2)[1],
+    );
+    // Only a crowded edge, too short for every storefront to have a bay a sign fits, is capped.
+    const room = Math.max(1, Math.floor(edgeLength / BAY_MIN));
+    const fits = Math.min(room, bays ?? room);
+    if (bays !== undefined && all.length > room) {
+      const ranked = all.map((entry) => entry.request).sort(byRank);
+      const keep = new Set(ranked.slice(0, fits));
+      group = all.filter((entry) => keep.has(entry.request));
+      stacked = ranked.filter((request) => !keep.has(request));
+    }
     group.sort((a, b) => a.t - b.t || (a.request.identity < b.request.identity ? -1 : 1));
     const a = outline[edge] as Vec2,
       b = outline[(edge + 1) % outline.length] as Vec2;
@@ -65,6 +107,8 @@ export function buildStorefronts(
       nz = -dx * winding,
       yaw = dmath.atan2(nx, nz);
     const slot = length / group.length;
+    // The highest fascia top on the edge: stacked boards start above it.
+    let fasciaTop = base + (layout?.groundFloorHeight ?? 0);
     for (let i = 0; i < group.length; i++) {
       const { request, t } = group[i] as { request: StorefrontRequest; t: number };
       // If adjacent points compete for a frontage, give them stable nonoverlapping bays.
@@ -83,9 +127,11 @@ export function buildStorefronts(
         z = a[1] + dz * center;
       // Broad retail frontages lift the fascia toward their taller parapet.
       const frontageHeight = width >= 20 ? Math.min(8, width * 0.34) : 5.2;
-      const top = Math.min(topAt([x, z]) - 0.12, base + frontageHeight),
+      const wallTop = topAt([x, z]);
+      const top = Math.min(wallTop - 0.12, base + frontageHeight),
         height = top - base;
       if (height < 2.4) continue;
+      fasciaTop = Math.max(fasciaTop, top);
       const band = Math.min(width >= 20 ? 2.4 : 1.5, height * 0.28),
         bottom = top - band;
       const place = (side: number, y: number, forward: number): Vec3 => [
@@ -126,19 +172,67 @@ export function buildStorefronts(
         scale,
         color: [1, 1, 1],
       };
+      const mid = bottom + band / 2;
+      // A tall board runs up the wall from just over the fascia, where the floors above leave
+      // room for one.
+      const tallTop = wallTop - TALL_HEADROOM - mid;
+      const tall =
+        layout !== undefined && width < BLADE_FRONTAGE && tallTop - band / 2 >= TALL_WALL
+          ? { side: width / 2 - 0.12, bottom: band / 2 + 0.15, top: tallTop }
+          : undefined;
       if (named !== undefined && request.sign !== undefined)
         named.push({
           identity: request.identity,
           sign: request.sign,
           x,
-          y: bottom + band / 2,
+          y: mid,
           z,
           yaw,
           maxWidth: width * 0.88,
           height: band * 0.84,
+          // A projecting sign hangs at the bay's end, within the band's height; a broad retail
+          // frontage, read from a car park, takes none.
+          ...(width < BLADE_FRONTAGE
+            ? { blade: { side: width / 2 - 0.12, bottom: -band / 2, top: band / 2 } }
+            : {}),
+          ...(tall !== undefined ? { tall } : {}),
           fallback: model,
         });
       else props.push(model);
+    }
+    if (
+      named === undefined ||
+      layout === undefined ||
+      layout.signage?.stack !== true ||
+      stacked.length === 0 ||
+      length < STACK_INSET * 2 + 1
+    )
+      continue;
+    // The tenants above: a column of boards edge-on to the wall at the edge's start, one a floor.
+    const x = a[0] + dx * STACK_INSET,
+      z = a[1] + dz * STACK_INSET;
+    const ceiling = topAt([x, z]) - 0.3;
+    const floor = Math.max(0.5, layout.floorHeight);
+    // The first board starts on the first floor line clear of the fascia.
+    let level = base + layout.groundFloorHeight;
+    while (level < fasciaTop + 0.1) level += floor;
+    for (const request of stacked) {
+      if (request.sign === undefined) continue;
+      const height = Math.min(floor - 0.3, 3.2);
+      if (height < 1 || level + 0.15 + height > ceiling) break;
+      named.push({
+        identity: `${request.identity}:stack`,
+        sign: request.sign,
+        x,
+        y: level + 0.15 + height / 2,
+        z,
+        yaw,
+        maxWidth: STACK_WIDTH,
+        height,
+        mount: 'projecting',
+        minor: true,
+      });
+      level += floor;
     }
   }
   return props;

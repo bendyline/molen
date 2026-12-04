@@ -1,0 +1,208 @@
+{
+  "id": "anjely_mainty_antananarivo",
+  "assetId": "molen.worldgen.structure.anjely_mainty_antananarivo",
+  "title": "Anjely Mainty",
+  "category": "memorial",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 47.5216594,
+    "latitude": -18.9155384
+  },
+  "visualBrief": "Gold winged figure with broad outstretched wings crowns a tall pale memorial shaft. Layered square steps and a broad plinth on the Lac Anosy island.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z is the frontal face of the figure. The trial heading toward the northwest-bank causeway is approximate.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "memorialDate": 1927,
+    "osmStatueNode": 613672088
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://rano-mg.org/atlas/lac-anosy/",
+    "https://www.openstreetmap.org/node/613672088",
+    "https://whc.unesco.org/en/statesparties/mg",
+    "https://commons.wikimedia.org/wiki/File:Monument_aux_Morts_situ%C3%A9_au_centre_du_Lac_Anosy_%C3%A0_Antananarivo%2C_Madagascar..jpg",
+    "https://www.pdc.org/wp-content/uploads/NDPBA_Madagascar_Subnational_Profiles_Merged_English.pdf#page=52",
+    "https://commons.wikimedia.org/wiki/File:Lac_anosy_Antananarivo_2019-10-02_11.jpg",
+    "https://whc.unesco.org/en/tentativelists/6078"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      47.5216594,
+      -18.9155384
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/node/613672088",
+    "terrainReference": {
+      "anchor": [
+        47.5216594,
+        -18.9155384
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "N613672088 is tagged as the named statue and fixes the island plinth center. The geotagged photograph position shows access close to the north side, but does not establish the figure’s precise bearing or plinth height relative to water."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/mh/mh9/anjely_mainty_antananarivo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "column": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "step": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "bronze": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.48,
+            "metallic": 0.54
+          },
+          "gold": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.58,
+            "metallic": 0.32
+          },
+          "plaque": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.88,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Memorial, accessible platform and sculptural outline. Flight feathers are simplified. Island, causeway, vegetation and water are part of the surrounding geography."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        24,
+        20,
+        38
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        7,
+        41
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -23,
+        19,
+        -31
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        5,
+        57,
+        11
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    20.799999237060547,
+    17.583738327026367,
+    20.799999237060547
+  ],
+  "actualBounds": {
+    "min": [
+      -10.399999618530273,
+      0,
+      -10.399999618530273
+    ],
+    "max": [
+      10.399999618530273,
+      17.583738327026367,
+      10.399999618530273
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1716,
+    "vertices": 3320,
+    "materials": 4,
+    "bytes": 142996,
+    "sha256": "sha256:7cdc5d755936e816fe51c489da0ba12fb162fd0ab8541273baa24083c86cd88d"
+  }
+}

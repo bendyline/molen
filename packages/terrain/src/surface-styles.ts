@@ -24,6 +24,12 @@ export interface TerrainSurfaceStyle {
   roadWidthScale: number;
   sidewalkWidth: number;
   unpavedRoads: boolean;
+  /**
+   * Draw residential back alleys as dirt lanes, where most are unpaved (the desert Southwest of
+   * the United States). Alleys are recognized from where they run: map tiles rarely tag a service
+   * road as an alley, or its surface. Default false.
+   */
+  unpavedAlleys?: boolean;
   markings: boolean;
   sidewalks: boolean;
   crossings: boolean;
@@ -139,6 +145,11 @@ export interface TerrainSurfaceDetails {
   railElectrification?: TerrainRailElectrification;
   /** Override the style's heavy-rail gauge, meters. */
   railGauge?: number;
+  /**
+   * How mapped monorail lines are drawn: `bridge` (default) as rail bridges and track beds, as
+   * any light railway; `host` leaves them out for a host that draws the guideway beams itself.
+   */
+  monorails?: 'bridge' | 'host';
   /** Fraction of valid parking bays occupied, [0,1], default 0.7. */
   parkingOccupancy?: number;
   /** Fixture and car count limit per tile, default 160. */

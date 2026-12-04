@@ -2,7 +2,7 @@
  * Art Mills / Paul Matt's earlier Model 18 three-view, checked against Smithsonian N522B photographs. */
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { smoothSurface } from '../surface-normals.mjs';
-import { beech18Cockpit } from './beech-18-cockpit.mjs';
+import { beech18Cockpit, cockpitFrameStations } from './beech-18-cockpit.mjs';
 import {
   cleanGeometry,
   detailKit,
@@ -187,8 +187,12 @@ function radial(parent, side, m) {
       m.dark,
       [0, 0, 1],
     );
-  d.add(new T.CircleGeometry(0.55, 32), m.dark, [0, 0, -0.17]);
+  // The baffle behind the cylinders fills the cowl at its widest ring (the same 32 sides): it
+  // was a smaller disc hanging in the cowl 11 cm clear all round.
+  d.add(new T.CircleGeometry(0.665, 32), m.dark, [0, 0, -0.2]);
   ellipsoid(d, [0, 0, 0.12], [0.21, 0.21, 0.17], m.metal, 20);
+  // Propeller shaft from the nose case into the hub, which stood 5 cm ahead of the engine.
+  d.rod([0, 0, 0.24], [0, 0, 0.45], 0.06, m.metal);
   for (let j = 0; j < 9; j++) {
     const g = group(engine, `Beech18-cylinder-${side}-${j}`);
     g.rotation.z = (j * 2 * Math.PI) / 9;
@@ -576,12 +580,7 @@ export function buildBeech18(s) {
           m.metal,
         );
     }
-    // Laid on the tapering tail cone (it was half buried in the skin ahead of its centre).
-    const decal = group(body, `Beech18-decal-${side}`, [side * (sample(-2, 1) + 0.006), 2.29, -2]);
-    decal.rotation.y = side * (Math.PI / 2 + Math.atan((sample(-1.7, 1) - sample(-2.3, 1)) / 0.6));
-    const dd = detailKit(decal, decal.name);
-    dd.text('D 18 S', [0, 0, 0], 0.11, 0, m.blue);
-    dd.finish();
+    // Registrations, serials and titles are livery markings (scripts/liveries/aircraft/beech-18.mjs).
   }
   // Taper and six-degree dihedral checked against the manufacturer's wing dimensions. Wing height:
   // head-on photograph (VH-CII, prop hubs anchored) and the C-45 front silhouette both put the
@@ -604,12 +603,19 @@ export function buildBeech18(s) {
       ],
       m.white,
     );
-    // Split flaps sit under the original trailing edge, as on the D18S.
+    // Split flaps sit under the original trailing edge, as on the D18S. The aileron hinges in the
+    // wing's own chord plane, its nose in the fixed trailing edge: set 3 cm low like the flaps, it
+    // left a slot along the hinge line with sky through it from ahead and behind. The flap ends a
+    // finger short of the aileron (it stopped 6 cm short).
     for (const [kind, a, b] of [
-      ['flap', 0.74, 3.42],
+      ['flap', 0.74, 3.47],
       ['aileron', 3.48, 6.93],
     ]) {
-      const g = group(body, `Beech18-${kind}-${side}`, [side * a, wy(a) - 0.03, trail(a) + 0.42]),
+      const g = group(body, `Beech18-${kind}-${side}`, [
+          side * a,
+          wy(a) - (kind === 'flap' ? 0.03 : 0),
+          trail(a) + 0.42,
+        ]),
         cd = detailKit(g, g.name);
       wing(
         cd,
@@ -666,9 +672,14 @@ export function buildBeech18(s) {
     nd.finish();
     const gear = group(body, `Beech18-main-gear-${side}`, [side * 1.9685, 0.94, 2.84]),
       gd = detailKit(gear, gear.name);
+    // The legs fold AFT into the nacelle wells behind the engine (the open well and its fairing
+    // behind each leg in the Smithsonian D18S photos; in flight the tyres show under the middle
+    // of the nacelles). Folded forward they had sat under the engine cowl.
     for (const sign of [-1, 1]) {
       gd.rod([sign * 0.14, 0, 0], [sign * 0.14, -0.55, 0.08], 0.041, m.metal);
-      gd.rod([sign * 0.14, -0.15, -0.48], [sign * 0.14, -0.52, 0.08], 0.025, m.metal);
+      // Drag strut from the axle up to the nacelle floor behind the trunnion; it used to stop
+      // 0.2 m short of the nacelle. It folds up into the well with the leg.
+      gd.rod([sign * 0.14, 0.07, -0.48], [sign * 0.14, -0.52, 0.08], 0.025, m.metal);
     }
     wheel(gd, [0, -0.57, 0.08], 0.35, 0.25, m.rubber, m.metal);
     gd.finish();
@@ -677,13 +688,30 @@ export function buildBeech18(s) {
       source: 'gearPosition',
       property: 'rotation',
       axis: 'x',
-      scale: 1.32,
-      offset: -1.32,
+      scale: -1.6,
+      offset: 1.6,
+    });
+    // The trunnion rides up into the nacelle as the leg folds, so the stowed tyre shows only
+    // its lower third below the nacelle.
+    bindings.push({
+      node: gear.name,
+      source: 'gearPosition',
+      property: 'position',
+      axis: 'y',
+      keys: [
+        [0, 0.25],
+        [0.5, 0],
+        [1, 0],
+      ],
     });
     // Rounded twin fins, outboard rudders and full-span horizontal stabilizer.
+    // The stabilizer runs on along its own leading edge to the centreline, through the tail cone,
+    // and each elevator to within half a centimetre of it. Both stopped 7 cm out, which left a
+    // 14 cm slot open between the elevators behind the tail cone's tip.
     wing(
       d,
       [
+        [0, 2.6, -3.427, -4.56, 0.0808],
         [side * 0.07, 2.6, -3.43, -4.56, 0.08],
         [side * 1.9, 2.6, -3.51, -4.56, 0.06],
         [side * 2.286, 2.6, -3.77, -4.56, 0.03],
@@ -695,6 +723,7 @@ export function buildBeech18(s) {
     wing(
       ed,
       [
+        [-side * 0.065, 0, 0, -0.645, 0.025],
         [0, 0, 0, -0.645, 0.025],
         [side * 1.83, 0, 0, -0.6, 0.025],
         [side * 2.216, 0, 0, -0.41, 0.015],
@@ -827,17 +856,38 @@ export function buildBeech18(s) {
   d.rod([0, 3.1, 2.75], [0, 3.1, 2.3], 0.008, m.dark);
   d.rod([0, 2.76, -0.9], [0, 2.98, -1], 0.01, m.metal);
   d.rod([0, 2.98, -1], [0, 2.52, -4.1], 0.0018, m.dark);
+  // Wiper arm and blade at wiper scale (1 cm); at 1.6-1.8 cm they read as frame bars from the seat.
+  // Each lies on its flat windscreen pane (rings 3 to 4, roof line to the corner), the arm from a
+  // pivot at the pane's foot over the blade. They hung 3 to 8 cm above the glass, the blade's
+  // outer end beyond the pane, so the wiper is parked a little more upright to stay on it.
+  const paneRun = Math.hypot(rings[3].z - rings[4].z, stations[4][3] - stations[3][3]),
+    onPane = (x, z, lift) => [
+      x,
+      sample(z, 3) + (lift * (rings[3].z - rings[4].z)) / paneRun,
+      z + (lift * (stations[4][3] - stations[3][3])) / paneRun,
+    ];
   for (const side of [-1, 1]) {
-    d.rod([side * 0.03, 2.46, 3.86], [side * 0.4, 2.67, 3.51], 0.009, m.dark);
-    d.rod([side * 0.3, 2.61, 3.62], [side * 0.54, 2.73, 3.35], 0.007, m.dark);
+    d.rod(onPane(side * 0.03, 3.86, 0.004), onPane(side * 0.3, 3.444, 0.012), 0.005, m.dark);
+    d.rod(onPane(side * 0.203, 3.593, 0.0045), onPane(side * 0.397, 3.295, 0.0045), 0.0055, m.dark);
   }
   d.finish();
-  const interior = beech18Cockpit(body, m);
-  body.getObjectByName('cockpit').position.set(0, 0.55, 0.55);
+  // The cockpit group sits 0.55 m up and forward (below); its cabin reads the skin in its frame.
+  const {
+    stations: cabinStations,
+    fit,
+    ...interior
+  } = beech18Cockpit(body, {
+    ...m,
+    skin: (z, y) => skinX(z + 0.55, y + 0.55),
+  });
+  const cabin = body.getObjectByName('cockpit');
+  cabin.position.set(0, 0.55, 0.55);
+  fit(body);
+  const controlStations = cockpitFrameStations(root, cabin, cabinStations);
   cleanGeometry(root);
   return {
     root,
-    frame: beech18Frame(),
+    frame: { ...beech18Frame(), controlStations },
     enginePoints: [
       { id: 'engine-1', position: pose([1.9685, engineY, 4.0]) },
       { id: 'engine-2', position: pose([-1.9685, engineY, 4.0]) },

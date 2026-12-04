@@ -1,0 +1,248 @@
+{
+  "id": "la_seine_musicale",
+  "assetId": "molen.worldgen.structure.la_seine_musicale",
+  "title": "La Seine Musicale",
+  "category": "concert-hall",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.22996,
+    "latitude": 48.82593
+  },
+  "visualBrief": "Tapered concrete island venue with planted roof terraces, a honey-colored timber-grid egg and a single dark crescent photovoltaic sail.",
+  "size": [
+    80.48011016845703,
+    45.439999997615814,
+    283.5630645751953
+  ],
+  "actualBounds": {
+    "min": [
+      -40.240055084228516,
+      -0.4399999976158142,
+      -140.11306762695312
+    ],
+    "max": [
+      40.240055084228516,
+      45,
+      143.4499969482422
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z inland toward the southeast forecourt; -Z toward the downstream point and egg hall",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Setec identifies a 45 m exterior solar sail. The département gives an overall development around 280 m and Bouygues gives a 230 m internal public covered street.",
+    "The egg is a wood grid shell with a glass envelope, the sail moves on rails. A concrete edge follows the island."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://shigerubanarchitects.com/works/cultural/la-seine-musicale/",
+    "https://www.setec.fr/en/blog/projets/la-seine-musicale-concert-center/",
+    "https://www.bouygues-construction.com/en/sectors/sports-tourism-and-leisure/sport-tourism-leisure/la-seine-musicale",
+    "https://destination.hauts-de-seine.fr/la-seine-musicale-concerts-spectacles-hauts-de-seine.html",
+    "https://mapcarta.com/W547024399",
+    "https://mapcarta.com/W487605450"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      2.22996,
+      48.82593
+    ],
+    "heading": 1.094653,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W547024399",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Mapped main venue way 547024399 and Seguin Island center establish the draft inland approach. Exact perimeter, floodwall-to-grade offset and nearby riverbank integration remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "One fixed observed solar-sail position and representative roof terrace planting are modeled.",
+    "Site geometry does not include the upstream island, bridges, riverbed, interior halls or floodwall terrain assignment."
+  ],
+  "qaCameras": [
+    {
+      "name": "island-venue",
+      "position": [
+        171,
+        106,
+        -214
+      ],
+      "lookAt": [
+        0,
+        12,
+        -9
+      ],
+      "fov": 47
+    },
+    {
+      "name": "wood-and-solar-sail",
+      "position": [
+        158,
+        36,
+        -175
+      ],
+      "lookAt": [
+        0,
+        18,
+        -65
+      ],
+      "fov": 47
+    },
+    {
+      "name": "upstream-stairs",
+      "position": [
+        -169,
+        91,
+        228
+      ],
+      "lookAt": [
+        0,
+        14,
+        6
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u0/u09/la_seine_musicale/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.91
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.77
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.48,
+        "metallic": 0.26
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Timber auditorium glazing and photovoltaic surface",
+        "roughness": 0.39,
+        "metallic": 0.31
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.77
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48,
+            "metallic": 0.26
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Timber auditorium glazing and photovoltaic surface",
+            "roughness": 0.39,
+            "metallic": 0.31
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.77
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48,
+            "metallic": 0.26
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Timber auditorium glazing and photovoltaic surface",
+            "roughness": 0.39,
+            "metallic": 0.31
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 16800,
+    "vertices": 35976,
+    "materials": 5,
+    "bytes": 1500008,
+    "sha256": "sha256:12f2ea34040e630c1a390b10c99cb5e5758a422b264ffc16c472dde13bb46876"
+  }
+}

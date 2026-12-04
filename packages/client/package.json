@@ -45,6 +45,10 @@
       "types": "./dist/camera-track.d.mts",
       "default": "./dist/camera-track.mjs"
     },
+    "./hud": {
+      "types": "./dist/hud.d.mts",
+      "default": "./dist/hud.mjs"
+    },
     "./vite": {
       "types": "./dist/vite.d.mts",
       "default": "./dist/vite.mjs"
@@ -77,6 +81,10 @@
       "types": "./dist/audio.d.mts",
       "default": "./dist/audio.mjs"
     },
+    "./video": {
+      "types": "./dist/video.d.mts",
+      "default": "./dist/video.mjs"
+    },
     "./snow": {
       "types": "./dist/snow.d.mts",
       "default": "./dist/snow.mjs"
@@ -84,6 +92,14 @@
     "./console": {
       "types": "./dist/console.d.mts",
       "default": "./dist/console.mjs"
+    },
+    "./controllers": {
+      "types": "./dist/controllers.d.mts",
+      "default": "./dist/controllers.mjs"
+    },
+    "./controllers/database": {
+      "types": "./dist/controllers-database.d.mts",
+      "default": "./dist/controllers-database.mjs"
     }
   },
   "files": [
@@ -93,12 +109,14 @@
   "scripts": {
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.vite.json",
-    "lint": "biome check src",
+    "lint": "biome check src scripts controllers",
+    "controllers": "node scripts/build-controllers.mjs",
     "test:unit": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@bendyline/molen-materials": "workspace:*",
     "@bendyline/molen-schema": "workspace:*",
+    "mp4-muxer": "5.2.2",
     "zod": "catalog:"
   },
   "peerDependencies": {

@@ -12,11 +12,13 @@ import type { SeatData, VehicleStateData } from '@bendyline/molen-kernel/vehicle
 import { componentHandle, Transform, type World } from '@bendyline/molen-kernel/world';
 import * as THREE from 'three';
 import { AmbientAgent, type AmbientAgentData } from '../kernel/components';
+import { type AmbientOccupant, type AmbientOccupantSeat, carOccupants } from '../kernel/occupants';
 import { DEFAULT_TEMPLATES } from '../kernel/templates';
 import { AmbientAircraft, type AmbientAircraftModels } from './aircraft';
 import { ProxyBatches } from './batches';
 import { type AmbientVehicleModels, type DetailCandidate, VehicleDetail } from './detail';
 import { AmbientFigures, type WalkerView } from './figures';
+import { OccupantBatches } from './occupants';
 import { type ProxyShape, proxyHeight, proxyShapeFor } from './proxies';
 
 export interface AmbientRenderBudget {
@@ -36,6 +38,17 @@ export interface AmbientRenderBudget {
   figureRadius: number;
   /** Pedestrian pose evaluations per frame. */
   posesPerFrame: number;
+  /**
+   * People drawn in a car that holds its full model, at most (default 3; 0 draws nobody). The
+   * same number tells `carOccupants` who is in a car, so a host that turns a car's people into
+   * walkers passes it there too.
+   */
+  occupantsPerCar?: number;
+  /**
+   * The most opaque the glass of a car with people in it is drawn (default 0.62), so they show
+   * through it. Other traffic keeps its tinted glass.
+   */
+  occupantGlassOpacity?: number;
 }
 
 export interface AmbientRendererOptions {
@@ -59,6 +72,12 @@ export interface AmbientRendererOptions {
    * drawn on the saddle (two-wheelers also lean into their turns and draw as two-wheelers).
    */
   riders?: Readonly<Record<string, AmbientRider>>;
+  /**
+   * Seats of enclosed car types, by type id: who is in a car follows from its seed and these
+   * (`carOccupants`), and they are drawn from the chest up in the cars near enough to hold their
+   * full model. Absent, or a type left out: nobody is drawn inside.
+   */
+  occupants?: Readonly<Record<string, readonly AmbientOccupantSeat[]>>;
   budget?: Partial<AmbientRenderBudget>;
 }
 
@@ -91,12 +110,20 @@ export interface AmbientRenderStats {
   detailedBoats: number;
   figures: number;
   drawBatches: number;
+  /** People drawn in cars this frame, and the instanced draws they took. */
+  occupants: number;
+  occupantBatches: number;
 }
 
 export interface AmbientRenderer {
   readonly object: THREE.Group;
   /** Draw the current world state; `camera` is the absolute camera position. */
   update(camera: readonly [number, number, number], dt: number): void;
+  /**
+   * How dark it is, 0 by day to 1 at night (`earthNightFactor`): aircraft lights glow larger and
+   * brighter, and crews turn on cabin and logo lights. Read by the next `update`.
+   */
+  setNightFactor(factor: number): void;
   setBudget(budget: Partial<AmbientRenderBudget>): void;
   setVisible(visible: boolean): void;
   stats(): AmbientRenderStats;
@@ -109,7 +136,18 @@ const DEFAULT_BUDGET: AmbientRenderBudget = {
   skinnedFigures: 32,
   figureRadius: 120,
   posesPerFrame: 20,
+  occupantsPerCar: 3,
+  occupantGlassOpacity: 0.62,
 };
+
+/** A detailed car's people, kept while the car is drawn: who they are does not change. */
+interface Seated {
+  seed: number;
+  type: string;
+  max: number;
+  people: readonly AmbientOccupant[];
+  seen: number;
+}
 
 const FADE_TICKS = 30;
 const Figure = componentHandle('figure');
@@ -121,14 +159,27 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
   options.parent.add(object);
   const batches = new ProxyBatches(options.prepare);
   object.add(batches.group);
+  let budget: AmbientRenderBudget = { ...DEFAULT_BUDGET, ...options.budget };
+  const occupantsPerCar = (): number => Math.max(0, Math.floor(budget.occupantsPerCar ?? 3));
   const detail =
     options.vehicles !== undefined
       ? new VehicleDetail({
           models: options.vehicles,
           parent: object,
           ...(options.prepare !== undefined ? { prepare: options.prepare } : {}),
+          glassOpacity: (type) =>
+            options.occupants?.[type] !== undefined && occupantsPerCar() > 0
+              ? (budget.occupantGlassOpacity ?? 0.62)
+              : undefined,
         })
       : undefined;
+  // People are drawn only in cars that hold a model, so without models there is nobody to draw.
+  const occupants =
+    detail !== undefined && options.occupants !== undefined
+      ? new OccupantBatches(options.prepare)
+      : undefined;
+  if (occupants !== undefined) object.add(occupants.group);
+  const seated = new Map<string, Seated>();
   const boatDetail =
     options.vehicles !== undefined
       ? new VehicleDetail({
@@ -145,7 +196,6 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
     options.aircraft !== undefined
       ? new AmbientAircraft(options.aircraft, object, options.prepare, options.admission)
       : undefined;
-  let budget: AmbientRenderBudget = { ...DEFAULT_BUDGET, ...options.budget };
   const applyBudget = (): void => {
     detail?.setMax(budget.detailedCars);
     boatDetail?.setMax(budget.detailedBoats ?? 4);
@@ -258,6 +308,7 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
   };
   let lastSelect = Number.NEGATIVE_INFINITY;
   let elapsed = 0;
+  let night = 0;
   let counts: AmbientRenderStats = {
     cars: 0,
     pedestrians: 0,
@@ -269,6 +320,8 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
     detailedBoats: 0,
     figures: 0,
     drawBatches: 0,
+    occupants: 0,
+    occupantBatches: 0,
   };
 
   return {
@@ -290,6 +343,14 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
       }[] = [];
       const candidates: DetailCandidate[] = [];
       const boatCandidates: DetailCandidate[] = [];
+      /** Detailed cars with people in them, placed this frame. */
+      const occupied: {
+        id: string;
+        pos: readonly [number, number, number];
+        rot: readonly [number, number, number, number];
+        people: readonly AmbientOccupant[];
+      }[] = [];
+      const perCar = occupants !== undefined ? occupantsPerCar() : 0;
       const next = { cars: 0, pedestrians: 0, trains: 0, aircraft: 0, boats: 0 };
       const agentExists = (id: string): boolean => world.has(id, AmbientAgent);
       detail?.dropGone(agentExists);
@@ -357,6 +418,31 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
             candidates.push({ id, type: agent.type, color: agent.color ?? '#d8d8d4', distance });
           if (detail?.has(id) === true) {
             detail.update(id, t.pos, rot, agent.speed, dt);
+            const seats =
+              perCar > 0 && rider === undefined && agent.kind === 'car'
+                ? options.occupants?.[agent.type]
+                : undefined;
+            if (seats !== undefined) {
+              let entry = seated.get(id);
+              if (
+                entry === undefined ||
+                entry.seed !== agent.seed ||
+                entry.type !== agent.type ||
+                entry.max !== perCar
+              ) {
+                entry = {
+                  seed: agent.seed,
+                  type: agent.type,
+                  max: perCar,
+                  people: carOccupants(agent.seed, seats, perCar),
+                  seen: frame,
+                };
+                seated.set(id, entry);
+              }
+              entry.seen = frame;
+              if (entry.people.length > 0)
+                occupied.push({ id, pos: t.pos, rot, people: entry.people });
+            }
             continue;
           }
         }
@@ -385,11 +471,21 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
       const proxies = batches.end();
       for (const [id, state] of ridden) if (state.seen !== frame) ridden.delete(id);
       figures.update(walkers, camera, tick, world.tickRate);
-      aircraft?.sync(planes, dt);
+      aircraft?.sync(planes, dt, { camera, night, time: tick / world.tickRate });
       if (detail !== undefined && elapsed - lastSelect >= 0.2) {
         lastSelect = elapsed;
         detail.select(candidates, (id) => world.exists(id));
         boatDetail?.select(boatCandidates, (id) => world.exists(id));
+      }
+      let drawn = 0;
+      if (occupants !== undefined) {
+        // After the selection: a car that just gave its model up takes its people with it.
+        occupants.begin(camera);
+        for (const car of occupied)
+          if (detail?.has(car.id) === true)
+            for (const person of car.people) occupants.add(person, car.pos, car.rot);
+        drawn = occupants.end();
+        for (const [id, entry] of seated) if (entry.seen !== frame) seated.delete(id);
       }
       counts = {
         ...next,
@@ -398,11 +494,19 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
         detailedBoats: boatDetail?.count ?? 0,
         figures: figures.count,
         drawBatches: batches.meshCount,
+        occupants: drawn,
+        occupantBatches: occupants?.meshCount ?? 0,
       };
     },
+    setNightFactor(factor) {
+      night = Number.isFinite(factor) ? Math.max(0, Math.min(1, factor)) : 0;
+    },
     setBudget(next) {
+      const glass = `${occupantsPerCar()}:${budget.occupantGlassOpacity}`;
       budget = { ...budget, ...next };
       applyBudget();
+      // People in or out of the cars, or clearer glass over them: on the cars drawn now too.
+      if (glass !== `${occupantsPerCar()}:${budget.occupantGlassOpacity}`) detail?.refreshGlass();
     },
     setVisible(visible) {
       object.visible = visible;
@@ -413,6 +517,7 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
       boatDetail?.dispose();
       aircraft?.dispose();
       figures.dispose();
+      occupants?.dispose();
       batches.dispose();
       object.removeFromParent();
     },

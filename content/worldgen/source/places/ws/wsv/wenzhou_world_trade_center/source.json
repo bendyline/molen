@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wenzhou_world_trade_center",
+  "kind": "static-structure",
+  "title": "Wenzhou World Trade Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wenzhou_world_trade_center",
+        "output": "assets/places/ws/wsv/wenzhou_world_trade_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46aee44979546e51b46a1e79cefaf723340fee9022cceaa7423cf8fa5ceaa233"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/wenzhou-world-trade-center.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

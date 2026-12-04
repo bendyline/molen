@@ -1,0 +1,333 @@
+{
+  "id": "chongqing_grand_theatre",
+  "assetId": "molen.worldgen.structure.chongqing_grand_theatre",
+  "title": "Chongqing Grand Theatre",
+  "wikidataId": "Q5104654",
+  "category": "performing arts center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.57748,
+    "latitude": 29.57274
+  },
+  "visualBrief": "Low, pale jade glass volumes on an angular stone platform. The folded roofs climb above each theatre hall, and deeply recessed entrance pockets face opposite ends.",
+  "sourceFacts": {
+    "heightMeters": 64,
+    "openingYear": 2009,
+    "architectReportedGrossAreaSquareMeters": 100000,
+    "cityReportedFloorsAboveGround": 7,
+    "approximateModelLengthMeters": 220
+  },
+  "actualBounds": {
+    "min": [
+      -77,
+      0,
+      -124
+    ],
+    "max": [
+      74,
+      64,
+      121.61579132080078
+    ]
+  },
+  "size": [
+    151,
+    64,
+    245.61579132080078
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z is the river-facing end of the theatre",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.gmp.de/en/projects/472/chongqing-grand-theater",
+    "https://english.cq.gov.cn/specials/Enjoy/PerformanceVenues/202607/t20260730_15873713.html",
+    "https://www.hgesch.de/project/chongqing-grand-theatre/",
+    "https://www.openstreetmap.org/way/486221629",
+    "https://whc.unesco.org/en/list/912/maps/",
+    "https://whc.unesco.org/en/list/1248/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.57748,
+      29.57274
+    ],
+    "heading": 1.5495000564689267,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/486221629",
+    "note": "OpenStreetMap building way 486221629 constrains the long axis. The west edge midpoint between nodes 4788983306 and 4788983279 and east edge midpoint between nodes 4788983297 and 4788983289 sign the headland end. Local +Z points toward the riverward eastern end at approximately 91.22 degrees compass."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wm/wm7/chongqing_grand_theatre/models/grand-theatre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "edge": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63,
+        "metallic": 0.15
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_panel",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "outerGlass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.27,
+        "metallic": 0.22
+      },
+      "entryGlass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.24,
+        "metallic": 0.2
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "outerGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.22
+          },
+          "entryGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.2
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "outerGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.22
+          },
+          "entryGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.2
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "outerGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27,
+            "metallic": 0.22
+          },
+          "entryGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.2
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 64 m height follows the city. The OpenStreetMap 25 m height tag uses an unclear datum and does not establish the peak roof. Local roof axes and grade transitions are visual estimates.",
+    "The asset covers the outer envelope and immediately adjoining stone terrace. The riverside slope, buildings beyond the theatre and interiors are outside the recipe.",
+    "The east–west axis follows mapped building edges. Yaw, roof height datum and map overlaps await native Earth fit."
+  ],
+  "qaCameras": [
+    {
+      "name": "riverhead-bow",
+      "position": [
+        166,
+        98,
+        239
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "folded-roofs",
+      "position": [
+        -101,
+        218,
+        137
+      ],
+      "lookAt": [
+        0,
+        30,
+        1
+      ],
+      "fov": 55
+    },
+    {
+      "name": "landward-stern",
+      "position": [
+        -167,
+        95,
+        -227
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "under-the-bow",
+      "position": [
+        42,
+        10,
+        132
+      ],
+      "lookAt": [
+        7,
+        17,
+        84
+      ],
+      "fov": 66
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14920,
+    "vertices": 36270,
+    "materials": 5,
+    "bytes": 1487980,
+    "sha256": "sha256:c1733e052c12e5fe6958b099bb39c9a5e45c976eddeea97031a20d818e8e8a2f"
+  }
+}

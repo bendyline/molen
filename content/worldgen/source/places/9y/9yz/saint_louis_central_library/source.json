@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_louis_central_library",
+  "kind": "static-structure",
+  "title": "St. Louis Central Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_louis_central_library",
+        "output": "assets/places/9y/9yz/saint_louis_central_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:903ea892c86ed4863f01f0eec9b3ff4cc33f9209a2e0a5dd6af7066d9e6161a9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

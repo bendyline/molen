@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taipei_performing_arts_center",
+  "kind": "static-structure",
+  "title": "Taipei Performing Arts Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taipei_performing_arts_center",
+        "output": "assets/places/ws/wsq/taipei_performing_arts_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:25a524739a9f761eec8867370f793c208a83be5acb8c6083da6233f0df83dec6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/performing-arts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

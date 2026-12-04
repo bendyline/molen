@@ -1,0 +1,191 @@
+{
+  "id": "guthrie_theater_minneapolis",
+  "assetId": "molen.worldgen.structure.guthrie_theater_minneapolis",
+  "title": "Guthrie Theater",
+  "category": "theatre",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -93.25539,
+    "latitude": 44.97823
+  },
+  "visualBrief": "Large dark blue industrial theatre masses with a cylindrical roof housing and a prominent cantilevered viewing bridge.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is a provisional river-facing side. Verify the bridge projection relative to the street and Mississippi riverfront."
+  },
+  "sourceFacts": {
+    "modelScope": "current Minneapolis Guthrie Theater and attached Endless Bridge"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.jeannouvel.com/en/projects/theatre-guthrie/",
+    "https://www.guthrietheater.org/visit/",
+    "https://www.architecturalrecord.com/ext/resources/archives/backissues/2006-08.pdf#page=113",
+    "https://www.guthrietheater.org/about/our-spaces/",
+    "https://mapcarta.com/W129937715",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -93.25539,
+      44.97823
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/129937715",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact named building way marks the current riverfront Guthrie complex. Earlier sites and neighboring mills are separate."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9z/9zv/guthrie_theater_minneapolis/models/guthrie-theater-minneapolis.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "blue": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "rib": {
+            "slot": "trim",
+            "graph": "metal_corrugated",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "structure": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "industrial-masses-and-bridge",
+      "position": [
+        79,
+        42,
+        116
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "endless-bridge-at-grade",
+      "position": [
+        36,
+        7,
+        65
+      ],
+      "lookAt": [
+        2,
+        17,
+        4
+      ],
+      "fov": 55
+    },
+    {
+      "name": "theater-roof-and-cantilever",
+      "position": [
+        -73,
+        84,
+        -98
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    115.89999771118164,
+    49.720001220703125,
+    121.3849983215332
+  ],
+  "actualBounds": {
+    "min": [
+      -58.79999923706055,
+      0,
+      -40.20000076293945
+    ],
+    "max": [
+      57.099998474121094,
+      49.720001220703125,
+      81.18499755859375
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1108,
+    "vertices": 2138,
+    "materials": 6,
+    "bytes": 93972,
+    "sha256": "sha256:1bf691526257112f5cff429e8a42f639c925c4a863d9742b130d2d35b91b2b34"
+  }
+}

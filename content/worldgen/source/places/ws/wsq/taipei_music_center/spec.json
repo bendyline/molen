@@ -1,0 +1,309 @@
+{
+  "id": "taipei_music_center",
+  "assetId": "molen.worldgen.structure.taipei_music_center",
+  "title": "Taipei Music Center",
+  "wikidataId": "Q97589100",
+  "category": "concert hall",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.59839,
+    "latitude": 25.05274
+  },
+  "visualBrief": "A lifted faceted concert hall overlooking an outdoor terrace, with the taller dark Cultural Cube, pale crystalline Creative Hub and elevated loop across the adjoining public plaza.",
+  "sourceFacts": {
+    "heightMeters": 46.7,
+    "publishedConcertHallHeightMeters": 35.5,
+    "publishedCreativeHubHeightMeters": 30,
+    "publishedSiteSquareMeters": 89223,
+    "publishedGrossAreaSquareMeters": 70200,
+    "operatorPublicPlazaLengthMeters": 100,
+    "operatorPublicPlazaWidthMeters": 35,
+    "mainHallOpeningYear": 2020
+  },
+  "actualBounds": {
+    "min": [
+      -58.79999923706055,
+      0,
+      -59.15999984741211
+    ],
+    "max": [
+      237.94000244140625,
+      46.70000076293945,
+      156.3800048828125
+    ]
+  },
+  "size": [
+    296.7400016784668,
+    46.70000076293945,
+    215.5400047302246
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces Civic Boulevard and the south site from the Concert Hall",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.reiser-umemoto.com/reiser-umemoto-selected-projects/taipei-music-center",
+    "https://www.twarchitect.org.tw/works/%E8%87%BA%E5%8C%97%E6%B5%81%E8%A1%8C%E9%9F%B3%E6%A8%82%E4%B8%AD%E5%BF%83/",
+    "https://www.archdaily.com/947530/taipei-music-center-rur-architecture-dpc",
+    "https://www.tmc.taipei/en/introduction",
+    "https://www.tmc.taipei/tw/introduction",
+    "https://www.tmc.taipei/files/20240802115732123.pdf#page=6",
+    "https://www.openstreetmap.org/way/558011738",
+    "https://whc.unesco.org/en/list/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.59839,
+      25.05274
+    ],
+    "heading": -0.13947406336961052,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/558011738",
+    "note": "The southern concert hall chord from OSM node 5380888699 to 5380888698 establishes local +X. The Civic Boulevard frontage, public foyer and Cultural Cube at OSM way 1021360169 sign local +Z at 187.99 degrees compass. The draft is anchored in the main concert hall footprint, with the Cultural Cube and Creative Hub positioned from separate named map records."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsq/taipei_music_center/models/taipei-music.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "darkMetal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.79,
+        "metallic": 0.17
+      },
+      "lightMetal": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.72,
+        "metallic": 0.21
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.26,
+        "metallic": 0.22
+      },
+      "studioGlass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.3,
+        "metallic": 0.16
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "darkMetal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.17
+          },
+          "lightMetal": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.72,
+            "metallic": 0.21
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.22
+          },
+          "studioGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.16
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "darkMetal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.17
+          },
+          "lightMetal": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.72,
+            "metallic": 0.21
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.22
+          },
+          "studioGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.16
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "darkMetal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.17
+          },
+          "lightMetal": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.72,
+            "metallic": 0.21
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.22
+          },
+          "studioGlass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The major venue dimensions follow project records and the separately mapped footprint anchors. Exact fold shape, cladding modules and bridge soffit are visual estimates.",
+    "The broad three-building layout, event terrace and elevated pedestrian connection are represented. Public highways and all interiors remain outside the recipe.",
+    "The event bridge still needs a live clearance review against Civic Boulevard and native elevations. The source uses the main hall grade as the common draft datum."
+  ],
+  "qaCameras": [
+    {
+      "name": "linked-campus-and-roofs",
+      "position": [
+        220,
+        227,
+        256
+      ],
+      "lookAt": [
+        79,
+        14,
+        55
+      ],
+      "fov": 56
+    },
+    {
+      "name": "folded-concert-hall",
+      "position": [
+        -125,
+        65,
+        83
+      ],
+      "lookAt": [
+        -2,
+        15,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "creative-hub-and-cultural-cube",
+      "position": [
+        154,
+        78,
+        274
+      ],
+      "lookAt": [
+        92,
+        17,
+        97
+      ],
+      "fov": 67
+    },
+    {
+      "name": "concert-entry-terraces",
+      "position": [
+        23,
+        5.5,
+        82
+      ],
+      "lookAt": [
+        0,
+        13,
+        24
+      ],
+      "fov": 64
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9620,
+    "vertices": 19316,
+    "materials": 4,
+    "bytes": 813648,
+    "sha256": "sha256:4f074b7c7fc8d80fc93e74ee67e2cec9ec68063b432acf2cd4d4b5f60f458ec3"
+  }
+}

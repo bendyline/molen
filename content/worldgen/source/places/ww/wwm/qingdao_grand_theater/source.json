@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.qingdao_grand_theater",
+  "kind": "static-structure",
+  "title": "Qingdao Grand Theater",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.qingdao_grand_theater",
+        "output": "assets/places/ww/wwm/qingdao_grand_theater/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a0727d6d5aeeebed1b9895fe16cd2ea8df57b97b07f6e8b0a5f79d0f67895fdb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

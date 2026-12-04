@@ -1,0 +1,312 @@
+{
+  "id": "angola_national_assembly_building",
+  "assetId": "molen.worldgen.structure.angola_national_assembly_building",
+  "title": "National Assembly building of Angola",
+  "wikidataId": "Q56350285",
+  "category": "government building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.22423,
+    "latitude": -8.82271
+  },
+  "visualBrief": "A circular terracotta assembly building with broad cream-trimmed wings, a deep central colonnade and a large ribbed dome.",
+  "sourceFacts": {
+    "heightMeters": 53.3,
+    "heightBasis": "Reconstructed roof support and overall top height from built dome dimensions and credited photography",
+    "domeDiameterMeters": 42,
+    "domeHeightMeters": 23,
+    "contractorNominalDomeDiameterMeters": 40,
+    "architectPublishedDomeDiameterMeters": 21,
+    "inaugurated": 2015
+  },
+  "actualBounds": {
+    "min": [
+      -61.25971603393555,
+      0,
+      -48.12989807128906
+    ],
+    "max": [
+      61.269126892089844,
+      53.29999923706055,
+      55.94437026977539
+    ]
+  },
+  "size": [
+    122.52884292602539,
+    53.29999923706055,
+    104.07426834106445
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.dar.com/work/project/national-assembly-angola",
+    "https://teixeiraduarteconstrucao.com/en/projects/head-office-building-of-the-national-assembly-of-angola/",
+    "https://www.pct.ae/angola-assembly-hall",
+    "https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw40/nta5/~edisp/minfin4509589.pdf#page=23",
+    "https://www.agora-parl.org/sites/default/files/palop-publications/Guia_Pr%C3%A1tico_Parlamentar_da_Assembleia_Nacional_de_Angola%20%281%29.pdf#page=59",
+    "https://www.parlamento.ao/",
+    "https://www.openstreetmap.org/relation/7647149"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      13.22423,
+      -8.82271
+    ],
+    "heading": -0.91,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/7647149",
+    "note": "Building relation 7647149 is the approximate center of the original chamber. The government guide locates the south public access and the waterfront road southwest. Model +Z faces southwest approximately."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kq/kq3/angola_national_assembly_building/models/angola-assembly.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "outer": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.82
+      },
+      "edge": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "metallic": 0,
+        "roughness": 0.64
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.19,
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.21,
+        "roughness": 0.42
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.86
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "outer": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "metallic": 0,
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.19,
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.21,
+            "roughness": 0.42
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.86
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "outer": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "metallic": 0,
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.19,
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.21,
+            "roughness": 0.42
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.86
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "outer": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "metallic": 0,
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.19,
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.21,
+            "roughness": 0.42
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.86
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The dome geometry follows the fabricator’s 42 m diameter and about 23 m rise. The architect’s general project summary labels the dome as 21 m in diameter. The structural contractor lists a nominal 40 m diameter. Overall height, wings and portico dimensions are reconstructed.",
+    "The original assembly chamber and immediate office wings are included. The separate office extension, surrounding gardens, graphics, statues and flags are outside scope.",
+    "The main building relation, public map and general approach support draft verification only. Exact polygon and ground fit remain open."
+  ],
+  "qaCameras": [
+    {
+      "name": "ceremonial-arrival",
+      "position": [
+        67,
+        48,
+        149
+      ],
+      "lookAt": [
+        0,
+        22,
+        2
+      ],
+      "fov": 43
+    },
+    {
+      "name": "circular-wings",
+      "position": [
+        -95,
+        108,
+        -133
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "ribbed-dome",
+      "position": [
+        44,
+        58,
+        65
+      ],
+      "lookAt": [
+        0,
+        38,
+        -2
+      ],
+      "fov": 39
+    },
+    {
+      "name": "entry-colonnade",
+      "position": [
+        39,
+        7,
+        92
+      ],
+      "lookAt": [
+        0,
+        17,
+        36
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8245,
+    "vertices": 20383,
+    "materials": 5,
+    "bytes": 836004,
+    "sha256": "sha256:de0d170d29302f16c4f484f599320667dbfcc58493e0ac3372651783794d3286"
+  }
+}

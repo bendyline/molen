@@ -1,0 +1,22 @@
+# Mode Gakuen Spiral Towers geometry review
+
+The two opposing views check that the tapered wings remain distinct around the core. Ordinary glazing bands and oblique lines read differently as the viewpoints change. The street camera checks the entry roof and the diagonal grid at the lower shaft.
+
+Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors, geometry shading and approximate glass opacity. Molen browser lighting and native Earth grade remain pending.
+
+| Check | Evidence |
+| --- | --- |
+| Source master | 6,547 triangles. Byte-exact regeneration passed. `sha256:c83e945a9a8d460c01e16d32f62195034c8fafca7e959c865a7e8f1ac6fc6ae7`. |
+| Imported model | Molen hash verification passed. `sha256:9ed1c09eeadddb144782009bf5da8affa929c7d39a44a78589adbce8ff582aa9`. |
+| Skyline | 627 triangles. File hash and budget verified. `sha256:23ae9a50507dea340aba18b33840f0d9065245b15481a8e21bcc5862709fa555`. |
+| District | 3,235 triangles. File hash and budget verified. `sha256:008bd772df99baa102be063162330e0decadd59bcfece79139bd826f09f1639c`. |
+| Street | 6,547 triangles. File hash and budget verified. `sha256:d6cd36c9e7bb0931d0f9e4846ea8c1ca9c416e392f0a08a5f4edabba5c072983`. |
+| Closeup | 6,547 triangles. File hash and budget verified. `sha256:d6cd36c9e7bb0931d0f9e4846ea8c1ca9c416e392f0a08a5f4edabba5c072983`. |
+| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
+| [Preview](preview.png) | CPU review view. `sha256:2a63999b83ceca5d803ecc345fca0bcde98204e4065042fc7a0036f92f203955`. |
+
+The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+
+OpenStreetMap W54177362 is the named school building. Japan’s MLIT places the building on the northeast corner of Sasashima intersection. The approach side faces southwest on the draft. The base street lines, exact lowest-wing orientation and local grade await native review.
+
+The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.

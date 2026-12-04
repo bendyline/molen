@@ -1,0 +1,199 @@
+{
+  "id": "museo_jumex",
+  "assetId": "molen.worldgen.structure.museo_jumex",
+  "title": "Museo Jumex",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -99.2033,
+    "latitude": 19.4406
+  },
+  "visualBrief": "Travertine art pavilion raised over tapered concrete columns, with a stair plinth, deep shade and rows of west-lit sawtooth roof forms.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Provisional museum center at exterior grade",
+    "note": "+Z south toward the plaza; +X east across the roof ridges."
+  },
+  "sourceFacts": {
+    "storeys": 4,
+    "columnCount": 14,
+    "stone": "Xalapa travertine",
+    "roofLights": "west-facing"
+  },
+  "referencePages": [
+    "https://davidchipperfield.com/projects/museo-jumex",
+    "https://arquitecturaviva.com/obras/museo-jumex",
+    "https://commons.wikimedia.org/wiki/File:Escaleras_del_Museo_Jumex_02.jpg",
+    "https://es.wikipedia.org/wiki/Museo_Jumex"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -99.2033,
+      19.4406
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://es.wikipedia.org/wiki/Museo_Jumex",
+    "note": "The public venue coordinate and geotagged south stair photograph support provisional placement with +Z toward the southern plaza. The precise plan polygon, grade and plaza connection are pending in World Explorer."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Plan and height use a picture-based estimate. The model shows the external pavement, undercroft, stone gallery mass and roof while leaving interiors and neighboring Museo Soumaya separate.",
+    "Use the projected plinth for the portable review. Native facade alignment, roof bearing and actual slope need the standard map and terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-plaza",
+      "position": [
+        -34,
+        19,
+        48
+      ],
+      "lookAt": [
+        0,
+        10,
+        4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "west-skylights",
+      "position": [
+        -46,
+        38,
+        -19
+      ],
+      "lookAt": [
+        -2,
+        12,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "columned-undercroft",
+      "position": [
+        -17,
+        4,
+        26
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 64
+    },
+    {
+      "name": "roof-and-triangular-court",
+      "position": [
+        32,
+        53,
+        29
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9g/9g3/museo_jumex/models/travertine-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 1.9,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "walls": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_travertine",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.66,
+            "metallic": 0.24
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.3,
+            "metallic": 0.09
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    37.14999961853027,
+    20.950000762939453,
+    42
+  ],
+  "actualBounds": {
+    "min": [
+      -19.5,
+      0,
+      -18.5
+    ],
+    "max": [
+      17.649999618530273,
+      20.950000762939453,
+      23.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1250,
+    "vertices": 2524,
+    "materials": 5,
+    "bytes": 109072,
+    "sha256": "sha256:37d280179acaef4e89388cb6996717478d033161f0accbe98193c323b20df86d"
+  }
+}

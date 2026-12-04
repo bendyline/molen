@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thyssenkrupp_quartier_q1",
+  "kind": "static-structure",
+  "title": "Thyssenkrupp Quarter Q1",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thyssenkrupp_quartier_q1",
+        "output": "assets/places/u1/u1h/thyssenkrupp_quartier_q1/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2970cba324b262c163265af2904d8e0eacd659d3cedc6d23f3eef4f7c707dc28"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/q1-headquarters.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

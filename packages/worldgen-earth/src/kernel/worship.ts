@@ -22,7 +22,9 @@ const DOMED_CHURCHES: ReadonlySet<string> = new Set([
 const BELFRY_CHURCHES: ReadonlySet<string> = new Set([
   'library.italy',
   'it.central',
+  'it.siena',
   'library.iberia',
+  'library.portugal',
   'fr.midi',
   'library.adriatic',
   'library.mexico',

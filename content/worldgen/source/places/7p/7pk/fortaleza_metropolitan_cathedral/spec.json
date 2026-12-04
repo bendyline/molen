@@ -1,0 +1,218 @@
+{
+  "id": "fortaleza_metropolitan_cathedral",
+  "assetId": "molen.worldgen.structure.fortaleza_metropolitan_cathedral",
+  "title": "Fortaleza Metropolitan Cathedral",
+  "category": "cathedral",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -38.52437,
+    "latitude": -3.72475
+  },
+  "visualBrief": "A pale Gothic-Romanesque cathedral with paired 75 m square towers and slender spires, three pointed portals, a rose window, dark steep roofs and a strong central tower over the crossing.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The named cathedral building way provides the rounded footprint anchor. Geotagged approaches confirm a western entrance. Local positive Z points west provisionally. Exact portal bearing, stair grade and footprint need native verification."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 75,
+    "publishedBuildingLengthMeters": 90,
+    "completed": 1978
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.arquidiocesedefortaleza.org.br/noticia-aniversario-da-catedral-de-fortaleza/",
+    "https://cdn.atricon.org.br/uploads/2023/08/Revista-TCE-CE-4.pdf#page=39",
+    "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=b7a3faea-068d-4771-bab2-ffd87d87a6a3#page=32",
+    "https://mapcarta.com/pt/W1170435911",
+    "https://commons.wikimedia.org/wiki/File:Catedral_Fortaleza_CE_05.jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -38.52437,
+      -3.72475
+    ],
+    "heading": -1.55,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/pt/W1170435911",
+    "sourceDocument": "site-reference.json",
+    "note": "The named cathedral building way provides the rounded footprint anchor. Geotagged approaches confirm a western entrance. Local positive Z points west provisionally. Exact portal bearing, stair grade and footprint need native verification. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7p/7pk/fortaleza_metropolitan_cathedral/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "graph": "stone_limestone_weathered",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "stone_basalt",
+        "slot": "roof",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "foundation": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "stained lancet glazing",
+        "slot": "window",
+        "roughness": 0.58,
+        "metallic": 0.03
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone_weathered",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "stone_basalt",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "stained lancet glazing",
+            "slot": "window",
+            "roughness": 0.58,
+            "metallic": 0.03
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        108,
+        62,
+        131
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -102,
+        70,
+        -126
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        20,
+        11,
+        86
+      ],
+      "lookAt": [
+        0,
+        16,
+        40
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    46,
+    75,
+    90.20000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -23,
+      0,
+      -44.20000076293945
+    ],
+    "max": [
+      23,
+      75,
+      46
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1490,
+    "vertices": 2732,
+    "materials": 5,
+    "bytes": 119448,
+    "sha256": "sha256:b12013403f1b867651a4bbd580bb0f60933816a0df3a2dbfa3c597b358031fba"
+  }
+}

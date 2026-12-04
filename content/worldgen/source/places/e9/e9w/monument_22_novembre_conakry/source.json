@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.monument_22_novembre_conakry",
+  "kind": "static-structure",
+  "title": "Monument du 22 Novembre 1970",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.monument_22_novembre_conakry",
+        "output": "assets/places/e9/e9w/monument_22_novembre_conakry/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c417f2f2fe24b74bf26208f9a6d850d8328436a88577164eea9a18f9aabdc04"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

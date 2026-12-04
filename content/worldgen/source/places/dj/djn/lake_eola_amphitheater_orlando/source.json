@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lake_eola_amphitheater_orlando",
+  "kind": "static-structure",
+  "title": "Walt Disney Amphitheater at Lake Eola",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lake_eola_amphitheater_orlando",
+        "output": "assets/places/dj/djn/lake_eola_amphitheater_orlando/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:256fd33badd14c069a46447c22d954f882242221777c5329d09f44eeefd16acd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/lake-eola-amphitheater-orlando.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

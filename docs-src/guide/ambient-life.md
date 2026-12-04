@@ -82,12 +82,22 @@ The network is built into a lane graph when it is added:
 - **Junctions.** Ways that share a point, cross, or end on another way at the same `layer` are
   joined. Different layers, and bridges over roads, never connect mid-way. Each lane gets a curved
   connector to every exit it may take, and movements that cross each other take turns.
+- **Bends.** A way is a polyline, but a lane does not turn at its vertices. It rounds each one with
+  a curve as long as the straight road either side allows, up to 8 m each way for a road lane, that
+  passes about 0.4 m inside the mapped corner at most (0.1 m for a track). Two ways that meet end to
+  end at an angle are joined by the same curve. At a dead end the lane turns back onto the one
+  beside it through a shallow loop, and so does a junction turn too sharp for its two lanes to meet
+  at a corner.
 - **Control.** A junction is signalised when a `light` is near it, or when four or more arms meet
   and one is a major road. An arm with a `stop` or `yield` sign gives way, and so does a service
   road or a link where it joins a street. Elsewhere cars take the junction in arrival order, one
   conflicting movement at a time.
-- **Tunnels** keep their traffic: agents inside are simulated but flagged `hidden`, so they are
-  not drawn.
+- **Tunnels** keep their traffic. A tile's `tunnelFloorAt(x, z)` gives the floor of the bore the
+  host draws for a tunnel way (the Earth view passes `sampleTerrainTunnelFloor`): that way's
+  edge is `bored`, its heights are the bore's floor, and its agents are drawn in it like any
+  others, so a train is in view all the way through and not only at the mouth. A tunnel the host
+  draws no bore for (no `tunnelFloorAt`, or fewer than half of the way's points answered) keeps
+  the ground's heights, and its agents are simulated but flagged `hidden` and not drawn.
 
 ### Baking a network from map data
 
@@ -202,6 +212,12 @@ few seconds instead of in one frame.
 - **Aircraft** fly straight corridors a few hundred metres up, or the approach and departure of an
   aerodrome within 6 km.
 
+An agent's `transform` is where its body is, which is not always a point on its lane. A car rides
+its route on two points, where its axles are, and a rail car on its two trucks. The body lies along
+the line between them, so its front turns into a bend first and its middle passes a little inside
+the corner. Where a lane's own direction jumps, the body turns over its own length instead.
+Walkers and boats are placed the same way.
+
 ## Scripts: `molen.ambient.*`
 
 | Call | What it does |
@@ -302,15 +318,22 @@ far again behind leave, so a 4 km tile's thousand parts cost a couple of hundred
 A departing tile's parts leave four a tick. The street sounds underfoot and wildlife habitat take
 a package's finest tiles as fine enough to read in the same way.
 `blocks(box)` answers whether an ambient car overlaps a box, for a vehicle solver's obstacle test.
+`addPedestrian({ lane, s, type?, seed?, figure? })` puts one walker on a walk lane (find one with
+`laneAt(x, z, { class: 'walk' })`), for someone who steps out of a car or a doorway. They take
+the next agent id, walk on from there and leave like any other; with no `figure` their template
+dresses them for `type` and `seed`. It returns undefined off a walk lane or with pedestrians off.
 
 `createAmbientRenderer` draws pedestrians with `AmbientFigures`, which a host can also use for its
 own characters: `update(walkers, camera, tick, tickRate)` takes `WalkerView`s (`id`, `figure`,
 `pos`, `rot`, `speed`, `since`, `hidden`), pools a skinned body per descriptor and poses it from
-its speed. Four optional fields go beyond walking: `mode` (`'run'`, or `'sit'` for a seated pose),
-`anchor: 'eye'` (the position is the eye point, as a vehicle seat names it), `floor` (how far below
-that point the seat's floor is: legs too long to hang above it rest on it, stretched out in front)
-and `lookAt` (a world point the head turns toward). A seated or eye-anchored figure is drawn only at
-the animated detail tiers. The Earth view draws its actors and the walker's avatar this way.
+its speed. Five optional fields go beyond walking: `mode` (`'run'`, `'sit'` for a seated pose, or
+`'swim'`), `anchor: 'eye'` (the position is the eye point, as a vehicle seat names it), `floor` (how
+far below that point the seat's floor is: legs too long to hang above it rest on it, stretched out
+in front), `water` (`swim` 0..1 eases the figure from standing to swimming, its position moving from
+its feet to the water's surface by the same share; `depth` holds a wader's hands clear of deep
+water) and `lookAt` (a world point the head turns toward). A seated, swimming or eye-anchored figure
+is drawn only at the animated detail tiers. The Earth view draws its actors and the walker's avatar
+this way.
 
 ## In the Earth view
 
@@ -341,12 +364,12 @@ The quality tier caps the numbers:
 
 | Tier | Cars | Pedestrians | Trains | Aircraft | Full-model cars | Activity radius |
 |---|---|---|---|---|---|---|
-| Minimum | 24 | 8 | 0 | 0 | 2 | 250 m |
-| Low | 48 | 16 | 1 | 1 | 4 | 350 m |
-| Medium | 96 | 32 | 2 | 1 | 6 | 450 m |
-| Balanced | 160 | 48 | 3 | 2 | 8 | 600 m |
-| High | 240 | 80 | 4 | 3 | 12 | 800 m |
-| Ultra | 320 | 120 | 6 | 4 | 16 | 1000 m |
+| Minimum | 8 | 1 | 0 | 0 | 2 | 250 m |
+| Low | 16 | 2 | 1 | 1 | 4 | 350 m |
+| Medium | 32 | 4 | 2 | 1 | 6 | 450 m |
+| Balanced | 54 | 6 | 3 | 2 | 8 | 600 m |
+| High | 80 | 9 | 4 | 3 | 12 | 800 m |
+| Ultra | 108 | 13 | 6 | 4 | 16 | 1000 m |
 
 Ambient cars share the view's vehicle world, so the car you drive stops against them and traffic
 waits for you, for the view's [actors](earth-view.md#actors-companions-and-npcs) on foot and for
@@ -376,6 +399,31 @@ no longer counts or removes it, and the actors draw it from then on, looking at 
 interactable unless the spec says otherwise. `adopt` returns undefined when the pedestrian has
 already gone. It is one-way; an actor never returns to the pool.
 
+### People in cars
+
+Traffic cars carry people: always a driver, in about a third of cars someone beside them, and in
+one car in ten a third person in the back. They are drawn from the chest up behind the car's
+glass, and only in the cars that hold their full model: within 45 m of the camera, and no more
+cars than the tier's full-model count. A view from the air draws none.
+
+Each is a husk: the top of a figure as one rigid mesh of 400 to 500 triangles, with no skeleton
+and no pose (`figureHusk` in `@bendyline/molen-figures/client`). The people who ride in cars are
+fifteen of the pedestrian looks, and each look is one instanced draw, so a street of occupied
+cars adds at most fifteen draws.
+
+Who is in a car is not stored. `carOccupants(seed, seats)` from
+`@bendyline/molen-ambient/kernel` works them out from the agent's `seed` and its type's seats, so
+a car carries the same people every time it is drawn, in a replayed clip too. The Earth view takes
+a type's seats from its `mountable` and adds the ones most types leave out: a front passenger
+mirrored across the car from the driver (which puts them on the correct side of a right-hand-drive
+model) and, for saloons, hatchbacks, estates, SUVs and vans, a row behind. Two-wheelers keep their
+riders. Nobody is drawn in trains, or in a bus beyond the seats it authors.
+
+`ambient: { occupants: false }` leaves the cars empty. A host with its own renderer passes the
+seat lists as `createAmbientRenderer({ occupants })`, and the render budget's `occupantsPerCar`
+(default 3, 0 for nobody) caps the people in one car. The glass of a car with people in it is
+drawn at most 62% opaque (`occupantGlassOpacity`) so that they show through it.
+
 ### Taking a stopped car
 
 A walker can take over a traffic car that has stopped (slower than 0.5 m/s), such as one waiting
@@ -385,6 +433,15 @@ leaves in the frame that car's model shows. Pass `vehicles.trafficSolids()` to `
 with your other solids, so the cars queued behind it keep their gap until it drives off. A taken
 car nobody drove away rejoins traffic where it stopped once its model unloads (65 m away); one
 driven elsewhere stays parked there. Moving traffic is never boardable.
+
+The people in the car step out in that same frame. Each becomes an ordinary pedestrian on the
+footway nearest their side of the car, looking as they did in their seat, and walks on from
+there; a motorcycle's rider does the same. `mountEarthView` wires this up. A host composing its
+own view passes `occupants: () => ambient` to `EarthVehicles`, which asks `EarthAmbient` who is in
+the car (`occupantsOf`) and hands them back to step out (`alight`). They are allowed over the
+tier's pedestrian cap, six at a time at most, so the lowest tiers do not remove them at once.
+Where no footway lies within 14 m (a motorway, or `pedestrians: false`) nobody appears. A car
+that rejoins traffic after its people have left carries other people.
 
 ## NPC content and `ambientRole`
 
@@ -451,7 +508,8 @@ the P-51 and OH-6 aircraft, and eight watercraft. See [Reusable entities](entiti
 camera the Earth view draws cars, trains and vessels with their full models, painted in the
 agent's colour. Their glazing (a transparent material named like `glass` or `glazing`) is tinted
 dark and glossy, at least 62% opaque, so a passing car does not read as an open frame of pillars
-and seats; a car the player drives keeps its authored glass. Further
+and seats. A car with [people drawn in it](#people-in-cars) has it at most 62% opaque, so they
+show; a car the player drives keeps its authored glass. Further
 out, and without content, every vehicle is a proxy shape built from its dimensions.
 
 ## Water traffic
@@ -501,6 +559,48 @@ proxies without content and up to four full vessel models within 1.2 km when a m
 is available; `detailedBoats` controls that separate render budget. Earth quality tiers cap
 boats at 0/2/4/6/8/12; `ambient: { boats: false }` disables them, and stats report `boats`.
 
+### Moored boats and boats under way (Earth)
+
+The Earth view and World Explorer also draw boats the kernel does not route. `EarthHarbors`
+reads the fine feature tiles for water polygons, `pier` land-use outlines and pier paths, and
+marina, yacht-club and boating POIs, and moors boats at every dock edge that faces open water:
+side-tied along fingers and side-tie docks, bow- or stern-in in rows of slips along a long marina
+walk, and squared into the gaps between mapped fingers. A marina or yacht club within 450 m fills
+about 85% of the berths, a boat rental or slipway within 160 m about 55%, a private dock about a
+third, and a wide commercial pier about a fifth, with tugs and fishing boats there. No hull may
+overlap a dock, a building standing in the water (a floating home) or another boat. A dock
+outline with three or more fingers, or a pier path three or more others branch from, fills like a
+marina's even where no marina point reaches it. Berths are hashed from world positions, so they
+are the same on every visit and across tile edges. Docks mapped as outlines on the water, which
+the land cover would draw on the ground beneath the water surface, get a deck: 0.45 m above the
+water for a floating dock, 1.8 m for a pier wider than 10 m.
+
+The same tiles give each tile a clearance field (meters of open water around each cell). Boats
+under way (speedboats planing, sailboats under sail, fishing boats and the odd tug) appear
+220 to 1,500 m from the camera on open water, steer by looking ahead through the field, turn
+toward the nearest open bearing when the way closes, and leave beyond 2.1 km. They leave a foam
+wake. A sailboat trims its sails to the wind and heels to leeward as they fill (see
+[boats](boats.md#in-earth-view-and-world-explorer)); hosts pass the wind as `wind`. Moored and
+cruising boats both block a boat the player drives. A boat under way gives way
+to a swimmer (`swimmers` given to `EarthHarbors.update`): within 30 m of its hull, or ahead of it
+within its stopping distance, it heaves to and holds its heading (turning away from one too close
+ahead to stop short of), and goes on once they are 15 m farther off.
+
+A moored boat can be boarded: hosts pass `moorings: () => harbors` to `EarthVehicles`, as the Earth
+view and World Explorer do, and a walker beside one presses **R** to take it out (see
+[boats](boats.md#in-earth-view-and-world-explorer)). So can a boat under way that has hove to for
+a swimmer, once it is at rest. The dock decks are solid, for walkers and for the boats that meet
+them.
+
+Every boat is an instance of the shared vehicle-proxy material: the nearest moored boats and the
+boats under way within 700 m as their content model's hull and deck (interior and lettering left
+off, a moored sailboat's sail furled, the livery's paint as an instance colour), the rest as a
+proxy of about a hundred triangles. Quality tiers cap moored boats drawn at
+0/300/600/900/1400/2000, of them as models 0/24/48/96/144/200, and boats under way at
+0/1/2/3/4/5 (`mooredBoats`, `mooredBoatModels` and `cruisingBoats` in the tier's `ambient`).
+`ambient: { boats: false }` turns them off with the ferries; World Explorer accepts `?boats=0`.
+`stats().harbors` reports berths, boats drawn and boats under way.
+
 Content hosts populate `types.boat` with `AmbientVehicleType` entries whose `waterway` is
 `"ferry"` or `"channel"`, and supply full models through the existing renderer vehicle adapter
 (with empty wheel lists). The Earth content adapter derives these from `ambientRole` automatically.
@@ -520,6 +620,9 @@ is a pure function of the junction and the tick.
 
 `ambient.observer` and `ambient.policy` are commands, so replays reproduce where the ring was and
 how busy it was. A host's `setBudget` caps are not recorded; hosts reapply them after a restore.
+`addPedestrian` and `despawnAll` are a host's own changes to world state, not commands: a replay
+of the command log has them only if the host makes the same call at the same tick. Who sits in a
+car adds no state at all.
 
 The simulation is kinematic: agents follow lanes instead of running the vehicle solver. On a
 laptop, 300 cars, 60 pedestrians, four trains and four aircraft step in 1 to 2 ms per tick.
@@ -531,11 +634,21 @@ most one tile every 200 ms. In the engine repository,
 
 - Map data has no turn restrictions or speed limits. Speeds follow the road class, and lane
   counts follow the width when OSM does not give them.
-- Aircraft fly straight lines. They do not taxi, circle or land beyond the approach.
+- Aircraft fly straight lines. They do not taxi, circle or land beyond the approach. A host that
+  needs an aircraft to take off from or land on a particular runway stages it: see
+  [Earth staging](earth-staging.md#runway-departures-and-arrivals).
 - Pedestrians keep to their lane and follow the walker ahead. They do not step around each other.
+- A lane keeps to the mapped line, so where the map folds a road back on itself there is no room
+  to turn in. On the inside lane of a hairpin of 150° or so, or round a roundabout a few metres
+  across, a car still swings round almost on the spot.
 - Agents do not open doors, board, or park. A walker can take a stopped car out of traffic (see
   [Taking a stopped car](#taking-a-stopped-car)); a parked car in the Earth view is a separate
   entity.
+- The people in a taken car appear on the footway beside it. They do not open a door or walk
+  there from the car, and the people drawn in cars do not move: no hands on the wheel, no turning
+  heads.
+- A back row is drawn only for body styles that always have one. A coupe, a pickup or a city car
+  carries two people at most, whatever the model seats.
 - A promoted pedestrian keeps its body but nothing of its walk: it stands until its actor
   behaviour moves it, and it never rejoins ambient life.
 

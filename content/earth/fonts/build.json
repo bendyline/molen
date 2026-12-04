@@ -38,19 +38,157 @@
       "license": "LibreBaskerville-OFL.txt"
     }
   ],
+  "signFaces": [
+    {
+      "id": "pacifico.regular",
+      "family": "Pacifico",
+      "source": "Pacifico-Regular.ttf",
+      "sourceSha256": "5b6c0d5334a7bf77dea52b975c5a0c408878c0f7115ed5b6fb151f634b7bf701",
+      "license": "Pacifico-OFL.txt",
+      "glyphs": 323
+    },
+    {
+      "id": "sign.slab",
+      "family": "Molen Sign Slab",
+      "source": "AlfaSlabOne-Regular.ttf",
+      "sourceSha256": "28664afa698a3393bd5a29eec750230a0645c5301d62200e5f2d3a027fb2299d",
+      "license": "AlfaSlabOne-OFL.txt",
+      "glyphs": 325
+    },
+    {
+      "id": "anton.regular",
+      "family": "Anton",
+      "source": "Anton-Regular.ttf",
+      "sourceSha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+      "license": "Anton-OFL.txt",
+      "glyphs": 330
+    },
+    {
+      "id": "sign.round",
+      "family": "Molen Sign Round",
+      "source": "LilitaOne-Regular.ttf",
+      "sourceSha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
+      "license": "LilitaOne-OFL.txt",
+      "glyphs": 206
+    },
+    {
+      "id": "sign.display",
+      "family": "Molen Sign Display",
+      "source": "AbrilFatface-Regular.ttf",
+      "sourceSha256": "5971d4a3758a922a9fedc7f6fb825a96341a2e718c45a4b2c9a6b417c8c4dbe9",
+      "license": "AbrilFatface-OFL.txt",
+      "glyphs": 326
+    },
+    {
+      "id": "caveat-brush.regular",
+      "family": "Caveat Brush",
+      "source": "CaveatBrush-Regular.ttf",
+      "sourceSha256": "e565bd7bffd895ca64f8d1cb77c816b9b38d9c010246386a07c9648592f6f282",
+      "license": "CaveatBrush-OFL.txt",
+      "glyphs": 325
+    },
+    {
+      "id": "poppins.semibold",
+      "family": "Poppins",
+      "source": "Poppins-SemiBold.ttf",
+      "sourceSha256": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+      "license": "Poppins-OFL.txt",
+      "glyphs": 305
+    }
+  ],
   "glyphAtlases": [
     {
       "id": "molen.earth.signs",
       "faces": [
         "overpass.semibold",
         "overpass.regular",
-        "sign.serif"
+        "sign.serif",
+        "pacifico.regular",
+        "sign.slab",
+        "anton.regular",
+        "sign.round",
+        "sign.display",
+        "caveat-brush.regular",
+        "poppins.semibold",
+        "sign.icons"
       ],
-      "outputSha256": "7ea80098524838bd5f9880b7af036e69a0e31d572b268f669783d64e1cbec56a",
+      "icons": {
+        "source": "scripts/sign-icons.mjs",
+        "count": 63
+      },
+      "outputSha256": "48de5c3a91317f88d9673d7066c89217842cbdaa164e48a2d091e179dd100ed8",
       "pages": [
         {
           "path": "signs.glyphs.0.r8",
-          "sha256": "c28c6441f1b55a60dc636107911297187b54c011d4a5b52389c2786c68756cbd"
+          "sha256": "8e017ce85de9b299b3311faf326960c1ea3da291a1f09fe328d4e9fa5e5dabd7"
+        },
+        {
+          "path": "signs.glyphs.1.r8",
+          "sha256": "668205a62dae935c845dcdd0f9b8a9985f1193d88003a3ddeffe08e2659b5d2f"
+        }
+      ]
+    }
+  ],
+  "glyphOutlines": [
+    {
+      "id": "molen.earth.signs",
+      "generator": "scripts/glyph-outlines.mjs",
+      "outputSha256": "ddb365b99cd7eed166a52815ccba3d17a67246a196cfd39beeb1b57db373f825",
+      "faces": [
+        {
+          "id": "overpass.semibold",
+          "path": "signs.outlines.overpass.semibold.json",
+          "sha256": "720613a609f7ff4fcebcbd74b05269045be20690643cad87039a1417c2495f7f"
+        },
+        {
+          "id": "overpass.regular",
+          "path": "signs.outlines.overpass.regular.json",
+          "sha256": "e607a7f89093dc02b3f401182ceb8ab0ab5a4382d365bc8d7dbca30005029941"
+        },
+        {
+          "id": "sign.serif",
+          "path": "signs.outlines.sign.serif.json",
+          "sha256": "2715fa7e4729e77767459b28b2dd1d29f21263a156b38482fddf1c8586730cfb"
+        },
+        {
+          "id": "pacifico.regular",
+          "path": "signs.outlines.pacifico.regular.json",
+          "sha256": "1467ee586cb135e968525bf9d1f57fe25b585259c0a0d29d6c6c454c09a3898e"
+        },
+        {
+          "id": "sign.slab",
+          "path": "signs.outlines.sign.slab.json",
+          "sha256": "b3df3472e0fa61d9dedd2de24fb2af85d4fe578f5dc59973cc633b51107ca566"
+        },
+        {
+          "id": "anton.regular",
+          "path": "signs.outlines.anton.regular.json",
+          "sha256": "d722c4168fb20eb34a7fa626e1b4b98bc30afb7aafc4faf871af992904583dfd"
+        },
+        {
+          "id": "sign.round",
+          "path": "signs.outlines.sign.round.json",
+          "sha256": "89bbb9c97f94487636c16f41cccb24e8f10dab7794c1f19b29aba9feafbe85a3"
+        },
+        {
+          "id": "sign.display",
+          "path": "signs.outlines.sign.display.json",
+          "sha256": "950bc8fb0dc13151bad3d3f4e6b1ba9cb462e28871b68cf5bebd72efec277c7e"
+        },
+        {
+          "id": "caveat-brush.regular",
+          "path": "signs.outlines.caveat-brush.regular.json",
+          "sha256": "23ba70e763bfe7465f637d9cfb8e4a26ad9cc705b5a7b6d198e1dfc1eae1e5ab"
+        },
+        {
+          "id": "poppins.semibold",
+          "path": "signs.outlines.poppins.semibold.json",
+          "sha256": "b801dddb03d0610a01cb39fe9c1ddef8640cca6623fb321484240cd30590ec31"
+        },
+        {
+          "id": "sign.icons",
+          "path": "signs.outlines.sign.icons.json",
+          "sha256": "b287d944a25685934ff9b427132123e610809305fab371500c840ae104f78e0b"
         }
       ]
     }

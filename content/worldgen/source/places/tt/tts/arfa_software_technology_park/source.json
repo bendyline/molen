@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arfa_software_technology_park",
+  "kind": "static-structure",
+  "title": "Arfa Software Technology Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arfa_software_technology_park",
+        "output": "assets/places/tt/tts/arfa_software_technology_park/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:234ccd297bdf6d47d6eeb0cdea3ce42ac718fc860607d1c7b21e6c5020f97bea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/arfa-technology-park.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

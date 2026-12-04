@@ -1,0 +1,224 @@
+{
+  "id": "disseny_hub_barcelona",
+  "assetId": "molen.worldgen.structure.disseny_hub_barcelona",
+  "title": "Disseny Hub Barcelona",
+  "category": "design museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.18758,
+    "latitude": 41.40242
+  },
+  "visualBrief": "An angular zinc gallery projects over a sheltered glazed foyer. It rises above a lower street-level museum with a broad pool, ramp and external stair.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points northwest toward the Plaça de les Glòries and the cantilever. The lower Àvila arrival is at the opposite end.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architects": "MBM Arquitectes",
+    "museumOpened": 2014,
+    "upperGalleryVolumeHeightMeters": 14,
+    "upperLevels": 4,
+    "form": "Two volumes meet across a site grade change",
+    "exteriorCladding": "Pre-patinated zinc panels and glass"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://arquitecturaviva.com/works/disseny-hub-barcelona",
+    "https://www.dissenyhub.barcelona/sites/default/files/press_files/press_kit_museu_del_disseny_ang_2018.pdf",
+    "https://www.dissenyhub.barcelona/en/file/11091/download?token=gqnttaek#page=25",
+    "https://elpais.com/quadern/art-i-arquitectura/2025-03-01/dhub-canviar-perque-tot-segueixi-igual.html",
+    "https://www.dissenyhub.barcelona/en/getting-here",
+    "https://bcnsostenible.cat/en/web/punt/barcelona-centre-de-disseny-bcd",
+    "https://bcnsostenible.cat/en/web/punt/museu-del-disseny-de-barcelona-3",
+    "https://www.biennalciutatoberta.barcelona/edicio2020/es/espacios/museu-del-disseny-de-barcelona",
+    "https://whc.unesco.org/en/statesparties/es/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      2.18758,
+      41.40242
+    ],
+    "heading": -2.27,
+    "groundModelY": 0,
+    "source": "https://www.dissenyhub.barcelona/en/getting-here",
+    "sourceDocument": "site-reference.json",
+    "note": "The museum documents both Glòries and d’Àvila entrances. Use the approximate center of the upper gallery between independent venue controls as the draft origin. The antiparallel extension of Carrer d’Àvila toward Plaça de les Glòries gives the northwest heading. Individual pins describe different approaches, so native review should fit the folded gallery, both entrance elevations and pond independently."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sp/sp3/disseny_hub_barcelona/models/zinc-stapler.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "ground": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.79,
+            "metallic": 0.035
+          },
+          "zinc": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.59,
+            "metallic": 0.2
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.12
+          },
+          "water": {
+            "localRef": "palette:#a6dfd6",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.02
+          },
+          "terrace": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model includes the projecting zinc gallery, the lower approach, a schematic pool and the stair along the façade. Interiors and adjacent Parc de les Glòries site work are separate.",
+    "The upper gallery height follows published architecture. Grade transition, cladding strips, exact front projection and pool length require local mapping checks."
+  ],
+  "qaCameras": [
+    {
+      "name": "glories-zinc-cantilever",
+      "position": [
+        63,
+        24,
+        91
+      ],
+      "lookAt": [
+        0,
+        11,
+        6
+      ],
+      "fov": 53
+    },
+    {
+      "name": "lower-pool-frontage",
+      "position": [
+        67,
+        10,
+        -59
+      ],
+      "lookAt": [
+        2,
+        9,
+        -15
+      ],
+      "fov": 53
+    },
+    {
+      "name": "angled-roofs-and-pond",
+      "position": [
+        -49,
+        88,
+        51
+      ],
+      "lookAt": [
+        0,
+        7,
+        -1
+      ],
+      "fov": 58
+    },
+    {
+      "name": "covered-glories-arrival",
+      "position": [
+        -19,
+        8.8,
+        54
+      ],
+      "lookAt": [
+        0,
+        13,
+        12
+      ],
+      "fov": 64
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    69,
+    22.579999923706055,
+    91
+  ],
+  "actualBounds": {
+    "min": [
+      -34,
+      0,
+      -45
+    ],
+    "max": [
+      35,
+      22.579999923706055,
+      46
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1456,
+    "vertices": 2912,
+    "materials": 7,
+    "bytes": 126304,
+    "sha256": "sha256:a1e86194aeee0fc55eaaa209e82912d0d00e9496c1c84becd7eeea493433da3b"
+  }
+}

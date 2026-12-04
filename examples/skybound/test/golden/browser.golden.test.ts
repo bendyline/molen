@@ -41,10 +41,13 @@ it('plays the built Worker game under a hosting subpath and restarts cleanly', a
     );
     await mkdir('.artifacts', { recursive: true });
     await page.screenshot({ path: '.artifacts/start.png' });
-    await page.keyboard.down('KeyD');
-    await page.waitForFunction(() => Number(document.querySelector('canvas')?.dataset.x) > 1);
+    // Jump from where the player stands, then run. A held Space jumps once, so a jump pressed
+    // after the run starts is lost if the player has already run off the start island's edge
+    // (about a second at 7 m/s), which a loaded CI runner managed on 2026-12-03.
     await page.keyboard.down('Space');
     await page.waitForFunction(() => Number(document.querySelector('canvas')?.dataset.y) > 2);
+    await page.keyboard.down('KeyD');
+    await page.waitForFunction(() => Number(document.querySelector('canvas')?.dataset.x) > 1);
     await page.keyboard.up('Space');
     await page.keyboard.up('KeyD');
     await page.screenshot({ path: '.artifacts/playing.png' });

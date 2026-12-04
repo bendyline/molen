@@ -1,0 +1,252 @@
+{
+  "id": "baotou_grand_theatre",
+  "assetId": "molen.worldgen.structure.baotou_grand_theatre",
+  "title": "Baotou Grand Theatre",
+  "category": "performing arts theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 109.92007970809937,
+    "latitude": 40.62561012813137
+  },
+  "visualBrief": "Deep red stepped terracotta slabs with noticeably different layers and a low angular road-facing lobby below the folded auditorium roof and higher stage volume.",
+  "size": [
+    253.01746368408203,
+    31.31000018119812,
+    93.4894027709961
+  ],
+  "actualBounds": {
+    "min": [
+      -144.065673828125,
+      -1.7200000286102295,
+      -50.42900085449219
+    ],
+    "max": [
+      108.95178985595703,
+      29.59000015258789,
+      43.060401916503906
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Signed main theatre axis W1060003839. +X northwest along the frontage and +Z northeast toward Theatre Road.",
+    "origin": "Named retained theatre POI at approximate dressed entry grade"
+  },
+  "sourceFacts": [
+    "Opening coverage names the mountain strata inspiration, purple-red terracotta and horseshoe house.",
+    "The operator’s public image shows the central media panel and glazed wings.",
+    "A labelled event site plan and exact W1060003839 shape preserve independent public grounds, theater road and convention center."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://inews.nmgnews.com.cn/system/2013/08/28/011117270.shtml",
+    "https://www.10100.com/article/41411580",
+    "https://patentimages.storage.googleapis.com/68/64/31/cd6ed467c6500d/CN112536576A.pdf#page=5",
+    "https://xempower.icloud.imagiclouds.com/other/1d/d7/84/4023721dd123fc58c3743a6a09.pdf#page=12",
+    "https://pstn.com.cn/jclt/64.html",
+    "https://www.openstreetmap.org/way/1060003839",
+    "https://www.openstreetmap.org/way/1060003838"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      109.92007970809937,
+      40.62561012813137
+    ],
+    "heading": 2.5302479867811463,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1060003839",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Use exact theatre outline and northeast frontage aligned to Theatre Road. The convention center and science museum remain independent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Floor heights, stage volume and roof facets are exterior estimates.",
+    "The broad main entrance follows the documented road-facing frontage and retained terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "road-facing exterior",
+      "position": [
+        63,
+        39,
+        181
+      ],
+      "lookAt": [
+        -14,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "rear auditorium massing",
+      "position": [
+        48,
+        45,
+        -182
+      ],
+      "lookAt": [
+        -20,
+        13,
+        -8
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wr/wrn/baotou_grand_theatre/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "terracotta": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.93
+      },
+      "fold": {
+        "slot": "trim",
+        "graph": "clay_fired",
+        "roughness": 0.93
+      },
+      "terrace": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.92
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.58
+      },
+      "screen": {
+        "slot": "trim",
+        "graph": "metal_copper",
+        "roughness": 0.77
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "terracotta": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.93
+          },
+          "fold": {
+            "slot": "trim",
+            "graph": "clay_fired",
+            "roughness": 0.93
+          },
+          "terrace": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "screen": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.77
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "terracotta": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.93
+          },
+          "fold": {
+            "slot": "trim",
+            "graph": "clay_fired",
+            "roughness": 0.93
+          },
+          "terrace": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "screen": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.77
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1029,
+    "vertices": 2085,
+    "materials": 6,
+    "bytes": 91224,
+    "sha256": "sha256:a81222aa86eabd751af23fa41a9d2efceeb9cc635a0945d6ea5d143f6aad2486"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ambedkar_memorial_stupa_lucknow",
+  "kind": "static-structure",
+  "title": "Ambedkar Memorial Stupa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ambedkar_memorial_stupa_lucknow",
+        "output": "assets/places/tu/tuc/ambedkar_memorial_stupa_lucknow/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e29bd1e7ca05db7c7c30c6877cbe4f0d78c32af39bf5ec4cd39d7c03a244a5ff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/memorial-stupa.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

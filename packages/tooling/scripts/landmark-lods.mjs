@@ -10,6 +10,7 @@ import { copyToDocument, prune, uninstance, weld } from '@gltf-transform/functio
 import { MeshoptSimplifier } from 'meshoptimizer';
 import { writeIndex as writeFile } from '../../worldgen/scripts/structure-model-files.mjs';
 import { convexDerivative } from './landmark-hulls.mjs';
+import { bakeSkylineColors, SKYLINE_COLOR_INPUTS } from './landmark-skyline-colors.mjs';
 
 export const LANDMARK_LOD_RECIPE = 1;
 export const LANDMARK_LOD_LEVELS = [
@@ -20,12 +21,16 @@ export const LANDMARK_LOD_LEVELS = [
 ];
 const hash = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
 const MAX_EXACT_DRAW_CALLS = 12;
-const recipeHash = hash(
+/** Every input of the derivatives besides the master: these scripts and the colors they bake. */
+export const LANDMARK_LOD_RECIPE_HASH = hash(
   (
     (await readFile(new URL(import.meta.url), 'utf8')) +
-    (await readFile(new URL('./landmark-hulls.mjs', import.meta.url), 'utf8'))
+    (await readFile(new URL('./landmark-hulls.mjs', import.meta.url), 'utf8')) +
+    (await readFile(new URL('./landmark-skyline-colors.mjs', import.meta.url), 'utf8')) +
+    SKYLINE_COLOR_INPUTS
   ).replace(/\r\n?/g, '\n'),
 );
+const recipeHash = LANDMARK_LOD_RECIPE_HASH;
 const logger = { debug() {}, info() {}, warn: console.warn, error: console.error };
 const io = () =>
   new NodeIO()
@@ -344,8 +349,14 @@ async function derivative(source, parts, bounds, target, flat = false) {
   scene.addChild(result.createNode('runtime-landmark').setMesh(mesh));
   const materials = [...new Set(best.groups.map((group) => group.material).filter(Boolean))];
   const copied = copyToDocument(result, source, materials);
+  // glTF's default metallic factor is 1: a skyline left at it drew as rough dark metal.
   const skylineMaterial = flat
-    ? result.createMaterial('landmark-skyline').setRoughnessFactor(0.85)
+    ? result.createMaterial('landmark-skyline').setRoughnessFactor(0.85).setMetallicFactor(0)
+    : undefined;
+  // The one-color level shows the master's look face by face, not the colors of the few
+  // vertices simplification kept (see bakeSkylineColors). Rays reach past the level's error.
+  const faceColors = flat
+    ? bakeSkylineColors(parts, best.groups, Math.max(errorMeters, extent * 0.004))
     : undefined;
   let triangles = 0;
   for (const group of best.groups) {
@@ -366,13 +377,14 @@ async function derivative(source, parts, bounds, target, flat = false) {
       ];
       const length = Math.hypot(...normal);
       if (length < 1e-12) continue;
+      const faceColor = faceColors?.[triangles];
       triangles++;
       for (const vertex of vertices) {
         p.push(...vertex.position);
         n.push(...normal.map((value) => value / length));
         uv.push(...vertex.uv.slice(0, 2));
         tint.push(
-          ...vertex.color
+          ...(faceColor ?? vertex.color)
             .slice(0, 3)
             .map((value) => Math.round(Math.min(1, Math.max(0, value)) * 255)),
         );
@@ -415,7 +427,12 @@ async function derivative(source, parts, bounds, target, flat = false) {
   };
 }
 
-export async function buildLandmarkLods(sidecarPath, { force = false } = {}) {
+/**
+ * `skyline: false` is for callers that write their own skyline over level 0 (authored and
+ * source-local skylines): the derived one, the costliest level to simplify and bake, is not
+ * built, and level 0 is left as a bare entry for the caller to replace.
+ */
+export async function buildLandmarkLods(sidecarPath, { force = false, skyline = true } = {}) {
   await MeshoptSimplifier.ready;
   const sidecar = JSON.parse(await readFile(sidecarPath, 'utf8'));
   const directory = dirname(sidecarPath);
@@ -511,6 +528,10 @@ export async function buildLandmarkLods(sidecarPath, { force = false } = {}) {
   }
   const levels = [];
   for (const level of LANDMARK_LOD_LEVELS) {
+    if (level.name === 'skyline' && !skyline) {
+      levels.push({ name: level.name, file: `model.${level.name}.glb` });
+      continue;
+    }
     const output =
       level.name !== 'skyline' && exact && triangleCount <= level.triangles
         ? exact

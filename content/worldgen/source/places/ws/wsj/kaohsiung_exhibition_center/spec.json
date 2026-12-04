@@ -1,0 +1,235 @@
+{
+  "id": "kaohsiung_exhibition_center",
+  "assetId": "molen.worldgen.structure.kaohsiung_exhibition_center",
+  "title": "Kaohsiung Exhibition Center",
+  "category": "exhibition centre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.29846370220184,
+    "latitude": 22.607810854103974
+  },
+  "visualBrief": "Harbor exhibition hall with two long wave-like shells, a triangular silver roof grid and a sheltered public street between the wings.",
+  "size": [
+    262.7035140991211,
+    41.05451202392578,
+    140.125
+  ],
+  "actualBounds": {
+    "min": [
+      -139.8035125732422,
+      -13.899999618530273,
+      -75.44249725341797
+    ],
+    "max": [
+      122.9000015258789,
+      27.154512405395508,
+      64.68250274658203
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local X follows the long roof axis from the harbor to the city. The retained transport side is east.",
+    "origin": "Named retained exhibition center control point."
+  },
+  "sourceFacts": [
+    "COX Architecture documents the wave structure, triangular cladding, glazed roof areas and the open public street connecting the city and harbor.",
+    "The retained named relation supplies the exact overall plan, including its asymmetrical curved ends, and a 27 m height.",
+    "Published venue drawings locate the distinct North and South exhibition volumes and the outdoor harbor precinct."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.coxarchitecture.com.au/project/kaohsiung-exhibition-centre/",
+    "https://khh.travel/en/attractions/detail/382",
+    "https://cloudcdn.taiwantradeshows.com.tw/2024/foodkh/manual-en/exhibitor-manual-en.pdf#page=27",
+    "https://www.openstreetmap.org/relation/6464911"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.29846370220184,
+      22.607810854103974
+    ],
+    "heading": 0.338,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/6464911",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The exact R6464911 envelope defines the two halls. The covered public street follows the documented visual alignment between them."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The adopted wave and material panel shapes interpret the exterior within its measured plan and documented size. The quay, rail stop and surrounding park remain independent."
+  ],
+  "qaCameras": [
+    {
+      "name": "harbor approach",
+      "position": [
+        -196,
+        64,
+        145
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "city approach",
+      "position": [
+        181,
+        31,
+        -144
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsj/kaohsiung_exhibition_center/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "cladding": {
+        "graph": "metal_painted",
+        "slot": "wall",
+        "roughness": 0.72,
+        "metallic": 0.28
+      },
+      "roof": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.63,
+        "metallic": 0.3
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.59,
+        "metallic": 0.25
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.23,
+        "metallic": 0.19
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "cladding": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.72,
+            "metallic": 0.28
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.63,
+            "metallic": 0.3
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.59,
+            "metallic": 0.25
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.23,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "cladding": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.72,
+            "metallic": 0.28
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.63,
+            "metallic": 0.3
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.59,
+            "metallic": 0.25
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.23,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 17931,
+    "vertices": 37557,
+    "materials": 5,
+    "bytes": 1570524,
+    "sha256": "sha256:19bcd9ddb22a582212f0ec74282ef8e6807bbe5f7015f1d8eb2c86baf352de67"
+  }
+}

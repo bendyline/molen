@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museo_del_noreste_monterrey",
+  "kind": "static-structure",
+  "title": "Museo del Noreste",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museo_del_noreste_monterrey",
+        "output": "assets/places/9u/9u8/museo_del_noreste_monterrey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2218e5fca3c59706cc92a347d9315ae4a52464ef9a03db44be29c6a9514aae59"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

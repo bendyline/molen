@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.adwa_victory_memorial_museum",
+  "kind": "static-structure",
+  "title": "Adwa Victory Memorial Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.adwa_victory_memorial_museum",
+        "output": "assets/places/sc/sce/adwa_victory_memorial_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:502572d1cfad1b8cbaffa988eda03baf708112478c9f9fac2980fbfd04356355"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/adwa-memorial.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

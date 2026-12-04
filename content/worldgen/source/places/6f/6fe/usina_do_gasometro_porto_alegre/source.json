@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.usina_do_gasometro_porto_alegre",
+  "kind": "static-structure",
+  "title": "Usina do Gasômetro",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.usina_do_gasometro_porto_alegre",
+        "output": "assets/places/6f/6fe/usina_do_gasometro_porto_alegre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e192250e1fe1a59cfeb4876de237ea1c42987f716588f48a03f955d0f0f58a9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/usina-gasometro.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

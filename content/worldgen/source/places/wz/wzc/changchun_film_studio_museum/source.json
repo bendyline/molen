@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.changchun_film_studio_museum",
+  "kind": "static-structure",
+  "title": "Changchun Film Studio Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.changchun_film_studio_museum",
+        "output": "assets/places/wz/wzc/changchun_film_studio_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c7ff7e2256c1423340c052f6e1c18eb258d53d1fae959778f04d4d22d1f067b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/changchun-film-studio.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "id": "surat_fort",
+  "assetId": "molen.worldgen.structure.surat_fort",
+  "title": "Surat Fort (Surat Castle)",
+  "category": "fort",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 72.81775,
+    "latitude": 21.19627
+  },
+  "visualBrief": "Irregular square of rough stone curtain walls with four round bastions, pale crenellations, east gatehouse, drawbridge and red-tiled galleries.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces east toward the existing Chowk Bazaar gate. The Tapi-facing ramparts are on the opposite side."
+  },
+  "sourceFacts": {
+    "publishedBastionHeightMeters": 12.2,
+    "publishedWallThicknessMeters": 4.1,
+    "documentedCornerBastions": 4,
+    "restorationInaugurated": 2022
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.suratmunicipal.gov.in/TheCity/SuratFort",
+    "https://www.suratmunicipal.gov.in/Services/SuratFortHome",
+    "https://www.suratmunicipal.gov.in/Services/SuratFortGalleries",
+    "https://censusindia.gov.in/nada/index.php/catalog/423/download/1340/DH_2011_2425_PART_B_DCHB_SURAT.pdf#page=5",
+    "https://indianexpress.com/article/cities/ahmedabad/know-your-city-surat-fort-port-travellers-thriving-gujarat-8963629/lite/",
+    "https://mapcarta.com/W553850674",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      72.81775,
+      21.19627
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/553850674",
+    "sourceDocument": "site-reference.json",
+    "note": "Named castle way establishes the enclosure. India's Census identifies the standing east-facing gate. The restored current appearance follows municipality photographs. An older north entrance is documented separately within the castle. Draft footprint still needs polygon and riverbank fit."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/te/teg/surat_fort/models/tapi-restored-round-bastions.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "walls": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "plaster": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.3,
+            "roughness": 0.64
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.05,
+            "roughness": 0.9
+          },
+          "openings": {
+            "localRef": "palette:#ffffff",
+            "name": "deep arch and shutter recesses",
+            "slot": "window",
+            "metallic": 0.04,
+            "roughness": 0.72
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-gate-and-drawbridge",
+      "position": [
+        52,
+        35,
+        93
+      ],
+      "lookAt": [
+        0,
+        8,
+        4
+      ],
+      "fov": 51
+    },
+    {
+      "name": "restored-gatehouse",
+      "position": [
+        8,
+        9,
+        57
+      ],
+      "lookAt": [
+        0,
+        9,
+        14
+      ],
+      "fov": 56
+    },
+    {
+      "name": "tapi-wall-and-courtyard",
+      "position": [
+        -75,
+        79,
+        -87
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    78.20000076293945,
+    16.969999313354492,
+    91.47763061523438
+  ],
+  "actualBounds": {
+    "min": [
+      -38.5,
+      0,
+      -39.17763137817383
+    ],
+    "max": [
+      39.70000076293945,
+      16.969999313354492,
+      52.29999923706055
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3948,
+    "vertices": 7600,
+    "materials": 6,
+    "bytes": 324688,
+    "sha256": "sha256:b34e71c3ba3c94e6b122ed33b7afa9dff14bfa3903c79d478011381f01a45267"
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "id": "handan_museum",
+  "assetId": "molen.worldgen.structure.handan_museum",
+  "title": "Handan Museum",
+  "category": "museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.51701581478119,
+    "latitude": 36.61005909482769
+  },
+  "visualBrief": "Broad curved bronze-green exhibition cylinder with dense vertical ribs, a shallow pale parapet, and a recessed pale entrance framing glazing on its public frontage.",
+  "size": [
+    110.28230285644531,
+    37.799999952316284,
+    92.85678100585938
+  ],
+  "actualBounds": {
+    "min": [
+      -55.141151428222656,
+      -2.299999952316284,
+      -43.20588302612305
+    ],
+    "max": [
+      55.141151428222656,
+      35.5,
+      49.65089797973633
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X east and +Z south. The long foyer faces southwest towards Fudong Street and the Renmin East Road court.",
+    "origin": "Named west-wing museum point at approximate entrance grade."
+  },
+  "sourceFacts": [
+    "The new museum opened as the west wing of the Handan Cultural Arts Centre in 2020.",
+    "The museum’s six above-ground storeys occupy a 35.5-metre rounded volume.",
+    "Current exterior references show a vertical green ribbed wall and a pale glazed lobby at its base."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://whly.hebei.gov.cn/c/2020-11-17/560860.html",
+    "https://wenwu.hebei.gov.cn/system/2023/09/27/030253869.shtml",
+    "https://www.museumschina.cn/museums/details?id=202208221749541889",
+    "https://you.ctrip.com/sight/handan495/135007.html",
+    "https://www.thepaper.cn/newsDetail_forward_9988621",
+    "https://www.openstreetmap.org/way/1337305945"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.51701581478119,
+      36.61005909482769
+    ],
+    "heading": 0,
+    "groundModelY": 0.18,
+    "source": "https://www.openstreetmap.org/way/1337305945",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The dark ribbed west-wing museum follows W1337305945. The pale glazed lobby is approximated within the signed southwest frontage. The independently placed theatre, library, pools and public courts remain visible."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The glazing divisions and the door location along the southwest public frontage are approximate.",
+    "Exterior of the named modern museum shell. The exact site footprint and the native side grounds are kept. The threshold follows eleven measured forecourt surfaces."
+  ],
+  "qaCameras": [
+    {
+      "name": "southwest entrance",
+      "position": [
+        -85,
+        31,
+        99
+      ],
+      "lookAt": [
+        -10,
+        13,
+        9
+      ],
+      "fov": 44
+    },
+    {
+      "name": "rear ribbed wall",
+      "position": [
+        109,
+        51,
+        -90
+      ],
+      "lookAt": [
+        3,
+        16,
+        -8
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/ww9/handan_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "rib": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "metal_standing_seam",
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.96
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.65
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.98
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rib": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.65
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rib": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.96
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.65
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2812,
+    "vertices": 5744,
+    "materials": 6,
+    "bytes": 244356,
+    "sha256": "sha256:a22320122cc89273a725e9c5a259607bb25972d140128608a0dba1497c35bbd9"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.his_majestys_theatre_perth",
+  "kind": "static-structure",
+  "title": "His Majesty’s Theatre, Perth",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.his_majestys_theatre_perth",
+        "output": "assets/places/qd/qd6/his_majestys_theatre_perth/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d6fed30534eed889f5dfdaf7247e3b761f5c0cab496fb01f47bc63e7f8fa6891"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

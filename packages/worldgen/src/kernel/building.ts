@@ -6,6 +6,7 @@
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import type { ArchStyleDoc } from './archstyle-types';
 import { buildBuildingAccess } from './building-access';
+import { buildingSigns } from './building-signs';
 import { buildYardFence } from './building-yard';
 import { buildCrowns } from './crowns';
 import {
@@ -34,16 +35,17 @@ import type { MeshBufferBuilder } from './mesh-buffers';
 import { type PropPlacement, placeProps, type RidgeLine, yawForDirection } from './props';
 import { type BuildingRecipe, resolveBuildingRecipe, visibleProps } from './recipe';
 import type { Wing } from './rectangles';
-import { buildRoofDormers } from './roof-details';
+import { buildCrossGable, buildRoofDormers } from './roof-details';
 import {
   buildDeckRoof,
   buildFlatRoof,
   buildSkillionRoof,
   buildWingRoof,
   type RoofSurfaces,
+  ridgeInset,
   type WingRoofKind,
 } from './roofs';
-import { aspectSeed, type PackIdentity } from './seed';
+import { aspectSeed, type PackIdentity, sampleRange, unit01 } from './seed';
 import type { SignPlacement } from './sign-mesh';
 import { buildStorefronts } from './storefronts';
 import type {
@@ -98,6 +100,8 @@ export interface BuildingGenerateInput {
   footprintOptions?: FootprintOptions;
   /** Render textured materials as vertex colors only (fewer mesh groups). */
   collapseMaterials?: boolean;
+  /** Material groups that stay textured through `collapseMaterials` (see `RecipeOptions`). */
+  keepMaterials?: ReadonlySet<string>;
   /** Budget fallback: retain roof shape and bounded facades; collapseMaterials defaults true. */
   simplified?: boolean;
   /** Generate real openings and storey metadata for lazy interiors laid out by this catalog. */
@@ -131,6 +135,90 @@ const MIN_PARTY_LENGTH = 3;
 const DECK_DEPTH = 0.3;
 /** Far more than any lift bank serves; a rough footprint can resolve to absurd heights. */
 const MAX_STOREYS = 120;
+/**
+ * Meters a floating building's float reaches below the water it rides on: enough to stay under a
+ * water surface the terrain samples a little differently from the level the request gives.
+ */
+const FLOAT_DRAFT = 0.8;
+/** A float's deck above the water (the style's foundation height), kept within these meters. */
+const FLOAT_FREEBOARD = { min: 0.2, max: 1.2 };
+/** How far a float reaches past the walls it carries, a walkway round the house, meters. */
+const FLOAT_APRON = { min: 0.45, max: 1.15 };
+
+/** Level ground at `height`: what a floating building and everything it carries stand on. */
+function deckGround(height: number): HeightSampler {
+  return {
+    sampleHeight: () => height,
+    slopeAt: () => 0,
+    normalAt: () => [0, 1, 0],
+  };
+}
+
+/**
+ * A floating building's float: a rectangular slab round its footprint's frame, `apron` wider on
+ * every side, from below the water up to the deck the building stands on. Floats are barges and
+ * log rafts, rectangular whatever the house on them, and a rectangle never folds on itself where
+ * an offset outline would at a notch.
+ */
+function buildFloat(
+  analysis: FootprintAnalysis,
+  waterline: number,
+  deck: number,
+  apron: number,
+  surface: { slot: MaterialSlot; ref: string; color: RGB },
+  out: MeshBufferBuilder,
+): void {
+  const [u0, v0, u1, v1] = ringBounds(analysis.localOutline);
+  const corners = (
+    [
+      [u0 - apron, v0 - apron],
+      [u1 + apron, v0 - apron],
+      [u1 + apron, v1 + apron],
+      [u0 - apron, v1 + apron],
+    ] as Vec2[]
+  ).map((point) => toWorld(analysis.frame, point));
+  const centre = toWorld(analysis.frame, [(u0 + u1) / 2, (v0 + v1) / 2]);
+  const bottom = waterline - FLOAT_DRAFT;
+  for (let index = 0; index < corners.length; index++) {
+    const a = corners[index] as Vec2;
+    const b = corners[(index + 1) % corners.length] as Vec2;
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (length < 1e-6) continue;
+    let nx = (b[1] - a[1]) / length;
+    let nz = -(b[0] - a[0]) / length;
+    // Outward, away from the middle of the float, whichever way the frame turns.
+    if (nx * ((a[0] + b[0]) / 2 - centre[0]) + nz * ((a[1] + b[1]) / 2 - centre[1]) < 0) {
+      nx = -nx;
+      nz = -nz;
+    }
+    out.addQuad(
+      surface.slot,
+      surface.ref,
+      [
+        [a[0], bottom, a[1]],
+        [b[0], bottom, b[1]],
+        [b[0], deck, b[1]],
+        [a[0], deck, a[1]],
+      ],
+      [nx, 0, nz],
+      [
+        [0, bottom - deck],
+        [length, bottom - deck],
+        [length, 0],
+        [0, 0],
+      ],
+      surface.color,
+    );
+  }
+  out.addConvexPolygon(
+    surface.slot,
+    surface.ref,
+    corners.map((point): [number, number, number] => [point[0], deck, point[1]]),
+    [0, 1, 0],
+    (point) => [point[0], point[2]],
+    surface.color,
+  );
+}
 
 /**
  * Map edges of the request outline (seams, party walls) onto the cleaned, possibly snapped build
@@ -187,6 +275,8 @@ function wingRoofKind(recipe: BuildingRecipe): WingRoofKind | undefined {
   switch (recipe.roof.type) {
     case 'gable':
     case 'hip':
+    case 'half-hip':
+    case 'gablet':
     case 'pyramid':
     case 'shed':
     case 'mansard':
@@ -257,7 +347,10 @@ export function generateBuilding(
     input.request,
     analysis,
     input.tier,
-    { collapseMaterials: collapse },
+    {
+      collapseMaterials: collapse,
+      ...(input.keepMaterials !== undefined ? { keepMaterials: input.keepMaterials } : {}),
+    },
   );
   const outline = analysis.rectilinear
     ? analysis.localOutline.map((point) => toWorld(analysis.frame, point))
@@ -265,7 +358,17 @@ export function generateBuilding(
   const holes = analysis.rectilinear
     ? analysis.localHoles.map((hole) => hole.map((point) => toWorld(analysis.frame, point)))
     : analysis.holes;
-  const fit = groundFit(input.request.groundOutline ?? outline, input.ground);
+  // A floating building's ground is its float's deck, wherever the map's ground under it lies (a
+  // lake bed, or a bank its outline reaches over): it and all it carries stand level on that.
+  const waterline = input.request.waterline;
+  const ground =
+    waterline === undefined
+      ? input.ground
+      : deckGround(
+          waterline +
+            Math.min(FLOAT_FREEBOARD.max, Math.max(FLOAT_FREEBOARD.min, recipe.foundationHeight)),
+        );
+  const fit = groundFit(input.request.groundOutline ?? outline, ground);
   const base =
     recipe.groundFit === 'platform-max' || input.interiors !== undefined
       ? fit.maxGround
@@ -274,9 +377,9 @@ export function generateBuilding(
         : fit.base;
   const wallBase = base + recipe.minHeight;
   if (input.request.access && recipe.minHeight === 0)
-    buildBuildingAccess(input.request.access, input.ground, out);
+    buildBuildingAccess(input.request.access, ground, out);
   if (input.request.yard?.driveway && recipe.minHeight === 0)
-    buildBuildingAccess(input.request.yard.driveway, input.ground, out);
+    buildBuildingAccess(input.request.yard.driveway, ground, out);
   let eave = wallBase + recipe.totalHeight;
   const foundationDepth = Math.max(0.05, recipe.foundationHeight);
   const bounds = ringBounds(outline);
@@ -292,6 +395,9 @@ export function generateBuilding(
     bounds,
     tier: input.tier,
   };
+  if (input.request.interiorLabels?.length)
+    record.interiorLabels = [...input.request.interiorLabels];
+  if (input.request.context) record.context = input.request.context;
   if (recipe.box) {
     record.roof = 'box';
     // A stand-in shows the building's mean colors, glass and textures included: the wall tint
@@ -306,7 +412,8 @@ export function generateBuilding(
       wallBase,
       recipe.totalHeight,
       standInTint(look.wall),
-      input.ground,
+      // A floating stand-in reaches down into its water, where its float would be.
+      waterline === undefined ? ground : deckGround(waterline),
       recipe.minHeight === 0 ? foundationDepth : undefined,
     );
     // A pitched building keeps a roof even as a stand-in: from above, roofs are what a
@@ -325,7 +432,7 @@ export function generateBuilding(
       input.request.yard.fence,
       input.request.identity,
       recipe.parts.wall.color,
-      input.ground,
+      ground,
       input.simplified === true ? Math.max(1, input.tier) : input.tier,
       out,
     );
@@ -335,8 +442,7 @@ export function generateBuilding(
     // Ground contact is structural: cheap tiers extend the existing walls without spending
     // extra vertices or material groups. Keep the platform, roof, and facade heights fixed.
     let minGround = fit.minGround;
-    for (const hole of holes)
-      minGround = Math.min(minGround, groundFit(hole, input.ground).minGround);
+    for (const hole of holes) minGround = Math.min(minGround, groundFit(hole, ground).minGround);
     if (minGround < base) wallBottom = minGround - foundationDepth;
   }
   const partSlots: ReadonlyArray<[MaterialSlot, keyof BuildingRecipe['parts']]> = [
@@ -370,10 +476,23 @@ export function generateBuilding(
   const party = outlineEdgesFor(input.request.partyEdges, input.request, outline);
   const closed: ReadonlySet<number> | undefined =
     party === undefined ? seams : new Set([...(seams ?? []), ...party]);
+  // A wall that carries a large sign takes no windows, at every detail tier, so none appear or
+  // vanish behind the sign as the building is drawn nearer or farther.
+  const signage = input.request.signage;
+  const signWall =
+    signage?.wallEdge !== undefined
+      ? outlineEdgesFor([signage.wallEdge], input.request, outline)
+      : undefined;
+  const blind: ReadonlySet<number> | undefined =
+    signWall === undefined ? party : new Set([...(party ?? []), ...signWall]);
   const partyAxis = party !== undefined ? partyWallAxis(analysis, outline, party) : undefined;
   let kind = wingRoofKind(recipe);
   // Between party walls a roof is gabled: a hip would slope down onto the neighbours.
-  if (partyAxis !== undefined && kind === 'hip' && recipe.roof.partyRidge !== undefined)
+  if (
+    partyAxis !== undefined &&
+    (kind === 'hip' || kind === 'half-hip' || kind === 'gablet') &&
+    recipe.roof.partyRidge !== undefined
+  )
     kind = 'gable';
   const keepRoofShape = recipe.lodKeep.includes('roof-shape');
   const wings = analysis.wings.filter(
@@ -417,7 +536,7 @@ export function generateBuilding(
           (recipe.totalHeight -
             (input.request.height !== undefined ? (recipe.roof.parapet?.height ?? 0) : 0)) /
             recipe.floors,
-          input.ground,
+          ground,
           seams,
         )
       : undefined;
@@ -491,9 +610,7 @@ export function generateBuilding(
         const near = toWorld(analysis.frame, nearMid);
         const far = toWorld(analysis.frame, farMid);
         shedDirection =
-          input.ground.sampleHeight(far[0], far[1]) >= input.ground.sampleHeight(near[0], near[1])
-            ? 1
-            : -1;
+          ground.sampleHeight(far[0], far[1]) >= ground.sampleHeight(near[0], near[1]) ? 1 : -1;
       }
       buildWingRoof(
         kind,
@@ -534,7 +651,36 @@ export function generateBuilding(
           dormerBudget,
         );
       }
-      if (kind === 'gable' || kind === 'hip') {
+      // One cross gable to a building, and only to one of a single wing. An L or a T has its
+      // cross wing already, and on its main wing's long wall the gable could stand where the
+      // other wing joins, inside that wing's roof.
+      if (
+        recipe.roof.crossGable !== undefined &&
+        usableWings.length === 1 &&
+        recipe.minHeight === 0 &&
+        !inRow
+      )
+        buildCrossGable(
+          kind,
+          {
+            wing: oriented,
+            frame: analysis.frame,
+            eave,
+            rise,
+            lowerRise: recipe.roof.lowerRise,
+            overhang: recipe.roof.overhang,
+            tier: geometryTier,
+            surfaces,
+            shedDirection,
+          },
+          recipe.roof.crossGable,
+          out,
+          // The pane comes with the facade's windows: a tier that draws none has a bare gable.
+          recipe.lodKeep.includes('facade-texture')
+            ? { slot: 'window', ref: recipe.parts.window.ref, color: recipe.parts.window.color }
+            : undefined,
+        );
+      {
         const along = oriented.longAxis === 'u';
         const a0 = along ? oriented.u0 : oriented.v0;
         const a1 = along ? oriented.u1 : oriented.v1;
@@ -542,10 +688,10 @@ export function generateBuilding(
         const b1 = along ? oriented.v1 : oriented.u1;
         const hd = (b1 - b0) / 2;
         const bc = (b0 + b1) / 2;
-        const hip = kind === 'hip';
-        if (!(hip && a1 - a0 <= 2 * hd * 1.15)) {
-          const r0 = hip ? a0 + hd : a0;
-          const r1 = hip ? a1 - hd : a1;
+        const inset = ridgeInset(kind, a1 - a0, hd);
+        if (inset !== undefined) {
+          const r0 = a0 + inset;
+          const r1 = a1 - inset;
           const yR = eave + hd * rise;
           const pa = toWorld(analysis.frame, along ? [r0, bc] : [bc, r0]);
           const pb = toWorld(analysis.frame, along ? [r1, bc] : [bc, r1]);
@@ -684,7 +830,7 @@ export function generateBuilding(
       ceiling: wallBase + Math.min(3, eave - wallBase) - 0.12,
     });
   const parkingSite = garage
-    ? createParkingSite(input.request, garage, wallBase, interiorStoreys, input.ground, seams)
+    ? createParkingSite(input.request, garage, wallBase, interiorStoreys, ground, seams)
     : undefined;
   const site =
     input.interiors !== undefined
@@ -704,7 +850,7 @@ export function generateBuilding(
           holes,
           wallBase,
           interiorStoreys[0]?.ceiling ?? wallBase,
-          input.ground,
+          ground,
           closed,
           interiorStoreys,
         ))
@@ -721,6 +867,23 @@ export function generateBuilding(
     wallBottom,
     site?.openings,
   );
+  if (waterline !== undefined && recipe.minHeight === 0)
+    buildFloat(
+      analysis,
+      waterline,
+      base,
+      Math.min(
+        sampleRange(FLOAT_APRON, unit01(aspectSeed(recipe.seed, 'float'), 0)),
+        // A narrow house keeps a narrow float: a walkway, not a raft twice its width.
+        Math.max(0.3, 0.15 * Math.min(analysis.width, analysis.depth)),
+      ),
+      {
+        slot: 'foundation',
+        ref: recipe.parts.foundation.ref,
+        color: recipe.parts.foundation.color,
+      },
+      out,
+    );
   // Reserve inexpensive open frames so distant interiors cannot exhaust the whole batch's
   // architecture budget before nearby buildings receive their materials and ornamentation.
   buildOpeningFrames(
@@ -797,7 +960,7 @@ export function generateBuilding(
             }
           : {}),
         ...(seams !== undefined ? { seamEdges: seams } : {}),
-        ...(party !== undefined ? { blindEdges: party } : {}),
+        ...(blind !== undefined ? { blindEdges: blind } : {}),
         ...(recipe.facade.paint !== undefined ? { paint: recipe.facade.paint } : {}),
       },
       out,
@@ -816,12 +979,36 @@ export function generateBuilding(
           out,
           site !== undefined,
           signs,
+          signage !== undefined
+            ? {
+                signage,
+                groundFloorHeight: recipe.groundFloorHeight,
+                floorHeight: recipe.floorHeight,
+                floors: recipe.floors,
+              }
+            : undefined,
         )
       : [];
   // A deck is too small and too high for what stands on a flat roof or lines its edge.
   const visible = (input.simplified === true ? [] : visibleProps(recipe, input.tier)).filter(
     (prop) => deck === undefined || (prop.anchor !== 'roof-flat' && prop.anchor !== 'roof-edge'),
   );
+  if (signs !== undefined && signage !== undefined && input.tier <= 1)
+    signs.push(
+      ...buildingSigns(input.request, outline, signs, signWall, {
+        base: wallBase,
+        topAt: topFn,
+        groundFloorHeight: recipe.groundFloorHeight,
+        // A flat roof bare of anything along its edge carries a sign over the frontage.
+        roof:
+          signage.roof === true &&
+          record.roof === 'flat' &&
+          deck === undefined &&
+          !visible.some((prop) => prop.anchor === 'roof-edge')
+            ? { parapet: recipe.roof.parapet?.height ?? 0 }
+            : undefined,
+      }),
+    );
   if (visible.length > 0) {
     placeProps(
       visible,
@@ -836,7 +1023,7 @@ export function generateBuilding(
         ridges,
         frameYaw: -dmath.atan2(analysis.frame.s, analysis.frame.c),
         salt: aspectSeed(recipe.seed, 'props'),
-        ground: (x, z) => input.ground.sampleHeight(x, z),
+        ground: (x, z) => ground.sampleHeight(x, z),
         clear: entranceClearance(
           outline,
           site?.openings,
@@ -864,7 +1051,7 @@ export function generateBuilding(
     for (const ring of [outline, ...holes]) {
       buildFoundationSkirt(
         ring,
-        input.ground,
+        ground,
         base,
         foundationDepth,
         SKIRT_SPACING,

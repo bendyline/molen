@@ -1,0 +1,198 @@
+{
+  "id": "qintai_art_museum_wuhan",
+  "assetId": "molen.worldgen.structure.qintai_art_museum_wuhan",
+  "title": "Qintai Art Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.25376,
+    "latitude": 30.56137
+  },
+  "visualBrief": "Low concrete galleries under terraced silver and stone roof contours, bending planked walks and planted areas beside Moon Lake.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces south toward Moon Lake. The principal public entrance is on the model west side."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 23.55,
+    "projectAreaSquareMeters": 43080,
+    "exteriorAboveGroundFloors": 2,
+    "completed": 2022
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.archdaily.com/980063/qintai-art-museum-atelier-deshaus",
+    "https://design.citic/portal/article/project_detail/id/3418/cid/22.html",
+    "https://www.wuhan.gov.cn/zwgk/xxgk/zdjsxm/ssqk/202011/t20201102_1490119.shtml",
+    "https://wlj.wuhan.gov.cn/zfxxgk/fdzdgknr/jgjj/zsdw/202310/t20231017_2281350.shtml",
+    "https://m.fx361.com/news/2021/0826/20104346.html",
+    "https://funes.world/entities/wuhan-qintai-art-museum",
+    "https://whc.unesco.org/en/statesparties/cn"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.25376,
+      30.56137
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://funes.world/entities/wuhan-qintai-art-museum",
+    "sourceDocument": "site-reference.json",
+    "note": "A 2026 geotagged exterior capture and government 77 Zhiyin Avenue address identify the same Qintai museum west of the Qintai Grand Theatre. The design team places Moon Lake to the south and the museum approach to the west. Position and yaw are approximate, and are separate from the historic Hankou museum building."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wt3/qintai_art_museum_wuhan/models/moon-lake-contours.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "gravel": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.95
+          },
+          "riser": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.41,
+            "roughness": 0.58
+          },
+          "garden": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.96
+          },
+          "walkway": {
+            "localRef": "palette:#ffffff",
+            "name": "weathered boardwalk timber",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed gallery glazing",
+            "slot": "window",
+            "metallic": 0.23,
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "terraces-at-moon-lake",
+      "position": [
+        -158,
+        99,
+        158
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "plaza-entry",
+      "position": [
+        -131,
+        9,
+        -27
+      ],
+      "lookAt": [
+        -78,
+        9,
+        -3
+      ],
+      "fov": 63
+    },
+    {
+      "name": "roof-walks",
+      "position": [
+        102,
+        95,
+        120
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    231,
+    23.549999237060547,
+    135.05177307128906
+  ],
+  "actualBounds": {
+    "min": [
+      -118,
+      0,
+      -64.50347137451172
+    ],
+    "max": [
+      113,
+      23.549999237060547,
+      70.54830169677734
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7692,
+    "vertices": 22932,
+    "materials": 6,
+    "bytes": 921448,
+    "sha256": "sha256:889297115cfa79aa0f097c01a43ab0bed146a82c901616c3cf23a9756b0955dd"
+  }
+}

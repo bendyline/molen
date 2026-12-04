@@ -1,0 +1,201 @@
+{
+  "id": "jawahar_kala_kendra_jaipur",
+  "assetId": "molen.worldgen.structure.jawahar_kala_kendra_jaipur",
+  "title": "Jawahar Kala Kendra",
+  "category": "arts center",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.8091,
+    "latitude": 26.8762
+  },
+  "visualBrief": "Correa’s low red sandstone arts center uses a nine-square mandala plan with an open central court, flanking roof cylinders and an offset entrance court.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the provisional road approach through the displaced entrance square.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "designYears": [
+      1986,
+      1992
+    ],
+    "architect": "Charles Correa",
+    "squareOrganization": 9,
+    "centralCourt": true,
+    "displacedSquares": 1
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://charlescorreafoundation.org/2022/02/23/jawahar-kala-kendra/",
+    "https://culturenow.org/site/5e5c42ce-25aa-474e-921e-f9844478ae82",
+    "https://architect-atlas.com/buildings/jawahar-kala-kendra-jaipur/",
+    "https://jkk.artandculture.rajasthan.gov.in/content/ArtandCulture/en/jawahar-kala-kendra/ContactUs.html",
+    "https://whc.unesco.org/en/documents/176277",
+    "https://whc.unesco.org/document/123790"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      75.8091,
+      26.8762
+    ],
+    "heading": 1.63,
+    "groundModelY": 0,
+    "source": "https://architect-atlas.com/buildings/jawahar-kala-kendra-jaipur/",
+    "sourceDocument": "site-reference.json",
+    "note": "Architect Atlas publishes a representative location for the complex. The approximate frontage heading follows the road approach and plan organization. The displaced entrance module and grouped squares require survey verification before activation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsv/jawahar_kala_kendra_jaipur/models/jawahar-kala-kendra.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.97
+          },
+          "pink": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "lime": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "reveal": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model represents the original core organized around the open courtyard. Ancillary facilities, street furnishings, later art installations and the landscaped campus remain separate.",
+    "The plan organization is architect-sourced. Module span, wall height, entrance bearing and levels are visual estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "open-courts-aerial",
+      "position": [
+        103,
+        122,
+        108
+      ],
+      "lookAt": [
+        5,
+        0,
+        7
+      ],
+      "fov": 50
+    },
+    {
+      "name": "entrance-walls",
+      "position": [
+        64,
+        13,
+        86
+      ],
+      "lookAt": [
+        28,
+        3,
+        36
+      ],
+      "fov": 49
+    },
+    {
+      "name": "central-court",
+      "position": [
+        2,
+        25,
+        23
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "fov": 70
+    },
+    {
+      "name": "opposite-roofs",
+      "position": [
+        -81,
+        72,
+        -109
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    92.68962860107422,
+    10.34000015258789,
+    104.38961410522461
+  ],
+  "actualBounds": {
+    "min": [
+      -43.650001525878906,
+      0,
+      -43.650001525878906
+    ],
+    "max": [
+      49.03962707519531,
+      10.34000015258789,
+      60.7396125793457
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3208,
+    "vertices": 6336,
+    "materials": 5,
+    "bytes": 269840,
+    "sha256": "sha256:56abb830c0a901d7de0e74ba984798b1f42c0559389c84abfa0b4da8f5537fd0"
+  }
+}

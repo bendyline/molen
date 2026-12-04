@@ -1,0 +1,170 @@
+{
+  "id": "four_seasons_hotel_damascus",
+  "assetId": "molen.worldgen.structure.four_seasons_hotel_damascus",
+  "title": "Four Seasons Hotel Damascus",
+  "category": "hotel tower",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.291202886544745,
+    "latitude": 33.514023526327705
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 82.47,
+    "aboveGroundFloors": 23,
+    "footprintNodeCount": 29
+  },
+  "visualBrief": "Tall limestone-clad tower ascending through several setbacks. Vertical paired window bays and recessed terraces. Long low podium matching the mapped hotel outline.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local axes preserve the full mapped ring. Local +Z faces the southern approach.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/843657651",
+    "https://commons.wikimedia.org/wiki/File:Four_seasons_Hotel.jpg",
+    "https://www.fourseasons.com/four_seasons_damascus/",
+    "https://www.openstreetmap.org/way/843657651",
+    "https://whc.unesco.org/document/115896"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The podium perimeter derives from the 29-node mapped building way. Tower setbacks and balcony depths are image-informed approximations. The former Four Seasons operator no longer manages the property."
+  ],
+  "qaCameras": [
+    {
+      "name": "tower and south podium",
+      "position": [
+        76,
+        67,
+        99
+      ],
+      "lookAt": [
+        0,
+        39,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "rear setbacks",
+      "position": [
+        -68,
+        61,
+        -98
+      ],
+      "lookAt": [
+        0,
+        40,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "lower grid",
+      "position": [
+        24,
+        18,
+        56
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/svc/four_seasons_hotel_damascus/models/four-seasons.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue-green hotel windows",
+            "slot": "window",
+            "roughness": 0.42,
+            "metallic": 0.04
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    65.61936569213867,
+    84.67000126838684,
+    45.011735916137695
+  ],
+  "actualBounds": {
+    "min": [
+      -33.78187942504883,
+      -2.200000047683716,
+      -23.492576599121094
+    ],
+    "max": [
+      31.837486267089844,
+      82.47000122070312,
+      21.5191593170166
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10848,
+    "vertices": 21546,
+    "materials": 5,
+    "bytes": 909116,
+    "sha256": "sha256:90b7fa3feff3b3d8be7c44301ed8ab40d32975c496824ff270e4b364efe340a4"
+  }
+}

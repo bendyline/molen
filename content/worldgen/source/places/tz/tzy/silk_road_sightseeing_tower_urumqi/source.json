@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
+  "kind": "static-structure",
+  "title": "Silk Road Sightseeing Tower, Ürümqi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.silk_road_sightseeing_tower_urumqi",
+        "output": "assets/places/tz/tzy/silk_road_sightseeing_tower_urumqi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c79499142759544f5edb32fcc4d95742a8943281d4ee9f70a4123996b6037e1d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/silk-road-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

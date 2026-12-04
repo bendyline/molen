@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hangzhou_olympic_aquatics_and_gymnasium",
+  "kind": "static-structure",
+  "title": "Hangzhou Olympic Sports Centre Aquatics Arena and Gymnasium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hangzhou_olympic_aquatics_and_gymnasium",
+        "output": "assets/places/wt/wtm/hangzhou_olympic_aquatics_and_gymnasium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3c1edf6797012edcc4dc1c2834308e2b37ca23e42d85dbf4e227f14ee31a69b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/butterfly-roofs.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

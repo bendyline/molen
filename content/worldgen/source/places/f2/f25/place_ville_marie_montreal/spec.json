@@ -1,0 +1,171 @@
+{
+  "id": "place_ville_marie_montreal",
+  "assetId": "molen.worldgen.structure.place_ville_marie_montreal",
+  "title": "1 Place Ville Marie",
+  "category": "office tower",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.5684,
+    "latitude": 45.5015
+  },
+  "sourceFacts": {
+    "publishedRoofHeightMeters": 188,
+    "floors": 47,
+    "completed": 1962
+  },
+  "visualBrief": "Cruciform office tower. Recessed glass-and-metal elevations. Shared podium and raised public square.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The local +Z wing faces the raised esplanade toward Robert-Bourassa. The cross aligns to downtown Montréal’s oblique street grid.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://nck.ca/en/projects/place-ville-marie-1-pvm-main-tower/",
+    "https://www.placevillemarie.com/fr",
+    "https://www.openstreetmap.org/way/108457160",
+    "https://en.wikipedia.org/wiki/Place_Ville_Marie",
+    "https://whc.unesco.org/en/statesparties/ca/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Cross-shaped tower width and glass division spacing are approximated pending the exact tower footprint. Small equipment and rail levels are omitted.",
+    "The model focuses on the main tower and its immediate entrance plinth. The adjoining office towers, wider esplanade and independent public art retain separate site scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "cruciform glass tower and plinth",
+      "position": [
+        176,
+        124,
+        196
+      ],
+      "lookAt": [
+        0,
+        91,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "cross plan and roof shoulders",
+      "position": [
+        -136,
+        214,
+        -141
+      ],
+      "lookAt": [
+        0,
+        125,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "esplanade entry and glazed fins",
+      "position": [
+        52,
+        32,
+        79
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/f2/f25/place_ville_marie_montreal/models/place-ville-marie.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "skin": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "wall",
+            "roughness": 0.53,
+            "metallic": 0.25
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.51,
+            "metallic": 0.19
+          },
+          "plinth": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue-gray office glazing",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.09
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    81.5999984741211,
+    188,
+    84.29999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -40.79999923706055,
+      0,
+      -40.79999923706055
+    ],
+    "max": [
+      40.79999923706055,
+      188,
+      43.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1896,
+    "vertices": 3792,
+    "materials": 5,
+    "bytes": 162500,
+    "sha256": "sha256:8912355d89b87009440b4f906be937e885ad188a3863555d1f91c918e99375d6"
+  }
+}

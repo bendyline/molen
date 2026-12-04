@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.torre_telefonica_santiago",
+  "kind": "static-structure",
+  "title": "Torre Telefónica",
+  "files": {
+    "definitions": [
+      "scene.json",
+      "spec.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.torre_telefonica_santiago",
+        "output": "assets/places/66/66j/torre_telefonica_santiago/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e982d20ba8d0ebeb6e7270be4b337f49e6c538f2a55e513a13bceadd9c977909"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/handset-tower.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "site-reference.json",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json"
+    ]
+  }
+}

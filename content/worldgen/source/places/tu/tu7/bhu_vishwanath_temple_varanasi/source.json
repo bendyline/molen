@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bhu_vishwanath_temple_varanasi",
+  "kind": "static-structure",
+  "title": "New Vishwanath Temple, BHU",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bhu_vishwanath_temple_varanasi",
+        "output": "assets/places/tu/tu7/bhu_vishwanath_temple_varanasi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:25b4f2d1b43c362824280d3f1f231e3d52ce27a2b79b7ff39070ec3425080a2d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

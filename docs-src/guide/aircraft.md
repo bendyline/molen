@@ -10,7 +10,7 @@ observation aircraft. All use clean configurations without external weapons.
 Compare national markings and camouflage in the [livery gallery](livery-gallery.md), then
 find every aircraft’s choices and reference evidence in the [livery catalog](livery-catalog.md#aircraft).
 
-Use the **P-51 Mustang**, **OH-6** or **Bendy Small Airliner** buttons to visit the practice airfield, then press **E** to
+Use the **P-51 Mustang**, **OH-6** or **Bendy Small Airliner** buttons to visit the practice airfield, then press **R** to
 board. The aircraft buttons also work from the example hub's world view. A direct link can use
 `?aircraft=p51d`, `?aircraft=oh6` or `?aircraft=airliner`. The **Aircraft catalog** selector visits
 the additional models; direct links also accept suffixes such as `?aircraft=uh_1h`,
@@ -32,25 +32,26 @@ streaming and floating-origin changes. Reloading starts a fresh session.
 
 | Control | Action |
 | --- | --- |
-| E | Board, or exit after landing, stopping and engine shutdown |
+| R | Board, or exit after landing, stopping and engine shutdown |
+| Ctrl+R | World Explorer: eject in flight, or from a wreck still moving (R alone never fires the seat) |
 | I | Start/stop engine; allow the propeller or rotor to spool |
-| = / − | Increase/decrease throttle or helicopter collective; fighter afterburners engage above 85% throttle |
+| Z / C | Decrease/increase throttle or helicopter collective (− / =, numpad − / + and Page Down / Up do too). On a fighter, holding C stops at military power (MIL); press again to push on into the afterburner |
 | W / S | Nose down / nose up |
 | A / D | Bank left / right; helicopter cyclic |
-| Z / C | Left / right rudder or anti-torque pedals; steering on the wheels |
+| Q / E | Left / right rudder or anti-torque pedals; steering on the wheels |
 | Space | Wheel brakes |
 | G | Retract/extend airplane gear while airborne |
 | F | Toggle airplane flaps |
 | J | Cycle powered-lift lever: forward, 22.5°, 45°, 67.5°, vertical; Osprey/Harrier only |
 | M | Assisted or direct controls. Helicopter: a cyclic that levels itself and feet that hold the heading, or the swashplate and tail rotor themselves. Airplane: the assist that holds the flight path, or the stick and pedals straight on the elevator, ailerons and rudder (not on fly-by-wire types) |
-| V | Cockpit / chase |
+| V | Cockpit, chase and flyby in turn (the Earth view's `flyby: false` keeps cockpit / chase; World Explorer's F5 toggles flyby directly) |
 | Mouse | Look around the cockpit |
-| R | Recover at the airfield after an impact |
+| Backspace | Recover at the airfield after an impact |
 
 Mustang: start the engine, set flaps, hold the brake while raising throttle, then release the brake.
 Held at full power on the brakes, the tail comes a few degrees off the ground.
 The propeller swings the nose left through the roll, and a crosswind turns the airplane into the
-wind and carries it sideways on its tires: hold a little right rudder (C), or rudder away from
+wind and carries it sideways on its tires: hold a little right rudder (E), or rudder away from
 the wind, to keep the runway centerline.
 Rotate around 85–100 knots and release the pitch key once the nose is about 10 degrees up; the
 airplane keeps the attitude it lifted off at. At climb power the propeller's torque rolls it
@@ -60,11 +61,14 @@ Arrive firmly and the gear gives part of it back: the airplane skips into the ai
 so the Mustang, whose main wheels sit ahead of its center of mass and pitch the nose up as they
 touch. Ease the stick forward and let it settle. The wheel brakes do little until the wing has
 stopped flying, and braking hard lifts the Mustang's tail.
-Gear-up and hard landings register an impact. To accelerate, ease the nose down toward level
-flight after cleaning up; holding the takeoff attitude spends engine power on climbing. During a
-stall, lower the nose, add power and gently level the wings. Let airspeed rebuild before pulling
-out; hauling back immediately can stall the wing again, and rudder in a stall drops a wing. A
-stall recovery requires altitude. The stall announces itself: a few degrees before it the
+A hard landing is not a crash: the struts take a touchdown sinking at up to about 1,200 feet a
+minute (half again the aircraft's `hardLandingSpeed`), and the airplane rolls on with its engine
+running. Past that the gear gives way and the airframe is wrecked. A gear-up landing, or a
+wingtip, tail or propeller that meets the runway, registers an impact. To accelerate, ease the
+nose down toward level flight after cleaning up; holding the takeoff attitude spends engine
+power on climbing. During a stall, lower the nose, add power and gently level the wings. Let
+airspeed rebuild before pulling out; hauling back immediately can stall the wing again, and
+rudder in a stall drops a wing. A stall recovery requires altitude. The stall announces itself: a few degrees before it the
 airflow starts to break away and the cockpit view shakes, harder the closer you get.
 
 There are no attitude limits: hold A or D to roll through inverted, hold S at speed to loop.
@@ -81,7 +85,7 @@ line shows "Direct controls"). The stick is then the elevator and ailerons and t
 rudder. The airplane holds a speed, not a flight path: let go and the nose seeks the speed it
 is trimmed for, rising and falling around it for a minute or so before it settles. Hold the
 stick and the trim slowly follows, so you can let go at a new speed. Rolling into a turn swings
-the nose the other way until you lead with rudder (Z or C toward the turn), a sideslip rocks
+the nose the other way until you lead with rudder (Q or E toward the turn), a sideslip rocks
 the wings as it dies out, and a bank left alone slowly tightens or rights itself depending on
 the type. With an engine out on a twin, the live engine turns and rolls the airplane toward
 the dead one until you hold it with the opposite pedal. Fly-by-wire types (the F-16, F/A-18,
@@ -102,16 +106,23 @@ helicopter comes down steadily at about 2,000 feet a minute instead of falling. 
 forward speed, and just above the ground raise the collective to spend the rotor's speed on a
 soft touchdown. Hold the collective up instead and the rotor slows, the HUD warns of low rotor
 RPM, and the lift goes with it. An aircraft cannot be exited or switched to free
-flight while airborne. After an impact, R resets its aircraft state and places it on the airfield.
+flight while airborne. After an impact, Backspace resets its aircraft state and places it on the airfield.
 
 The helicopter's controls start assisted: W/S and A/D ask for a tilt of up to about 30°, the
 helicopter levels itself when you let go, and the pedals ask for a turn while the tail rotor is
-worked for you against the main rotor's torque. Press M for direct controls: the stick is then
+worked for you against the main rotor's torque. Under way you turn with the stick: bank, and the
+nose follows the turn. The pedals swing the nose, and the heading they give is kept: the assist
+banks gently to bring the flight path round to it, as a pilot would. Press M for direct controls: the stick is then
 the swashplate and the pedals the tail rotor's pitch, and the helicopter is the real, unstable
 thing. The controls stay where the assist had them when you take over, so nothing lurches, but
 nothing levels it either: a hover has to be flown, every change of collective swings the nose
 until a pedal answers it (more collective, left pedal), and the nose rises by itself as the
-helicopter gathers speed. A stick or pedal that is held slowly becomes where that control
+helicopter gathers speed. Every type has a speed it should not pass (167 knots in the AW139).
+Push on to it assisted and the airframe starts to shake, the HUD warns, and the nose comes up by
+itself to hold it. Fly past it directly, or pull hard near it, and the blades on the retreating
+side stall: the nose pitches up, the helicopter rolls toward them (left, in most), and the rotor
+slows. Lower the collective and ease the stick back. A stick or pedal that is held slowly becomes
+where that control
 rests, which is how to trim on a keyboard. Keys are all-or-nothing and the swashplate is quick:
 full aft stick pitches the OH-6 at about 180° a second, so fly it in taps, or with a pointer or
 touch stick. There are no attitude limits. Keep the rotor loaded: control comes mostly from the
@@ -129,7 +140,7 @@ markings are decorative, while live flight readings come from the HUD. Board at 
 entry point. Its larger footprint needs substantially more runway and clearance.
 
 Osprey and Harrier: use J to select vertical thrust (the parked Osprey starts there), allow the nacelles/nozzles to
-reach 90°, start the engine and increase power smoothly. W/S, A/D and Z/C provide powered pitch,
+reach 90°, start the engine and increase power smoothly. W/S, A/D and Q/E provide powered pitch,
 roll and yaw control in a hover. Transition toward forward thrust gradually while gaining airspeed;
 the nacelles take 12 seconds for full travel and Harrier nozzles take 3. These are simplified
 powered-lift dynamics, with finite travel, vertical thrust, engine-dependent hover authority and
@@ -141,8 +152,27 @@ Cockpit needles show airspeed, altitude, heading, vertical speed and RPM; the ar
 banks with the aircraft. The HUD supplies precise knot/feet/feet-per-minute readings, AGL height,
 g load, power, fuel remaining, engine/gear/flap state, stall, buffet, low-rotor-RPM, low-fuel
 and greyout alerts and terrain waiting status. It distinguishes
-KTAS from equivalent airspeed (KEAS), shows local Mach and afterburner percentage, and flags
-airframe/surface overspeed and developed departures. KEAS is not calibrated indicated airspeed.
+KTAS from equivalent airspeed (KEAS), shows local Mach, and flags
+airframe/surface overspeed and developed departures. A fighter's throttle reads 0–100% up to
+military power, `MIL` at the detent and `AB n%` past it, marked `lighting` until the afterburner
+has caught up, and the fuel readout adds the burn in kg/h. KEAS is not calibrated indicated airspeed.
+
+The fighters' own head-up displays work from the seat. Each draws flight symbology on its combiner
+glass: a pitch ladder, a horizon line and a flight path marker held on the world, plus the
+waterline, speed, altitude, heading, Mach, g, angle of attack and radar altitude. The symbols are
+collimated, drawn as if at infinity, so they stay put against the world while the pilot's head
+moves. Leaning brings the part of the field beyond the glass's edge into view, as on the real
+displays. Four shared profiles set the look:
+- US fourth generation (F-14D, F-15C, F-16, F/A-18C, AV-8B);
+- US fifth generation (F-22A);
+- European canards (Typhoon, Rafale, Gripen), with bent rungs below the horizon;
+- Soviet (MiG-29), in km/h and meters with a fixed aircraft symbol.
+
+The F-35A has no HUD: its helmet display shows the same symbols in a 40° by 30° window that turns
+with the head. A type declares its display in `visual.hud`: the combiner's outline, profile and
+field of view. The symbology is original and shows only what the simulation knows: no weapons,
+targets or navigation.
+
 Propellers, both helicopter
 rotors, controls, gear, flaps, ailerons, elevators and rudder animate from simulation state. A
 rotor turning too fast for a display to sample fades from blades into a translucent disc, so a
@@ -167,7 +197,7 @@ or repeated loaded scrapes consume joint integrity. Separation removes the secti
 probes, reduces lift/control authority and can disable its attached engines. An asymmetric wing
 loss produces a rolling moment. Detached geometry retains its own velocity and spin, then falls,
 bounces and slows against terrain and resident obstacles. Debris expires after 20 simulation
-seconds; the missing section stays missing. **R** repairs the aircraft and clears debris.
+seconds; the missing section stays missing. **Backspace** repairs the aircraft and clears debris.
 Losing both wings switches the fuselage to ballistic wreck motion, disabling thrust and flight
 controls. Ground and obstacle contact dissipates wreck spin as well as sliding motion, so the
 fuselage settles after impact; airborne wrecks continue to fall and tumble.
@@ -246,10 +276,15 @@ bypass walking physics. Only the occupied pilot seat can submit flight intent.
 The render half is `@bendyline/molen-client/aircraft`: `createAircraftVisual(loadedGlb, spec)` takes
 ownership of a loaded GLB and animates the nodes named by `spec.visual` from aircraft state, and
 `aircraftCameraPose(transform, spec, options)` returns the cockpit or chase pose from the same
-`VehicleCameraOptions` that `@bendyline/molen-client/vehicles` exports. The chase view aims at
+`VehicleCameraOptions` that `@bendyline/molen-client/vehicles` exports; `FlybyCamera` in
+`@bendyline/molen-client/navigation` gives the third, a camera beside the path ahead (`AIRCRAFT_FLYBY`
+for aircraft, `VEHICLE_FLYBY` and `WALKER_FLYBY` on the ground). Give its ground-height function
+the surface of any water lying above the terrain, not the bed beneath it, or a boat's flyby camera
+waits under the waves. The chase view aims at
 the center of mass, the point the airframe turns about in flight, so a roll or a loop turns the
 aircraft about the middle of the frame. The gear and flaps follow
-`aircraftState.gearPosition` and `flapPosition` as they travel. `spec.visual.animation` adds
+`aircraftState.gearPosition` and `flapPosition` as they travel, and the gear legs ride on their
+struts ([landing gear](#landing-gear)). `spec.visual.animation` adds
 exterior moving parts as [model-signal bindings](vehicle-interiors.md#exterior-animation), with
 keyframed curves so one gear position can sequence doors and legs.
 
@@ -312,10 +347,46 @@ power by 18,000 ft. `'jet'` uses `dryThrust` in newtons and a density lapse. A t
 `bypassRatio` loses thrust as the airplane speeds up, faster for a larger fan, so an airliner
 has about three fifths of its static thrust at cruise Mach number before the thin air takes its
 share; engines without one use the Mach-dependent ram term `ramRise`, as the fighters do.
-`afterburnerThrust` is total augmented thrust per engine. The last 15% of throttle
-commands reheat by default (`afterburnerDetent: 0.85`); it takes 0.6 seconds to light fully after
-the engine reaches operating RPM. Engine failure or cutoff extinguishes it. Ordinary turbofans
-and the Harrier have no afterburner. Omitting `propulsion` retains legacy constant-power behavior.
+With the lever closed a running jet gives its idle thrust (`jetIdleThrust`), and the lever runs
+from there to `dryThrust` at the military-power detent. Idle pushes when slow, about 7% of dry
+thrust at rest for an engine without a bypass ratio and less for a big fan, so a fighter creeps
+forward on the ramp without brakes. Fast, the air the idling engine swallows costs more than it
+gives back and the engine is a brake: the F-16's loses about 12 kN at Mach 0.8 at sea level, as
+the Stevens and Lewis engine tables (from NASA TP-1538) have it. In thin air the drag falls faster
+than the push, so an airliner's idle stays near neutral in cruise. With weight on the wheels a jet
+runs a ground idle at half that push. A jet's thrust follows its spool both ways: it winds up at
+`spoolRate` and down 1.75 times faster, so closing the throttle from military power leaves about a
+second of thrust while the engine slows.
+`afterburnerThrust` is total augmented thrust per engine. Reheat is not a separate control, as in
+the real aircraft: it is the same throttle lever pushed on past its military-power detent, so the
+last 15% of the lever commands reheat by default (`afterburnerDetent: 0.85`). It takes 0.6 seconds
+to light fully after the engine reaches operating RPM. Engine failure or cutoff extinguishes it.
+Ordinary turbofans and the Harrier have no afterburner. Omitting `propulsion` retains legacy
+constant-power behavior.
+
+Held keys and buttons work the lever through `AircraftThrottleRamp` from
+`@bendyline/molen-client/aircraft`: held forward from below, the lever stops at the detent, and a
+second push carries it into reheat; pulling back passes the detent freely. An absolute throttle
+(a joystick axis or an on-screen lever) moves straight through. `aircraftReheatDetent(spec)` and
+`aircraftThrottleReading(spec, power)` give a host the detent and the lever as a pilot reads it.
+
+#### Afterburner flame and variable nozzles
+
+`spec.visual.exhausts` places each jet nozzle's exit (`engine`, `position`, open `radius`, and for
+a variable nozzle `closedRadius`; `direction` and a rectangular nozzle's `aspect` are optional).
+The aircraft visual draws a flame there with the afterburner lit: a pale blue-violet cone at
+minimum reheat, an orange-yellow one at full, with shock diamonds spaced by the Prandtl–Pack
+estimate `1.306 · D · √(Mj² − 1)` from the jet's expanded Mach number. The flame lengthens and
+widens in thin air, and the hot tailpipe glows dull orange from behind at high dry power. The
+flame adds light to what is behind it and hides a little of it, so it reads orange against a
+bright sky and glows at night; it is one unlit mesh with a standard material on both renderers,
+casts no shadow, and is never hit by a ray. The ten afterburning fighters declare their exits.
+
+Afterburning engines also publish an `engines.<id>.nozzle` signal for exterior bindings: 0 with
+the nozzle closed to its minimum area, 1 open to its maximum. It follows a generic schedule:
+about 80% open at idle and with the engine stopped (to cut idle thrust), closing as the engine
+winds up to military power, and opening with the reheat lit, through a 0.35 s actuator lag. The
+F-15C, F-16B and F/A-18C nozzles are rings of hinged petals bound to it.
 
 The atmosphere has standard temperature lapse layers, including the tropopause; sound speed
 therefore changes with altitude. Wind-relative TAS drives forces; `equivalentAirspeed` is
@@ -352,6 +423,8 @@ moments only.
 `aircraftInput.controlMode` picks who works the surfaces. `assisted` (the default) flies as
 airplanes here always have: the elevator is worked so the nose follows the path-holding
 response, a turn coordinator holds the rudder against sideslip and a yaw damper steadies it.
+The coordinator answers the sideslip the airplane makes itself, against the steady wind; the
+slip a gust puts on it is left to the airframe to weathervane out, as a pilot's feet do.
 Where the tail cannot give what the assist asks, the airplane does what its tail can. `direct`
 puts the stick, pedals and trim straight on the surfaces: `pitch` moves the elevator about
 `aircraftState.elevatorTrim`, which `pitchTrim` (-1..1) moves at a quarter of its travel per
@@ -395,10 +468,20 @@ It is a rigid body with these forces on it, each acting where it acts:
   power over the ideal. The blades stall at a mean lift coefficient `maxLift`, sooner in fast
   flight, which is what sets the ceiling; power is induced, profile (`profileDrag`) and the
   work of climbing.
+- **Retreating-blade stall.** The blades on the side that goes away from the wind meet less of
+  it the faster the helicopter flies, and carry less: a line from the hover's `maxLift` to 1.2
+  times the weight at 1.11 times the type's limit speed (`retreatingBladeSpeed`). The line is
+  straight because a rotor's measured limit is (CL/σ 0.156 in a hover, 0.104 at an advance ratio
+  of 0.4: McHugh, NASA CR 145217), and 1.11 is as fast as a type is shown safe. Weight, height, a
+  hard turn or a slowed rotor bring it on sooner. Asked for more than it carries, the disc tilts
+  back (about 1° at the limit, 3 to 4° a third past it) and a third as much toward the retreating
+  side, the thrust stops growing, the blades drag, and `aircraftState.buffet` shakes the view.
 - **Flapping.** The disc does not stay square to the shaft. It tilts back from the air it flies
   into and toward its advancing side, and it follows a pitching or rolling shaft late (by
   16 / (`lock` × rotor speed) seconds: the rotor's own damping). The swashplate tilts it by up
-  to `cyclic` radians each way. The thrust acts at the hub along the tilted disc, so it turns
+  to `cyclic` radians aft and to each side, and 1.4 times that forward, because speed blows the
+  disc back (a Black Hawk has 16.5° forward and 12.3° aft; the default is 16° and 11.5°). The
+  thrust acts at the hub along the tilted disc, so it turns
   the helicopter by the hub's height above the center of mass; a `hingeOffset` adds a moment
   that does not need thrust (0 for a teetering rotor, which has no control at zero g, about
   0.04 articulated, 0.12 hingeless).
@@ -407,10 +490,15 @@ It is a rigid body with these forces on it, each acting where it acts:
   default), to the left for a clockwise one. The tail rotor (`tail`: radius, blades, chord, tip
   speed, arm and height) is a small rotor of the same kind pushing sideways on the boom. It
   takes its own share of the power, and its push is why a helicopter hovers leaning: left skid
-  low for a counterclockwise rotor. Lose it and the helicopter spins.
-- **The fuselage.** Drag on `dragArea`, more broadside and from below; the rotor's wash on it
-  in a hover (`download`); a fin and a stabilizer (`finArea`, `stabilizerArea`) that keep the
-  nose into the wind once it is moving.
+  low for a counterclockwise rotor. Lose it and the helicopter spins. Eight blades or more are a
+  fan in a duct, which carries half of the thrust and lets the wake run straight out, for about
+  0.7 of the power.
+- **The fuselage.** Drag on `dragArea`, more broadside; the rotor's wash on it in a hover
+  (`download`); a fin and a stabilizer (`finArea`, `stabilizerArea`) that keep the nose into the
+  wind once it is moving. The body itself turns the other way, further off the air it meets, and
+  takes back part of what the stabilizer does (about a third on a Black Hawk), and air that
+  meets it from above or below pushes it down or up. Both are a Black Hawk's measured figures,
+  scaled by mass.
 - **The governor and the rotor's speed.** The rotor holds `rotorInertiaTime` seconds of hover
   power. The governor gives the rotors what they take, up to what the engines and the gearbox
   (`transmission`, and the engine's rated power) can deliver. Ask for more and the rotor slows.
@@ -426,7 +514,9 @@ Calibration builds the block from the type's published rotor (blade count, chord
 tail rotor, the entries marked `rotor` in the trial ledger) and fits four figures to published
 performance: `inducedFactor` to the hover ceiling out of ground effect, the rotor's
 `groundEffect` to the ceiling in it, `dragArea` to the cruise speed and `maxLift` to the
-service ceiling. The OH-6 comes out at an induced factor of 1.02 and 0.54 m² of drag area
+service ceiling. The limit speed is the type's published never-exceed speed (`neverExceedKt` in
+the ledger) or 1.13 times its cruise, and a tail rotor whose chord is not published is sized to
+hold full torque in the thinnest air the engines still make full power in. The OH-6 comes out at an induced factor of 1.02 and 0.54 m² of drag area
 (published: 0.46). Rates of climb and autorotation descents are not fitted; they are checks on
 [the scorecard](https://github.com/bendyline/molen/blob/main/content/entities/source/AIRCRAFT-TRIALS.md).
 
@@ -447,9 +537,21 @@ different helicopter:
   over its spot in a wind and stops from a creep. It fades out between 4 and 10 m/s; under
   way, a helicopter whose stick is let go keeps its speed and has to be slowed.
 - The pedals ask for a rate of turn (`yawRate` at full pedal) and the tail rotor is set to
-  give it, holding the main rotor's torque whatever the collective does.
-- When the rotor falls below 97% under power, the lever is eased down to keep it turning. With
-  the engines out the lever is the pilot's alone.
+  give it, holding the main rotor's torque whatever the collective does. Under way (from 15 m/s
+  of air, fully by 25) the assist keeps the nose on the air it flies through, as a pilot keeps
+  the ball in the middle. While the stick banks, the feet follow the turn and take a sideslip
+  out in about half a second. Otherwise the feet hold the heading, against the fin too, and the
+  hands bank (up to 0.45 rad, taking the sideslip out over about three seconds) to bring the
+  flight path round to the nose, so a heading the pedals gave is kept; they leave it while the
+  stick is pushed or pulled. A held pedal has its way. In the hover and slow flight the feet hold
+  the heading.
+- When the rotor falls below 97% under power, the lever is eased down to keep it turning, and
+  it is held to what the retreating blades carry. With the engines out the lever is the
+  pilot's alone.
+- The stick does not push past the type's limit speed. The forward tilt it can ask for runs out
+  over the last 20 knots or so and the nose comes up to hold about 1.05 times it, falling with
+  height (about 3 knots indicated per 1,000 ft, as the H125's does). Direct controls have no such
+  hand.
 
 The assist can only do what the controls can: with the swashplate at its stop, the tail rotor
 at full pitch or the rotor unloaded, the helicopter does what it does.
@@ -542,7 +644,9 @@ and is scored against published figures in the
 each with its source, the weight it applies to and how far it can be trusted. Calibration may
 use the figures marked `fit`, in stages so one error cannot hide in another: stall speeds fix
 the lift curve, a glide ratio the drag (or the idling propeller's), the speed anchor the thrust
-at altitude, a climb rate the propeller's thrust when slow. The figures marked `check` it may
+at altitude, a climb rate the propeller's thrust when slow. A propeller's glide is flown at
+idle; a jet's with its engines shut down, since an idling jet still pushes when slow and a jet's
+published glide ratio is its airframe's lift over drag. The figures marked `check` it may
 not use. The
 [scorecard](https://github.com/bendyline/molen/blob/main/content/entities/source/AIRCRAFT-TRIALS.md)
 lists every card with its error; it is a budget that later changes may not lower, not a claim
@@ -562,12 +666,14 @@ empty tanks), and when the tanks are dry every engine stops: an airplane becomes
 helicopter autorotates. A propeller or rotor engine burns by the shaft work it delivers
 (`engine.fuelConsumption` in kg per joule; default 7.5e-8 with a manual mixture, about 0.27
 kg/kWh, and 9.5e-8 otherwise), a jet by its thrust (kg per newton-second; default 2e-5), and
-`afterburnerFuelConsumption` (default 5.4e-5, per newton of total thrust at full reheat) is why
-the afterburner is for moments: an F-16 that flies over half an hour at military power
-empties its tanks in about eight minutes with the burner lit. Engines never burn less than an idle
+`afterburnerFuelConsumption` (default 5.4e-5, per newton of total thrust at full reheat; the two
+defaults are about 0.71 and 1.9 lb/lbf/h) is why the afterburner is for moments: an F-16 that
+flies over half an hour at military power empties its tanks in about eight minutes with the
+burner lit. `aircraftTotalFuelFlow(spec, state, power)` from `@bendyline/molen-kernel/aircraft`
+is the burn the step applies, in kg/s, for a host's readout. Engines never burn less than an idle
 flow. All 54 shipped aircraft carry fuel, sized by class as a share of their mass (13–17% for
 propeller aircraft, 22% for airliners and transports, 28% for fighters and small jets, 14% for
-helicopters): estimates, not flight-manual capacities. Recovering (R) starts a fresh aircraft
+helicopters): estimates, not flight-manual capacities. Recovering (Backspace) starts a fresh aircraft
 with full tanks, and so does boarding one that is parked: the Earth view and the world explorer
 call `refuelAircraft(world, id)`, which fills the tanks of an aircraft standing on the ground
 with its engines stopped. Without a `fuel` block, fuel is unlimited and the mass constant, as before.
@@ -613,7 +719,11 @@ of mass by where they act, and what the gear does follows from that:
 
 - **Weight on the wheels.** Brakes (`brakeDeceleration`) and rolling drag act through the
   tires, so they grow as the wing hands the weight back: braking right after touchdown does
-  little, and a wet or snowy runway lengthens the stop.
+  little, and a wet or snowy runway lengthens the stop. Without them a landing roll is long:
+  drag and rolling resistance take only one or two knots a second off a fighter at landing
+  speeds, and its idling engine keeps pushing. Holding the stick back keeps the nose up as an
+  aerodynamic brake while the speed is high (about 4 kt/s in an F-16 at 130 kt, against under
+  3 with the nose down); then lower it and brake.
 - **Braking tips the airplane forward.** A nosewheel airplane dips onto its nose strut. A
   taildragger lifts its tail, and stood on its brakes would go over; the assist brakes as hard
   as keeps the tail down, so it takes longer to stop.
@@ -623,7 +733,12 @@ of mass by where they act, and what the gear does follows from that:
   touching down on them with the tail up pitches the nose up, into more lift and back into the
   air, where a nosewheel airplane pitches down onto its nose gear and stays. The Mustang,
   Beaver, Porter, Beech 18 and DC-3 are taildraggers. Landed banked, an airplane comes level
-  on both wheels. A sink rate beyond `hardLandingSpeed` is still damage, not a bounce.
+  on both wheels. A sink rate beyond `hardLandingSpeed` is a hard landing the struts still take;
+  at half again that speed the legs give way and the airframe is wrecked. On the gear, bank and
+  pitch are judged by the airframe's own collision probes: a wingtip, tail or propeller that
+  meets the runway is damaged where it hits, and a banked or flared touchdown that clears them
+  is a landing. `hardLandingRoll` and `hardLandingPitch` judge only a touchdown off the gear
+  (on the belly) and a helicopter on the assisted model.
 - **Running straight.** With all three wheels down either kind runs straight. A taildragger
   with its tail up is on two wheels ahead of its center of mass: a swing feeds itself into a
   ground loop unless feet on the pedals stop it, and so does a nosewheel airplane held down
@@ -643,8 +758,23 @@ mass (ahead of it with a tailwheel) so the small wheel carries a tenth of the we
 track of a fifth of the span, and struts that bounce at 1.4 Hz with 0.65 of critical damping.
 `gear.wheelbase`, `track`, `auxiliaryShare`, `frequency`, `damping`, `travel`, `wheelRadius`
 and `grip` override them. No shipped type authors its own yet, so a Mustang stands on a
-narrower track than the real one and an airliner on a wider one. `aircraftState.wheels` reports each wheel's spin and
-the load on it.
+narrower track than the real one and an airliner on a wider one. `aircraftState.wheels` reports each wheel's spin,
+the load on it and its strut's `travel`: how far the ground holds the strut closed from where
+it rests, in meters. Standing, that is zero. In flight every leg hangs at its full reach (the
+spring's static deflection: 13 cm at 1.4 Hz), a touchdown closes the legs to their stops
+(`gear.travel`, 0.6 of the reach unless authored), braking closes the nose leg and opens the
+mains, and the nose leg runs out to its reach as the airplane rotates. `aircraftGearLayout(spec)`
+from `@bendyline/molen-schema` gives where each leg stands and its reach and travel, resolved
+from the `gear` block and the class rules above.
+
+The aircraft visual draws that travel. `createAircraftVisual` looks in the model for its gear
+legs (the outermost nodes named as gear or wheels whose geometry stands on the ground the
+model stands on) and slides each along the airframe's up axis, so a tire stays on the runway
+while the airframe sinks onto its struts, and the legs hang longer in flight. The model's
+wheels are rarely where the flight model's legs are, so each leg is moved by what the plane
+through the reported travel gives at its own tire. `visual.gear.legs` lists what was found.
+A model whose gear is part of its shell (most fixed-gear light aircraft) or that stands on
+skids has no legs to move, and is drawn as before.
 
 The taildraggers' models are posed tail-down and their wings are rigged to that pose, so body
 pitch 0 is both the three-point attitude and zero incidence. The tailwheel has some soft give
@@ -658,7 +788,9 @@ from the model's pose would fix both; it has not been done.
 and stays there in separated flow, scaled down where the air is too slow to shake anything. It
 is a cue, not a force: the flight path is unchanged. `aircraftCameraPose` takes
 `shake: { amount, time }` and shakes the seated view by it (the Earth view and the world
-explorer pass the buffet), and the world explorer's HUD warns.
+explorer pass the buffet), and the world explorer's HUD warns. On a helicopter that flies on its
+rotors it is the retreating blades: nothing until they carry 0.9 of what they can, and 1 a fifth
+past it.
 
 `aircraftState.greyout` and `redout` (0–1) are the pilot's accumulated strain. Above
 `airplane.pilotGTolerance` (default 4.5 g, or 6.5 g where `maxLoadFactor` is 7.5 or more: a
@@ -667,7 +799,9 @@ the view after about three seconds and takes it away in eight; a g below the tol
 recovers in four. Below -1.5 g, `redout` builds a sixth of the excess per second. The controls
 keep working throughout: this is what the pilot sees, for a host to draw (the world explorer
 narrows the view to a tunnel, then darkens it, and tints it red), not a loss of consciousness.
-`view.vehicleStatus()` reports `buffet`, `greyout`, `redout`, and `fuel` with `fuelCapacity`.
+`view.vehicleStatus()` reports `buffet`, `greyout`, `redout`, and `fuel` with `fuelCapacity` and
+the burn `fuelFlow` (kg/s); an afterburning jet adds `reheatDetent`, the lit `afterburner` and
+`throttleCaught` (held keys resting at military power).
 
 ### The pilot's body in the seat
 
@@ -791,8 +925,57 @@ altitude, vertical speed, attitude, power and engine/gear/flap state for a HUD, 
 Hosts composing their own view use `EarthAircraft` from `@bendyline/molen-earth/client`: it
 spawns any aircraft type into the vehicles' ECS world, on the ground or with
 `airborne: { speed, power }`, boards and releases the pilot, applies `EarthPilotControls` and
-draws the models. To start from a real runway, ask `view.airfields` for one and spawn at its
-`threshold` placement; see [Airfields](earth-view.md#airfields).
+draws the models. A spawn's model loads in the background, so an aircraft boarded at once would
+fly undrawn for a few seconds: call `stage(type)` each frame until it reports `'ready'` (or
+`'failed'`), then `spawn(type, placement, { staged: true })`, which takes that model and draws it
+from the first frame; `mountedDrawn` says whether the flown aircraft is drawn. To start from a real
+runway, ask `view.airfields` for one and spawn at its `threshold` placement; see
+[Airfields](earth-view.md#airfields).
+
+## Lights
+
+Each aircraft type lists the lamps it carries in `spec.visual.lights`, in model coordinates
+(+Z forward, +X left), and lights its cabin windows through `spec.visual.cabinLights` (the window
+glass materials). A lamp's `kind` gives its defaults, so a type usually writes only an id, a kind
+and a position:
+
+| Kind | Colour | Seen from | Flashes | Switch |
+| --- | --- | --- | --- | --- |
+| `navLeft`, `navRight` | red, green | ahead round to 110° on its side | no | `navLights` |
+| `navTail` | white | 70° either side of astern | no | `navLights` |
+| `beacon` | red | its own hemisphere, a little past level | about once a second | `beaconLights` |
+| `strobe` | white | all round on its side | a double flash | `strobeLights` |
+| `landing` | white | a narrow cone ahead; lights the ground | no | `landingLights` |
+| `taxi`, `turnoff` | white | a wide cone ahead, or angled out | no | `taxiLights` |
+| `logo` | white | lights the fin | no | `logoLights` |
+| `formation` | pale green | the sides | no | `navLights` |
+| `cockpit` | warm white | lights the flight deck, unseen | no | `cabinLights` |
+
+The sectors are the certification rules' (14 CFR 25.1385–1401), with the spill into the next
+sector they allow, so both wingtips show dimly from dead ahead. A lamp may override `direction`,
+`color`, `intensity`, `radius` (glare at night), `halfAngle`, `azimuth`, `pattern` (period, flash
+length and count, gap, phase, or a rotating beacon's `sweep`; `false` for steady), `beam` (the
+light it throws: candela, reach, cone, near), `withGear` (lit only with the gear down) and `part`
+(the collision part it leaves with). Each switch group a type's lamps use is an actuator the spec
+declares (`{ "seconds": 0 }`); validation names any that is missing. `resolveAircraftLight`,
+`aircraftLightVisibility`, `aircraftLightFlash` and `automaticAircraftLights` in
+`@bendyline/molen-schema` are the shared rules.
+
+`createAircraftVisual` draws the lamps (`visual.lights`) and the lit cabin (pass the night factor
+as the `night` signal of `update`). A crew works the switches by flight phase in `EarthAircraft`
+and World Explorer (`AircraftLightCrew` from `@bendyline/molen-client/aircraft`): position lights
+and the beacon with the engine, strobes and landing lights for the takeoff and landing roll and
+below 10,000 ft, taxi lights moving on the ground and on final with the gear down, logo and cabin
+lights at night. **L** switches the landing lights with the taxi lights; the other switches are
+rows on the controls screen with no key. A switch the pilot uses stays as set until the engine is
+shut down; `autoLights: false` (`mountEarthView`, `EarthAircraft`) leaves every switch to the
+pilot. `view.vehicleStatus().lights` reports each group on or off.
+
+The shipped types' lamps live in content/entities/lights/aircraft-lights.json, placed from each
+model by `packages/entities/scripts/update-aircraft-lights.mjs`: on the model's own lens parts
+where it has them, otherwise on its skin by family (transports, light aircraft, helicopters,
+fighters, heritage types), with a few types checked by hand. `generate-models.mjs` merges them
+into the catalog; no model or source bundle changes.
 
 ## Engine sound
 
@@ -913,7 +1096,7 @@ master switches, individual engine switches and throttles for airplanes with nam
 parking brakes, and applicable gear, flap and nozzle controls. Supplemental labeled modules fill
 gaps in the original models; their layout approximates the aircraft rather than reproducing every
 real switch. The Cessna 172's existing master rocker and flap selector are directly operable.
-Moving common power (including =/− or the modeled **PWR ALL** handle)
+Moving common power (including Z/C or the modeled **PWR ALL** handle)
 synchronizes all throttle levers while preserving individual engine cutoffs, mixtures and propeller settings. A throttle indicates
 commanded power; shaft RPM follows the simulation's spool response. Retractable airplane gear is
 locked on the ground. Helicopters retain the existing shared engine/gearbox model and collective.

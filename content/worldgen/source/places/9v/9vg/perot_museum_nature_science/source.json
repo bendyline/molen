@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.perot_museum_nature_science",
+  "kind": "static-structure",
+  "title": "Perot Museum of Nature and Science",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.perot_museum_nature_science",
+        "output": "assets/places/9v/9vg/perot_museum_nature_science/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4340f0ba382971a99a294d00f4df19e71fc99e035bea5878cdce7b3162880813"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/victory-park-cube.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

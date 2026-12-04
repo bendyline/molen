@@ -1,0 +1,191 @@
+{
+  "id": "kihinkan_guest_house_fukuoka",
+  "assetId": "molen.worldgen.structure.kihinkan_guest_house_fukuoka",
+  "title": "Kihinkan Guest House",
+  "category": "Cultural and civic buildings",
+  "collectionName": "Urban areas ranked 201–401",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 130.40443,
+    "latitude": 33.59161
+  },
+  "visualBrief": "Early Meiji reception hall with pale render, slate and metal hipped roof, northwest colonnaded porch, northeast octagonal tower and wraparound veranda.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the north entrance porch toward the northwest park approach; -X is the octagonal tower side.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Eizaburo Sanjo",
+    "completed": 1910,
+    "storeys": 2,
+    "buildingAreaMetersSquared": 396.3,
+    "typicalHeightApproximationMeters": 7.2,
+    "reasonForRoofHeight": "Representative exterior proportions based on the photographed two-storey plan and tower."
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.fukuokaken-kihinkan.jp/about.html",
+    "https://kunishitei.bunka.go.jp/heritage/detail/102/3467",
+    "https://bunkazai.city.fukuoka.lg.jp/cultural-properties/detail/143",
+    "https://commons.wikimedia.org/wiki/File:View_of_Kihinkan_Hall_of_Former_Fukuoka_Prefecture_Public_Hall.jpg",
+    "https://www.openstreetmap.org/way/219831912",
+    "https://whc.unesco.org/en/list/1535/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      130.40443,
+      33.59161
+    ],
+    "heading": -2.3839651266046054,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/219831912",
+    "sourceDocument": "site-reference.json",
+    "note": "The operator’s north porch faces the northwest park approach, and the octagonal tower is to its east. A geotagged view from 33.592050°, 130.403975° looks southeast toward the front."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wv/wvu/kihinkan_guest_house_fukuoka/models/guest-house.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.81
+          },
+          "pale": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.61
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.67
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model places an original surveyed-area-informed exterior within the wider generalized map outline. Window details, interior and hidden roof structure are simplified."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-facing-porch",
+      "position": [
+        26,
+        13,
+        42
+      ],
+      "lookAt": [
+        0,
+        5,
+        1
+      ],
+      "fov": 44
+    },
+    {
+      "name": "rear-veranda",
+      "position": [
+        -24,
+        15,
+        -35
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    24.010000228881836,
+    17.830000400543213,
+    26.118220329284668
+  ],
+  "actualBounds": {
+    "min": [
+      -12.989999771118164,
+      -3.4000000953674316,
+      -11.539999961853027
+    ],
+    "max": [
+      11.020000457763672,
+      14.430000305175781,
+      14.57822036743164
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2844,
+    "vertices": 5700,
+    "materials": 7,
+    "bytes": 243504,
+    "sha256": "sha256:171ea7b4c150bdebff009516104a1debc3e3866d4ae8367bad3a416999b3e57e"
+  }
+}

@@ -169,6 +169,58 @@ describe('boats', () => {
     expect(w.get('guest', Mounted)).toBeUndefined();
     expect(w.get('guest', Transform)?.pos).toEqual([2, 0.52, 0]);
   });
+  it('steps down onto a floating dock, up onto a pier, and off the bow at a bow-in berth', () => {
+    // A floating dock 0.45 m above the water beside a deck exit 0.5 m up; a pier 1.6 m up.
+    for (const dock of [0.45, 1.6]) {
+      const w = setup();
+      mountEntity(w, 'driver', 'boat');
+      expect(
+        unmountEntity(w, 'driver', { groundHeight: (x) => (x > 1.4 ? dock : undefined) }),
+      ).toBe(true);
+      expect(w.get('driver', Transform)?.pos).toEqual([2, dock + 0.02, 0]);
+    }
+    // Neither the lake bed far below nor a quay wall towering over the deck will do.
+    for (const ground of [-3, 2.5]) {
+      const w = setup();
+      mountEntity(w, 'driver', 'boat');
+      expect(unmountEntity(w, 'driver', { groundHeight: () => ground })).toBe(false);
+      expect(w.get('driver', Mounted)).toBeDefined();
+    }
+    // Bow-in to a dock across the slip's head: the side exits overhang water (no dry ground),
+    // so the driver steps off over the bow, centered and a stride past it.
+    const w = setup();
+    mountEntity(w, 'driver', 'boat');
+    const head = spec.length / 2 + 0.5;
+    expect(
+      unmountEntity(w, 'driver', {
+        groundHeight: (_x, z) => (z > head ? 0.45 : undefined),
+        canExit: (p) => Math.abs(p[0]) < 0.1,
+      }),
+    ).toBe(true);
+    const feet = w.get('driver', Transform)?.pos ?? [];
+    expect(feet[0]).toBeCloseTo(0, 6);
+    expect(feet[1]).toBeCloseTo(0.47, 6);
+    expect(feet[2]).toBeCloseTo(spec.length / 2 + 0.9, 6);
+    // With no dock anywhere around the hull, the rider stays aboard.
+    const adrift = setup();
+    mountEntity(adrift, 'driver', 'boat');
+    expect(unmountEntity(adrift, 'driver', { groundHeight: () => undefined })).toBe(false);
+  });
+  it('boards from anywhere beside the hull, not from across the water or high above it', () => {
+    // The launch's seats and gangway are amidships; these stand off its bow and stern.
+    const at = (pos: [number, number, number]): boolean => {
+      const w = setup();
+      w.patch('driver', Transform, { pos });
+      return mountEntity(w, 'driver', 'boat');
+    };
+    expect(at([0, 0.5 + 1.6, spec.length / 2 + 1.2])).toBe(true);
+    expect(at([0.6, 0.5 + 1.6, -spec.length / 2 - 1])).toBe(true);
+    // A swimmer alongside the stern quarter.
+    expect(at([spec.width / 2 + 0.5, -0.9, -2.6])).toBe(true);
+    // Too far off the bow, or on a bridge far above it.
+    expect(at([0, 2.1, spec.length / 2 + 2.4])).toBe(false);
+    expect(at([0, 0.5 + 4, spec.length / 2 + 0.5])).toBe(false);
+  });
   it('resumes exactly from a keyframe with waves, current, seats and input', () => {
     const env = {
       ...flat,

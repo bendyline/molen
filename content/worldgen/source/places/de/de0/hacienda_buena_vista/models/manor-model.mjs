@@ -449,18 +449,11 @@ export const manorModel = {
   build,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
-  geographicStatus: 'historical-proposal',
+  geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
     'The raised veranda, red zinc roof, masonry warehouse base and open upper courtyard of the Hacienda Buena Vista manor house.',
-  appearance: {
-    kind: 'historical',
-    representedDate: plan.representedDate,
-    validFrom: plan.validFrom,
-    validUntil: plan.validUntil,
-    currentWorldEligible: false,
-  },
   camera,
   lookAt,
   buildingCutout: {

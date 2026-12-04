@@ -1,0 +1,272 @@
+{
+  "id": "holkar_cricket_stadium_indore",
+  "assetId": "molen.worldgen.structure.holkar_cricket_stadium_indore",
+  "title": "Holkar Cricket Stadium",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.87969,
+    "latitude": 22.72432
+  },
+  "visualBrief": "Compact blue-and-yellow cricket bowl, tall south pavilion with tensile roof, smaller north media pavilion, curved east and west stands and six floodlight masts.",
+  "size": [
+    174.0399932861328,
+    38.73000153899193,
+    182.6999969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -87.0199966430664,
+      -0.33000001311302185,
+      -91.3499984741211
+    ],
+    "max": [
+      87.0199966430664,
+      38.400001525878906,
+      91.3499984741211
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z is the documented South Pavilion; -Z is the North Pavilion",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The Madhya Pradesh Cricket Association identifies a G+4 South Pavilion, G+3 North Pavilion, G+2 East and West stands, tensile north/south roofs and metal east/west roofs.",
+    "The operator specifies a 70-yard boundary, nine pitches on the central pitch block and six external floodlight masts. Date-stamped match imagery shows the tiered blue and yellow seating."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.mpcaonline.com/page/holkar-stadium",
+    "https://hdsports.in/cricket/holkar-stadium-indore-pitch-report-and-world-cup-2025-matches/",
+    "https://mapcarta.com/W191824824",
+    "https://mapcarta.com/W191824828"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      75.87969,
+      22.72432
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W191824824",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named pitch way supplies the wicket/playing surface center. The owner documents signed pavilion directions. The exact footprint, physical north alignment and ground elevations still require native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Site proportions beyond named venue dimensions, precise masts and roof profiles are estimated from contemporary photographs. Other sports blocks and parking are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "cricket-bowl-and-south-roof",
+      "position": [
+        153,
+        121,
+        -169
+      ],
+      "lookAt": [
+        0,
+        8,
+        2
+      ],
+      "fov": 54
+    },
+    {
+      "name": "pitch-and-pavilion-tiers",
+      "position": [
+        32,
+        24,
+        -63
+      ],
+      "lookAt": [
+        0,
+        10,
+        48
+      ],
+      "fov": 57
+    },
+    {
+      "name": "north-media-and-side-stands",
+      "position": [
+        -134,
+        101,
+        165
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsj/holkar_cricket_stadium_indore/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.73
+      },
+      "seats": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.8
+      },
+      "sheet": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.84
+      },
+      "grass": {
+        "slot": "foundation",
+        "localRef": "palette:#748957",
+        "name": "Cricket turf and wicket",
+        "roughness": 0.94
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#476265",
+        "name": "Media and corporate box glazing",
+        "roughness": 0.4
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.8
+          },
+          "sheet": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.84
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#748957",
+            "name": "Cricket turf and wicket",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#476265",
+            "name": "Media and corporate box glazing",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "seats": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.8
+          },
+          "sheet": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.84
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#748957",
+            "name": "Cricket turf and wicket",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#476265",
+            "name": "Media and corporate box glazing",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5108,
+    "vertices": 10476,
+    "materials": 6,
+    "bytes": 442060,
+    "sha256": "sha256:7b2dc0f5ca8e4da8892d82de3fc532c47342128dbcfe4d283221bcf590939725"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "manchester_central_library",
+  "assetId": "molen.worldgen.structure.manchester_central_library",
+  "title": "Manchester Central Library",
+  "category": "public library",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -2.2447085380554204,
+    "latitude": 53.47813848708749
+  },
+  "visualBrief": "A circular Portland-stone civic library with a lead-covered dome, giant six-column portico and stacked arcaded windows.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the exterior centre",
+    "note": "Local +Z faces St Peter’s Square beneath the six-column portico."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 29,
+    "listedWallHeightMeters": 27.432,
+    "porticoColumns": 6,
+    "architect": "E Vincent Harris"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://historicengland.org.uk/listing/the-list/list-entry/1270759",
+    "https://historicengland.org.uk/listing/heritage-gateway/results/record/0d636742-8028-4a8c-8b7c-e1f9aaf2d338/3344c3c6-52e1-4489-ada1-440726c08fb3",
+    "https://www.manchester.gov.uk/libraries/central-library/central-library-building/before-central-library-campfield/designing-and-building-the-central-library",
+    "https://mapcarta.com/W570282715",
+    "https://whc.unesco.org/en/list/1594/maps/",
+    "https://www.openstreetmap.org/way/570282715"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -2.2447085380554204,
+      53.47813848708749
+    ],
+    "heading": 0.864984306115183,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/570282715",
+    "sourceDocument": "site-reference.json",
+    "note": "The six-column St Peter’s Square portal is oriented by the retained rectangular portico. The separate Library Walk link, Town Hall Extension and transit are preserved."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/gc/gcw/manchester_central_library/models/manchester-central-library.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.79
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative medium-fi exterior. Glazing and entrances use selected architectural detail."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-exterior",
+      "position": [
+        97,
+        36,
+        112
+      ],
+      "lookAt": [
+        0,
+        12,
+        8
+      ],
+      "fov": 44
+    },
+    {
+      "name": "reverse-context",
+      "position": [
+        -97,
+        43,
+        -104
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "public-approach",
+      "position": [
+        -22,
+        6,
+        65
+      ],
+      "lookAt": [
+        0,
+        5,
+        26
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    64.26000213623047,
+    31.799999952316284,
+    76.68999862670898
+  ],
+  "actualBounds": {
+    "min": [
+      -32.130001068115234,
+      -2.799999952316284,
+      -31.84000015258789
+    ],
+    "max": [
+      32.130001068115234,
+      29,
+      44.849998474121094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 13723,
+    "vertices": 27167,
+    "materials": 5,
+    "bytes": 1145976,
+    "sha256": "sha256:7ecdbf614f895b44da1ac2e6d974377a394a3b33696ce6404e9caa3731664d6b"
+  }
+}

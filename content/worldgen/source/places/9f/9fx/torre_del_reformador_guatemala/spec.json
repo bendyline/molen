@@ -1,0 +1,178 @@
+{
+  "id": "torre_del_reformador_guatemala",
+  "assetId": "molen.worldgen.structure.torre_del_reformador_guatemala",
+  "title": "Torre del Reformador",
+  "category": "lattice monument",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.51662,
+    "latitude": 14.61301
+  },
+  "visualBrief": "The 1935 galvanized steel monument straddles the street crossing with four splayed lattice legs, an open arch at grade, an upper bell deck and a slender beacon tip.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z follows the southbound Séptima Avenida bearing estimated from a geotagged approach. Fit both street bearings and the four footing pads in the viewer."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 71.85,
+    "municipalApproximateHeightMeters": 75,
+    "openedYear": 1935
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://cedulas.muniguate.com/index.php?a=ver&c=sitio&idSitio=695",
+    "https://imperiochapin.com/turismo/torre-del-reformador-guatemala/",
+    "https://commons.wikimedia.org/wiki/File:7a_Avenida_-_Torre_del_Reformador.jpg",
+    "https://mapcarta.com/28405912",
+    "https://whc.unesco.org/en/statesparties/gt/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -90.51662,
+      14.61301
+    ],
+    "heading": -0.166,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/11535110335",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the mapped monument node at Séptima Avenida and Segunda Calle. Confirm both route axes and the four separate sidewalk footings. Keep road clearance and measured native corner grade as placement holds."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9f/9fx/torre_del_reformador_guatemala/models/torre-del-reformador-guatemala.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "structure": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "brace": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "doubleSided": true
+          },
+          "platform": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "arch-and-lattice",
+      "position": [
+        57,
+        42,
+        86
+      ],
+      "lookAt": [
+        0,
+        35,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "opposite-legs-and-beacon",
+      "position": [
+        -62,
+        51,
+        -87
+      ],
+      "lookAt": [
+        0,
+        35,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "open-crossing",
+      "position": [
+        22,
+        9,
+        36
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    25.31999969482422,
+    71.8499984741211,
+    25.280000686645508
+  ],
+  "actualBounds": {
+    "min": [
+      -12.65999984741211,
+      0,
+      -12.640000343322754
+    ],
+    "max": [
+      12.65999984741211,
+      71.8499984741211,
+      12.640000343322754
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2916,
+    "vertices": 5832,
+    "materials": 4,
+    "bytes": 247832,
+    "sha256": "sha256:bdf96bf4e0440927b98c4b9a47f535c7417df69e57896cd7dbbf0c010a614d92"
+  }
+}

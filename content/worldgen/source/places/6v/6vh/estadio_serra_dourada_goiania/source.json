@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.estadio_serra_dourada_goiania",
+  "kind": "static-structure",
+  "title": "Estádio Serra Dourada",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.estadio_serra_dourada_goiania",
+        "output": "assets/places/6v/6vh/estadio_serra_dourada_goiania/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c405574e29e59f1062460d6ba5ae96c42716888121797e5bdbee496d4fb7647d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "outline",
+        "path": "models/site-outline.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/serra-dourada.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

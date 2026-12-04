@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.torre_panoramica_curitiba",
+  "kind": "static-structure",
+  "title": "Torre Panorâmica de Curitiba",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.torre_panoramica_curitiba",
+        "output": "assets/places/6g/6gk/torre_panoramica_curitiba/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3cbc17ed043c61b2465da94e78ca56d591f4979bb3a04bed4cdbb37e22f67ba3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/torre-panoramica-curitiba.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

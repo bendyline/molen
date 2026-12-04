@@ -1,0 +1,251 @@
+{
+  "id": "chengdu_tianfu_art_museum",
+  "assetId": "molen.worldgen.structure.chengdu_tianfu_art_museum",
+  "title": "Chengdu Tianfu Art Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 104.0218278,
+    "latitude": 30.7151861
+  },
+  "visualBrief": "A low silver hibiscus canopy with broad lakeside petals and deep eaves above two levels of glazing and a planted rear roof.",
+  "size": [
+    180.8806381225586,
+    19.760848999023438,
+    163.38121795654297
+  ],
+  "actualBounds": {
+    "min": [
+      -86.84724426269531,
+      0,
+      -77
+    ],
+    "max": [
+      94.03339385986328,
+      19.760848999023438,
+      86.38121795654297
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the lake-facing range",
+    "front": "+Z toward the southwest across Yinggui Lake",
+    "origin": "Ground beneath the published building point on the east peninsula"
+  },
+  "sourceFacts": {
+    "openingYear": 2021,
+    "designArchitect": "Liu Yi, China Southwest Architectural Design and Research Institute",
+    "mainBuildingAboveGroundLevels": 2,
+    "site": "East peninsula of Yinggui Lake, Tianfu Art Park",
+    "form": "hibiscus petals above the lake-facing exhibition halls"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.gooood.cn/chengdu-tianfu-art-gallery-by-china-southwest-architectural-design-and-research-institute-corp.htm",
+    "https://en.cscec.com/CompanyNews/CorporateNews/202208/3560396.html",
+    "https://architectureprize.com/winners/winner.php?id=6472",
+    "https://en.wikipedia.org/wiki/Chengdu_Tianfu_Art_Museum",
+    "https://commons.wikimedia.org/wiki/File:The_Chengdu_Tianfu_Art_Museum.jpg",
+    "https://whc.unesco.org/en/list/1001/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      104.0218278,
+      30.7151861
+    ],
+    "heading": -0.448,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Chengdu_Tianfu_Art_Museum",
+    "note": "Published building point is distinct from the parent Chengdu Art Museum and the separate Museum of Contemporary Art. +Z aims toward the geotagged cross-lake view [104.021111,30.713902], about 159 m southwest. Exact petal alignment, building outline and height above lake remain pending. Terrain tile 15/25852/13443 is absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof and gallery dimensions are exterior approximations from drawings and photographs. Native geographic layers carry the larger park and lake.",
+    "The immediate garden volume and open court represent the museum design. The separately named contemporary art museum and library are outside this asset.",
+    "Lake datum, foundations and east-bank geometry await native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "hibiscus-roof-plan",
+      "position": [
+        17,
+        223,
+        45
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "across-yinggui-lake",
+      "position": [
+        14,
+        4,
+        151
+      ],
+      "lookAt": [
+        0,
+        10,
+        12
+      ],
+      "fov": 53
+    },
+    {
+      "name": "court-and-terraces",
+      "position": [
+        -111,
+        65,
+        -91
+      ],
+      "lookAt": [
+        0,
+        9,
+        4
+      ],
+      "fov": 57
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wm/wm3/chengdu_tianfu_art_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.58,
+        "metallic": 0.18
+      },
+      "edge": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.64,
+        "metallic": 0.11
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "bamboo": {
+        "slot": "trim",
+        "localRef": "palette:#ae926d",
+        "name": "warm curved soffits",
+        "roughness": 0.77,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#64848b",
+        "name": "blue-green gallery glass",
+        "roughness": 0.27,
+        "metallic": 0.16
+      },
+      "garden": {
+        "slot": "roof",
+        "localRef": "palette:#77845b",
+        "name": "planted low storage roof",
+        "roughness": 0.95,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.58,
+            "metallic": 0.18
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.11
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "bamboo": {
+            "slot": "trim",
+            "localRef": "palette:#ae926d",
+            "name": "warm curved soffits",
+            "roughness": 0.77,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#64848b",
+            "name": "blue-green gallery glass",
+            "roughness": 0.27,
+            "metallic": 0.16
+          },
+          "garden": {
+            "slot": "roof",
+            "localRef": "palette:#77845b",
+            "name": "planted low storage roof",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4328,
+    "vertices": 8432,
+    "materials": 7,
+    "bytes": 359476,
+    "sha256": "sha256:570f5924a93a48c5bbaf7128f50b000c44b61c2694fa751129b5f8aa016cb086"
+  }
+}

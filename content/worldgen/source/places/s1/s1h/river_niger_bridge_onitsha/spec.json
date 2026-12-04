@@ -1,0 +1,285 @@
+{
+  "id": "river_niger_bridge_onitsha",
+  "assetId": "molen.worldgen.structure.river_niger_bridge_onitsha",
+  "title": "River Niger Bridge",
+  "wikidataId": "Q7337655",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.758819,
+    "latitude": 6.134434
+  },
+  "visualBrief": "A long two-lane through-truss bridge with repeating triangular steel sides, open overhead braces and slender concrete piers across the Niger.",
+  "sourceFacts": {
+    "heightMeters": 31.4,
+    "publishedTotalLengthMeters": 1404,
+    "historicMainSpanModuleFeet": 420,
+    "publishedSteelSpans": 12,
+    "publishedCentralCarriagewayFeet": 36,
+    "openingYear": 1965
+  },
+  "actualBounds": {
+    "min": [
+      -704.5,
+      0,
+      -8.149999618530273
+    ],
+    "max": [
+      704.5,
+      31.399999618530273,
+      8.100000381469727
+    ]
+  },
+  "size": [
+    1409,
+    31.399999618530273,
+    16.25
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X runs from Asaba toward the Onitsha Headbridge",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://imeobionitsha.org/the-niger-bridge/",
+    "https://structurae.net/en/structures/onitsha-bridge",
+    "https://en.wikipedia.org/wiki/River_Niger_Bridge",
+    "https://commons.wikimedia.org/wiki/File:Niger_bridge.jpg",
+    "https://hdmi.fmw.gov.ng/user/hdmi/corridors?page=3",
+    "https://whc.unesco.org/en/statesparties/ng/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      6.758819,
+      6.134434
+    ],
+    "heading": -0.3451978909744973,
+    "groundModelY": 0,
+    "source": "https://hdmi.fmw.gov.ng/user/hdmi/corridors?page=3",
+    "note": "The published midpoint and the Nigerian Federal Ministry of Works A232 Headbridge coordinate [6.765512, 6.132041] establish an approximate 109.78 degree signed bearing for +X toward Onitsha. Exact bridge vectors and both road joins are pending native verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s1h/river_niger_bridge_onitsha/models/river-niger-bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.19,
+        "doubleSided": true
+      },
+      "footing": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "deck": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "metal_stainless",
+        "roughness": 0.73,
+        "metallic": 0.16
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.19,
+            "doubleSided": true
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.73,
+            "metallic": 0.16
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.19,
+            "doubleSided": true
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.73,
+            "metallic": 0.16
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.19,
+            "doubleSided": true
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.73,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 1,404 m total and historic 420 ft module establish the broad outline. Secondary span lengths, tie members and current repair extents are approximations.",
+    "The deck and lattice stand on original concrete piers relative to a neutral local datum. Seasonal water level, actual piers and abutment elevation remain unverified.",
+    "The crossing and two abutment blocks are represented. Approach highways, lighting fixtures beyond the span, traffic and water remain in the host scene."
+  ],
+  "qaCameras": [
+    {
+      "name": "niger-through-truss-elevation",
+      "position": [
+        95,
+        124,
+        1160
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "asaba-oblique",
+      "position": [
+        -740,
+        272,
+        678
+      ],
+      "lookAt": [
+        -45,
+        20,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "underdeck-piers-and-open-lattice",
+      "position": [
+        198,
+        12,
+        148
+      ],
+      "lookAt": [
+        260,
+        19,
+        0
+      ],
+      "fov": 61
+    },
+    {
+      "name": "through-traffic-corridor",
+      "position": [
+        -709,
+        23.5,
+        3.2
+      ],
+      "lookAt": [
+        -446,
+        25,
+        0
+      ],
+      "fov": 68
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 17484,
+    "vertices": 34968,
+    "materials": 4,
+    "bytes": 1471444,
+    "sha256": "sha256:663f6b43f73db9104f9d54aa591a9dd0c04bdb23f193bb6015ded42f9511226b"
+  }
+}

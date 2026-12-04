@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guiyang_olympic_sports_center_stadium",
+  "kind": "static-structure",
+  "title": "Guiyang Olympic Sports Center Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guiyang_olympic_sports_center_stadium",
+        "output": "assets/places/wk/wke/guiyang_olympic_sports_center_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0d1b99d135374c034d91e7b3d97b72fa2163d1a8fa7bf8a3fc6b50d745d76201"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/guiyang-olympic-stadium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

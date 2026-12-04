@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.corinthia_hotel_khartoum",
+  "kind": "static-structure",
+  "title": "Corinthia Hotel Khartoum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.corinthia_hotel_khartoum",
+        "output": "assets/places/sd/sdz/corinthia_hotel_khartoum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5e26e9b963876c138fccf696785032b437eb394bae49bb98a57b2da6464e5803"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/scarred-river-sail.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

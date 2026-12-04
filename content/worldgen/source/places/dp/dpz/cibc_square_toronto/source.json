@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cibc_square_toronto",
+  "kind": "static-structure",
+  "title": "CIBC Square",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cibc_square_toronto",
+        "output": "assets/places/dp/dpz/cibc_square_toronto/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e8a7e890cfebce9c9e82e79554375f0890c2b71a4c10fd0799ae26d7296134f9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/cibc-square.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

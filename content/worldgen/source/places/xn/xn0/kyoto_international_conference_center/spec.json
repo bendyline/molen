@@ -1,0 +1,200 @@
+{
+  "id": "kyoto_international_conference_center",
+  "assetId": "molen.worldgen.structure.kyoto_international_conference_center",
+  "title": "Kyoto International Conference Center",
+  "category": "convention center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.7831460237503,
+    "latitude": 35.061083915733846
+  },
+  "visualBrief": "An exposed-concrete main hall fitted to the lake shore with inverted trapezoids, open frames, inset glazing and stepped angled roofs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Named main building reference point at 112.2 m from local archived relief",
+    "note": "+X southeast along the long footprint axis; +Z southwest toward Takaragaike"
+  },
+  "sourceFacts": {
+    "architect": "Sachio Otani",
+    "opened": 1966,
+    "mainHallFloorAreaSqM": 2040,
+    "mainHallFixedSeats": 1840
+  },
+  "referencePages": [
+    "https://www.icckyoto.or.jp/en/architecture-art-2/architecture/episode_1/",
+    "https://www.icckyoto.or.jp/en/facility-overview-2/hall_and_room/",
+    "https://nama.bunka.go.jp/wp-content/uploads/2025/05/00%20%E5%9B%BD%E7%AB%8B%E8%BF%91%E7%8F%BE%E4%BB%A3%E5%BB%BA%E7%AF%89%E8%B3%87%E6%96%99%E9%A4%A8%E7%B4%80%E8%A6%81%EF%BC%88ISSN%202436-6757%EF%BC%89%E7%AC%AC4%E5%8F%B7%20%E5%85%A8%E6%96%87%E4%B8%80%E6%8B%AC%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%EF%BC%88bulletin_of_nama_vol4_all%EF%BC%89.pdf#page=5",
+    "https://www.openstreetmap.org/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      135.7831460237503,
+      35.061083915733846
+    ],
+    "heading": -0.8625,
+    "groundModelY": 0,
+    "elevationMeters": 112.2,
+    "source": "https://www.icckyoto.or.jp/en/facility-overview-2/hall_and_room/",
+    "note": "The signed draft and foundation ring use the named main hall building in the retained Kyoto Protomaps map. Its western pavilion and the formal main hall are included. The plateau and the lower sampled foundation edges await live footprint, drainage, neighboring geometry and terrain review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The original main building and mapped attached west wing are represented. Additional event halls, hotel and gardens are separate. The exact upper envelopes are reconstructed from exterior views.",
+    "The draft follows the mapped building base and uses retained samples to extend the foundations below grade. Architecture levels and native fit require visual verification."
+  ],
+  "qaCameras": [
+    {
+      "name": "lake-side-conference-hall",
+      "position": [
+        31,
+        90,
+        224
+      ],
+      "lookAt": [
+        -33,
+        10,
+        17
+      ],
+      "fov": 54
+    },
+    {
+      "name": "concrete-frame",
+      "position": [
+        31,
+        14,
+        120
+      ],
+      "lookAt": [
+        22,
+        11,
+        25
+      ],
+      "fov": 52
+    },
+    {
+      "name": "west-pavilion",
+      "position": [
+        -203,
+        66,
+        150
+      ],
+      "lookAt": [
+        -99,
+        10,
+        38
+      ],
+      "fov": 50
+    },
+    {
+      "name": "stepped-roofs",
+      "position": [
+        -89,
+        181,
+        -136
+      ],
+      "lookAt": [
+        -40,
+        10,
+        25
+      ],
+      "fov": 60
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn0/kyoto_international_conference_center/models/conference-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.4,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.93,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42,
+            "metallic": 0.07
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    251.41000366210938,
+    53.68000030517578,
+    160.3699951171875
+  ],
+  "actualBounds": {
+    "min": [
+      -157.49000549316406,
+      -21.479999542236328,
+      -64.33999633789062
+    ],
+    "max": [
+      93.91999816894531,
+      32.20000076293945,
+      96.02999877929688
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2490,
+    "vertices": 5044,
+    "materials": 5,
+    "bytes": 214776,
+    "sha256": "sha256:7c5af7f5870bdb1159f5ebd232326cbc411a1ccc97a5e36c2fc39147a0acc267"
+  }
+}

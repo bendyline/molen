@@ -1,0 +1,86 @@
+{
+  "format": "molen/controller@1",
+  "id": "vkb-gladiator-nxt-right",
+  "name": "VKB Gladiator NXT (right hand)",
+  "maker": "VKB",
+  "kind": "stick",
+  "match": [
+    {
+      "vendor": "231d",
+      "product": "0200"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "twist-rudder",
+      "label": "Twist rudder",
+      "type": "axis",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    },
+    {
+      "id": "throttle-wheel",
+      "label": "Throttle wheel",
+      "type": "lever",
+      "usage": "z",
+      "role": "power"
+    },
+    {
+      "id": "thumb-stick-left-right",
+      "label": "Thumb stick left / right",
+      "type": "stick",
+      "usage": "rx",
+      "rest": "center",
+      "role": "look-x"
+    },
+    {
+      "id": "thumb-stick-up-down",
+      "label": "Thumb stick up / down",
+      "type": "stick",
+      "usage": "ry",
+      "rest": "center",
+      "role": "look-y"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/libsdl-org/SDL/blob/main/src/joystick/SDL_joystick.c",
+    "https://github.com/fabiscafe/game-devices-udev/blob/main/src/vkb_sim-gdu.rules",
+    "https://github.com/MobiFlight/MobiFlight-Connector/tree/main/src/MobiFlightConnector/Joysticks/vkbsim",
+    "https://github.com/ValveSoftware/Proton/issues/8589",
+    "https://github.com/starcitizen-lug/knowledge-base/blob/main/wiki/Sticks,-Throttles,-&-Pedals.md",
+    "https://github.com/marwatk/elite-dangerous-bindings/tree/master/devices",
+    "https://github.com/brewer-corp/vkbdevcfg-explained/blob/HEAD/docs/BLOCK-GLOBAL.md",
+    "https://cdn.shopify.com/s/files/1/0551/4739/7238/files/Njoy32_2_19_En.pdf",
+    "https://vkbsimcontrollers.com/products/gladiator-nxt-evo-base-only-us",
+    "https://vkbsimcontrollers.com/products/gladiator-nxt-evo-space-combat-edition-right-hand-us",
+    "https://subs-curated-bindings.github.io/docs/joysticks/vkb-nxt-evo/"
+  ],
+  "notes": "The PID and product string are chosen by the firmware from its configuration, so the same stick can report different ids: right-hand grip type = even PID 0x0200 ('VKBsim Gladiator NXT R' on an NXT, 'VKBsim Gladiator EVO R' on an EVO), left-hand = 0x0201 ('... L'); changing only the grip type in the profile flips both (vkbdevcfg-explained, tested on a stick). Firmware for the Omni Throttle Adapter uses 0x3200 (R) / 0x3201 (L) (MobiFlight, Elite Dangerous data). MobiFlight's definitions (not hardware-verified) list more PIDs when GNX modules are attached to the base: SEM 0x0204 (R) / 0x0205 (L), THQ 0x0210, SEM+THQ 0x0214, THQx2 or FSM-GA 0x0220, SEM+THQx2 or SEM+FSM-GA 0x0224, KG12 grip 0x0600, F-14 grip 0x0a00; standalone GNX modules on their own USB use ids like 0x2204 (SEM) and 0x2210 (THQ). VKB's Njoy32 manual (v2.19, section 2.4.12) adds a user PID bias: 'By default GNX controller has 231d/2234 VID/PID. If bias = 3, then PID becomes 2237', used to separate identical devices. The product string is space-padded (dmesg 'Product:  VKBsim Gladiator EVO L'), manufacturer 'VKB-Sim © Alex Oz <firmware year>'. Axis usages are the factory defaults as Elite Dangerous sees them for 231D0200 (X, Y, Z = 'Throttle', RX/RY = thumbstick, RZ = twist), corroborated by a bindings guide calling the twist rZ; VKB marketing calls the twist the 'Z-axis' generically. Modules (FSM-GA etc.) add U/V axes. The firmware can report up to four POV hats and extra 'virtual controller' HID devices for additional buttons, so hat presence and button count depend on the profile and are not recorded. The throttle wheel's rest is inferred (friction wheel, stays where left)."
+}

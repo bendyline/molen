@@ -1,0 +1,191 @@
+{
+  "id": "alvear_tower_puerto_madero",
+  "assetId": "molen.worldgen.structure.alvear_tower_puerto_madero",
+  "title": "Alvear Tower",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -58.36028,
+    "latitude": -34.61222
+  },
+  "visualBrief": "Slender blue glass and pale vertical framing rise to a stack of tapered residential terraces and a river-facing crown.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points roughly east-northeast toward the Río de la Plata. The approach canopy is on the opposite side.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "reportedArchitecturalHeightMeters": 235.2,
+    "publishedResidentialFloorCount": 54,
+    "opened": 2019
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/id/13268",
+    "https://www.cascio.com.ar/listado-de-obras/alvear-tower/",
+    "https://patagoniaflooring.com/descargas/PatagoniaRevistaN3web.pdf#page=14",
+    "https://www.cascio.com.ar/el-desafio-de-la-altura-en-alvear-tower-carpinterias-cascio-y-metra/",
+    "https://es.wikipedia.org/wiki/Alvear_Tower",
+    "https://mapcarta.com/W417051290",
+    "https://whc.unesco.org/en/list/1681/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -58.36028,
+      -34.61222
+    ],
+    "heading": 1.82,
+    "groundModelY": 0,
+    "source": "https://es.wikipedia.org/wiki/Alvear_Tower",
+    "sourceDocument": "site-reference.json",
+    "note": "The published tower coordinate is used for the draft anchor, close to the named Alvear residential parcel. Pfeifer identifies the crown bow as river-facing, supporting the approximate signed heading. The individual tower footprint, street entrance and terrain grade need native fit."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/69/69y/alvear_tower_puerto_madero/models/alvear-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.49,
+            "metallic": 0.16
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.3,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The modeled crown uses the architectural height and visible setbacks. Individual setback dimensions, pale envelope framing, entrance positions and the podium footprint are approximations.",
+    "The model includes the glazed tower and its low base. Antennas, ancillary structures, estate grounds and neighboring residential buildings are outside its scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "river-bow-overview",
+      "position": [
+        221,
+        149,
+        268
+      ],
+      "lookAt": [
+        0,
+        117,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "crown-terraces",
+      "position": [
+        94,
+        263,
+        117
+      ],
+      "lookAt": [
+        0,
+        207,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "base-and-vertical-frame",
+      "position": [
+        39,
+        8,
+        -61
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "city-profile",
+      "position": [
+        -242,
+        121,
+        -243
+      ],
+      "lookAt": [
+        0,
+        116,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    56.599998474121094,
+    235.1999969482422,
+    38.79999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -28.299999237060547,
+      0,
+      -19.399999618530273
+    ],
+    "max": [
+      28.299999237060547,
+      235.1999969482422,
+      19.399999618530273
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10112,
+    "vertices": 20064,
+    "materials": 4,
+    "bytes": 846428,
+    "sha256": "sha256:8cde3f8c1e8f38c292698bd3155968d505040483659b3f38336f4bce38e15ede"
+  }
+}

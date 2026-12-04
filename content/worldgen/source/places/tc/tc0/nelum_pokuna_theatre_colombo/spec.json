@@ -1,0 +1,225 @@
+{
+  "id": "nelum_pokuna_theatre_colombo",
+  "assetId": "molen.worldgen.structure.nelum_pokuna_theatre_colombo",
+  "title": "Nelum Pokuna Mahinda Rajapaksa Theatre",
+  "category": "performing arts theatre",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 79.86317,
+    "latitude": 6.91076
+  },
+  "visualBrief": "Sweeping red petal-shaped bands rise from a dark glazed base toward a rooftop open-air amphitheatre.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The retained building ring is authored in local east and south axes. The main stairs face north toward the retained NPMRT gate from Ananda Coomaraswamy Mawatha.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 28,
+    "aboveGradeFloors": 5,
+    "mainAuditoriumSeats": 1288,
+    "mappedEnvelopeMeters": [
+      99.28,
+      99.03
+    ],
+    "completed": 2011,
+    "architect": "Chinese and Sri Lankan project teams, constructed by Yanjian Group"
+  },
+  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "referencePages": [
+    "https://www.nelumpokuna.com/",
+    "https://www.sundaytimes.lk/111218/News/nws_17.html",
+    "https://www.erd.gov.lk/images/pdf/global_partnership_towards_development_2013.pdf#page=93",
+    "https://archives.dailynews.lk/2011/06/28/news21.asp",
+    "https://mapcarta.com/W232724407",
+    "https://whc.unesco.org/en/statesparties/lk"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      79.86317,
+      6.91076
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        79.86317,
+        6.91076
+      ],
+      "modelHeight": 0,
+      "basis": "Use the named structure point as the trial terrain sample. Detailed perimeter ground contact and physical threshold elevations remain pending."
+    },
+    "source": "https://mapcarta.com/W232724407",
+    "sourceDocument": "site-reference.json",
+    "note": "Complete named W232724407 ring with 75 points and adjacent access road are retained in the Colombo National Museum context extract. Grade tiles cover the site. Main approach geometry and roof detail await World Explorer review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tc/tc0/nelum_pokuna_theatre_colombo/models/scalloped-open-air-roof.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "red": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.69,
+            "metallic": 0.25
+          },
+          "cream": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "fascia": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.64,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "The exterior envelope follows the 75-point retained building ring and published height. The roof bowl, entrance steps, smaller openings and steel cladding are simplified. Surveyed entrance grade and the exact native clearance of the adjacent museum and roads remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        83,
+        49,
+        -106
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "street-front",
+      "position": [
+        15,
+        10,
+        -112
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -104,
+        51,
+        102
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        28,
+        143,
+        29
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    99.28000259399414,
+    28,
+    109.38000106811523
+  ],
+  "actualBounds": {
+    "min": [
+      -50.150001525878906,
+      0,
+      -59.5
+    ],
+    "max": [
+      49.130001068115234,
+      28,
+      49.880001068115234
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3723,
+    "vertices": 7521,
+    "materials": 6,
+    "bytes": 319152,
+    "sha256": "sha256:d5e36e9037d773b5de2f67172e2bde5e8ecb9528eb149fe33f002b48b14512d6"
+  }
+}

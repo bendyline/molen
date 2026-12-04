@@ -1,0 +1,219 @@
+{
+  "id": "maimun_palace_medan",
+  "assetId": "molen.worldgen.structure.maimun_palace_medan",
+  "title": "Maimun Palace",
+  "category": "royal palace",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 98.68383,
+    "latitude": 3.57524
+  },
+  "visualBrief": "Broad butter-yellow Deli Sultanate palace with paired arcaded wings, deep green fittings, a central three-crowned entrance and low shaded hipped roofs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z is the photographed royal forecourt and raised central entry. The named OSM castle/museum way and its center locate this building; palace and grounds limits require the original polygons. East-facing heading is approximate."
+  },
+  "sourceFacts": {
+    "completed": 1891,
+    "architecturalHeightMeters": 14.4,
+    "architecturalWidthMeters": 75.5,
+    "reportedFloorAreaSquareMeters": 2772
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://repositori.kemendikdasmen.go.id/32136/1/ISTANA%20MAIMUN%20MEDAN.PDF#page=17",
+    "https://medantourism.medan.go.id/destinasi_wisata/public/detail/5",
+    "https://portal.medan.go.id/berita/bobby-nasution-dampingi-menhan-prabowo-kunjungi-istana-maimun__read2642.html",
+    "https://commons.wikimedia.org/wiki/File:Maimun_Palace_Medan_Indonesia.jpg",
+    "https://mapcarta.com/W289494045"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      98.68383,
+      3.57524
+    ],
+    "heading": 1.6,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W289494045",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z is the photographed royal forecourt and raised central entry. The named OSM castle/museum way and its center locate this building; palace and grounds limits require the original polygons. East-facing heading is approximate. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w0/w0w/maimun_palace_medan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plaster": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "tile_flat",
+        "slot": "roof",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "wood_plain",
+        "slot": "trim",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "windows": {
+        "localRef": "palette:#ffffff",
+        "name": "green shutters and arch recesses",
+        "slot": "window",
+        "roughness": 0.61,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "windows": {
+            "localRef": "palette:#ffffff",
+            "name": "green shutters and arch recesses",
+            "slot": "window",
+            "roughness": 0.61,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        74,
+        35,
+        99
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -80,
+        47,
+        -97
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        23,
+        8,
+        48
+      ],
+      "lookAt": [
+        0,
+        8,
+        14
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    75.5,
+    14.399999618530273,
+    44.26999855041504
+  ],
+  "actualBounds": {
+    "min": [
+      -37.75,
+      0,
+      -17.709999084472656
+    ],
+    "max": [
+      37.75,
+      14.399999618530273,
+      26.559999465942383
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2494,
+    "vertices": 5246,
+    "materials": 5,
+    "bytes": 221992,
+    "sha256": "sha256:0ee1f8700aa474c92b37749d1eda67eca0ff393b0ca26bc0587676732293c6f5"
+  }
+}

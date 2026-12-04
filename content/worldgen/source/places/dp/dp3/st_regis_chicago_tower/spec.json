@@ -1,0 +1,296 @@
+{
+  "id": "st_regis_chicago_tower",
+  "assetId": "molen.worldgen.structure.st_regis_chicago_tower",
+  "title": "The St. Regis Chicago (formerly Vista Tower)",
+  "wikidataId": "Q19817578",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -87.61741726069887,
+    "latitude": 41.88724391356772
+  },
+  "visualBrief": [
+    "Three connected unequal tower masses, highest on the west",
+    "Seven, five and three alternating square frustums",
+    "Blue-green graded curtain wall and two-storey high-level opening"
+  ],
+  "sourceFacts": {
+    "heightMeters": 362.9,
+    "stemRoofHeightsMeters": [
+      362.9,
+      260,
+      176.2
+    ],
+    "secondaryHeightsEstimated": true,
+    "frustumWidthMeters": [
+      24.384,
+      27.432
+    ],
+    "blowThroughHeightMeters": 8.5344,
+    "stemFrustumCounts": [
+      7,
+      5,
+      3
+    ]
+  },
+  "actualBounds": {
+    "min": [
+      -40.21500015258789,
+      0,
+      -17.695999145507812
+    ],
+    "max": [
+      40.275001525878906,
+      362.8999938964844,
+      17.253999710083008
+    ]
+  },
+  "size": [
+    80.4900016784668,
+    362.8999938964844,
+    34.94999885559082
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://studiogang.com/projects/vista-tower/",
+    "https://www.skyscrapercenter.com/building/the-st-regis-chicago/17137",
+    "https://www.structuremag.org/article/stacked-frustums-create-chicagos-newest-super-tall-tower/",
+    "https://www.mka.com/projects/st-regis-chicago/",
+    "https://www.enr.com/articles/48869-a-double-decker-road-tower-runs-through-vista-tower-chicagos-third-tallest-building",
+    "https://mapcarta.com/W464802811"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -87.61741726069887,
+      41.88724391356772
+    ],
+    "heading": -3.1289351017645792,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/464802811",
+    "note": "The standard viewer outline and tower parts establish +X west toward the tallest stem and +Z north toward the Chicago River. The middle stem and its open passage align with mapped North Field Boulevard."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dp3/st_regis_chicago_tower/models/regis.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.23,
+        "roughness": 0.34
+      },
+      "mullion": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.29,
+        "roughness": 0.54
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.82
+      },
+      "terrace": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.83
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.23,
+            "roughness": 0.34
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.54
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.83
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.23,
+            "roughness": 0.34
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.54
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.83
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.23,
+            "roughness": 0.34
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.54
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.83
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The three roof shapes and lower facades are medium-fi approximations.",
+    "The distinct eastern low annex remains visible as a mapped building part. The Wacker streets and riverwalk remain geographic context.",
+    "The podium contact uses the retained viewer terrain. Individual road deck heights and entry thresholds are approximate."
+  ],
+  "qaCameras": [
+    {
+      "name": "river-skyline",
+      "position": [
+        133,
+        193,
+        515
+      ],
+      "lookAt": [
+        0,
+        176,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "park-skyline",
+      "position": [
+        -230,
+        187,
+        -525
+      ],
+      "lookAt": [
+        0,
+        176,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "raised-centre",
+      "position": [
+        38,
+        17,
+        96
+      ],
+      "lookAt": [
+        0,
+        23,
+        -2
+      ],
+      "fov": 47
+    },
+    {
+      "name": "blow-through",
+      "position": [
+        85,
+        319,
+        76
+      ],
+      "lookAt": [
+        23,
+        306,
+        3
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 19276,
+    "vertices": 38552,
+    "materials": 4,
+    "bytes": 1622000,
+    "sha256": "sha256:276ed5798f275d90d6371f444c67437cde6e66ed135b64fbd09e9c48cef7e0db"
+  }
+}

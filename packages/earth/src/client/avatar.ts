@@ -23,7 +23,23 @@ export interface EarthAvatarFrame {
   feet?: readonly [number, number, number];
   velocity?: readonly [number, number];
   heading?: number;
+  /**
+   * Riding a scene's seat (a Ferris wheel's gondola): where the figure sits, its pelvis at `pos`,
+   * turned with the seat. Takes the place of `feet`.
+   */
+  seat?: {
+    pos: readonly [number, number, number];
+    rot: readonly [number, number, number, number];
+  };
+  /**
+   * On foot in water: the surface's height (with any swell the host bobs a swimmer on), and
+   * whether the walker swims; otherwise it wades with its feet `depth` under the surface.
+   */
+  water?: FigureWater;
 }
+
+/** How a figure riding a scene's seat is drawn: sitting, by its pelvis. */
+export const RIDE_SEATED: SeatedPose = { mode: 'sit', anchor: 'pelvis' };
 
 const PLAYER = 'world-player';
 const TAU = 2 * Math.PI;
@@ -31,6 +47,16 @@ const TAU = 2 * Math.PI;
 const CAR_FLOOR = 0.25;
 /** Faster than this (m/s) the figure runs. */
 const RUN_FROM = 2.2;
+/** Seconds a figure takes to lie out and swim as the walker floats off, or to find its feet. */
+const SWIM_EASE = 0.6;
+/**
+ * Seconds over which a swimmer's stroke follows a change of speed (time constant): setting off from
+ * treading water, or into a crawl, is spread over half a second rather than a frame or two.
+ */
+const STROKE_EASE = 0.35;
+/** How fast the figure turns to face its way, radians a second: on foot, and afloat. */
+const TURN_RATE = 12;
+const SWIM_TURN_RATE = 4;
 
 const compass = (heading: number): number => ((heading % TAU) + TAU) % TAU;
 
@@ -75,6 +101,84 @@ export function seatedPose(
   };
 }
 
+/** Someone on foot in water this frame (see `EarthAvatarFrame.water`). */
+export interface FigureWater {
+  surface: number;
+  swimming: boolean;
+  depth: number;
+}
+
+/**
+ * How far a figure on foot is from standing to swimming, eased over SWIM_EASE as its walker floats
+ * off or finds its feet, and how deep it wades: what its `WalkerView` says about water, and where
+ * it is drawn (a swimmer from the surface, see the figures' swim pose; a wader from its feet).
+ */
+export class SwimEase {
+  /** 0 standing to 1 swimming, linear in time. */
+  private swim = 0;
+  /** How deep a wader's feet are under the water, meters (0 dry or afloat). */
+  private depth = 0;
+  private surface: number | undefined;
+  private afloat = false;
+
+  update(water: FigureWater | undefined, dt: number): void {
+    const step = Math.max(0, dt) / SWIM_EASE;
+    this.afloat = water?.swimming === true;
+    this.swim = this.afloat ? Math.min(1, this.swim + step) : Math.max(0, this.swim - step);
+    this.depth = water !== undefined && !this.afloat ? Math.max(0, water.depth) : 0;
+    this.surface = water?.surface;
+  }
+
+  reset(): void {
+    this.swim = 0;
+    this.depth = 0;
+    this.surface = undefined;
+    this.afloat = false;
+  }
+
+  /** Where the walker was at the last update: dry, standing in water, or afloat. */
+  get water(): 'dry' | 'wading' | 'swimming' {
+    return this.afloat ? 'swimming' : this.surface !== undefined ? 'wading' : 'dry';
+  }
+
+  /** The surface of the water it was in at the last update, meters. */
+  get surfaceHeight(): number | undefined {
+    return this.surface;
+  }
+
+  /** 0 standing to 1 swimming, smooth at both ends: the body lies out and rights itself gently. */
+  get share(): number {
+    return this.swim * this.swim * (3 - 2 * this.swim);
+  }
+
+  /** The height to draw the figure at: its feet, moved toward the surface as it swims. */
+  drawnY(feet: number): number {
+    const share = this.share;
+    return this.surface !== undefined && share > 0 ? feet + (this.surface - feet) * share : feet;
+  }
+
+  /** What its `WalkerView` says about water, if anything. */
+  view(): WalkerView['water'] | undefined {
+    const swim = this.share;
+    if (swim <= 0 && this.depth <= 0) return undefined;
+    return { ...(swim > 0 ? { swim } : {}), ...(this.depth > 0 ? { depth: this.depth } : {}) };
+  }
+}
+
+/**
+ * How deep a figure of this stature hangs afloat, its feet under the surface, meters: the water at
+ * its collarbones (1.25 m for a 1.75 m adult), within reach of a boat's side for everyone.
+ * `fallback` without a figure (or one that does not resolve).
+ */
+export function figureSwimDepth(figure: FigureData | undefined, fallback: number): number {
+  if (figure === undefined) return fallback;
+  try {
+    return Math.max(0.9, Math.min(1.45, 0.715 * resolveFigureDescriptor(figure).height));
+  } catch {
+    return fallback;
+  }
+}
+
 /** The walking figure's heading and gait, followed from the walker frame by frame. */
 export class AvatarMotion {
   /** m/s over the ground. */
@@ -83,6 +187,7 @@ export class AvatarMotion {
   private since = 0;
   private heading = 0;
   private moving = false;
+  private readonly water = new SwimEase();
 
   /** Where the figure stands this frame; undefined while `seated`, or before the walker lands. */
   update(
@@ -91,25 +196,44 @@ export class AvatarMotion {
     tick: number,
     dt: number,
   ): { pos: [number, number, number]; rot: [number, number, number, number] } | undefined {
+    const step = Math.max(0, dt);
+    if (frame.seat !== undefined && !seated) {
+      this.speed = 0;
+      this.water.reset();
+      const [x, y, z] = frame.seat.pos;
+      const [qx, qy, qz, qw] = frame.seat.rot;
+      return { pos: [x, y, z], rot: [qx, qy, qz, qw] };
+    }
     if (frame.feet === undefined || seated) {
       this.speed = 0;
+      this.water.reset();
       return undefined;
     }
+    this.water.update(frame.water, step);
+    const swim = this.water.share;
     const [vx, vz] = frame.velocity ?? [0, 0];
     const speed = Math.hypot(vx, vz);
-    // Face where the walker goes; standing, face where the camera looks.
+    // Face where the walker goes; standing, face where the camera looks. Afloat, turn slower.
     const target = speed > 0.3 ? compass(Math.atan2(vx, -vz)) : (frame.heading ?? this.heading);
-    this.heading = turnToward(this.heading, target, 12 * Math.max(0, dt));
+    const turn = TURN_RATE + (SWIM_TURN_RATE - TURN_RATE) * swim;
+    this.heading = turnToward(this.heading, target, turn * step);
     const moving = speed > 0.15;
     if (moving !== this.moving) {
       this.moving = moving;
       this.since = tick;
     }
-    this.speed = speed;
+    // Afloat, the stroke follows speed a little behind, so changing stroke takes half a second.
+    this.speed =
+      swim > 0 ? this.speed + (speed - this.speed) * (1 - Math.exp(-step / STROKE_EASE)) : speed;
     return {
-      pos: [frame.feet[0], frame.feet[1], frame.feet[2]],
+      pos: [frame.feet[0], this.water.drawnY(frame.feet[1]), frame.feet[2]],
       rot: headingRotation(this.heading),
     };
+  }
+
+  /** How far the figure is from standing (0) to swimming (1), eased. */
+  get swimShare(): number {
+    return this.water.share;
   }
 
   /** The figure as it is drawn: on foot, or in the seat `seated` describes. */
@@ -119,6 +243,7 @@ export class AvatarMotion {
     at: { pos: readonly [number, number, number]; rot: readonly [number, number, number, number] },
     seated: SeatedPose | undefined,
   ): WalkerView {
+    const water = seated === undefined ? this.water.view() : undefined;
     return {
       id,
       figure,
@@ -127,7 +252,9 @@ export class AvatarMotion {
       speed: seated !== undefined ? 0 : this.speed,
       since: this.since,
       hidden: false,
-      ...(seated ?? (this.speed > RUN_FROM ? { mode: 'run' as const } : {})),
+      ...(seated ??
+        (this.speed > RUN_FROM && water?.swim === undefined ? { mode: 'run' as const } : {})),
+      ...(water !== undefined ? { water } : {}),
     };
   }
 }
@@ -154,6 +281,7 @@ export class EarthAvatar {
   private readonly figures: AmbientFigures;
   private readonly motion = new AvatarMotion();
   private current: FigureData | undefined;
+  private lastDrawn: readonly WalkerView[] = [];
 
   constructor(private readonly options: EarthAvatarOptions) {
     this.figures = new AmbientFigures(options.prepare);
@@ -177,6 +305,11 @@ export class EarthAvatar {
     return this.figures.count > 0;
   }
 
+  /** The figure the last frame drew (none, or the viewer's), as a recorder keeps it. */
+  drawn(): readonly WalkerView[] {
+    return this.lastDrawn;
+  }
+
   update(dt: number, frame: EarthAvatarFrame, camera: readonly [number, number, number]): void {
     const { world } = this.options;
     const mounted = world.get(PLAYER, Mounted);
@@ -189,10 +322,15 @@ export class EarthAvatar {
               PLAYER,
               this.current,
               at,
-              mounted && seatedPose(world, mounted, this.options.cockpitFloor),
+              mounted
+                ? seatedPose(world, mounted, this.options.cockpitFloor)
+                : frame.seat !== undefined
+                  ? RIDE_SEATED
+                  : undefined,
             ),
           ]
         : [];
+    this.lastDrawn = walkers;
     // Nothing drawn and nothing to draw: the common case in a cockpit.
     if (walkers.length === 0 && this.figures.count === 0) return;
     this.figures.update(walkers, camera, world.tick, world.tickRate);

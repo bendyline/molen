@@ -1,5 +1,35 @@
-import type { InputProfile } from '@bendyline/molen-schema';
+import type { GamepadAxisBinding, InputDevice, InputProfile } from '@bendyline/molen-schema';
 import { NAVIGATION_ACTIONS as A, type NavigationInputSource } from './input-source';
+
+const LOOK_AXES: ReadonlyArray<[axis: number, action: string, mode: 'negative' | 'positive']> = [
+  [2, A.lookLeft, 'negative'],
+  [2, A.lookRight, 'positive'],
+  [3, A.lookUp, 'negative'],
+  [3, A.lookDown, 'positive'],
+];
+
+/**
+ * Settings saved before the default look axes needed a standard-layout gamepad hold them for any
+ * controller, where a flight stick's throttle on axis 3 turned the view. Give an untouched
+ * default look binding the selector the defaults carry now.
+ */
+function upgradeSavedAxis(binding: GamepadAxisBinding): GamepadAxisBinding {
+  const fields = Object.keys(binding);
+  const untouched =
+    fields.length === 3 &&
+    LOOK_AXES.some(
+      ([axis, action, mode]) =>
+        binding.axis === axis && binding.action === action && binding.mode === mode,
+    );
+  return untouched ? { ...binding, device: { mapping: 'standard' } } : binding;
+}
+
+function describeDevice(device: InputDevice | undefined): string {
+  if (device?.id !== undefined) return device.id;
+  if (device?.mapping === 'standard') return 'standard gamepads';
+  if (device?.mapping !== undefined) return 'non-standard controllers';
+  return 'any controller';
+}
 
 export interface NavigationControlsOptions {
   /** Button destination. The editor opens in a modal dialog. */
@@ -13,7 +43,14 @@ export interface NavigationControls {
   dispose(): void;
 }
 
-/** Controller discovery and raw axis/button mapping for the built-in navigation profiles. */
+/**
+ * Controller discovery and raw axis/button mapping for the built-in navigation profiles.
+ *
+ * @deprecated Use `createControlsModel` from `@bendyline/molen-client/controllers` with
+ * `ControlSettings` from `@bendyline/molen-input-react`: keys and controllers per mode,
+ * recognized devices, guided setup and one settings document for the host to store.
+ * `migrateNavigationControlsV1` converts what this dialog saved.
+ */
 export function createNavigationControls(
   source: NavigationInputSource,
   options: NavigationControlsOptions,
@@ -31,10 +68,19 @@ export function createNavigationControls(
         for (const name of map.profileNames()) {
           if (Object.hasOwn(saved, name)) {
             try {
-              map.defineProfile(
-                name,
-                (saved as Record<string, InputProfile>)[name] as InputProfile,
-              );
+              const stored = (saved as Record<string, unknown>)[name];
+              if (stored === null || typeof stored !== 'object')
+                throw new Error('Not an input profile.');
+              // The editor maps controller axes and buttons, and a save holds the whole profile.
+              // Keys stay the profile's own, so a save made before a key moved does not undo it.
+              const { axes, buttons } = stored as InputProfile;
+              map.defineProfile(name, {
+                bindings: map.getProfile(name).bindings,
+                ...(axes !== undefined
+                  ? { axes: Array.isArray(axes) ? axes.map(upgradeSavedAxis) : axes }
+                  : {}),
+                ...(buttons !== undefined ? { buttons } : {}),
+              });
             } catch {
               storageMessage = 'Some saved mappings were invalid; defaults were restored.';
             }
@@ -128,7 +174,7 @@ export function createNavigationControls(
         const row = doc.createElement('p');
         row.style.cssText = 'font-size:12px;overflow-wrap:anywhere';
         row.append(
-          `${'axis' in binding ? `Axis ${binding.axis} (${binding.mode ?? 'signed'}${binding.invert ? ', reversed' : ''})` : `Button ${binding.button}`} → ${binding.action.replace('nav-', '')} · ${binding.device?.id ?? 'any controller'} `,
+          `${'axis' in binding ? `Axis ${binding.axis} (${binding.mode ?? 'signed'}${binding.invert ? ', reversed' : ''})` : `Button ${binding.button}`} → ${binding.action.replace('nav-', '')} · ${describeDevice(binding.device)} `,
         );
         button('Remove', row, () => {
           const next = map.getProfile(profile.value);
@@ -140,12 +186,13 @@ export function createNavigationControls(
       });
     }
   };
-  const sameDevice = (binding: { device?: { id?: string; index?: number } }): boolean => {
+  const sameDevice = (binding: { device?: InputDevice }): boolean => {
     const pad = currentDevice();
     return (
       !!pad &&
       (binding.device?.id === undefined || binding.device.id === pad.id) &&
-      (binding.device?.index === undefined || binding.device.index === pad.index)
+      (binding.device?.index === undefined || binding.device.index === pad.index) &&
+      (binding.device?.mapping === undefined || binding.device.mapping === pad.mapping)
     );
   };
   const bindAxis = button('Assign axis', dialog, () => {
@@ -193,6 +240,11 @@ export function createNavigationControls(
   });
   const updateProfile = (): void => {
     const pilot = profile.value === 'pilot';
+    const lean: [string, string, string] = [
+      'Lean on a cycle (positive = right)',
+      A.leanLeft,
+      A.leanRight,
+    ];
     pairs = [
       [pilot ? 'Pitch (positive = nose up)' : 'Forward / backward', A.forward, A.back],
       [pilot ? 'Roll (positive = right)' : 'Left / right', A.left, A.right],
@@ -201,6 +253,7 @@ export function createNavigationControls(
       ...(pilot
         ? [['Rudder (positive = right)', A.yawLeft, A.yawRight] as [string, string, string]]
         : [['Down / up', A.down, A.up] as [string, string, string]]),
+      ...(profile.value === 'drive' ? [lean] : []),
     ];
     axisAction.replaceChildren();
     pairs.forEach((pair, index) => {

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
+  "kind": "static-structure",
+  "title": "Centro Cultural Gabriela Mistral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.centro_cultural_gabriela_mistral",
+        "output": "assets/places/66/66j/centro_cultural_gabriela_mistral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cd8dbb85a132bc5a24cf81cac7cefec3f7b700ef3aed20a05077ff4d41a87182"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/gam-cultural-center.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

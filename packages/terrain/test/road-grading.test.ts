@@ -36,6 +36,7 @@ import {
   type TerrainSemanticTile,
   type TerrainTransportationFeature,
 } from '../src/semantic-types';
+import { terrainTunnelTroughLength } from '../src/tunnel-portals';
 
 const RANGE = { min: -50, max: 250 };
 // Level 3 tiles of 400 m; the reference ground is read one level... two levels up, at level 1.
@@ -252,6 +253,212 @@ describe('road grading across tiles', () => {
     );
     cancelled.abort();
     expect(await pending).toBe(workerContext.heightfield);
+    onMain.dispose();
+    inWorker.dispose();
+    worker.dispose?.();
+  });
+
+  it('cuts the approaches to a tunnel into the ground, alike in the worker, and tells the bore', async () => {
+    // Level ground as an elevation archive, so the worker and the main thread read the same.
+    const side = pyramid.tileResolution;
+    const archive = {
+      async getZxy() {
+        const data = new Float32Array(side * side).fill((0 - RANGE.min) / (RANGE.max - RANGE.min));
+        return { data: encodePng16({ width: side, height: side, data }).slice().buffer };
+      },
+    };
+    const pkg = { tileMatrix: { scheme: 'xyz' } } as TerrainPackageDescriptor;
+    const direct = createTerrainPackagePyramidHeightSource(pkg, pyramid, archive);
+    const [host, thread] = ports();
+    installTerrainElevationWorker(thread);
+    const worker = createTerrainElevationWorkerSource(host, pkg, pyramid, archive);
+    // A street dips under something 40 m wide (1400 m to 1440 m east), with 160 m of street
+    // before it and 120 m after it; its other carriageway, 9 m away, stays on the ground.
+    const roads = (): TerrainSemanticTileSource =>
+      featuresFor({
+        '3/3': [
+          way([
+            [0.1, 0.5225],
+            [0.9, 0.5225],
+          ]),
+          way([
+            [0.1, 0.5],
+            [0.5, 0.5],
+          ]),
+          way(
+            [
+              [0.5, 0.5],
+              [0.6, 0.5],
+            ],
+            { tunnel: true },
+          ),
+          way([
+            [0.6, 0.5],
+            [0.9, 0.5],
+          ]),
+        ],
+      });
+    const address = { level: 3, x: 3, z: 3 };
+    const onMain = createTerrainRoadGrading({ features: roads() });
+    const inWorker = createTerrainRoadGrading({ features: roads() });
+    // Nothing is cut until the level's ground is graded.
+    expect(await onMain.tunnelPortalGround(3, 1400, 1400)).toBeUndefined();
+    const graded = await onMain.transformHeightfield(await context(direct, address), direct);
+    // The clear height, the cover over the bore and the pavement's lift is what the portal
+    // needs; less by 8% of the way back from it; nothing once it is back on the ground.
+    const full = 6.5 + 1.5 + 0.32;
+    expect(graded.sampleHeight(1350, 1400)).toBeCloseTo(-(full - 0.08 * 50), 1);
+    expect(graded.sampleHeight(1250, 1400)).toBeCloseTo(0, 1);
+    // The cutting stops short of the portal, 21.8 m for this 10 m street on a 6.25 m grid: the
+    // ground slopes across a cell where a cutting ends, and that cell is kept clear of it. The
+    // trough begins a cell and a half farther out, where the ground has reached the floor.
+    const spacing = SIZE / 64;
+    const trough = terrainTunnelTroughLength(spacing, 5);
+    expect(trough).toBeCloseTo(5 + 7 + spacing * Math.SQRT2 + 1 + 1.5 * spacing);
+    expect(graded.sampleHeight(1400 - trough - 7, 1400)).toBeCloseTo(
+      -(full - 0.08 * (trough + 7)),
+      1,
+    );
+    // So the street meets the trough's floor where the trough begins: no step down into it.
+    expect(
+      Math.abs(graded.sampleHeight(1400 - trough, 1400) + (full - 0.08 * trough)),
+    ).toBeLessThan(0.15);
+    // So the ground at the portal and over the bore is left as it was.
+    for (const x of [1395, 1400, 1420, 1440, 1445])
+      expect(Math.abs(graded.sampleHeight(x, 1400))).toBeLessThan(0.05);
+    expect(graded.sampleHeight(1300, 1300)).toBeCloseTo(0, 2);
+    // The bore that includes the trough begins at its outer end, at the cutting's floor there;
+    // the portal itself still answers for a bore that does not.
+    expect(await onMain.tunnelPortalGround(3, 1400 - trough, 1400)).toBeCloseTo(
+      -(full - 0.08 * trough),
+    );
+    expect(await onMain.tunnelPortalGround(3, 1440 + trough, 1400)).toBeCloseTo(
+      -(full - 0.08 * trough),
+    );
+    expect(await onMain.tunnelPortalGround(3, 1400, 1400)).toBeCloseTo(-full);
+    expect(await onMain.tunnelPortalGround(3, 1440, 1400)).toBeCloseTo(-full);
+    expect(await onMain.tunnelPortalGround(3, 1300, 1400)).toBeUndefined();
+    // And the tile goes on with each trough handed to the tunnel, open to the sky.
+    const plain = (await roads().load(
+      address,
+      new AbortController().signal,
+    )) as TerrainSemanticTile;
+    const handed = await onMain.tunnelApproaches?.(plain, address, SIZE / 64);
+    if (!handed) throw new Error('Missing tunnel approaches');
+    const troughs = handed.transportation.filter((feature) => feature.tunnelOpen);
+    expect(troughs.map((feature) => feature.tunnel)).toEqual([true, true]);
+    const spans = troughs
+      .flatMap((feature) => feature.lines)
+      .map((line) => line.map(([u]) => 1200 + u * SIZE).sort((a, b) => a - b));
+    expect(spans.sort((a, b) => (a[0] as number) - (b[0] as number))).toEqual([
+      [expect.closeTo(1400 - trough, 6), expect.closeTo(1400, 6)],
+      [expect.closeTo(1440, 6), expect.closeTo(1440 + trough, 6)],
+    ]);
+    // What is left of each approach ends where its trough begins; the other carriageway is whole.
+    const streets = handed.transportation.filter((feature) => !feature.tunnel);
+    expect(
+      streets
+        .flatMap((feature) => feature.lines)
+        .map((line) => line.map(([u]) => Math.round((1200 + u * SIZE) * 10) / 10)),
+    ).toEqual([
+      [1240, 1560],
+      [1240, Math.round((1400 - trough) * 10) / 10],
+      [Math.round((1440 + trough) * 10) / 10, 1560],
+    ]);
+    // Handing a tile on twice changes nothing more, and a coarser grid than is graded nothing.
+    expect(await onMain.tunnelApproaches?.(handed, address, SIZE / 64)).toBe(handed);
+    expect(await onMain.tunnelApproaches?.(plain, address, 40)).toBe(plain);
+    // The worker cuts the same.
+    const elsewhere = await inWorker.transformHeightfield(await context(worker, address), worker);
+    expect(elsewhere.copySamples()).toEqual(graded.copySamples());
+    onMain.dispose();
+    inWorker.dispose();
+    worker.dispose?.();
+  });
+
+  it('levels a divided road into twin bores, alike in the worker, and starts each bore where it arrives', async () => {
+    // A hillside that climbs 30% to the north, and a hill over the bores that begins at 1400 m
+    // east: two carriageways 14 m apart run into it, each to a tunnel of its own.
+    const bluff = (x: number, z: number): number =>
+      30 + (1400 - z) * 0.3 + Math.min(70, Math.max(0, x - 1400));
+    const side = pyramid.tileResolution;
+    const archive = {
+      async getZxy(level: number, x: number, y: number) {
+        const size = terrainPyramidTileSize(pyramid, level);
+        const data = new Float32Array(side * side);
+        for (let row = 0; row < side; row++)
+          for (let column = 0; column < side; column++)
+            data[row * side + column] =
+              (bluff((x + column / (side - 1)) * size, (y + row / (side - 1)) * size) - RANGE.min) /
+              (RANGE.max - RANGE.min);
+        return { data: encodePng16({ width: side, height: side, data }).slice().buffer };
+      },
+    };
+    const pkg = { tileMatrix: { scheme: 'xyz' } } as TerrainPackageDescriptor;
+    const direct = createTerrainPackagePyramidHeightSource(pkg, pyramid, archive);
+    const [host, thread] = ports();
+    installTerrainElevationWorker(thread);
+    const worker = createTerrainElevationWorkerSource(host, pkg, pyramid, archive);
+    const north = (1393 - 1200) / SIZE,
+      south = (1407 - 1200) / SIZE;
+    const coast = { name: 'Coast Road', oneway: true };
+    const roads = (): TerrainSemanticTileSource =>
+      featuresFor({
+        '3/3': [
+          way(
+            [
+              [0.1, north],
+              [0.5, north],
+            ],
+            coast,
+          ),
+          way(
+            [
+              [0.5, north],
+              [0.9, north],
+            ],
+            { ...coast, tunnel: true },
+          ),
+          way(
+            [
+              [0.9, south],
+              [0.5, south],
+            ],
+            { ...coast, tunnel: true },
+          ),
+          way(
+            [
+              [0.5, south],
+              [0.1, south],
+            ],
+            coast,
+          ),
+        ],
+      });
+    const address = { level: 3, x: 3, z: 3 };
+    const onMain = createTerrainRoadGrading({ features: roads() });
+    const inWorker = createTerrainRoadGrading({ features: roads() });
+    const graded = await onMain.transformHeightfield(await context(direct, address), direct);
+    const ground = renderedGroundSampler(graded, [1200, 1200], SIZE, 65);
+    // Each read its own profile 4 m from the other's; they are graded to one bench between.
+    for (const x of [1280, 1330, 1380]) {
+      expect(Math.abs(ground(x, 1393) - ground(x, 1407))).toBeLessThan(0.15);
+      for (const z of [1393, 1407])
+        expect(Math.abs(ground(x, z - 5) - ground(x, z + 5))).toBeLessThan(0.15);
+    }
+    expect(ground(1300, 1400)).toBeCloseTo(bluff(1300, 1400), 0);
+    // And they come to their portals on it: not up the hill that stands over the bores.
+    expect(ground(1395, 1393) - ground(1340, 1393)).toBeLessThan(0.3);
+    // Each bore begins at the height its carriageway arrives at, which is the other's too.
+    const upper = await onMain.tunnelPortalGround(3, 1400, 1393),
+      lower = await onMain.tunnelPortalGround(3, 1400, 1407);
+    if (upper === undefined || lower === undefined) throw new Error('Missing portal ground');
+    expect(Math.abs(upper - lower)).toBeLessThan(0.15);
+    expect(Math.abs(upper - ground(1392, 1393))).toBeLessThan(0.3);
+    expect(Math.abs(lower - ground(1392, 1407))).toBeLessThan(0.3);
+    // The worker grades the same.
+    const elsewhere = await inWorker.transformHeightfield(await context(worker, address), worker);
+    expect(elsewhere.copySamples()).toEqual(graded.copySamples());
     onMain.dispose();
     inWorker.dispose();
     worker.dispose?.();
@@ -704,6 +911,61 @@ describe('road grading across tiles', () => {
     // Profiles graded over the reference ground say so, for whoever draws them.
     expect(westDeck.bridgeApproachProfile?.[0]?.ground).toBeCloseTo(3, 5);
     expect(westDeck.bridgeApproachProfile?.[0]?.anchor).toBe(1);
+  });
+
+  it('leaves a monorail the host draws out of the grading, its street graded as before', async () => {
+    const heights = heightsFor((): number => 3);
+    const monorail = { class: 'rail', subclass: 'monorail', width: 3 };
+    // A monorail on a bridge over a street, ending at grade in a station.
+    const tiles = {
+      '3/3': [
+        way(
+          [
+            [0.1, 0.5],
+            [0.6, 0.5],
+          ],
+          { ...monorail, bridge: true },
+        ),
+        way(
+          [
+            [0.6, 0.5],
+            [0.8, 0.5],
+          ],
+          monorail,
+        ),
+        way(
+          [
+            [0.3, 0],
+            [0.3, 1],
+          ],
+          { class: 'highway', subclass: 'motorway' },
+        ),
+      ],
+    };
+    const graded = async (monorails?: 'host') => {
+      const grading = createTerrainRoadGrading({
+        features: featuresFor(tiles),
+        heights,
+        ...(monorails ? { monorails } : {}),
+      });
+      const tile = tileOf(tiles['3/3']);
+      const address = { level: 3, x: 3, z: 3 };
+      return {
+        tile,
+        result: await grading.gradeTile(tile, {
+          address,
+          pyramid,
+          signal: new AbortController().signal,
+        }),
+      };
+    };
+    const drawn = await graded();
+    expect(drawn.result.transportation[1]?.bridgeApproachProfile?.length).toBeGreaterThan(0);
+    const host = await graded('host');
+    // Nothing of the monorail is graded: no deck, no approach climbing out of the station.
+    for (const feature of host.result.transportation.slice(0, 2))
+      expect(feature.bridgeApproachProfile).toBeUndefined();
+    expect(host.result.transportation[2]?.bridgeApproachProfile).toBeUndefined();
   });
 
   it('keeps a raised road level where it doubles back near a tile edge', async () => {

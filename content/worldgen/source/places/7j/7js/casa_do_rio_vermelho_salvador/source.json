@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casa_do_rio_vermelho_salvador",
+  "kind": "static-structure",
+  "title": "Casa do Rio Vermelho",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "models/footing-profile.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casa_do_rio_vermelho_salvador",
+        "output": "assets/places/7j/7js/casa_do_rio_vermelho_salvador/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9ad8e6df071a33d5ff11d2389fd34fcaaa923944b665cd5624c6f4d5f5081962"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "la_pyramide_abidjan",
+  "assetId": "molen.worldgen.structure.la_pyramide_abidjan",
+  "title": "La Pyramide",
+  "category": "mixed-use building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -4.01642,
+    "latitude": 5.32235
+  },
+  "visualBrief": "Triangular concrete terraces step upward to a narrow roof. The adjoining rectangular service block and recessed market podium give the tapered form an asymmetric silhouette.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the south elevation. The independent lift core lies to the northwest of the taper.",
+    "origin": "Normal World Explorer grade at the south market approach."
+  },
+  "sourceFacts": {
+    "architects": "Rinaldo Olivieri and Raymond Aka-Adjo",
+    "architecturalHeightMeters": 61,
+    "reportedMappedHeightMeters": 62,
+    "sourceFloorCount": 15,
+    "completed": 1973,
+    "structure": "Reinforced concrete"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.moma.org/magazine/articles/1447",
+    "https://post.moma.org/beyond-the-modern-architect-la-pyramide-african-labor-and-rinaldo-olivieris-lens-in-abidjan/",
+    "https://emap-romulus-prod.s3.eu-west-1.amazonaws.com/wp-content/uploads/sites/12/2024/08/La-Pyramide-Modernist-Abidjan-Cote-divoire-Architectural-Review-Drawings.pdf#page=1",
+    "https://architecturalreferences.online/wp-content/uploads/2020/04/Planset_Olivieri_La-Pyramide_RE.pdf#page=5",
+    "https://www.reuters.com/lifestyle/artists-give-new-life-ivory-coasts-neglected-pyramid-2023-04-24/",
+    "https://fr.wikipedia.org/wiki/La_Pyramide_(%C3%A9difice)",
+    "https://mapcarta.com/W182027431",
+    "https://whc.unesco.org/en/list/1322/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -4.01642,
+      5.32235
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W182027431",
+    "sourceDocument": "site-reference.json",
+    "note": "The irregular market podium fits the retained city block. The terraced triangular body narrows toward the roof and is attached to its northwest lift tower. The south entry steps land beside Avenue Franchet d’Esperey with the surrounding streets in place.",
+    "elevationMeters": 37.563605
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/eb/ebv/la_pyramide_abidjan/models/la-pyramide.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.64,
+            "metallic": 0.18
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.32,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model depicts the durable exterior form, ground-level frontage and service tower. The state of glazing, access and terraces changes over time.",
+    "The photographed 2023 mural campaign is outside this architectural model. Slab and rail details are simplified, and site fit remains a draft."
+  ],
+  "qaCameras": [
+    {
+      "name": "plateau-street",
+      "position": [
+        66,
+        32,
+        96
+      ],
+      "lookAt": [
+        -4,
+        28,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "service-block",
+      "position": [
+        -57,
+        51,
+        -61
+      ],
+      "lookAt": [
+        -6,
+        30,
+        -3
+      ],
+      "fov": 56
+    },
+    {
+      "name": "market-entrance",
+      "position": [
+        15,
+        4.2,
+        48
+      ],
+      "lookAt": [
+        -1,
+        9.4,
+        10
+      ],
+      "fov": 57
+    },
+    {
+      "name": "triangular-terraces",
+      "position": [
+        -39,
+        79,
+        52
+      ],
+      "lookAt": [
+        -4,
+        29,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    63.323801040649414,
+    67.49104976654053,
+    70.77917098999023
+  ],
+  "actualBounds": {
+    "min": [
+      -32.13501739501953,
+      -6.491049766540527,
+      -35.146026611328125
+    ],
+    "max": [
+      31.188783645629883,
+      61,
+      35.63314437866211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5443,
+    "vertices": 10865,
+    "materials": 5,
+    "bytes": 459700,
+    "sha256": "sha256:bc49c3a03d53b27df1cff4a8d9e872daaf88486bb57fdc66132d82ab28d7033d"
+  }
+}

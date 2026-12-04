@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_swimming_pool",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:939decab8107310fbb8d7f51f3698bb396e58499f17168ba8f9cf59b2523b751",
+  "sourceHash": "sha256:8046346e0628f63dc476e4cf26017ac9c137135cbfd508e4db7a08ccd43e456f",
+  "runtimeHash": "sha256:db487f24499707a082d3da023efc6e9b89bf3bef88b5ee6b88f4b7a26fe00ba1",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/poolside.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/swimming-pool.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and poolside. An open-air lido: a paved deck inside a white fence with a LIDO sign at its gate, a 25 m racing basin with lane floats and a learner basin sunk below the deck (their water at -0.15 m is molenWater, 1.2 to 2.0 m deep), a springboard, a high guard chair and a clock-fronted changing house at the back. In the medium-fi rig, which cuts no ground, the basins are covered by the rig's ground and show grey; the host cuts the terrain at the basins (groundCutout, module notes).",
+    "captureReportHash": "sha256:a3b00bbb297a6e5653eba44a4e19d8ea44e4a71049d2f5f22aa309cf811e4b34",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 1000,
+      "drawCalls": 1,
+      "bytes": 39204,
+      "errorMeters": 0.3624692982309293
+    },
+    {
+      "name": "district",
+      "triangles": 3843,
+      "drawCalls": 5,
+      "bytes": 402136,
+      "errorMeters": 0.09263812690658449
+    },
+    {
+      "name": "street",
+      "triangles": 8698,
+      "drawCalls": 5,
+      "bytes": 770768,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 8698,
+      "drawCalls": 5,
+      "bytes": 770768,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_swimming_pool: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_swimming_pool --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Needs a groundCutout of its two basins to show its water; without one the ground covers them.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

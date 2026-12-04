@@ -1,0 +1,215 @@
+{
+  "id": "casa_port_railway_station",
+  "assetId": "molen.worldgen.structure.casa_port_railway_station",
+  "title": "Casa-Port Railway Station",
+  "category": "railway station",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.61231,
+    "latitude": 33.59938
+  },
+  "visualBrief": "Broad low square-grid canopy over a glazed passenger hall, with fine bronze screen on the west and branches springing from slender pale columns.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z is the southwestern plaza and passenger entrance direction described by the architect. The station POI does not establish hall or platform footprint."
+  },
+  "sourceFacts": {
+    "completed": 2014,
+    "reportedTotalFloorSquareMeters": 33500
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://the.akdn/en/akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/casa-port-new-railway-station",
+    "https://s3.amazonaws.com/media.archnet.org/system/publications/contents/10711/original/DTP103096.pdf?1475591131=",
+    "https://mapcarta.com/N2429582026"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -7.61231,
+      33.59938
+    ],
+    "heading": -0.78,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N2429582026",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z is the southwestern plaza and passenger entrance direction described by the architect. The station POI does not establish hall or platform footprint. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ev/evf/casa_port_railway_station/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "grade": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "fascia": {
+        "graph": "wood_plain",
+        "slot": "roof",
+        "metallic": 0,
+        "roughness": 0.78
+      },
+      "structure": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "metallic": 0.12,
+        "roughness": 0.68
+      },
+      "screen": {
+        "graph": "metal_bronze_cast",
+        "slot": "wall",
+        "metallic": 0.25,
+        "roughness": 0.63
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "cool station glazing",
+        "slot": "window",
+        "metallic": 0.2,
+        "roughness": 0.26
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "grade": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "fascia": {
+            "graph": "wood_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.78
+          },
+          "structure": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.12,
+            "roughness": 0.68
+          },
+          "screen": {
+            "graph": "metal_bronze_cast",
+            "slot": "wall",
+            "metallic": 0.25,
+            "roughness": 0.63
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "cool station glazing",
+            "slot": "window",
+            "metallic": 0.2,
+            "roughness": 0.26
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        97,
+        43,
+        118
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -95,
+        50,
+        -113
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        31,
+        6.5,
+        54
+      ],
+      "lookAt": [
+        0,
+        8,
+        14
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    125,
+    16.479999542236328,
+    62
+  ],
+  "actualBounds": {
+    "min": [
+      -50,
+      0,
+      -30
+    ],
+    "max": [
+      75,
+      16.479999542236328,
+      32
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7818,
+    "vertices": 15588,
+    "materials": 5,
+    "bytes": 658188,
+    "sha256": "sha256:627f63971df3f5e5fc5af801d26c129a7996dbf9be9db0c9802b8290aeabd053"
+  }
+}

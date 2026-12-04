@@ -1,0 +1,204 @@
+{
+  "id": "patrika_gate_jaipur",
+  "assetId": "molen.worldgen.structure.patrika_gate_jaipur",
+  "title": "Patrika Gate",
+  "category": "gateway",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.80137,
+    "latitude": 26.84151
+  },
+  "visualBrief": "A compact pink Jaipur gateway with a tall scalloped central arch, smaller open side arches, rooftop chhatris and painted interior ribs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the approximate northeast approach. Local −Z faces the Jawahar Circle garden.",
+    "origin": "Local Y 0 is the unverified level at the lower approach stair."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 32.9184,
+    "reportedWidthMeters": 24.6888,
+    "interiorPavilions": 9,
+    "completionYear": 2016
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://accidentallywesanderson.com/places/patrika-gate/",
+    "https://www.catchnews.com/dailyhunt/culture-news/jaipur-pm-modi-to-inaugurate-patrika-gate-on-september-8-199986.html",
+    "https://jaipurthrumylens.com/2019/09/09/patrika-gate-jaipur-jawahar-circle/",
+    "https://commons.wikimedia.org/wiki/File:Patrika_Gate_Jawahar_Circle_Jaipur_2022-07.jpg",
+    "https://mapcarta.com/W864605414",
+    "https://en.wikipedia.org/wiki/Jawahar_Circle",
+    "https://whc.unesco.org/en/documents/176277",
+    "https://whc.unesco.org/document/123790"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      75.80137,
+      26.84151
+    ],
+    "heading": 2.431261029147908,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/864605414",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OSM building way supplies the gate centroid. The published Jawahar Circle garden coordinate provides a provisional bearing toward the garden and its inverse for the outer arrival. The two stair landings, angle of the mapped gate footprint and neighboring garden paths require native review before activation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsv/patrika_gate_jaipur/models/patrika-gate.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "pink": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          },
+          "band": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "painted": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "shade": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the pink gateway and its immediate steps. The rest of the Jawahar Circle garden and other structures stay outside the asset.",
+    "Published dimensions are used as nominal design targets. Sculptural relief, colors, pavilion placement and interior paintings are simplified. Both grade contacts remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "outer-facade",
+      "position": [
+        25,
+        18,
+        59
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "garden-pavilions",
+      "position": [
+        -30,
+        25,
+        -52
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "painted-passage",
+      "position": [
+        0,
+        3.6,
+        19
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 64
+    },
+    {
+      "name": "roof-chhatris",
+      "position": [
+        42,
+        50,
+        22
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    25.208799362182617,
+    32.918399810791016,
+    32.119998931884766
+  ],
+  "actualBounds": {
+    "min": [
+      -12.604399681091309,
+      0,
+      -16.059999465942383
+    ],
+    "max": [
+      12.604399681091309,
+      32.918399810791016,
+      16.059999465942383
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8818,
+    "vertices": 17476,
+    "materials": 5,
+    "bytes": 738208,
+    "sha256": "sha256:93fd90d66cf2476ca55bbabcea28395992607a48eaa14f4c40212be2b01b9a9f"
+  }
+}

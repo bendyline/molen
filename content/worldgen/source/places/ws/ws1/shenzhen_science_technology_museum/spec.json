@@ -1,0 +1,277 @@
+{
+  "id": "shenzhen_science_technology_museum",
+  "assetId": "molen.worldgen.structure.shenzhen_science_technology_museum",
+  "title": "Shenzhen Science & Technology Museum",
+  "wikidataId": "Q134578940",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.93856,
+    "latitude": 22.77509
+  },
+  "visualBrief": "Rounded dark silver east shell opening into west-facing stepped terraces and a recessed glazed atrium.",
+  "sourceFacts": {
+    "heightMeters": 57,
+    "widthMeters": 112,
+    "lengthMeters": 200,
+    "opened": 2025
+  },
+  "actualBounds": {
+    "min": [
+      -56.38486862182617,
+      0,
+      -99.9073486328125
+    ],
+    "max": [
+      56.383358001708984,
+      57,
+      100
+    ]
+  },
+  "size": [
+    112.76822662353516,
+    57,
+    199.9073486328125
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.zha.com/projects/architecture/shenzhen-science-technology-museum?disclaimer=true",
+    "https://www.windoorexpo.com/exhibition-news-view-7335.htm",
+    "https://szwb.sz.gov.cn/gwsztzl/zdlyxxgk/sport/content/post_11537680.html",
+    "https://english.cscec.com/CompanyNews/CorporateNews/202605/3943785.html",
+    "https://mapcarta.com/W1455699525",
+    "https://whc.unesco.org/en/statesparties/cn/",
+    "https://whc.unesco.org/en/list/1112/maps/",
+    "https://whc.unesco.org/en/list/1335/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      113.93856,
+      22.77509
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1455699525",
+    "note": "Zaha Hadid Architects identifies the rounded eastern city side and the stepped west-facing park terraces. +Z faces west and +X faces south in the draft."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/ws1/shenzhen_science_technology_museum/models/science-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.43,
+            "metallic": 0.41
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.54,
+            "metallic": 0.32
+          },
+          "soffit": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.2
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.43,
+            "metallic": 0.41
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.54,
+            "metallic": 0.32
+          },
+          "soffit": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.2
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.43,
+            "metallic": 0.41
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.54,
+            "metallic": 0.32
+          },
+          "soffit": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.2
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The curved courses, glazing, terrace depths and spectral metal tones are architectural approximations. The flattened access ramp is limited to the museum approach.",
+    "Native vector footprint and elevation for Guangming Science Park were unavailable in the local archive."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-terraces",
+      "position": [
+        115,
+        75,
+        180
+      ],
+      "lookAt": [
+        0,
+        20,
+        -3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "city-shell",
+      "position": [
+        98,
+        62,
+        -195
+      ],
+      "lookAt": [
+        0,
+        19,
+        -8
+      ],
+      "fov": 45
+    },
+    {
+      "name": "terrace-roof",
+      "position": [
+        -131,
+        142,
+        109
+      ],
+      "lookAt": [
+        0,
+        22,
+        -9
+      ],
+      "fov": 48
+    },
+    {
+      "name": "park-walk",
+      "position": [
+        2,
+        8,
+        129
+      ],
+      "lookAt": [
+        0,
+        24,
+        18
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7713,
+    "vertices": 19479,
+    "materials": 5,
+    "bytes": 797092,
+    "sha256": "sha256:c571da8f4c48eafd516e2d7644a40e15dd3797a5f550907b79d3568c7011fd1f"
+  }
+}

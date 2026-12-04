@@ -30,6 +30,11 @@ export interface NavigationPose {
 export interface NavigationEnvironment {
   /** Ground height at world X/Z, or undefined while that terrain is not loaded. */
   groundHeight(x: number, z: number): number | undefined;
+  /**
+   * The water's surface at world X/Z, or null where it is dry (undefined while unknown): a camera
+   * that keeps out of the ground keeps out of the water too, since nothing is drawn under it.
+   */
+  waterHeight?(x: number, z: number): number | null | undefined;
 }
 
 export interface OrbitControllerOptions {

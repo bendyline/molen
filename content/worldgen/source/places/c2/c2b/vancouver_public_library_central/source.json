@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vancouver_public_library_central",
+  "kind": "static-structure",
+  "title": "Vancouver Public Library Central Branch",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vancouver_public_library_central",
+        "output": "assets/places/c2/c2b/vancouver_public_library_central/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7f4b70d7a0d33934e29cb9304cad66a23474b55b66b2c6ed57d4535c043d5f1a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/vancouver-public-library-central.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

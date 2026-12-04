@@ -1,0 +1,189 @@
+{
+  "id": "hangzhou_wangchao_center",
+  "assetId": "molen.worldgen.structure.hangzhou_wangchao_center",
+  "title": "Hangzhou Wangchao Center (One Century)",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.248903,
+    "latitude": 30.239841
+  },
+  "visualBrief": "Rounded rectangular glazed tower, gently tapering upper envelope and eight continuous curved exterior columns.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the modeled office lobby. The signed frontage is unknown."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 280,
+    "completed": 2023,
+    "architectStoreys": 57,
+    "principalColumns": 8
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.som.com/projects/one-century/",
+    "https://www.som.com/news/som-debuts-hangzhou-wangchao-center-design/",
+    "https://www.skyscrapercenter.com/building/hangzhou-wangchao-center/32891",
+    "https://en.wikipedia.org/wiki/Hangzhou_Wangchao_Center",
+    "https://www.scraperbase.com/x/China/Hangzhou/Hangzhou_Wangchao_Center",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.248903,
+      30.239841
+    ],
+    "groundModelY": 0,
+    "source": "https://www.scraperbase.com/x/China/Hangzhou/Hangzhou_Wangchao_Center",
+    "sourceDocument": "site-reference.json",
+    "note": "Scraperbase’s tower point and a published reference approximately 14 m to the south identify the stand-alone tower. The draft excludes the distinct twin-tower Hangzhou Century Center site. Native polygon, orientation and street-level grade remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wtm/hangzhou_wangchao_center/models/river-columns.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "columns": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.23,
+            "roughness": 0.63
+          },
+          "divisions": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.28,
+            "roughness": 0.59
+          },
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Wangchao planar glazing",
+            "slot": "window",
+            "metallic": 0.19,
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "rounded-tower",
+      "position": [
+        177,
+        139,
+        319
+      ],
+      "lookAt": [
+        0,
+        142,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "continuous-columns",
+      "position": [
+        65,
+        163,
+        91
+      ],
+      "lookAt": [
+        0,
+        140,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "tower-base",
+      "position": [
+        29,
+        6,
+        55
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 61
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    56.5533332824707,
+    280,
+    51.60000038146973
+  ],
+  "actualBounds": {
+    "min": [
+      -28.053333282470703,
+      0,
+      -24.700000762939453
+    ],
+    "max": [
+      28.5,
+      280,
+      26.899999618530273
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14628,
+    "vertices": 29304,
+    "materials": 5,
+    "bytes": 1233728,
+    "sha256": "sha256:c46a8b405178fa86a2a48a7e8f3eea2f71aab3757482a0c76d97b29f69619c13"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.putian_sports_center_stadium",
+  "kind": "static-structure",
+  "title": "Putian Sports Center Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.putian_sports_center_stadium",
+        "output": "assets/places/ws/wss/putian_sports_center_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c531c8f5268fa400fbce7d4b4be13b95c82adbffcc0f01726fdbb72691aed51"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/putian-sports-center-stadium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

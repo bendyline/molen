@@ -1,0 +1,236 @@
+{
+  "id": "camlica_tv_radio_tower",
+  "assetId": "molen.worldgen.structure.camlica_tv_radio_tower",
+  "title": "Çamlıca TV and Radio Tower",
+  "category": "observation-tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 29.06554,
+    "latitude": 41.01637
+  },
+  "visualBrief": "Tapering pale concrete tower with a twisted upper volume, blue-gray observation and restaurant bands and a slender 369 m broadcast silhouette.",
+  "size": [
+    47.79999923706055,
+    369.6399999856949,
+    50.43368721008301
+  ],
+  "actualBounds": {
+    "min": [
+      -23.899999618530273,
+      -0.6399999856948853,
+      -17.743688583374023
+    ],
+    "max": [
+      23.899999618530273,
+      369,
+      32.689998626708984
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "architect": "Melike Altınışık Architects",
+    "totalHeightMeters": 369,
+    "reinforcedConcreteTopMeters": 203.5,
+    "observationLevelsMeters": [
+      148.5,
+      153
+    ],
+    "restaurantLevelsMeters": [
+      175.5,
+      180
+    ]
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.melikealtinisik.com/2-index/3430-camlica-tower/",
+    "https://www.rtuk.gov.tr/flipbook/iletisimdergisi/pdf/Sayi1.pdf#page=36",
+    "https://commons.wikimedia.org/wiki/File:Çamlıca_Tower.jpg",
+    "https://mapcarta.com/36779686/Map",
+    "https://whc.unesco.org/en/list/0356/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      29.06554,
+      41.01637
+    ],
+    "heading": 2.873823,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/722961117",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The mapped tower and exterior camera establish a draft side alignment. The ridge datum, exact ground contact and local entrance alignment remain pending with native appearance."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Profiles, exact facade seam positions and strut dimensions are visual reconstructions. The model covers the main tower and immediate approach.",
+    "The actual hill and its slope fitting remain outside the neutral-grade offline renders."
+  ],
+  "qaCameras": [
+    {
+      "name": "hill-tower-oblique",
+      "position": [
+        147,
+        182,
+        493
+      ],
+      "lookAt": [
+        0,
+        178,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "public-pavilion",
+      "position": [
+        24,
+        10,
+        93
+      ],
+      "lookAt": [
+        0,
+        34,
+        6
+      ],
+      "fov": 58
+    },
+    {
+      "name": "twisted-observation-bands",
+      "position": [
+        55,
+        175,
+        94
+      ],
+      "lookAt": [
+        0,
+        159,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sx/sxk/camlica_tv_radio_tower/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.72
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.81
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.33,
+        "roughness": 0.54
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque tinted tower glazing",
+        "roughness": 0.37,
+        "metallic": 0.26
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.33,
+            "roughness": 0.54
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque tinted tower glazing",
+            "roughness": 0.37,
+            "metallic": 0.26
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.33,
+            "roughness": 0.54
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque tinted tower glazing",
+            "roughness": 0.37,
+            "metallic": 0.26
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2080,
+    "vertices": 4144,
+    "materials": 4,
+    "bytes": 176932,
+    "sha256": "sha256:9c063aa930e96380a7e90bdb3492856fb70153e57fa62d548d6baba48024c692"
+  }
+}

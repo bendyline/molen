@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bceao_tower_bamako",
+  "kind": "static-structure",
+  "title": "BCEAO Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bceao_tower_bamako",
+        "output": "assets/places/ef/ef4/bceao_tower_bamako/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f228b551b1aca79ff1a9fc8601ffc37769d2a056dd35cf84d1974bf2f0f1eacf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

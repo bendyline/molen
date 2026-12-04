@@ -1,0 +1,195 @@
+{
+  "id": "multan_cantonment_station_headhouse",
+  "assetId": "molen.worldgen.structure.multan_cantonment_station_headhouse",
+  "title": "Multan Cantonment Station Headhouse",
+  "category": "civilian railway headhouse",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 71.44467,
+    "latitude": 30.18048
+  },
+  "visualBrief": "White arcades and blue bands frame a tall central passenger entrance. A stepped roofline and small blue domed pavilions identify the operating station’s altered public facade.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the station road frontage. A provisional west heading follows the documented frontage camera position west of the station reference.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "stationCode": "MUL",
+    "facadeObservationYear": 2025,
+    "publishedAdaptationPeriod": "Mid-20th century"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://multan.punjab.gov.pk/railway_station",
+    "https://pu.edu.pk/images/journal/history/PDF-FILES/6_60_1_23.pdf#page=14",
+    "https://www.app.com.pk/domestic/federal-ombudsman-team-visit-multan-cantt-railway-station/",
+    "https://commons.wikimedia.org/wiki/File:Cantt_Railway_Station_Multan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Multan_cantt_railway_station.jpg",
+    "https://whc.unesco.org/en/statesparties/pk/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dpk",
+    "https://whc.unesco.org/en/tentativelists/1884",
+    "https://mapcarta.com/N12723444285"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      71.44467,
+      30.18048
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/12723444285",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM N12723444285 and the district’s coordinates identify the station point, rather than the headhouse footprint. Geotagged exterior photography corroborates the west approach. Building-to-rail offset, apron grade and overlap await native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tt6/multan_cantonment_station_headhouse/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.79
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.59
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Headhouse spans and roof dimensions are exterior estimates. Platforms, tracks and adjacent station buildings are outside this model.",
+    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        90,
+        37,
+        104
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -88,
+        42,
+        -102
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        5,
+        9,
+        54
+      ],
+      "lookAt": [
+        0,
+        6,
+        5
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    92.04000091552734,
+    19.209999084472656,
+    35.75142765045166
+  ],
+  "actualBounds": {
+    "min": [
+      -46.02000045776367,
+      -0.25,
+      -14.914999961853027
+    ],
+    "max": [
+      46.02000045776367,
+      18.959999084472656,
+      20.836427688598633
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2540,
+    "vertices": 4432,
+    "materials": 5,
+    "bytes": 193376,
+    "sha256": "sha256:dd0ba8084db6358a61e8548075a2f918a8bd92decebf6107663eb90225b6cc1a"
+  }
+}

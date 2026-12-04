@@ -429,13 +429,6 @@ export const closeup = (out) => build(out, 3);
 const recipe = 'starlight-theatre-kansas-city-missouri-model.mjs';
 const camera = [-78, 44, -96];
 const lookAt = [0, 10, -19];
-const appearance = {
-  kind: 'historical',
-  currentWorldEligible: false,
-  representedDate: '2022-06-29',
-  validFrom: '2022-01-01',
-  validUntil: '2024-10-01',
-};
 
 export const model = {
   id: plan.model,
@@ -449,8 +442,7 @@ export const model = {
   build: closeup,
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
-  geographicStatus: 'historical-proposal',
-  appearance,
+  geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'mapped-footprint',
   groundContactBasis: frame.terrainContact.basis,
   brief:

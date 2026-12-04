@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abdel_gaiyum_gate",
+  "kind": "static-structure",
+  "title": "Abdel Gaiyum Gate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abdel_gaiyum_gate",
+        "output": "assets/places/sd/sdz/abdel_gaiyum_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:125be3c14bb250aaa867f2c1c7765526497850e8270a9c3f62c744449ab826cd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/omdurman-brick-arch.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

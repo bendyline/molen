@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.denver_union_station",
+  "kind": "static-structure",
+  "title": "Denver Union Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.denver_union_station",
+        "output": "assets/places/9x/9xj/denver_union_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:60880e9e67379487161f4904c03c1f25b09531f64b31f026206f588ae9309470"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/denver-union-station.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

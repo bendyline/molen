@@ -5,6 +5,7 @@
  * their lane's tile has gone.
  */
 
+import type { FigureDescriptor } from '@bendyline/molen-figures/look';
 import {
   createRng,
   dmath,
@@ -13,7 +14,9 @@ import {
   seedToInt,
 } from '@bendyline/molen-kernel/determinism';
 import { Transform, type TransformData, type World } from '@bendyline/molen-kernel/world';
-import { agentRotation, agentSample, chooseNext, chooseVesselNext, walkBack } from '../agents/step';
+import type { ComponentMap } from '@bendyline/molen-schema';
+import { agentPose, agentRotation, chooseNext, chooseVesselNext } from '../agents/pose';
+import { walkBack } from '../agents/step';
 import {
   AMBIENT_KINDS,
   AmbientAgent,
@@ -28,6 +31,7 @@ import type { EdgeSpan } from '../graph/spatial';
 import type { TransportClass, TransportEdge, TransportLane } from '../graph/types';
 import { fmix32, q4, unit01 } from '../ids';
 import {
+  type AmbientPedestrianType,
   type AmbientTemplate,
   type AmbientTypes,
   type AmbientVehicleType,
@@ -223,6 +227,9 @@ interface SpawnContext {
 }
 
 type LaneKind = Exclude<AmbientKind, 'aircraft'>;
+
+/** What making one agent needs: a spawn run's context, or a host adding a single agent. */
+type MakeContext = Pick<SpawnContext, 'world' | 'env' | 'occupancy' | 'state'>;
 
 interface SpawnCandidates {
   spans: EdgeSpan[];
@@ -501,7 +508,7 @@ function trainMakeUp(
   });
 }
 
-function nextSeqId(ctx: SpawnContext, kind: AmbientKind): { id: string; seq: number } {
+function nextSeqId(ctx: MakeContext, kind: AmbientKind): { id: string; seq: number } {
   for (;;) {
     const seq = ctx.state.nextSeq++;
     const id = `ambient:${kind}:${seq}`;
@@ -510,7 +517,7 @@ function nextSeqId(ctx: SpawnContext, kind: AmbientKind): { id: string; seq: num
 }
 
 function createLaneAgent(
-  ctx: SpawnContext,
+  ctx: MakeContext,
   kind: AmbientKind,
   lane: TransportLane,
   edge: TransportEdge,
@@ -520,13 +527,16 @@ function createLaneAgent(
   length: number,
   width: number,
   makeUp: readonly TrainCar[] | undefined,
-): void {
+  /** A host's own choices for one agent: its type, and components over its template's. */
+  given?: { type?: string; components?: ComponentMap },
+): string {
   const { env } = ctx;
   const { id } = nextSeqId(ctx, kind);
   const type =
-    kind === 'pedestrian'
+    given?.type ??
+    (kind === 'pedestrian'
       ? (pickWeighted(env.types.pedestrian, unit01(seed, 10))?.preset ?? 'human.adult')
-      : (vehicle?.id ?? 'proxy');
+      : (vehicle?.id ?? 'proxy'));
   const palette = vehicle?.colors ?? (kind === 'car' ? CAR_COLORS : undefined);
   const color =
     palette !== undefined && palette.length > 0
@@ -559,11 +569,11 @@ function createLaneAgent(
     state: 'move',
     since: env.tick,
     hops: 0,
-    ...(edge.tunnel ? { hidden: true } : {}),
+    ...(edge.tunnel && edge.bored !== true ? { hidden: true } : {}),
     ...(kind === 'train' ? { trail: [] } : {}),
     spawnedTick: env.tick,
   };
-  spawnWithTemplate(ctx, id, agent);
+  spawnWithTemplate(ctx, id, agent, undefined, given?.components);
   if (makeUp !== undefined)
     for (let k = 1; k < makeUp.length; k++) {
       const car = makeUp[k] as TrainCar;
@@ -571,26 +581,38 @@ function createLaneAgent(
       const { id: carId } = nextSeqId(ctx, kind);
       const { color: _lead, ...rest } = agent;
       const carColor = car.color ?? (car.type === agent.type ? color : undefined);
-      spawnWithTemplate(ctx, carId, {
-        ...rest,
-        ...(carColor !== undefined ? { color: carColor } : {}),
-        type: car.type,
-        length: car.length,
-        width: car.width,
-        lane: back.lane,
-        s: q4(back.s),
-        consist: id,
-        carIndex: k,
-        offset: q4(car.offset),
-        seed: fmix32(seed + k),
-      });
+      spawnWithTemplate(
+        ctx,
+        carId,
+        {
+          ...rest,
+          ...(carColor !== undefined ? { color: carColor } : {}),
+          type: car.type,
+          length: car.length,
+          width: car.width,
+          lane: back.lane,
+          s: q4(back.s),
+          consist: id,
+          carIndex: k,
+          offset: q4(car.offset),
+          seed: fmix32(seed + k),
+        },
+        agent,
+      );
     }
   ctx.occupancy.set(lane.id, [...(ctx.occupancy.get(lane.id) ?? []), { s, length }]);
+  return id;
 }
 
-function spawnWithTemplate(ctx: SpawnContext, id: string, agent: AmbientAgentData): void {
+function spawnWithTemplate(
+  ctx: MakeContext,
+  id: string,
+  agent: AmbientAgentData,
+  lead?: AmbientAgentData,
+  components?: ComponentMap,
+): void {
   const { env, world } = ctx;
-  const sample = agentSample(env.net, agent, laneSample());
+  const sample = agentPose(env.net, agent, laneSample(), lead);
   if (sample === undefined) return;
   const rot = agentRotation(sample, agent.kind !== 'pedestrian');
   const transform: TransformData = {
@@ -609,8 +631,64 @@ function spawnWithTemplate(ctx: SpawnContext, id: string, agent: AmbientAgentDat
   // A template's transform contributes its scale (a prefab sized to the agent); pose is ours.
   const scale = (extra?.transform as { scale?: [number, number, number] } | undefined)?.scale;
   if (scale !== undefined) transform.scale = scale;
-  world.spawnRaw({ ...(extra ?? {}), ambientAgent: agent, transform }, id);
+  world.spawnRaw({ ...(extra ?? {}), ...(components ?? {}), ambientAgent: agent, transform }, id);
   ctx.state.spawned++;
+}
+
+/** A walker a host adds itself (see `AmbientHandle.addPedestrian`). */
+export interface AmbientPedestrianSpec {
+  /** The walk lane they start on, e.g. from `laneAt(x, z, { class: 'walk' })`. */
+  lane: string;
+  /** Meters along that lane (held within it). */
+  s: number;
+  /** Their age (default `human.adult`). */
+  type?: AmbientPedestrianType['preset'];
+  /** Seed of their pace, route and look (default: the one the next spawned agent would get). */
+  seed?: number;
+  /** Their look, in place of the one their template picks for `type` and `seed`. */
+  figure?: FigureDescriptor;
+}
+
+/**
+ * Put one pedestrian on a walk lane, as the spawner would have: the next id in sequence, the pace
+ * and first turn of its seed, its template's components. Undefined when `lane` is not a walk lane
+ * of the network. It walks on, and leaves, like any other.
+ */
+export function addPedestrian(
+  world: World,
+  env: SpawnEnv,
+  state: { nextSeq: number; spawned: number },
+  spec: AmbientPedestrianSpec,
+): string | undefined {
+  const lane = env.net.lane(spec.lane);
+  const edge = lane !== undefined ? env.net.edge(lane.edge) : undefined;
+  if (lane === undefined || edge === undefined || lane.class !== 'walk') return undefined;
+  const seed = spec.seed ?? fmix32(state.nextSeq ^ env.seed);
+  const s = dmath.max(0, dmath.min(lane.length, spec.s));
+  const id = createLaneAgent(
+    { world, env, occupancy: new Map(), state },
+    'pedestrian',
+    lane,
+    edge,
+    s,
+    seed,
+    undefined,
+    0.5,
+    0.5,
+    undefined,
+    {
+      type: spec.type ?? 'human.adult',
+      ...(spec.figure !== undefined
+        ? {
+            components: {
+              figure: { ...spec.figure, facing: 'manual', speedSource: 'transform' },
+              renderable: { kind: 'figure', ref: 'procedural' },
+            },
+          }
+        : {}),
+    },
+  );
+  return world.exists(id) ? id : undefined;
 }
 
 function spawnAircraft(ctx: SpawnContext): boolean {

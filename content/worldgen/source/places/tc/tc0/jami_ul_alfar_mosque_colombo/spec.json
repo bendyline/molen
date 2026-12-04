@@ -1,0 +1,220 @@
+{
+  "id": "jami_ul_alfar_mosque_colombo",
+  "assetId": "molen.worldgen.structure.jami_ul_alfar_mosque_colombo",
+  "title": "Jami Ul-Alfar Mosque",
+  "category": "historic mosque",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 79.8518,
+    "latitude": 6.9385
+  },
+  "visualBrief": "Striped red-and-white brick exterior with projecting balconies, checkerboard entrance panels, contrasting arched glazing, the original entrance clock and red-white pomegranate turrets.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The authored local +Z is the historic entrance frontage toward Second Cross Street. The draft tests a due-west street-facing direction.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "historicalCoreCompleted": 1909,
+    "historicalCoreStories": 2,
+    "architect": "Habibu Labbe Saibu Labbe"
+  },
+  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "referencePages": [
+    "https://touristboard.wp.gov.lk/single_package.php?exp_id=68",
+    "https://exploresrilanka.lk/story-red-mosque/",
+    "https://documents.gov.lk/view/extra-gazettes/2024/9/2401-28_E.pdf#page=157",
+    "https://www.islamicarchitecturalheritage.com/listings/jami-ul-alfar-mosque",
+    "https://thenationaltrust.lk/wp-content/uploads/2018/06/National-Trust-20.pdf#page=3",
+    "https://en.wikipedia.org/wiki/Jami_Ul-Alfar_Mosque",
+    "https://whc.unesco.org/en/statesparties/lk"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      79.8518,
+      6.9385
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        79.8518,
+        6.9385
+      ],
+      "modelHeight": 0,
+      "basis": "Use the named structure point as the trial terrain sample. Detailed perimeter ground contact and physical threshold elevations remain pending."
+    },
+    "source": "https://en.wikipedia.org/wiki/Jami_Ul-Alfar_Mosque",
+    "sourceDocument": "site-reference.json",
+    "note": "The published mosque point is within the Second Cross Street complex. The modern enlargement and the original entrance need measured street-facing orientation and building ring checks for exact Earth placement."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tc/tc0/jami_ul_alfar_mosque_colombo/models/striped-brick-and-pomegranates.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "redBrick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "lightBrick": {
+            "graph": "stucco",
+            "slot": "trim",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.58,
+            "metallic": 0.25
+          },
+          "joinery": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Exterior interpretation of the historic street front and expanded prayer block. Building dimensions, roof turret positions and street alignments are proportional from photographs. The stage retains a provisional point while the current building outline, entry heading and elevations are pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        43,
+        25,
+        58
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-front",
+      "position": [
+        4,
+        5,
+        43
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -54,
+        33,
+        -50
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        17,
+        60,
+        22
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    31.540000915527344,
+    24.439599990844727,
+    35.79999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -15.770000457763672,
+      0,
+      -18.399999618530273
+    ],
+    "max": [
+      15.770000457763672,
+      24.439599990844727,
+      17.399999618530273
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 15440,
+    "vertices": 30864,
+    "materials": 6,
+    "bytes": 1300080,
+    "sha256": "sha256:a96f81a400e86a861c7fbaa0aa7bfd37f4842258002f466a3836fa20b17d2e25"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "id": "al_shaab_stadium",
+  "assetId": "molen.worldgen.structure.al_shaab_stadium",
+  "title": "Al-Shaab Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.43544,
+    "latitude": 33.32495
+  },
+  "visualBrief": "Open blue-track football and athletics bowl, broad raised covered stand, blue and white tiers and perimeter floodlights.",
+  "size": [
+    164.9743881225586,
+    37.30000001192093,
+    231
+  ],
+  "actualBounds": {
+    "min": [
+      -85.19999694824219,
+      -0.30000001192092896,
+      -115.5
+    ],
+    "max": [
+      79.7743911743164,
+      37,
+      115.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the southeast end of the approximate pitch axis",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Recent photos after the 2023 renovation show blue and white seats and a blue track. The longstanding rectilinear covered grandstand remains distinct from the open horseshoe.",
+    "Historic architectural research identifies Keil do Amaral and Carlos Manuel Ramos’ grandstand and original stadium layout."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://riunet.upv.es/bitstream/handle/10251/86892/645-5603-2-PB.pdf?sequence=1#page=10",
+    "https://www.academia.edu/42971497/Football_Politics_and_Architecture_in_the_Arab_World",
+    "https://en.wikipedia.org/wiki/Al-Shaab_Stadium",
+    "https://nabd.com/s/134755108-e1a896/",
+    "https://voltecltd.com/Media_KS/50252023112025_Voltec%20Profile%202025.pdf#page=78",
+    "https://mapcarta.com/W1494484768",
+    "https://mapcarta.com/W1494484764",
+    "https://mapcarta.com/W1494484813",
+    "https://whc.unesco.org/en/statesparties/iq/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      44.43544,
+      33.32495
+    ],
+    "heading": 0.785398,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1494484768",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named stadium pitch way supplies the bowl center. Historic planning evidence signs a northwest–southeast axis. The exact modern oval/stands azimuth and light standards remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 37 m mast height, oval dimensions, stand supports and number of seat rows are visual estimates.",
+    "Includes only the sports stadium, athletics track, stands, ramps and mast set. Excludes Olympic pool, training fields and neighboring civic structures."
+  ],
+  "qaCameras": [
+    {
+      "name": "blue-bowl-and-grandstand",
+      "position": [
+        173,
+        112,
+        180
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "covered-main-stands",
+      "position": [
+        9,
+        4.4,
+        26
+      ],
+      "lookAt": [
+        -69.5,
+        15.2,
+        -3
+      ],
+      "fov": 47
+    },
+    {
+      "name": "inside-running-track",
+      "position": [
+        71,
+        42,
+        78
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/svz/al_shaab_stadium/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.66
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57
+      },
+      "ground": {
+        "slot": "trim",
+        "localRef": "palette:#848977",
+        "name": "Track and football pitch",
+        "roughness": 0.96
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57
+          },
+          "ground": {
+            "slot": "trim",
+            "localRef": "palette:#848977",
+            "name": "Track and football pitch",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57
+          },
+          "ground": {
+            "slot": "trim",
+            "localRef": "palette:#848977",
+            "name": "Track and football pitch",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7848,
+    "vertices": 22272,
+    "materials": 3,
+    "bytes": 898268,
+    "sha256": "sha256:66a9fa3d01ed8d6d9f15367652455129d5d6927460eb548e326de35c4dc7b3de"
+  }
+}

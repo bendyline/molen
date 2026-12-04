@@ -1,0 +1,276 @@
+{
+  "id": "estadio_akron_guadalajara",
+  "assetId": "molen.worldgen.structure.estadio_akron_guadalajara",
+  "title": "Estadio Akron",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -103.46267,
+    "latitude": 20.68176
+  },
+  "visualBrief": "Raised white roof encircling open stadium bowl · Grass-covered outer embankment · Broad ceremonial approach",
+  "size": [
+    268,
+    43,
+    234
+  ],
+  "actualBounds": {
+    "min": [
+      -134,
+      -2,
+      -117
+    ],
+    "max": [
+      134,
+      41,
+      117
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal north toward the named JOVEM approach side",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The designer study and technical overview describe the green volcano embankment and elliptical raised white roof. Published diagram labels 268 × 234 m body, 41 m height, 16 macro columns and nominal 105 × 68 m pitch.",
+    "Operator identifies the venue separately at Cto. JVC 2800, Zapopan."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.elfinanciero.com.mx/graficos/edicion-impresa/edicion-digital.pdf?0.01595561020076275=#page=23",
+    "https://tesiunamdocumentos.dgb.unam.mx/ptd2021/junio/0813433/0813433_A9.pdf#page=11",
+    "https://estadioakron.mx/Como-llegar-al-estadio",
+    "https://mapcarta.com/W133439454",
+    "https://whc.unesco.org/en/list/815/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -103.46267,
+      20.68176
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W133439454",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The stadium way anchors the rebuilt roof and volcano-shaped embankment. Its position is independent of the nearby museum and transportation stops."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Pitch and terraces are clear exterior cues. The grade ramps, actual roof profile and stand tiers are visually estimated. No stadium graphics, neighboring museum or parking mass are modeled."
+  ],
+  "qaCameras": [
+    {
+      "name": "oval-roof-berm-and-pitch",
+      "position": [
+        231,
+        178,
+        213
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "main-approach-and-berm",
+      "position": [
+        49,
+        29,
+        155
+      ],
+      "lookAt": [
+        0,
+        14,
+        60
+      ],
+      "fov": 47
+    },
+    {
+      "name": "west-stand-and-roof",
+      "position": [
+        -194,
+        212,
+        -166
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9e/9ew/estadio_akron_guadalajara/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "ground": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89
+      },
+      "lawn": {
+        "slot": "wall",
+        "localRef": "palette:#657f4b",
+        "name": "Grass-covered exterior volcano berm",
+        "roughness": 0.94
+      },
+      "bowl": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.74
+      },
+      "seats": {
+        "slot": "trim",
+        "localRef": "palette:#995751",
+        "name": "Terracotta red seating zones",
+        "roughness": 0.8
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.61
+      },
+      "markings": {
+        "slot": "trim",
+        "localRef": "palette:#d5d3c1",
+        "name": "Football field markings",
+        "roughness": 0.79
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "ground": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "lawn": {
+            "slot": "wall",
+            "localRef": "palette:#657f4b",
+            "name": "Grass-covered exterior volcano berm",
+            "roughness": 0.94
+          },
+          "bowl": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.74
+          },
+          "seats": {
+            "slot": "trim",
+            "localRef": "palette:#995751",
+            "name": "Terracotta red seating zones",
+            "roughness": 0.8
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61
+          },
+          "markings": {
+            "slot": "trim",
+            "localRef": "palette:#d5d3c1",
+            "name": "Football field markings",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "ground": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "lawn": {
+            "slot": "wall",
+            "localRef": "palette:#657f4b",
+            "name": "Grass-covered exterior volcano berm",
+            "roughness": 0.94
+          },
+          "bowl": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.74
+          },
+          "seats": {
+            "slot": "trim",
+            "localRef": "palette:#995751",
+            "name": "Terracotta red seating zones",
+            "roughness": 0.8
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61
+          },
+          "markings": {
+            "slot": "trim",
+            "localRef": "palette:#d5d3c1",
+            "name": "Football field markings",
+            "roughness": 0.79
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8952,
+    "vertices": 17904,
+    "materials": 7,
+    "bytes": 755872,
+    "sha256": "sha256:787ca70faa154d87cc8865f191172b6712143016399f1f1df9e67ca642aeb8ef"
+  }
+}

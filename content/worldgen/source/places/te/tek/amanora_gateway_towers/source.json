@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.amanora_gateway_towers",
+  "kind": "static-structure",
+  "title": "Amanora Gateway Towers",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.amanora_gateway_towers",
+        "output": "assets/places/te/tek/amanora_gateway_towers/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3ca86380e2b93b6617539cffecd92298fa506ab12e1c03d256608f4789f37639"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/amanora.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

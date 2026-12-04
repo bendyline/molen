@@ -8,7 +8,7 @@
 
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import { isArterialRoad } from '@bendyline/molen-terrain/kernel';
-import { connectorLength, laneSample, sampleLaneBody } from './sample';
+import { bendReach, connectorLength, laneSample, sampleLaneBody, straightRun } from './sample';
 import type {
   JunctionArm,
   JunctionControl,
@@ -223,6 +223,85 @@ function roadWeight(turn: TurnKind, target: TransportEdge, drivingSide: 'right' 
 const MAX_CONFLICT_ARMS = 8;
 
 /**
+ * A node where two road edges meet end to end at an angle (a way whose tags change on a curve):
+ * the road bends there as it does at a vertex inside an edge, but each edge's lanes end square to
+ * their own edge. Left at that, on the inside of the bend the next lane starts behind the point
+ * the last one ended at and the connector between them runs backwards, so each driving lane is
+ * trimmed back from its own corner instead (see {@link bendTrim}).
+ */
+interface ThroughBend {
+  /** Sine of half the turn angle. */
+  readonly sharpness: number;
+  /** Tangent of half the turn: how far a lane's corner shifts along the road per metre of offset. */
+  readonly shift: number;
+  /** Which way travel from arm 0 to arm 1 turns: 1 toward its right, -1 toward its left. */
+  readonly sense: 1 | -1;
+  /** Half the shorter of the two straight runs that meet at the node. */
+  readonly room: number;
+}
+
+/** A turn under about 3° is taken as it comes; one over about 150° doubles back like a dead end. */
+const MIN_BEND_SHARPNESS = 0.026;
+const MIN_BEND_FLATNESS = 0.26;
+
+/** The segment an edge leaves a node along: unit direction away from the node, and its length. */
+function endSegment(edge: TransportEdge, atStart: boolean): [number, number, number] {
+  const points = edge.path.points;
+  const last = points.length - 1;
+  const origin = (atStart ? points[0] : points[last]) as [number, number];
+  const toward = (atStart ? points[1] : points[last - 1]) ?? origin;
+  const dx = toward[0] - origin[0];
+  const dz = toward[1] - origin[1];
+  const length = dmath.hypot(dx, dz);
+  return length > 1e-6 ? [dx / length, dz / length, length] : [0, 0, 0];
+}
+
+function throughBend(arms: readonly Arm[]): ThroughBend | undefined {
+  const [first, second] = arms;
+  if (arms.length !== 2 || first === undefined || second === undefined) return undefined;
+  const a = endSegment(first.edge, first.atStart);
+  const b = endSegment(second.edge, second.atStart);
+  if (a[2] === 0 || b[2] === 0) return undefined;
+  // Travel from the first arm to the second arrives against `a` and leaves along `b`.
+  const cos = dmath.clamp(-(a[0] * b[0] + a[1] * b[1]), -1, 1);
+  const sharpness = dmath.sqrt((1 - cos) / 2);
+  const flatness = dmath.sqrt((1 + cos) / 2);
+  if (sharpness < MIN_BEND_SHARPNESS || flatness < MIN_BEND_FLATNESS) return undefined;
+  return {
+    sharpness,
+    shift: sharpness / flatness,
+    sense: a[0] * b[1] - a[1] * b[0] < 0 ? 1 : -1,
+    room:
+      dmath.min(
+        straightRun(first.edge.path, first.atStart),
+        straightRun(second.edge.path, second.atStart),
+      ) / 2,
+  };
+}
+
+/**
+ * How far a lane stops short of (or starts beyond) a through bend, so the connector between the
+ * two edges' lanes is the same rounded corner a bend inside an edge gets: {@link bendReach} back
+ * from the lane's own corner, which lies before the node on the inside of the bend and past it on
+ * the outside.
+ */
+function bendTrim(
+  bend: ThroughBend,
+  arms: readonly Arm[],
+  edge: TransportEdge,
+  lane: TransportLane,
+  arriving: boolean,
+): number {
+  // A forward lane ends at the edge's `to` and starts at its `from`.
+  const atStart = arriving ? lane.dir === -1 : lane.dir === 1;
+  const arm = arms.findIndex((x) => x.edge === edge && x.atStart === atStart);
+  if (arm < 0) return 0;
+  const sense = (arm === 0) === arriving ? bend.sense : -bend.sense;
+  const reach = bendReach(lane.class, bend.sharpness, bend.room);
+  return dmath.clamp(reach + lane.offset * sense * bend.shift, 0, edge.path.length * 0.45);
+}
+
+/**
  * Rebuild trims, movements and the junction record for a node group. Call it for every group
  * whose incident edges or stitching changed.
  */
@@ -241,7 +320,9 @@ export function rebuildNodeGroup(store: GraphStore, nodeIds: readonly string[]):
   for (const arm of roadArms) maxWidth = dmath.max(maxWidth, arm.edge.width);
   const radius = isJunction ? dmath.min(18, maxWidth / 2 + 1.5) : 0;
 
-  // Trim lanes on road edges back from the core (sidewalks included, so crossings form).
+  // Trim lanes on road edges back from the core (sidewalks included, so crossings form), and
+  // driving lanes back from a bend between two edges.
+  const bend = throughBend(roadArms);
   const touched = new Set<TransportEdge>();
   for (const node of group)
     for (const edgeId of node.edges) {
@@ -256,8 +337,9 @@ export function rebuildNodeGroup(store: GraphStore, nodeIds: readonly string[]):
       // Forward lanes start at `from`; the lane end at this group gets the trim.
       const startHere = groupIds.has(lane.dir === 1 ? edge.from : edge.to);
       const endHere = groupIds.has(lane.dir === 1 ? edge.to : edge.from);
-      if (startHere) lane.trimStart = trim;
-      if (endHere) lane.trimEnd = trim;
+      const bends = bend !== undefined && lane.class === 'road';
+      if (startHere) lane.trimStart = bends ? bendTrim(bend, roadArms, edge, lane, false) : trim;
+      if (endHere) lane.trimEnd = bends ? bendTrim(bend, roadArms, edge, lane, true) : trim;
       lane.length = dmath.max(0.1, edge.path.length - lane.trimStart - lane.trimEnd);
     }
   }
@@ -428,6 +510,21 @@ function buildJunction(
   };
 }
 
+/**
+ * A turn that doubles back with no corner to round: a dead end's turnaround onto the lane beside
+ * it (their tangents never meet), or a junction turn so sharp that its two lanes overlap and the
+ * chord between them runs backwards. Such a connector bows out past the lane end and back.
+ *
+ * The control point lies `TURNBACK_BOW` of the gap between the two lanes past their midpoint, and
+ * at least `MIN_TURNBACK_BOW` metres; the loop itself reaches half that. A shallow loop is the
+ * gentle one: it takes the square corners off the path a car's axles follow, where a deep one
+ * tightens into a hairpin at its far end and carries the car off the end of the road.
+ */
+const TURNBACK_BOW = 0.5;
+const MIN_TURNBACK_BOW = 1.5;
+/** Cosine of the turn (about 100°) past which a turn with no corner is bowed, not left a chord. */
+const TURNBACK_COS = -0.2;
+
 function movement(
   cache: EndCache,
   from: TransportLane,
@@ -446,9 +543,23 @@ function movement(
   const span = dmath.hypot(wx, wz);
   const cross = a.dx * b.dz - a.dz * b.dx;
   let p1: [number, number, number] = [(a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2];
-  if (dmath.abs(cross) > 0.05 && span > 0.01) {
-    const t = (wx * b.dz - wz * b.dx) / cross;
-    if (t > 0 && t < span * 2) p1 = [a.x + a.dx * t, (a.y + b.y) / 2, a.z + a.dz * t];
+  // Where the two tangents meet: `t` ahead of the lane end, `u` short of the next lane's start.
+  // It makes a corner only between the two. Behind the lane end, or past the start (two lanes
+  // nearly in line but a little to one side of each other), the curve through it would overshoot
+  // and double back, so those keep the straight chord.
+  const t = dmath.abs(cross) > 0.05 ? (wx * b.dz - wz * b.dx) / cross : -1;
+  const u = dmath.abs(cross) > 0.05 ? (wz * a.dx - wx * a.dz) / cross : -1;
+  const corner = span > 0.01 && t > 0 && t < span * 2 && u > 0 && u < span * 2;
+  const back = a.dx * b.dx + a.dz * b.dz < TURNBACK_COS;
+  if (from.class === 'road' && span > 0.01 && (turn === 'uturn' || (back && !corner))) {
+    // Out along the way both lanes point away from: straight on, at a dead end.
+    const ox = a.dx - b.dx;
+    const oz = a.dz - b.dz;
+    const bow = dmath.max(span * TURNBACK_BOW, MIN_TURNBACK_BOW) / (dmath.hypot(ox, oz) || 1);
+    p1[0] += ox * bow;
+    p1[2] += oz * bow;
+  } else if (corner) {
+    p1 = [a.x + a.dx * t, (a.y + b.y) / 2, a.z + a.dz * t];
   }
   const p0: [number, number, number] = [a.x, a.y, a.z];
   const p2: [number, number, number] = [b.x, b.y, b.z];

@@ -1,0 +1,310 @@
+{
+  "id": "quanzhou_strait_sports_center_stadium",
+  "assetId": "molen.worldgen.structure.quanzhou_strait_sports_center_stadium",
+  "title": "Quanzhou Strait Sports Center Stadium",
+  "wikidataId": "Q7269118",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.656262,
+    "latitude": 24.929541
+  },
+  "visualBrief": [
+    "Open stadium bowl around football field and running track",
+    "Two large red petal roofs, low end canopies and gaps",
+    "Four high corner floodlights and two eastern stairs"
+  ],
+  "sourceFacts": {
+    "heightMeters": 44.2,
+    "heightEstimated": true,
+    "publishedSeats": 34000,
+    "grossAreaSquareMeters": 40753,
+    "trackLaneCount": 8,
+    "publicPlatformHeightMeters": 6.25
+  },
+  "actualBounds": {
+    "min": [
+      -119.64600372314453,
+      0,
+      -92.7681655883789
+    ],
+    "max": [
+      119.64600372314453,
+      44.20000076293945,
+      101.5999984741211
+    ]
+  },
+  "size": [
+    239.29200744628906,
+    44.20000076293945,
+    194.3681640625
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://tyj.fujian.gov.cn/zwgk/xwzx/sxdt/202604/t20260403_7119017.htm",
+    "https://archcy.com/focus/sports_venue/6337c91257942451",
+    "https://www.thepaper.cn/newsDetail_forward_24022710",
+    "https://szb.qzwb.com/qzwb/pc/att/202603/25/ae1f610b-1fac-430f-9372-48080650caf9.pdf#page=1",
+    "https://news.sina.cn/sa/2008-04-02/detail-ikkntian0468290.d.html?wm=3049_0015",
+    "https://en.wikipedia.org/wiki/Quanzhou_Sports_Center",
+    "https://www.amap.com/place/B0253032XE"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.656262,
+      24.929541
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Quanzhou_Sports_Center",
+    "note": "The stadium design specifies a true north–south athletics field, supported by two main eastern public stairs by Anji Road. The model has track long axis local X and +Z east."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsk/quanzhou_strait_sports_center_stadium/models/strait-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "bowl": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "seat": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.1,
+        "roughness": 0.72
+      },
+      "cover": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.22,
+        "roughness": 0.61
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.26,
+        "roughness": 0.69
+      },
+      "lane": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.91
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "bowl": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "seat": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.1,
+            "roughness": 0.72
+          },
+          "cover": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.61
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.26,
+            "roughness": 0.69
+          },
+          "lane": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.91
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "bowl": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "seat": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.1,
+            "roughness": 0.72
+          },
+          "cover": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.61
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.26,
+            "roughness": 0.69
+          },
+          "lane": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.91
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "bowl": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "seat": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.1,
+            "roughness": 0.72
+          },
+          "cover": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.61
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.26,
+            "roughness": 0.69
+          },
+          "lane": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.91
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The geometry uses two dominant red petals and two shorter end canopies, as the four separated roof zones are documented. Roof shape, floodlight dimensions and seat profile are estimated.",
+    "Represents the open stadium only. Nearby indoor gymnasium and commercial sites are separate.",
+    "Named location and cardinal signs remain draft pending native center, ground contact and alignment."
+  ],
+  "qaCameras": [
+    {
+      "name": "red-petals-and-bowl",
+      "position": [
+        222,
+        238,
+        255
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "oval-track-layout",
+      "position": [
+        -106,
+        312,
+        -157
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "east-stairs",
+      "position": [
+        3,
+        14,
+        145
+      ],
+      "lookAt": [
+        0,
+        12,
+        78
+      ],
+      "fov": 62
+    },
+    {
+      "name": "track-and-canopy",
+      "position": [
+        -3,
+        17,
+        -7
+      ],
+      "lookAt": [
+        27,
+        25,
+        62
+      ],
+      "fov": 61
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14180,
+    "vertices": 27924,
+    "materials": 4,
+    "bytes": 1178244,
+    "sha256": "sha256:3874cf8aefbbbd227c1d33f9257ae16094d9297863a57eae62c7546fa3c64b7d"
+  }
+}

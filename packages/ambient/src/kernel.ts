@@ -85,6 +85,8 @@ export type {
 export { fmix32, unit01 } from './kernel/ids';
 export type { AmbientBox, AmbientHandle, AmbientOptions, AmbientStats } from './kernel/install';
 export { ambientOf, installAmbient } from './kernel/install';
+export type { AmbientOccupant, AmbientOccupantSeat } from './kernel/occupants';
+export { carOccupants } from './kernel/occupants';
 export {
   AMBIENT_AGENT_COMPONENT,
   AMBIENT_OBSERVER_COMPONENT,
@@ -101,7 +103,7 @@ export type {
   DriverParams,
 } from './kernel/spawn/policy';
 export { DEFAULT_POLICY, mergePolicy, policyForBudget } from './kernel/spawn/policy';
-export type { ObserverView } from './kernel/spawn/spawner';
+export type { AmbientPedestrianSpec, ObserverView } from './kernel/spawn/spawner';
 export type {
   AmbientConsist,
   AmbientConsistCar,
@@ -111,7 +113,13 @@ export type {
   AmbientTypes,
   AmbientVehicleType,
 } from './kernel/templates';
-export { CAR_COLORS, DEFAULT_TEMPLATES, DEFAULT_TYPES, pickWeighted } from './kernel/templates';
+export {
+  CAR_COLORS,
+  DEFAULT_TEMPLATES,
+  DEFAULT_TYPES,
+  occupantLooks,
+  pickWeighted,
+} from './kernel/templates';
 export type { WildlifeAgent, WildlifeBudget, WildlifeWorld } from './kernel/wildlife';
 export {
   stepWildlife,

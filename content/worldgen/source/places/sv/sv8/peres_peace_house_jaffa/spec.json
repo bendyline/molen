@@ -1,0 +1,179 @@
+{
+  "id": "peres_peace_house_jaffa",
+  "assetId": "molen.worldgen.structure.peres_peace_house_jaffa",
+  "title": "Peres Peace House",
+  "category": "civic cultural center",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 34.74618,
+    "latitude": 32.0372
+  },
+  "visualBrief": "Thin translucent seams alternate with pale green concrete strata across the low building. A tapered podium and two opposing ramps define its seafront terrace.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the seafront terrace. Draft west heading approximates the Mediterranean-facing elevation.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architectProjectEndYear": 2009,
+    "reportedLotAreaSquareMeters": 7000,
+    "reportedFloorAreaSquareMeters": 2500
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://fuksas.com/peres-peace-house-jaffa/",
+    "https://www.messer-architects.co.il/projects-3/peres-peace-house",
+    "https://www.area-arch.it/en/peres-peace-house/",
+    "https://www.messer-architects.co.il/news/massimiliano-fuksas%3A-the-peres-peace-house-now-open-.",
+    "https://whc.unesco.org/en/list/1096/maps/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dil",
+    "https://mapcarta.com/W323096364",
+    "https://www.openstreetmap.org/way/323096364"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      34.74618,
+      32.0372
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/323096364",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W323096364 identifies the building at 132 Kedem Street. The architect locates it above the westward park slope. Coastline grade, the exact facade bearing and cemetery-side clearance remain pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/sv8/peres_peace_house_jaffa/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "green": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.77
+          },
+          "platform": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.49
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The angular shell and platform dimensions are medium-fi estimates. The adjacent cemetery, street and park are excluded.",
+    "Native orientation, ground contact and neighboring overlaps await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        82,
+        35,
+        91
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -72,
+        39,
+        -94
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        0,
+        9,
+        51
+      ],
+      "lookAt": [
+        0,
+        6,
+        6
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    60.099998474121094,
+    18.730000004172325,
+    54.55000114440918
+  ],
+  "actualBounds": {
+    "min": [
+      -30.049999237060547,
+      -0.23000000417232513,
+      -22.399999618530273
+    ],
+    "max": [
+      30.049999237060547,
+      18.5,
+      32.150001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1288,
+    "vertices": 2392,
+    "materials": 4,
+    "bytes": 104448,
+    "sha256": "sha256:77158e10163c649df737651f074e849d58d009fae98cc16c2e4cb1c0d2b12222"
+  }
+}

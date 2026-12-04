@@ -1,0 +1,183 @@
+{
+  "id": "piraeus_municipal_theatre",
+  "assetId": "molen.worldgen.structure.piraeus_municipal_theatre",
+  "title": "Municipal Theatre of Piraeus",
+  "category": "theatre",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.64661,
+    "latitude": 37.94344
+  },
+  "visualBrief": "A symmetrical cream theatre with four monumental entrance columns, a projecting classical pediment, broad steps and a raised rear stage house.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the principal visible arrival elevation. Confirm WGS84 bearing, mapped footprint and terrain before activation."
+  },
+  "sourceFacts": {
+    "reportedPlanWidthMeters": 34.5,
+    "reportedPlanLengthMeters": 47,
+    "entranceColumns": 4
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.dithepi.gr/en/thetheater/history",
+    "https://www.schema4.gr/sites/default/files/press/files/THEATRO%20PEIRAIA.pdf#page=5",
+    "https://www.thisisathens.org/arts-entertainment/municipal-theatre-piraeus",
+    "https://projects.investgreece.gr/wp-content/uploads/2025/06/Aslanoglou-6.pdf#page=7",
+    "https://mapcarta.com/W155056290",
+    "https://whc.unesco.org/en/list/404/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      23.64661,
+      37.94344
+    ],
+    "heading": 1.85,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/155056290",
+    "sourceDocument": "site-reference.json",
+    "note": "Named neoclassical theatre in Piraeus. The current working location follows the mapped building, distinct from the neighboring metro station and metro stop points."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sw/sw8/piraeus_municipal_theatre/models/piraeus-municipal-theatre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.27
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "portico-and-pediment",
+      "position": [
+        42,
+        28,
+        68
+      ],
+      "lookAt": [
+        0,
+        14,
+        1
+      ],
+      "fov": 49
+    },
+    {
+      "name": "steps-and-columns",
+      "position": [
+        18,
+        8,
+        39
+      ],
+      "lookAt": [
+        0,
+        12,
+        15
+      ],
+      "fov": 55
+    },
+    {
+      "name": "auditorium-and-stage-house",
+      "position": [
+        -38,
+        45,
+        -58
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    34.650001525878906,
+    27.439999848604202,
+    52.19499969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -17.325000762939453,
+      -0.2800000011920929,
+      -23.5
+    ],
+    "max": [
+      17.325000762939453,
+      27.15999984741211,
+      28.69499969482422
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2281,
+    "vertices": 4547,
+    "materials": 5,
+    "bytes": 194332,
+    "sha256": "sha256:31b582c87b9aaad0142dc4698f91ed209609f85477576fd1c1c7401ab7685f7d"
+  }
+}

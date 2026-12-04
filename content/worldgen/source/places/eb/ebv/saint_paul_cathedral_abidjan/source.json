@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.saint_paul_cathedral_abidjan",
+  "kind": "static-structure",
+  "title": "St. Paul’s Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.saint_paul_cathedral_abidjan",
+        "output": "assets/places/eb/ebv/saint_paul_cathedral_abidjan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99fd069368950892444516931bb7d02475327f034160f3bf3f21b0a83f524f26"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/saint-paul.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

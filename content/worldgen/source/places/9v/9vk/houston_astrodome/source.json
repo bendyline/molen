@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.houston_astrodome",
+  "kind": "static-structure",
+  "title": "Astrodome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.houston_astrodome",
+        "output": "assets/places/9v/9vk/houston_astrodome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:96f31d25534ea3b224f39ad95b2485416792b145c556c5ee8080d288a1fd87eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/dome.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

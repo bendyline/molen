@@ -1,0 +1,171 @@
+{
+  "id": "syrian_national_library_damascus",
+  "assetId": "molen.worldgen.structure.syrian_national_library_damascus",
+  "title": "Syrian National Library",
+  "category": "library",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.27764,
+    "latitude": 33.51508
+  },
+  "sourceFacts": {
+    "opened": 1984,
+    "storeysIncludingBasements": 9,
+    "basements": 2,
+    "grossFloorAreaSquareMeters": 22000
+  },
+  "visualBrief": "Cantilevered light-stone reading-room volumes. Dense horizontal glazing bands and a stepped theatre annex. Broad entrance stairs and pedestrian opening on the sloped plot.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z follows the approximate southwest approach from the square.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.ndl.go.jp/en/cdnlao/meetings/pdf/AR2025_Syria.pdf#page=1",
+    "https://dome.mit.edu/handle/1721.3/46683",
+    "https://commons.wikimedia.org/wiki/File:National_Library_of_Syria.jpg",
+    "https://mapcarta.com/35563124",
+    "https://whc.unesco.org/document/115896"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The mapped way describes the library parcel. The exterior is proportioned from archival photographs and the architecture description. The pedestrian passage and sloped arrival need local survey checks."
+  ],
+  "qaCameras": [
+    {
+      "name": "main entry and annex",
+      "position": [
+        68,
+        42,
+        92
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 39
+    },
+    {
+      "name": "rear tiers",
+      "position": [
+        -70,
+        38,
+        -70
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "public stair",
+      "position": [
+        -28,
+        11,
+        55
+      ],
+      "lookAt": [
+        0,
+        7,
+        5
+      ],
+      "fov": 41
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/svc/syrian_national_library_damascus/models/national-library.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "plinth": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "horizontal library glazing",
+            "slot": "window",
+            "roughness": 0.44,
+            "metallic": 0.04
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    80.6500015258789,
+    27.520000457763672,
+    50.52499961853027
+  ],
+  "actualBounds": {
+    "min": [
+      -42.650001525878906,
+      0,
+      -22
+    ],
+    "max": [
+      38,
+      27.520000457763672,
+      28.524999618530273
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4504,
+    "vertices": 8970,
+    "materials": 5,
+    "bytes": 380196,
+    "sha256": "sha256:f109183f11c37c5d4ec9aa6e4d179a310d8ea090554c0dc70fb0312510354742"
+  }
+}

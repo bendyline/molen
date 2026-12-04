@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jeddah_superdome",
+  "kind": "static-structure",
+  "title": "Jeddah Superdome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jeddah_superdome",
+        "output": "assets/places/sg/sgg/jeddah_superdome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e80ee9d0a9fa570d07c2efb1c61c0c98f91f601b4771544d951fd11ef114a43"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/shallow-geodesic-roof.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "id": "centro_roberto_garza_sada",
+  "assetId": "molen.worldgen.structure.centro_roberto_garza_sada",
+  "title": "Centro Roberto Garza Sada",
+  "category": "university arts center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -100.42227,
+    "latitude": 25.66199
+  },
+  "visualBrief": "Tadao Ando concrete Gate of Creation · Broad 99 m by 27 m volume spanning a walk-through angular opening · Open entrance toward the university entry plaza",
+  "size": [
+    99,
+    35.33000159263611,
+    27.700000762939453
+  ],
+  "actualBounds": {
+    "min": [
+      -49.5,
+      -2.930000066757202,
+      -13.850000381469727
+    ],
+    "max": [
+      49.5,
+      32.400001525878906,
+      13.850000381469727
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal north toward the university entry plaza",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "UDEM records a 99 m long, 27 m deep concrete building with six levels, designed by Tadao Ando. The independent publication identifies an angular access slit through the volume.",
+    "SWA landscape site plan places the main entry plaza north of the center and ties it to the southern campus."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://360udem.mx/el-reto-de-imaginar-el-centro-roberto-garza-sada/",
+    "https://crgs.udem.edu.mx/arte-arquitectura-y-diseno/recorrido-crgs",
+    "https://swaaengineers.com/wp-content/uploads/2018/04/03094848/LAM_04Apr2018_F2-Monterrey-Spreads.pdf#page=4",
+    "https://mapcarta.com/es/W359672427",
+    "https://whc.unesco.org/en/statesparties/MX/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -100.42227,
+      25.66199
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/es/W359672427",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The identified UDEM volume is on the western campus beside the entry approach. The signed transform is provisional pending exact native footprint and terrain review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The diagonal reveal, portal cross sections, punch-hole spacing, stair and entry grade are approximations. Nominal 32.4 m height follows six 5.4 m levels in published academic documentation.",
+    "Includes the main 99 m building and a clear passage. Excludes separately designed entry plaza, fountain, neighboring campus and interiors."
+  ],
+  "qaCameras": [
+    {
+      "name": "entry-plaza-and-gate",
+      "position": [
+        111,
+        58,
+        108
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "suspended-opening",
+      "position": [
+        15,
+        9,
+        55
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "south-campus-face",
+      "position": [
+        -100,
+        55,
+        -109
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9u/9u8/centro_roberto_garza_sada/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.82
+      },
+      "seams": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.74
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#64777e",
+        "name": "Recessed classroom glass",
+        "roughness": 0.42
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "seams": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#64777e",
+            "name": "Recessed classroom glass",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "seams": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#64777e",
+            "name": "Recessed classroom glass",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2172,
+    "vertices": 4344,
+    "materials": 5,
+    "bytes": 185676,
+    "sha256": "sha256:fc0fd5a1a5825367b48952ce499c639ed28de1b536518c39fbfb44387a4f6ce3"
+  }
+}

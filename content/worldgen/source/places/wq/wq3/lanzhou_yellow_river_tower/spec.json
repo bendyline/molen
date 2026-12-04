@@ -1,0 +1,191 @@
+{
+  "id": "lanzhou_yellow_river_tower",
+  "assetId": "molen.worldgen.structure.lanzhou_yellow_river_tower",
+  "title": "Lanzhou Yellow River Tower",
+  "category": "tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 103.70903,
+    "latitude": 36.08103
+  },
+  "visualBrief": "A contemporary multistorey tower in Chinese pavilion form with progressively smaller gray roofs, red supports and a high stone podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the provisional ceremonial entry. Confirm the riverside terrace axis and contact at the split-level development."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 93.39,
+    "floorCount": 16,
+    "visibleTowerTiers": 7
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://gs.cnr.cn/gsxw/tpxw/20160827/t20160827_523091115.shtml",
+    "https://gansu.gscn.com.cn/system/2022/02/21/012716622.shtml",
+    "https://mapcarta.com/W588216063",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      103.70903,
+      36.08103
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/588216063",
+    "sourceDocument": "site-reference.json",
+    "note": "Mapped Lanzhou tower building is distinct from the named Ningxia Yellow River Tower, Lanzhou bridges and the main museum precinct."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wq/wq3/lanzhou_yellow_river_tower/models/lanzhou-yellow-river-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.89
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "detail": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.31
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "yellow-river-tower-tiered-roofs",
+      "position": [
+        96,
+        52,
+        139
+      ],
+      "lookAt": [
+        0,
+        42,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "stone-podium-and-balconies",
+      "position": [
+        42,
+        16,
+        85
+      ],
+      "lookAt": [
+        0,
+        25,
+        8
+      ],
+      "fov": 56
+    },
+    {
+      "name": "seven-upper-roofs",
+      "position": [
+        -86,
+        104,
+        -119
+      ],
+      "lookAt": [
+        0,
+        61,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    80,
+    93.38999938964844,
+    92.88999938964844
+  ],
+  "actualBounds": {
+    "min": [
+      -40,
+      0,
+      -34
+    ],
+    "max": [
+      40,
+      93.38999938964844,
+      58.88999938964844
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9940,
+    "vertices": 25928,
+    "materials": 6,
+    "bytes": 1056372,
+    "sha256": "sha256:5ca82eea938ebe53ef4d608f941b11fcbfefefd9ac30705424d732b9910ca55b"
+  }
+}

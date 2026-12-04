@@ -13,6 +13,13 @@ export type {
 } from './client/entity-layer';
 export { createWorldgenEntityLayer } from './client/entity-layer';
 export {
+  createGroundOpeningGuard,
+  GROUND_OPEN_RECHECK,
+  GroundOpeningGuard,
+  type GroundOpenings,
+  GroundOpeningsWatch,
+} from './client/ground-openings';
+export {
   buildingBoxGeometry,
   createInstancedPlacements,
   gableBoxGeometry,
@@ -30,6 +37,8 @@ export {
   type InteriorDoorQuery,
   type InteriorDoorState,
   type InteriorElevatorStop,
+  type InteriorSiteDoor,
+  type InteriorSiteState,
   InteriorStreamer,
   type InteriorStreamingOptions,
   type InteriorStreamingStats,
@@ -53,7 +62,7 @@ export {
   NightWindowLighting,
   type NightWindowRange,
 } from './client/night-windows';
-export { createPlantGeometry } from './client/plant-geometry';
+export { createPlantGeometry, createPlantModel, type PlantModel } from './client/plant-geometry';
 export {
   createScatterMaterial,
   createScatterMaterialAsync,
@@ -78,6 +87,7 @@ export {
   SIGN_PLATE_PIXELS,
 } from './client/sign-object';
 export {
+  markModelWater,
   routeStructureModels,
   type StructureAcquireOptions,
   type StructureInstanceOptions,
@@ -90,6 +100,7 @@ export {
 export {
   type StructureLodManifest,
   StructureLodStreamer,
+  type StructurePinLevel,
   type StructureStreamingBudget,
   type StructureStreamingOptions,
   type StructureStreamingStats,
@@ -100,5 +111,15 @@ export {
 } from './client/structure-streamer';
 export type { LoadedStylePack, LoadStylePackOptions } from './client/stylepack-loader';
 export { loadStylePack, withStylePackDocuments } from './client/stylepack-loader';
+export {
+  createTurf,
+  isTurfObject,
+  TurfObject,
+  type TurfOptions,
+  type TurfSource,
+  turfReach,
+} from './client/turf';
+export { createTuftGeometry } from './client/turf-geometry';
 export type { WorldgenMaterialSet } from './client/upload';
 export { buffersToObject3D, disposeWorldgenObject } from './client/upload';
+export { TURF_TUFT_MODEL } from './client/vegetation';

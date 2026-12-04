@@ -1,0 +1,273 @@
+{
+  "id": "irina_viner_gymnastics_palace",
+  "assetId": "molen.worldgen.structure.irina_viner_gymnastics_palace",
+  "wikidataId": "Q48948640",
+  "title": "Irina Viner-Usmanova Gymnastics Palace",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.56255,
+    "latitude": 55.71739
+  },
+  "visualBrief": "A broad glass arena wrapped by a curling gold-and-silver roof like a flying rhythmic gymnastics ribbon. The public face rises to a tall glazed entry under its deepest crest.",
+  "size": [
+    114.29999923706055,
+    39.14450454711914,
+    100
+  ],
+  "actualBounds": {
+    "min": [
+      -57.099998474121094,
+      0,
+      -47
+    ],
+    "max": [
+      57.20000076293945,
+      39.14450454711914,
+      53
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the public facade roughly northeast",
+    "front": "+Z southeast toward the main spectator entrance",
+    "origin": "Ground at the arena's mapped building center"
+  },
+  "sourceFacts": {
+    "openedYear": 2019,
+    "floorAreaSquareMetersApprox": 23500,
+    "publishedArenaFloorMeters": [
+      54,
+      36
+    ],
+    "operatorCapacityApprox": 4000,
+    "roof": "gold and silver wave, inspired by a gymnastics ribbon"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.luzhniki.ru/objects/dvorec-hudozhestvennoj-gimnastiki/",
+    "https://www.graphisoft.com/content/uploads/case-studies/GRAPHISOFT_CaseStudy_TPO-PRIDE.pdf#page=3",
+    "https://rgc.ru/en/node/595",
+    "https://ardexpert.ru/article/11503",
+    "https://mosinzhproekt.ru/img/storage/CXG_2020_ANGL_print.pdf#page=14",
+    "https://mapcarta.com/W584904933",
+    "https://whc.unesco.org/en/list/1097/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      37.56255,
+      55.71739
+    ],
+    "heading": 0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W584904933",
+    "featureId": "way/584904933",
+    "note": "Mapped arena center and documented southeast public entry support a signed draft. Roof ends, main atrium line and ground-contact apron still need native survey alignment."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Wave profile, roof width, glazing grid and overall exterior dimensions are visual approximations. The 23,500 m² figure is facility floor area, not modeled footprint.",
+    "The reconstructed exterior includes the arena shell and glazed front only. Competition interiors, signature lettering and neighboring Luzhniki buildings are outside this model.",
+    "Standard-viewer terrain tile 15/19803/10249 is absent from the local cache."
+  ],
+  "qaCameras": [
+    {
+      "name": "public-entrance",
+      "position": [
+        -16,
+        6,
+        96
+      ],
+      "lookAt": [
+        -4,
+        15,
+        18
+      ],
+      "fov": 59
+    },
+    {
+      "name": "front-ribbon",
+      "position": [
+        -91,
+        41,
+        110
+      ],
+      "lookAt": [
+        -6,
+        21,
+        20
+      ],
+      "fov": 42
+    },
+    {
+      "name": "roof-wave",
+      "position": [
+        90,
+        148,
+        -99
+      ],
+      "lookAt": [
+        0,
+        14,
+        2
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/uc/ucf/irina_viner_gymnastics_palace/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.48,
+        "metallic": 0.17
+      },
+      "silver": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.55,
+        "metallic": 0.28
+      },
+      "gold": {
+        "slot": "roof",
+        "localRef": "palette:#cfaa59",
+        "name": "warm standing-seam ribbon",
+        "roughness": 0.43,
+        "metallic": 0.4
+      },
+      "underside": {
+        "slot": "wall",
+        "localRef": "palette:#9d8050",
+        "name": "muted warm eave soffit",
+        "roughness": 0.68,
+        "metallic": 0.13
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#809da8",
+        "name": "glazed arena exterior",
+        "roughness": 0.24,
+        "metallic": 0.21,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.62
+        ],
+        "doubleSided": true
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.48,
+            "metallic": 0.17
+          },
+          "silver": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.55,
+            "metallic": 0.28
+          },
+          "gold": {
+            "slot": "roof",
+            "localRef": "palette:#cfaa59",
+            "name": "warm standing-seam ribbon",
+            "roughness": 0.43,
+            "metallic": 0.4
+          },
+          "underside": {
+            "slot": "wall",
+            "localRef": "palette:#9d8050",
+            "name": "muted warm eave soffit",
+            "roughness": 0.68,
+            "metallic": 0.13
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#809da8",
+            "name": "glazed arena exterior",
+            "roughness": 0.24,
+            "metallic": 0.21,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.62
+            ],
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3940,
+    "vertices": 7880,
+    "materials": 7,
+    "bytes": 334960,
+    "sha256": "sha256:c7c223fa8d065ffac98dae0c19676580063920f088b234c8e564c6a879891e41"
+  }
+}

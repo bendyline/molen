@@ -1,0 +1,1092 @@
+/**
+ * Streets fitted between the buildings that line them.
+ *
+ * A basemap rarely says how wide a street is. Protomaps keeps a road's class and drops its
+ * `width` and `lanes`, so a street is drawn as wide as its class (`carriagewayWidth`): every
+ * trunk road 12 m and four lanes, every residential street 6 m, each with a sidewalk inferred
+ * along it where the frontage is built up. That is a fair guess for a North American arterial and
+ * a poor one for much of the world. In Singaraja, Bali, Jalan Imam Bonjol is a trunk road (the
+ * AH2) mapped with two lanes, and its walls stand a median 13.4 m apart: drawn at 12 m with its
+ * sidewalks, a house front stood inside the asphalt at a quarter of the points along it, and the
+ * kampung lanes (residential, a median 5-10 m wall to wall) ran through more houses. The
+ * buildings were mapped where they stand; the street was guessed too wide. Over Qualla's zoom-13
+ * tile of Singaraja, with every zoom-15 footprint composed in, a wall stood inside the drawn
+ * carriageway at 12% of the points along its trunk roads and 23% along its residential streets;
+ * fitted, at 0.1% and 1.6%.
+ *
+ * The footprints are the evidence the class lacks. Along every street drawn at its class width,
+ * stations every few meters look sideways for the nearest wall on each side. Where a wall stands
+ * inside the class width, the street is drawn narrower, its asphalt stopping a hand's width
+ * (`TERRAIN_STREET_WALL_CLEARANCE`) short of the nearer wall. The street stays centered on its
+ * mapped line, so the nearer wall decides. The width:
+ * - comes in whole world units (meters), and never below a floor for the road's class
+ *   (`terrainStreetWidthFloor`): two narrow lanes on a main road, a car's width and a little in a
+ *   lane;
+ * - is held for `NARROW_REACH` past each pinch, and a stretch shorter than `SHORTEST_STRETCH`
+ *   takes its narrower neighbour's width, so a street does not wobble lot by lot;
+ * - is written as the road's `width`, the measure every reader of the tile honours (the painter,
+ *   its sidewalks and furniture, traffic lanes, scatter, turf, infill, the moving map), so they
+ *   all agree. A road whose width changes part way is split there into features that meet end to
+ *   end, as a basemap splits a road whose tags change; the painter miters such joins;
+ * - is drawn as two lanes, not three round a turning lane, when a two-way street's width would
+ *   be read as three lanes (8.25 to 11.5 m).
+ *
+ * A footprint the street still runs into, because the floor kept the street wider than the gap,
+ * is cut back to the street's edge: the corners standing in the street are moved out to its edge
+ * (the footprint keeps its outline otherwise). A footprint the mapped line runs through is cut
+ * with polygon-clipping. One that would lose half its area or more is dropped. That is a slip in
+ * the map, of the road's line or the building's, and drawing the building over the road is the
+ * worse of the two outcomes.
+ *
+ * Left as mapped: a road with a mapped width or lane count, a bridge or a road graded to one, a
+ * tunnel, a road on another layer, a ramp, a motorway, a service road, a path or a rail; a
+ * building raised off the ground (a skybridge, an arcade's upper floors) or underground (a
+ * negative `layer`); a tile whose footprints are generalized (merged blocks, not walls).
+ *
+ * Where it runs: package-semantic-client.ts fits a feature tile after road grading, on its way
+ * to the layer's renderer, so the grading keeps solving the plain road tiles it caches and
+ * blends between neighbours, and everything that draws or drives the tile reads fitted streets.
+ * Each tile fits its own roads against the footprints it holds, which include those in its clip
+ * buffer, so a street crossing an edge mostly gets the same width on both sides; whole-unit
+ * widths keep small differences in what each tile sees from showing. A coarse tile holding only
+ * its largest footprints (`buildingCoverage`) fits its streets to those, the buildings it draws.
+ *
+ * Cost: a page's main thread does it once per pair of road and footprint lists, in 2 ms slices
+ * (`withTerrainStreetsFittedSliced`). Measured warm over Singaraja: 23 ms for Qualla's zoom-13
+ * tile (3,106 footprints, the largest of each zoom-15 tile), 21 ms for a zoom-15 tile (6,924),
+ * 91 ms for the zoom-13 tile with every footprint (26,388). Walls are found by rays against a
+ * grid of footprint edges, and a corner is moved rather than the footprint clipped, because
+ * polygon-clipping took 0.2 ms a footprint and a dense tile cuts over a thousand.
+ */
+import polygonClipping, { type Polygon } from 'polygon-clipping';
+import { pointInPolygon, polygonArea, ringSignedArea } from './polygon';
+import { breathe } from './road-separation';
+import {
+  deriveTerrainSemanticTileContentHash,
+  deriveTerrainSemanticTilePacket,
+} from './semantic-packet';
+import type {
+  TerrainBuildingFeature,
+  TerrainSemanticLine,
+  TerrainSemanticPoint,
+  TerrainSemanticPolygon,
+  TerrainSemanticRing,
+  TerrainSemanticTile,
+  TerrainTransportationFeature,
+} from './semantic-types';
+import {
+  inferLaneCount,
+  isAeroway,
+  isTransportLink,
+  transportKind,
+  transportWidth,
+} from './transport-features';
+
+/** World units (meters) left between a fitted street's asphalt and the nearer wall. */
+export const TERRAIN_STREET_WALL_CLEARANCE = 0.6;
+/** World units between the stations a street is measured at. */
+const STATION = 3;
+/** World units a narrowing is held on each side of the station that needed it. */
+const NARROW_REACH = 12;
+/** The shortest stretch of a street drawn at a width of its own, world units. */
+const SHORTEST_STRETCH = 30;
+/** A corner less than this far inside a fitted street is left; one further in is moved out. */
+const CUT_FROM = 0.25;
+/**
+ * A wall seen this close outside a fitted street's edge may have a corner in the street between
+ * two stations (a house turned to the street): its corners are checked too.
+ */
+const NEAR_CORNER = STATION / 2;
+/** What a cut leaves between the street's edge and the cut wall, world units. */
+const CUT_MARGIN = 0.15;
+/** A footprint that would keep less than this share of its area is dropped instead of cut. */
+const KEEP_SHARE = 0.5;
+/** Pieces of a cut footprint smaller than this, square world units, are dropped. */
+const SLIVER = 2;
+/** A building whose base is raised more than this is not a wall at street level. */
+const RAISED = 2;
+/** Edge of a cell of the wall grids, world units (doubled until a grid has few enough cells). */
+const CELL = 8;
+const MAX_CELLS = 1 << 21;
+
+/**
+ * The narrowest a fitted street of `category` (its `subclass ?? class`) is drawn, world units,
+ * whatever its walls: two narrow lanes on a main road, less on a side street, a car's width and
+ * a little in a residential lane or a living street (a Balinese gang is 2-3 m wall to wall).
+ * `classWidth` is the width its class would draw it at.
+ */
+export function terrainStreetWidthFloor(category: string, classWidth: number): number {
+  const value = category.toLowerCase();
+  if (/motorway|trunk|primary/.test(value) || classWidth >= 12) return 6;
+  if (/secondary/.test(value) || classWidth >= 8) return 5;
+  if (/tertiary/.test(value)) return 4.5;
+  return 3;
+}
+
+/** Whether a road is drawn at its class width and may be fitted to its walls. */
+function fittable(feature: TerrainTransportationFeature): boolean {
+  return (
+    feature.width === undefined &&
+    feature.lanes === undefined &&
+    feature.bridge !== true &&
+    feature.tunnel !== true &&
+    feature.bridgeApproachProfile === undefined &&
+    feature.bridgeConnections === undefined &&
+    (feature.layer ?? 0) === 0 &&
+    !isAeroway(feature) &&
+    !isTransportLink(feature) &&
+    transportKind(feature) === 'street'
+  );
+}
+
+/**
+ * Whether a footprint is a wall at street level: not raised off the ground, and not underground
+ * (a negative `layer`: a concourse or garage the streets run over, which is not drawn either).
+ */
+function standing(feature: TerrainBuildingFeature): boolean {
+  return (
+    !((feature.minHeight ?? 0) > RAISED) &&
+    !((feature.layer ?? 0) < 0) &&
+    feature.polygons.length > 0
+  );
+}
+
+/** A uniform grid over boxes, as compressed rows: the items whose box touches each cell. */
+class BoxGrid {
+  readonly x0: number;
+  readonly z0: number;
+  readonly cell: number;
+  readonly cols: number;
+  readonly rows: number;
+  readonly start: Int32Array;
+  readonly items: Int32Array;
+
+  /** `boxes`: minX, minZ, maxX, maxZ of each of `count` items. */
+  constructor(boxes: Float64Array, count: number) {
+    let minX = Number.POSITIVE_INFINITY,
+      minZ = Number.POSITIVE_INFINITY,
+      maxX = Number.NEGATIVE_INFINITY,
+      maxZ = Number.NEGATIVE_INFINITY;
+    for (let i = 0; i < count; i++) {
+      minX = Math.min(minX, boxes[i * 4] as number);
+      minZ = Math.min(minZ, boxes[i * 4 + 1] as number);
+      maxX = Math.max(maxX, boxes[i * 4 + 2] as number);
+      maxZ = Math.max(maxZ, boxes[i * 4 + 3] as number);
+    }
+    if (!(minX <= maxX)) {
+      minX = minZ = maxX = maxZ = 0;
+    }
+    let cell = CELL;
+    while (
+      (Math.floor((maxX - minX) / cell) + 1) * (Math.floor((maxZ - minZ) / cell) + 1) >
+      MAX_CELLS
+    )
+      cell *= 2;
+    this.x0 = minX;
+    this.z0 = minZ;
+    this.cell = cell;
+    this.cols = Math.floor((maxX - minX) / cell) + 1;
+    this.rows = Math.floor((maxZ - minZ) / cell) + 1;
+    const start = new Int32Array(this.cols * this.rows + 1);
+    const { cols } = this;
+    // Twice over the boxes: count each cell's items, then place them.
+    let items = new Int32Array(0);
+    const fill = new Int32Array(cols * this.rows);
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 0; i < count; i++) {
+        const c0 = Math.floor(((boxes[i * 4] as number) - minX) / cell);
+        const r0 = Math.floor(((boxes[i * 4 + 1] as number) - minZ) / cell);
+        const c1 = Math.floor(((boxes[i * 4 + 2] as number) - minX) / cell);
+        const r1 = Math.floor(((boxes[i * 4 + 3] as number) - minZ) / cell);
+        for (let r = r0; r <= r1; r++)
+          for (let c = c0; c <= c1; c++) {
+            const k = r * cols + c;
+            if (pass === 0) start[k + 1] = (start[k + 1] as number) + 1;
+            else {
+              items[fill[k] as number] = i;
+              fill[k] = (fill[k] as number) + 1;
+            }
+          }
+      }
+      if (pass === 0) {
+        for (let k = 1; k < start.length; k++)
+          start[k] = (start[k] as number) + (start[k - 1] as number);
+        items = new Int32Array(start[start.length - 1] as number);
+        fill.set(start.subarray(0, -1));
+      }
+    }
+    this.start = start;
+    this.items = items;
+  }
+
+  /** The cell holding (x, z), or -1 outside the grid. */
+  cellAt(x: number, z: number): number {
+    const c = Math.floor((x - this.x0) / this.cell);
+    const r = Math.floor((z - this.z0) / this.cell);
+    return c < 0 || r < 0 || c >= this.cols || r >= this.rows ? -1 : r * this.cols + c;
+  }
+}
+
+/** A tile's walls: the edges of its ground-standing footprints, in world units, gridded. */
+class Walls {
+  /** x0, z0, x1, z1 per edge. */
+  readonly edges: Float64Array;
+  /** The building each edge belongs to. */
+  readonly owners: Int32Array;
+  readonly edgeGrid: BoxGrid;
+  /** minX, minZ, maxX, maxZ per building (NaN for one that is not a wall). */
+  readonly boxes: Float64Array;
+  readonly buildingGrid: BoxGrid;
+  private readonly seen: Uint32Array;
+  private stamp = 0;
+  /** Building of the last hit `cast` found. */
+  owner = -1;
+
+  constructor(
+    readonly buildings: readonly TerrainBuildingFeature[],
+    readonly tileSize: number,
+  ) {
+    let total = 0;
+    for (const feature of buildings)
+      if (standing(feature))
+        for (const polygon of feature.polygons) {
+          total += polygon.outer.length;
+          for (const hole of polygon.holes ?? []) total += hole.length;
+        }
+    const edges = new Float64Array(total * 4);
+    const edgeBoxes = new Float64Array(total * 4);
+    const owners = new Int32Array(total);
+    const boxes = new Float64Array(buildings.length * 4).fill(Number.NaN);
+    let count = 0;
+    const addRing = (ring: TerrainSemanticRing, index: number): void => {
+      for (let i = 0; i < ring.length; i++) {
+        const a = ring[i === 0 ? ring.length - 1 : i - 1] as TerrainSemanticPoint;
+        const b = ring[i] as TerrainSemanticPoint;
+        const x0 = a[0] * tileSize,
+          z0 = a[1] * tileSize,
+          x1 = b[0] * tileSize,
+          z1 = b[1] * tileSize;
+        if (!(Math.abs(x1 - x0) + Math.abs(z1 - z0) > 1e-6)) continue;
+        const k = count * 4;
+        edges[k] = x0;
+        edges[k + 1] = z0;
+        edges[k + 2] = x1;
+        edges[k + 3] = z1;
+        const minX = x0 < x1 ? x0 : x1,
+          minZ = z0 < z1 ? z0 : z1,
+          maxX = x0 < x1 ? x1 : x0,
+          maxZ = z0 < z1 ? z1 : z0;
+        edgeBoxes[k] = minX;
+        edgeBoxes[k + 1] = minZ;
+        edgeBoxes[k + 2] = maxX;
+        edgeBoxes[k + 3] = maxZ;
+        owners[count++] = index;
+        // NaN until the building's first edge: every comparison with it fails.
+        const box = index * 4;
+        if (!((boxes[box] as number) <= minX)) boxes[box] = minX;
+        if (!((boxes[box + 1] as number) <= minZ)) boxes[box + 1] = minZ;
+        if (!((boxes[box + 2] as number) >= maxX)) boxes[box + 2] = maxX;
+        if (!((boxes[box + 3] as number) >= maxZ)) boxes[box + 3] = maxZ;
+      }
+    };
+    for (const [index, feature] of buildings.entries()) {
+      if (!standing(feature)) continue;
+      for (const polygon of feature.polygons) {
+        addRing(polygon.outer, index);
+        for (const hole of polygon.holes ?? []) addRing(hole, index);
+      }
+    }
+    this.edges = edges.subarray(0, count * 4);
+    this.owners = owners.subarray(0, count);
+    this.edgeGrid = new BoxGrid(edgeBoxes, count);
+    this.boxes = boxes;
+    // Buildings that are not walls have NaN boxes: gridded as an empty box at the corner.
+    const buildingBoxes = boxes.map((value) => (Number.isNaN(value) ? 0 : value));
+    this.buildingGrid = new BoxGrid(buildingBoxes, buildings.length);
+    this.seen = new Uint32Array(count);
+  }
+
+  get empty(): boolean {
+    return this.owners.length === 0;
+  }
+
+  /**
+   * Distance to the nearest wall a ray from (x, z) along unit (dx, dz) meets within `reach`
+   * (`Infinity` for none); its building is left in `owner`.
+   */
+  cast(x: number, z: number, dx: number, dz: number, reach: number): number {
+    this.stamp = (this.stamp + 1) >>> 0;
+    if (this.stamp === 0) {
+      this.seen.fill(0);
+      this.stamp = 1;
+    }
+    const { edges, seen, stamp } = this;
+    const grid = this.edgeGrid;
+    const step = grid.cell / 4;
+    let best = reach;
+    let owner = -1;
+    let last = -2;
+    for (let t = 0; ; t += step) {
+      const along = t < reach ? t : reach;
+      const cell = grid.cellAt(x + dx * along, z + dz * along);
+      if (cell !== last && cell >= 0) {
+        last = cell;
+        for (
+          let k = grid.start[cell] as number, end = grid.start[cell + 1] as number;
+          k < end;
+          k++
+        ) {
+          const edge = grid.items[k] as number;
+          if (seen[edge] === stamp) continue;
+          seen[edge] = stamp;
+          const ax = edges[edge * 4] as number;
+          const az = edges[edge * 4 + 1] as number;
+          const ex = (edges[edge * 4 + 2] as number) - ax;
+          const ez = (edges[edge * 4 + 3] as number) - az;
+          const denominator = dx * ez - dz * ex;
+          if (denominator > -1e-12 && denominator < 1e-12) continue;
+          const ox = ax - x;
+          const oz = az - z;
+          const distance = (ox * ez - oz * ex) / denominator;
+          if (!(distance >= 0 && distance < best)) continue;
+          const u = (ox * dz - oz * dx) / denominator;
+          if (u >= 0 && u <= 1) {
+            best = distance;
+            owner = this.owners[edge] as number;
+          }
+        }
+      }
+      if (along >= reach) break;
+    }
+    this.owner = owner;
+    return owner < 0 ? Number.POSITIVE_INFINITY : best;
+  }
+
+  /** The footprint (x, z) stands inside, or -1. */
+  inside(x: number, z: number): number {
+    const grid = this.buildingGrid;
+    const cell = grid.cellAt(x, z);
+    if (cell < 0) return -1;
+    let point: TerrainSemanticPoint | undefined;
+    for (let k = grid.start[cell] as number, end = grid.start[cell + 1] as number; k < end; k++) {
+      const index = grid.items[k] as number;
+      const box = this.boxes;
+      if (
+        !(
+          x >= (box[index * 4] as number) &&
+          x <= (box[index * 4 + 2] as number) &&
+          z >= (box[index * 4 + 1] as number) &&
+          z <= (box[index * 4 + 3] as number)
+        )
+      )
+        continue;
+      point ??= [x / this.tileSize, z / this.tileSize];
+      const feature = this.buildings[index] as TerrainBuildingFeature;
+      for (const polygon of feature.polygons) if (pointInPolygon(point, polygon)) return index;
+    }
+    return -1;
+  }
+}
+
+/** The stations of one line: typed columns, one entry per station. */
+interface Stations {
+  count: number;
+  /** Distance along the line, world units. */
+  at: Float64Array;
+  x: Float64Array;
+  z: Float64Array;
+  /** The width each station's walls allow, whole units, between the floor and the class width. */
+  allowed: Float64Array;
+  /** Nearest wall left and right: building (-1 none) and distance from the line. */
+  leftOwner: Int32Array;
+  left: Float64Array;
+  rightOwner: Int32Array;
+  right: Float64Array;
+  /** The building the line runs inside at each station, or -1. */
+  inside: Int32Array;
+}
+
+/** A stretch of a line drawn at one width: stations `from` to `to` inclusive. */
+interface Stretch {
+  from: number;
+  to: number;
+  width: number;
+}
+
+/** Stretches of a line by width: narrowings held `NARROW_REACH` each way, short ones merged. */
+function stretchesOf(stations: Stations): Stretch[] {
+  const { count, allowed, at } = stations;
+  const reach = Math.round(NARROW_REACH / STATION);
+  const stretches: Stretch[] = [];
+  for (let i = 0; i < count; i++) {
+    let width = Number.POSITIVE_INFINITY;
+    for (let j = Math.max(0, i - reach); j <= Math.min(count - 1, i + reach); j++)
+      if ((allowed[j] as number) < width) width = allowed[j] as number;
+    const last = stretches.at(-1);
+    if (last !== undefined && last.width === width) last.to = i;
+    else stretches.push({ from: i, to: i, width });
+  }
+  const span = (s: Stretch): number => (at[s.to] as number) - (at[s.from] as number) + STATION;
+  // A short stretch takes the width of its wider narrower neighbour: never wider than it was,
+  // so no wall a stretch cleared comes back inside it.
+  for (let changed = true; changed && stretches.length > 1; ) {
+    changed = false;
+    for (let i = 0; i < stretches.length; i++) {
+      const s = stretches[i] as Stretch;
+      if (span(s) >= SHORTEST_STRETCH) continue;
+      const before = stretches[i - 1];
+      const after = stretches[i + 1];
+      let into: Stretch | undefined;
+      for (const n of [before, after])
+        if (n !== undefined && n.width < s.width && (into === undefined || n.width > into.width))
+          into = n;
+      if (into === undefined) continue;
+      into.from = Math.min(into.from, s.from);
+      into.to = Math.max(into.to, s.to);
+      stretches.splice(i, 1);
+      // Neighbours of one width may meet now: join them.
+      for (let j = stretches.length - 1; j > 0; j--) {
+        const a = stretches[j - 1] as Stretch;
+        const b = stretches[j] as Stretch;
+        if (a.width === b.width) {
+          a.to = b.to;
+          stretches.splice(j, 1);
+        }
+      }
+      changed = true;
+      break;
+    }
+  }
+  return stretches;
+}
+
+/** A line's vertices without repeats, and their distances along it in world units. */
+function measureLine(
+  line: TerrainSemanticLine,
+  tileSize: number,
+): { line: TerrainSemanticLine; distances: number[] } {
+  const kept: TerrainSemanticLine = [];
+  const distances: number[] = [];
+  let length = 0;
+  for (const point of line) {
+    if (!Number.isFinite(point[0]) || !Number.isFinite(point[1])) continue;
+    const previous = kept.at(-1);
+    const step =
+      previous === undefined
+        ? 0
+        : Math.hypot(point[0] - previous[0], point[1] - previous[1]) * tileSize;
+    if (previous !== undefined && step < 1e-4) continue;
+    length += step;
+    kept.push(point);
+    distances.push(length);
+  }
+  return { line: kept, distances };
+}
+
+/** The part of a line from `from` to `to` world units along it, in tile units. */
+function sliceLine(
+  line: TerrainSemanticLine,
+  distances: readonly number[],
+  from: number,
+  to: number,
+): TerrainSemanticLine {
+  const at = (distance: number): TerrainSemanticPoint => {
+    let i = 1;
+    while (i < distances.length - 1 && (distances[i] as number) < distance) i++;
+    const d0 = distances[i - 1] as number;
+    const d1 = distances[i] as number;
+    const t = d1 > d0 ? Math.max(0, Math.min(1, (distance - d0) / (d1 - d0))) : 0;
+    const a = line[i - 1] as TerrainSemanticPoint;
+    const b = line[i] as TerrainSemanticPoint;
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  };
+  const out: TerrainSemanticLine = [at(from)];
+  for (let i = 0; i < line.length; i++) {
+    const d = distances[i] as number;
+    if (d > from && d < to) out.push(line[i] as TerrainSemanticPoint);
+  }
+  out.push(at(to));
+  return out;
+}
+
+/** Measures a tile's walls once and fits its streets to them. */
+class StreetFitter {
+  /**
+   * Strips of fitted carriageway each building is cut back from, by building index: ax, az,
+   * bx, bz and half width per strip.
+   */
+  readonly strips = new Map<number, number[]>();
+  /** Buildings a mapped line runs through. */
+  readonly crossed = new Set<number>();
+
+  constructor(private readonly walls: Walls) {}
+
+  /** Stations every `STATION` units along a measured line, each with the width it allows. */
+  private stations(
+    line: TerrainSemanticLine,
+    distances: readonly number[],
+    classWidth: number,
+    floor: number,
+  ): Stations {
+    const { walls } = this;
+    const { tileSize } = walls;
+    const length = distances.at(-1) ?? 0;
+    const reach = classWidth / 2 + TERRAIN_STREET_WALL_CLEARANCE;
+    const count = Math.max(2, Math.ceil(length / STATION) + 1);
+    const s: Stations = {
+      count,
+      at: new Float64Array(count),
+      x: new Float64Array(count),
+      z: new Float64Array(count),
+      allowed: new Float64Array(count).fill(classWidth),
+      leftOwner: new Int32Array(count).fill(-1),
+      left: new Float64Array(count).fill(Number.POSITIVE_INFINITY),
+      rightOwner: new Int32Array(count).fill(-1),
+      right: new Float64Array(count).fill(Number.POSITIVE_INFINITY),
+      inside: new Int32Array(count).fill(-1),
+    };
+    let segment = 1;
+    for (let i = 0; i < count; i++) {
+      const at = (length * i) / (count - 1);
+      while (segment < distances.length - 1 && (distances[segment] as number) < at) segment++;
+      const a = line[segment - 1] as TerrainSemanticPoint;
+      const b = line[segment] as TerrainSemanticPoint;
+      const d0 = distances[segment - 1] as number;
+      const d1 = distances[segment] as number;
+      const t = d1 > d0 ? (at - d0) / (d1 - d0) : 0;
+      const x = (a[0] + (b[0] - a[0]) * t) * tileSize;
+      const z = (a[1] + (b[1] - a[1]) * t) * tileSize;
+      const run = d1 - d0 || 1;
+      const nx = -((b[1] - a[1]) * tileSize) / run;
+      const nz = ((b[0] - a[0]) * tileSize) / run;
+      s.at[i] = at;
+      s.x[i] = x;
+      s.z[i] = z;
+      const inside = walls.inside(x, z);
+      if (inside >= 0) {
+        // The line runs through a footprint, a slip in the map: the street keeps to its floor
+        // here and the footprint is cut back (see the module comment).
+        s.inside[i] = inside;
+        s.allowed[i] = floor;
+        continue;
+      }
+      const left = walls.cast(x, z, nx, nz, reach);
+      s.leftOwner[i] = walls.owner;
+      s.left[i] = left;
+      const right = walls.cast(x, z, -nx, -nz, reach);
+      s.rightOwner[i] = walls.owner;
+      s.right[i] = right;
+      const room = 2 * (Math.min(left, right) - TERRAIN_STREET_WALL_CLEARANCE);
+      if (room < classWidth) s.allowed[i] = Math.max(floor, Math.floor(room));
+    }
+    return s;
+  }
+
+  /** Note the buildings a fitted stretch still runs into, with the strips to cut them back to. */
+  private noteCuts(s: Stations, stretches: readonly Stretch[]): void {
+    const widths = new Float64Array(s.count);
+    for (const stretch of stretches) widths.fill(stretch.width, stretch.from, stretch.to + 1);
+    const note = (owner: number, i: number): void => {
+      let list = this.strips.get(owner);
+      if (list === undefined) {
+        list = [];
+        this.strips.set(owner, list);
+      }
+      for (const j of [i - 1, i + 1]) {
+        if (j < 0 || j >= s.count) continue;
+        // The street between two stations is as wide as the wider of their stretches.
+        const half = Math.max(widths[i] as number, widths[j] as number) / 2 + CUT_MARGIN;
+        list.push(s.x[i] as number, s.z[i] as number, s.x[j] as number, s.z[j] as number, half);
+      }
+    };
+    for (let i = 0; i < s.count; i++) {
+      const half = (widths[i] as number) / 2;
+      const inside = s.inside[i] as number;
+      if (inside >= 0) {
+        this.crossed.add(inside);
+        note(inside, i);
+        continue;
+      }
+      const reach = half + NEAR_CORNER;
+      if ((s.left[i] as number) < reach) note(s.leftOwner[i] as number, i);
+      if ((s.right[i] as number) < reach && s.rightOwner[i] !== s.leftOwner[i])
+        note(s.rightOwner[i] as number, i);
+    }
+  }
+
+  /**
+   * The features to draw in place of `feature`, fitted to the walls along it, or undefined when
+   * all of it keeps its class width.
+   */
+  fit(feature: TerrainTransportationFeature): TerrainTransportationFeature[] | undefined {
+    const classWidth = transportWidth(feature, 'street');
+    const floor = terrainStreetWidthFloor(feature.subclass ?? feature.class, classWidth);
+    if (!(classWidth > floor)) return undefined;
+    const pieces: { line: TerrainSemanticLine; width?: number }[] = [];
+    let narrowed = false;
+    for (const original of feature.lines) {
+      const { line, distances } = measureLine(original, this.walls.tileSize);
+      const length = distances.at(-1) ?? 0;
+      if (line.length < 2 || length < STATION) {
+        pieces.push({ line: original });
+        continue;
+      }
+      const stations = this.stations(line, distances, classWidth, floor);
+      const stretches = stretchesOf(stations);
+      if (stretches.every((stretch) => stretch.width >= classWidth)) {
+        pieces.push({ line: original });
+        continue;
+      }
+      narrowed = true;
+      this.noteCuts(stations, stretches);
+      // Stretches become pieces of the line, their ends halfway between stations.
+      const bound = (index: number): number =>
+        index <= 0
+          ? 0
+          : index >= stations.count
+            ? length
+            : ((stations.at[index - 1] as number) + (stations.at[index] as number)) / 2;
+      for (const stretch of stretches) {
+        const piece = sliceLine(line, distances, bound(stretch.from), bound(stretch.to + 1));
+        pieces.push(
+          stretch.width >= classWidth ? { line: piece } : { line: piece, width: stretch.width },
+        );
+      }
+    }
+    if (!narrowed) return undefined;
+    // One feature per width with its pieces; class-width pieces carry no width, as before.
+    const byWidth = new Map<number | undefined, TerrainSemanticLine[]>();
+    for (const { line, width } of pieces) {
+      const list = byWidth.get(width);
+      if (list === undefined) byWidth.set(width, [line]);
+      else list.push(line);
+    }
+    const replacement: TerrainTransportationFeature[] = [];
+    for (const [width, lines] of byWidth) {
+      if (width === undefined) {
+        replacement.push({ ...feature, lines });
+        continue;
+      }
+      // Two lanes, not three round a turning lane, where the width would be read as three. Only
+      // then: a lane count is also what gives a residential street a center line.
+      const twoLanes = feature.oneway !== true && inferLaneCount(feature, width) === 3;
+      replacement.push({ ...feature, lines, width, ...(twoLanes ? { lanes: 2 } : {}) });
+    }
+    return replacement;
+  }
+}
+
+/**
+ * A ring with each vertex standing more than `CUT_FROM` inside a strip's street moved straight
+ * out to the strip's edge, in tile units: the ring itself when none is, undefined when one sits
+ * on a strip's center line (no side to move it to).
+ */
+function pushedRing(
+  ring: TerrainSemanticRing,
+  strips: readonly number[],
+  tileSize: number,
+): TerrainSemanticRing | undefined {
+  let out: TerrainSemanticRing | undefined;
+  for (const [index, point] of ring.entries()) {
+    let x = point[0] * tileSize;
+    let z = point[1] * tileSize;
+    let moved = false;
+    // Twice over, for a corner pushed out of one strip into the next round a bend.
+    for (let pass = 0; pass < 2; pass++)
+      for (let k = 0; k < strips.length; k += 5) {
+        const ax = strips[k] as number,
+          az = strips[k + 1] as number;
+        const ex = (strips[k + 2] as number) - ax,
+          ez = (strips[k + 3] as number) - az;
+        const half = strips[k + 4] as number;
+        const l = ex * ex + ez * ez;
+        const t = l > 0 ? Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / l)) : 0;
+        const cx = ax + ex * t,
+          cz = az + ez * t;
+        const d = Math.hypot(x - cx, z - cz);
+        // A strip's half is the street's and the cut's margin; a corner nearer the edge stays.
+        if (d >= (moved ? half : half - CUT_MARGIN - CUT_FROM)) continue;
+        if (d < 1e-6) return undefined;
+        x = cx + ((x - cx) / d) * half;
+        z = cz + ((z - cz) / d) * half;
+        moved = true;
+      }
+    if (moved) {
+      out ??= ring.slice(0, index);
+      out.push([x / tileSize, z / tileSize]);
+    } else out?.push(point);
+  }
+  return out ?? ring;
+}
+
+/**
+ * Points per world unit of the grid the clipper's input is rounded to (a millimetre).
+ * polygon-clipping 0.15.7 can loop forever on edges that nearly coincide: a strip is noted from
+ * the stations at both of its ends, so each comes twice, its corners differing in the last bits,
+ * and strips round a bend overlap. One footprint under 2 km of Lower Manhattan streets with 719
+ * such strips never returned, and the page froze (2026-11-28). On a millimetre grid the
+ * near-coincident corners coincide exactly, which the clipper handles: the same cut took 67 ms.
+ */
+const CLIP_GRID = 1000;
+
+/** A world-unit coordinate on the clipper's grid. */
+function onClipGrid(value: number): number {
+  return Math.round(value * CLIP_GRID) / CLIP_GRID;
+}
+
+function closedRing(ring: TerrainSemanticRing, scale: number): [number, number][] {
+  const out = ring.map((point): [number, number] => [
+    onClipGrid(point[0] * scale),
+    onClipGrid(point[1] * scale),
+  ]);
+  const first = out[0];
+  const last = out.at(-1);
+  if (first !== undefined && last !== undefined && (first[0] !== last[0] || first[1] !== last[1]))
+    out.push([first[0], first[1]]);
+  return out;
+}
+
+function openRing(ring: readonly [number, number][], scale: number): TerrainSemanticRing {
+  const out = ring.map((point): TerrainSemanticPoint => [point[0] / scale, point[1] / scale]);
+  const first = out[0];
+  const last = out.at(-1);
+  if (out.length > 1 && first !== undefined && last !== undefined)
+    if (first[0] === last[0] && first[1] === last[1]) out.pop();
+  return out;
+}
+
+/** A footprint minus its strips, by polygon-clipping (for one the mapped line runs through). */
+function clippedPolygons(
+  feature: TerrainBuildingFeature,
+  strips: readonly number[],
+  tileSize: number,
+): TerrainSemanticPolygon[] | undefined {
+  const clips: Polygon[] = [];
+  for (let k = 0; k < strips.length; k += 5) {
+    const ax = strips[k] as number,
+      az = strips[k + 1] as number;
+    const bx = strips[k + 2] as number,
+      bz = strips[k + 3] as number;
+    const half = strips[k + 4] as number;
+    const length = Math.hypot(bx - ax, bz - az) || 1;
+    const dx = (bx - ax) / length,
+      dz = (bz - az) / length;
+    // Lengthened a little past both stations, so strips round a bend overlap.
+    const sx = ax - dx * half * 0.5,
+      sz = az - dz * half * 0.5,
+      tx = bx + dx * half * 0.5,
+      tz = bz + dz * half * 0.5;
+    const nx = -dz * half,
+      nz = dx * half;
+    const corners = [
+      [sx + nx, sz + nz],
+      [tx + nx, tz + nz],
+      [tx - nx, tz - nz],
+      [sx - nx, sz - nz],
+    ].map(([x, z]): [number, number] => [onClipGrid(x as number), onClipGrid(z as number)]);
+    clips.push([[...corners, corners[0] as [number, number]]]);
+  }
+  try {
+    const subject = feature.polygons.map(
+      (polygon): Polygon => [
+        closedRing(polygon.outer, tileSize),
+        ...(polygon.holes ?? []).map((hole) => closedRing(hole, tileSize)),
+      ],
+    );
+    return polygonClipping.difference(subject, ...clips).map((polygon): TerrainSemanticPolygon => {
+      const [outer, ...holes] = polygon.map((ring) => openRing(ring, tileSize));
+      return holes.length > 0
+        ? { outer: outer as TerrainSemanticRing, holes }
+        : { outer: outer as TerrainSemanticRing };
+    });
+  } catch {
+    // A footprint the clipper cannot read is left as it was.
+    return undefined;
+  }
+}
+
+/**
+ * A footprint with its corners in the street moved out to the street's edge: null when none
+ * is in the street, undefined when they cannot be moved (see `pushedRing`).
+ */
+function pushedPolygons(
+  feature: TerrainBuildingFeature,
+  strips: readonly number[],
+  tileSize: number,
+): TerrainSemanticPolygon[] | null | undefined {
+  const out: TerrainSemanticPolygon[] = [];
+  let changed = false;
+  for (const polygon of feature.polygons) {
+    const outer = pushedRing(polygon.outer, strips, tileSize);
+    if (outer === undefined) return undefined;
+    // A ring turned inside out by the move (a footprint wrapped round the street) is clipped.
+    if (Math.sign(ringSignedArea(outer)) !== Math.sign(ringSignedArea(polygon.outer)))
+      return undefined;
+    const holes: TerrainSemanticRing[] = [];
+    for (const hole of polygon.holes ?? []) {
+      const moved = pushedRing(hole, strips, tileSize);
+      if (moved === undefined) return undefined;
+      holes.push(moved);
+      if (moved !== hole) changed = true;
+    }
+    if (outer !== polygon.outer) changed = true;
+    out.push(holes.length > 0 ? { outer, holes } : { outer });
+  }
+  return changed ? out : null;
+}
+
+/** Footprints cut between pauses of a sliced fit. */
+const CUTS_PER_STEP = 32;
+
+/**
+ * Footprints cut back from the strips of fitted street they run into, or dropped when a cut
+ * would leave less than `KEEP_SHARE` of them; undefined when none changed. Pauses (yields)
+ * every `CUTS_PER_STEP` footprints.
+ */
+function* cutBuildings(
+  buildings: readonly TerrainBuildingFeature[],
+  fitter: StreetFitter,
+  tileSize: number,
+): Generator<undefined, TerrainBuildingFeature[] | undefined, undefined> {
+  if (fitter.strips.size === 0) return undefined;
+  const replaced = new Map<number, TerrainBuildingFeature | null>();
+  let since = 0;
+  for (const [index, strips] of fitter.strips) {
+    if (++since >= CUTS_PER_STEP) {
+      since = 0;
+      yield;
+    }
+    const feature = buildings[index] as TerrainBuildingFeature;
+    const pushed = fitter.crossed.has(index)
+      ? undefined
+      : pushedPolygons(feature, strips, tileSize);
+    if (pushed === null) continue;
+    const cut = pushed ?? clippedPolygons(feature, strips, tileSize);
+    if (cut === undefined) continue;
+    const polygons = cut.filter(
+      (polygon) =>
+        polygon.outer.length >= 3 && polygonArea(polygon) * tileSize * tileSize >= SLIVER,
+    );
+    const before = feature.polygons.reduce((sum, polygon) => sum + polygonArea(polygon), 0);
+    const after = polygons.reduce((sum, polygon) => sum + polygonArea(polygon), 0);
+    replaced.set(index, after < before * KEEP_SHARE ? null : { ...feature, polygons });
+  }
+  if (replaced.size === 0) return undefined;
+  const out: TerrainBuildingFeature[] = [];
+  for (const [index, feature] of buildings.entries()) {
+    const swap = replaced.get(index);
+    if (swap === undefined) out.push(feature);
+    else if (swap !== null) out.push(swap);
+  }
+  return out;
+}
+
+/** What fitting changed in a tile: its new road list, and footprint list when any was cut. */
+interface StreetFit {
+  transportation: TerrainTransportationFeature[];
+  buildings?: TerrainBuildingFeature[];
+}
+
+/**
+ * What fitting changes in a tile's road and footprint lists (undefined: nothing), as steps: it
+ * pauses (yields) after indexing the walls, after each road, and every few cut footprints.
+ */
+function* fitSteps(
+  transportation: readonly TerrainTransportationFeature[],
+  buildings: readonly TerrainBuildingFeature[],
+  tileSize: number,
+): Generator<undefined, StreetFit | undefined, undefined> {
+  if (buildings.length === 0 || !transportation.some(fittable)) return undefined;
+  const walls = new Walls(buildings, tileSize);
+  if (walls.empty) return undefined;
+  yield;
+  const fitter = new StreetFitter(walls);
+  let roads: TerrainTransportationFeature[] | undefined;
+  for (const [index, feature] of transportation.entries()) {
+    const replacement = fittable(feature) ? fitter.fit(feature) : undefined;
+    if (replacement === undefined) {
+      roads?.push(feature);
+      continue;
+    }
+    roads ??= transportation.slice(0, index);
+    roads.push(...replacement);
+    yield;
+  }
+  if (roads === undefined) return undefined;
+  const cut = yield* cutBuildings(buildings, fitter, tileSize);
+  return { transportation: roads, ...(cut !== undefined ? { buildings: cut } : {}) };
+}
+
+/** A fit worked out, or being worked out by a sliced call. */
+interface Known {
+  tileSize: number;
+  fit?: StreetFit | undefined;
+  done: boolean;
+  pending?: Promise<StreetFit | undefined>;
+  /** Sliced calls waiting on `pending` and not aborted: it stops when none is left. */
+  waiting: number;
+}
+
+/**
+ * Fits by a tile's road list, then its footprint list: a tile is drawn again and again, and
+ * graded tiles of the same roads share their lists.
+ */
+const fits = new WeakMap<
+  readonly TerrainTransportationFeature[],
+  WeakMap<readonly TerrainBuildingFeature[], Known>
+>();
+
+function knownFor(tile: TerrainSemanticTile, tileSize: number): Known | undefined {
+  const known = fits.get(tile.transportation)?.get(tile.buildings);
+  return known?.tileSize === tileSize ? known : undefined;
+}
+
+function remember(tile: TerrainSemanticTile, known: Known): void {
+  let byBuildings = fits.get(tile.transportation);
+  if (byBuildings === undefined) {
+    byBuildings = new WeakMap();
+    fits.set(tile.transportation, byBuildings);
+  }
+  byBuildings.set(tile.buildings, known);
+}
+
+/** The tile with a fit applied, keeping its packet and content hash with the edit. */
+function applied(
+  tile: TerrainSemanticTile,
+  tileSize: number,
+  fit: StreetFit | undefined,
+): TerrainSemanticTile {
+  if (fit === undefined) return tile;
+  const derived: TerrainSemanticTile = {
+    ...tile,
+    transportation: fit.transportation,
+    ...(fit.buildings !== undefined ? { buildings: fit.buildings } : {}),
+  };
+  deriveTerrainSemanticTileContentHash(tile, derived, `street-fit@1:${tileSize}`);
+  deriveTerrainSemanticTilePacket(tile, derived);
+  return derived;
+}
+
+const skipped = (tile: TerrainSemanticTile): boolean =>
+  tile.buildings.length === 0 || tile.buildingsGeneralized === true;
+
+/**
+ * The tile with its streets fitted between the buildings that line them, and footprints the
+ * streets still run into cut back (see the module comment). Returns the tile itself when nothing
+ * changes. The result keeps the tile's packet and content hash, with the edit, when it has them.
+ * `tileSize` is the tile's edge in world units. Works in one go; see
+ * `withTerrainStreetsFittedSliced` for the page's main thread.
+ */
+export function withTerrainStreetsFitted(
+  tile: TerrainSemanticTile,
+  tileSize: number,
+): TerrainSemanticTile {
+  if (skipped(tile)) return tile;
+  let known = knownFor(tile, tileSize);
+  if (known === undefined || !known.done) {
+    const steps = fitSteps(tile.transportation, tile.buildings, tileSize);
+    let step = steps.next();
+    while (!step.done) step = steps.next();
+    known = { tileSize, fit: step.value, done: true, waiting: 0 };
+    remember(tile, known);
+  }
+  return applied(tile, tileSize, known.fit);
+}
+
+/** How a sliced fit runs its slices: each one a task run whole. */
+export interface TerrainStreetFitSlicing {
+  /**
+   * Run one slice (default: in a macrotask of its own, as road grading slices its work, so the
+   * page draws frames between slices; not as admission jobs, which wait behind a frame's uploads).
+   */
+  run?: <T>(task: () => T) => Promise<T>;
+  /** Milliseconds a slice works before it pauses (default 2, as road grading's). */
+  sliceMs?: number;
+  /** Stops the fit; the tile comes back unfitted and nothing is kept. */
+  signal?: AbortSignal;
+}
+
+/**
+ * `withTerrainStreetsFitted` in slices of about `sliceMs` each, run by `run`: a dense town's tile
+ * took 37 ms in one go (Qualla's zoom-13 tile of Singaraja, warm), too long a task for a page's
+ * frame. Calls for the same tile share one fit. Resolves to the tile unfitted when `signal`
+ * aborts or a slice fails.
+ */
+export async function withTerrainStreetsFittedSliced(
+  tile: TerrainSemanticTile,
+  tileSize: number,
+  slicing: TerrainStreetFitSlicing = {},
+): Promise<TerrainSemanticTile> {
+  if (skipped(tile)) return tile;
+  const { signal } = slicing;
+  if (signal?.aborted) return tile;
+  const known = knownFor(tile, tileSize);
+  if (known?.done) return applied(tile, tileSize, known.fit);
+  let entry: Known;
+  if (known?.pending !== undefined) {
+    entry = known;
+    entry.waiting++;
+  } else {
+    const run = slicing.run ?? (<T>(task: () => T): Promise<T> => breathe().then(task));
+    const sliceMs = slicing.sliceMs ?? 2;
+    const steps = fitSteps(tile.transportation, tile.buildings, tileSize);
+    // The caller starting the fit waits on it from the start.
+    const started: Known = { tileSize, done: false, waiting: 1 };
+    // A cancelled or failed fit is forgotten before its promise settles, so a caller arriving
+    // next starts a fit of its own rather than joining one that has stopped.
+    const forget = (): void => {
+      if (knownFor(tile, tileSize) === started)
+        fits.get(tile.transportation)?.delete(tile.buildings);
+    };
+    started.pending = (async (): Promise<StreetFit | undefined> => {
+      try {
+        for (;;) {
+          // Every caller gone (each one's tile cancelled): stop, and start again when asked.
+          if (started.waiting === 0) throw new DOMException('Street fit cancelled', 'AbortError');
+          const step = await run(() => {
+            const until = performance.now() + sliceMs;
+            for (;;) {
+              const next = steps.next();
+              if (next.done || performance.now() >= until) return next;
+            }
+          });
+          if (step.done) {
+            started.fit = step.value;
+            started.done = true;
+            delete started.pending;
+            return step.value;
+          }
+        }
+      } catch (error) {
+        forget();
+        throw error;
+      }
+    })();
+    started.pending.catch(() => {});
+    remember(tile, started);
+    entry = started;
+  }
+  const pending = entry.pending as Promise<StreetFit | undefined>;
+  let release: (() => void) | undefined;
+  try {
+    // A caller whose tile is cancelled stops waiting at once; the fit goes on for the others.
+    const cancelled =
+      signal === undefined
+        ? undefined
+        : new Promise<never>((_, reject) => {
+            release = () => reject(new DOMException('Street fit cancelled', 'AbortError'));
+            signal.addEventListener('abort', release, { once: true });
+          });
+    cancelled?.catch(() => {});
+    return applied(
+      tile,
+      tileSize,
+      await (cancelled === undefined ? pending : Promise.race([pending, cancelled])),
+    );
+  } catch {
+    return tile;
+  } finally {
+    entry.waiting--;
+    if (release !== undefined) signal?.removeEventListener('abort', release);
+  }
+}

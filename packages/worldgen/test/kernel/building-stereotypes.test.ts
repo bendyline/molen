@@ -85,6 +85,28 @@ describe('building stereotypes', () => {
       expect(generateInteriorPlan(site, { catalog: INTERIORS }).fixtures).toEqual(plan.fixtures);
     });
 
+  it('records what the building is for and the land it stands on, for a host', () => {
+    const result = generateBuilding(
+      {
+        request: {
+          identity: 's:office-on-aerodrome',
+          labels: ['office', 'building'],
+          context: 'aerodrome',
+          outline: rect(44, 36),
+          height: 30,
+          interiorLabels: ['office'],
+        },
+        style: styles.get('use/office_block') as ArchStyleDoc,
+        pack: { name: 'test', version: '1' },
+        ground: FLAT_GROUND,
+        tier: 0,
+      },
+      new MeshBufferBuilder(),
+    );
+    expect(result.record?.interiorLabels).toEqual(['office']);
+    expect(result.record?.context).toBe('aerodrome');
+  });
+
   it('gives a tower a storey for each floor of its height, and lifts inside the plate', () => {
     const site = building('skyscraper', 'use/skyscraper', 42, 42, 160);
     expect(site.storeys?.length).toBeGreaterThan(30);

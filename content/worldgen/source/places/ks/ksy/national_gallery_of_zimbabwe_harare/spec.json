@@ -1,0 +1,227 @@
+{
+  "id": "national_gallery_of_zimbabwe_harare",
+  "assetId": "molen.worldgen.structure.national_gallery_of_zimbabwe_harare",
+  "title": "National Gallery of Zimbabwe",
+  "category": "art-museum",
+  "collectionName": "Urban areas 201–400",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.0489592,
+    "latitude": -17.82490053
+  },
+  "visualBrief": "A two-storey modernist gallery with long concrete fascias, a glazed and recessed street entrance, slender pilotis, and a coloured ceramic panel.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the photographed façade toward Julius Nyerere Way. The irregular rear faces Harare Gardens.",
+    "origin": "Main gallery finished entrance landing"
+  },
+  "sourceFacts": {
+    "osmWay": 297170048,
+    "architects": [
+      "Montgomerie",
+      "Oldfield"
+    ],
+    "opened": "1957-07-16",
+    "storeys": 2
+  },
+  "geometrySource": "Original deterministic exterior following the exact retained building outline and the visual character of museum references.",
+  "referencePages": [
+    "https://www.openstreetmap.org/way/297170048",
+    "https://nationalgallery.co.zw/about-mission-and-history/",
+    "https://nationalgallery.co.zw/venues/national-gallery-of-zimbabwe",
+    "https://cimam.org/cimam-annual-conference/annual-conference-2026-harare/museums-beyond-limits/",
+    "https://commons.wikimedia.org/wiki/File:Entrance_to_the_National_Gallery_of_Zimbabwe.jpg",
+    "https://madzimbabwe.fortunecity.ws/Buildings/Historic/NatGallery/NatGallery.html"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      31.0489592,
+      -17.82490053
+    ],
+    "heading": 0.24217,
+    "elevationMeters": 1489.70939,
+    "note": "The main door, stepped landing and short entrance apron follow the native graded frontage toward Julius Nyerere Way.",
+    "source": "https://www.openstreetmap.org/way/297170048",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ks/ksy/national_gallery_of_zimbabwe_harare/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "concrete_panel",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "foundation": {
+            "graph": "concrete_boardformed",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.11
+          },
+          "tile": {
+            "graph": "tile_glazed",
+            "slot": "wall",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "glass": {
+            "name": "glazed-shopfront",
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        64,
+        32,
+        102
+      ],
+      "lookAt": [
+        -12,
+        4,
+        4
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof-plan",
+      "position": [
+        11,
+        73,
+        33
+      ],
+      "lookAt": [
+        -12,
+        4,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "entry-detail",
+      "position": [
+        2,
+        7,
+        45
+      ],
+      "lookAt": [
+        -7,
+        4,
+        13
+      ],
+      "fov": 46
+    },
+    {
+      "name": "park-rear",
+      "position": [
+        -62,
+        31,
+        -73
+      ],
+      "lookAt": [
+        -13,
+        4,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "limitations": [
+    "The exterior dimensions and thresholds use visual interpretation at medium-fi scale. The colour panel uses original simplified tile geometry."
+  ],
+  "size": [
+    72.47966575622559,
+    14.56056022644043,
+    45.67593002319336
+  ],
+  "actualBounds": {
+    "min": [
+      -50.01420593261719,
+      -4.2505598068237305,
+      -22.687129974365234
+    ],
+    "max": [
+      22.4654598236084,
+      10.3100004196167,
+      22.988800048828125
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1350,
+    "vertices": 2850,
+    "materials": 7,
+    "bytes": 122988,
+    "sha256": "sha256:14142ce84c6dfbc48c3728e746df1d059b4b9bd88c2b40cdc2575596d012870c"
+  }
+}

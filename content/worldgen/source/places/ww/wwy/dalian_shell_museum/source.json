@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dalian_shell_museum",
+  "kind": "static-structure",
+  "title": "Dalian Shell Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dalian_shell_museum",
+        "output": "assets/places/ww/wwy/dalian_shell_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a3e95b8ba3623e927d58833354ff0335bab65ead9e46e9e265e670ab5d9bc8d8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/dalian-shell.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -83,11 +83,14 @@ interface EarthworksMessage {
     points: Float64Array;
     halfWidth: number;
     bounds: [number, number, number, number];
+    depths?: Float32Array;
+    carriageway?: string;
     heightCeilings?: Float32Array;
   }[];
   water: TerrainSemanticPolygon[];
   referenceLevel: number;
   reach: number;
+  open?: Float64Array;
 }
 type Request =
   | {
@@ -608,6 +611,8 @@ export function createTerrainElevationWorkerSource(
             points: line.points,
             halfWidth: line.halfWidth,
             bounds: line.bounds,
+            ...(line.depths ? { depths: line.depths } : {}),
+            ...(line.carriageway !== undefined ? { carriageway: line.carriageway } : {}),
             ...(line.heightCeilings ? { heightCeilings: line.heightCeilings } : {}),
           })),
           water: [...water],

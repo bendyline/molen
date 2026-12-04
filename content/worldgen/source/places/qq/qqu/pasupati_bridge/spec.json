@@ -1,0 +1,227 @@
+{
+  "id": "pasupati_bridge",
+  "assetId": "molen.worldgen.structure.pasupati_bridge",
+  "title": "Pasupati Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 107.606,
+    "latitude": -6.899444
+  },
+  "visualBrief": "An asymmetric single octagonal pylon, short western harp and long eastern fan over a broad precast roadway and concrete end piers.",
+  "size": [
+    37.91999816894531,
+    58.57000017166138,
+    307.60000228881836
+  ],
+  "actualBounds": {
+    "min": [
+      -18.959999084472656,
+      -5.570000171661377,
+      -57.29999923706055
+    ],
+    "max": [
+      18.959999084472656,
+      53,
+      250.3000030517578
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the long eastern cable span and east viaduct receivers",
+    "origin": "Approximate primary pylon at foot grade"
+  },
+  "sourceFacts": [
+    "ITB’s as-built study identifies the 303 m unit W1–Pylon–E1–E4, typical 30.83 m deck, 53 m pylon, 17.71 m deck and 19 cable positions.",
+    "The signed 55 m west / 106 m east stayed spans account for the 161 m visually defining cable crossing."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://journal-itb.org/jts/volumes/2023/30/issues/3/evaluasi-kinerja-struktur-jembatan-kabel-pancang-pasupati-bandung.body.html",
+    "https://www.academia.edu/28863054/ANALISIS_PERUBAHAN_MANAJEMEN_LALU_LINTAS",
+    "https://wiryanto.blog/wp-content/uploads/2014/03/hibe_chapter_21_indonesia.pdf#page=43",
+    "https://digilib.itb.ac.id/assets/files/disk1/443/jbptitbpp-gdl-luthfiemau-22131-2-2016ta-1.pdf#page=3",
+    "https://en.wikipedia.org/wiki/List_of_bridges_in_Indonesia",
+    "https://binamarga.pu.go.id/balai-dki-jabar/berita/tangkis-aksi-vandalisme-di-fly-over-ikonik-kota-bandung-bbpjn-dki-jakarta-jawa-barat-lakukan-hal-ini",
+    "https://whc.unesco.org/en/statesparties/id/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      107.606,
+      -6.899444
+    ],
+    "heading": 2.022246,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/List_of_bridges_in_Indonesia",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Public bridge reference and independent engineering corridor coordinate give a draft axis. Pylon-foot grade, exact pylon GPS, receivers and road joins remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The eastern receiver lengths, support footing grade and subtle road flare outside the documented key span are approximations.",
+    "The model stops at the 303 m structural study unit. The wider 2.45–2.8 km urban flyover approaches and adjacent roads are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "two-cable-planes",
+      "position": [
+        272,
+        104,
+        219
+      ],
+      "lookAt": [
+        0,
+        20,
+        97
+      ],
+      "fov": 49
+    },
+    {
+      "name": "pylon-under-deck",
+      "position": [
+        55,
+        4,
+        76
+      ],
+      "lookAt": [
+        0,
+        23,
+        12
+      ],
+      "fov": 47
+    },
+    {
+      "name": "west-harp-and-east-receivers",
+      "position": [
+        -191,
+        76,
+        -149
+      ],
+      "lookAt": [
+        0,
+        21,
+        52
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qq/qqu/pasupati_bridge/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "surface": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "name": "Muted asphalt and pavement markings",
+        "roughness": 0.91
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.24
+      },
+      "cable": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "Wrapped stayed-bridge cables",
+        "roughness": 0.39,
+        "metallic": 0.19
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "surface": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Muted asphalt and pavement markings",
+            "roughness": 0.91
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.24
+          },
+          "cable": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Wrapped stayed-bridge cables",
+            "roughness": 0.39,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "surface": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Muted asphalt and pavement markings",
+            "roughness": 0.91
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.24
+          },
+          "cable": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Wrapped stayed-bridge cables",
+            "roughness": 0.39,
+            "metallic": 0.19
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2496,
+    "vertices": 5364,
+    "materials": 4,
+    "bytes": 225748,
+    "sha256": "sha256:f71a921acbe2b201cdecae8ad21cd1e7dd8ecf62770c73978a1328c75c725d03"
+  }
+}

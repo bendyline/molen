@@ -13,6 +13,7 @@ export type { FigureBudget, WalkerView } from './client/figures';
 export { AmbientFigures } from './client/figures';
 export type { AmbientVehicleKindOptions } from './client/kind';
 export { ambientVehicleKind } from './client/kind';
+export { OccupantBatches } from './client/occupants';
 export type { ProxyDimensions, ProxyShape } from './client/proxies';
 export { proxyGeometry, proxyHeight, proxyShapeFor } from './client/proxies';
 export type {

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dalian_centenary_sculpture",
+  "kind": "static-structure",
+  "title": "Dalian Centenary Sculpture",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dalian_centenary_sculpture",
+        "output": "assets/places/ww/wwy/dalian_centenary_sculpture/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:978cac9b05114a7ab824949a03a2fc30ec26e087d11a17f5fd8f42065c88e7f3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/dalian-centenary.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

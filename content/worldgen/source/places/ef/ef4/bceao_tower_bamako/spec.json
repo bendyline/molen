@@ -1,0 +1,187 @@
+{
+  "id": "bceao_tower_bamako",
+  "assetId": "molen.worldgen.structure.bceao_tower_bamako",
+  "title": "BCEAO Tower",
+  "category": "office tower",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.99842,
+    "latitude": 12.63277
+  },
+  "visualBrief": "Ochre fins frame continuous recessed glazing. Two raised roof points, descending podium wings and a broad arched entrance establish the Bamako tower’s silhouette.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the provisional Boulevard du 22 Octobre approach toward the south.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 80,
+    "reportedStoreys": 20
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.skyscrapercenter.com/bamako/bceao-tower/9722/",
+    "https://downloads.bceao.int/sites/default/files/2026-10/Rapport%20annuel%20de%20la%20BCEAO_1993.pdf#page=98",
+    "https://downloads.bceao.int/sites/default/files/inline-files/Cahier%20des%20charges_120.pdf#page=4",
+    "https://en.wikipedia.org/wiki/BCEAO_Tower_(Bamako)",
+    "https://whc.unesco.org/en/statesparties/ml/",
+    "https://whc.unesco.org/en/tentativelists/6273/",
+    "https://mapcarta.com/W91360356"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -7.99842,
+      12.63277
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/91360356",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W91360356 names the tower. The bank’s location diagram places the agency north of Boulevard du 22 Octobre. The precise entrance normal, podium footprint and grade remain native review items."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ef/ef4/bceao_tower_bamako/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "clay": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.51
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Top height follows the published architectural measurement. Rib dimensions, podium layout and colors use exterior estimates.",
+    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        126,
+        51,
+        161
+      ],
+      "lookAt": [
+        0,
+        36,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -127,
+        55,
+        -153
+      ],
+      "lookAt": [
+        0,
+        36,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        16,
+        11,
+        70
+      ],
+      "lookAt": [
+        0,
+        7,
+        6
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    83.5999984741211,
+    80.25999999046326,
+    52.62437629699707
+  ],
+  "actualBounds": {
+    "min": [
+      -41.79999923706055,
+      -0.25999999046325684,
+      -24.850000381469727
+    ],
+    "max": [
+      41.79999923706055,
+      80,
+      27.774375915527344
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9158,
+    "vertices": 18230,
+    "materials": 5,
+    "bytes": 769516,
+    "sha256": "sha256:f228b551b1aca79ff1a9fc8601ffc37769d2a056dd35cf84d1974bf2f0f1eacf"
+  }
+}

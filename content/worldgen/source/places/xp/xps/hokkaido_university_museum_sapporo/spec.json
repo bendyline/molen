@@ -1,0 +1,290 @@
+{
+  "id": "hokkaido_university_museum_sapporo",
+  "assetId": "molen.worldgen.structure.hokkaido_university_museum_sapporo",
+  "title": "Hokkaido University Museum",
+  "category": "university museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 141.34186692980865,
+    "latitude": 43.07261579709919
+  },
+  "visualBrief": "The 1929 former Science building has an open U-shaped court, reddish-brown scratch tiles and rows of arched upper windows. A shallow pointed entrance canopy projects toward campus Main Street.",
+  "size": [
+    92.6317253112793,
+    16.25,
+    83.18546295166016
+  ],
+  "actualBounds": {
+    "min": [
+      -47.216243743896484,
+      -2.25,
+      -43.185462951660156
+    ],
+    "max": [
+      45.41548156738281,
+      14,
+      40
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z toward campus Main Street and the main pointed porch.",
+    "origin": "Centerline of the public porch, 40 m inside the front edge."
+  },
+  "sourceFacts": [
+    "The modern museum occupies the 1929 former School of Science building.",
+    "The city describes the original U-shaped building as 91 metres along the front and 78 metres deep.",
+    "The mapped body height is 11 metres. The exterior central bay sits above the gallery roof.",
+    "The pointed entrance faces the campus approach. The Einstein Dome is an interior ribbed vault."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.museum.hokudai.ac.jp/outline/building/",
+    "https://www.facility.hokudai.ac.jp/wp-content/uploads/2022/01/HISTORIC-HERITAGE-VISITOR-GUIDE-AND-MAP-ENGLISH-2020.pdf#page=1",
+    "https://jmapps.ne.jp/sapporo_bunka/det.html?data_id=9151",
+    "https://www.museum.hokudai.ac.jp/wp-content/uploads/2025/07/leaflet_en_July2025.pdf#page=1",
+    "https://www.visit-hokkaido.jp/en/spot/detail_13068.html",
+    "https://www.openstreetmap.org/way/192083649"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      141.34186692980865,
+      43.07261579709919
+    ],
+    "heading": 1.773117955221688,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/192083649",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The U-shaped museum uses its exact named W192083649 envelope. The pointed porch faces Main Street and its sill meets the rendered campus approach. The court and both rear annexes stay native."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The tile shade, tall center bay and terracotta details are medium-fi approximations."
+  ],
+  "qaCameras": [
+    {
+      "name": "East entrance",
+      "position": [
+        49,
+        23,
+        102
+      ],
+      "lookAt": [
+        1,
+        6,
+        12
+      ],
+      "fov": 43
+    },
+    {
+      "name": "West courtyard",
+      "position": [
+        -61,
+        51,
+        -104
+      ],
+      "lookAt": [
+        0,
+        6,
+        -3
+      ],
+      "fov": 42
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xp/xps/hokkaido_university_museum_sapporo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "tile": {
+        "graph": "brick_longformat",
+        "slot": "wall",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "molding": {
+        "graph": "tile_glazed",
+        "slot": "trim",
+        "roughness": 0.78,
+        "metallic": 0.02
+      },
+      "stone": {
+        "graph": "stone_sandstone",
+        "slot": "trim",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.83,
+        "metallic": 0.08
+      },
+      "sill": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "window": {
+        "graph": "window_grid",
+        "slot": "window",
+        "roughness": 0.42,
+        "metallic": 0.02
+      },
+      "doors": {
+        "localRef": "palette:#ffffff",
+        "name": "Recessed museum doors",
+        "slot": "door",
+        "roughness": 0.46,
+        "metallic": 0.08
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "tile": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "molding": {
+            "graph": "tile_glazed",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0.02
+          },
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0.08
+          },
+          "sill": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "window": {
+            "graph": "window_grid",
+            "slot": "window",
+            "roughness": 0.42,
+            "metallic": 0.02
+          },
+          "doors": {
+            "localRef": "palette:#ffffff",
+            "name": "Recessed museum doors",
+            "slot": "door",
+            "roughness": 0.46,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "tile": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "molding": {
+            "graph": "tile_glazed",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0.02
+          },
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0.08
+          },
+          "sill": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "window": {
+            "graph": "window_grid",
+            "slot": "window",
+            "roughness": 0.42,
+            "metallic": 0.02
+          },
+          "doors": {
+            "localRef": "palette:#ffffff",
+            "name": "Recessed museum doors",
+            "slot": "door",
+            "roughness": 0.46,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8918,
+    "vertices": 20492,
+    "materials": 7,
+    "bytes": 848908,
+    "sha256": "sha256:4449931df43e5e801162641019f40b5798b15f2cf577840dbb455e5bc1213630"
+  }
+}

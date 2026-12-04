@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.navalrai_clock_tower_hyderabad_pk",
+  "kind": "static-structure",
+  "title": "Navalrai Clock Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.navalrai_clock_tower_hyderabad_pk",
+        "output": "assets/places/ts/ts8/navalrai_clock_tower_hyderabad_pk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d889445fc27862858038b69229b6668ed7d71232418397280cf5169be2ba5a6f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/navalrai.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

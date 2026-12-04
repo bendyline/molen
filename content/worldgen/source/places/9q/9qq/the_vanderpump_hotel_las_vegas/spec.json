@@ -1,0 +1,118 @@
+{
+  "id": "the_vanderpump_hotel_las_vegas",
+  "assetId": "molen.worldgen.structure.the_vanderpump_hotel_las_vegas",
+  "title": "The Vanderpump Hotel",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.171921,
+    "latitude": 36.11496
+  },
+  "visualBrief": "Low hotel at the Flamingo and Strip corner · Banded guest-room balconies behind a broad cornice · Glazed restaurant volume below the set-back rooftop terrace",
+  "size": [
+    56.56024932861328,
+    45.1759991645813,
+    175.30899810791016
+  ],
+  "actualBounds": {
+    "min": [
+      -44.30324935913086,
+      -2.875999927520752,
+      -111.61699676513672
+    ],
+    "max": [
+      12.256999969482422,
+      42.29999923706055,
+      63.69200134277344
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.caesars.com/las-vegas/hotels",
+    "https://www.businessinsider.com/lisa-vanderpump-hotel-las-vegas-review-2026-7",
+    "https://www.latlong.net/place/the-cromwell-las-vegas-nv-usa-33744.html",
+    "https://www.openstreetmap.org/way/61239326",
+    "https://s202.q4cdn.com/508919455/files/doc_downloads/2026/10/The-Vanderpump-Hotel-Fact-Sheet.pdf"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.171921,
+      36.11496
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Retained W61239326 hotel. The ground shell reserves the adjacent sidewalks, separately mapped pedestrian approaches, and the lower eastern service routes.",
+    "terrainElevation": 642.39,
+    "terrainBasis": "Standard World Explorer grade from retained original effective zoom-14 elevation.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/the_vanderpump_hotel_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Room windows, restaurant glazing, the upper guestroom outline and terrace amenities are medium-fi approximations. The eastern service passage remains open beneath the podium."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        -7.539087295532227,
+        3,
+        95.69200134277344
+      ],
+      "lookAt": [
+        -16.02312469482422,
+        17.166879682540895,
+        -23.96249771118164
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1296,
+    "vertices": 2696,
+    "materials": 5,
+    "bytes": 115852,
+    "sha256": "sha256:0ffe9f5687985647bf93f05c94f7a5e5810a2e53ed07cbf24fcc88d54fa64b7c"
+  }
+}

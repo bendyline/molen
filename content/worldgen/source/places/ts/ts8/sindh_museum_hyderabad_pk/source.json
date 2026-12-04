@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sindh_museum_hyderabad_pk",
+  "kind": "static-structure",
+  "title": "Sindh Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sindh_museum_hyderabad_pk",
+        "output": "assets/places/ts/ts8/sindh_museum_hyderabad_pk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4cec9947ba78d5ae88eedc3eb17fb261d4c6d07ba889f466e4c581a75e0f8a5e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/sindh-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "format": "molen/scene@3",
+  "name": "Kings Theatre exterior review",
+  "seed": "kings_theatre_brooklyn",
+  "tickRate": 30,
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.kings_theatre_brooklyn",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "base",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.12,
+            0
+          ],
+          "scale": [
+            480,
+            0.2,
+            480
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#c0b7a6",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#d3e4e9",
+            "ground": "#9b9586",
+            "intensity": 1.8
+          },
+          "sun": {
+            "direction": [
+              -6,
+              10,
+              7
+            ],
+            "color": "#fff1d4",
+            "intensity": 2.8,
+            "castShadow": true
+          },
+          "background": "#bfdae4",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -34,
+      17,
+      110
+    ],
+    "lookAt": [
+      -2,
+      9,
+      37
+    ],
+    "fov": 52
+  },
+  "physics": {
+    "engine": "none"
+  }
+}

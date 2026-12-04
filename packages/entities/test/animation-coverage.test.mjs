@@ -15,4 +15,6 @@ it('ships nonempty, uniquely bound mechanisms for every aircraft and road vehicl
   expect(rows.find((r) => r.slug === 'cessna-172s')?.gear).toBe('fixed');
   for (const slug of ['dc-3', 'beech-18', 'aw139'])
     expect(rows.find((r) => r.slug === slug)?.gear).toBe('retractable');
-}, 30000);
+  // Reads and hashes every source model (179 files, 514 MB): 2 s alone, but 14 s to over 30 s
+  // while the suite's other files read models too.
+}, 120_000);

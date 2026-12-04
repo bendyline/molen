@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jiangsu_grand_theatre_nanjing",
+  "kind": "static-structure",
+  "title": "Jiangsu Grand Theatre",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jiangsu_grand_theatre_nanjing",
+        "output": "assets/places/wt/wts/jiangsu_grand_theatre_nanjing/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ea29186b808ba9070e962e15a17662c5f1a85e8887c44f044b923b6c9084cade"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

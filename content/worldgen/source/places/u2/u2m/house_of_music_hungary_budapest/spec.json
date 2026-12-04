@@ -1,0 +1,220 @@
+{
+  "id": "house_of_music_hungary_budapest",
+  "assetId": "molen.worldgen.structure.house_of_music_hungary_budapest",
+  "title": "House of Music Hungary",
+  "category": "cultural pavilion",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.08372,
+    "latitude": 47.51314
+  },
+  "visualBrief": "Sou Fujimoto’s glass concert pavilion beneath an 80-metre, perforated canopy and a gold-toned leaf soffit in Budapest’s City Park.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Retained grade at the named roof center",
+    "note": "Local +Z follows the mapped north-west path approach from City Park."
+  },
+  "sourceFacts": {
+    "architect": "Sou Fujimoto",
+    "opened": 2022,
+    "glassFacadePanels": 94,
+    "maximumGlassPanelHeightMeters": 12,
+    "documentedCanopyOpenings": 99,
+    "mappedCanopySpanMeters": 80
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://ligetbudapest.hu/en/the-project/house-of-hungarian-music",
+    "https://zenehaza.hu/en/architecture/design-extras",
+    "https://www.saint-gobain-glass.com/house-music-budapest-hungary",
+    "https://www.architecturalrecord.com/articles/15828-sou-fujimoto-melds-the-hungarian-house-of-music-with-its-natural-surroundings",
+    "https://www.canonreferences.com/arch/house-of-music-hungary",
+    "https://ligetbudapest.hu/storage/EN_b2b_sales_guide_2024%20%28003%29.pdf#page=36",
+    "https://www.openstreetmap.org/way/759007872",
+    "https://whc.unesco.org/en/list/400/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      19.08372,
+      47.51314
+    ],
+    "heading": -2.967925121177456,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/759007872",
+    "sourceDocument": "site-reference.json",
+    "note": "Local front follows the mapped northwest park approach. The City Park paths, trees and nearby roads remain in the scene."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u2/u2m/house_of_music_hungary_budapest/models/house-of-music-hungary.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "slate": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "cement": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "warm grey roofing",
+            "roughness": 0.89,
+            "metallic": 0.08
+          },
+          "rim": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.77
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#fff4ba",
+            "name": "gold anodised leaf",
+            "roughness": 0.54,
+            "metallic": 0.33
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#cbe3df",
+            "name": "transparent park glazing",
+            "roughness": 0.35,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.84,
+              0.91,
+              0.92,
+              0.4
+            ],
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative ground-level exterior. The glazing, roof perforation positions, stage and tree openings follow public exterior references and the exact roof outline."
+  ],
+  "qaCameras": [
+    {
+      "name": "roof-openings",
+      "position": [
+        87,
+        57,
+        100
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "stage-and-glass",
+      "position": [
+        -70,
+        29,
+        -65
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "pavilion-arrival",
+      "position": [
+        19,
+        12,
+        51
+      ],
+      "lookAt": [
+        0,
+        5,
+        20
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    80.25199890136719,
+    16.07493758201599,
+    80.78300094604492
+  ],
+  "actualBounds": {
+    "min": [
+      -39.709800720214844,
+      -2.180000066757202,
+      -41.08300018310547
+    ],
+    "max": [
+      40.542198181152344,
+      13.894937515258789,
+      39.70000076293945
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14722,
+    "vertices": 39058,
+    "materials": 8,
+    "bytes": 1587228,
+    "sha256": "sha256:a8661561fd5570ae196b54bd0d3ad6057bed75626cd39163d41234a6c9ecd6d6"
+  }
+}

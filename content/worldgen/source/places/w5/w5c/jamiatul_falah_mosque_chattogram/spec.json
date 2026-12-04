@@ -1,0 +1,199 @@
+{
+  "id": "jamiatul_falah_mosque_chattogram",
+  "assetId": "molen.worldgen.structure.jamiatul_falah_mosque_chattogram",
+  "title": "Jamiatul Falah Mosque",
+  "category": "mosque",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 91.82247,
+    "latitude": 22.35011
+  },
+  "visualBrief": "A wide rectilinear mosque with a flat parapeted roof, a broad stair to a raised entry, and pale façade arcades with muted green trim.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the eastern approach and open Eidgah. Local Y 0 is the provisional foot of the main stair.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "use": "Mosque and Islamic Foundation complex",
+    "visualFeatures": [
+      "Flat roof",
+      "Broad exterior stair",
+      "Pale and green stacked arcade"
+    ],
+    "separatePrecinct": "Jamiatul Falah Eidgah Maidan"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://bdlaws.minlaw.gov.bd/act-print-492.html",
+    "https://mapcarta.com/W244156547",
+    "https://commons.wikimedia.org/wiki/Category:Jamiatul_Falah_Mosque",
+    "https://www.bssnews.net/others/369909",
+    "https://whc.unesco.org/en/statesparties/bd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      91.82247,
+      22.35011
+    ],
+    "heading": 1.589,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/244156547",
+    "sourceDocument": "site-reference.json",
+    "note": "The exact named mosque way W244156547 gives the representative building point in Ward 15. The primary national Islamic Foundation Act identifies this mosque and complex. The documented open Eidgah lies east, agreeing with the published Commons locality point about 55 m east of the building. The precise frontage azimuth, stair levels, and mosque outline need native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w5/w5c/jamiatul_falah_mosque_chattogram/models/jamiatul-falah.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "green": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "shade": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model represents the public mosque exterior and entrance stair. The contiguous open Eidgah, auxiliary precinct structures, and religious interior remain outside scope.",
+    "Arch counts, width and height are medium-fi estimates based on multiple public views. Precise grade and footprint remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-eidgah-approach",
+      "position": [
+        30,
+        17,
+        72
+      ],
+      "lookAt": [
+        0,
+        9,
+        4
+      ],
+      "fov": 52
+    },
+    {
+      "name": "raised-main-stair",
+      "position": [
+        -21,
+        5,
+        37
+      ],
+      "lookAt": [
+        0,
+        10,
+        16
+      ],
+      "fov": 64
+    },
+    {
+      "name": "parapet-and-side",
+      "position": [
+        53,
+        55,
+        38
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "west-return",
+      "position": [
+        -39,
+        37,
+        -46
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    45.400001525878906,
+    20.610000610351562,
+    48.459999084472656
+  ],
+  "actualBounds": {
+    "min": [
+      -22.700000762939453,
+      0,
+      -19.729999542236328
+    ],
+    "max": [
+      22.700000762939453,
+      20.610000610351562,
+      28.729999542236328
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6448,
+    "vertices": 12960,
+    "materials": 5,
+    "bytes": 547192,
+    "sha256": "sha256:4690acccfdc3079701aa7521c5d3ba3624f623e58be571ceb1ed1972d2545310"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "harrahs_las_vegas",
+  "assetId": "molen.worldgen.structure.harrahs_las_vegas",
+  "title": "Harrah's Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.17177,
+    "latitude": 36.11931
+  },
+  "visualBrief": "White concrete Carnaval hotel tower · Pale wall grid and horizontal guestroom bands · Irregular mapped eastern tower above the casino",
+  "size": [
+    100.91500091552734,
+    111.93800282478333,
+    76.8080062866211
+  ],
+  "actualBounds": {
+    "min": [
+      -64.63500213623047,
+      -3.818000078201294,
+      -186.40699768066406
+    ],
+    "max": [
+      36.279998779296875,
+      108.12000274658203,
+      -109.59899139404297
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://newsroom.caesars.com/Property-Fact-Sheets/Harrahs-Las-Vegas/",
+    "https://special.library.unlv.edu/skyline/survey",
+    "https://www.openstreetmap.org/way/111367828",
+    "https://www.skyscrapercenter.com/building/harrahs-las-vegas-carnaval-tower/32406",
+    "https://www.caesars.com/content/dam/las/Property/Maps/harrahs-las-vegas-map.pdf"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.17177,
+      36.11931
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "W111367828 hotel tower only. Separately mapped W128622185 casino, other hotel buildings, garage, and monorail facilities remain native.",
+    "terrainElevation": 637.98,
+    "terrainBasis": "Standard World Explorer grade with rendered service-ramp cuts from retained original effective zoom-14 elevation.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/harrahs_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The facade grid, crown and raised service recess approximate the verified tower envelope. The casino and other towers retain native geometry."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        0.959748458862304,
+        3,
+        -77.59899139404297
+      ],
+      "lookAt": [
+        -14.177501678466797,
+        22,
+        -148.00299453735352
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3878,
+    "vertices": 7990,
+    "materials": 5,
+    "bytes": 337412,
+    "sha256": "sha256:a2e0abdf33cd55297d5a414f4e0b082451209a18ad711835a5ec4325e9b923e5"
+  }
+}

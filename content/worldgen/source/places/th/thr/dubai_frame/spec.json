@@ -1,0 +1,217 @@
+{
+  "id": "dubai_frame",
+  "assetId": "molen.worldgen.structure.dubai_frame",
+  "title": "Dubai Frame",
+  "category": "observation landmark",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 55.300368,
+    "latitude": 25.235458
+  },
+  "visualBrief": "Two tall gold-clad rhomboidal piers, a wide empty center, a glazed skybridge, low gallery podium and bronze ring ornament on the bright panels.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +X runs approximately southeast along the width and +Z faces southwest toward New Dubai. The draft bearing follows the published opposing viewpoints and awaits a mapped footprint bearing."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 150,
+    "architecturalWidthMeters": 93,
+    "opened": 2018
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.dm.gov.ae/projects/dubai-frame/",
+    "https://www.istructe.org/structural-awards/projects/2018/the-dubai-frame/",
+    "https://www.guardianglass.com/ap/en/projects/project-details/dubai-frame",
+    "https://www.outdooractive.com/en/poi/vereinigte-arabische-emirate/dubai-frame/807642416/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      55.300368,
+      25.235458
+    ],
+    "heading": -0.53,
+    "groundModelY": 0,
+    "source": "https://www.outdooractive.com/en/poi/vereinigte-arabische-emirate/dubai-frame/807642416/",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +X runs approximately southeast along the width and +Z faces southwest toward New Dubai. The draft bearing follows the published opposing viewpoints and awaits a mapped footprint bearing. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/thr/dubai_frame/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "cladding": {
+        "graph": "metal_stainless",
+        "slot": "wall",
+        "roughness": 0.47,
+        "metallic": 0.63
+      },
+      "ornament": {
+        "graph": "metal_bronze_cast",
+        "slot": "trim",
+        "roughness": 0.55,
+        "metallic": 0.62
+      },
+      "base": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "roof",
+        "roughness": 0.68,
+        "metallic": 0.38
+      },
+      "glazing": {
+        "localRef": "palette:#ffffff",
+        "name": "cool observation glazing",
+        "slot": "window",
+        "roughness": 0.22,
+        "metallic": 0.18
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "cladding": {
+            "graph": "metal_stainless",
+            "slot": "wall",
+            "roughness": 0.47,
+            "metallic": 0.63
+          },
+          "ornament": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.62
+          },
+          "base": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "roof",
+            "roughness": 0.68,
+            "metallic": 0.38
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "cool observation glazing",
+            "slot": "window",
+            "roughness": 0.22,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        154,
+        88,
+        209
+      ],
+      "lookAt": [
+        0,
+        72,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -143,
+        102,
+        -188
+      ],
+      "lookAt": [
+        0,
+        72,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        40,
+        15,
+        52
+      ],
+      "lookAt": [
+        0,
+        24,
+        10
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    93,
+    150,
+    22.119999885559082
+  ],
+  "actualBounds": {
+    "min": [
+      -46.5,
+      0,
+      -10
+    ],
+    "max": [
+      46.5,
+      150,
+      12.119999885559082
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6950,
+    "vertices": 13900,
+    "materials": 5,
+    "bytes": 587040,
+    "sha256": "sha256:f28941ac6f61b039302f79ae128ee4d094fa427b1e3ba4235cc586f5877992a0"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taiyuan_red_lantern_stadium",
+  "kind": "static-structure",
+  "title": "Red Lantern Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taiyuan_red_lantern_stadium",
+        "output": "assets/places/ww/ww8/taiyuan_red_lantern_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:219cad35c3d2edb45b7a7722d498750ebb8aae28e1da58ed2575aacc849ef8c7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/stadium.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

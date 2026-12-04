@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.miba_headquarters_mbuji_mayi",
+  "kind": "static-structure",
+  "title": "Direction Générale de la MIBA",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.miba_headquarters_mbuji_mayi",
+        "output": "assets/places/kw/kwb/miba_headquarters_mbuji_mayi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4a8c460aba8eafdd78766a767d983e048eddde0bda5f6c57f9c510a7cc4dca08"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 /** Clip ground overlays to the rendered terrain grid, including its cell diagonals.
  * Boundary-only draping spans valleys; independently sampled meshes can intersect each other. */
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
+import { terrainCellSplitNwSe } from './rendered-ground';
 import type { TerrainSemanticPoint } from './semantic-types';
 
 type Vertex = readonly [x: number, y: number, z: number, nx: number, ny: number, nz: number];
@@ -101,22 +102,27 @@ class TerrainSurfaceDraper {
           (p) => x + 1 - p[0],
         );
         if (cell.length < 3) continue;
-        // buildChunkGeometry uses (NW, SW, NE) and (NE, SW, SE).
+        // The cell's two triangles as buildChunkGeometry splits it: (NW, SW, NE) and
+        // (NE, SW, SE), or (NW, SE, NE) and (NW, SW, SE) where the heights turn the diagonal.
         const nw = this.vertex(x, z),
           ne = this.vertex(x + 1, z);
         const sw = this.vertex(x, z + 1),
           se = this.vertex(x + 1, z + 1);
+        const turned = terrainCellSplitNwSe(nw[1], ne[1], sw[1], se[1]);
         for (const upper of [true, false]) {
-          const face = clip(cell, (p) => (upper ? 1 : -1) * (x + z + 1 - p[0] - p[1]));
+          const face = turned
+            ? clip(cell, (p) => (upper ? 1 : -1) * (p[0] - x - (p[1] - z)))
+            : clip(cell, (p) => (upper ? 1 : -1) * (x + z + 1 - p[0] - p[1]));
           const mapped = face.map((p): Vertex => {
             const u = p[0] - x,
               v = p[1] - z;
-            const a = upper ? nw : se,
-              b = ne,
-              c = sw;
-            const wa = upper ? 1 - u - v : u + v - 1;
-            const wb = upper ? u : 1 - v,
-              wc = upper ? v : 1 - u;
+            // Corners and barycentric weights of the triangle the point lies in.
+            const a = turned ? nw : upper ? nw : se,
+              b = turned ? (upper ? ne : sw) : ne,
+              c = turned ? se : sw;
+            const wa = turned ? (upper ? 1 - u : 1 - v) : upper ? 1 - u - v : u + v - 1;
+            const wb = turned ? (upper ? u - v : v - u) : upper ? u : 1 - v,
+              wc = turned ? (upper ? v : u) : upper ? v : 1 - u;
             const value = (i: 1 | 3 | 4 | 5): number => a[i] * wa + b[i] * wb + c[i] * wc;
             return [
               p[0] * this.spacing,

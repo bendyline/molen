@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ma_aziz_stadium_chattogram",
+  "kind": "static-structure",
+  "title": "MA Aziz Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "field-boundary.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ma_aziz_stadium_chattogram",
+        "output": "assets/places/w5/w5c/ma_aziz_stadium_chattogram/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b7cb01c2172ba53658410e07098fe00c57446372cb69f42422c3844445a47521"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/district-stadium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "mapped-field-ring",
+        "path": "models/mapped-field-ring.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

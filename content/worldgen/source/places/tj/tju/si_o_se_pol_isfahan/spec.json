@@ -1,0 +1,216 @@
+{
+  "id": "si_o_se_pol_isfahan",
+  "assetId": "molen.worldgen.structure.si_o_se_pol_isfahan",
+  "title": "Si-o-Se-Pol, Isfahan",
+  "category": "historic masonry bridge",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 51.66751429438591,
+    "latitude": 32.64458652332782
+  },
+  "visualBrief": "The straight Safavid crossing has thirty-three principal pointed water vaults, triple openings in the upper side arcades, warm brick facing and broad stone piers beneath an uninterrupted pedestrian deck.",
+  "size": [
+    295.82476806640625,
+    15.581477165222168,
+    13.661046981811523
+  ],
+  "actualBounds": {
+    "min": [
+      -147.91238403320312,
+      -9.429462432861328,
+      -6.830523490905762
+    ],
+    "max": [
+      147.91238403320312,
+      6.15201473236084,
+      6.830523490905762
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X south-southwest along the crossing. +Z west-northwest toward the broadside river view.",
+    "origin": "Center of the named bridge footprint at approximate bridge deck datum"
+  },
+  "sourceFacts": [
+    "Iran’s official tourism authority describes the approximately 295 m surviving bridge and its 33 major vaults.",
+    "ICID records stone and Sarooj in the piers, brick in the upper parts and two circulation levels.",
+    "Sources distinguish three upper openings for each principal lower bay.",
+    "A single retained 295.825 m by 13.661 m outline fixes the reference envelope, with independent north steps and the south footway."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://visitiran.ir/en/attraction/si-o-se-pol",
+    "https://icid-ciid.org/award/his_details/253",
+    "https://www.iranicaonline.org/articles/isfahan-x5-bridges/",
+    "https://whc.unesco.org/uploads/nominations/1315.pdf#page=173",
+    "https://persiantouring.com/things-to-do/si-o-seh-pol-bridge/",
+    "https://www.openstreetmap.org/way/757378380",
+    "https://www.openstreetmap.org/way/183148797",
+    "https://whc.unesco.org/en/tentativelists/5273/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      51.66751429438591,
+      32.64458652332782
+    ],
+    "heading": -1.684081662809341,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/757378380",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The exact original envelope retains both mapped bank seams. The rendered north and south approaches were measured at 1573.232 m and 1571.685 m. The approximate graded deck and local pier substrate account for the normal retained water and terrain."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Arc profiles, pier sections and gallery heights follow exterior references at medium-fi.",
+    "The retained water state represents the standard map and may differ from seasonal photography.",
+    "The model covers the historic bridge and threshold connections, with no unrelated placement changes.",
+    "The slight continuous camber and end crossfall are modeled to fit both retained approaches and the mapped wet condition."
+  ],
+  "qaCameras": [
+    {
+      "name": "broadside",
+      "position": [
+        -92,
+        38,
+        258
+      ],
+      "lookAt": [
+        0,
+        -2,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "southeast-bank",
+      "position": [
+        181,
+        25,
+        -166
+      ],
+      "lookAt": [
+        41,
+        -1,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tj/tju/si_o_se_pol_isfahan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.91
+      },
+      "dressed": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.92
+      },
+      "decking": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.89
+      },
+      "cornice": {
+        "slot": "trim",
+        "graph": "brick_stack",
+        "roughness": 0.9
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.91
+          },
+          "dressed": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "decking": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.89
+          },
+          "cornice": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.91
+          },
+          "dressed": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "decking": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.89
+          },
+          "cornice": {
+            "slot": "trim",
+            "graph": "brick_stack",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 15584,
+    "vertices": 31168,
+    "materials": 4,
+    "bytes": 1311976,
+    "sha256": "sha256:6989d596e60109442ebe60cf8a63beb4cd28edcbb8a6aaa5435186cb68d560a5"
+  }
+}

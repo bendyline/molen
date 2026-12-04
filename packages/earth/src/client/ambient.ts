@@ -16,11 +16,17 @@ import {
   type AmbientConsistCar,
   type AmbientHandle,
   type AmbientKind,
+  type AmbientOccupant,
+  type AmbientOccupantSeat,
   type AmbientRoleData,
   type AmbientTileInput,
   type AmbientTypes,
   type AmbientVehicleType,
+  carOccupants,
+  DEFAULT_TEMPLATES,
   installAmbient,
+  laneCoordinate,
+  laneEdgeDistance,
   type SignalTiming,
   signalColor,
   signalTiming,
@@ -35,11 +41,13 @@ import type {
   TerrainTrafficSignal,
   TerrainTrafficSignalResolver,
 } from '@bendyline/molen-terrain/client';
+import { sampleTerrainTunnelFloor } from '@bendyline/molen-terrain/client';
 import { renderedGroundSampler, terrainPyramidTileKey } from '@bendyline/molen-terrain/kernel';
 import type * as THREE from 'three';
 import type { OBB } from 'three/addons/math/OBB.js';
 import type { SemanticTileObserver } from './ambient-tiles';
 import { isFineTile } from './fine-tiles';
+import { type AuthoredSeat, occupantSeats } from './occupant-seats';
 
 /** What `mountEarthView({ ambient })` accepts. */
 export interface EarthAmbientSettings {
@@ -49,10 +57,18 @@ export interface EarthAmbientSettings {
   pedestrians?: boolean;
   rail?: boolean;
   aircraft?: boolean;
-  /** Ambient vessels on mapped ferry routes (default true). */
+  /**
+   * Ambient vessels on mapped ferry routes, boats moored at mapped docks and marinas, and boats
+   * under way on open water (default true).
+   */
   boats?: boolean;
   /** Habitat and range constrained animals when the wildlife content pack is loaded. */
   wildlife?: boolean;
+  /**
+   * People in traffic cars (default true): drawn from the chest up in the cars near enough to
+   * hold their full model, and on the pavement as walkers when someone takes their car.
+   */
+  occupants?: boolean;
   /** Override geographic road rules (otherwise resolved per tile, falling back to right). */
   drivingSide?: 'right' | 'left';
   /** Detailed vehicle residency and in-flight load limits. */
@@ -75,6 +91,14 @@ export interface EarthAmbientBudget {
   posesPerFrame: number;
   /** Wildlife drawn at once, one skinned draw each (default 16, the Balanced tier's). */
   animals?: number;
+  /** People in one traffic car at most (default 3; 0 for empty cars). */
+  occupantsPerCar?: number;
+  /** Boats moored at docks drawn at once, most as low proxies (harbors.ts; default 900). */
+  mooredBoats?: number;
+  /** Of those, the nearest drawn as their model (default 96). */
+  mooredBoatModels?: number;
+  /** Boats under way on open water at once (default 8). */
+  cruisingBoats?: number;
 }
 
 export interface EarthAmbientStats {
@@ -85,6 +109,8 @@ export interface EarthAmbientStats {
   boats?: number;
   detailedCars: number;
   figures: number;
+  /** People drawn in traffic cars. */
+  occupants?: number;
   tiles: number;
   lanes: number;
 }
@@ -97,6 +123,8 @@ export interface EarthAmbientContent {
   railProfiles?: Readonly<Record<string, RailVehicleProfile>>;
   /** Two- and three-wheelers whose drivers ride in the open, by type id. */
   riders?: Readonly<Record<string, AmbientRider>>;
+  /** Where people sit in enclosed car types, by type id (see `occupantSeats`). */
+  occupants?: Readonly<Record<string, readonly AmbientOccupantSeat[]>>;
   vehicle(type: string): VehicleData | undefined;
   aircraft(type: string): AircraftSpec | undefined;
   loadModel(type: string, signal?: AbortSignal): Promise<THREE.Object3D | undefined>;
@@ -222,6 +250,22 @@ const SPLIT_SIZE = 500;
 const PART_SIZE = 125;
 /** How often (ms) at most a changing network's signalized junctions are indexed again. */
 const SIGNAL_CELLS_MS = 1000;
+/**
+ * People who stepped out of a taken car walk on over the pedestrian cap, up to this many: at the
+ * lowest tiers the cap is one or two, and they would be gone a few steps from their car.
+ */
+const GUEST_ALLOWANCE = 6;
+/** How far (m) from a car's door a footway is looked for, and how far above or below it may lie. */
+const ALIGHT_REACH = 14;
+const ALIGHT_RISE = 2.5;
+/** Meters kept between two people put on one walk lane. */
+const ALIGHT_SPACING = 1.4;
+
+/** Someone leaving a traffic car: who they are, and the point beside the car they leave by. */
+export interface EarthAlighting {
+  occupant: AmbientOccupant;
+  at: readonly [number, number, number];
+}
 
 export class EarthAmbient implements SemanticTileObserver {
   readonly world: World;
@@ -245,6 +289,11 @@ export class EarthAmbient implements SemanticTileObserver {
   private enabled = true;
   private budget: EarthAmbientBudget | undefined;
   private disposed = false;
+  private readonly content: EarthAmbientContent | undefined;
+  private readonly occupantsOn: boolean;
+  /** Walkers who stepped out of taken cars and are still about (see GUEST_ALLOWANCE). */
+  private readonly guests = new Set<string>();
+  private guestAllowance = 0;
   /**
    * Signalized junctions by 64 m cell, for matching rendered signal heads; rebuilt for a changed
    * network at most once a second (SIGNAL_CELLS_MS). `signalCellsBuilt` counts the rebuilds.
@@ -340,7 +389,13 @@ export class EarthAmbient implements SemanticTileObserver {
     this.ownsWorld = options.world === undefined;
     this.root = options.parent;
     this.world =
-      options.world ?? new World({ tickRate: 60, seed: 'earth-ambient', devFreeze: false });
+      options.world ??
+      new World({
+        tickRate: 60,
+        seed: 'earth-ambient',
+        devFreeze: false,
+        retainEvents: false,
+      });
     const settings = options.settings;
     this.drivingSideAt = (x, z) => settings.drivingSide ?? options.drivingSideAt?.(x, z) ?? 'right';
     const classes: AmbientKind[] = [];
@@ -364,8 +419,11 @@ export class EarthAmbient implements SemanticTileObserver {
       removalsPerTick: 4,
     });
     const content = options.content;
+    this.content = content;
+    this.occupantsOn = settings.occupants !== false;
     this.renderer = createAmbientRenderer({
       budget: {
+        ...(this.occupantsOn ? {} : { occupantsPerCar: 0 }),
         ...(settings.idleVehicleModels !== undefined
           ? { idleVehicleModels: settings.idleVehicleModels }
           : {}),
@@ -383,6 +441,9 @@ export class EarthAmbient implements SemanticTileObserver {
             heights: content.heights,
             ...(content.railProfiles !== undefined ? { railProfiles: content.railProfiles } : {}),
             ...(content.riders !== undefined ? { riders: content.riders } : {}),
+            ...(content.occupants !== undefined && this.occupantsOn
+              ? { occupants: content.occupants }
+              : {}),
             vehicles: {
               load: (type, signal) => content.loadModel(type, signal),
               vehicle: (type) => content.vehicle(type),
@@ -499,6 +560,7 @@ export class EarthAmbient implements SemanticTileObserver {
       return;
     }
     this.lastSync = now;
+    this.pruneGuests();
     const [x, , z] = observer.position;
     const last = this.lastObserver;
     const speed =
@@ -559,6 +621,8 @@ export class EarthAmbient implements SemanticTileObserver {
           size,
           context.surfaceResolution,
         ),
+        // A tunnel way runs on the floor of the bore drawn for it, and its traffic shows there.
+        tunnelFloorAt: (wx: number, wz: number) => sampleTerrainTunnelFloor(this.root, wx, wz),
       };
       const count = size < SPLIT_SIZE ? 1 : Math.floor(size / PART_SIZE);
       if (count <= 1) {
@@ -607,6 +671,11 @@ export class EarthAmbient implements SemanticTileObserver {
     if (!this.disposed) this.renderer.update(camera, dt);
   }
 
+  /** How dark it is, 0 by day to 1 at night: traffic's aircraft lights follow it. */
+  setNightFactor(factor: number): void {
+    if (!this.disposed) this.renderer.setNightFactor(factor);
+  }
+
   setBudget(budget: EarthAmbientBudget): void {
     this.budget = budget;
     this.applyBudget();
@@ -624,9 +693,10 @@ export class EarthAmbient implements SemanticTileObserver {
     const b = this.budget;
     if (b === undefined) return;
     const on = this.enabled;
+    this.guestAllowance = Math.min(this.guests.size, GUEST_ALLOWANCE);
     this.handle.setBudget({
       cars: on ? b.cars : 0,
-      pedestrians: on ? b.pedestrians : 0,
+      pedestrians: on ? b.pedestrians + this.guestAllowance : 0,
       trains: on ? b.trains : 0,
       aircraft: on ? b.aircraft : 0,
       boats: on ? (b.boats ?? 4) : 0,
@@ -639,8 +709,118 @@ export class EarthAmbient implements SemanticTileObserver {
       skinnedFigures: b.skinnedFigures,
       figureRadius: b.figureRadius,
       posesPerFrame: b.posesPerFrame,
+      occupantsPerCar: this.occupantsPerCar(),
     };
     this.renderer.setBudget(render);
+  }
+
+  /** People in one traffic car at most, as drawn and as put on the pavement. */
+  private occupantsPerCar(): number {
+    return this.occupantsOn ? Math.max(0, Math.floor(this.budget?.occupantsPerCar ?? 3)) : 0;
+  }
+
+  /** Forget guests who have left; the cap follows how many are still about. */
+  private pruneGuests(): void {
+    if (this.guests.size === 0) return;
+    for (const id of this.guests) if (!this.world.exists(id)) this.guests.delete(id);
+    if (Math.min(this.guests.size, GUEST_ALLOWANCE) !== this.guestAllowance) this.applyBudget();
+  }
+
+  /**
+   * The people in a traffic car of `type` with agent seed `seed`: the ones drawn in it while it
+   * holds its model, or the rider of a two-wheeler. Empty with people in cars turned off, and for
+   * a type nobody is drawn in.
+   */
+  occupantsOf(car: { type: string; seed: number }): AmbientOccupant[] {
+    const max = this.occupantsPerCar();
+    if (!this.enabled || max < 1) return [];
+    const rider = this.content?.riders?.[car.type];
+    if (rider !== undefined) {
+      // Dressed as the renderer dresses them: an adult pedestrian of the car's own seed.
+      const figure = DEFAULT_TEMPLATES.pedestrian({
+        id: '',
+        kind: 'pedestrian',
+        type: 'human.adult',
+        seed: car.seed,
+      }).figure as unknown as AmbientOccupant['figure'] | undefined;
+      if (figure === undefined) return [];
+      return [
+        {
+          seat: { id: rider.seat.id, role: 'driver', position: rider.seat.position },
+          type: 'human.adult',
+          figure,
+          seed: car.seed,
+          look: 'rider',
+        },
+      ];
+    }
+    const seats = this.content?.occupants?.[car.type];
+    return seats === undefined ? [] : carOccupants(car.seed, seats, max);
+  }
+
+  /**
+   * People step out of a car: each becomes an ambient pedestrian on the footway nearest the point
+   * they leave by, looking as they did in their seat, and walks on from there (every other one the
+   * other way). Someone with no footway within reach, or only one well above or below them, does
+   * not appear. Returns the walkers' ids.
+   */
+  alight(people: readonly EarthAlighting[]): string[] {
+    const ids: string[] = [];
+    if (this.disposed || !this.enabled) return ids;
+    const network = this.handle.network;
+    const placed: { lane: string; s: number }[] = [];
+    for (const { occupant, at } of people) {
+      const hit = network.laneAt(at[0], at[2], { class: 'walk', radius: ALIGHT_REACH });
+      const near = hit !== undefined ? network.lane(hit.lane) : undefined;
+      const edge = near !== undefined ? network.edge(near.edge) : undefined;
+      if (hit === undefined || near === undefined || edge === undefined) continue;
+      const sample = network.sampleLane(hit.lane, hit.s);
+      if (sample === undefined || Math.abs(sample.y - at[1]) > ALIGHT_RISE) continue;
+      // Every other person takes the same footway's lane the other way, so a carful parts.
+      const other =
+        ids.length % 2 === 1
+          ? edge.lanes
+              .map((id) => network.lane(id))
+              .find(
+                (lane) =>
+                  lane !== undefined &&
+                  lane.class === 'walk' &&
+                  lane.dir !== near.dir &&
+                  Math.abs(lane.offset + near.offset) < 0.05,
+              )
+          : undefined;
+      const lane = other ?? near;
+      let s =
+        other !== undefined
+          ? laneCoordinate(other, edge, laneEdgeDistance(near, edge, hit.s))
+          : hit.s;
+      s = Math.max(0, Math.min(lane.length, s));
+      // Not on top of someone already put there: ahead of them, or behind at the lane's end.
+      for (let tries = 0; tries < 4; tries++) {
+        const blocked = placed.some(
+          (p) => p.lane === lane.id && Math.abs(p.s - s) < ALIGHT_SPACING,
+        );
+        if (!blocked) break;
+        s =
+          s + ALIGHT_SPACING <= lane.length
+            ? s + ALIGHT_SPACING
+            : Math.max(0, s - 2 * ALIGHT_SPACING);
+      }
+      const id = this.handle.addPedestrian({
+        lane: lane.id,
+        s,
+        type: occupant.type,
+        seed: occupant.seed,
+        figure: occupant.figure,
+      });
+      if (id === undefined) continue;
+      placed.push({ lane: lane.id, s });
+      ids.push(id);
+      this.guests.add(id);
+    }
+    // The cap makes room before the next tick trims to it.
+    if (ids.length > 0) this.applyBudget();
+    return ids;
   }
 
   /** Turn ambient life on or off without tearing anything down. */
@@ -704,6 +884,7 @@ export class EarthAmbient implements SemanticTileObserver {
       boats: s.boats,
       detailedCars: s.detailedCars,
       figures: s.figures,
+      occupants: s.occupants,
       tiles: network.tiles,
       lanes: network.lanes,
     };
@@ -717,6 +898,7 @@ export class EarthAmbient implements SemanticTileObserver {
     this.entries.clear();
     this.feed.length = 0;
     this.fed.clear();
+    this.guests.clear();
     this.signalCells.clear();
     this.signalCellsVersion = -1;
     this.signalMatches = new WeakMap();
@@ -737,6 +919,7 @@ export function ambientContentFromTypes(
   const boats: AmbientVehicleType[] = [];
   const heights: Record<string, number> = {};
   const riders: Record<string, AmbientRider> = {};
+  const occupants: Record<string, readonly AmbientOccupantSeat[]> = {};
   const vehicles = new Set(types.idsWith('vehicle'));
   const mountables = new Set(types.idsWith('mountable'));
   const railProfiles: Record<string, RailVehicleProfile> = {};
@@ -851,6 +1034,19 @@ export function ambientContentFromTypes(
       if (handlebars && seat !== undefined)
         riders[id] = { vehicle: types.component<VehicleData>(id, 'vehicle'), seat };
     }
+    if ((role.role === 'car' || role.role === 'bus') && spec !== undefined && !(id in riders)) {
+      // Enclosed: people sit inside, at the seats the type authors and those worked out from them.
+      const open = spec.handlebar !== undefined || spec.cycle !== undefined;
+      const seats = open
+        ? undefined
+        : occupantSeats(
+            spec,
+            mountables.has(id)
+              ? types.component<{ seats?: AuthoredSeat[] }>(id, 'mountable').seats
+              : undefined,
+          );
+      if (seats !== undefined) occupants[id] = seats;
+    }
     if (role.role === 'rail') trains.push(type);
     else if (role.role === 'aircraft') aircraft.push(type);
     else if (role.role === 'boat' || role.role === 'ferry')
@@ -866,6 +1062,7 @@ export function ambientContentFromTypes(
     heights,
     railProfiles,
     ...(Object.keys(riders).length > 0 ? { riders } : {}),
+    ...(Object.keys(occupants).length > 0 ? { occupants } : {}),
     vehicle: vehicleOf,
     aircraft: aircraftOf,
     loadModel,

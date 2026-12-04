@@ -1,7 +1,20 @@
 /** Original DHC-2 Mk.I landplane, PSM 1-2-1 Fig 1-3/1-4/1-10.
  * Dimensions/contours are reference-authored; no photograph textures.
  */
+import { smoothSurface } from '../surface-normals.mjs';
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import { cockpitBulkhead, cockpitLiner } from './cockpit-fit.mjs';
+import {
+  bar,
+  contour,
+  lathe,
+  loftUp,
+  partPalette,
+  place,
+  roundedBox,
+  switchGeometry,
+  tube,
+} from './cockpit-parts.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -75,6 +88,65 @@ function wheel(d, at, r, w, tyre, rim, cap = rim) {
     );
   }
 }
+/** A kit proxy that draws each library part it receives at `at`, turned by `rotation` (library
+ * parts draw at their own origin). */
+const offsetKit = (d, at, rotation = [0, 0, 0]) => ({
+  add: (geometry, material) => d.add(place(geometry, at, rotation), material),
+});
+/** A side profile [[z, y], ...] extruded across X (centred, `width` wide), its edges rounded by
+ * `bevel`: the quadrant housing and its curved placards. */
+function extrudeAcross(profile, width, bevel = 0.004, curve = 12) {
+  const shape = new T.Shape(profile.map(([z, y]) => new T.Vector2(z, y)));
+  const geometry = new T.ExtrudeGeometry(shape, {
+    depth: Math.max(1e-5, width - 2 * bevel),
+    bevelEnabled: bevel > 0,
+    bevelThickness: bevel,
+    bevelSize: bevel,
+    bevelSegments: 2,
+    curveSegments: curve,
+    steps: 1,
+  });
+  geometry.deleteAttribute('uv');
+  // Shape x becomes model z; the extrusion runs along -x, re-centred.
+  geometry.rotateY(-Math.PI / 2).translate(width / 2 - bevel, 0, 0);
+  const result = smoothSurface(geometry, 40);
+  geometry.dispose();
+  return result;
+}
+/** One Beaver rudder pedal at its pivot (the pad's middle): a cast pad leaned forward with a
+ * rubber insert, a rounded toe bar and a heel cup, the toe-brake cylinder on its outboard edge,
+ * and the arm running down through the toe board. `side` +1 is the pair's outboard (+X) pedal. */
+function beaverPedal(d, side, metal) {
+  const P = partPalette(),
+    lean = 0.38,
+    leaned = (geometry, at = [0, 0, 0], rotation = [0, 0, 0]) =>
+      place(place(geometry, at, rotation), [0, 0, 0], [lean, 0, 0]);
+  d.add(leaned(roundedBox([0.096, 0.125, 0.012], 0.012, 1)), metal);
+  d.add(leaned(roundedBox([0.074, 0.074, 0.005], 0.008, 1), [0, -0.008, -0.007]), P.tread);
+  d.add(leaned(bar([-0.042, 0.047, -0.01], [0.042, 0.047, -0.01], 0.0055, 12)), metal);
+  d.add(leaned(roundedBox([0.1, 0.012, 0.034], 0.004, 1), [0, -0.064, -0.015]), metal);
+  for (const s of [-1, 1])
+    d.add(leaned(roundedBox([0.008, 0.03, 0.03], 0.003, 1), [s * 0.046, -0.05, -0.014]), metal);
+  d.add(leaned(bar([side * 0.03, -0.02, 0.012], [side * 0.03, -0.1, 0.07], 0.0095, 12)), P.steel);
+  d.add(leaned(bar([0, -0.04, 0.01], [0, -0.16, 0.06], 0.0085, 12)), P.alloy);
+}
+/** A section point `j` of ring `i`, moved `inset` into the cabin (inboard and down). */
+const insetPoint = (rings, i, j, inset) => {
+  const [x, y] = rings[i].points[j];
+  return [x - Math.sign(x) * inset, y - inset, rings[i].z];
+};
+/** A headliner under the roof: the upper ring points `js` (side to side over the top) between
+ * rings `from`..`to`, `inset` inside the skin, facing the cabin. */
+function headliner(d, rings, from, to, js, material, inset = 0.012) {
+  for (let i = from; i < to; i++)
+    for (let k = 0; k < js.length - 1; k++) {
+      const a = insetPoint(rings, i, js[k], inset),
+        b = insetPoint(rings, i + 1, js[k], inset),
+        c = insetPoint(rings, i + 1, js[k + 1], inset),
+        e = insetPoint(rings, i, js[k + 1], inset);
+      quad(d, a, b, c, e, material, [-(a[0] + c[0]) / 2, -0.3, 0]);
+    }
+}
 /** A faired leg from a to b: an elliptical section `thick` across and `chord` fore and aft,
  * tapering to `taper` of its size at b. */
 function fairedLeg(d, a, b, thick, chord, taper, material) {
@@ -90,6 +162,27 @@ function fairedLeg(d, a, b, thick, chord, taper, material) {
   return mesh;
 }
 /** Front and back z of a side-view outline [[z, y], ...] at height y (0 width outside it). */
+/** The lofted skin's ring at station z (linear between the authored rings). */
+function ringAt(rings, z) {
+  let i = rings.findIndex((r, n) => n < rings.length - 1 && z <= r.z && z >= rings[n + 1].z);
+  if (i < 0) i = z > rings[0].z ? 0 : rings.length - 2;
+  const a = rings[i].points,
+    b = rings[i + 1].points,
+    u = Math.min(1, Math.max(0, (z - rings[i].z) / (rings[i + 1].z - rings[i].z)));
+  return a.map((q, j) => [q[0] + (b[j][0] - q[0]) * u, q[1] + (b[j][1] - q[1]) * u]);
+}
+/** Skin half width at station z and height y; cabin trim and seats are kept inside it. */
+function skinHalfWidth(rings, z, y) {
+  const q = ringAt(rings, z);
+  let x = 0;
+  for (let j = 0; j < q.length; j++) {
+    const [ax, ay] = q[j],
+      [bx, by] = q[(j + 1) % q.length];
+    if ((ay - y) * (by - y) <= 0 && ay !== by)
+      x = Math.max(x, Math.abs(ax + ((bx - ax) * (y - ay)) / (by - ay)));
+  }
+  return x;
+}
 function chordAt(outline, y) {
   const zs = [];
   for (let n = 0; n < outline.length; n++) {
@@ -148,6 +241,27 @@ function foil(d, ribs, material) {
   sheet(d, rings.at(-1), material, [0, 1, 0]);
 }
 
+/** The part of a triangle (three corners [x, y, z, g]) where lo <= g <= hi, as a polygon. */
+function clipBand(triangle, lo, hi) {
+  let polygon = triangle;
+  for (const [bound, sign] of [
+    [lo, 1],
+    [hi, -1],
+  ]) {
+    const kept = [];
+    for (let k = 0; k < polygon.length; k++) {
+      const a = polygon[k],
+        b = polygon[(k + 1) % polygon.length],
+        da = sign * (a[3] - bound),
+        db = sign * (b[3] - bound);
+      if (da >= 0) kept.push(a);
+      if (da * db < 0) kept.push(a.map((v, n) => v + ((b[n] - v) * da) / (da - db)));
+    }
+    polygon = kept;
+  }
+  return polygon;
+}
+
 const angle = Math.atan2(54, 325),
   ppm = 444 / 9.2456,
   zz = (u) => 4.6228 - (u - 461) / ppm,
@@ -165,10 +279,12 @@ export const beaverFrame = () => ({
   radius: 0.75,
   cy: 1.7,
   ry: 0.9,
-  cabinZ: pose([0, 2.63, 2.33])[2],
+  cabinZ: pose([0, 2.585, 2.33])[2],
   cabinWidth: 1.4,
-  // The front seats sit high behind the radial; eye over the cushion and clear of the roof.
-  eye: pose([0.34, 2.63, 2.33]),
+  // The front seats sit high behind the radial: the eye clears the cowl/windscreen-frame
+  // sightline straight ahead and sits at the top of the crew-door window (N72355 photo), not
+  // against the roof above all the glazing.
+  eye: pose([0.34, 2.585, 2.33]),
   panelZ: pose([0, 2.1, 3.14])[2],
   floor: 1.04,
 });
@@ -260,27 +376,79 @@ export function buildBeaver(s) {
       }
     return stations.at(-1)[k];
   };
+  // Below ring point 4 (the foot of the flat side, 0.21 of the body's height above the belly
+  // line) the body leans in to point 5 and the belly. `lowerSkin` gives one side's loft triangles
+  // there, corners [x, y, z, height above the station's belly line]: `flat` above the foot (where
+  // the flat side is lofted, not the window wall of bays 1-5) and `leaning` below it; and `lean`,
+  // the skin's half width on the lean-in at a station and height with the triangle it is on
+  // (undefined above the foot). The cheat line, door seams, frame lines, rivets, step, gear legs
+  // and lift struts were all set against the widest half width, 4 to 26 cm outboard of the skin
+  // down here.
+  const lowerSkin = (side) => {
+    const flat = [],
+      leaning = [];
+    for (let i = 0; i < rings.length - 1; i++)
+      for (const j of side > 0 ? [3, 4, 5] : [8, 9, 10]) {
+        const upright = j === 3 || j === 10;
+        if (upright && i >= 1 && i <= 5) continue;
+        const corner = (n, k) => [...p(n, k), rings[n].points[k][1] - stations[n][2]],
+          [a, b, c, e] = [corner(i, j), corner(i + 1, j), corner(i + 1, j + 1), corner(i, j + 1)];
+        (upright ? flat : leaning).push([a, b, c], [a, c, e]);
+      }
+    const lean = (z, y) => {
+      for (const [n, triangle] of leaning.entries()) {
+        const cut = [];
+        for (let k = 0; k < 3; k++) {
+          const a = triangle[k],
+            b = triangle[(k + 1) % 3];
+          if ((a[2] - z) * (b[2] - z) <= 0 && a[2] !== b[2]) {
+            const f = (z - a[2]) / (b[2] - a[2]);
+            cut.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+          }
+        }
+        for (let k = 1; k < cut.length; k++) {
+          const [x0, y0] = cut[k - 1],
+            [x1, y1] = cut[k];
+          if ((y - y0) * (y - y1) <= 0 && y0 !== y1)
+            return [Math.abs(x0 + ((x1 - x0) * (y - y0)) / (y1 - y0)), n];
+        }
+      }
+      return undefined;
+    };
+    return { flat, leaning, lean };
+  };
+  const skin = new Map([-1, 1].map((side) => [side, lowerSkin(side)]));
+  // Height of the foot of the flat side at a station.
+  const footY = (z) => sample(z, 2) + 0.21 * (sample(z, 3) - sample(z, 2));
+  const sideWalls = [];
   for (const side of [-1, 1]) {
+    const { flat, leaning, lean } = skin.get(side);
     const pt = (z, y, off = 0) => [side * (sample(z, 1) + off), y, z],
+      // Crew-door window: from the roof rail down to the belt line, its front edge raked behind
+      // the windscreen frame and reaching aft past the pilot's head (Kenmore Air N72355 photo).
+      // It was a low quadrilateral wholly ahead of the pilot, who saw only the door post.
       h1 = [
-        [535, 1204],
-        [560, 1187],
-        [569, 1232],
-        [541, 1234],
+        [540, 1212],
+        [556, 1181],
+        [559, 1180],
+        [574, 1180],
+        [576, 1182],
+        [576, 1209],
+        [574, 1211],
       ].map(([u, v]) => pt(zz(u), yy(v))),
       // Cabin-door window: vertical front edge, level top, raked rear edge and rounded
-      // corners (U-6A 41707 photo); it was a peaked pentagon.
+      // corners (U-6A 41707 photo); it sits in the upper side like the crew window.
       h2 = [
-        [588, 1235],
-        [588, 1199],
-        [590, 1194],
-        [595, 1192],
-        [612, 1192],
-        [616, 1194],
-        [630, 1231],
-        [629, 1236],
-        [625, 1238],
-        [591, 1238],
+        [588, 1211],
+        [588, 1192],
+        [590, 1188],
+        [595, 1187],
+        [612, 1187],
+        [616, 1189],
+        [626, 1209],
+        [625, 1213],
+        [621, 1214],
+        [591, 1214],
       ].map(([u, v]) => pt(zz(u), yy(v))),
       h3 = Array.from({ length: 20 }, (_, j) =>
         pt(
@@ -290,25 +458,30 @@ export function buildBeaver(s) {
       );
     const upper = side > 0 ? 2 : 12,
       lower = side > 0 ? 4 : 10;
-    sheet(
-      d,
-      [
-        ...[1, 2, 3, 4, 5, 6].map((i) => p(i, upper)),
-        ...[6, 5, 4, 3, 2, 1].map((i) => p(i, lower)),
-      ],
-      paint,
-      [side, 0, 0],
-      [h1, h2, h3],
-    );
+    const wall = [
+      ...[1, 2, 3, 4, 5, 6].map((i) => p(i, upper)),
+      ...[6, 5, 4, 3, 2, 1].map((i) => p(i, lower)),
+    ];
+    sheet(d, wall, paint, [side, 0, 0], [h1, h2, h3]);
+    // The cabin lines this side inside (beaverCockpit), with the same window openings.
+    sideWalls.push({ side, wall, holes: [h1, h2, h3] });
     for (const h of [h1, h2, h3]) {
       sheet(d, h, glass, [side, 0, 0]);
       outline(d, h, 0.005, dark);
     }
+    // A detail `off` proud of the skin: on the lean-in, which faces 30 degrees down, that is
+    // 1.15 times as far outboard, and a millimetre more keeps a straight run clear of the crease
+    // between a facet's two triangles.
+    const trim = (z, y, off = 0) => {
+      const on = lean(z, y);
+      return on ? [side * (on[0] + off * 1.15 + 0.001), y, z] : pt(z, y, off);
+    };
     for (const a of [
       [
         [534, 1200],
-        [563, 1183],
-        [578, 1253],
+        [552, 1182],
+        [579, 1182],
+        [579, 1253],
         [538, 1255],
       ],
       [
@@ -317,42 +490,78 @@ export function buildBeaver(s) {
         [633, 1252],
         [588, 1254],
       ],
-    ])
+    ]) {
+      // A seam is straight across each triangle of the lean-in: it is walked in 3 cm steps and
+      // keeps its corners, the steps either side of every change of triangle, and a point on the
+      // foot of the flat side where an edge crosses it.
+      const corners = a.map(([u, v]) => [zz(u), yy(v)]),
+        seam = corners.flatMap((from, n) => {
+          const to = corners[(n + 1) % corners.length],
+            steps = Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 0.03)),
+            run = Array.from({ length: steps + 1 }, (_, k) =>
+              from.map((v, m) => v + ((to[m] - v) * k) / steps),
+            ),
+            on = run.map(([z, y]) => lean(z, y)?.[1]),
+            kept = [];
+          for (let k = 0; k < steps; k++) {
+            if (k === 0 || (on[k] !== undefined && (on[k] !== on[k - 1] || on[k] !== on[k + 1])))
+              kept.push(run[k]);
+            if ((on[k] === undefined) === (on[k + 1] === undefined)) continue;
+            const g0 = run[k][1] - footY(run[k][0]),
+              g1 = run[k + 1][1] - footY(run[k + 1][0]);
+            if (g0 * g1 < 0)
+              kept.push(run[k].map((v, m) => v + ((run[k + 1][m] - v) * g0) / (g0 - g1)));
+          }
+          return kept;
+        });
       outline(
         d,
-        a.map(([u, v]) => pt(zz(u), yy(v), 0.003)),
+        seam.map(([z, y]) => trim(z, y, 0.003)),
         0.0025,
         dark,
       );
+    }
     d.rod(pt(zz(568), yy(1239), 0.02), pt(zz(560), yy(1239), 0.02), 0.012, metal);
-    for (let i = 0; i < stations.length - 1; i++) {
-      const a = stations[i],
-        b = stations[i + 1];
-      quad(
-        d,
-        pt(a[0], a[2] + 0.12, 0.003),
-        pt(b[0], b[2] + 0.12, 0.003),
-        pt(b[0], b[2] + 0.28, 0.003),
-        pt(a[0], a[2] + 0.28, 0.003),
-        accent,
-        [side, 0, 0],
-      );
+    // Cheat line: the loft's own triangles between 0.12 and 0.28 m above the belly line, a hair
+    // proud of the skin. It was a flat ribbon at the widest half width, clear of the skin all
+    // along and standing on past the tail cone's tip.
+    for (const triangle of [...flat, ...leaning]) {
+      const strip = clipBand(triangle, 0.12, 0.28);
+      if (strip.length > 2)
+        sheet(
+          d,
+          strip.map(([x, y, z]) => [x + side * 0.004, y, z]),
+          accent,
+          [side, 0, 0],
+        );
     }
     for (const z of [1.9, 1.1, 0.3, -0.5, -1.4, -2.3, -3.2]) {
       const b = sample(z, 2),
-        t = sample(z, 3);
-      d.rod(pt(z, b + 0.08, 0.003), pt(z, t - 0.2, 0.003), 0.0014, metal);
+        t = sample(z, 3),
+        foot = footY(z);
+      // Frame line: up the lean-in to the foot of the flat side, then straight up it.
+      outline(
+        d,
+        [
+          trim(z, b + 0.08, 0.003),
+          trim(z, (b + 0.08 + foot) / 2, 0.003),
+          pt(z, foot, 0.003),
+          pt(z, t - 0.2, 0.003),
+        ],
+        0.0014,
+        metal,
+        false,
+      );
       for (let y = b + 0.13; y < t - 0.2; y += 0.095)
-        d.add(new T.SphereGeometry(0.0028, 5, 3), metal, pt(z + 0.018, y, 0.005));
+        d.add(new T.SphereGeometry(0.0028, 5, 3), metal, trim(z + 0.018, y, 0.005));
     }
-    const label = group(airframe, `Beaver-lettering-${side}`, [side * 0.53, 1.57, -0.15]);
-    label.rotation.y = (side * Math.PI) / 2;
-    const ld = detailKit(label, label.name);
-    ld.text('DHC 2', [0, 0, 0], 0.1, 0, accent);
-    ld.finish();
-    d.rod([side * 0.8, 1.05, 1.05], [side * 0.97, 0.76, 1.1], 0.02, metal);
+    // Registrations, titles and serials are livery markings (scripts/liveries/aircraft/dhc-2.mjs),
+    // not lettering baked into the skin.
+    // Boarding step hoop, both legs rooted in the lean-in under the cabin door.
+    const stepTop = (z) => [side * (lean(z, 1.2)[0] - 0.005), 1.2, z];
+    d.rod(stepTop(1.03), [side * 0.97, 0.76, 1.1], 0.02, metal);
     d.rod([side * 0.97, 0.76, 1.1], [side * 0.97, 0.76, 0.7], 0.02, metal);
-    d.rod([side * 0.97, 0.76, 0.7], [side * 0.8, 1.05, 0.7], 0.02, metal);
+    d.rod([side * 0.97, 0.76, 0.7], stepTop(0.7), 0.02, metal);
   }
   // Open radial cowling, recessed nine-cylinder Wasp Junior, visible cooling fins and pushrods.
   const engine = group(airframe, 'engine-1', [0, 1.65, 3.96]),
@@ -384,7 +593,9 @@ export function buildBeaver(s) {
       dark,
       [0, 0, 1],
     );
-  nd.add(new T.CircleGeometry(0.56, 32), dark, [0, 0, -0.18]);
+  // The baffle behind the cylinders fills the cowl to its skin (the same 32 sides): it was a
+  // smaller disc hanging in the cowl 12 cm clear all round.
+  nd.add(new T.CircleGeometry(0.68, 32), dark, [0, 0, -0.18]);
   ellipsoid(nd, [0, 0, 0.13], [0.21, 0.21, 0.18], metal, 20);
   for (let j = 0; j < 9; j++) {
     const g = group(engine, `Beaver-cylinder-${j}`);
@@ -456,8 +667,53 @@ export function buildBeaver(s) {
       ],
       paint,
     );
+    // Root fairing: a wall from the root rib's lower edge down to the top of the cabin wall (ring
+    // point 2), split at the body's rings, and run out aft of the trailing edge onto the body's
+    // shoulder inboard of the flap. The cabin top falls away under the wing, so the root stood up
+    // to 22 cm above it with sky between them from ahead and behind.
+    const lead = 2.7,
+      trail = 1.47,
+      quarter = (lead - trail) * 0.25,
+      under = (z) => {
+        const g = (lead - z) / (lead - trail);
+        return (
+          wy(0.7) +
+          0.14 *
+            (g < 0.25
+              ? (-0.65 * g) / 0.25
+              : g < 0.75
+                ? -0.65 + (0.29 * (g - 0.25)) / 0.5
+                : (-0.36 * (1 - g)) / 0.25)
+        );
+      },
+      cuts = [
+        lead,
+        lead - quarter,
+        trail + quarter,
+        trail,
+        ...rings.map((r) => r.z).filter((z) => z < lead && z > trail),
+      ].sort((m, n) => n - m),
+      wallFoot = (z) => [...ringAt(rings, z)[side > 0 ? 2 : 12], z];
+    for (let k = 0; k < cuts.length - 1; k++)
+      quad(
+        d,
+        [side * 0.7, under(cuts[k]), cuts[k]],
+        [side * 0.7, under(cuts[k + 1]), cuts[k + 1]],
+        wallFoot(cuts[k + 1]),
+        wallFoot(cuts[k]),
+        paint,
+        [side, 0, 0],
+      );
+    sheet(d, [[side * 0.7, under(trail), trail], wallFoot(trail), wallFoot(trail - 0.3)], paint, [
+      side,
+      0,
+      0,
+    ]);
+    // The flap runs in to a finger outboard of that fairing and out to a finger short of the
+    // aileron. It began 8 cm out from the body and ended 4 cm short of the aileron, both open
+    // slots through the wing.
     for (const [kind, a, b] of [
-      ['flap', 0.78, 4.2],
+      ['flap', 0.71, 4.23],
       ['aileron', 4.24, 6.94],
     ]) {
       const g = group(airframe, `Beaver-${kind}-${side}`, [side * a, wy(a), 1.47]),
@@ -470,8 +726,27 @@ export function buildBeaver(s) {
         ],
         accent,
       );
-      for (let x = a + 0.12; x < b; x += 0.13)
-        dd.rod([side * (x - a), 0.02, -0.03], [side * (x - a), 0.008, -0.38], 0.002, metal);
+      // Stiffener beads lie on the surface's own upper skin, as `wing` draws it: full height a
+      // quarter of the way back, 0.52 of it at three quarters, lifted with the dihedral and
+      // thinning toward the outer end. They were straight rods at one height in the hinge frame,
+      // which cut through the section and hung up to 8 cm below it further out.
+      for (let x = a + 0.12; x < b; x += 0.13) {
+        const t = (x - a) / (b - a),
+          lift = (wy(b) - wy(a)) * t + 0.001,
+          half = 0.027 - 0.003 * t;
+        outline(
+          dd,
+          [
+            [(half * 0.03) / 0.105, -0.03],
+            [half, -0.105],
+            [half * 0.52, -0.315],
+            [(half * 0.52 * 0.04) / 0.105, -0.38],
+          ].map(([y, z]) => [side * (x - a), lift + y, z]),
+          0.002,
+          metal,
+          false,
+        );
+      }
       dd.finish();
       bindings.push({
         node: g.name,
@@ -490,15 +765,20 @@ export function buildBeaver(s) {
           2.7 - u * 1.23,
         ]);
       }
-    const a = new T.Vector3(side * 0.72, 1.02, 0.92),
+    // The strut's foot is in the lean-in over the body's lower corner, a centimetre inside the
+    // skin. It hung 19 cm outboard of and below that corner.
+    const a = new T.Vector3(side * (skin.get(side).lean(0.92, 1.16)[0] - 0.01), 1.16, 0.92),
       b = new T.Vector3(side * 3.0, wy(3) - 0.06, 1.98);
     // Streamlined lift strut (elliptical section, chord fore and aft), not a square box.
     fairedLeg(d, a.toArray(), b.toArray(), 0.035, 0.11, 1, accent);
     d.rod([side * 1.95, 2.1, 1.6], [side * 1.95, wy(1.95) - 0.03, 1.6], 0.015, metal);
     ellipsoid(d, [side * 7.28, wy(7.28), 1.75], [0.04, 0.04, 0.07], side > 0 ? d.red : d.green, 8);
+    // The tailplane runs on along its own leading edge to the centreline, through the tail cone.
+    // Its root ribs stood 2 to 6 cm out from the cone, open from above and below.
     wing(
       d,
       [
+        [0, 1.89, -3.7995, -4.23, 0.0754],
         [side * 0.12, 1.89, -3.78, -4.23, 0.075],
         [side * 2.27, 1.89, -3.43, -4.05, 0.067],
         [side * 2.413, 1.89, -3.6, -4.05, 0.045],
@@ -614,15 +894,28 @@ export function buildBeaver(s) {
       r = 0.292;
     const gd = detailKit(group(airframe, `Beaver-main-gear-${side}`), 'Beaver-main-gear');
     // Faired oleo leg (streamlined, deeper fore and aft than across), not a round tube.
-    fairedLeg(gd, [side * 0.64, 1.07, z - 0.08], [x, r + 0.1, z], 0.065, 0.17, 0.7, accent);
-    gd.rod([side * 0.68, 1.08, z - 0.9], [x, r + 0.05, z], 0.045, metal);
+    // The leg runs on 5 cm up its own line to sit on the body's lower corner, and the brace
+    // starts on the lean-in. Both began in the air under it, 6 and 8 cm from the skin.
+    const hub = new T.Vector3(x, r + 0.1, z),
+      top = new T.Vector3(side * 0.64, 1.07, z - 0.08);
+    top.addScaledVector(top.clone().sub(hub).normalize(), 0.052);
+    fairedLeg(gd, top.toArray(), hub.toArray(), 0.065, 0.17, 0.7, accent);
+    gd.rod(
+      [side * skin.get(side).lean(z - 0.9, 1.15)[0], 1.15, z - 0.9],
+      [x, r + 0.05, z],
+      0.045,
+      metal,
+    );
     wheel(gd, [x, r, z], r, 0.2, rubber, metal, dark);
     gd.finish();
   }
   const tailZ = zz(869),
     tailY = (0.16 - groundOffset - Math.sin(angle) * tailZ) / Math.cos(angle),
     td = detailKit(group(airframe, 'Beaver-tailwheel'), 'Beaver-tailwheel');
-  td.rod([0, yy(1235), tailZ + 0.24], [0, tailY + 0.18, tailZ], 0.038, metal);
+  // The leg runs up and forward into the tail cone's belly, and a crown joins the fork arms
+  // through its foot. Its upper end stopped 2 cm under the belly, so the tailwheel hung free.
+  td.rod([0, sample(tailZ + 0.24, 2) + 0.03, tailZ + 0.24], [0, tailY + 0.18, tailZ], 0.038, metal);
+  td.rod([-0.075, tailY + 0.2, tailZ + 0.05], [0.075, tailY + 0.2, tailZ + 0.05], 0.019, metal);
   for (const side of [-1, 1])
     td.rod([side * 0.075, tailY + 0.2, tailZ + 0.05], [side * 0.075, tailY, tailZ], 0.019, metal);
   wheel(td, [0, tailY, tailZ], 0.16, 0.12, rubber, metal);
@@ -630,7 +923,12 @@ export function buildBeaver(s) {
   d.rod([0, 2.93, 2.05], [0, 3.15, 2.02], 0.014, dark);
   d.rod([0, 3.15, 2.02], [0, 3.58, -3.5], 0.002, dark);
   d.finish();
-  const interior = beaverCockpit(airframe, { paint, accent, metal, dark }, rings);
+  const { stations: controlStations, ...interior } = beaverCockpit(
+    airframe,
+    { paint, accent, metal, dark },
+    rings,
+    sideWalls,
+  );
   Object.assign(interior.derived, {
     aileronDroop: { op: 'multiply', args: ['flapPosition', -0.18] },
     rollLeft: { op: 'multiply', args: ['rollInput', -0.32] },
@@ -641,7 +939,7 @@ export function buildBeaver(s) {
   cleanGeometry(root);
   return {
     root,
-    frame: beaverFrame(),
+    frame: { ...beaverFrame(), controlStations },
     enginePoints: [{ id: 'engine-1', position: pose([0, 1.65, 3.96]) }],
     visual: {
       rotors: [{ node: prop.name, engine: 'engine-1', axis: 'z', multiplier: 1 }],
@@ -658,14 +956,15 @@ export function buildBeaver(s) {
     },
   };
 }
-function beaverCockpit(root, m, sections) {
+function beaverCockpit(root, m, sections, sideWalls) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'Beaver-cockpit'),
     pt = panelTools(d),
     ins = instrumentGeometry(cabin, 'Beaver'),
     { bindings, derived, ink, black } = ins;
   const face = mat('Beaver-panel', '#87948e'),
-    liner = mat('Beaver-liner', '#c2c1b0'),
+    // Sidewall trim: a warm grey vinyl, darker than the ivory paint it covers.
+    liner = mat('Beaver-liner', '#8f8b7e'),
     seat = mat('Beaver-upholstery', '#655c4f');
   const k = 0.00165,
     x = (u) => (542 - u) * k,
@@ -678,8 +977,14 @@ function beaverCockpit(root, m, sections) {
     [177, 515],
     [244, 491],
     [452, 460],
-    [500, 445],
-    [580, 445],
+    // The centre block rises above the quadrant for the manifold-pressure and RPM gauges
+    // (N4787C photo).
+    [458, 458],
+    [460, 398],
+    [468, 388],
+    [616, 388],
+    [624, 398],
+    [626, 453],
     [716, 469],
     [890, 501],
     [919, 540],
@@ -692,14 +997,16 @@ function beaverCockpit(root, m, sections) {
     black,
     [0, 0, 1],
   );
-  outline(d, edge.slice(1, 10), 0.021, m.dark, false);
+  // The coaming is the panel's own grey paint: no separate black hood.
+  outline(d, edge.slice(1, -1), 0.021, face, false);
   quad(
     d,
     [-0.62, 2.14, z],
     [0.62, 2.14, z],
-    [0.65, 2.28, 3.5],
-    [-0.65, 2.28, 3.5],
-    m.dark,
+    // The coaming runs forward under the cowl; its corners stood out of the cowl sides.
+    [Math.min(0.65, skinHalfWidth(sections, 3.32, 2.24) - 0.025), 2.24, 3.32],
+    [-Math.min(0.65, skinHalfWidth(sections, 3.32, 2.24) - 0.025), 2.24, 3.32],
+    face,
     [0, 1, 0],
   );
   // Raised six-pack on pilot's left, blank copilot map panel, engine stack at center.
@@ -802,10 +1109,15 @@ function beaverCockpit(root, m, sections) {
   const panel = rect(x(542), y(670), 0.255, 0.34, z - 0.012);
   sheet(d, panel, face, [0, 0, -1]);
   outline(d, panel, 0.003, m.metal);
+  // Manifold pressure and RPM: the two big dials on the raised centre block above the quadrant,
+  // either side of the throttle slot (N4787C photo).
+  pt.gauge(x(503), y(424), z - 0.014, 0.044, undefined, false);
+  d.text('MAN PRESS', at(503, 438, -0.024), 0.0055, Math.PI, ink);
+  d.text('--', at(503, 410, -0.024), 0.007, Math.PI, ink);
   ins.dial(
     'rpm',
-    at(576, 641, -0.026),
-    0.043,
+    at(581, 424, -0.0085),
+    0.044,
     'engineRpm',
     [
       [0, 0],
@@ -820,7 +1132,6 @@ function beaverCockpit(root, m, sections) {
     { responseSeconds: 0.2 },
   );
   for (const [u, v, label] of [
-    [509, 641, 'MAP --'],
     [509, 704, 'OIL --'],
     [576, 704, 'FUEL --'],
     [509, 758, 'CARB --'],
@@ -829,30 +1140,123 @@ function beaverCockpit(root, m, sections) {
     pt.gauge(x(u), y(v), z - 0.025, v === 758 ? 0.034 : 0.041, undefined, false);
     d.text(label, at(u, v, -0.049), 0.008, Math.PI, ink);
   }
-  // Mechanical quadrant at the top of the center pedestal, not overhead.
+  // The de Havilland quadrant at the panel centre (N4787C photo): a grey housing standing out of
+  // the panel, its top rolling over aft, three curved black placards with the lever slots, a
+  // bright trim band and three friction knobs on its face. The throttle arm is thrown out to the
+  // pilot's side under a black ball; the prop lever carries a paddle, the mixture a black knob.
+  const P = partPalette();
   const q = group(cabin, 'Beaver-quadrant', [0, 2.11, 2.99]),
     qd = detailKit(q, q.name);
-  beveledBox(qd, [0.26, 0.1, 0.23], [0, 0, 0], m.metal);
-  for (const [i, xx, label, color, source] of [
-    [0, 0.09, 'THROTTLE', black, 'power'],
-    [1, 0, 'PROP', m.metal, null],
-    [2, -0.09, 'MIXTURE', m.accent, null],
+  const arc = (r, from, to, count = 10) =>
+    Array.from({ length: count + 1 }, (_, i) => {
+      const a = from + ((to - from) * i) / count;
+      return [-r * Math.sin(a), r * Math.cos(a)];
+    });
+  // The panel face is 0.15 m ahead of the group; the housing's back rests on it.
+  qd.add(
+    extrudeAcross(
+      [[0.147, -0.078], [0.147, 0.07], ...arc(0.07, 0, Math.PI / 2), [-0.07, -0.078]],
+      0.25,
+      0.005,
+    ),
+    face,
+  );
+  const travel = [0.004, 1.35];
+  for (const [i, xx, label, source] of [
+    [0, 0.09, 'THROTTLE', 'power'],
+    [1, 0, 'PROP', null],
+    [2, -0.09, 'MIXTURE', null],
   ]) {
-    qd.box([0.018, 0.009, 0.18], [xx, 0.056, 0], black);
+    // Curved placard (housing surface is r 0.075 after its bevel) with the slot and a white
+    // arrow line along it.
+    const band = [
+      [0.04, 0.0772],
+      ...arc(0.0772, 0, travel[1]),
+      ...arc(0.0756, travel[1], 0),
+      [0.04, 0.0756],
+    ];
+    qd.add(place(extrudeAcross(band, 0.044, 0), [xx, 0, 0]), m.dark);
+    qd.add(
+      tube(
+        [[xx, 0.0776, 0.03], ...arc(0.0776, travel[0], 0.75, 6).map(([zz, yy]) => [xx, yy, zz])],
+        0.0032,
+        10,
+      ),
+      black,
+    );
+    qd.add(
+      tube(
+        arc(0.0776, 0.25, travel[1] - 0.2, 6).map(([zz, yy]) => [xx + 0.013, yy, zz]),
+        0.0008,
+        6,
+      ),
+      ink,
+    );
+    qd.text(label, [xx, -0.011, -0.0757], 0.0055, Math.PI, ink);
+    // Friction knob under each slot.
+    qd.add(
+      place(
+        lathe(
+          [
+            [0, 0],
+            [0.013, 0],
+            [0.0145, 0.004],
+            [0.0138, 0.012],
+            [0.009, 0.0155],
+            [0, 0.0162],
+          ],
+          16,
+        ).rotateX(-Math.PI / 2),
+        [xx, -0.056, -0.075],
+      ),
+      black,
+    );
     const g = group(q, `Beaver-quadrant-${i}`, [xx, 0.05, 0]),
       dd = detailKit(g, g.name);
-    dd.rod([0, 0, 0], [0, 0.12, 0], 0.007, m.metal);
-    ellipsoid(dd, [0, 0.145, 0], [0.025, 0.035, 0.025], color, 12);
+    // Flat alloy lever raked toward the pilot, out of the slot.
+    const top = [0, 0.1, -0.034],
+      tilt = Math.atan2(top[2], top[1]),
+      length = Math.hypot(top[1], top[2]);
+    dd.add(
+      place(
+        roundedBox([0.0075, length, 0.013], 0.002, 1),
+        [0, top[1] / 2, top[2] / 2],
+        [tilt, 0, 0],
+      ),
+      m.metal,
+    );
+    if (i === 0) {
+      dd.add(bar(top, [0.074, top[1] + 0.006, top[2] - 0.006], 0.0048, 14), m.metal);
+      dd.add(new T.SphereGeometry(0.019, 18, 12), P.black, [0.088, top[1] + 0.008, top[2] - 0.008]);
+    } else if (i === 1)
+      dd.add(
+        place(roundedBox([0.046, 0.022, 0.012], 0.005), [0, top[1] + 0.01, top[2]], [tilt, 0, 0]),
+        P.black,
+      );
+    else
+      dd.add(
+        place(
+          lathe(
+            [
+              [0.004, 0],
+              [0.011, 0.002],
+              [0.0155, 0.008],
+              [0.0158, 0.019],
+              [0.012, 0.025],
+              [0, 0.026],
+            ],
+            18,
+          ),
+          top,
+          [tilt, 0, 0],
+        ),
+        P.black,
+      );
     dd.finish();
     if (source)
       bindings.push({ node: g.name, source, property: 'rotation', axis: 'x', scale: 0.65 });
-    qd.text(label, [xx, 0.058, -0.08], 0.005, Math.PI, black);
-    qd.add(new T.CylinderGeometry(0.018, 0.018, 0.022, 12).rotateX(Math.PI / 2), black, [
-      xx,
-      -0.055,
-      -0.13,
-    ]);
   }
+  qd.add(place(roundedBox([0.236, 0.012, 0.004], 0.0018), [0, -0.03, -0.0765]), m.metal);
   qd.finish();
   ins.pointer('flap-indicator', at(412, 485, -0.025), 0.022, 'flapPosition', [
     [0, -1.1],
@@ -870,8 +1274,9 @@ function beaverCockpit(root, m, sections) {
   }
   for (let i = 0; i < 10; i++) {
     const u = 638 + i * 25;
-    d.rod(at(u, 770, -0.027), at(u, 763, -0.043), 0.003, m.metal);
-    d.text(['BAT', 'GEN', 'PITOT', 'LTS', 'NAV'][i % 5], at(u, 753, -0.028), 0.0045, Math.PI, ink);
+    // Bat-handle toggles on the panel face (they floated 3-4 cm proud of it as bare rods).
+    switchGeometry(offsetKit(d, at(u, 768, -0.0005)), { style: 'toggle' });
+    d.text(['BAT', 'GEN', 'PITOT', 'LTS', 'NAV'][i % 5], at(u, 754, -0.002), 0.0045, Math.PI, ink);
   }
   for (const [u, v, w, h, label] of [
     [229, 719, 70, 63, 'FUEL'],
@@ -879,6 +1284,8 @@ function beaverCockpit(root, m, sections) {
     [420, 719, 75, 63, 'IGNITION'],
   ]) {
     d.box([w * k, h * k, 0.012], at(u, v, -0.014), m.dark);
+    // The ignition (magneto) switch is a control station with its own legend (end of function).
+    if (label === 'IGNITION') continue;
     d.text(label, at(u, v - 14, -0.025), 0.008, Math.PI, ink);
     if (label !== 'CHECKLIST') pt.knob(x(u), y(v + 5), z - 0.04, 0.018);
     else
@@ -886,11 +1293,56 @@ function beaverCockpit(root, m, sections) {
         d.rod(at(u - 35, v - 4 + j * 7, -0.025), at(u + 35, v - 4 + j * 7, -0.025), 0.0008, ink);
   }
   // Throw-over column and one control wheel, neutral left seat configuration.
+  // A grey column out of a rubber boot on the toe board, a cast elbow, and the throw-over arm
+  // curving up and across to the wheel hub (N4787C photo: painted tube arm).
   const col = group(cabin, 'Beaver-column', [0, 1.41, 2.62]),
     cd = detailKit(col, col.name);
-  cd.rod([0, -0.25, 0], [0, 0.45, 0], 0.052, m.metal);
-  ellipsoid(cd, [0, 0.4, 0], [0.11, 0.2, 0.11], black, 16);
-  cd.rod([0, 0.44, 0], [0.38, 0.67, 0.04], 0.047, liner);
+  cd.add(
+    lathe(
+      [
+        [0, -0.275],
+        [0.062, -0.275],
+        [0.058, -0.258],
+        [0.045, -0.248],
+        [0.043, -0.232],
+        [0.034, -0.222],
+        [0.033, -0.206],
+        [0.03, -0.195],
+        [0, -0.195],
+      ],
+      18,
+      28,
+    ),
+    P.tread,
+  );
+  cd.add(bar([0, -0.21, 0], [0, 0.4, 0], 0.025, 16), P.steel);
+  cd.add(
+    lathe(
+      [
+        [0, 0.38],
+        [0.031, 0.38],
+        [0.034, 0.405],
+        [0.03, 0.44],
+        [0, 0.45],
+      ],
+      16,
+    ),
+    P.steel,
+  );
+  cd.add(
+    tube(
+      [
+        [0, 0.42, 0],
+        [0.035, 0.49, 0.004],
+        [0.13, 0.585, 0.016],
+        [0.27, 0.65, 0.03],
+        [0.365, 0.668, 0.036],
+      ],
+      0.02,
+      14,
+    ),
+    P.steel,
+  );
   cd.finish();
   bindings.push({
     node: col.name,
@@ -899,25 +1351,71 @@ function beaverCockpit(root, m, sections) {
     axis: 'x',
     scale: -0.14,
   });
+  // The DHC wheel: a boss, two spokes to a dished lower bar, and two horns wrapped in leather.
   const wheel = group(col, 'Beaver-wheel', [0.38, 0.67, 0.02]),
     wd = detailKit(wheel, wheel.name);
-  outline(
-    wd,
-    [
-      [-0.17, 0.1, 0],
-      [-0.19, 0.06, 0],
-      [-0.17, -0.065, 0],
-      [0.17, -0.065, 0],
-      [0.19, 0.06, 0],
-      [0.17, 0.1, 0],
-    ],
-    0.018,
-    black,
-    false,
+  wd.add(
+    lathe(
+      [
+        [0, 0],
+        [0.031, 0],
+        [0.033, 0.012],
+        [0.03, 0.03],
+        [0.022, 0.038],
+        [0, 0.04],
+      ],
+      18,
+    )
+      .rotateX(-Math.PI / 2)
+      .translate(0, 0, 0.016),
+    m.dark,
   );
-  wd.rod([-0.16, -0.04, 0], [0, 0, 0], 0.012, m.metal);
-  wd.rod([0.16, -0.04, 0], [0, 0, 0], 0.012, m.metal);
-  ellipsoid(wd, [0, 0, -0.01], [0.03, 0.03, 0.018], m.metal, 12);
+  wd.add(
+    tube(
+      [
+        [-0.168, 0.004, -0.012],
+        [-0.15, -0.05, -0.012],
+        [-0.075, -0.072, -0.01],
+        [0.075, -0.072, -0.01],
+        [0.15, -0.05, -0.012],
+        [0.168, 0.004, -0.012],
+      ],
+      0.0125,
+      14,
+    ),
+    m.dark,
+  );
+  for (const s of [-1, 1]) {
+    wd.add(
+      tube(
+        [
+          [0, 0, -0.008],
+          [s * 0.04, -0.035, -0.009],
+          [s * 0.075, -0.07, -0.01],
+        ],
+        0.0105,
+        12,
+      ),
+      m.dark,
+    );
+    const sections = [
+      [0, 0.0128],
+      [0.012, 0.0158],
+      [0.04, 0.0168],
+      [0.07, 0.0166],
+      [0.09, 0.0148],
+      [0.1, 0.0095],
+      [0.104, 0.004],
+    ];
+    wd.add(
+      place(
+        loftUp(sections.map(([yy, r]) => ({ y: yy, points: contour(0, 0, r, r * 1.12, 16, 2.1) }))),
+        [s * 0.168, 0.002, -0.012],
+        [0, 0, -s * 0.14],
+      ),
+      seat,
+    );
+  }
   wd.finish();
   bindings.push({
     node: wheel.name,
@@ -928,12 +1426,68 @@ function beaverCockpit(root, m, sections) {
   });
   // Roof trim handwheels, floor flap pump and oil filler are modeled as mechanical details.
   for (const x of [-0.045, 0.045])
-    d.add(new T.TorusGeometry(0.058, 0.008, 6, 24).rotateY(Math.PI / 2), black, [x, 2.73, 2.28]);
-  d.add(new T.TorusGeometry(0.048, 0.007, 6, 24).rotateY(Math.PI / 2), black, [0, 2.73, 2.05]);
+    d.add(new T.TorusGeometry(0.058, 0.008, 10, 32).rotateY(Math.PI / 2), black, [x, 2.73, 2.28]);
+  d.add(new T.TorusGeometry(0.048, 0.007, 10, 32).rotateY(Math.PI / 2), black, [0, 2.73, 2.05]);
+  // Hydraulic hand pump between the seats: the barrel lies on the floor, the long handle rises
+  // inboard of the right seat to a rubber grip; the flap selector on the panel picks the
+  // direction (FLAPS placard, flap indicator above the six-pack).
+  d.add(bar([-0.14, 1.118, 2.34], [-0.14, 1.118, 2.07], 0.027, 16), m.metal);
+  d.add(bar([-0.14, 1.118, 2.07], [-0.14, 1.118, 2.04], 0.02, 16), m.metal);
+  d.add(roundedBox([0.07, 0.03, 0.05], 0.006), m.metal, [-0.14, 1.1, 2.2]);
+  d.add(
+    tube(
+      [
+        [-0.14, 1.118, 2.34],
+        [-0.12, 1.1, 2.42],
+        [-0.05, 1.1, 2.5],
+      ],
+      0.005,
+      8,
+    ),
+    m.dark,
+  );
   const pump = group(cabin, 'Beaver-flap-pump', [-0.14, 1.11, 2.2]),
     fd = detailKit(pump, pump.name);
-  fd.rod([0, 0, 0], [0, 0.32, -0.18], 0.015, m.metal);
-  fd.rod([-0.04, 0.32, -0.18], [0.04, 0.32, -0.18], 0.02, black);
+  fd.add(
+    lathe(
+      [
+        [0, -0.016],
+        [0.02, -0.016],
+        [0.02, 0.016],
+        [0, 0.016],
+      ],
+      16,
+    ).rotateZ(Math.PI / 2),
+    m.metal,
+  );
+  fd.add(
+    tube(
+      [
+        [0, 0, 0],
+        [0.012, 0.2, -0.065],
+        [0.066, 0.47, -0.135],
+      ],
+      0.0105,
+      14,
+    ),
+    m.metal,
+  );
+  const gripAxis = new T.Vector3(0.054, 0.27, -0.07).normalize();
+  fd.add(
+    lathe(
+      [
+        [0, 0],
+        [0.015, 0],
+        [0.0175, 0.008],
+        [0.0178, 0.07],
+        [0.015, 0.082],
+        [0, 0.084],
+      ],
+      16,
+    ).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), gripAxis)),
+    black,
+    [0.064, 0.46, -0.133],
+  );
   fd.finish();
   bindings.push({
     node: pump.name,
@@ -952,13 +1506,16 @@ function beaverCockpit(root, m, sections) {
       [0.62, 1.09, 2.5],
       [0.62, 1.34, 3.1],
       [-0.62, 1.34, 3.1],
-    ],
+    ].map(([x, y, zz]) => [
+      Math.sign(x) * Math.min(0.62, skinHalfWidth(sections, zz, y) - 0.025),
+      y,
+      zz,
+    ]),
     m.dark,
     [0, 1, -1],
   );
   for (const side of [-1, 1]) {
-    d.box([0.025, 0.3, 1.2], [side * 0.7, 1.4, 2.1], liner);
-    d.rod([side * 0.67, 1.68, 2.6], [side * 0.67, 1.68, 2.12], 0.021, m.dark);
+    d.add(bar([side * 0.67, 1.68, 2.6], [side * 0.67, 1.68, 2.12], 0.021, 14), m.dark);
     for (const sign of [-1, 1]) {
       const pedal = group(cabin, `Beaver-pedal-${side}-${sign}`, [
           side * 0.33 + sign * 0.09,
@@ -966,14 +1523,7 @@ function beaverCockpit(root, m, sections) {
           3.02,
         ]),
         dd = detailKit(pedal, pedal.name);
-      dd.box([0.14, 0.11, 0.022], [0, 0, 0], m.metal);
-      for (let j = 0; j < 4; j++)
-        dd.rod(
-          [-0.06, -0.035 + j * 0.022, -0.014],
-          [0.06, -0.035 + j * 0.022, -0.014],
-          0.0025,
-          black,
-        );
+      beaverPedal(dd, sign, m.metal);
       dd.finish();
       bindings.push({
         node: pedal.name,
@@ -985,22 +1535,99 @@ function beaverCockpit(root, m, sections) {
       });
     }
   }
-  for (const [x, z] of [
-    [0.34, 2.16],
-    [-0.34, 2.16],
-    [0.34, 1.15],
-    [-0.34, 1.15],
-    [0.34, 0.25],
-    [-0.34, 0.25],
+  // The rear bench sits where the cabin narrows and the belly rises: a narrower pair, a little
+  // forward, keeps it inside the skin (full-size seats stood out of both sides).
+  for (const [x, z, w] of [
+    [0.34, 2.16, 0.48],
+    [-0.34, 2.16, 0.48],
+    [0.34, 1.15, 0.48],
+    [-0.34, 1.15, 0.48],
+    [0.265, 0.4, 0.4],
+    [-0.265, 0.4, 0.4],
   ]) {
-    const lift = z > 2 ? 0.455 : 0;
-    beveledBox(d, [0.48, 0.11, 0.45], [x, 1.32 + lift, z], seat, 0.04);
-    beveledBox(d, [0.46, 0.6, 0.13], [x, 1.65 + lift, z - 0.2], seat, 0.04);
+    const lift = z > 2 ? 0.41 : 0,
+      n = w / 0.48;
+    beveledBox(d, [w, 0.11, 0.45], [x, 1.32 + lift, z], seat, 0.04);
+    beveledBox(d, [0.46 * n, 0.6, 0.13], [x, 1.65 + lift, z - 0.2], seat, 0.04);
     for (const side of [-1, 1])
-      d.rod([x + side * 0.19, 1.07, z], [x + side * 0.19, 1.28 + lift, z], 0.018, m.metal);
-    d.rod([x - 0.2, 1.4 + lift, z - 0.14], [x + 0.18, 1.4 + lift, z + 0.13], 0.013, liner);
+      d.rod(
+        [x + side * 0.19 * n, z < 1 ? 1.17 : 1.09, z],
+        [x + side * 0.19 * n, 1.28 + lift, z],
+        0.018,
+        m.metal,
+      );
+    d.rod([x - 0.2 * n, 1.4 + lift, z - 0.14], [x + 0.18 * n, 1.4 + lift, z + 0.13], 0.013, liner);
     d.box([0.05, 0.014, 0.03], [x + 0.04, 1.415 + lift, z + 0.04], m.metal);
   }
+  // Fit the cockpit to the airframe: a grey glare-shield face from the panel top up to the
+  // windscreen sill and the grey-green firewall below it close the fuselage just ahead of the
+  // panel, and trimmed liners run along both sides from the floor to under the windows, so no
+  // ivory skin shows round the panel, in the footwells or along the sidewalls.
+  cockpitBulkhead(d, root, { z: 3.18, yFrom: 1.96, yTo: 2.42, material: face });
+  cockpitBulkhead(d, root, { z: 3.18, yFrom: 1.08, yTo: 1.96, material: face });
+  cockpitLiner(d, root, {
+    zFrom: 0,
+    zTo: 3.17,
+    yFrom: 1.1,
+    yTo: 1.31,
+    material: liner,
+    zSteps: 12,
+    ySteps: 3,
+  });
+  // The flat sides above, with the door and cabin windows cut through and a dark reveal round
+  // each opening.
+  for (const { side, wall, holes } of sideWalls) {
+    const inboard = ([px, py, pz]) => [px - side * 0.012, py, pz];
+    sheet(
+      d,
+      wall.map(inboard),
+      liner,
+      [-side, 0, 0],
+      holes.map((h) => h.map(inboard)),
+    );
+    for (const h of holes) outline(d, h.map(inboard), 0.006, m.dark);
+  }
+  // Headliner from the windscreen's aft frame back over the cabin, and dark trim inside both
+  // windscreen frames (they are painted ivory outside).
+  headliner(d, sections, 2, 6, [2, 1, 0, 13, 12], liner);
+  // The front frame is seen from behind and above, the aft one from below: each trim sits on the
+  // face the pilot sees.
+  for (const [i, dy, dz] of [
+    [1, -0.004, -0.016],
+    [2, -0.015, -0.004],
+  ])
+    outline(
+      d,
+      [12, 13, 0, 1, 2].map((j) => {
+        // Kept inside the skin and under the glass: 0.015 inboard of the sides.
+        const [px, py, pz] = insetPoint(sections, i, j, 0.015);
+        return [px, py + 0.015 + dy, pz + dz];
+      }),
+      0.012,
+      m.dark,
+      false,
+    );
   d.finish();
-  return { nodes: ['cockpit'], sources, derived, bindings };
+  // Where the real controls are (PSM 1-2-1 panel diagram): the ignition switch on the lower left
+  // panel, the parking brake pull handle under the panel's lower edge. Stations are in the model
+  // frame, so they follow the airframe's tail-down pose.
+  const mount = (point) => ({ at: pose(point), rotation: [-angle, 0, 0] });
+  const stations = [
+    {
+      action: 'engine',
+      style: 'rotary',
+      ...mount(at(420, 726, -0.0205)),
+      label: 'IGNITION',
+      labelAt: [0, 0.03, -0.002],
+    },
+    {
+      action: 'brake',
+      style: 'tee',
+      ...mount(at(229, 768, -0.001)),
+      label: 'PARK BRAKE',
+      labelAt: [-0.064, -0.002, -0.002],
+      labelHeight: 0.0065,
+    },
+  ];
+  return { nodes: ['cockpit'], sources, derived, bindings, stations };
 }

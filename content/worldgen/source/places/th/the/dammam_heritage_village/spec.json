@@ -1,0 +1,202 @@
+{
+  "id": "dammam_heritage_village",
+  "assetId": "molen.worldgen.structure.dammam_heritage_village",
+  "title": "Dammam Heritage Village",
+  "category": "museum",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 50.1206131,
+    "latitude": 26.4919366
+  },
+  "visualBrief": "Model the five-story purpose-built sand-clad museum with round corner bastions, crenellations, arched dark doors and windows, and recessed upper terraces. Use official guide and visible exterior photographs for the exterior sequence.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z is the three-arch visitor frontage. Published attraction locator supplies a provisional anchor. Site review must resolve the main block center, forecourt approach and frontage bearing."
+  },
+  "sourceFacts": {
+    "reportedStoreys": 5,
+    "appearance": "Sand-colored fortress walls, rounded end towers, light battlements and pointed visitor arches"
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.ithra.com/application/files/4417/0539/2124/Guide_Ithra_-English.pdf#page=10",
+    "https://steller.co/p/heritage-village-3JjXkxhFdc7FbGE2GqySpdX",
+    "https://maaleam.com/en/sa/dammam/dammam-heritage-village",
+    "https://www.thrillophilia.com/tours/half-day-dammam-sightseeing-tour"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      50.1206131,
+      26.4919366
+    ],
+    "heading": -0.2,
+    "groundModelY": 0,
+    "source": "https://steller.co/p/heritage-village-3JjXkxhFdc7FbGE2GqySpdX",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z is the three-arch visitor frontage. Published attraction locator supplies a provisional anchor. Site review must resolve the main block center, forecourt approach and frontage bearing. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/the/dammam_heritage_village/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plaster": {
+        "graph": "plaster_tadelakt",
+        "slot": "wall",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_sandstone",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "lime": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "wood": {
+        "graph": "wood_plain",
+        "slot": "door",
+        "roughness": 0.86,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "plaster": {
+            "graph": "plaster_tadelakt",
+            "slot": "wall",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "lime": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "wood": {
+            "graph": "wood_plain",
+            "slot": "door",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        69,
+        39,
+        90
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -66,
+        42,
+        -81
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        14,
+        9,
+        40
+      ],
+      "lookAt": [
+        0,
+        8,
+        15
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    52,
+    21.75,
+    38
+  ],
+  "actualBounds": {
+    "min": [
+      -26,
+      0,
+      -18
+    ],
+    "max": [
+      26,
+      21.75,
+      20
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_tadelakt",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3410,
+    "vertices": 6900,
+    "materials": 4,
+    "bytes": 292132,
+    "sha256": "sha256:5e9e4974d1048366df63975517e96af7ef4459415eb2cf0baadb4ee306545a13"
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "id": "putian_sports_center_stadium",
+  "assetId": "molen.worldgen.structure.putian_sports_center_stadium",
+  "title": "Putian Sports Center Stadium",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 119.02355,
+    "latitude": 25.43842
+  },
+  "visualBrief": "A local athletics and football bowl with exposed exterior structure, a roof over main stands and a visible running track.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the approximate public stand approach. Confirm the principal outdoor bowl footprint before setting exact yaw."
+  },
+  "sourceFacts": {
+    "modelScope": "principal outdoor stadium"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://tyj.fujian.gov.cn/zwgk/gsgg/201805/P020180511570194709053.pdf#page=1",
+    "https://www.nfty.com.cn/index.php?a=index&aid=1157&c=View&m=home",
+    "https://www.sport.gov.cn/n14471/n14484/n14521/c682882/content.html",
+    "https://mapcarta.com/W1424332851",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      119.02355,
+      25.43842
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1424332851",
+    "sourceDocument": "site-reference.json",
+    "note": "Named sports campus anchors the historic provincial games stadium. It is different from the indoor sports hall and associated training facilities at the same campus."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wss/putian_sports_center_stadium/models/putian-sports-center-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "ground": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "track": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          },
+          "seat": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.88
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "stadium-and-track",
+      "position": [
+        156,
+        77,
+        190
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "main-stand-and-approach",
+      "position": [
+        51,
+        10,
+        92
+      ],
+      "lookAt": [
+        0,
+        16,
+        8
+      ],
+      "fov": 54
+    },
+    {
+      "name": "stadium-roofs",
+      "position": [
+        -124,
+        121,
+        -164
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    262.83599853515625,
+    30.735977172851562,
+    189.98641967773438
+  ],
+  "actualBounds": {
+    "min": [
+      -131.41799926757812,
+      0,
+      -95.98759460449219
+    ],
+    "max": [
+      131.41799926757812,
+      30.735977172851562,
+      93.99882507324219
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8236,
+    "vertices": 19248,
+    "materials": 7,
+    "bytes": 795868,
+    "sha256": "sha256:4c531c8f5268fa400fbce7d4b4be13b95c82adbffcc0f01726fdbb72691aed51"
+  }
+}

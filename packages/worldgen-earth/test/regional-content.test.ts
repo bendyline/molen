@@ -264,4 +264,61 @@ describe('composable regional content', () => {
     expect(generate(createRegionalEnvironment({ atlas, catalogs: [doc] }, 1))).toEqual(sets);
     expect(environment.at(0, 0).scatter).toBeUndefined();
   });
+
+  it('adds each place its shore on top of its habitat, never taking the habitat ground', () => {
+    const atlas = structuredClone(ECOLOGY_ATLAS_EXAMPLE);
+    atlas.regions = [
+      { id: 1, name: 'West desert', biome: 13, realm: 'Test' },
+      { id: 2, name: 'East forest', biome: 4, realm: 'Test' },
+    ];
+    atlas.rows[4] = [18, 1, 18, 2];
+    const doc = catalog();
+    // Shores everywhere, with their own kind in the forest; ids sort before the habitats'.
+    const shore = (id: string, model: string): ScatterDoc => ({
+      ...scatter(id, model),
+      surface: { default: '#ff00ff', colors: {} },
+    });
+    doc.scatters.push(
+      shore('test.a_shore', 'builtin:rock'),
+      shore('test.a_wet_shore', 'builtin:shrub'),
+    );
+    doc.profiles.push(
+      { id: 'test.shores', title: 'Shores', priority: 0, match: {}, shore: 'test.a_shore' },
+      {
+        id: 'test.wet_shores',
+        title: 'Wet shores',
+        priority: 1,
+        match: { biomes: [4] },
+        shore: 'test.a_wet_shore',
+      },
+    );
+    const library = createRegionalLibrary([doc]);
+    const desert = library.select({
+      ecoregion: { id: 1, name: 'West desert', biome: 13, realm: 'Test' },
+    });
+    expect([desert.scatter?.id, desert.shore?.id, desert.shoreProfile]).toEqual([
+      'test.scrub',
+      'test.a_shore',
+      'test.shores',
+    ]);
+    const environment = createRegionalEnvironment({ atlas, catalogs: [doc] }, 1);
+    const z = projectWgs84(0, 45)[1];
+    const composed = environment.scatter([-500, z, 500, z + 1000]);
+    if (composed === undefined) throw new Error('Missing composed scatter');
+    expect(composed.doc.surface.default).toBe('#808080');
+    const accepts = (source: string, x: number): boolean | undefined => {
+      const rule = composed.doc.rules.find((r) => r.id.startsWith(`${source}@`));
+      if (rule === undefined) throw new Error(`no rule from ${source}`);
+      return composed.acceptsRule?.(rule, x, 500);
+    };
+    // West of the ecoregion boundary the desert's shore, east of it the forest's own.
+    expect([accepts('test.a_shore', 100), accepts('test.a_shore', 900)]).toEqual([true, false]);
+    expect([accepts('test.a_wet_shore', 100), accepts('test.a_wet_shore', 900)]).toEqual([
+      false,
+      true,
+    ]);
+    expect([accepts('test.scrub', 100), accepts('test.trees', 900)]).toEqual([true, true]);
+    doc.scatters = doc.scatters.filter((s) => s.id !== 'test.a_wet_shore');
+    expect(() => createRegionalLibrary([doc])).toThrow(/Missing regional shore scatter/);
+  });
 });

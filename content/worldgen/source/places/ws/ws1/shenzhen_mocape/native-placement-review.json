@@ -1,0 +1,125 @@
+{
+  "reviewedOn": "2026-12-01",
+  "status": "approved-preview",
+  "scope": "Medium-fi exterior",
+  "app": "World Explorer WebGL",
+  "asset": "molen.worldgen.structure.shenzhen_mocape",
+  "sourceHash": "sha256:1cfb408fe2f6e42b4f004a5a3e9c411b36c91e147d28d5f277c73a061da0f801",
+  "runtimeHash": "sha256:c9b0e0a81979f7b22b1f8e9a4ebe5971edfb7f40b973b8064f31a863d5b1d9ac",
+  "placement": "content/earth/source/placements/ws/ws1/shenzhen.mocape.json",
+  "site": {
+    "anchor": [
+      114.05673,
+      22.54852
+    ],
+    "heading": 0,
+    "elevation": 6.092017186922561,
+    "datum": "sea-level"
+  },
+  "findings": "The new south stair meets the graded pavement and retains the raised landing. A framed west foyer aligns with the mapped public entrance. The plaza, surrounding streets and neighboring buildings remain present.",
+  "limitations": "The west foyer and terrain transition are representative medium-fi exterior details.",
+  "terrain": {
+    "package": "shenzhen-mocape-exact",
+    "files": [
+      {
+        "path": "elevation.pmtiles",
+        "bytes": 179018,
+        "sha256": "cfde106122a9262a643bdd2cdef18dfa7b61d63bfab04e2655498512464a414a"
+      },
+      {
+        "path": "world.pmtiles",
+        "bytes": 16128,
+        "sha256": "2daa8e78a87251a2096341cde30f08783fb3a21cc709ea9d3ed98a871d0433e9"
+      }
+    ],
+    "recipe": "Retained standard viewer Mapzen z15 elevation and exact OpenStreetMap building outline.",
+    "outsidePavement": "Map road grade and street fit are standard settings. No terrain or transportation masks were added."
+  },
+  "footprint": {
+    "way": "456331569",
+    "mainEntryNode": "5271710039",
+    "maskOnlyOccupiesMappedBuilding": true,
+    "nearbyBuildingsPreserved": 44,
+    "vestibuleArea": 43.757999999999925,
+    "vestibuleWithinMapped": 42.15232705252288
+  },
+  "geometry": {
+    "baseline": {
+      "sourceHash": "sha256:7f66892cee395ca1bc4f58f31b6e700761cfcbfdc13fcd3f9f8e38fb808695a1",
+      "runtimeHash": "sha256:72e8638f668c444a9bf85c0f6c88d21a69d1bc073131cbfadcbced358fb63456",
+      "frameHash": "sha256:f13d61a29e122806f384c9be6138d31b839a75923fda15c48fb5d6b62c9ef802",
+      "toeClearance": [
+        2.4585400376337816,
+        2.5723157979876703,
+        2.2975277483585046
+      ]
+    },
+    "scheme": "Lower south stair toe to the graded pavement, add internal podium and stair substructure, and mark the mapped west foyer.",
+    "upperLandingHeightMeters": 10,
+    "highestRoofMeters": 40.10983657836914,
+    "sourceLimits": "The public entrance is a framed exterior approximation at the mapped west recess. The model does not reconstruct exact indoor levels or a usable visitor route."
+  },
+  "references": [
+    {
+      "url": "https://www.openstreetmap.org/way/456331569",
+      "fact": "Occupied building boundary."
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/5271710039",
+      "fact": "Mapped main west entrance."
+    },
+    {
+      "url": "https://www.bollinger-grohmann.com/en.projects.mocape-museum.html",
+      "fact": "Reinforced concrete podium and +10 m civic level."
+    },
+    {
+      "url": "https://www.azuremagazine.com/article/coop-himmelblau-mocape-shenzhen/",
+      "fact": "Documented exterior grand stair and raised civic level."
+    }
+  ],
+  "detailLevels": [
+    {
+      "name": "skyline",
+      "hash": "sha256:03b8dbd89a4c2c32200d5a8522bf9c40ba049fd6444ff42a2b3f7a699f2f3cfb",
+      "triangles": 388
+    },
+    {
+      "name": "district",
+      "hash": "sha256:14cf4e2cf441b13f60da6af2bc657458a09d721b6d4d5863830be7b59b703423",
+      "triangles": 694
+    },
+    {
+      "name": "street",
+      "hash": "sha256:c9796b608dd08145eca3d2145f29ed8e7597548cb1d93965c5721b95bb57b18b",
+      "triangles": 7416
+    },
+    {
+      "name": "closeup",
+      "hash": "sha256:c9796b608dd08145eca3d2145f29ed8e7597548cb1d93965c5721b95bb57b18b",
+      "triangles": 7416
+    }
+  ],
+  "frames": [
+    {
+      "name": "south-stair-toe",
+      "screenshot": ".artifacts/top-100-landmarks/mocape-fit-resume/entry-trial/native/south-stair-toe.png",
+      "browserReceipt": ".artifacts/top-100-landmarks/mocape-fit-resume/entry-trial/native/south-stair-toe.json",
+      "frameHash": "sha256:459b03a2bf030dcd5cff1eeb145ff8d971ebbb1c34791fca7291da67f6d06b62",
+      "tier": "street"
+    },
+    {
+      "name": "west-foyer",
+      "screenshot": ".artifacts/top-100-landmarks/mocape-fit-resume/entry-trial/native/west-foyer.png",
+      "browserReceipt": ".artifacts/top-100-landmarks/mocape-fit-resume/entry-trial/native/west-foyer.json",
+      "frameHash": "sha256:eba656d071e78c6f6a609c8c948e164f6598f292cefc67b102aa04a7fe1c517f",
+      "tier": "street"
+    },
+    {
+      "name": "context-from-southeast",
+      "screenshot": ".artifacts/top-100-landmarks/mocape-fit-resume/entry-trial/native/context-from-southeast.png",
+      "browserReceipt": ".artifacts/top-100-landmarks/mocape-fit-resume/entry-trial/native/context-from-southeast.json",
+      "frameHash": "sha256:fc3e5337e1d4886e997f1220b394aa99987862d440a6240767581b684e6e044e",
+      "tier": "street"
+    }
+  ]
+}

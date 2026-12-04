@@ -1,0 +1,216 @@
+{
+  "id": "gaddafi_stadium_lahore",
+  "assetId": "molen.worldgen.structure.gaddafi_stadium_lahore",
+  "title": "Gaddafi Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 74.33346,
+    "latitude": 31.51339
+  },
+  "visualBrief": "Open cricket bowl with stepped green seating, glazed end pavilions and four elevated floodlight arrays, based on the 2025 redevelopment.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points to Jinnah End in the model. Its approximate east-southeast placement follows the stadium-side locality point and awaits signed map verification.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "opened": 1959,
+    "reopenedAfterUpgrade": 2025,
+    "publishedGroundBoundaryMeters": {
+      "straight": 75,
+      "square": [
+        67,
+        70
+      ]
+    },
+    "lightTowers": 4
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.pcb.com.pk/press-release-detail/completion-of-gaddafi-stadium-in-117-days-a-remarkable-milestone.html",
+    "https://www.pcb.com.pk/press-release-detail/pcb-s-stadium-upgrade-projects-transform-pakistan-s-cricketing-landscape-in-2025-.html",
+    "https://commons.wikimedia.org/wiki/File:Gaddafi_Stadium_2025.jpg",
+    "https://cricketpakistan.com.pk/en/news/detail/pcb-rename-pavilions-at-gaddafi-stadium-ahead-of-champions-trophy-2025",
+    "https://www.business-standard.com/cricket/champions-trophy/champions-trophy-2025-sa-vs-nz-pitch-report-lahore-stadium-s-key-stats-125030401371_1.html",
+    "https://mapcarta.com/W172700971",
+    "https://pitb.gov.pk/system/files/DC-15.pdf#page=82",
+    "https://whc.unesco.org/en/list/171/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      74.33346,
+      31.51339
+    ],
+    "heading": 1.23,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W172700971",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OpenStreetMap stadium way supplies the draft center. PCB and March 2025 drone imagery document the updated pavilions and open bowl. A separate PITB venue-side point informs the draft axis. Exact pavilion azimuth, outline and terrain require native fit."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tts/gaddafi_stadium_lahore/models/gaddafi-cricket-bowl.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "brick": {
+            "graph": "brick",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.54,
+            "metallic": 0.15
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "turf": {
+            "localRef": "palette:#efffee",
+            "slot": "wall",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.37,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model depicts the post-renovation exterior and open field. Seating colors, tower elevations, stairs, pavilion footprints and the slight roof curves are estimated from public photos.",
+    "Individual seats, entrance structures beyond the bowl and stadium interiors are outside the model scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "bowl-overview",
+      "position": [
+        186,
+        177,
+        -212
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "field-and-pavilions",
+      "position": [
+        32,
+        300,
+        83
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 63
+    },
+    {
+      "name": "jinnah-end",
+      "position": [
+        -56,
+        19,
+        33
+      ],
+      "lookAt": [
+        0,
+        18,
+        105
+      ],
+      "fov": 66
+    },
+    {
+      "name": "outside-the-bowl",
+      "position": [
+        178,
+        35,
+        217
+      ],
+      "lookAt": [
+        0,
+        10,
+        4
+      ],
+      "fov": 62
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    252,
+    57.150001525878906,
+    262
+  ],
+  "actualBounds": {
+    "min": [
+      -126,
+      0,
+      -131
+    ],
+    "max": [
+      126,
+      57.150001525878906,
+      131
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7810,
+    "vertices": 15516,
+    "materials": 6,
+    "bytes": 655832,
+    "sha256": "sha256:d1a8be2c395167de1732d3ca8ba93ca06dd662b0965de6c26fc8e1937de69cc5"
+  }
+}

@@ -984,6 +984,8 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                   "flat",
                   "gable",
                   "hip",
+                  "half-hip",
+                  "gablet",
                   "pyramid",
                   "shed",
                   "mansard",
@@ -1399,6 +1401,160 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                 "style"
               ],
               "additionalProperties": false
+            },
+            "crossGable": {
+              "type": "object",
+              "properties": {
+                "probability": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Chance a qualifying building gets a cross gable."
+                },
+                "width": {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "type": "number",
+                      "description": "Minimum gable width as a share of the wall it stands on (0.2 to 0.6)."
+                    },
+                    "max": {
+                      "type": "number",
+                      "description": "Maximum gable width as a share of the wall it stands on (0.2 to 0.6) (>= min)."
+                    }
+                  },
+                  "required": [
+                    "min",
+                    "max"
+                  ]
+                },
+                "when": {
+                  "type": "object",
+                  "properties": {
+                    "class": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match when any label equals or contains one of these words; \"house\" matches \"semidetached_house\" but not \"warehouse\"."
+                    },
+                    "notClass": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Reject when any label matches one of these words."
+                    },
+                    "contextClass": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Match the surrounding label (e.g. the land class); 'none' matches an absent context."
+                    },
+                    "notContextClass": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Reject when the surrounding label matches."
+                    },
+                    "areaMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Minimum footprint area in m²."
+                    },
+                    "areaMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Maximum footprint area in m²."
+                    },
+                    "heightMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Minimum known height in meters; never matches an unknown height."
+                    },
+                    "heightMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Maximum known height in meters; never matches an unknown height."
+                    },
+                    "hasHeight": {
+                      "type": "boolean",
+                      "description": "Require (true) or forbid (false) a known source height."
+                    },
+                    "levelsMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Minimum floor count; roof choices also use resolved estimates."
+                    },
+                    "levelsMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Maximum floor count; roof choices also use resolved estimates."
+                    },
+                    "elongationMin": {
+                      "type": "number",
+                      "minimum": 1,
+                      "description": "Minimum long/short axis ratio of the oriented bounding box (>= 1)."
+                    },
+                    "elongationMax": {
+                      "type": "number",
+                      "minimum": 1,
+                      "description": "Maximum long/short axis ratio of the oriented bounding box (>= 1)."
+                    },
+                    "rectangularityMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Minimum area / (width * depth), 0..1."
+                    },
+                    "rectangularityMax": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "Maximum area / (width * depth), 0..1."
+                    },
+                    "verticesMax": {
+                      "type": "integer",
+                      "minimum": 3,
+                      "maximum": 9007199254740991,
+                      "description": "Maximum outline vertex count after cleaning."
+                    },
+                    "holes": {
+                      "type": "boolean",
+                      "description": "Require (true) or forbid (false) holes (courtyards)."
+                    },
+                    "wingsMin": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "description": "Minimum roof wing count (archstyle rules only)."
+                    },
+                    "wingsMax": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "description": "Maximum roof wing count (archstyle rules only)."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "probability",
+                "width"
+              ],
+              "additionalProperties": false,
+              "description": "A gable on one long wall of a gable, hip, half-hip or gablet roof, its ridge running back into the slope. Kept at every tier that keeps the roof shape."
             }
           },
           "additionalProperties": false
@@ -2625,6 +2781,8 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
                 "flat",
                 "gable",
                 "hip",
+                "half-hip",
+                "gablet",
                 "pyramid",
                 "shed",
                 "mansard",

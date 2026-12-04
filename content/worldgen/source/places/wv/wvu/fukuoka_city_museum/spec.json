@@ -1,0 +1,184 @@
+{
+  "id": "fukuoka_city_museum",
+  "assetId": "molen.worldgen.structure.fukuoka_city_museum",
+  "title": "Fukuoka City Museum",
+  "category": "Cultural and civic buildings",
+  "collectionName": "Urban areas ranked 201–401",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 130.3530640247953,
+    "latitude": 33.58979049480556
+  },
+  "visualBrief": "Low gray twin gallery wings, dark horizontal glazing, an arched stone entry pavilion and the gently vaulted skylight over the central hall.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the south-southeast Museum Garden arrival, +X along the frontage toward the east.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "AXS Satow, Inc.",
+    "opened": "1990-10-18",
+    "storeys": 3,
+    "architecturalHeightMeters": 29,
+    "mainEavesHeightMeters": 20,
+    "officialBuildingAreaM2": 10088.56
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.city.fukuoka.lg.jp/zaisei/jigyo-suishin/ppp_pfi/documents/1_Long_short.pdf#page=10",
+    "https://museum.city.fukuoka.jp/about/pdf/information.pdf?20250908=#page=2",
+    "https://museum.city.fukuoka.jp/about/floormap.html",
+    "https://showcase.city.fukuoka.lg.jp/photo/img0653.html",
+    "https://thegate12.com/jp/spot/2671",
+    "https://museum.city.fukuoka.jp/topics/renewal/",
+    "https://www.openstreetmap.org/relation/11086122",
+    "https://www.openstreetmap.org/way/802100410",
+    "https://whc.unesco.org/en/list/1535/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      130.3530640247953,
+      33.58979049480556
+    ],
+    "heading": 0.14652500307561975,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/11086122",
+    "sourceDocument": "site-reference.json",
+    "note": "The signed orientation uses the long front and side walls of OSM relation 11086122. The separate covered central gateway is way 802100410. The outside side shelter and surrounding grounds remain independently mapped."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wv/wvu/fukuoka_city_museum/models/museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.83
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          },
+          "barrel": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.63
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.3
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The main museum and its forecourt gateway are modeled. Ornamental sculpture and the separately renovated garden and storage annex stay in the surrounding site layer. Rear fenestration is representative."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-entrance",
+      "position": [
+        79,
+        55,
+        119
+      ],
+      "lookAt": [
+        0,
+        12,
+        5
+      ],
+      "fov": 42
+    },
+    {
+      "name": "roof-and-rear",
+      "position": [
+        -71,
+        56,
+        -92
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    98.96728134155273,
+    38.190279960632324,
+    106.3034553527832
+  ],
+  "actualBounds": {
+    "min": [
+      -49.56332015991211,
+      -9.190279960632324,
+      -49.12345504760742
+    ],
+    "max": [
+      49.403961181640625,
+      29,
+      57.18000030517578
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1595,
+    "vertices": 3279,
+    "materials": 6,
+    "bytes": 140888,
+    "sha256": "sha256:d86807c5d84bd61f3f3ae5a05d4d9c11789570e3702160d53d4826ae0bd0b55e"
+  }
+}

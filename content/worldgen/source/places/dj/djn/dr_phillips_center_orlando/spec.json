@@ -1,0 +1,182 @@
+{
+  "id": "dr_phillips_center_orlando",
+  "assetId": "molen.worldgen.structure.dr_phillips_center_orlando",
+  "title": "Dr. Phillips Center for the Performing Arts",
+  "category": "performing arts center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -81.37667,
+    "latitude": 28.5377
+  },
+  "visualBrief": "Two pale auditorium masses back a continuous glass atrium and a broad tapered canopy. The overhang extends toward the downtown plaza.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Front +Z faces west toward the plaza at Magnolia Avenue. Provisional yaw."
+  },
+  "sourceFacts": {
+    "mainLobbyHeightMeters": 25.908,
+    "reportedWestCanopyOverhangMeters": 22.86,
+    "structuralEngineerCanopyExtensionMeters": 27.432
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.downtownorlando.com/Business/Developments/Dr.-Phillips-Center-for-the-Performing-Arts",
+    "https://www.orlandoarchitecture.org/dr-phillips-center",
+    "https://baseconsults.com/portfolio/dr-phillips-center-for-the-performing-arts-stage-1-and-2/",
+    "https://mapcarta.com/W556676174",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -81.37667,
+      28.5377
+    ],
+    "heading": -1.571,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/556676174",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the named arts center building center as the map anchor. Point the glass atrium and projecting canopy toward Magnolia Avenue. Fit separate hall and lobby polygons, the public approach, overhang clearance and rear service grades in the viewer."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dj/djn/dr_phillips_center_orlando/models/dr-phillips-center-orlando.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.64
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "glass-front-and-canopy",
+      "position": [
+        108,
+        61,
+        140
+      ],
+      "lookAt": [
+        0,
+        13,
+        5
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-theater-masses",
+      "position": [
+        -103,
+        72,
+        -132
+      ],
+      "lookAt": [
+        0,
+        15,
+        -1
+      ],
+      "fov": 47
+    },
+    {
+      "name": "west-entrance",
+      "position": [
+        43,
+        15,
+        105
+      ],
+      "lookAt": [
+        0,
+        16,
+        29
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    126.5,
+    34.400001525878906,
+    104.86000061035156
+  ],
+  "actualBounds": {
+    "min": [
+      -63,
+      0,
+      -52
+    ],
+    "max": [
+      63.5,
+      34.400001525878906,
+      52.86000061035156
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1388,
+    "vertices": 2784,
+    "materials": 5,
+    "bytes": 120112,
+    "sha256": "sha256:b9e9d341221af1fd833e0277212b85e0b8ec96eeed4c625d701aa9d309907e39"
+  }
+}

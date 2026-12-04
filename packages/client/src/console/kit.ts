@@ -402,16 +402,16 @@ function pedal(
 } {
   const group = new THREE.Group();
   const pad = new THREE.Group();
-  pad.add(box([width, height, 0.014], [0, height / 2, 0], material));
-  const treads = Math.max(2, Math.round(height / 0.02));
-  for (let i = 0; i < treads; i++)
-    pad.add(
-      box(
-        [width * 0.82, 0.006, 0.006],
-        [0, (height * (i + 0.6)) / (treads + 0.2), -0.009],
-        materials.tread,
-      ),
-    );
+  // A rounded plate under a raised rubber inset and a toe lip: rows of dark bars on a box read
+  // as an air vent once the part is enlarged.
+  const corner = Math.min(width, height) * 0.24;
+  const back = plate(width, height, corner, 0.012);
+  back.material = material;
+  back.position.set(0, height / 2, -0.006);
+  const inset = plate(width * 0.76, height * 0.7, corner * 0.75, 0.003);
+  inset.material = materials.tread;
+  inset.position.set(0, height * 0.49, -0.0095);
+  pad.add(back, inset, box([width * 0.86, 0.006, 0.012], [0, height - 0.005, -0.012], material));
   // Hinged at the floor, its top leaning forward, away from the foot: the treaded face looks up
   // and back at the operator. Pressing tips it further forward.
   pad.rotation.x = PEDAL_LEAN;
@@ -437,6 +437,64 @@ export function kitRudderPedals(): KitControl {
       const yaw = preview ?? signals.yawInput ?? 0;
       left.group.position.z = -yaw * 0.04;
       right.group.position.z = yaw * 0.04;
+    },
+    dispose: own(root),
+  };
+}
+
+/**
+ * An airplane's toe brakes: a pair of pedals on arms rising from the rudder bar, each pad hinged
+ * at its foot so its top tips forward when pressed, as most airplanes' pedals brake. Reads
+ * `brake` (the wheel brakes, also set by the parking brake); `preview` 1 presses them.
+ */
+export function kitToeBrakes(): KitControl {
+  const root = new THREE.Group();
+  const width = 0.075;
+  const height = 0.095;
+  const spacing = 0.1;
+  // The rudder bar the pedals stand on, across both.
+  root.add(
+    new THREE.Mesh(
+      new THREE.CylinderGeometry(0.0075, 0.0075, spacing + width + 0.02, 14).rotateZ(Math.PI / 2),
+      materials.alloy,
+    ),
+  );
+  const toes: THREE.Group[] = [];
+  for (const x of [spacing / 2, -spacing / 2]) {
+    const pedal = new THREE.Group();
+    pedal.position.x = x;
+    // Leaning forward from the bar like the rudder pedals.
+    pedal.rotation.x = PEDAL_LEAN;
+    const arm = 0.03;
+    pedal.add(box([0.013, arm, 0.007], [0, arm / 2, 0.004], materials.grey));
+    // The pad on a hinge pin across its foot, treaded as the kit's other pedals.
+    const hinge = new THREE.Group();
+    hinge.position.set(0, arm, 0);
+    hinge.add(
+      new THREE.Mesh(
+        new THREE.CylinderGeometry(0.0045, 0.0045, width * 0.7, 12).rotateZ(Math.PI / 2),
+        materials.grey,
+      ),
+    );
+    const corner = width * 0.24;
+    const pad = plate(width, height, corner, 0.012);
+    pad.material = materials.alloy;
+    pad.position.set(0, height / 2, -0.006);
+    const tread = plate(width * 0.76, height * 0.7, corner * 0.75, 0.003);
+    tread.material = materials.tread;
+    tread.position.set(0, height * 0.49, -0.0095);
+    const lip = box([width * 0.86, 0.006, 0.012], [0, height - 0.005, -0.012], materials.alloy);
+    hinge.add(pad, tread, lip);
+    pedal.add(hinge);
+    root.add(pedal);
+    toes.push(hinge);
+  }
+  return {
+    root,
+    moving: toes,
+    pose(signals, preview) {
+      const pressed = Math.max(0, Math.min(1, preview ?? signals.brake ?? 0));
+      for (const toe of toes) toe.rotation.x = pressed * 0.42;
     },
     dispose: own(root),
   };

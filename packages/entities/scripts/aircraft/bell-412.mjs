@@ -4,7 +4,15 @@
  */
 
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { roundedRegion, skinPatch, waterlines } from './huey.mjs';
+import { partPalette, pedalGeometry, stationMotion, switchGeometry } from './cockpit-parts.mjs';
+import {
+  hueyCollective,
+  hueyCyclic,
+  roundedRegion,
+  skinBacking,
+  skinPatch,
+  waterlines,
+} from './huey.mjs';
 import {
   beveledBox,
   cleanGeometry,
@@ -20,6 +28,9 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
+
+/** Cabin aft wall station, behind the side-facing seats at z -1.48. */
+const AFT_WALL = -1.72;
 export const bell412Frame = () => ({
   heli: true,
   fighter: false,
@@ -146,21 +157,7 @@ export function buildBell412(s) {
     d.rod([x + side * 0.025, 1.06, 0.98], [x + side * 0.025, 1.06, 0.82], 0.013, dark);
     for (const z of [1.62, 1.07])
       for (const y of [0.83, 1.84]) d.box([0.034, 0.075, 0.035], [x + side * 0.018, y, z], metal);
-    d.text('412 EP', [x + side * 0.008, 1.12, -0.52], 0.075, (side * Math.PI) / 2, seam);
-    const stripe = [
-      [x * 1.003, 0.86, 1.68],
-      [x * 1.003, 1.01, 1.68],
-      [x * 1.003, 1.01, -1.5],
-      [x * 1.003, 0.86, -1.5],
-    ];
-    sheet(d, stripe, red, [side, 0, 0]);
-    const aft = [
-      [side * 1.2, 0.86, -1.5],
-      [side * 1.2, 1.01, -1.5],
-      [side * 0.584, 1.48, -2.65],
-      [side * 0.584, 1.33, -2.65],
-    ];
-    sheet(d, aft, red, [side, 0, 0]);
+    // Cheatlines, fin colors and titles are painted by the liveries, not built as geometry.
     // Panel seams on the tapering flank, kept to its flat part between the rounded corners.
     for (const z of [-1.75, -2.12]) {
       const u = (-1.5 - z) / 1.15;
@@ -204,6 +201,16 @@ export function buildBell412(s) {
     skin = (t, a) => np(rowAt(t), a);
   const rowSteps = Array.from({ length: 29 }, (_, i) => (i * (rows.length - 1)) / 28),
     angleSteps = Array.from({ length: 25 }, (_, i) => ((i - 12) * Math.PI) / 24);
+  // The chin panes are lightly tinted, as on the Huey: through clear glass the bright ground under
+  // the nose read from the seat as bare white skin round the pedals.
+  const chinGlass = mat('412-chin-glazing', '#405754', {
+    transparent: true,
+    opacity: 0.66,
+    depthWrite: false,
+    side: T.DoubleSide,
+    roughness: 0.12,
+    metalness: 0.15,
+  });
   const chin = [-1, 1].map((side) => {
     const poly = roundedRegion(0.15, 3.3, 0.27, 1.52, 0.55, 0.16);
     return side > 0 ? poly : poly.map(([t, a]) => [t, -a]).reverse();
@@ -214,7 +221,7 @@ export function buildBell412(s) {
     rowSteps,
     angleSteps,
     paint,
-    chin.map((poly) => ({ poly, material: glass })),
+    chin.map((poly) => ({ poly, material: chinGlass })),
     [0, 1.0, 3.0],
   );
   // Footwell lining 3.5 cm inside the lower nose, open behind the chin windows so they read as
@@ -292,20 +299,22 @@ export function buildBell412(s) {
         bow = 0.05 * Math.sin(Math.PI * u) * Math.sin(Math.PI * f);
       return a.map((c, k) => c + (b[k] - c) * f + [side * u * 0.45, 0.55, 0.75][k] * bow);
     };
-    const lo = [],
-      hi = [];
-    for (let i = 0; i <= 5; i++) {
-      lo.push(screen(i / 5, 0));
-      hi.push(screen(i / 5, 1));
-    }
-    for (let i = 0; i < 5; i++)
+    // Columns sit on the nose skin's own angle steps, so the pane's foot and the skin's top edge
+    // are one polyline; five even columns left a chord up to 4 cm inside the curved nose.
+    const inner = Math.asin(0.035 / top[1]),
+      columns = [inner, ...angleSteps.filter((a) => a > inner)].map(
+        (a) => (top[1] * Math.sin(a) - 0.035) / (top[1] - 0.035),
+      ),
+      lo = columns.map((u) => screen(u, 0)),
+      hi = columns.map((u) => screen(u, 1));
+    for (let i = 0; i < columns.length - 1; i++)
       for (let k = 0; k < 3; k++)
         quad(
           d,
-          screen(i / 5, k / 3),
-          screen((i + 1) / 5, k / 3),
-          screen((i + 1) / 5, (k + 1) / 3),
-          screen(i / 5, (k + 1) / 3),
+          screen(columns[i], k / 3),
+          screen(columns[i + 1], k / 3),
+          screen(columns[i + 1], (k + 1) / 3),
+          screen(columns[i], (k + 1) / 3),
           glass,
           [side * 0.2, 0.4, 1],
         );
@@ -339,10 +348,11 @@ export function buildBell412(s) {
     outline(d, doorEdge, 0.006, seam);
     rivets(doorEdge);
     d.rod([side * 1.22, 1.04, 1.94], [side * 1.22, 1.04, 2.09], 0.015, dark);
-    // The roof quarter meets the cabin's rounded roof corner at z 1.68.
+    // The roof quarter meets the cabin's rounded roof corner at z 1.68. Its front edge is the
+    // windscreen's curved header itself: the chord between the header's ends left a crescent
+    // slot up to 6 cm deep that showed the rotor from the seat.
     const roof = [
-        [side * 0.035, 2.25, 2.56],
-        [side * 0.995, 2.205, 2.3],
+        ...hi,
         [side * 1.18, 2.11, 2.25],
         ...sections[0].points
           .slice(1, 5)
@@ -363,7 +373,7 @@ export function buildBell412(s) {
     outline(
       d,
       [onScreen(0.92, 0.04), onScreen(0.74, 0.3), onScreen(0.32, 0.22)],
-      0.013,
+      0.009,
       dark,
       false,
     );
@@ -565,17 +575,17 @@ export function buildBell412(s) {
     [-0.07, 1.73, -8.61],
     [-0.07, 1.6, -8.4],
   ];
-  sheet(d, fin, red, [-1, 0, 0]);
+  sheet(d, fin, paint, [-1, 0, 0]);
   sheet(
     d,
     fin.map((a) => [-a[0], a[1], a[2]]),
-    red,
+    paint,
     [1, 0, 0],
   );
   for (let i = 0; i < fin.length; i++) {
     const a = fin[i],
       b = fin[(i + 1) % fin.length];
-    quad(d, a, b, [-b[0], b[1], b[2]], [-a[0], a[1], a[2]], red, [0, 1, 0]);
+    quad(d, a, b, [-b[0], b[1], b[2]], [-a[0], a[1], a[2]], paint, [0, 1, 0]);
   }
   d.rod([0, 1.68, -8.4], [0, 1.48, -8.88], 0.024, metal);
   for (const side of [-1, 1]) {
@@ -616,11 +626,17 @@ export function buildBell412(s) {
       );
     d.box([0.27, 0.045, 0.56], [side * 1.38, 0.32, 1.5], dark);
     d.box([0.22, 0.035, 0.65], [side * 1.35, 0.22, 0.02], dark);
+    // The cabin step stands on two saddle brackets clamped to the skid tube; it used to hang
+    // 9 cm above the tube with nothing under it.
+    for (const z of [-0.2, 0.24]) d.box([0.06, 0.12, 0.05], [side * 1.39, 0.15, z], metal);
   }
   const mast = group(root, '412-mast', [0, 3.52, 0]),
     md = detailKit(mast, 'mast');
   md.rod([0, -0.45, 0], [0, 0.02, 0], 0.065, metal);
   md.ring(0.25, 0.035, [0, -0.24, 0], metal, 'y');
+  // The swashplate is a plate on the mast with that ring as its rim; the bare ring hung round
+  // the mast without touching it.
+  md.add(new T.CylinderGeometry(0.235, 0.235, 0.04, 20), metal, [0, -0.24, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, '412-head');
@@ -651,6 +667,9 @@ export function buildBell412(s) {
   const tr = group(root, 'tail-rotor', [0.2, 3.235, -8.88]),
     td = detailKit(tr, '412-tail-rotor');
   td.rod([-0.18, 0, 0], [0.1, 0, 0], 0.06, metal);
+  // The yoke across the hub that both blade roots bolt to: the blades used to start 8 cm clear
+  // of the shaft with nothing between.
+  td.box([0.046, 0.3, 0.1], [0.025, 0, 0], metal);
   for (const side of [-1, 1]) {
     td.box([0.035, 1.17, 0.23], [0.025, side * 0.72, 0], dark);
     td.box([0.037, 0.16, 0.23], [0.025, side * 1.22, 0], paint);
@@ -681,9 +700,11 @@ export function buildBell412(s) {
 }
 
 function cockpit412(root, m, sections) {
+  const parts = partPalette();
   const cabin = group(root, 'cockpit'),
     panelRoot = group(cabin, '412-instrument-panel'),
-    panel = mat('412-panel-gray', '#b3b8b5'),
+    // Charcoal, as in the cited INAER EC-IPM and AB-412 Griffon photographs (Commons).
+    panel = mat('412-panel-gray', '#2d3234'),
     cloth = mat('412-gray-fabric', '#69716d', { roughness: 0.95 }),
     floor = mat('412-floor', '#514d43'),
     bindings = [],
@@ -693,10 +714,43 @@ function cockpit412(root, m, sections) {
     // The 2.0 m width used before was a cabin-fit guess: it drew every dial 1.45 times too large
     // and put the hood through the windscreen.
     k = 0.0794 / 104;
+  // Line the painted skin round the cockpit (the walls under and between the door windows, the
+  // posts and the roof between the green roof windows) in dark gray trim: the double-sided ivory
+  // paint showed beside and below the panel and on the inside of the doors. The nose bulb has its
+  // own footwell lining.
+  // Aft of the cockpit the cabin walls and roof take the cabin's gray-beige trim.
+  {
+    const lining = mat('412-cockpit-lining', '#3d4341', { roughness: 0.92 }),
+      trim = mat('412-cabin-trim', '#8e8a7e', { roughness: 0.95 }),
+      ld = detailKit(cabin, '412-lining');
+    skinBacking(ld, root, {
+      materials: [m.paint, m.red],
+      inside: ([x, y, z]) =>
+        z > AFT_WALL + 0.01 &&
+        // The bulb's top rows and flanks too, where the footwell lining's edges stand 3.5 cm off
+        // the skin under the windscreen base and beside the panel ends.
+        (z < 2.93 || (z < 3.3 && (y > 1.33 || Math.abs(x) > 0.86))) &&
+        y > 0.72 &&
+        y < 2.3 &&
+        Math.abs(x) < 1.26,
+      lining: ([, , z]) => (z > 1.55 ? lining : trim),
+      toward: ([, , z]) => [0, 1.45, Math.min(z, 2.6)],
+    });
+    ld.finish();
+  }
   let d = detailKit(cabin, '412-cockpit-floor');
   // Clear of the belly and of the skin's lower chamfer, level with the door sills.
-  fittedFloor(d, sections, floor, { y: 0.7, front: 2.65, back: -1.5, width: 2.2 });
-  d.box([1.0, 1.3, 0.65], [0, 1.22, -1.92], m.paint);
+  fittedFloor(d, sections, floor, { y: 0.7, front: 2.65, back: AFT_WALL, width: 2.2 });
+  // Aft cabin wall just behind the side-facing seats: the skin's own section there, drawn a
+  // little inside it. A 1.3 m block stood here before; the belly rising to the boom cut through
+  // it, so its bottom showed below the aft fuselage, and the cabin ran on as a tunnel round it.
+  const [a, b] = [sections.at(-2), sections.at(-1)],
+    f = (a.z - AFT_WALL) / (a.z - b.z),
+    wall = a.points.map(([x, y], i) => {
+      const [bx, by] = b.points[i];
+      return [(x + (bx - x) * f) * 0.99, 1.5 + (y + (by - y) * f - 1.5) * 0.99, AFT_WALL];
+    });
+  sheet(d, wall, m.paint, [0, 0, 1]);
   d.finish();
   d = detailKit(panelRoot, '412-panel');
   // The hood top sits 0.32 m below the eye, low in the windscreen as in the side photographs.
@@ -868,37 +922,53 @@ function cockpit412(root, m, sections) {
   console.rotation.x = Math.PI / 2 - 0.18;
   const pd = detailKit(console, 'pedestal'),
     pt = panelTools(pd);
-  pd.box([0.57, 1.85, 0.12], [0, 0, 0.05], m.dark);
-  for (const [y, h] of [
-    [0.65, 0.42],
-    [0.16, 0.45],
-    [-0.37, 0.49],
-    [-0.78, 0.23],
+  // A narrow pedestal from under the panel back between the seats, filled with a stack of
+  // radio and nav control heads (AB-412 Griffon photograph): each a screwed plate with knobs,
+  // small amber windows and button rows, red switch guards at the top. Local -Z faces up.
+  pd.box([0.36, 1.85, 0.12], [0, 0, 0.05], m.dark);
+  const front = -0.022;
+  for (const [y, h, kind, label] of [
+    [0.83, 0.16, 'guards'],
+    [0.64, 0.19, 'radio', '118.00'],
+    [0.435, 0.19, 'radio', '121.50'],
+    [0.235, 0.17, 'keys', '7000'],
+    [0.04, 0.19, 'radio', '108.00'],
+    [-0.16, 0.17, 'knobs'],
+    [-0.36, 0.19, 'radio', '0350'],
+    [-0.56, 0.17, 'switches'],
+    [-0.77, 0.2, 'keys'],
   ]) {
-    pd.box([0.52, h, 0.012], [0, y, -0.018], m.seam);
+    pd.box([0.33, h, 0.012], [0, y, front + 0.006], m.seam);
     for (const side of [-1, 1])
       for (const yy of [-h * 0.42, h * 0.42])
-        pd.add(new T.SphereGeometry(0.005, 5, 3), m.metal, [side * 0.245, y + yy, -0.028]);
-  }
-  for (let row = 0; row < 4; row++)
-    for (let col = 0; col < 6; col++) {
-      const x = (col - 2.5) * 0.072,
-        y = 0.79 - row * 0.085;
-      pd.rod([x, y, -0.028], [x, y + 0.02, -0.056], 0.005, m.metal);
-      pd.text(row === 0 ? 'ON' : '', [x, y - 0.025, -0.03], 0.007, Math.PI, pd.ivory);
+        pd.add(new T.SphereGeometry(0.004, 5, 3), m.metal, [side * 0.152, y + yy, front]);
+    if (label) {
+      const wy = kind === 'radio' ? y + h * 0.18 : y + h * 0.26;
+      pd.box([0.13, 0.03, 0.004], [0, wy, front - 0.002], pd.dark);
+      pd.text(label, [0, wy, front - 0.0045], 0.013, Math.PI, pd.amber);
     }
-  for (const y of [0.3, 0.12, -0.11, -0.34]) {
-    pt.buttons(0, y, -0.04, 6, 0.065);
-    for (const x of [-0.21, 0.21]) pt.knob(x, y + 0.04, -0.047, 0.018);
-    pd.box([0.22, 0.028, 0.008], [0, y + 0.048, -0.03], pd.dark);
-    pd.text(y > 0.2 ? '118.00' : 'NAV', [0, y + 0.048, -0.037], 0.012, Math.PI, pd.amber);
+    if (kind === 'radio') {
+      for (const x of [-0.115, 0.115]) pt.knob(x, y + h * 0.12, front - 0.0065, 0.017);
+      for (const x of [-0.05, 0, 0.05]) pt.knob(x, y - h * 0.06, front - 0.0065, 0.008);
+      pt.buttons(0, y - h * 0.27, front - 0.0045, 5, 0.05);
+    } else if (kind === 'keys') {
+      const rows = label ? [y - h * 0.08, y - h * 0.32] : [y + h * 0.2, y - h * 0.05, y - h * 0.3];
+      for (const yy of rows) pt.buttons(0, yy, front - 0.0045, label ? 5 : 6, label ? 0.05 : 0.046);
+    } else if (kind === 'knobs') {
+      for (const yy of [y + h * 0.18, y - h * 0.2])
+        for (let i = 0; i < 4; i++) pt.knob((i - 1.5) * 0.075, yy, front - 0.0065, 0.011);
+    } else {
+      // Toggle rows; the top head carries two red guards over the outboard switches.
+      const count = kind === 'guards' ? 4 : 6;
+      for (let i = 0; i < count; i++) {
+        const x = (i - (count - 1) / 2) * (kind === 'guards' ? 0.07 : 0.05);
+        pd.rod([x, y - 0.01, front], [x, y + 0.01, front - 0.026], 0.0045, m.metal);
+        pd.text('ON', [x, y + h * 0.33, front - 0.0005], 0.0065, Math.PI, pd.ivory);
+        if (kind === 'guards' && Math.abs(x) > 0.07)
+          pd.box([0.03, 0.055, 0.03], [x, y, front - 0.015], m.red);
+      }
+    }
   }
-  for (const side of [-1, 1]) {
-    pd.box([0.045, 0.11, 0.028], [side * 0.14, 0.6, -0.05], m.red);
-    pd.rod([side * 0.14, 0.6, -0.07], [side * 0.14, 0.65, -0.09], 0.012, m.red);
-  }
-  for (let i = 0; i < 10; i++)
-    pd.box([0.033, 0.022, 0.008], [(i - 4.5) * 0.046, -0.78, -0.035], pd.ivory);
   pd.finish();
   const overhead = group(cabin, '412-overhead', [0, 2.17, 1.83]);
   overhead.rotation.x = -Math.PI / 2;
@@ -911,6 +981,22 @@ function cockpit412(root, m, sections) {
       od.rod([x, y, -0.03], [x, y + 0.015, -0.065], 0.005, m.metal);
       if (row % 2 === 0) od.text('ON', [x, y - 0.026, -0.032], 0.008, Math.PI, od.ivory);
     }
+  // Engine fuel switches, guarded, at the front of the overhead console (412EP flight manual):
+  // ENG 1 and ENG 2 move together as the engine master.
+  for (const [k, label] of [
+    [-1, 'ENG 1 FUEL'],
+    [1, 'ENG 2 FUEL'],
+  ]) {
+    const pivot = group(overhead, `412-engine-fuel-${k}`, [k * 0.07, -0.37, -0.0225]);
+    const pk = detailKit(pivot, pivot.name);
+    switchGeometry(pk, { style: 'guarded', scale: 1.15, palette: parts });
+    pk.finish();
+    pivot.userData.aircraftControl = {
+      action: 'engine',
+      motion: stationMotion('engine', 'guarded'),
+    };
+    od.text(label, [k * 0.07, -0.33, -0.0235], 0.0085, Math.PI, od.ivory);
+  }
   od.finish();
   const seat = (x, z, yaw = 0, crew = false) => {
     // The eye is fixed by the side view and the floor by the skin; crew cushions sit 0.8 m under it.
@@ -944,22 +1030,21 @@ function cockpit412(root, m, sections) {
   for (const side of [-1, 1]) {
     const x = side * 0.55;
     seat(x, 2.05, 0, true);
+    // UH-1N-style bent cyclic from its floor gaiter, the 412 grip with its coolie-hat trim switch.
     const stick = group(cabin, `412-cyclic-${side}`, [x, 0.7, 2.38]),
       sd = detailKit(stick, 'cyclic');
-    outline(
-      sd,
-      [
+    hueyCyclic(sd, {
+      path: [
         [0, 0, 0],
-        [0, 0.4, 0],
-        [0, 0.6, -0.12],
-        [0, 0.74, -0.12],
+        [0, 0.36, 0.004],
+        [0, 0.52, -0.06],
+        [0, 0.64, -0.115],
+        [0, 0.74, -0.125],
       ],
-      0.021,
-      m.dark,
-      false,
-    );
-    beveledBox(sd, [0.07, 0.15, 0.07], [0, 0.79, -0.12], m.dark, 0.01);
-    sd.box([0.018, 0.018, 0.01], [0, 0.87, -0.16], sd.red);
+      tubeMaterial: m.dark,
+      palette: parts,
+      grip: '412',
+    });
     sd.finish();
     bindings.push(
       { node: stick.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.16 },
@@ -967,9 +1052,8 @@ function cockpit412(root, m, sections) {
     );
     const collective = group(cabin, `412-collective-${side}`, [x + 0.26, 0.89, 1.86]),
       cd = detailKit(collective, 'collective');
-    cd.rod([0, 0, 0], [0, 0.15, 0.46], 0.025, m.dark);
-    cd.box([0.085, 0.065, 0.18], [0, 0.15, 0.46], m.dark);
-    for (const xx of [-0.025, 0.025]) cd.box([0.022, 0.013, 0.025], [xx, 0.19, 0.5], cd.red);
+    // Twin Pac: two twist-grip throttles in a row behind the pilot's switch box.
+    hueyCollective(cd, { end: [0, 0.15, 0.46], tubeMaterial: m.dark, palette: parts, twin: true });
     cd.finish();
     bindings.push({
       node: collective.name,
@@ -981,8 +1065,14 @@ function cockpit412(root, m, sections) {
     for (const j of [-1, 1]) {
       const pedal = group(cabin, `412-pedal-${side}-${j}`, [x + j * 0.13, 0.8, 3.1]),
         p = detailKit(pedal, 'pedal');
-      p.box([0.18, 0.08, 0.04], [0, 0, 0], m.dark);
-      p.rod([0, -0.1, 0.1], [0, 0, 0], 0.012, m.metal);
+      pedalGeometry(p, {
+        style: 'heli',
+        side: j,
+        scale: 1.15,
+        drop: 0.07,
+        lean: 0.4,
+        palette: parts,
+      });
       p.finish();
       bindings.push({
         node: pedal.name,

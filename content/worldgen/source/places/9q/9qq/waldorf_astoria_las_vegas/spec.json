@@ -1,0 +1,170 @@
+{
+  "id": "waldorf_astoria_las_vegas",
+  "assetId": "molen.worldgen.structure.waldorf_astoria_las_vegas",
+  "title": "Waldorf Astoria Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1743972,
+    "latitude": 36.1062
+  },
+  "visualBrief": "Angular paired glass planes · Muted vertical metal shadow-box pattern · Horizontal sky lobby above a quiet low podium",
+  "size": [
+    75.16500091552734,
+    172.25,
+    80.84199905395508
+  ],
+  "actualBounds": {
+    "min": [
+      -34.582000732421875,
+      -1.25,
+      -29.214000701904297
+    ],
+    "max": [
+      40.58300018310547,
+      171,
+      51.62799835205078
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.kpf.com/project/mandarin-oriental-las-vegas",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.openstreetmap.org/way/52194829",
+    "https://www.clarkcountynv.gov/adobe/assets/urn%3Aaaid%3Aaem%3A59dfc227-66bc-49f1-8a43-ba828a3ca18b/original/as/paradise-agenda-061323.pdf#page=94"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1743972,
+      36.1062
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": {
+      "outline": [
+        [
+          40.583,
+          -29.214
+        ],
+        [
+          31.134,
+          -4.092
+        ],
+        [
+          6.013,
+          6.294
+        ],
+        [
+          -1.929,
+          39.023
+        ],
+        [
+          -6.954,
+          39.741
+        ],
+        [
+          -9.852,
+          47.468
+        ],
+        [
+          -34.582,
+          51.628
+        ],
+        [
+          -20.463,
+          12.381
+        ],
+        [
+          -26.732,
+          10.211
+        ],
+        [
+          -17.327,
+          -15.417
+        ],
+        [
+          2.564,
+          -22.819
+        ],
+        [
+          2.564,
+          -15.345
+        ]
+      ],
+      "source": "https://www.openstreetmap.org/way/52194829",
+      "basis": "Inset from the named building way in standard World Explorer zoom-15 map. Attached CityCenter properties are separate ways."
+    },
+    "terrainElevation": 648.7,
+    "terrainBasis": "Bilinear reading of the unmodified standard viewer z14 Terrarium field retained in the Bellagio terrain-grid.json; endpoint grades and urban surface returns are approximate.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/waldorf_astoria_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The east entrance and sky-lobby bands are approximate. A shallow embedded skirt seats the podium at retained grade, and the southeast podium spans the mapped Harmon Place service tunnel."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        14.275249862670899,
+        3,
+        83.62799835205078
+      ],
+      "lookAt": [
+        3.000499725341797,
+        22,
+        11.206998825073242
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 844,
+    "vertices": 1760,
+    "materials": 5,
+    "bytes": 76708,
+    "sha256": "sha256:0f42fd4af8a497d7acbae41e26f835baa3e09246cf47c8d232f3e44e5cb52d53"
+  }
+}

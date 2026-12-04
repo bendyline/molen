@@ -1,0 +1,184 @@
+{
+  "id": "fisher_building_detroit",
+  "assetId": "molen.worldgen.structure.fisher_building_detroit",
+  "title": "Fisher Building",
+  "category": "office tower",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -83.07736,
+    "latitude": 42.36959
+  },
+  "sourceFacts": {
+    "towerHeightFeet": 442,
+    "towerOfficeStories": 28,
+    "wingStories": 11,
+    "completed": 1928
+  },
+  "visualBrief": "Albert Kahn setback Art Deco tower. Limestone and marble high-rise facade. Distinguishable central roof crown.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "West Grand Boulevard frontage. An 11-story wing extends away from the boulevard and the other west of the main tower.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/mi/mi0100/mi0175/data/mi0175data.pdf#page=2",
+    "https://npgallery.nps.gov/GetAsset/9e610927-b492-4412-82e3-afee4dd4d307#page=2",
+    "https://www.fisherbuilding.city/history",
+    "https://mapcarta.com/W112057847",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The measured height and L-plan organize the mesh. Window bay spacing, wing depths and minor crest ornament are estimated from exterior photographs.",
+    "The unbuilt additional towers and arcade interiors are outside the exterior model."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard and green crown",
+      "position": [
+        -137,
+        85,
+        163
+      ],
+      "lookAt": [
+        -11,
+        59,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "north and west wings",
+      "position": [
+        125,
+        162,
+        -124
+      ],
+      "lookAt": [
+        -10,
+        65,
+        -13
+      ],
+      "fov": 52
+    },
+    {
+      "name": "main marble arcade frontage",
+      "position": [
+        54,
+        25,
+        104
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dps/fisher_building_detroit/models/fisher-building.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_marble",
+            "slot": "wall",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "clay_fired",
+            "slot": "roof",
+            "roughness": 0.72,
+            "metallic": 0
+          },
+          "gold": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.51,
+            "metallic": 0.19
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed office glazing",
+            "slot": "window",
+            "doubleSided": true,
+            "roughness": 0.31,
+            "metallic": 0.03
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    100.46999740600586,
+    134.72000122070312,
+    105.52999877929688
+  ],
+  "actualBounds": {
+    "min": [
+      -70.19999694824219,
+      0,
+      -70.25
+    ],
+    "max": [
+      30.270000457763672,
+      134.72000122070312,
+      35.279998779296875
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4244,
+    "vertices": 8538,
+    "materials": 6,
+    "bytes": 361988,
+    "sha256": "sha256:d1a6adff3a9a3ef6d5b3efacfc534faf26108ea39db4a68376c1e4ab180b6ed4"
+  }
+}

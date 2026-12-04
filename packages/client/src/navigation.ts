@@ -23,6 +23,15 @@ export {
 } from './navigation/controls';
 export { FlyController, type FlyControllerOptions } from './navigation/fly';
 export {
+  AIRCRAFT_FLYBY,
+  collisionObstruction,
+  FlybyCamera,
+  type FlybySight,
+  type FlybyTuning,
+  VEHICLE_FLYBY,
+  WALKER_FLYBY,
+} from './navigation/flyby-camera';
+export {
   FollowController,
   type FollowControllerOptions,
   type FollowSubject,
@@ -71,13 +80,25 @@ export {
   type TouchZone,
   type TouchZoneRect,
 } from './navigation/touch-lever';
+export {
+  VIEW_ZOOM_DEFAULTS,
+  VIEW_ZOOM_MAX,
+  VIEW_ZOOM_MIN,
+  ViewZoom,
+  type ViewZoomView,
+  zoomedFov,
+} from './navigation/view-zoom';
 export { WalkCollision, type WalkCollisionOptions } from './navigation/walk-collision';
 export {
+  CLIMB_OUT_RISE,
   RUN_SPEED,
+  SWIM_DEPTH,
   SWIM_SPEED,
   WALK_EYE_HEIGHT,
   WALK_PLACEMENT_RADIUS,
   WALK_SPEED,
+  WALK_WATER_HYSTERESIS,
   WalkController,
   type WalkInput,
+  type WalkWater,
 } from './navigation/walk-controller';

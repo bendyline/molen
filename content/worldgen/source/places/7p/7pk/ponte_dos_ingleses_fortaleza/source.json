@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ponte_dos_ingleses_fortaleza",
+  "kind": "static-structure",
+  "title": "Ponte dos Ingleses",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ponte_dos_ingleses_fortaleza",
+        "output": "assets/places/7p/7pk/ponte_dos_ingleses_fortaleza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:292ccaa2cf90134dcc870a2c3e5411f9a0eadc69182e3060084f8282f1939f30"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

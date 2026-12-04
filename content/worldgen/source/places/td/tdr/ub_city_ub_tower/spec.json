@@ -1,0 +1,225 @@
+{
+  "id": "ub_city_ub_tower",
+  "assetId": "molen.worldgen.structure.ub_city_ub_tower",
+  "title": "UB Tower at UB City",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 77.5958333,
+    "latitude": 12.97175
+  },
+  "visualBrief": "Pale stone and tall blue glazing in vertical bays, with a pilastered classical podium and stepped green copper crown over the principal UB City office tower.",
+  "size": [
+    51,
+    123.62999999523163,
+    42
+  ],
+  "actualBounds": {
+    "min": [
+      -25.5,
+      -0.6299999952316284,
+      -20
+    ],
+    "max": [
+      25.5,
+      123,
+      22
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "reportedHeightMeters": 123,
+    "developer": "Prestige Group and UB Group",
+    "approximateTowerFloorCount": 20
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://ubcitybangalore.in/about/",
+    "https://commons.wikimedia.org/wiki/File:UB_Tower_Bangalore.jpg",
+    "https://commons.wikimedia.org/wiki/File:UB_Tower_as_seen_from_from_UB_City_mall.jpg",
+    "https://en.wikipedia.org/wiki/UB_City",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      77.5958333,
+      12.97175
+    ],
+    "heading": -3.11757,
+    "groundModelY": 0,
+    "source": "https://ubcitybangalore.in/about/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The public point covers the wider complex. The exact UB Tower center, native footprint correspondence, terrain contact and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The source covers the principal UB Tower and immediate street-facing podium. Neighboring UB City buildings remain separate.",
+    "Window spacing and the exact roof finish are photographic reconstructions."
+  ],
+  "qaCameras": [
+    {
+      "name": "ub-tower-oblique",
+      "position": [
+        74,
+        76,
+        169
+      ],
+      "lookAt": [
+        0,
+        56,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "vittal-mallya-front",
+      "position": [
+        14,
+        15,
+        86
+      ],
+      "lookAt": [
+        0,
+        37,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "green-crown",
+      "position": [
+        53,
+        131,
+        -69
+      ],
+      "lookAt": [
+        0,
+        105,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/td/tdr/ub_city_ub_tower/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.76
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.75
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.35,
+        "roughness": 0.5
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque office curtain wall",
+        "roughness": 0.3
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.76
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.75
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.35,
+            "roughness": 0.5
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque office curtain wall",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.76
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.75
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.35,
+            "roughness": 0.5
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque office curtain wall",
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7760,
+    "vertices": 15296,
+    "materials": 4,
+    "bytes": 646504,
+    "sha256": "sha256:5b6e6ac5584f100b6528d7277657280bf7a60734375e2177e3903e40ec4a0be9"
+  }
+}

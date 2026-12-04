@@ -1,0 +1,197 @@
+{
+  "id": "grand_theatre_national_dakar",
+  "assetId": "molen.worldgen.structure.grand_theatre_national_dakar",
+  "title": "Grand Théâtre National Doudou Ndiaye Coumba Rose",
+  "category": "theatre",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -17.436397827041077,
+    "latitude": 14.67935876572871
+  },
+  "visualBrief": "A monumental pale contemporary theater with a long striped colonnade, deep green horizontal entrance band, central stairs and stepped auditorium roof.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the provisional southwest forecourt. Local X follows the long outline, oriented northwest–southeast.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "openedYear": 2011,
+    "nominalDimensionsMeters": [
+      110,
+      70
+    ],
+    "reportedFloors": 6
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.senegal-online.com/culture-au-senegal/le-theatre-au-senegal/",
+    "https://www.artenim.com/museum-management",
+    "https://www.openstreetmap.org/way/234204438",
+    "https://whc.unesco.org/en/list/26/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -17.436397827041077,
+      14.67935876572871
+    ],
+    "heading": -0.8242,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/234204438",
+    "sourceDocument": "site-reference.json",
+    "note": "The named theater way supplies its exact footprint ring and centroid. The long outline agrees with a published 110 × 70 m envelope. The southwest broad side is provisionally treated as the main forecourt facing the open boulevard. Vestibule footprint, arrival orientation and grade need native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ed/ede/grand_theatre_national_dakar/models/grand-theatre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "panel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The asset covers the main theater and immediate steps. The museum, esplanade sculptures, parking and neighboring facilities stay separate.",
+    "The shape follows the mapped envelope and urban frontage imagery. Colonnade spacing, fly-loft height and side details are estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "theatre-forecourt",
+      "position": [
+        44,
+        25,
+        121
+      ],
+      "lookAt": [
+        0,
+        13,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "colonnade-and-stair",
+      "position": [
+        -14,
+        7,
+        65
+      ],
+      "lookAt": [
+        0,
+        13,
+        28
+      ],
+      "fov": 65
+    },
+    {
+      "name": "roof-and-entrance",
+      "position": [
+        83,
+        66,
+        65
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "rear-auditorium-mass",
+      "position": [
+        -70,
+        53,
+        -82
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    110,
+    31.280000686645508,
+    73.84000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -55,
+      0,
+      -34.040000915527344
+    ],
+    "max": [
+      55,
+      31.280000686645508,
+      39.79999923706055
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2728,
+    "vertices": 5440,
+    "materials": 5,
+    "bytes": 231820,
+    "sha256": "sha256:1e6ced492bb2bacb8e2c8799086da699b21c366c0757e97490db0df3b611edc3"
+  }
+}

@@ -38,6 +38,19 @@ export interface WalkCollisionOptions {
    * rays need the trees' extent, not their leaves.
    */
   instanceBounds?: boolean;
+  /**
+   * Leave out soft geometry, meshes marked `userData.walkSoft` (default false): the shrubs, hedges
+   * and saplings worldgen scatters along streets and in yards. A walker stops at a bush, but a car
+   * that met one at a kerb crashed as into a brick wall; vehicles drive through them.
+   */
+  ignoreSoft?: boolean;
+  /**
+   * Collide with a tree's trunk alone where its mesh carries one (`userData.walkTrunk`, a geometry
+   * in the mesh's own frame, placed by each instance's matrix as the mesh's own geometry is), in
+   * place of the tree as drawn (default false). A car that met a branch over the kerb, or a low
+   * crown over the road, stopped as at a wall; it still stops at the trunk.
+   */
+  ignoreBranches?: boolean;
 }
 
 interface CollisionMesh {
@@ -65,8 +78,11 @@ function requireFinite(value: number, name: string, allowZero: boolean): number 
  * building cells) are walked through a per-geometry
  * spatial index, so a rebuild costs the triangles near the subject rather than the whole tile.
  * Meshes opt out with `userData.walkIgnore`, and water materials (`userData.terrainWaterMaterial`)
- * are never solid. Land cover is a solid walking surface: its visible elevation can differ from
- * bare terrain, and full-tile land cover can replace the bare surface altogether.
+ * are never solid. Soft meshes (`userData.walkSoft`: shrubs, hedges, saplings) are solid unless
+ * the neighborhood is built with `ignoreSoft`, as a vehicle's is, and a tree that carries its
+ * trunk (`userData.walkTrunk`) is only that trunk with `ignoreBranches`, as a vehicle's is too.
+ * Land cover is a solid walking surface: its visible elevation can differ from bare terrain, and
+ * full-tile land cover can replace the bare surface altogether.
  * A group whose contents lie within an X/Z rectangle of its own frame declares it as
  * `userData.walkFootprint` (`[minX, minZ, maxX, maxZ]`, like a terrain tile): a scan skips the
  * whole group when that rectangle is out of reach.
@@ -81,6 +97,8 @@ export class WalkCollision {
   private readonly rescanIntervalMs: number;
   private readonly now: () => number;
   private readonly instanceBounds: boolean;
+  private readonly ignoreSoft: boolean;
+  private readonly ignoreBranches: boolean;
   private meshes: CollisionMesh[] = [];
   private initialized = false;
   /** Vertical center of the current neighborhood, or undefined when it spans the whole column. */
@@ -106,6 +124,8 @@ export class WalkCollision {
     this.rescanIntervalMs = requireFinite(resolved.rescanIntervalMs ?? 0, 'rescanIntervalMs', true);
     this.now = resolved.now ?? (() => performance.now());
     this.instanceBounds = resolved.instanceBounds ?? false;
+    this.ignoreSoft = resolved.ignoreSoft ?? false;
+    this.ignoreBranches = resolved.ignoreBranches ?? false;
   }
 
   /**
@@ -182,6 +202,7 @@ export class WalkCollision {
         return;
       if (this.ignoreVehicles && (object.userData.vehicleIds || object.userData.vehicleGeometry))
         return;
+      if (this.ignoreSoft && object.userData.walkSoft === true) return;
       const materials = Array.isArray(object.material) ? object.material : [object.material];
       // Water is a visual surface, not a solid floor.
       if (materials.every((material) => material.userData.terrainWaterMaterial === true)) return;
@@ -291,8 +312,17 @@ export class WalkCollision {
       bounds.min.y <= maxY &&
       bounds.max.y >= minY;
     for (const { mesh, matrix, count } of meshes) {
-      // A batch's model, whose spatial index every batch of that model shares.
-      const geometry = isInstanceBatch(mesh) ? mesh.sourceGeometry : mesh.geometry;
+      // A tree's trunk in place of the tree, or else a batch's model, whose spatial index every
+      // batch of that model shares.
+      const trunk = this.ignoreBranches
+        ? (mesh.userData.walkTrunk as THREE.BufferGeometry | undefined)
+        : undefined;
+      const geometry =
+        trunk?.isBufferGeometry === true
+          ? trunk
+          : isInstanceBatch(mesh)
+            ? mesh.sourceGeometry
+            : mesh.geometry;
       const position = geometry.getAttribute('position');
       if (position === undefined) continue;
       geometryBounds(geometry);

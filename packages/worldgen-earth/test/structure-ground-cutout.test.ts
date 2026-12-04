@@ -248,12 +248,19 @@ describe('geographic structure ground cutouts', () => {
         renderBuildings: false,
       }),
       water = native.getObjectByName('semantic:water') as THREE.Mesh;
+    // Ground deeper than a walker stands under the lake is left whole for the water to hide, so
+    // only the structure's opening cuts it; ground just under the surface is cut by the lake
+    // itself (terrain's UNDERWATER_GROUND_KEPT, 2 m), with or without the structure.
     const scene = new THREE.Group(),
       ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(100, 100).rotateX(-Math.PI / 2).translate(50, -3, 50),
+      ),
+      shallow = new THREE.Mesh(
         new THREE.PlaneGeometry(100, 100).rotateX(-Math.PI / 2).translate(50, 0, 50),
       );
     markTerrainGroundSurface(ground);
-    scene.add(ground, native);
+    markTerrainGroundSurface(shallow);
+    scene.add(ground, shallow, native);
     const originalWater = water.geometry,
       originalGround = ground.geometry,
       cuts = new TerrainGroundCutoutController();
@@ -266,6 +273,7 @@ describe('geographic structure ground cutouts', () => {
       cuts.update(scene);
       expect(area(water.geometry)).toBeCloseTo(mode === 'loaded' ? 6525 - 192 : 6525, 2);
       expect(area(ground.geometry)).toBeCloseTo(mode === 'loaded' ? 10000 - 192 : 10000, 2);
+      expect(area(shallow.geometry)).toBeCloseTo(10000 - 6525, 2);
       const remote = new THREE.Raycaster(
         new THREE.Vector3(87, 50, 87),
         new THREE.Vector3(0, -1, 0),
@@ -275,12 +283,14 @@ describe('geographic structure ground cutouts', () => {
       cuts.update(scene);
       expect(water.geometry).toBe(originalWater);
       expect(ground.geometry).toBe(originalGround);
+      expect(area(shallow.geometry)).toBeCloseTo(10000 - 6525, 2);
     } finally {
       cuts.dispose();
       renderers.dispose();
       models.dispose();
       water.geometry.dispose();
       ground.geometry.dispose();
+      shallow.geometry.dispose();
       warning.mockRestore();
     }
   });
@@ -656,6 +666,74 @@ describe('geographic structure ground cutouts', () => {
       const entry = { ...base, groundCutout: { outline: primary, outlines, basis: 'test' } };
       expect(() => createStructureIndex(catalog(entry))).toThrow('ground cutout');
       expect(getSchema('structure-placements')?.zod.safeParse(catalog(entry)).success).toBe(false);
+    }
+  });
+});
+
+describe('landmarks a scene stands in for', () => {
+  it('hides a placed landmark by id everywhere, also when placed later, and shows it again', async () => {
+    const models = new StructureModelLibrary(async () =>
+      new THREE.Group().add(
+        new THREE.Mesh(new THREE.BoxGeometry(8, 12, 6), new THREE.MeshStandardMaterial()),
+      ),
+    );
+    const entry: StructurePlacement = {
+      ...base,
+      groundCutout: undefined as never,
+      scene: { ref: 'great-wheel', enterDistance: 300 },
+    };
+    delete (entry as { groundCutout?: unknown }).groundCutout;
+    registerStructurePlacementsSchema();
+    const schema = getSchema('structure-placements')?.zod;
+    if (!schema) throw new Error('Missing placements schema');
+    expect(schema.safeParse(catalog(entry)).success).toBe(true);
+    expect(
+      schema.safeParse(
+        catalog({ ...entry, scene: { ref: 'great-wheel', enterDistance: 300, exitDistance: 100 } }),
+      ).success,
+    ).toBe(false);
+    expect(schema.safeParse(catalog({ ...entry, scene: { ref: '' } as never })).success).toBe(
+      false,
+    );
+    const r = createWorldgenSemanticRenderers(pack, {
+      structures: createStructureIndex(catalog(entry)),
+      structureObjects: models,
+      roads: { renderTransportation: false },
+      generator: {
+        generate: async () => ({
+          placements: [],
+          records: [],
+          stats: emptyWorldgenStats(),
+          hash: 'empty',
+          skippedByOwnership: 0,
+          clippedPieces: 0,
+        }),
+        dispose() {},
+      },
+    });
+    const abort = new AbortController();
+    try {
+      const first = await r.humanFeatures.createTile(
+        createEmptyTerrainSemanticTile(),
+        context(abort.signal),
+      );
+      const placed = (root: THREE.Object3D | undefined) => root?.getObjectByName('structure:bowl');
+      expect(placed(first)?.visible).toBe(true);
+      r.setStructureHidden('bowl', true);
+      expect(placed(first)?.visible).toBe(false);
+      // A copy placed while it is hidden (another tile, another level) is hidden too.
+      const second = await r.humanFeatures.createTile(
+        createEmptyTerrainSemanticTile(),
+        context(abort.signal),
+      );
+      expect(placed(second)?.visible).toBe(false);
+      r.setStructureHidden('bowl', false);
+      expect(placed(first)?.visible).toBe(true);
+      expect(placed(second)?.visible).toBe(true);
+      if (first) r.humanFeatures.disposeTile?.(first);
+      if (second) r.humanFeatures.disposeTile?.(second);
+    } finally {
+      r.dispose();
     }
   });
 });

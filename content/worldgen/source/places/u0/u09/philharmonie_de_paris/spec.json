@@ -1,0 +1,228 @@
+{
+  "id": "philharmonie_de_paris",
+  "assetId": "molen.worldgen.structure.philharmonie_de_paris",
+  "title": "Philharmonie de Paris",
+  "category": "concert-hall",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.39419,
+    "latitude": 48.89191
+  },
+  "visualBrief": "Silver faceted concert hall built as a rising walkable hill, with overlapping metallic ribbons, a diagonal blade and a dark folded public entry.",
+  "size": [
+    164,
+    52.41999998688698,
+    106
+  ],
+  "actualBounds": {
+    "min": [
+      -84,
+      -0.41999998688697815,
+      -49
+    ],
+    "max": [
+      80,
+      52,
+      57
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the Fontaine-aux-Lions and Porte de Pantin public approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Public belvedere is 37 m above grade. Project documentation gives 52 m for the crest screen, with an east-west relationship to the ring road.",
+    "The official venue describes monumental stair and separate park and Porte de Pantin access."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.jeannouvel.com/en/projects/philharmonie-de-paris/",
+    "https://philharmoniedeparis.fr/fr/informations-pratiques/le-lieu",
+    "https://deneb.philharmoniedeparis.fr/uploads/documents/5ff599c908a2e_dp_philharmonie_-_f.pdf#page=6",
+    "https://www.senat.fr/rap/r12-055/r12-0554.html",
+    "https://commons.wikimedia.org/wiki/Monuments_historiques_in_Paris_XIXe_arrondissement",
+    "https://mapcarta.com/W21502894"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      2.39419,
+      48.89191
+    ],
+    "heading": -0.495696,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W21502894",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Mapped venue way 21502894 supplies a draft center. The official entrance description and mapped Fontaine aux Lions establish the southwestern public approach. Exact diagonal screen alignment and grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The fold plan, paving and panel repeats are simplified visual interpretations.",
+    "The neighboring Cité de la musique and park are outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "metal-hill",
+      "position": [
+        116,
+        79,
+        143
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "approach-stairs",
+      "position": [
+        13,
+        15,
+        150
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "park-folds",
+      "position": [
+        -154,
+        102,
+        -148
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u0/u09/philharmonie_de_paris/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.78
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.38,
+        "roughness": 0.48
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.81
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Dark recessed concert-hall glazing",
+        "roughness": 0.35,
+        "metallic": 0.31
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.78
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.38,
+            "roughness": 0.48
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark recessed concert-hall glazing",
+            "roughness": 0.35,
+            "metallic": 0.31
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.78
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.38,
+            "roughness": 0.48
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark recessed concert-hall glazing",
+            "roughness": 0.35,
+            "metallic": 0.31
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1801,
+    "vertices": 4623,
+    "materials": 4,
+    "bytes": 190764,
+    "sha256": "sha256:922ed00cad6aa8cf1abd2b78ebda974fd3d3f5c068d2db69f8c19d5327133a5f"
+  }
+}

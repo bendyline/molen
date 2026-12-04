@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arizona_capitol_museum_phoenix",
+  "kind": "static-structure",
+  "title": "Arizona Capitol Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arizona_capitol_museum_phoenix",
+        "output": "assets/places/9t/9tb/arizona_capitol_museum_phoenix/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a32f48ddcefe4dc6ca45801ac19fc6387ae2955d07b4fc27f4c891ba093812c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/copper-dome-and-tufa.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

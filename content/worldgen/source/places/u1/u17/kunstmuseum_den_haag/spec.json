@@ -1,0 +1,184 @@
+{
+  "id": "kunstmuseum_den_haag",
+  "assetId": "molen.worldgen.structure.kunstmuseum_den_haag",
+  "title": "Kunstmuseum Den Haag",
+  "category": "art museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 4.28065,
+    "latitude": 52.089887
+  },
+  "sourceFacts": {
+    "opened": 1935,
+    "architect": "Hendrik Petrus Berlage"
+  },
+  "visualBrief": "Cubist volumes of honey-yellow brick with bronze window rhythms. Low glazed roof galleries, taller central blocks and copper-colored edges. Long covered public approach between paired pools.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The trial front points southwest toward Stadhouderslaan and the long covered entry walk between two shallow pools.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.kunstmuseum.nl/en/museum/our-story/museum-building",
+    "https://www.kunstmuseum.nl/en/collection/gemeentemuseum-den-haag",
+    "https://commons.wikimedia.org/wiki/File:Gemeentemuseum.Den_Haag.jpg",
+    "https://whc.unesco.org/en/statesparties/nl",
+    "https://commons.wikimedia.org/wiki/Category:Building_of_the_Kunstmuseum_Den_Haag",
+    "https://whc.unesco.org/en/statesparties/nl"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The exterior lattice and module proportions follow the museum documentation. Exact lot boundaries, paired pool depth and real terrain are provisional."
+  ],
+  "qaCameras": [
+    {
+      "name": "arrival, pools and gallery masses",
+      "position": [
+        116,
+        68,
+        134
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "gallery roof caps",
+      "position": [
+        -95,
+        63,
+        -105
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "passage and bronze entrance",
+      "position": [
+        16,
+        12,
+        87
+      ],
+      "lookAt": [
+        0,
+        7,
+        23
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u17/kunstmuseum_den_haag/models/kunstmuseum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.69,
+            "metallic": 0.12
+          },
+          "window": {
+            "localRef": "palette:#ffffff",
+            "name": "bronze-framed exterior glazing",
+            "slot": "window",
+            "roughness": 0.4,
+            "metallic": 0.08
+          },
+          "pool": {
+            "localRef": "palette:#94aeae",
+            "name": "shallow reflecting basin surface",
+            "slot": "foundation",
+            "roughness": 0.23,
+            "metallic": 0.24
+          },
+          "sky": {
+            "localRef": "palette:#d7dce0",
+            "name": "glazed gallery roof caps",
+            "slot": "roof",
+            "roughness": 0.32,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    119.55999755859375,
+    19.579999923706055,
+    112
+  ],
+  "actualBounds": {
+    "min": [
+      -58.459999084472656,
+      0,
+      -44
+    ],
+    "max": [
+      61.099998474121094,
+      19.579999923706055,
+      68
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2824,
+    "vertices": 5648,
+    "materials": 7,
+    "bytes": 241176,
+    "sha256": "sha256:b9999a807004a5002e1876ace904d87cfca55f3f09997ed85d7a2566d965cda9"
+  }
+}

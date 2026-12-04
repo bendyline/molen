@@ -24,9 +24,16 @@ export {
   type AudioLayerStats,
   type AudioRendererLike,
   createAudioLayer,
+  loudnessToGain,
 } from './audio/layer';
 export { type AudioCameraLike, listenerFromCamera } from './audio/listener';
 export { type AudioPackSetLike, loadPackSoundbanks } from './audio/packs';
+export {
+  loadPackSoundProfiles,
+  mergeSoundProfiles,
+  type ResolvedSoundProfile,
+  type SoundProfileSet,
+} from './audio/profiles';
 export { createRecordingBackend, type RecordingBackend } from './audio/recording-backend';
 export {
   curve,
@@ -37,12 +44,22 @@ export {
   type SignalContext,
   type SignalValue,
 } from './audio/signals';
+export {
+  type AudioTimelineBackend,
+  type AudioTimelineBatch,
+  createTimelineBackend,
+  type RenderAudioTimelineOptions,
+  renderAudioTimeline,
+} from './audio/timeline';
 export type {
   AudioBackend,
   AudioBackendStats,
+  AudioEnclosure,
   AudioEntitySource,
   AudioEnvironmentSignals,
+  AudioListenerSpace,
   AudioListenerState,
+  AudioReverb,
   AudioSkySignals,
   AudioVec3,
   DirectorInput,

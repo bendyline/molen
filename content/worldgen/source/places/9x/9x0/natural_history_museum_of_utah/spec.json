@@ -1,0 +1,245 @@
+{
+  "id": "natural_history_museum_of_utah",
+  "assetId": "molen.worldgen.structure.natural_history_museum_of_utah",
+  "title": "Natural History Museum of Utah",
+  "category": "natural history museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -111.82261348,
+    "latitude": 40.76411053
+  },
+  "visualBrief": "Low stepped copper galleries rise from the Wasatch foothill bench and frame the west-facing Canyon glass wall.",
+  "size": [
+    151.41799926757812,
+    27.114001274108887,
+    96.18558120727539
+  ],
+  "actualBounds": {
+    "min": [
+      -78.05699920654297,
+      -8.303000450134277,
+      -40.27058029174805
+    ],
+    "max": [
+      73.36100006103516,
+      18.81100082397461,
+      55.915000915527344
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the western Canyon and valley",
+    "origin": "Retained museum anchor ground datum"
+  },
+  "sourceFacts": [
+    "The Rio Tinto Center opened in 2011. The museum documents weathering copper panels laid in horizontal bands.",
+    "The west Canyon façade is a three-story glass wall above a public terrace.",
+    "The original site approach climbs from Wakara Way through footpaths, stairs and ramps."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://nhmu.utah.edu/about/our-building",
+    "https://nhmu.utah.edu/canyon-and-canyon-terrace",
+    "https://nhmu.utah.edu/visit/directions",
+    "https://www.archdaily.com/201933/natural-history-museum-of-utah-ennead-architects/site-plan-666",
+    "https://www.openstreetmap.org/way/154223785",
+    "https://whc.unesco.org/en/statesparties/us"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -111.82261348,
+      40.76411053
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/154223785",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named Rio Tinto Center way 154223785 anchors the copper galleries and Canyon wall. Stepped lower surfaces use original retained viewer relief. The adjacent trail, support building and site approaches remain native."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model fits the original named exterior footprint to retained terrain. Individual copper joints, roof elevations and doorway details are approximate. Trails, terrace approaches and the separate support building remain native."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-canyon",
+      "position": [
+        34,
+        19,
+        117
+      ],
+      "lookAt": [
+        1,
+        5,
+        5
+      ],
+      "fov": 48
+    },
+    {
+      "name": "copper-and-terrace",
+      "position": [
+        -88,
+        43,
+        117
+      ],
+      "lookAt": [
+        -5,
+        7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "hillside-roofs",
+      "position": [
+        -82,
+        52,
+        -108
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9x/9x0/natural_history_museum_of_utah/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_boardformed",
+        "roughness": 0.91
+      },
+      "copper": {
+        "slot": "wall",
+        "graph": "metal_copper",
+        "roughness": 0.73,
+        "metallic": 0.15
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.81
+      },
+      "seam": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#8197a0",
+        "name": "Canyon glass",
+        "roughness": 0.34
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.91
+          },
+          "copper": {
+            "slot": "wall",
+            "graph": "metal_copper",
+            "roughness": 0.73,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          },
+          "seam": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#8197a0",
+            "name": "Canyon glass",
+            "roughness": 0.34
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.91
+          },
+          "copper": {
+            "slot": "wall",
+            "graph": "metal_copper",
+            "roughness": 0.73,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          },
+          "seam": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#8197a0",
+            "name": "Canyon glass",
+            "roughness": 0.34
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1466,
+    "vertices": 3024,
+    "materials": 5,
+    "bytes": 129732,
+    "sha256": "sha256:65a7e8dc685377f1c279e93cc2f31bc25e31f9cc974926f92e4ce9d9d79ee2fd"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xian_silk_road_international_conference_center",
+  "kind": "static-structure",
+  "title": "Xi’an Silk Road International Conference Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xian_silk_road_international_conference_center",
+        "output": "assets/places/wq/wqj/xian_silk_road_international_conference_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53465ea3c3e0f2e98a726a61ee1235f5484aaaac15a1dd3d98285ec9c7f5395f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/crescent-colonnades.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

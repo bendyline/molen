@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auditorio_nacional",
+  "kind": "static-structure",
+  "title": "Auditorio Nacional",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auditorio_nacional",
+        "output": "assets/places/9g/9g3/auditorio_nacional/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b7f21a441044fda4f3cf154993c00bfe79290a24fdc78b24af700f43e4857325"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/reforma-portico.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

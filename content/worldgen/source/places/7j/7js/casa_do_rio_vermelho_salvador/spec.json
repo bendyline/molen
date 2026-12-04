@@ -1,0 +1,224 @@
+{
+  "id": "casa_do_rio_vermelho_salvador",
+  "assetId": "molen.worldgen.structure.casa_do_rio_vermelho_salvador",
+  "title": "Casa do Rio Vermelho",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -38.48973925,
+    "latitude": -13.007755
+  },
+  "visualBrief": "Low terracotta roof and garden veranda. White entry wall with blue decorative tiles. Asymmetric single-level domestic wings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z is the modeled street entry on the northern end, with yaw inferred from the mapped long walls.",
+    "origin": "Reference floor line above a retaining skirt fitted to native relief"
+  },
+  "sourceFacts": {
+    "osmWay": 474260844,
+    "mappedEnvelopeMeters": [
+      22.9,
+      29.2
+    ],
+    "museumOpened": 2014
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://www.casaguilhermedealmeida.org.br/guia-de-museus-casas/images/GUIADEMUSEUS-CASAS_N01_2025.pdf#page=37",
+    "https://www.openstreetmap.org/way/474260844",
+    "https://whc.unesco.org/en/list/309/maps/",
+    "https://antigotransparencia.sefaz.salvador.ba.gov.br/Arquivos/DemoContabeis/RelGestao/2017/Desenvolvimento%20Urbano%20e%20Econ%C3%B4mico.pdf#page=37"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -38.48973925,
+      -13.007755
+    ],
+    "heading": -3.057816849494065,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/way/474260844",
+    "note": "The tiled entry faces Rua Alagoinhas. The floor follows the native entrance grade and the retaining skirt meets the downhill edge. The exact map mask affects only the museum building.",
+    "elevationMeters": 35.52032
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7j/7js/casa_do_rio_vermelho_salvador/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "clay_fired",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "tile": {
+            "graph": "tile_glazed",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "wood": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.67,
+            "metallic": 0.12
+          },
+          "dark": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.37,
+            "metallic": 0.05
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "The decorative tile pattern, thresholds and garden vegetation are medium-fi interpretations. The house silhouette follows the source footprint."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        25,
+        17,
+        31
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        5,
+        35
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -22,
+        13,
+        -33
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        3,
+        55,
+        4
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    23.032999992370605,
+    7.797590017318726,
+    30.1200008392334
+  ],
+  "actualBounds": {
+    "min": [
+      -12.012999534606934,
+      -2.1675899028778076,
+      -14.8100004196167
+    ],
+    "max": [
+      11.020000457763672,
+      5.630000114440918,
+      15.3100004196167
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1452,
+    "vertices": 3154,
+    "materials": 7,
+    "bytes": 135132,
+    "sha256": "sha256:9ad8e6df071a33d5ff11d2389fd34fcaaa923944b665cd5624c6f4d5f5081962"
+  }
+}

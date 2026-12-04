@@ -4,8 +4,10 @@
  */
 
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { bellNose, through } from './bell-206.mjs';
+import { bellCollective, bellCyclic, bellNose, through } from './bell-206.mjs';
+import { partPalette, pedalGeometry, switchGeometry } from './cockpit-parts.mjs';
 import { glassDisplay } from './glass-display.mjs';
+import { skinBacking } from './huey.mjs';
 import {
   beveledBox,
   cleanGeometry,
@@ -48,6 +50,8 @@ export function buildBell407(s) {
       roughness: 0.18,
     }),
     gold = mat('407-stripe', '#b5a16b');
+  // Dark enough to pass for trim, but it is paint: the cabin frame lining covers it inside.
+  red.userData.paint = true;
   const d = detailKit(root, '407-airframe');
   // Forward of the door post the fuselage is bellNose below; the first section is its belly only.
   const measured = [
@@ -180,24 +184,25 @@ export function buildBell407(s) {
       ],
     ];
     const holes = contours.map((a) => a.map(([z, y]) => q(z, y)));
+    // The glazed wall ends at the frame behind the last window and the tapering bay aft of it
+    // is its own flat panel. As one sheet, triangles ran from the window corners to the aft
+    // frame and cut up to 3 cm inside the taper, so the baggage hatch handle stood clear of it.
+    // It also ends at the beltline (0.82 m), with the strip the cream band covers as panels of
+    // their own: triangles running from the sill up to the window frames sat mostly behind the
+    // band, were taken as covered by it and left unlined, and showed wine red inside the cabin
+    // between the band and each window.
+    const sill = (i) => [p(i, k)[0], 0.82, p(i, k)[2]],
+      doorPost = [nose.rear[0], ...nose.post.slice(0, -1)].map(([x, y, z]) => [x * side, y, z]);
     sheet(
       d,
-      [
-        p(1, j),
-        p(2, j),
-        p(3, j),
-        p(4, j),
-        p(4, k),
-        p(3, k),
-        p(2, k),
-        p(1, k),
-        p(0, k),
-        ...[nose.rear[0], ...nose.post.slice(0, -1)].map(([x, y, z]) => [x * side, y, z]),
-      ],
+      [p(1, j), p(2, j), p(3, j), sill(3), sill(2), sill(1), ...doorPost],
       red,
       [side, 0, 0],
       holes,
     );
+    quad(d, sill(1), p(1, k), p(0, k), doorPost[0], red, [side, 0, 0]);
+    for (const i of [1, 2]) quad(d, sill(i), sill(i + 1), p(i + 1, k), p(i, k), red, [side, 0, 0]);
+    quad(d, p(3, j), p(4, j), p(4, k), p(3, k), red, [side, 0, 0]);
     for (const hole of holes) {
       sheet(d, hole, glass, [side, 0, 0]);
       outline(d, hole, 0.015, trim);
@@ -228,8 +233,15 @@ export function buildBell407(s) {
         0.0045,
         trim,
       );
+    // Handles and hinges stand on the skin: centred 1 % out, their inner halves stood through the
+    // cabin lining.
     for (const z of [1.47, 0.77, -0.13])
-      d.rod([sx(z) * 1.01, 0.87, z - 0.05], [sx(z) * 1.01, 0.87, z + 0.05], 0.012, metal);
+      d.rod(
+        [sx(z) + side * 0.013, 0.87, z - 0.05],
+        [sx(z) + side * 0.013, 0.87, z + 0.05],
+        0.012,
+        metal,
+      );
     for (const [z, y] of [
       [2.02, 0.76],
       [1.76, 1.4],
@@ -238,7 +250,7 @@ export function buildBell407(s) {
       [0.53, 0.76],
       [0.41, 1.4],
     ])
-      d.box([0.026, 0.045, 0.055], [sx(z) * 1.01, y, z], metal);
+      d.box([0.026, 0.045, 0.055], [sx(z) + side * 0.014, y, z], metal);
     // The lower cream band and gold beltline follow the side stations.
     for (let i = 0; i < 4; i++) {
       const a = p(i, k),
@@ -271,8 +283,14 @@ export function buildBell407(s) {
       [side * 0.72, 1.22, -0.91],
     ];
     outline(d, hatch, 0.005, trim);
-    d.rod([side * 0.725, 0.92, -1.0], [side * 0.725, 0.92, -1.1], 0.013, metal);
-    d.text('407 GX', [side * 0.756, 0.88, -0.15], 0.065, (side * Math.PI) / 2, gold);
+    // The hatch handle lies along the tapering wall, standing on it as the door handles do.
+    d.rod(
+      [sx(-1.0) + side * 0.013, 0.92, -1.0],
+      [sx(-1.1) + side * 0.013, 0.92, -1.1],
+      0.013,
+      metal,
+    );
+    // Titles and registrations are livery lettering (liveries/aircraft/bell-407.mjs).
   }
   // The doghouse crown is a rounded hump (407GX front photos), not a chamfered box.
   const engine = (z, w, b, t) => {
@@ -317,7 +335,13 @@ export function buildBell407(s) {
     for (let i = 0; i < 6; i++)
       d.box([0.014, 0.15, 0.08], [side * 0.414, 2.08, -0.55 - i * 0.14], trim);
     d.rod([side * 0.25, 2.19, -0.82], [side * 0.25, 2.4, -0.92], 0.07, metal);
-    d.add(new T.CircleGeometry(0.056, 16).rotateX(-Math.PI / 2), trim, [side * 0.25, 2.44, -0.92]);
+    // The dark mouth lies in the stack's own raked end. Level, and 4 cm up, it hovered over it.
+    const rake = new T.Vector3(0, 0.21, -0.1).normalize();
+    d.add(new T.CircleGeometry(0.056, 16), trim, [
+      side * 0.25,
+      2.4 + rake.y * 0.003,
+      -0.92 + rake.z * 0.003,
+    ]).quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), rake);
     for (let i = 0; i < 29; i++)
       d.add(new T.SphereGeometry(0.0035, 5, 3), metal, [side * 0.754, 0.89, 1.6 - i * 0.078]);
   }
@@ -341,6 +365,17 @@ export function buildBell407(s) {
     d,
     boomStations.map((s) => boom(...s)),
     red,
+  );
+  // Close the aft fuselage round the boom root. Its last frame is open (no loft cap) and the
+  // boom's own cap covers only the boom section, so from astern the cabin showed through the
+  // corners between the two.
+  const boomRoot = boom(...boomStations[0]).points;
+  sheet(
+    d,
+    sections.at(-1).points.map(([x, y]) => [x, y, -2.9]),
+    red,
+    [0, 0, -1],
+    [boomRoot.map(([x, y]) => [x * 0.98, 1.615 + (y - 1.615) * 0.98, -2.9])],
   );
   for (const z of [-3.1, -4, -5, -6]) {
     const i = boomStations.findIndex((s) => s[0] < z),
@@ -376,7 +411,8 @@ export function buildBell407(s) {
       b = fin[(i + 1) % fin.length];
     quad(d, a, b, [-b[0], b[1], b[2]], [-a[0], a[1], a[2]], red, [0, 1, 0]);
   }
-  d.rod([0, 1.04, -7.08], [0, 0.96, -7.29], 0.015, metal);
+  // Tail skid tube, rooted 10 cm up inside the lower fin tip; it used to start 3 cm below it.
+  d.rod([0, 1.08, -6.975], [0, 0.96, -7.29], 0.015, metal);
   d.box([0.045, 0.06, 0.055], [0, 3.13, -6.93], d.red);
   for (const side of [-1, 1]) {
     wing(
@@ -388,12 +424,13 @@ export function buildBell407(s) {
       red,
       0.045,
     );
+    // Endplates rake back from the stabilizer, short above it and long below (GX side photos).
     const ep = [
-      [side * 1.11, 2.21, -4.66],
-      [side * 1.11, 2.21, -4.93],
+      [side * 1.11, 2.12, -4.64],
+      [side * 1.11, 2.12, -4.92],
       [side * 1.11, 1.8, -4.77],
-      [side * 1.11, 1.37, -5.15],
-      [side * 1.11, 1.37, -4.83],
+      [side * 1.11, 1.27, -5.03],
+      [side * 1.11, 1.27, -4.72],
       [side * 1.11, 1.78, -4.44],
     ];
     sheet(d, ep, red, [side, 0, 0]);
@@ -429,6 +466,9 @@ export function buildBell407(s) {
   const md = detailKit(mast, '407-mast');
   md.rod([0, -0.7, 0], [0, -0.02, 0], 0.042, metal);
   md.ring(0.19, 0.026, [0, -0.42, 0], metal, 'y');
+  // The swashplate is a plate on the mast with that ring as its rim; the bare ring hung round
+  // the mast without touching it.
+  md.add(new T.CylinderGeometry(0.178, 0.178, 0.03, 16), metal, [0, -0.42, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, '407-head');
@@ -459,17 +499,25 @@ export function buildBell407(s) {
   const tail = group(root, 'tail-rotor', [0.17, 1.88, -6.65]),
     td = detailKit(tail, '407-tail');
   td.rod([-0.13, 0, 0], [0.1, 0, 0], 0.037, metal);
+  // The yoke across the hub that both blade roots bolt to: the blades used to start 2 cm clear
+  // of the shaft with nothing between.
+  td.box([0.034, 0.16, 0.055], [0.02, 0, 0], metal);
   for (const side of [-1, 1]) {
     td.box([0.025, 0.76, 0.12], [0.02, side * 0.44, 0], trim);
     td.box([0.028, 0.08, 0.12], [0.02, side * 0.78, 0], white);
   }
   td.finish();
   d.finish();
-  const interior = add407Cockpit(root, { red, white, trim, metal });
+  const { stations: controlStations, ...interior } = add407Cockpit(root, {
+    red,
+    white,
+    trim,
+    metal,
+  });
   cleanGeometry(root);
   return {
     root,
-    frame: bell407Frame(),
+    frame: { ...bell407Frame(), controlStations },
     enginePoints: [],
     visual: {
       rotors: [
@@ -490,7 +538,32 @@ function add407Cockpit(root, m) {
     panel = mat('407-panel', '#c0bdb0'),
     seat = mat('407-upholstery', '#b3a58b', { roughness: 0.92 }),
     belt = mat('407-belts', '#5b6263'),
-    bindings = [];
+    bindings = [],
+    derived = {},
+    parts = partPalette();
+  // Line the painted skin inside the cabin: the nose round the footwells and chin windows and the
+  // walls round the doors in dark gray trim, the roof in a warm headliner. Without it the
+  // double-sided wine and cream paint showed round the panel, in the footwells and on the doors.
+  {
+    const lining = mat('407-cabin-trim', '#3c4143', { roughness: 0.9 }),
+      headliner = mat('407-headliner', '#aaa595', { roughness: 0.95 }),
+      ld = detailKit(cabin, '407-lining');
+    skinBacking(ld, root, {
+      materials: [m.red, m.white],
+      inside: ([x, y, z]) =>
+        Math.abs(x) < 0.78 &&
+        z > -1.62 &&
+        y < 1.82 &&
+        (y < 1.02 || (z > 1.9 && y < 1.2 && Math.abs(x) > 0.03)
+          ? z < 3.15
+          : Math.abs(x) > 0.55
+            ? z < 2.06
+            : z < 1.6 && y > 1.66),
+      lining: ([x, y]) => (y > 1.66 && Math.abs(x) < 0.6 ? headliner : lining),
+      toward: ([, y, z]) => (z > 1.95 ? [0, 0.86, 1.75] : [0, y > 1.5 ? 1.15 : 1.1, z]),
+    });
+    ld.finish();
+  }
   // The face is authored at 1.6 times life size. At 0.62 each display case is 0.295 m wide against
   // the real GDU's 0.30 m, and the standby dials are 3.125 in, for a panel 0.74 m wide and 0.45 m
   // tall, its top 0.23 m below the eye. The 407 cabin sits 0.3 m further forward of the mast than
@@ -512,10 +585,9 @@ function add407Cockpit(root, m) {
     [0.54, 1.53, z],
     [0.61, 1.42, z],
     [0.61, 0.9, z],
-    [0.18, 0.9, z],
-    [-0.18, 0.96, z],
-    [-0.31, 1.04, z],
-    [-0.59, 1.04, z],
+    [-0.22, 0.9, z],
+    [-0.33, 1.0, z],
+    [-0.59, 1.0, z],
   ];
   sheet(fk, face, panel, [0, 0, -1]);
   sheet(
@@ -532,7 +604,16 @@ function add407Cockpit(root, m) {
   outline(fk, face.slice(0, 6), 0.024, m.trim, false);
   // Two GX displays: navigation on the left, pilot flight display on the right.
   for (const x of [-0.29, 0.29]) {
-    glassDisplay(fk, x, 1.23, z - 0.012, 0.43, 0.29, x < 0 ? 'attitude' : 'map');
+    glassDisplay(
+      fk,
+      x,
+      1.23,
+      z - 0.012,
+      0.43,
+      0.29,
+      x < 0 ? 'attitude' : 'map',
+      x < 0 ? { parent: faceGroup, name: '407-pfd', bindings, derived } : undefined,
+    );
     for (const edge of [-1, 1]) {
       for (let i = 0; i < 5; i++)
         fk.box([0.013, 0.012, 0.01], [x + edge * 0.245, 1.31 - i * 0.047, z - 0.025], m.trim);
@@ -547,23 +628,6 @@ function add407Cockpit(root, m) {
     for (let i = 0; i < 9; i++)
       fk.box([0.028, 0.009, 0.012], [x + (i - 4) * 0.045, 1.025, z - 0.028], m.trim);
   }
-  const h = group(faceGroup, '407-flight-horizon', [-0.29, 1.21, z - 0.028]),
-    hd = detailKit(h, '407-flight-horizon');
-  hd.box([0.19, 0.003, 0.002], [0, 0, 0], hd.amber);
-  hd.box([0.003, 0.05, 0.002], [0, -0.015, 0], hd.amber);
-  hd.finish();
-  bindings.push(
-    { node: h.name, source: 'roll', property: 'rotation', axis: 'z', scale: -1 },
-    {
-      node: h.name,
-      source: 'pitch',
-      property: 'position',
-      axis: 'y',
-      scale: -0.09,
-      min: -0.065,
-      max: 0.065,
-    },
-  );
   for (const [x, source] of [
     [0.13, 'airspeed'],
     [-0.046, 'altitude'],
@@ -582,14 +646,25 @@ function add407Cockpit(root, m) {
       offset: -1.7,
     });
   }
-  fk.box([0.47, 0.075, 0.012], [0.04, 0.96, z - 0.014], m.trim);
+  // The switch row along the panel's foot (407GX panel photo): float, fire test, pedal stop,
+  // overspeed and fuel-quantity tests and the red FADEC backup button, then the lit FADEC MODE
+  // pushbutton and, under the pilot's display, the guarded FUEL VALVE switch (a control station).
+  fk.box([0.5, 0.075, 0.012], [0.045, 0.96, z - 0.014], m.trim);
   for (let i = 0; i < 6; i++)
     fk.add(
       new T.CylinderGeometry(0.014, 0.014, 0.016, 10).rotateX(Math.PI / 2),
       i === 5 ? fk.red : m.metal,
-      [0.22 - i * 0.072, 0.96, z - 0.032],
+      [0.25 - i * 0.057, 0.96, z - 0.032],
     );
-  fk.box([0.035, 0.06, 0.025], [-0.25, 0.98, z - 0.025], fk.red);
+  // The face is drawn at 1.6 times life size, so the life-size part is scaled to match.
+  {
+    const sw = group(faceGroup, '407-fadec-mode-switch', [-0.1, 0.958, z - 0.02]);
+    sw.scale.setScalar(1 / 0.62);
+    const swd = detailKit(sw, sw.name);
+    switchGeometry(swd, { style: 'korry', lit: fk.green, palette: parts });
+    swd.finish();
+    fk.text('FADEC MODE', [-0.1, 0.988, z - 0.021], 0.009, Math.PI, fk.ivory);
+  }
   fk.box([0.045, 0.02, 0.01], [-0.21, 1.415, z - 0.025], fk.red);
   fk.finish();
   // Runs from the panel's foot down between the seats, 0.26 m wide as in the GX photograph.
@@ -623,7 +698,8 @@ function add407Cockpit(root, m) {
     const b = beveledBox(sd, [0.43, 0.59, 0.085], [0, 0.29, -0.23], seat);
     b.rotation.x = -0.12;
     for (const side of [-1, 1]) {
-      sd.rod([side * 0.18, -0.23, -0.16], [side * 0.18, -0.045, -0.16], 0.018, m.metal);
+      // Legs inboard enough to stand on the aft deck; at 0.18 the rear outer ones met the skin.
+      sd.rod([side * 0.12, -0.23, -0.16], [side * 0.12, -0.045, -0.16], 0.018, m.metal);
       sheet(
         sd,
         [
@@ -644,22 +720,22 @@ function add407Cockpit(root, m) {
     const x = side * 0.36;
     addSeat(x, 0.73, 1.29);
     addSeat(x, 0.73, 0.72, -1);
+    // Bent cyclic tube from a floor gaiter, the 407's Bell grip with its float-arm button on top.
     const stick = group(cabin, `407-cyclic-${side}`, [x, 0.49, 1.8]),
       sd = detailKit(stick, 'cyclic');
-    outline(
-      sd,
-      [
+    bellCyclic(sd, {
+      path: [
         [0, 0, 0],
-        [0, 0.23, 0],
-        [0, 0.37, -0.15],
-        [0, 0.5, -0.18],
+        [0, 0.18, 0.004],
+        [0, 0.3, -0.06],
+        [0, 0.41, -0.16],
+        [0, 0.49, -0.182],
       ],
-      0.018,
-      m.trim,
-      false,
-    );
-    sd.box([0.05, 0.13, 0.05], [0, 0.55, -0.18], m.trim);
-    sd.box([0.016, 0.014, 0.016], [0, 0.62, -0.19], sd.red);
+      floor: 0.085,
+      tubeMaterial: m.trim,
+      palette: parts,
+      grip: '407',
+    });
     sd.finish();
     bindings.push(
       { node: stick.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.15 },
@@ -667,8 +743,8 @@ function add407Cockpit(root, m) {
     );
     const lever = group(cabin, `407-collective-${side}`, [x + 0.24, 0.6, 1.23]),
       ld = detailKit(lever, 'collective');
-    ld.rod([0, 0, 0], [0, 0.11, 0.38], 0.022, m.trim);
-    ld.box([0.06, 0.06, 0.15], [0, 0.11, 0.38], m.trim);
+    // Twist-grip throttle and the FADEC switch box with its starter button on the tip.
+    bellCollective(ld, { end: [0, 0.11, 0.38], tubeMaterial: m.trim, palette: parts, head: '407' });
     ld.finish();
     bindings.push({
       node: lever.name,
@@ -680,8 +756,7 @@ function add407Cockpit(root, m) {
     for (const k of [-1, 1]) {
       const g = group(cabin, `407-pedal-${side}-${k}`, [x + k * 0.11, 0.72, 2.16]),
         gd = detailKit(g, 'pedal');
-      gd.rod([-0.07, 0, 0], [0.07, 0, 0], 0.018, m.trim);
-      gd.rod([0, -0.09, 0.1], [0, 0, 0], 0.012, m.metal);
+      pedalGeometry(gd, { style: 'heli', side: k, drop: 0.085, palette: parts });
       gd.finish();
       bindings.push({
         node: g.name,
@@ -693,9 +768,71 @@ function add407Cockpit(root, m) {
     }
   }
   for (const x of [-0.43, 0, 0.43]) addSeat(x, 0.9, -1.18);
+  // Aft cabin bulkhead behind the rear seats, on the fuselage section at that station: without
+  // it the cabin looked straight back through the baggage bay into the tail boom.
+  {
+    const [w, b, t] = [0.6375, 0.5375, 1.7675],
+      upper = t - Math.min(0.12, (t - b) * 0.22),
+      lower = b + Math.min(0.16, (t - b) * 0.22);
+    sheet(
+      d,
+      [
+        [0, t],
+        [w * 0.78, t - 0.015],
+        [w, upper],
+        [w, lower],
+        [w * 0.73, b],
+        [-w * 0.73, b],
+        [-w, lower],
+        [-w, upper],
+        [-w * 0.78, t - 0.015],
+      ].map(([x, y]) => [x * 0.985, 1.1 + (y - 1.1) * 0.985, -1.6]),
+      seat,
+      [0, 0, 1],
+    );
+  }
+  // Overhead console under the roof: circuit-breaker rows aft, battery, generator and lighting
+  // switches forward of them.
   d.box([0.21, 0.035, 0.55], [0, 1.73, 1.0], m.trim);
   for (let i = 0; i < 8; i++)
-    d.rod([0, 1.7, 0.77 + i * 0.055], [0, 1.67, 0.78 + i * 0.055], 0.004, m.metal);
+    for (const xx of [-0.05, 0.05])
+      d.add(new T.CylinderGeometry(0.0055, 0.0055, 0.008, 10), m.metal, [
+        xx,
+        1.709,
+        0.75 + i * 0.033,
+      ]);
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  const over = detailKit(cabin, '407-overhead-switches'),
+    down = [Math.PI / 2, Math.PI, 0];
+  for (const [xx, zz] of [
+    [-0.06, 1.1],
+    [-0.06, 1.16],
+    [0.06, 1.1],
+  ]) {
+    const sw = group(cabin, `407-overhead-switch-${xx}-${zz}`, [xx, 1.7125, zz]);
+    sw.rotation.set(...down);
+    const swd = detailKit(sw, sw.name);
+    switchGeometry(swd, { style: 'toggle', palette: parts });
+    swd.finish();
+  }
+  for (const [xx, zz, label] of [
+    [-0.06, 1.13, 'BATT  GEN'],
+    [0.06, 1.13, 'LTS'],
+  ])
+    over.text(label, [xx, 1.711, zz], 0.008, 0, over.ivory).rotation.set(Math.PI / 2, 0, 0);
+  over.finish();
+  // The fuel valve switch, ON / OFF under its red guard, at the right end of the switch row along
+  // the panel's foot, under the pilot's display (407GX and 407 trade-show panel photographs). The
+  // face group's 0.62 scale puts the row's front at face z - 0.02 at 0.9464 + (z - 0.02) * 0.62.
+  const stations = [
+    {
+      action: 'engine',
+      style: 'guarded',
+      at: [-0.165 * 0.62, 0.3194 + 0.958 * 0.62, 0.9464 + (z - 0.02) * 0.62],
+      label: 'FUEL VALVE',
+      labelAt: [0, -0.016, -0.001],
+      labelHeight: 0.0055,
+    },
+  ];
+  return { nodes: ['cockpit'], bindings, derived, stations };
 }

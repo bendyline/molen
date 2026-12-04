@@ -135,11 +135,20 @@
       "choices": [
         {
           "ref": "matgraph:molen.worldgen.material.stucco",
-          "weight": 1,
+          "weight": 6,
           "palette": "wall_stucco",
           "uvScale": [
             3,
             2.5
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.wood_vertical",
+          "weight": 2,
+          "palette": "wall_wood_vertical",
+          "uvScale": [
+            1.6,
+            2
           ]
         }
       ],
@@ -190,7 +199,7 @@
     "foundation": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.stone",
+          "ref": "matgraph:molen.worldgen.material.concrete_plain",
           "weight": 1
         }
       ],
@@ -381,23 +390,64 @@
         "lightness": 0.025
       }
     },
+    "wall_wood_vertical": {
+      "entries": [
+        {
+          "color": "#8a7460",
+          "weight": 1
+        },
+        {
+          "color": "#77665a",
+          "weight": 1
+        },
+        {
+          "color": "#96826c",
+          "weight": 1
+        },
+        {
+          "color": "#6d6259",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
     "regional_wall": {
       "entries": [
         {
           "color": "#dfcfac",
-          "weight": 25
+          "weight": 18.8
         },
         {
           "color": "#abc5d2",
-          "weight": 25
+          "weight": 18.8
         },
         {
           "color": "#b7b7af",
-          "weight": 25
+          "weight": 18.8
         },
         {
           "color": "#e7e3d9",
-          "weight": 25
+          "weight": 18.8
+        },
+        {
+          "color": "#8a7460",
+          "weight": 6.3
+        },
+        {
+          "color": "#77665a",
+          "weight": 6.3
+        },
+        {
+          "color": "#96826c",
+          "weight": 6.3
+        },
+        {
+          "color": "#6d6259",
+          "weight": 6.3
         }
       ],
       "jitter": {

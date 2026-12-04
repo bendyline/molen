@@ -1,0 +1,287 @@
+{
+  "id": "necom_house_lagos",
+  "assetId": "molen.worldgen.structure.necom_house_lagos",
+  "title": "NECOM House",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.39759158,
+    "latitude": 6.446234066
+  },
+  "visualBrief": "Tall concrete slab with repetitive shadowed openings, pale service bands, a flat top and the slender telecommunications mast over Lagos Marina.",
+  "size": [
+    41.13999938964844,
+    172.40000343322754,
+    73.80000305175781
+  ],
+  "actualBounds": {
+    "min": [
+      -20.559999465942383,
+      -12.100000381469727,
+      -65.05000305175781
+    ],
+    "max": [
+      20.579999923706055,
+      160.3000030517578,
+      8.75
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the main elevation",
+    "front": "+Z follows the southwest Old Marina Street side",
+    "origin": "Main Old Marina-side lobby datum below the mapped tower shaft"
+  },
+  "sourceFacts": {
+    "completedYear": 1979,
+    "publishedTowerHeightMeters": 160.3,
+    "publishedOfficeFloors": 32,
+    "architect": "Nickson Borys & Partners",
+    "aliases": [
+      "NITEL Tower",
+      "NET Building"
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.skyscrapercenter.com/lagos/necom-house/8935",
+    "https://skyscraperpage.com/b31849/lagos/necom-house",
+    "https://commons.wikimedia.org/wiki/File:NECOM-house_Lagos-tallest-building-scaled.jpg",
+    "https://commons.wikimedia.org/wiki/File:NItel_or_Necom_House.jpg",
+    "https://en.wikipedia.org/wiki/NECOM_House",
+    "https://mapcarta.com/W10561268",
+    "https://whc.unesco.org/en/statesparties/ng/",
+    "https://www.openstreetmap.org/way/482032592",
+    "https://www.openstreetmap.org/way/482032593"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      3.39759158,
+      6.446234066
+    ],
+    "heading": -0.5820620793319712,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/10561268",
+    "note": "The long side of the 160 m shaft W482032592 establishes the southwest Old Marina elevation. The named low podium W10561268 and crown equipment W482032593 are separately fitted in the same model. Retained adjacent buildings and circulation remain independent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The CTBUH 160.3 m height sets total model height. The flat roof height, podium and mast dimensions are estimated from reference views. Sources label the published height differently.",
+    "Reconstruction includes the communications mast, concrete slab and adjacent low base, without the equipment interior, signage or nearby standalone infrastructure.",
+    "Authentic effective zoom-13 elevation has substantial local grade change. The separate high lobby and lower L-shaped podium are approximated from the standard displayed terrain and retained building outlines."
+  ],
+  "qaCameras": [
+    {
+      "name": "marina-lobby",
+      "position": [
+        29,
+        6,
+        61
+      ],
+      "lookAt": [
+        0,
+        24,
+        -3
+      ],
+      "fov": 54
+    },
+    {
+      "name": "window-grid",
+      "position": [
+        72,
+        86,
+        -54
+      ],
+      "lookAt": [
+        0,
+        82,
+        -2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "beacon-and-roof",
+      "position": [
+        52,
+        189,
+        64
+      ],
+      "lookAt": [
+        0,
+        146,
+        -4
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s14/necom_house_lagos/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.59,
+        "metallic": 0.13
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6d8080",
+        "name": "shaded repetitive office windows",
+        "roughness": 0.34,
+        "metallic": 0.11
+      },
+      "mast": {
+        "slot": "trim",
+        "localRef": "palette:#a2705f",
+        "name": "weathered communications mast paint",
+        "roughness": 0.71,
+        "metallic": 0.18
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.59,
+            "metallic": 0.13
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6d8080",
+            "name": "shaded repetitive office windows",
+            "roughness": 0.34,
+            "metallic": 0.11
+          },
+          "mast": {
+            "slot": "trim",
+            "localRef": "palette:#a2705f",
+            "name": "weathered communications mast paint",
+            "roughness": 0.71,
+            "metallic": 0.18
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.59,
+            "metallic": 0.13
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6d8080",
+            "name": "shaded repetitive office windows",
+            "roughness": 0.34,
+            "metallic": 0.11
+          },
+          "mast": {
+            "slot": "trim",
+            "localRef": "palette:#a2705f",
+            "name": "weathered communications mast paint",
+            "roughness": 0.71,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3832,
+    "vertices": 7616,
+    "materials": 6,
+    "bytes": 323776,
+    "sha256": "sha256:7dab9046a0e90fa5762fb885e80e16c53d96946d1df44021dfdbeb74dca21b4d"
+  }
+}

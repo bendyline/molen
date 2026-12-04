@@ -527,18 +527,11 @@ export const fortModel = {
   category: 'fort',
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
-  geographicStatus: 'historical-proposal',
+  geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
     'Ngome Kongwe, the coral-stone waterfront fort of Stone Town, with rounded bastions, stepped battlements, two open courts and the open-air theatre.',
-  appearance: {
-    kind: 'historical',
-    representedDate: plan.representedDate,
-    validFrom: plan.validFrom,
-    validUntil: plan.validUntil,
-    currentWorldEligible: false,
-  },
   camera,
   lookAt,
   buildingCutout: {

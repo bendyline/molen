@@ -1,0 +1,63 @@
+{
+  "format": "molen/controller@1",
+  "id": "ch-pro-throttle",
+  "name": "CH Products Pro Throttle",
+  "maker": "CH Products",
+  "kind": "throttle",
+  "match": [
+    {
+      "vendor": "068e",
+      "product": "00f1"
+    }
+  ],
+  "controls": [
+    {
+      "id": "thumb-stick-left-right",
+      "label": "Thumb stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "look-x"
+    },
+    {
+      "id": "thumb-stick-up-down",
+      "label": "Thumb stick up / down",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "look-y"
+    },
+    {
+      "id": "throttle",
+      "label": "Throttle",
+      "type": "lever",
+      "usage": "z",
+      "role": "power"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://chproducts.com/Pro-Throttle-v13-d-719.html",
+    "https://linux-hardware.org/?probe=b87bd193e6&log=input_devices",
+    "https://github.com/EDCD/EliteCustomButtonNames/pull/19",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-ids.h",
+    "https://github.com/domdavis/ch-products-elite-map/issues/18"
+  ],
+  "notes": "A Linux capture of 068e:00f1 ('CH PRODUCTS CH PRO THROTTLE USB ') shows ABS bits X, Y, Z, HAT0X and HAT0Y and 19 button codes, the same bitmaps as the Fighterstick. CH's spec says X and Y are on the miniature joystick and Z is the throttle slide. The Elite Dangerous button map for VID 068E PID 00F1 binds Joy_XAxis/Joy_YAxis to the mini-stick and Joy_ZAxis to the throttle. The throttle is assumed to stay where it is left (rest 'free'), and which end is minimum is not confirmed. The mini-stick is assumed self-centring. Buttons above index 15 are probably unused (unconfirmed). The browserName is inferred from the Linux name, and the device may report a trailing space. If CH Control Manager runs in mapped mode, a virtual 068e:c010 device appears instead."
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stade_tp_mazembe",
+  "kind": "static-structure",
+  "title": "Stade TP Mazembe",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stade_tp_mazembe",
+        "output": "assets/places/kt/ktg/stade_tp_mazembe/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2cdf88fd3db081cf0ffa68444a8af7daff153c664433f67c337b66801fa90066"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/stade-tp-mazembe.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

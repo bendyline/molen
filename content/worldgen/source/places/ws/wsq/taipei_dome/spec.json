@@ -1,0 +1,281 @@
+{
+  "id": "taipei_dome",
+  "assetId": "molen.worldgen.structure.taipei_dome",
+  "title": "Taipei Dome",
+  "wikidataId": "Q858333",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.55958,
+    "latitude": 25.04239
+  },
+  "visualBrief": "A low, elongated titanium shell curves down to a glazed stadium concourse, with a continuous silver roof and recessed public doors under the rim.",
+  "sourceFacts": {
+    "heightMeters": 64,
+    "publishedArenaSeats": 40000,
+    "publishedDomeSurfaceSquareMeters": 55000,
+    "builtFootprintChordMeters": 225,
+    "openingYear": 2023
+  },
+  "actualBounds": {
+    "min": [
+      -108.04057312011719,
+      -0.560699999332428,
+      -79.23123931884766
+    ],
+    "max": [
+      114.92083740234375,
+      64,
+      82.5999984741211
+    ]
+  },
+  "size": [
+    222.96141052246094,
+    64.56069999933243,
+    161.83123779296875
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Zhongxiao East Road side of the dome",
+    "origin": "Representative terrain datum at the geographic anchor, with a fitted lower plinth"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://populous.com/article/taipei-dome-opens-as-asias-new-landmark-baseball-arena",
+    "https://www.archasia.asia/en/projects/taipeidome",
+    "https://www-ws.gov.taipei/001/Upload/public/Attachment/5416162291.pdf#page=3",
+    "https://opentaipei.org/house/2025TaipeiDome",
+    "https://www.farglorydome.com.tw/park-detail/map/",
+    "https://www.openstreetmap.org/way/442195153",
+    "https://whc.unesco.org/en/list/",
+    "https://data.taipei/dataset/detail?id=42cd537d-6788-4bd9-99e8-8e7a9db4f6f5"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.55958,
+      25.04239
+    ],
+    "heading": 0.10025690141397349,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/442195153",
+    "note": "The exact mapped stadium footprint and the south Zhongxiao East Road frontage constrain the signed plan. The lower plinth fits retained terrain."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsq/taipei_dome/models/taipei-dome.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "shell": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.68,
+        "metallic": 0.28
+      },
+      "edge": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7,
+        "metallic": 0.17
+      },
+      "plaza": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.24,
+        "metallic": 0.19
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.68,
+            "metallic": 0.28
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.17
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.19
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.68,
+            "metallic": 0.28
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.17
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.19
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.68,
+            "metallic": 0.28
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.17
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.19
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior only. Main shell, canopy and concourse represent the completed building at medium-fi scale.",
+    "The lower skirt and front stair give representative terrain contact. Interior access, vehicle ramps and detailed curb levels are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "zhongxiao-arrival",
+      "position": [
+        171,
+        89,
+        235
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "titanium-shell",
+      "position": [
+        -81,
+        183,
+        149
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "opposite-concourse",
+      "position": [
+        -130,
+        78,
+        -215
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "lower-entrance-rim",
+      "position": [
+        34,
+        6.3,
+        111
+      ],
+      "lookAt": [
+        2,
+        12,
+        75
+      ],
+      "fov": 66
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 16336,
+    "vertices": 37572,
+    "materials": 4,
+    "bytes": 1551456,
+    "sha256": "sha256:024b15d65310ce47625c3f8bf1bf6df992a0369edae62726cda73f9d081cba94"
+  }
+}

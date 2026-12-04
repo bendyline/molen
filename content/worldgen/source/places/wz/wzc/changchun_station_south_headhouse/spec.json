@@ -1,0 +1,184 @@
+{
+  "id": "changchun_station_south_headhouse",
+  "assetId": "molen.worldgen.structure.changchun_station_south_headhouse",
+  "title": "Changchun Railway Station South Headhouse",
+  "category": "rail station",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 125.31773,
+    "latitude": 43.90744
+  },
+  "visualBrief": "The current south public hall with flat pale projecting roofs, broad glazed elevation, elevated sign band and oversized station entrances.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the southern traffic plaza. Verify the long station facade heading and split forecourt access levels."
+  },
+  "sourceFacts": {
+    "stationPart": "south passenger hall"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:South_facade_of_Changchun_Railway_Station_(20230726143219).jpg",
+    "https://en.wikipedia.org/wiki/Changchun_railway_station",
+    "https://mapcarta.com/W234793960",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      125.31773,
+      43.90744
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/234793960",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact named south headhouse way is separate from the north terminal and the big waiting-room and tracks way."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wz/wzc/changchun_station_south_headhouse/models/changchun-station-south.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.76
+          },
+          "fascia": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.89
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "station-south-facade",
+      "position": [
+        105,
+        40,
+        142
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "public-arrivals",
+      "position": [
+        31,
+        9,
+        67
+      ],
+      "lookAt": [
+        0,
+        15,
+        17
+      ],
+      "fov": 55
+    },
+    {
+      "name": "station-roof",
+      "position": [
+        -112,
+        94,
+        -121
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    165,
+    28.445016860961914,
+    81.05750274658203
+  ],
+  "actualBounds": {
+    "min": [
+      -82.5,
+      0,
+      -37
+    ],
+    "max": [
+      82.5,
+      28.445016860961914,
+      44.05750274658203
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5156,
+    "vertices": 11144,
+    "materials": 5,
+    "bytes": 466300,
+    "sha256": "sha256:5771a00e4efe24194939b7ce31afd75fd73ed3632667240bf737140dc282b85d"
+  }
+}

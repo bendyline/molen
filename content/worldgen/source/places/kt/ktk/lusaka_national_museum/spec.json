@@ -1,0 +1,242 @@
+{
+  "id": "lusaka_national_museum",
+  "assetId": "molen.worldgen.structure.lusaka_national_museum",
+  "title": "Lusaka National Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.29134,
+    "latitude": -15.42189
+  },
+  "visualBrief": "Low pale stone-panelled museum around a stepped forecourt, glazed entrance and recessed central terrace.",
+  "size": [
+    45.183998107910156,
+    16.950000047683716,
+    48.85082244873047
+  ],
+  "actualBounds": {
+    "min": [
+      -26.841999053955078,
+      -2.200000047683716,
+      -27.53424072265625
+    ],
+    "max": [
+      18.341999053955078,
+      14.75,
+      21.31658172607422
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the south-southeast museum forecourt along the retained short axis. +X runs east-northeast along the long wall.",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The National Museums Board identifies the Lusaka museum as a political-history institution established in 1996.",
+    "Dated street views show neutral rectangular facade panels, broad pedestrian steps, a recessed glass entrance and horizontally layered museum walls.",
+    "The footprint way is separate from the Independence Avenue memorial node."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://nmb.co.zm/lusaka-national-museum/",
+    "https://www.explorelusaka.com/post/top-5-must-visit-attractions-in-lusaka",
+    "https://hist.hse.ru/ica/zamb",
+    "https://mapcarta.com/W288801150"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.29134,
+      -15.42189
+    ],
+    "heading": 0.19374149576837632,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W288801150",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The retained W288801150 shell defines the signed footprint. The photographs identify the stepped southern frontage, while N1150426134 Freedom Statue remains an independent site marker."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior shell and entrance details are medium-fi estimates. The four detail levels retain the panelled wings and layered roof form.",
+    "The model and cutout cover the named museum building and its own steps. Nearby drives and the independently mapped Freedom Statue stay separate.",
+    "Ordinary elevation has effective zoom-13 resolution and slopes across the forecourt."
+  ],
+  "qaCameras": [
+    {
+      "name": "panelled-museum-and-entry",
+      "position": [
+        55,
+        28,
+        81
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "steps-and-recessed-glass",
+      "position": [
+        -15,
+        11,
+        49
+      ],
+      "lookAt": [
+        0,
+        6,
+        21
+      ],
+      "fov": 56
+    },
+    {
+      "name": "gallery-shell-and-roofs",
+      "position": [
+        -68,
+        41,
+        -74
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kt/ktk/lusaka_national_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.88
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.87
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#5a6f66",
+        "name": "Museum entrance glazing",
+        "roughness": 0.44
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5a6f66",
+            "name": "Museum entrance glazing",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5a6f66",
+            "name": "Museum entrance glazing",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1164,
+    "vertices": 2264,
+    "materials": 5,
+    "bytes": 98700,
+    "sha256": "sha256:99287b28540d46fe0dd1b6e2d7b5428ca01d54d35e6ed56f9d854acfa5a15529"
+  }
+}

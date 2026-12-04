@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sasol_place_sandton",
+  "kind": "static-structure",
+  "title": "Sasol Place",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "models/site-controls.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sasol_place_sandton",
+        "output": "assets/places/ke/ke7/sasol_place_sandton/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5294357892c132b80524f3c66b3ea9adaae721989025d1b257e40e30ecd2e0b7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/sasol-glass-strata.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

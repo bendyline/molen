@@ -18,6 +18,7 @@ import {
 } from '../weather/snow-cover';
 import { WeatherVisual } from '../weather/visual';
 import { canvasDepthIsFloat } from './canvas-depth';
+import { FloatDepthTarget } from './depth-target';
 import { applyEnvironment, defaultEnvironment, findEnvironmentRig } from './environment';
 import { FarShadow, type FarShadowInfo, type FarShadowView, injectFarShadow } from './far-shadow';
 import {
@@ -25,6 +26,9 @@ import {
   type GpuFrameTimer,
   type GpuFrameTimerOptions,
 } from './gpu-frame-timer';
+import { type GroupDrawListInfo, GroupDrawLists } from './group-draw-lists';
+import { injectLampField, LampField } from './lamp-field';
+import { centroidLogDepth } from './log-depth';
 import {
   boxOutsideView,
   RENDER_BOUNDS,
@@ -67,6 +71,8 @@ interface CloudBackend {
   installShadows(uniforms: CloudShadowUniforms): void;
   /** Lying snow on marked materials (WebGPU: webgpu-snow-cover.ts). */
   installSnowCover(uniforms: SnowCoverUniforms): void;
+  /** Street lamps and beams on every lit material (WebGPU: webgpu-lamp-field.ts). */
+  installLampField?(field: LampField, scene: THREE.Scene): void;
 }
 
 interface InitializedRenderer {
@@ -176,6 +182,14 @@ export interface RendererOptions {
    */
   cullRenderGroups?: boolean;
   /**
+   * WebGL, with `cullRenderGroups`: draw a settled render group in view from the list of draws
+   * three last made of it, instead of walking everything in it every frame. Three walks the
+   * group again at least every half second, sooner as the camera moves, every frame within
+   * 250 m, and at once when its content changes (group-draw-lists.ts). Default true; false walks
+   * every group in view every frame, for comparison.
+   */
+  listRenderGroups?: boolean;
+  /**
    * WebGL: let the sun's focused shadow map stand between drawings while its texels are coarse
    * (a high view; see `shadowHoldMs`) or its sun gives no light (night), instead of drawing it
    * every frame. Default true; false draws it every frame, for comparison.
@@ -193,8 +207,10 @@ export interface RendererOptions {
   powerPreference?: 'default' | 'high-performance' | 'low-power';
   /**
    * Depth precision for large view ranges. WebGPU reverses its floating-point depth buffer. WebGL
-   * reverses the canvas's depth buffer where it is floating point and uses logarithmic depth
-   * where it is fixed point (most desktop GPUs), since reversing fixed point gains nothing.
+   * reverses the canvas's depth buffer where it is floating point. Where it is fixed point (most
+   * desktop GPUs), reversing it gains nothing, so the frame is drawn into a target of the
+   * renderer's own with a floating-point depth buffer and copied to the canvas (depth-target.ts);
+   * only a context that can build neither draws with logarithmic depth.
    */
   reverseDepthBuffer?: boolean;
   /** Compatibility fallback for large view ranges; costs early-fragment performance. */
@@ -359,7 +375,14 @@ export class Renderer {
   };
   private readonly groupRemoved = (event: { target: THREE.Object3D }): void => {
     this.renderGroups.delete(event.target);
+    this.drawLists?.forget(event.target);
   };
+  /**
+   * Kept draw lists for render groups in view (WebGL; see `listRenderGroups`), from the first
+   * render group made: a viewer without one has nothing of them in its scene.
+   */
+  private drawLists: GroupDrawLists | undefined;
+  private listGroups = false;
   /** Groups left out of the scene walk under way, to show again when it ends. */
   private readonly culledGroups: THREE.Object3D[] = [];
   private cullGroups = false;
@@ -419,6 +442,8 @@ export class Renderer {
   private cameraPose: CameraPose | undefined;
   /** The active top-down framing, so a resize can refit the orthographic bounds. */
   private ortho: TopDownOrtho | undefined;
+  /** The perspective camera's lens shift (`setLensShift`), CSS pixels right and down. */
+  private lensShift: readonly [number, number] = [0, 0];
   private readonly cameraNear: number;
   private readonly cameraFar: number;
   private readonly autoWorldOrigin: AutoWorldOriginOptions | undefined;
@@ -451,6 +476,11 @@ export class Renderer {
   );
   /** The weather's lying snow, read by every material marked with `enableSnowCover`. */
   private readonly snowCover: SnowCoverUniforms = createSnowCoverUniforms();
+  /**
+   * Street lamps and car beams every lit shader reads (three/lamp-field.ts): a host's night
+   * lighting writes them; dark until it does.
+   */
+  readonly lampField: LampField = new LampField();
   private readonly cloudBackend: CloudBackend | undefined;
   private releaseCloudShadows: (() => void) | undefined;
   private cloudQualityLevel: CloudQuality = 'medium';
@@ -474,6 +504,8 @@ export class Renderer {
   private readonly farShadowDirection = new THREE.Vector3();
   /** The sun's map for one moving subject (WebGL); see setShadowSubject. */
   private subjectShadow: SubjectShadow | undefined;
+  /** Where WebGL frames are drawn when the canvas has no float depth buffer (depth-target.ts). */
+  private depthTarget: FloatDepthTarget | undefined;
   private readonly subjectShadowDirection = new THREE.Vector3();
 
   /** Active clear-sky visual and sampled ephemeris, when environment.sky is configured. */
@@ -938,6 +970,7 @@ export class Renderer {
             : new (await import('./webgpu-scene-optimizer')).WebGpuSceneOptimizer(three);
         const clouds = await import('./webgpu-clouds');
         const snow = await import('./webgpu-snow-cover');
+        const lamps = await import('./webgpu-lamp-field');
         return new Renderer(opts, {
           three,
           backend: 'webgpu',
@@ -946,6 +979,7 @@ export class Renderer {
             material: clouds.createWebGpuCloudMaterial,
             installShadows: (uniforms) => clouds.installWebGpuCloudShadows(three, uniforms),
             installSnowCover: (uniforms) => snow.installWebGpuSnowCover(three, uniforms),
+            installLampField: (field, scene) => lamps.installWebGpuLampField(three, field, scene),
           },
           ...(optimizer ? { optimizer } : {}),
           ...(opts.reflections === true
@@ -999,9 +1033,9 @@ export class Renderer {
     if (this.backend === 'webgpu') this.software = initialized?.softwareAdapter === true;
     this.optimizer = initialized?.optimizer;
     this.cloudBackend = initialized?.clouds;
-    this.three =
-      initialized?.three ??
-      createWebGlRenderer({
+    if (initialized?.three !== undefined) this.three = initialized.three;
+    else {
+      const webgl = createWebGlRenderer({
         canvas: opts.canvas as HTMLCanvasElement | undefined,
         antialias: opts.antialias ?? false,
         preserveDrawingBuffer: opts.preserveDrawingBuffer ?? true,
@@ -1009,6 +1043,9 @@ export class Renderer {
         reversedDepthBuffer: opts.reverseDepthBuffer ?? false,
         logarithmicDepthBuffer: opts.logarithmicDepthBuffer ?? false,
       });
+      this.three = webgl.renderer;
+      this.depthTarget = webgl.depthTarget;
+    }
     this.three.setPixelRatio(pixelRatio);
     // Before any lit shader is built: every one reads the cloud shadow, which stays off (and
     // costs a uniform test) until weather with clouds and a 'high' cloud quality turn it on.
@@ -1035,6 +1072,7 @@ export class Renderer {
           injectSubjectShadow(shader, subject.uniforms);
           injectFarShadow(shader, far.uniforms);
           injectSnowCover(shader, this.snowCover, material);
+          injectLampField(shader, this.lampField.uniforms);
         },
       );
     }
@@ -1055,6 +1093,8 @@ export class Renderer {
     // The scene never moves. Left to recompose each frame, it would mark itself dirty and force
     // every descendant's world matrix to recompute, static world included.
     this.scene.matrixAutoUpdate = false;
+    // WebGPU: the lamp field's stand-in light (WebGL reads it through the lit-shader hook above).
+    this.cloudBackend?.installLampField?.(this.lampField, this.scene);
     this.reflections =
       opts.reflections === true
         ? new SkyReflections(
@@ -1069,6 +1109,11 @@ export class Renderer {
     // static world pays for a full matrix pass per frame. It moves only when the origin rebases.
     this.worldRoot.matrixAutoUpdate = false;
     this.scene.add(this.worldRoot);
+    // Three's render lists are its own to fill: only a renderer that has them as r184–r186 do.
+    this.listGroups =
+      this.cullGroups &&
+      opts.listRenderGroups !== false &&
+      typeof (this.three as { renderLists?: { get?: unknown } }).renderLists?.get === 'function';
     this.aspect = width / height;
     this.camera = new THREE.PerspectiveCamera(60, this.aspect, cameraNear, cameraFar);
     this.camera.position.set(0, 0, 10);
@@ -1083,6 +1128,7 @@ export class Renderer {
     if (this.camera instanceof THREE.OrthographicCamera) {
       this.camera = new THREE.PerspectiveCamera(60, this.aspect, this.cameraNear, this.cameraFar);
       this.ortho = undefined;
+      this.applyLensShift(this.camera);
     }
     this.cameraPose = {
       position: [...pose.position],
@@ -1102,6 +1148,42 @@ export class Renderer {
       this.camera.fov = fovDeg;
       this.camera.updateProjectionMatrix();
     }
+  }
+
+  /**
+   * Move the perspective camera's centre of projection `x` CSS pixels right and `y` down from the
+   * canvas's centre, as a shift lens does: what the camera looks at is drawn there, and the
+   * picture moves with it without scaling, cropping or a change of perspective (the frustum
+   * goes off-axis). A host whose own panel covers part of the canvas centres the view on the
+   * rest this way. It is kept through resizes and field-of-view changes; the top-down
+   * orthographic camera ignores it. `(0, 0)` centres on the canvas again.
+   */
+  setLensShift(x: number, y: number): void {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error('lens shift must be finite');
+    if (x === this.lensShift[0] && y === this.lensShift[1]) return;
+    this.lensShift = [x, y];
+    if (this.camera instanceof THREE.PerspectiveCamera) this.applyLensShift(this.camera);
+  }
+
+  /** The lens shift `setLensShift` last set, CSS pixels right and down. */
+  getLensShift(): [number, number] {
+    return [...this.lensShift];
+  }
+
+  /**
+   * Three's view offset as a lens shift: a full frame the canvas's own size whose centre lies
+   * `lensShift` from the canvas's, so a pixel spans the same angle as without it.
+   */
+  private applyLensShift(camera: THREE.PerspectiveCamera): void {
+    const [x, y] = this.lensShift;
+    if (x === 0 && y === 0) {
+      if (camera.view?.enabled) camera.clearViewOffset();
+      else camera.updateProjectionMatrix();
+      return;
+    }
+    const w = this.viewportWidth;
+    const h = this.viewportHeight;
+    camera.setViewOffset(w, h, -x, -y, w, h);
   }
 
   /** Shift all engine-owned world objects near the local origin without changing world poses. */
@@ -1158,6 +1240,8 @@ export class Renderer {
     this.worldOrigin = [...origin];
     this.worldRoot.position.set(-origin[0], -origin[1], -origin[2]);
     this.worldRoot.updateMatrix();
+    // Every kept draw list places its draws by the old origin.
+    this.drawLists?.reset();
   }
 
   /** Switch to a top-down orthographic camera looking straight down at a world point. */
@@ -1220,7 +1304,8 @@ export class Renderer {
     this.aspect = w / h;
     if (this.camera instanceof THREE.PerspectiveCamera) {
       this.camera.aspect = this.aspect;
-      this.camera.updateProjectionMatrix();
+      // The lens shift's full frame is the canvas's size: it follows the new one.
+      this.applyLensShift(this.camera);
       return;
     }
     // Ortho: refit the frustum to the new aspect so the authored viewHeight is preserved.
@@ -1350,9 +1435,10 @@ export class Renderer {
     const variants: Array<{ map: Map<string, Promise<unknown>>; key: string }> = [];
     for (const material of materials) {
       for (const value of Object.values(material)) {
-        if (!(value instanceof THREE.Texture)) continue;
+        // Three's own flags, not `instanceof`: see `attributes` below.
+        if ((value as THREE.Texture | null)?.isTexture !== true) continue;
         const existing = this.preparedResources.get(value);
-        if (existing?.version === value.version) {
+        if (existing !== undefined && existing.version === value.version) {
           need(existing.promise);
           continue;
         }
@@ -1384,7 +1470,11 @@ export class Renderer {
     }
     const instanced = mesh as THREE.InstancedMesh;
     // An interleaved buffer once, however many attributes read it: an instance batch's matrix
-    // and its four columns are one buffer.
+    // and its four columns are one buffer. Recognised by three's flag, as three itself does: a
+    // dev page can hold two copies of three (another Vite server rewrote the dependency cache
+    // under its server), and a loader's attributes then fail this module's `instanceof`. An
+    // interleaved attribute has no `version` of its own, so a quantized model, every attribute
+    // interleaved, failed to prepare ("reading 'promise'"): a chosen aircraft never appeared.
     const attributes = [
       ...new Set(
         [
@@ -1398,13 +1488,17 @@ export class Renderer {
                 ...(instanced.instanceColor ? [instanced.instanceColor] : []),
               ]
             : []),
-        ].map((a) => (a instanceof THREE.InterleavedBufferAttribute ? a.data : a)),
+        ].map((a) =>
+          (a as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute === true
+            ? (a as THREE.InterleavedBufferAttribute).data
+            : (a as THREE.BufferAttribute),
+        ),
       ),
     ];
     const fresh = attributes.filter((attribute) => {
       if (lane.glAttributes.has(attribute)) return false;
       const existing = this.preparedResources.get(attribute);
-      if (existing?.version === attribute.version) {
+      if (existing !== undefined && existing.version === attribute.version) {
         need(existing.promise);
         return false;
       }
@@ -1869,6 +1963,8 @@ export class Renderer {
       );
     }
     if (this.backend === 'webgpu') this.three.info.reset();
+    // After the host has posed the camera (and any floating-origin shift that brought).
+    this.lampField.prepare();
     const sky = this.activeSky;
     const weather = this.activeWeather;
     const cloudAttenuation = weather?.cloudAttenuation ?? 0;
@@ -1939,6 +2035,9 @@ export class Renderer {
     const baseFog = this.scene.fog;
     if (weather) this.scene.fog = weather.fogFor(baseFog, sky?.frame);
     const occlusion = this.currentOcclusion();
+    // A WebGL canvas without a float depth buffer: the frame is drawn into a target that has one.
+    const depthTarget = this.depthTarget;
+    const offscreen = depthTarget?.begin() === true;
     try {
       if (occlusion) {
         if (sky) {
@@ -1974,7 +2073,9 @@ export class Renderer {
         this.applyShadowFocus();
         this.renderScene();
       }
-      if (this.backend === 'webgl') opaqueDrawingBuffer(this.three as THREE.WebGLRenderer);
+      // The copy to the canvas writes it opaque; a frame drawn there directly is made so.
+      if (this.backend === 'webgl' && !(offscreen && depthTarget?.present() === true))
+        opaqueDrawingBuffer(this.three as THREE.WebGLRenderer);
       // Upload warm-ups and reflection filtering also render offscreen. Only a completed
       // visible frame may replace the stats exposed to hosts and adaptive quality policies.
       const info = this.three.info.render;
@@ -1982,6 +2083,8 @@ export class Renderer {
       this.lastRenderStats.triangles = info.triangles;
     } finally {
       this.scene.fog = baseFog;
+      // A frame that threw part way: nothing later may draw into its target by mistake.
+      if (offscreen) depthTarget?.cancel();
     }
   }
 
@@ -2015,7 +2118,9 @@ export class Renderer {
     if (warmup !== undefined) this.scene.add(warmup);
     try {
       this.cullOutOfView();
+      if (this.backend === 'webgl') advanceSkinningFrame(this.three as THREE.WebGLRenderer);
       this.optimized(() => this.three.render(this.scene, this.camera));
+      this.drawLists?.finish();
     } finally {
       for (const group of this.culledGroups) group.visible = true;
       this.culledGroups.length = 0;
@@ -2043,6 +2148,8 @@ export class Renderer {
     // As three's render will: the camera's world matrix and its inverse, current for this frame.
     if (camera.parent === null && camera.matrixWorldAutoUpdate) camera.updateMatrixWorld();
     viewProjection(camera, cullMatrix);
+    const lists = this.drawLists;
+    lists?.begin(camera, performance.now());
     for (const group of this.renderGroups) {
       // Let go of without being removed (its parent was set by hand).
       const parent = group.parent;
@@ -2059,7 +2166,13 @@ export class Renderer {
         parent.updateWorldMatrix(true, false);
       }
       cullBox.copy(bounds).applyMatrix4(parent.matrixWorld);
-      if (!boxOutsideView(cullMatrix, cullBox.min, cullBox.max)) continue;
+      // In view: walked by three, unless its kept draw list stands in for it this frame, when
+      // it is hidden from the view's walks like a group out of view (see group-draw-lists.ts).
+      if (
+        !boxOutsideView(cullMatrix, cullBox.min, cullBox.max) &&
+        lists?.take(group, cullBox) !== true
+      )
+        continue;
       group.visible = false;
       this.culledGroups.push(group);
     }
@@ -2166,6 +2279,9 @@ export class Renderer {
           group.userData[RENDER_MATRICES_STALE] = false;
           group.updateMatrixWorld();
         }
+        // A group drawn from its kept list is in view, and three walks it again soon enough: its
+        // levels of detail stay as that walk left them, which is what the list draws.
+        if (this.drawLists?.lists(group) === true) continue;
         if (now - (shadowLods.get(group) ?? Number.NEGATIVE_INFINITY) < SHADOW_LOD_MS) continue;
         shadowLods.set(group, now);
         group.traverseVisible((object) => {
@@ -2315,8 +2431,19 @@ export class Renderer {
     if (this.cullGroups) {
       group.addEventListener('added', this.groupAdded);
       group.addEventListener('removed', this.groupRemoved);
+      if (this.listGroups && !this.disposed)
+        this.drawLists ??= new GroupDrawLists(this.three as THREE.WebGLRenderer, this.scene);
     }
     return group;
+  }
+
+  /**
+   * What the last frame did with the render groups in view: how many were drawn from their kept
+   * draw lists and how many three walked (see `listRenderGroups`). Undefined where lists are not
+   * kept (WebGPU, or switched off).
+   */
+  get drawListInfo(): GroupDrawListInfo | undefined {
+    return this.drawLists?.info;
   }
 
   /** Last completed visible frame, excluding offscreen resource preparation. */
@@ -2356,8 +2483,13 @@ export class Renderer {
     this.farShadow?.dispose();
     this.releaseShadowCulling?.();
     this.subjectShadow?.dispose();
+    this.depthTarget?.dispose();
+    this.depthTarget = undefined;
+    this.drawLists?.dispose();
+    this.drawLists = undefined;
     this.renderGroups.clear();
     this.cloudTextures.dispose();
+    this.lampField.dispose();
     this.reflections?.dispose();
     this.hideReflectedAmbient(undefined);
     findEnvironmentRig(this.scene)?.traverse((object) => {
@@ -2510,54 +2642,95 @@ function releaseOnDispose(mesh: THREE.Mesh, interest: WarmupInterest): void {
 }
 
 /**
- * WebGL keeps reversed depth only where it helps and draws with logarithmic depth elsewhere.
- * Reversed depth gains precision only in a floating-point depth buffer. WebGL renders into the
- * canvas's own, whose format the platform picks: float on some (SwiftShader), 24-bit fixed point
- * on others (Direct3D, OpenGL and Vulkan on desktop GPUs). canvas-depth.ts explains the probe
- * that tells them apart. In fixed point a depth step at distance z is about z² / near × 2⁻²⁴,
- * reversed or not: 58 cm at 700 m behind the 5 cm near plane of a walk or vehicle view. Roads
- * 0.32 m above the ground, paint and shoulders centimeters from their asphalt, and runway
- * markings on their runways fought each other in shimmering stripes from an aircraft. The same
- * happens without EXT_clip_control, where three silently drops reversed depth. Logarithmic depth
- * keeps about z × 10⁻⁶ at any range (a millimeter at a kilometer), whatever the near plane.
+ * WebGL draws with reversed depth wherever it can have a floating-point depth buffer, and with
+ * logarithmic depth only where it cannot. Reversed depth gains precision only in floating point.
+ * The canvas's own depth buffer has a format the platform picks: float on some (SwiftShader),
+ * 24-bit fixed point on others (Direct3D, OpenGL and Vulkan on desktop GPUs). canvas-depth.ts
+ * explains the probe that tells them apart. On a fixed-point canvas the frame is drawn into a
+ * target of the renderer's own that has a float depth buffer, and copied to the canvas
+ * (depth-target.ts); the renderer stays as it was built, reversed. Only where that target cannot
+ * be built, or without EXT_clip_control (where three silently drops reversed depth), is the
+ * renderer replaced by one that draws with logarithmic depth.
  *
- * Logarithmic depth costs speed. Fragments write their own depth, so the GPU cannot reject
- * hidden ones before shading them, and tile-based GPUs lose hidden-surface removal. That made no
- * measurable difference in a busy Alicante view on a discrete GPU. Polygon offset no longer
- * applies, but the overlays that use it (livery decals, sign glow, night windows) draw on their
- * surfaces' own triangles, so they compute the same depth and pass three's less-or-equal test
- * without it.
+ * In fixed point a depth step at distance z is about z² / near × 2⁻²⁴, reversed or not: 58 cm at
+ * 700 m behind the 5 cm near plane of a walk or vehicle view. Roads 0.32 m above the ground,
+ * paint and shoulders centimeters from their asphalt, and runway markings on their runways fought
+ * each other in shimmering stripes from an aircraft. A reversed float buffer keeps about seven
+ * significant digits at any range, and logarithmic depth about z × 10⁻⁶ (a millimeter at a
+ * kilometer), whatever the near plane.
+ *
+ * Logarithmic depth costs speed, which is why it is the last resort. Fragments write their own
+ * depth, so the GPU cannot reject hidden ones before shading them, and tile-based GPUs lose
+ * hidden-surface removal. That made no measurable difference in a busy Alicante view on a
+ * discrete GPU, and was a third of the GPU time low over downtown Bellevue at High (15.2 and
+ * 13.2 ms a frame with it, 9.8 and 9.4 without). Polygon offset does not apply under it. Sign
+ * glow and night windows draw on their surfaces' own triangles, so they compute the same depth
+ * and pass three's less-or-equal test without it. Livery markings are cut from the skin's
+ * triangles into new ones, which match its depth only to rounding, so they stand 2 mm off the
+ * skin instead (`MARKING_LIFT` in livery.ts), under every depth mode. Under logarithmic depth
+ * both rely on depth taken at the pixel center, where close surfaces are compared at one point.
+ * On an edge pixel of a surface seen edge-on near eye height that depth is invalid or far off the
+ * triangle's own, and the fragment takes it at its centroid instead (log-depth.ts): left alone,
+ * such a surface drew a line across everything on the horizon. Centroid depth for every fragment
+ * speckled markings and showed gear through wings.
  *
  * The replacement reuses the context: a world viewer must not consume a second GL context.
  * `resetState` both repairs three's state cache after the probe and returns clip control to
  * three's default, which the replacement assumes. A kept renderer then needs its reversed depth
  * and depth clear value back.
  */
-function createWebGlRenderer(options: THREE.WebGLRendererParameters): THREE.WebGLRenderer {
+function createWebGlRenderer(options: THREE.WebGLRendererParameters): {
+  renderer: THREE.WebGLRenderer;
+  depthTarget?: FloatDepthTarget;
+} {
+  if (options.logarithmicDepthBuffer) centroidLogDepth();
   const renderer = new THREE.WebGLRenderer(options);
-  if (!options.reversedDepthBuffer) return renderer;
+  if (!options.reversedDepthBuffer) return { renderer };
   const context = renderer.getContext();
-  const reversedHelps =
-    renderer.capabilities.reversedDepthBuffer &&
-    canvasDepthIsFloat(context as WebGL2RenderingContext);
+  const reversed = renderer.capabilities.reversedDepthBuffer;
+  const floatCanvas = reversed && canvasDepthIsFloat(context as WebGL2RenderingContext);
   renderer.resetState();
-  if (reversedHelps) {
+  if (reversed) {
     // The reset also un-reversed depth and forgot the depth clear value, which three sets only in
     // its constructor; left at 1, a reversed (greater-than) test passes nothing. Redo both.
     const depth = renderer.state.buffers.depth;
     depth.setReversed(true);
     depth.setClear(1);
-    return renderer;
+    if (floatCanvas) return { renderer };
+    const depthTarget = FloatDepthTarget.create(renderer, options.antialias === true);
+    if (depthTarget !== undefined) return { renderer, depthTarget };
+    // No float depth anywhere: back to three's default clip control for the replacement.
+    renderer.resetState();
   }
   const canvas = renderer.domElement;
   renderer.dispose();
-  return new THREE.WebGLRenderer({
-    ...options,
-    canvas,
-    context,
-    reversedDepthBuffer: false,
-    logarithmicDepthBuffer: true,
-  });
+  centroidLogDepth();
+  return {
+    renderer: new THREE.WebGLRenderer({
+      ...options,
+      canvas,
+      context,
+      reversedDepthBuffer: false,
+      logarithmicDepthBuffer: true,
+    }),
+  };
+}
+
+/**
+ * Three r184 brings each skinned mesh's bone matrices up to date at most once per value of
+ * `info.render.frame`, and a render advances that number after gathering the scene but before its
+ * shadow maps. A skeleton a shadow map updated therefore carries the number the next render
+ * gathers its scene under, and that render skipped it. When the next render then drew no shadow map
+ * with it in (the sun's focused map standing between drawings, see `holdShadows`), the body was
+ * drawn with the previous frame's bones, wherever its vehicle was then: a pilot flickered in and
+ * out 10-40 m behind a fast jet, at the rate its shadow maps were redrawn (2026-11-28). Advancing
+ * the number once more before the main render gives every walk of the scene its own. Three's other
+ * once-a-frame caches (video textures, uniform buffers, geometry uploads) then run once more, as
+ * they do when a separate sky render precedes the scene. Revalidate with the three peer range.
+ */
+function advanceSkinningFrame(renderer: THREE.WebGLRenderer): void {
+  const info = renderer.info.render as { frame?: number };
+  if (typeof info.frame === 'number') info.frame++;
 }
 
 /**

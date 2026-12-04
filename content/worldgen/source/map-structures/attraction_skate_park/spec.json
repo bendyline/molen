@@ -1,0 +1,181 @@
+{
+  "id": "attraction_skate_park",
+  "assetId": "molen.worldgen.structure.attraction_skate_park",
+  "title": "Neighbourhood skate park",
+  "category": "skate-park",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "A pale poured-concrete plaza with a full-width mini-ramp line at the back, a yellow-striped funbox in the middle and a low grind rail at the entrance. Narrow planted kerbs frame the quarter pipe and granite ledge.",
+  "size": [
+    30,
+    2,
+    22
+  ],
+  "actualBounds": {
+    "min": [
+      -15,
+      -0.30000001192092896,
+      -11
+    ],
+    "max": [
+      15,
+      1.6970000267028809,
+      11
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "The slab is centred on Y=0 grade and extends down to -0.3 m. Walk in from +Z across its feathered front edge."
+  },
+  "scaleBasis": "30 by 22 m slab at Y=0.15 m. The 12 m wide mini ramp rises 1.5 m from its 3 m flat. The quarter pipe rises 1.2 m, both street banks rise 1 m, and the front rail stands 0.4 m high.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "concrete": "#c6c4be",
+      "worn": "#a3a19b",
+      "flatBottom": "#9e9c96",
+      "joint": "#96948e",
+      "steel": "#3d4247",
+      "polished": "#676d70",
+      "yellow": "#e3c13b",
+      "granite": "#858781",
+      "soil": "#4d392a",
+      "grass": "#6f7d4b"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        1,
+        1
+      ],
+      "projection": "long-edge"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_skate_park",
+    "footprint": [
+      30,
+      22
+    ],
+    "footprintBounds": [
+      [
+        -15,
+        -11
+      ],
+      [
+        15,
+        11
+      ]
+    ],
+    "height": 1.7,
+    "buriedDepth": 0.3,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        29.9,
+        21.9
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.3,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      34,
+      26
+    ],
+    "surface": "plaza",
+    "notes": "Keep the front apron at grade for roll-in access. The mini ramp has a separate access bank at the left end of each deck."
+  },
+  "limitations": [
+    "Static castings and hardware. Skaters and their motion belong to the host scene.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        -18,
+        1.7,
+        24
+      ],
+      "lookAt": [
+        0,
+        0.65,
+        0
+      ]
+    },
+    {
+      "name": "half-pipe",
+      "position": [
+        -5.95,
+        1.72,
+        -5.45
+      ],
+      "lookAt": [
+        2.5,
+        0.94,
+        -5.25
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 4508,
+    "vertices": 9146,
+    "materials": 4,
+    "bytes": 386148,
+    "sha256": "sha256:3aad69c8663c882fa73d12121ce8a7ddb8cbdc91411f61fd892aa424d7741a13"
+  }
+}

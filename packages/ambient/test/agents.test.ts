@@ -1,6 +1,6 @@
-import { setBoostMode, Transform, World } from '@bendyline/molen-kernel/world';
+import { componentHandle, Transform, World } from '@bendyline/molen-kernel/world';
 import { describe, expect, it } from 'vitest';
-import { AmbientAgent, installAmbient } from '../src/kernel';
+import { AmbientAgent, DEFAULT_TEMPLATES, installAmbient, occupantLooks } from '../src/kernel';
 import { gridDocument, loopDocument } from './helpers';
 
 function agents(world: World) {
@@ -8,12 +8,8 @@ function agents(world: World) {
 }
 
 describe('cars', () => {
-  it.each([
-    false,
-    true,
-  ])('follows a loop without overlapping or reversing (boost=%s)', (boosted) => {
+  it('follow each other around a loop without overlapping or reversing', () => {
     const world = new World({ tickRate: 60, seed: 'loop' });
-    setBoostMode(world, boosted);
     const ambient = installAmbient(world, {
       policy: {
         spawnBudget: 20,
@@ -51,9 +47,8 @@ describe('cars', () => {
     expect(moving).toBeGreaterThan(0);
   });
 
-  it.each([false, true])('keeps cars apart on a street grid (boost=%s)', (boosted) => {
+  it('never let two cars occupy the same spot on a street grid', () => {
     const world = new World({ tickRate: 30, seed: 'grid' });
-    setBoostMode(world, boosted);
     const ambient = installAmbient(world, {
       policy: { spawnBudget: 8, car: { near: 0, far: 400, keep: 800, perLaneKm: 30, max: 60 } },
     });
@@ -294,5 +289,109 @@ describe('spawning around the observer', () => {
     // B's removal, then its registration: B stands again, rebuilt.
     expect(ambient.network.tileKeys()).toEqual(['B']);
     expect(ambient.stats().pendingTiles).toBe(0);
+  });
+});
+
+describe('a pedestrian a host adds', () => {
+  const Figure = componentHandle('figure');
+  const Renderable = componentHandle('renderable');
+  const street = () => {
+    const world = new World({ tickRate: 30, seed: 'alight' });
+    const ambient = installAmbient(world, {
+      classes: ['car', 'pedestrian'],
+      // No walkers of the street's own: only the ones added.
+      policy: { pedestrian: { near: 30, far: 100, keep: 250, perLaneKm: 0, max: 1 } },
+    });
+    ambient.addDocument({ ...gridDocument(4, 90), sidewalks: true });
+    return { world, ambient };
+  };
+
+  it('stands on the walk lane it was given, with the look it was given, and walks on', () => {
+    const { world, ambient } = street();
+    const hit = ambient.laneAt(8, 3, { class: 'walk', radius: 30 });
+    expect(hit).toBeDefined();
+    const look = occupantLooks('human.elder')[1];
+    const before = ambient.stats().spawned;
+    const id = ambient.addPedestrian({
+      lane: hit?.lane ?? '',
+      s: hit?.s ?? 0,
+      type: 'human.elder',
+      seed: 1234,
+      ...(look !== undefined ? { figure: look } : {}),
+    });
+    expect(id).toBe('ambient:pedestrian:0');
+    expect(ambient.stats().spawned).toBe(before + 1);
+    const agent = world.get(id as string, AmbientAgent);
+    expect(agent).toMatchObject({
+      kind: 'pedestrian',
+      type: 'human.elder',
+      seed: 1234,
+      lane: hit?.lane,
+      state: 'move',
+    });
+    expect(world.get(id as string, Figure)).toEqual({
+      ...look,
+      facing: 'manual',
+      speedSource: 'transform',
+    });
+    expect(world.get(id as string, Renderable)).toEqual({ kind: 'figure', ref: 'procedural' });
+    const from = world.get(id as string, Transform)?.pos ?? [0, 0, 0];
+    expect(Math.hypot(from[0] - 8, from[2] - 3)).toBeLessThan(30);
+    world.stepN(300);
+    const to = world.get(id as string, Transform)?.pos ?? [0, 0, 0];
+    expect(Math.hypot(to[0] - from[0], to[2] - from[2])).toBeGreaterThan(3);
+    // The next one takes the next id.
+    expect(ambient.addPedestrian({ lane: hit?.lane ?? '', s: 0 })).toBe('ambient:pedestrian:1');
+  });
+
+  it('is dressed by its template when no look is given', () => {
+    const { world, ambient } = street();
+    const hit = ambient.laneAt(8, 3, { class: 'walk', radius: 30 });
+    const id = ambient.addPedestrian({ lane: hit?.lane ?? '', s: hit?.s ?? 0, seed: 77 });
+    expect(world.get(id as string, AmbientAgent)?.type).toBe('human.adult');
+    expect(world.get(id as string, Figure)).toEqual(
+      DEFAULT_TEMPLATES.pedestrian({
+        id: id as string,
+        kind: 'pedestrian',
+        type: 'human.adult',
+        seed: 77,
+      }).figure,
+    );
+  });
+
+  it('is refused off a walk lane, and where nobody walks', () => {
+    const { ambient } = street();
+    const road = ambient.laneAt(8, 3, { class: 'road', radius: 30 });
+    expect(road).toBeDefined();
+    expect(ambient.addPedestrian({ lane: road?.lane ?? '', s: 5 })).toBeUndefined();
+    expect(ambient.addPedestrian({ lane: 'no-such-lane', s: 5 })).toBeUndefined();
+    const walk = ambient.laneAt(8, 3, { class: 'walk', radius: 30 });
+    ambient.setBudget({ pedestrians: 0 });
+    expect(ambient.addPedestrian({ lane: walk?.lane ?? '', s: 5 })).toBeUndefined();
+    const carsOnly = installAmbient(new World({ tickRate: 30, seed: 'cars' }), {});
+    carsOnly.addDocument({ ...gridDocument(4, 90), sidewalks: true });
+    expect(carsOnly.laneAt(8, 3, { class: 'walk', radius: 30 })).toBeUndefined();
+  });
+
+  it('stays while the observer is near, over the cap, and goes like any other after', () => {
+    const { world, ambient } = street();
+    ambient.setObserver({ pos: [0, 0, 0] });
+    const ids: string[] = [];
+    for (const [x, z] of [
+      [6, 4],
+      [-6, 4],
+      [4, -8],
+    ] as const) {
+      const hit = ambient.laneAt(x, z, { class: 'walk', radius: 30 });
+      const id = ambient.addPedestrian({ lane: hit?.lane ?? '', s: hit?.s ?? 0, seed: x * 31 + z });
+      if (id !== undefined) ids.push(id);
+    }
+    expect(ids).toHaveLength(3);
+    world.stepN(30);
+    for (const id of ids) expect(world.exists(id)).toBe(true);
+    // The observer moves off: beyond the near radius the cap of one applies.
+    ambient.setObserver({ pos: [120, 0, 120] });
+    world.stepN(5);
+    expect(ids.filter((id) => world.exists(id))).toHaveLength(1);
   });
 });

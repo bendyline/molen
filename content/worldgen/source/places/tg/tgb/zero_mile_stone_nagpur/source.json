@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zero_mile_stone_nagpur",
+  "kind": "static-structure",
+  "title": "Zero Mile Stone",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zero_mile_stone_nagpur",
+        "output": "assets/places/tg/tgb/zero_mile_stone_nagpur/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9eaa28c8b8e21b3fe8850c40833a40eba7d6d04698e4d45dd623bf6522748156"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bostanli_footbridge_izmir",
+  "kind": "static-structure",
+  "title": "Bostanlı Footbridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/exterior-fit.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bostanli_footbridge_izmir",
+        "output": "assets/places/sw/swg/bostanli_footbridge_izmir/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c483e76833f32a18070a20da2b6e0a3ed2db0a728f4c758f9ba180776b8a59b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

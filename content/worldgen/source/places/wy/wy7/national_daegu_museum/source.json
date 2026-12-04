@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_daegu_museum",
+  "kind": "static-structure",
+  "title": "National Daegu Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_daegu_museum",
+        "output": "assets/places/wy/wy7/national_daegu_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0b57cabf24f2272463659eca6b1978088a404ec71655adc0ef40efd9790f36e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "plan",
+        "path": "models/plan.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

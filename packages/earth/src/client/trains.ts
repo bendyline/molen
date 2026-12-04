@@ -23,20 +23,24 @@ import {
 } from '@bendyline/molen-kernel/vehicles';
 import { Transform } from '@bendyline/molen-kernel/world';
 import type { VehicleData, VehicleSpec } from '@bendyline/molen-schema';
-import { type EarthRailNetwork, isLightRailTrack, isRunningTrack } from './rail';
+import { sampleTerrainTunnelFloor } from '@bendyline/molen-terrain/client';
+import { type EarthRailNetwork, isLightRailTrack, isMonorailTrack, isRunningTrack } from './rail';
 import type { EarthVehicles } from './vehicles';
 
-/** One car of a consist: an entity type and an optional paint color. */
+/** One car of a consist: an entity type, an optional paint color, and whether it runs turned. */
 export interface EarthTrainCar {
   type: string;
   color?: string;
+  /** Coupled facing the rear of the train (the far cab of an articulated unit). */
+  turned?: boolean;
 }
 
 /**
  * What a train is for: which tracks it runs on and how it makes up. A `yard` train is a switcher
- * and a short cut of cars working back and forth on yard tracks.
+ * and a short cut of cars working back and forth on yard tracks; a `monorail` runs on a
+ * guideway's beam from terminus to terminus.
  */
-export type EarthTrainKind = 'freight' | 'passenger' | 'light-rail' | 'yard';
+export type EarthTrainKind = 'freight' | 'passenger' | 'light-rail' | 'yard' | 'monorail';
 
 /** A consist in the world. */
 export interface EarthTrain {
@@ -77,6 +81,14 @@ export interface EarthTrainStatus {
 }
 
 const RAIL = 'molen.entities.rail.';
+/** The straddle-beam monorail: a cab at each end (the far one turned) and cars between. */
+const MONORAIL_CAB = `${RAIL}alweg_monorail_cab`;
+const MONORAIL_CAR = `${RAIL}alweg_monorail_car`;
+/** Paint for monorail trains, by seed: one red train and one blue, as Seattle runs. */
+const MONORAIL_COLORS = ['#b3262c', '#1f4f9b'] as const;
+/** Line speed of a monorail, m/s (about 40 mph), and how far short of the beam's end it stands. */
+const MONORAIL_SPEED = 18;
+const MONORAIL_END = 3;
 /** Paint by car type: weathered, unbranded colors seen on North American freight cars. */
 const FREIGHT_COLORS: Readonly<Record<string, readonly string[]>> = {
   boxcar_50ft: ['#7a3326', '#8a4a2c', '#5f3a2e', '#2f4f6b', '#6b6f4a'],
@@ -171,6 +183,8 @@ export class EarthTrains {
   private count = 0;
   private clock = 0;
   private refreshedAt = 0;
+  /** When tunnel lines were last checked for the bores they run in (`EarthRailNetwork.admitBored`). */
+  private boredAt = 0;
   private nextYard = 0;
   private yardSeed = 0;
   /** When each driven train last stopped against standing cars (seconds of this clock). */
@@ -184,6 +198,9 @@ export class EarthTrains {
     this.vehicles = options.vehicles;
     this.rail = options.rail;
     this.types = options.types;
+    // Trains run through the tunnels the terrain draws, on their bores' floors.
+    const root = this.vehicles.root;
+    if (!this.rail.boring) this.rail.bores((x, z) => sampleTerrainTunnelFloor(root, x, z));
     // Power toward standing cars a train is up against does nothing; the brakes hold it.
     this.removeFilter = this.vehicles.addInputFilter((id, input) => {
       const train = this.trainOf(id);
@@ -216,6 +233,17 @@ export class EarthTrains {
     if (kind === 'light-rail') {
       const id = 'molen.entities.transit.lightrail';
       return has(id) ? [{ type: id }, { type: id }] : [];
+    }
+    if (kind === 'monorail') {
+      if (!has(MONORAIL_CAB)) return [];
+      const color = MONORAIL_COLORS[Math.abs(Math.round(seed)) % MONORAIL_COLORS.length];
+      const car = has(MONORAIL_CAR) ? MONORAIL_CAR : MONORAIL_CAB;
+      return [
+        { type: MONORAIL_CAB, color },
+        { type: car, color },
+        { type: car, color },
+        { type: MONORAIL_CAB, color, turned: true },
+      ];
     }
     if (kind === 'yard') {
       const switcher = [`${RAIL}emd_gp38_2`, `${RAIL}ge_es44ac`].find(has);
@@ -304,7 +332,11 @@ export class EarthTrains {
     }
     const radius = options.radius ?? 2500;
     const suits = (tags: Readonly<Record<string, string>>): boolean =>
-      kind === 'light-rail' ? isLightRailTrack(tags) : !isLightRailTrack(tags);
+      kind === 'monorail'
+        ? isMonorailTrack(tags)
+        : kind === 'light-rail'
+          ? isLightRailTrack(tags)
+          : !isLightRailTrack(tags) && !isMonorailTrack(tags);
     const any = options.pose ? undefined : this.rail.network.nearest(x, z, radius, suits);
     const running = options.pose
       ? undefined
@@ -316,9 +348,11 @@ export class EarthTrains {
         : any;
     if (!found) {
       this.message =
-        kind === 'light-rail'
-          ? 'No light rail within reach: fly closer to a tram or light-rail line'
-          : 'No railway within reach: fly closer to a railway line';
+        kind === 'monorail'
+          ? 'No monorail within reach: go closer to a monorail line'
+          : kind === 'light-rail'
+            ? 'No light rail within reach: fly closer to a tram or light-rail line'
+            : 'No railway within reach: fly closer to a railway line';
       return undefined;
     }
     let { pose } = found;
@@ -333,7 +367,12 @@ export class EarthTrains {
     }
     const offsets = consistOffsets(specs as VehicleSpec[]);
     const train: EarthTrain = { id, kind, cars: [] };
-    const ground = this.vehicles.environment.groundHeight(pose.x, pose.z) ?? 0;
+    // A monorail stands on its beam, high over the ground under it.
+    const carried = this.rail.network.elevation(pose.x, pose.z);
+    const ground =
+      carried !== undefined && Number.isFinite(carried)
+        ? carried
+        : (this.vehicles.environment.groundHeight(pose.x, pose.z) ?? 0);
     for (const [i, car] of cars.entries()) {
       const carId = `${id}-car-${i}`;
       const spawned = this.vehicles.spawn(car.type, [pose.x, ground, pose.z], pose.yaw, {
@@ -352,6 +391,7 @@ export class EarthTrains {
         this.world.set(spawned, Coupled, {
           leader: train.cars[0] as string,
           offset: offsets[i] ?? 0,
+          ...(car.turned ? { turned: true } : {}),
         });
     }
     const lead = train.cars[0] as string;
@@ -361,6 +401,8 @@ export class EarthTrains {
       return undefined;
     }
     this.trains.set(id, train);
+    // A monorail's riders take passenger seats; its cab is the engineer's.
+    if (kind === 'monorail') for (const car of train.cars) this.vehicles.passengerFirst.add(car);
     return train;
   }
 
@@ -476,14 +518,28 @@ export class EarthTrains {
     this.world.set(engineer, Mounted, { vehicle: lead, seat: 'driver' });
     train.engineer = engineer;
     this.engineers.set(train.id, {
-      direction: 1,
+      direction: train.kind === 'monorail' ? this.awayFromEnd(train) : 1,
       visited: new Set(),
+      // A monorail's doors close a few seconds after the viewer steps aboard.
+      ...(train.kind === 'monorail' ? { dwellUntil: 6 } : {}),
       clock: 0,
       moved: 0,
       limit: MOVE_MIN + ((this.count * 0.618) % 1) * (MOVE_MAX - MOVE_MIN),
       clear: Number.POSITIVE_INFINITY,
       clearAt: Number.NEGATIVE_INFINITY,
     });
+  }
+
+  /**
+   * The way a train standing at a terminus leaves: forward, unless the track ends just ahead of
+   * its lead (it came in nose first), then backing out.
+   */
+  private awayFromEnd(train: EarthTrain): 1 | -1 {
+    const front = this.runningEnd(train, 1);
+    const track = this.vehicles.environment.track;
+    if (!front || !track) return 1;
+    const ahead = track.advance(front, 40, 0);
+    return ahead && ahead.moved < 39 ? -1 : 1;
   }
 
   private dismissEngineer(train: EarthTrain): void {
@@ -496,7 +552,10 @@ export class EarthTrains {
   /** Remove a train and everyone's seat in it. */
   remove(train: EarthTrain): void {
     this.dismissEngineer(train);
-    for (const car of train.cars) this.vehicles.remove(car);
+    for (const car of train.cars) {
+      this.vehicles.passengerFirst.delete(car);
+      this.vehicles.remove(car);
+    }
     this.trains.delete(train.id);
   }
 
@@ -506,6 +565,11 @@ export class EarthTrains {
    */
   update(dt: number): void {
     this.clock += dt;
+    // A tile's bores are built after its track is handed over, and shown later still.
+    if (this.clock - this.boredAt > 0.5) {
+      this.boredAt = this.clock;
+      this.rail.admitBored();
+    }
     // Terrain refines as finer tiles stream in: stand every train on the current heights.
     if (this.clock - this.refreshedAt > 2) {
       this.refreshedAt = this.clock;
@@ -566,18 +630,21 @@ export class EarthTrains {
           })();
     const light = train.kind === 'light-rail';
     const yard = train.kind === 'yard';
-    const passenger = train.kind === 'passenger' || light;
+    const monorail = train.kind === 'monorail';
+    const passenger = train.kind === 'passenger' || light || monorail;
     engineer.moved += Math.abs(state.speed) * dt;
     const tags = this.rail.network.tagsAt(from);
     const lineSpeed = yard
       ? SWITCHING_SPEED
-      : light
-        ? 15
-        : tags && !isRunningTrack(tags)
-          ? 4.5
-          : passenger
-            ? 26
-            : 22;
+      : monorail
+        ? MONORAIL_SPEED
+        : light
+          ? 15
+          : tags && !isRunningTrack(tags)
+            ? 4.5
+            : passenger
+              ? 26
+              : 22;
     const cruise = Math.min(lineSpeed, engineer.direction > 0 ? spec.maxSpeed : spec.reverseSpeed);
     const braking = passenger ? 0.6 : yard ? 0.3 : 0.35;
     const lateral = passenger ? 1.0 : 0.8;
@@ -587,20 +654,28 @@ export class EarthTrains {
     let pose = from;
     let previousYaw = from.yaw;
     let walked = 0;
-    const stops = passenger
-      ? this.rail
-          .stopsNear(from.x, from.z, horizon + 120)
-          .filter((stop) => !engineer.visited.has(key(stop)))
-      : [];
+    // A monorail runs from terminus to terminus: its stations are where its beams end.
+    const stops =
+      passenger && !monorail
+        ? this.rail
+            .stopsNear(from.x, from.z, horizon + 120)
+            .filter((stop) => !engineer.visited.has(key(stop)))
+        : [];
     let stopAt: { distance: number; stop: (typeof stops)[number] } | undefined;
     let endAhead = false;
+    let endPose: TrackPose | undefined;
     const STEP = 10;
     while (walked < horizon) {
       const next = track.advance(pose, STEP, 0);
       if (!next || next.moved < 0.5) {
-        // The end of the track: stand 12 m short of it.
-        allowed = Math.min(allowed, Math.sqrt(Math.max(0, 2 * braking * (walked - 12))));
+        // The end of the track: stand 12 m short of it (a monorail at its buffer).
+        // Running forward, `from` is the lead's centre: its nose is half a car further on.
+        const margin = monorail
+          ? MONORAIL_END + (engineer.direction > 0 ? coupledLength(spec) / 2 : 0)
+          : 12;
+        allowed = Math.min(allowed, Math.sqrt(Math.max(0, 2 * braking * (walked - margin))));
         endAhead = walked < 40;
+        endPose = pose;
         break;
       }
       walked += next.moved;
@@ -637,6 +712,10 @@ export class EarthTrains {
         delete engineer.target;
         return hold;
       }
+    } else if (monorail) {
+      const ahead = this.stationAhead(from);
+      if (ahead) engineer.target = ahead;
+      else delete engineer.target;
     } else delete engineer.target;
     // Standing cars and other trains ahead end the track short of them.
     if (engineer.clock - engineer.clearAt > 0.3) {
@@ -653,6 +732,19 @@ export class EarthTrains {
         Math.sqrt(Math.max(0, 2 * braking * (engineer.limit - engineer.moved))),
       );
     const moveDone = yard && engineer.moved >= engineer.limit - 1;
+    // A monorail's beam ends only at a terminus; any other end is track still streaming in, so
+    // it waits there for the beam ahead rather than turning back.
+    const guideways = this.rail.guideways;
+    if (
+      monorail &&
+      endAhead &&
+      endPose !== undefined &&
+      guideways !== undefined &&
+      guideways.stationsNear(endPose.x, endPose.z, 3000).length > 0 &&
+      !guideways.stationAt(endPose.x, endPose.z) &&
+      allowed < 0.5
+    )
+      return hold;
     if (
       (state.track.ended ||
         (endAhead && allowed < 0.5) ||
@@ -668,7 +760,8 @@ export class EarthTrains {
         MOVE_MIN + ((engineer.clock * 0.618 + this.count * 0.37) % 1) * (MOVE_MAX - MOVE_MIN);
       engineer.clear = Number.POSITIVE_INFINITY;
       engineer.clearAt = Number.NEGATIVE_INFINITY;
-      engineer.dwellUntil = engineer.clock + (yard ? 12 + ((engineer.clock * 0.37) % 1) * 25 : 40);
+      engineer.dwellUntil =
+        engineer.clock + (yard ? 12 + ((engineer.clock * 0.37) % 1) * 25 : monorail ? 25 : 40);
       return hold;
     }
     const d = engineer.direction;
@@ -678,6 +771,25 @@ export class EarthTrains {
       return { throttle: d * Math.min(1, (allowed - speed) / 3 + 0.25), steering: 0, brake: false };
     if (allowed < 0.2) return hold;
     return { throttle: d * 0.15, steering: 0, brake: false };
+  }
+
+  /** The guideway station ahead of a monorail running from `from`, for its HUD. */
+  private stationAhead(from: TrackPose): { x: number; z: number; name: string } | undefined {
+    const guideways = this.rail.guideways;
+    if (!guideways) return undefined;
+    const fx = Math.sin(from.yaw),
+      fz = Math.cos(from.yaw);
+    let best: { x: number; z: number; name: string; distance: number } | undefined;
+    for (const station of guideways.stationsNear(from.x, from.z, 3000)) {
+      if (guideways.stationAt(from.x, from.z)?.id === station.id) continue;
+      const n = station.outline.length || 1;
+      const x = station.outline.reduce((sum, p) => sum + p[0], 0) / n;
+      const z = station.outline.reduce((sum, p) => sum + p[1], 0) / n;
+      const distance = Math.hypot(x - from.x, z - from.z);
+      if ((x - from.x) * fx + (z - from.z) * fz <= 0 && distance > 60) continue;
+      if (!best || distance < best.distance) best = { x, z, name: station.title, distance };
+    }
+    return best && { x: best.x, z: best.z, name: best.name };
   }
 
   /** Standing cars and every other train's cars, as segments along their tracks. */
@@ -793,7 +905,9 @@ export class EarthTrains {
     if (!this.available('yard')) return;
     const random = sequence(++this.yardSeed * 7919 + Math.round(x) + Math.round(z) * 31);
     const switching = (tags: Readonly<Record<string, string>>): boolean =>
-      !isLightRailTrack(tags) && /^(yard|siding)$/.test(tags.service ?? '');
+      !isLightRailTrack(tags) &&
+      !isMonorailTrack(tags) &&
+      /^(yard|siding)$/.test(tags.service ?? '');
     for (let attempt = 0; attempt < 8; attempt++) {
       const angle = random() * Math.PI * 2;
       const distance = 150 + random() * (radius - 150);

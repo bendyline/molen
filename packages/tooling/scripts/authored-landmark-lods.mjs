@@ -325,14 +325,12 @@ import {
   buildWindsorRuntime,
   buildWindsorSkyline,
 } from '../../worldgen/scripts/windsor-castle-model.mjs';
-import { buildLandmarkLods } from './landmark-lods.mjs';
+import { buildLandmarkLods, LANDMARK_LOD_RECIPE_HASH } from './landmark-lods.mjs';
 
 const hash = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
 const text = async (path) =>
   (await readFile(new URL(path, import.meta.url), 'utf8')).replace(/\r\n?/g, '\n');
-const baseRecipeHash = hash(
-  (await text('./landmark-lods.mjs')) + (await text('./landmark-hulls.mjs')),
-);
+const baseRecipeHash = LANDMARK_LOD_RECIPE_HASH;
 
 import {
   buildKsiazEntrance,
@@ -2000,7 +1998,9 @@ export async function buildModelLandmarkLods(sidecarPath, options = {}) {
     );
     if (current.every(Boolean)) return before.runtimeLods;
   }
-  if (!recipes[before.id].levels) await buildLandmarkLods(sidecarPath, options);
+  // The authored skyline below replaces level 0, so the derived levels need none.
+  if (!recipes[before.id].levels)
+    await buildLandmarkLods(sidecarPath, { ...options, skyline: false });
   const sidecar = JSON.parse(await readFile(sidecarPath, 'utf8'));
   sidecar.runtimeLods ??= { recipe: 1, masterHash: sidecar.hash, levels: [] };
   sidecar.runtimeLods.masterHash = sidecar.hash;

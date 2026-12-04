@@ -1,0 +1,190 @@
+{
+  "id": "weisman_art_museum_minneapolis",
+  "assetId": "molen.worldgen.structure.weisman_art_museum_minneapolis",
+  "title": "Weisman Art Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -93.23704,
+    "latitude": 44.97309
+  },
+  "visualBrief": "An angular stainless-steel museum front with folded and curved shells above a deep river-facing plinth, with brick institutional sides.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the draft river-facing steel frontage. Verify the bridge-side grade and occupied flank before placement."
+  },
+  "sourceFacts": {
+    "modelScope": "current museum exterior and connected public wings"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://sah-archipedia.org/buildings/MN-01-053-0002",
+    "https://architect-atlas.com/buildings/weisman-art-museum/",
+    "https://wam.umn.edu/about",
+    "https://mapcarta.com/W35091113",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -93.23704,
+      44.97309
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/35091113",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact mapped museum footprint identifies the University of Minnesota building. The unrelated Weisman Art Foundation in Los Angeles is separate."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9z/9zv/weisman_art_museum_minneapolis/models/weisman-art-museum-minneapolis.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "seam": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.76
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "folded-steel-and-brick",
+      "position": [
+        74,
+        33,
+        103
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "steel-volumes-at-river-side",
+      "position": [
+        27,
+        8,
+        56
+      ],
+      "lookAt": [
+        0,
+        13,
+        5
+      ],
+      "fov": 55
+    },
+    {
+      "name": "distinct-museum-faces",
+      "position": [
+        -63,
+        65,
+        -88
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    96.29999923706055,
+    39.099998474121094,
+    71.9000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -50,
+      0,
+      -37.900001525878906
+    ],
+    "max": [
+      46.29999923706055,
+      39.099998474121094,
+      34
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4876,
+    "vertices": 13612,
+    "materials": 6,
+    "bytes": 552216,
+    "sha256": "sha256:6309bfb800be9b149ad8af0b3fc84fd5a2090f767cb8aaed063870ef9ba44318"
+  }
+}

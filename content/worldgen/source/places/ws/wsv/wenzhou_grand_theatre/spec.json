@@ -1,0 +1,190 @@
+{
+  "id": "wenzhou_grand_theatre",
+  "assetId": "molen.worldgen.structure.wenzhou_grand_theatre",
+  "title": "Wenzhou Grand Theatre",
+  "category": "theatre",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.69876,
+    "latitude": 27.99391
+  },
+  "visualBrief": "Two metallic angular concert volumes shaped like the bow and stern of a ship around a lower glazed connecting hall.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the public forecourt side. Confirm the independent performance blocks and public-promenade target offsets."
+  },
+  "sourceFacts": {
+    "mainVenueBlocks": 2,
+    "opened": 2009
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.mbbm-bso.com/en/project/?id=M50095",
+    "https://you.ctrip.com/sight/wenzhou153/1488247.html",
+    "https://mapcarta.com/W175328116",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.69876,
+      27.99391
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/175328116",
+    "sourceDocument": "site-reference.json",
+    "note": "The exact named theatre way marks the Carlos Ott complex. Wenzhou Museum several blocks southwest is independent."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsv/wenzhou_grand_theatre/models/wenzhou-grand-theatre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "cladding": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.81
+          },
+          "landing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "bow-and-stern",
+      "position": [
+        170,
+        70,
+        229
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "public-glass-lobby",
+      "position": [
+        51,
+        12,
+        93
+      ],
+      "lookAt": [
+        0,
+        16,
+        14
+      ],
+      "fov": 54
+    },
+    {
+      "name": "theatre-volume-sequence",
+      "position": [
+        -157,
+        113,
+        -171
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    244.01138305664062,
+    39.28483581542969,
+    89.44031143188477
+  ],
+  "actualBounds": {
+    "min": [
+      -119,
+      0,
+      -46.030311584472656
+    ],
+    "max": [
+      125.01138305664062,
+      39.28483581542969,
+      43.40999984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4012,
+    "vertices": 10148,
+    "materials": 6,
+    "bytes": 417192,
+    "sha256": "sha256:d4d9f928f7140a8b3baa1bc679c88677e98c57e49dad3c774ceaa1e9d311e5be"
+  }
+}

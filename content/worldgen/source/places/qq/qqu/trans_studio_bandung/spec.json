@@ -1,0 +1,230 @@
+{
+  "id": "trans_studio_bandung",
+  "assetId": "molen.worldgen.structure.trans_studio_bandung",
+  "title": "Trans Studio Bandung",
+  "category": "theme-park",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 107.63654,
+    "latitude": -6.92457
+  },
+  "visualBrief": "Low broad indoor entertainment hall with an expressed structural roof rhythm and a tall framed, red-accented entrance on its immediate connecting podium.",
+  "size": [
+    144.0999984741211,
+    28.500000596046448,
+    131.36000061035156
+  ],
+  "actualBounds": {
+    "min": [
+      -72.0999984741211,
+      -0.38999998569488525,
+      -60.83000183105469
+    ],
+    "max": [
+      72,
+      28.110000610351562,
+      70.52999877929688
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the southern retail-connected public entrance",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Engineer identifies a 28 m hall height, 17,000 m² amusement level, 24 m structural roof spans and three parking stories.",
+    "DP Architects distinguishes the hall, the adjoining mall and the two hotel towers."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://davysukamta.com/portfolio/trans-studio-bandung/",
+    "https://www.dpaconsultants.in/projects/transstudiobandungcomplex/",
+    "https://www.transentertainment.com/transstudio/bandung",
+    "https://mapcarta.com/W154204630",
+    "https://mapcarta.com/W154204393",
+    "https://mapcarta.com/W422236650",
+    "https://whc.unesco.org/en/statesparties/id/",
+    "https://bandung.merdeka.com/lapak/read/106890/mau-liburan-tapi-takut-hujan-main-ke-trans-studio-bandung-saja"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      107.63654,
+      -6.92457
+    ],
+    "heading": 0.064852,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W154204630",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The mapped indoor theme-park building anchors the model. The retail connection signs a southern approach. Exact portal and hall polygon were not surveyed; hotel and separate retail building are outside scope."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Local bay spacing, exterior cladding colors and connecting portal offsets are visually estimated.",
+    "Only the theme-park hall and the short public connecting portal are modeled. The separate mall, hotel towers, mosque and rides are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "theme-park-and-podium",
+      "position": [
+        139,
+        98,
+        150
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "framed-public-entry",
+      "position": [
+        12,
+        9,
+        112
+      ],
+      "lookAt": [
+        0,
+        11,
+        49
+      ],
+      "fov": 47
+    },
+    {
+      "name": "technical-hall-roofs",
+      "position": [
+        -133,
+        101,
+        -135
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qq/qqu/trans_studio_bandung/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.77
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.49,
+        "metallic": 0.27
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Recessed entertainment portal glazing",
+        "roughness": 0.41,
+        "metallic": 0.22
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.77
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.49,
+            "metallic": 0.27
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed entertainment portal glazing",
+            "roughness": 0.41,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.77
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.49,
+            "metallic": 0.27
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed entertainment portal glazing",
+            "roughness": 0.41,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3396,
+    "vertices": 6852,
+    "materials": 4,
+    "bytes": 290212,
+    "sha256": "sha256:bacafb44bd017ef20e3c4fe8c9f790f91f19a1f4995c18f4a46d644c165cb058"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zhengzhou_east_railway_station",
+  "kind": "static-structure",
+  "title": "Zhengzhou East Railway Station",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zhengzhou_east_railway_station",
+        "output": "assets/places/ww/ww0/zhengzhou_east_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:058177450960fbd50b87c4e9cfab3a102c9d7ca4ae5604fc6107ccb1d271f068"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

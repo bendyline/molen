@@ -1,0 +1,206 @@
+{
+  "id": "hanoi_museum",
+  "assetId": "molen.worldgen.structure.hanoi_museum",
+  "title": "Hanoi Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.78631,
+    "latitude": 21.01001
+  },
+  "visualBrief": "Four square gallery levels widen above a shaded base, capped by a pinwheel of roof lights with shallow water gardens at the plaza.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the southeast garden. The architect identifies four approach faces.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architects": "Meinhard von Gerkan and Nikolaus Goetze with Klaus Lenz, gmp",
+    "buildingOpened": 2010,
+    "levelsAboveGrade": 4,
+    "levelsBelowGrade": 2,
+    "sourceHeightMeters": 30.7,
+    "siteSquareMetersApprox": 54000,
+    "publishedBuiltUpSquareMeters": 11952,
+    "publishedGrossFloorAreaSquareMeters": 30000
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.gmp.de/en/projects/526/hanoi-museum",
+    "https://www.archdaily.com/251694/hanoi-museum-gmp-architekten",
+    "https://dt.gov.vn/data/bao-tang-ha-noi",
+    "https://cityguide.vn/en/hanoi/places/bao-tang-ha-noi",
+    "https://mapcarta.com/W208255133",
+    "https://whc.unesco.org/en/list/1328/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      105.78631,
+      21.01001
+    ],
+    "heading": 0.6530701947291947,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W208255133",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact retained tier footprints and orientation. Short terrain-fitted exterior stairs on all four sides."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w7/w7e/hanoi_museum/models/inverted-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "ground": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0.02
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.17
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.23,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative exterior. Tier heights, facade rhythm and exterior stair dimensions are approximate. The four plan outlines follow the independent exact retained geometry.",
+    "Water and park paths are in the retained terrain. The larger park grounds and interior spiral ramp are separate."
+  ],
+  "qaCameras": [
+    {
+      "name": "inverted-gallery-tiers",
+      "position": [
+        87,
+        38,
+        120
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "deep-shaded-entrance",
+      "position": [
+        14,
+        3.6,
+        48
+      ],
+      "lookAt": [
+        -4,
+        11,
+        0
+      ],
+      "fov": 65
+    },
+    {
+      "name": "pinwheel-roof-skylights",
+      "position": [
+        -53,
+        109,
+        57
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "stepped-cantilevers",
+      "position": [
+        -86,
+        18,
+        -76
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    109.98678588867188,
+    35.40000057220459,
+    111.53628921508789
+  ],
+  "actualBounds": {
+    "min": [
+      -56.04520034790039,
+      -4.699999809265137,
+      -55.27243423461914
+    ],
+    "max": [
+      53.941585540771484,
+      30.700000762939453,
+      56.26385498046875
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4768,
+    "vertices": 9536,
+    "materials": 5,
+    "bytes": 403764,
+    "sha256": "sha256:23bd6178d180f1b19267631c73e5c17c062b2a2f13c072003c4393e409f1c403"
+  }
+}

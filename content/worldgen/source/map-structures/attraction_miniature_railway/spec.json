@@ -1,0 +1,197 @@
+{
+  "id": "attraction_miniature_railway",
+  "assetId": "molen.worldgen.structure.attraction_miniature_railway",
+  "title": "Miniature park railway",
+  "category": "miniature-railway",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Twin rails on timber sleepers pass a cream-and-green booking office and white-edged platform, dive under a grassy bank through keyed stone arches, then pass a water tank and the turnout to a red timber engine shed. A semaphore and open white crossing gates mark the station approach.",
+  "size": [
+    42.92,
+    5.25,
+    29.97
+  ],
+  "actualBounds": {
+    "min": [
+      -22.96683120727539,
+      -0.4000000059604645,
+      -14.255059242248535
+    ],
+    "max": [
+      19.950000762939453,
+      4.849999904632568,
+      15.710000038146973
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Y=0 is the grass surface at the centre of the oval. The station entrance faces +Z, and the booking office foundation reaches Y=-0.4 m."
+  },
+  "scaleBasis": "The 7¼-inch-style track has 0.184 m between inner rail faces and a 0.16 m rail-head height. The platform is 10 × 2.5 m plus two 1.35 m ramps. Its edge stands 0.55 m from the front track centreline.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "rail": "#5a5f66",
+      "sleeper": "#6f5a42",
+      "ballast": "#9a958c",
+      "turf": "#6f9a4a",
+      "stone": "#a59b88",
+      "arch": "#cbbea7",
+      "cream": "#efe7d0",
+      "green": "#2f5d46",
+      "roof": "#5c6670",
+      "white": "#f2efe8",
+      "shed": "#8a3f2f",
+      "red": "#bd4036",
+      "glass": "#567477",
+      "brass": "#bc985d",
+      "tank": "#638484",
+      "planks": "#a68b68"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        0.25
+      ],
+      "projection": "long-edge"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2.4,
+        1.5
+      ],
+      "projection": "courses"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_miniature_railway",
+    "footprint": [
+      42.92,
+      29.97
+    ],
+    "footprintBounds": [
+      [
+        -22.97,
+        -14.26
+      ],
+      [
+        19.95,
+        15.71
+      ]
+    ],
+    "height": 4.85,
+    "buriedDepth": 0.4,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        45.83,
+        31.32
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.4,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      50,
+      40
+    ],
+    "surface": "grass",
+    "notes": "Place at unit scale. The host train follows the oval centred at (X,Z)=(0,0), with 22 m straights from X=-11 to +11 at Z=±8.5 and radius 8.5 m semicircles centred at (-11,0) and (+11,0). Rail tops are at Y=0.16 m. The station serves the +Z straight."
+  },
+  "limitations": [
+    "Static lineside infrastructure for the host-operated train. The 1.4 m wide tunnel provides 1.6 m of clearance above rail level for seated riders. Pedestrians use the level crossing and platform ramps.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        40.7,
+        1.7,
+        35.5
+      ],
+      "lookAt": [
+        -1,
+        1.2,
+        4
+      ]
+    },
+    {
+      "name": "platform",
+      "position": [
+        4.78,
+        1.99,
+        9.91
+      ],
+      "lookAt": [
+        -13,
+        1.56,
+        9.24
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 11798,
+    "vertices": 26672,
+    "materials": 5,
+    "bytes": 1105092,
+    "sha256": "sha256:aaa3311adea558c878aacdd522c836da27747230c2cc739897a24ba61dd41c44"
+  }
+}

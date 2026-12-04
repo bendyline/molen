@@ -449,9 +449,10 @@ describe('aircraft flight and mounting', () => {
     // A legacy boolean obstacle has no surface normal: recoil instead of freezing in midair.
     expect(Math.abs(hit.state.velocity[2])).toBeLessThan(5);
     expect(Math.hypot(...hit.state.velocity)).toBeGreaterThan(0);
+    // Struts take a hard landing; well past half again the hard-landing speed they give way.
     const landing = stepAircraft(
       { ...t, pos: [0, 0.02, 0] },
-      s,
+      { ...s, velocity: [0, -9, 50] },
       running,
       specFor('p51d'),
       1 / 60,
@@ -474,7 +475,7 @@ describe('aircraft flight and mounting', () => {
     { kind: 'oh6', boosted: true },
   ] as const)('restores $kind flight and boost=$boosted exactly', ({ kind, boosted }) => {
     const a = setup(kind);
-    setBoostMode(a, boosted);
+    setBoostMode(a, 'pilot', boosted);
     mountEntity(a, 'pilot', 'craft');
     a.patch('craft', Transform, { pos: [0, 1000, 0] });
     a.patch('craft', AircraftState, { grounded: false, velocity: [0, 0, 60], rpm: 1 });

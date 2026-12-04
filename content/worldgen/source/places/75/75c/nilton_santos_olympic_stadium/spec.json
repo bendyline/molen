@@ -1,0 +1,286 @@
+{
+  "id": "nilton_santos_olympic_stadium",
+  "assetId": "molen.worldgen.structure.nilton_santos_olympic_stadium",
+  "wikidataId": "Q17489",
+  "title": "Nilton Santos Olympic Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -43.29125,
+    "latitude": -22.89248
+  },
+  "visualBrief": "Four white suspension arches span the corners of an oval concrete bowl and shallow roof. A blue athletics track and central green football pitch remain open to the sky.",
+  "size": [
+    234.39999389648438,
+    67.97344207763672,
+    173.05999755859375
+  ],
+  "actualBounds": {
+    "min": [
+      -117.19999694824219,
+      0,
+      -86.52999877929688
+    ],
+    "max": [
+      117.19999694824219,
+      67.97344207763672,
+      86.52999877929688
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X approximately north toward Rua das Oficinas",
+    "front": "+Z roughly east toward Rua Doutor Padilha",
+    "origin": "Ground beneath approximate pitch center"
+  },
+  "sourceFacts": {
+    "completedYear": 2007,
+    "clubPublishedCapacity": 46831,
+    "roofArchCount": 4,
+    "publishedArchLengthsMeters": [
+      221,
+      163
+    ],
+    "fieldDimensionsMeters": [
+      105,
+      68
+    ],
+    "athleticsLanes": 9
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://botafogo.com.br/nilton-santos-informacoes-tecnicas",
+    "https://www.institutobramante.com.br/wp-content/uploads/2020/06/aula-03-gilberto.pdf#page=11",
+    "https://www.mapei.com/it/en/projects/detail/rio-2016-olympic-games-7267",
+    "https://mapcarta.com/27422394",
+    "https://whc.unesco.org/en/list/1100/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -43.29125,
+      -22.89248
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/27422394",
+    "note": "Mapped stadium point used as approximate pitch center. Operator maps the north and east gates to Rua das Oficinas and Rua Doutor Padilha. The nominal cardinal frame needs comparison with the native stadium polygon and actual ground."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Four arches, suspended overhang and public stand organization follow published design. Exact camber, facade radius, height of support legs and upper tier slopes are visual estimates.",
+    "This exterior includes the main bowl, track and pitch. Temporary sport fixtures, crest/branding and the surrounding warmup sports infrastructure are excluded.",
+    "Standard-viewer terrain tile 15/12443/18525 is absent from the local cache. Exact pitch rotation and adjacent ground remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "four-arches",
+      "position": [
+        160,
+        51,
+        162
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "track-and-canopy",
+      "position": [
+        19,
+        225,
+        75
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "concrete-end-stand",
+      "position": [
+        167,
+        12,
+        24
+      ],
+      "lookAt": [
+        -9,
+        23,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/75/75c/nilton_santos_olympic_stadium/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.59,
+        "metallic": 0.15
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.53,
+        "metallic": 0.22
+      },
+      "shade": {
+        "slot": "window",
+        "localRef": "palette:#586562",
+        "name": "shadowed concourse bays",
+        "roughness": 0.72,
+        "metallic": 0.05
+      },
+      "seats": {
+        "slot": "wall",
+        "localRef": "palette:#7b8b97",
+        "name": "light seating bands",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "track": {
+        "slot": "foundation",
+        "localRef": "palette:#4e79ac",
+        "name": "blue running track",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "turf": {
+        "slot": "foundation",
+        "localRef": "palette:#6b8c50",
+        "name": "playing surface",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "line": {
+        "slot": "trim",
+        "localRef": "palette:#e0e0cf",
+        "name": "track and playing field marks",
+        "roughness": 0.84,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.59,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.53,
+            "metallic": 0.22
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#586562",
+            "name": "shadowed concourse bays",
+            "roughness": 0.72,
+            "metallic": 0.05
+          },
+          "seats": {
+            "slot": "wall",
+            "localRef": "palette:#7b8b97",
+            "name": "light seating bands",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "track": {
+            "slot": "foundation",
+            "localRef": "palette:#4e79ac",
+            "name": "blue running track",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#6b8c50",
+            "name": "playing surface",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "line": {
+            "slot": "trim",
+            "localRef": "palette:#e0e0cf",
+            "name": "track and playing field marks",
+            "roughness": 0.84,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9204,
+    "vertices": 19268,
+    "materials": 9,
+    "bytes": 808808,
+    "sha256": "sha256:48a1564467305229c7c79e6a83e0ea2df8162c3e50e90e3c56fc542ecf8f7c4a"
+  }
+}

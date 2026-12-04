@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gocheok_sky_dome",
+  "kind": "static-structure",
+  "title": "Gocheok Sky Dome",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gocheok_sky_dome",
+        "output": "assets/places/wy/wyd/gocheok_sky_dome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5fb964e945b2b4fd2120ae33fa6a09cdd4365d55bc814f171798a1f03601ae27"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/swept-dome.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

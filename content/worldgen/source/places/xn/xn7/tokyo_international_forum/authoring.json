@@ -1,0 +1,97 @@
+{
+  "id": "tokyo_international_forum",
+  "title": "Tokyo International Forum Glass Hall",
+  "category": "convention-center",
+  "visualBrief": "Long glass lens beside a curved granite rear wing. Translucent curtain, two columns and suspension ribs reveal the shape of a ship above the atrium.",
+  "axes": {
+    "up": "+Y up",
+    "longitudinal": "+X south-southwest toward Yurakucho Station",
+    "front": "+Z west-northwest toward the pedestrian plaza",
+    "origin": "Ground under the approximate center of the glass hall."
+  },
+  "facts": {
+    "publishedLengthMeters": 207,
+    "publishedMaximumWidthMeters": 32,
+    "publishedHeightMeters": 60,
+    "principalRoofColumns": 2,
+    "approximateGlassPanes": 3600
+  },
+  "geographic": {
+    "status": "draft",
+    "anchor": [
+      139.76417,
+      35.67694
+    ],
+    "heading": -2.0245819323134224,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Tokyo_International_Forum",
+    "note": "Complex reference point interpreted as the glass-hall midpoint. Signed heading approximates the official plaza and railway relationship from the venue plan and east aerial. An independently mapped glass building footprint and a live grade check are pending."
+  },
+  "limitations": [
+    "The rounded dimensions set the envelope. The panelling, asymmetric plan curvature, truss depth, conference-wing floor heights and entrance grades are exterior approximations.",
+    "Civic art, auditorium wings, landscaping, adjacent rail and bridges beyond the glazed envelope are outside this reconstruction.",
+    "The known OSM relation to the venue maps surveyed neighboring halls at other points. This draft requires a directly matched footprint, verified grade and live browser material review."
+  ],
+  "documents": [
+    "terrain-samples.json",
+    "geometry-review.md",
+    "preview.png"
+  ],
+  "preview": {
+    "position": [
+      146,
+      109,
+      219
+    ],
+    "lookAt": [
+      0,
+      26,
+      0
+    ],
+    "fov": 41
+  },
+  "cameras": [
+    {
+      "name": "plaza-eaves",
+      "position": [
+        -87,
+        7,
+        106
+      ],
+      "lookAt": [
+        0,
+        31,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "east-rail",
+      "position": [
+        105,
+        72,
+        -200
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "upper-lens",
+      "position": [
+        21,
+        178,
+        132
+      ],
+      "lookAt": [
+        4,
+        38,
+        0
+      ],
+      "fov": 47
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.esplanade_theatres_on_the_bay",
+  "kind": "static-structure",
+  "title": "Esplanade – Theatres on the Bay",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.esplanade_theatres_on_the_bay",
+        "output": "assets/places/w2/w21/esplanade_theatres_on_the_bay/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0e17477a37655f0cd6c3bbcdaf540ef6ea33c2ffb9829a9312bc33e7a7bf1088"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/esplanade.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

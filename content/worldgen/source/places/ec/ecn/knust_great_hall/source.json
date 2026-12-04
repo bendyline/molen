@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.knust_great_hall",
+  "kind": "static-structure",
+  "title": "KNUST Great Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.knust_great_hall",
+        "output": "assets/places/ec/ecn/knust_great_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1d92909f430bbca1f4e70c9882863e2d1add514c53fcaf625640981d46e58dc8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/ceremonial-concrete-hall.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json",
+      "map-frame.json"
+    ]
+  }
+}

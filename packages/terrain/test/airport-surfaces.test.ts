@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { describe, expect, it, vi } from 'vitest';
-import { sampleAirportPavement } from '../src/airport-surfaces';
+import { sampleAirportPavement, sampleAirportSupport } from '../src/airport-surfaces';
 import { Heightfield } from '../src/heightfield';
 import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
 import { createEmptyTerrainSemanticTile } from '../src/semantic-types';
@@ -155,6 +155,47 @@ describe('airport surfaces', () => {
     expect(sampleAirportPavement(root, 1500, 2500, 5)).toBeCloseTo(5.55, 5);
     root.remove(group);
     expect(sampleAirportPavement(root, 1500, 2500, 5)).toBeUndefined();
+    disposeTerrainSurfaceObject(group);
+  });
+
+  it('raises the ground beside the pavement to its edge at a grade, not a ledge', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    tile.transportation.push({
+      class: 'runway',
+      width: 60,
+      lines: [
+        [
+          [0.5, 0.1],
+          [0.5, 0.9],
+        ],
+      ],
+    });
+    const root = new THREE.Group();
+    const group = createTerrainSurfaceObject(tile, context());
+    group.position.set(1000, 5, 2000);
+    root.add(group);
+    const shoulder = { grade: 0.08, ground: () => 5 };
+    // On the runway (1470 to 1530 m), its own surface.
+    expect(sampleAirportSupport(root, 1500, 2500, 5, shoulder)).toBeCloseTo(5.55, 5);
+    expect(sampleAirportSupport(root, 1528, 2500, 5, shoulder)).toBeCloseTo(5.55, 5);
+    // Beside it, the grass rises to the edge: 8 cm a meter, from its 55 cm lift.
+    expect(sampleAirportSupport(root, 1531, 2500, 5, shoulder)).toBeCloseTo(5.47, 2);
+    expect(sampleAirportSupport(root, 1534, 2500, 5, shoulder)).toBeCloseTo(5.23, 2);
+    expect(sampleAirportSupport(root, 1466, 2500, 5, shoulder)).toBeCloseTo(5.23, 2);
+    // From the edge outward it falls steadily, and past its reach it is the terrain's.
+    let last = Infinity;
+    for (let x = 1530.5; x < 1540; x += 0.5) {
+      const height = sampleAirportSupport(root, x, 2500, 5, shoulder) ?? 5;
+      expect(height).toBeLessThanOrEqual(last + 1e-9);
+      expect(height).toBeGreaterThanOrEqual(5);
+      last = height;
+    }
+    expect(sampleAirportSupport(root, 1540, 2500, 5, shoulder)).toBeUndefined();
+    // No grade, no shoulder: the pavement or nothing.
+    expect(sampleAirportSupport(root, 1531, 2500, 5, { ...shoulder, grade: 0 })).toBeUndefined();
+    // Hidden, nothing to stand on beside it either.
+    group.visible = false;
+    expect(sampleAirportSupport(root, 1531, 2500, 5, shoulder)).toBeUndefined();
     disposeTerrainSurfaceObject(group);
   });
 

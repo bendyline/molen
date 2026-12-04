@@ -1,0 +1,217 @@
+{
+  "id": "durban_city_hall",
+  "assetId": "molen.worldgen.structure.durban_city_hall",
+  "title": "Durban City Hall",
+  "category": "municipal city hall",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.0262,
+    "latitude": -29.8586
+  },
+  "visualBrief": "Edwardian Neo-Baroque city hall in honey-colored masonry with a ribbed copper dome, pedimented portico, deep classical cornice and symmetrical civic wings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The municipality’s public works locality plan supplies the precinct coordinate. Local positive Z faces west toward Farewell Square. The hall’s inner courts, occupied polygon and entrance steps require native verification."
+  },
+  "sourceFacts": {
+    "completed": 1910,
+    "nationalMonumentDeclared": 1975,
+    "documentedBlocks": 3
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://saiakzn.org.za/building/city-hall/",
+    "https://artefacts.co.za/main/Buildings/bldgframes.php?bldgid=2344",
+    "https://www.durban.gov.za/uploads/0000/12/2025/10/01/3v31855.pdf#page=154",
+    "https://sahistory.org.za/place/city-hall-and-francis-farewell-gardens-durban"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      31.0262,
+      -29.8586
+    ],
+    "heading": -1.57,
+    "groundModelY": 0,
+    "source": "https://artefacts.co.za/main/Buildings/bldgframes.php?bldgid=2344",
+    "sourceDocument": "site-reference.json",
+    "note": "The municipality’s public works locality plan supplies the precinct coordinate. Local positive Z faces west toward Farewell Square. The hall’s inner courts, occupied polygon and entrance steps require native verification. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kd/kdw/durban_city_hall/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "sandstone": {
+        "graph": "stone_limestone_weathered",
+        "slot": "wall",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "copper": {
+        "graph": "metal_copper",
+        "slot": "roof",
+        "roughness": 0.67,
+        "metallic": 0.2
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "dark Victorian timber and glazing",
+        "slot": "window",
+        "roughness": 0.58,
+        "metallic": 0.06
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "sandstone": {
+            "graph": "stone_limestone_weathered",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "copper": {
+            "graph": "metal_copper",
+            "slot": "roof",
+            "roughness": 0.67,
+            "metallic": 0.2
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark Victorian timber and glazing",
+            "slot": "window",
+            "roughness": 0.58,
+            "metallic": 0.06
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        116,
+        56,
+        112
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -119,
+        66,
+        -113
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        27,
+        11,
+        64
+      ],
+      "lookAt": [
+        3,
+        15,
+        33
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    105.19999694824219,
+    44.83000183105469,
+    67.83000183105469
+  ],
+  "actualBounds": {
+    "min": [
+      -52.599998474121094,
+      0,
+      -28.700000762939453
+    ],
+    "max": [
+      52.599998474121094,
+      44.83000183105469,
+      39.130001068115234
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5113,
+    "vertices": 11783,
+    "materials": 5,
+    "bytes": 488828,
+    "sha256": "sha256:e94964cb8e29aea6db62518a937d2702c8616572344ef250823557b601f15ed1"
+  }
+}

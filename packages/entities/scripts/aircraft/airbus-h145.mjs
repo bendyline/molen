@@ -3,6 +3,17 @@
  */
 
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import {
+  bar,
+  lathe,
+  loftUp,
+  partPalette,
+  pedalGeometry,
+  place,
+  roundedBox,
+  contour as superellipse,
+  tube,
+} from './cockpit-parts.mjs';
 import { glassDisplay } from './glass-display.mjs';
 import {
   beveledBox,
@@ -18,7 +29,14 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
-import { cabinShell } from './robinson-r44.mjs';
+import {
+  addParts,
+  authoredControl,
+  cabinShell,
+  gripBody,
+  posedKit,
+  turbineCollective,
+} from './robinson-r44.mjs';
 export const h145Frame = () => ({
   heli: true,
   fighter: false,
@@ -171,6 +189,9 @@ export function buildH145(s) {
     zs,
     28,
   );
+  // The dark nose cap is single-sided trim: from the crew seats it vanished and the ground
+  // showed through the nose beside the glareshield. An inward lining closes it.
+  shell.build(d, trim, [], [3.345, ...zs.filter((z) => z > 3.345)], 28, 0.004);
   for (const poly of panes) shell.strip(d, poly, 0.028, trim);
   for (const poly of [...chins, ...windows]) shell.strip(d, poly, 0.026, trim, false);
   for (const side of [-1, 1]) {
@@ -199,14 +220,17 @@ export function buildH145(s) {
       shell.strip(d, shell.region(a.map(([z, y]) => [z, y, side])), 0.008, trim, false);
     d.rod(q(0.67, 1.33, 0.017), q(0.89, 1.33, 0.017), 0.015, metal);
     d.rod(q(1.9, 1.32, 0.013), q(2.04, 1.32, 0.013), 0.012, metal);
-    // Sliding-door rail under the roof shoulder.
-    d.rod(q(0.45, 2.19, 0.016), q(-1.4, 2.11, 0.016), 0.014, metal);
+    // Sliding-door rail under the roof shoulder, standing off the skin far enough that the
+    // faceted shoulder does not let it show inside the cabin.
+    d.rod(q(0.45, 2.19, 0.026), q(-1.4, 2.11, 0.026), 0.014, metal);
     for (const z of [0.55, -0.8])
       for (const y of [0.98, 1.95]) d.box([0.035, 0.03, 0.07], q(z, y, 0.008), metal);
     for (const z of [1.41, -0.48]) {
       // Cross tubes leave the rolled belly corner (not the old flat wall line).
       d.rod([side * 0.55, 0.56, z], [side * 1.15, 0.06, z], 0.045, trim);
-      d.rod([side * 0.9, 0.45, z + 0.15], [side * 1.15, 0.08, z + 0.15], 0.02, metal);
+      // Brace from the skid up to the step's carrier tube (its top used to end in the air,
+      // 10 cm over where the tube now runs).
+      d.rod([side * 0.89, 0.35, z + 0.15], [side * 1.15, 0.08, z + 0.15], 0.02, metal);
     }
     outline(
       d,
@@ -221,10 +245,13 @@ export function buildH145(s) {
       false,
     );
     d.box([0.26, 0.04, 0.62], [side * 1.02, 0.38, 0.2], trim);
+    // The boarding step rides on a carrier tube slung between the two cross tubes (DRF photo),
+    // running on to the forward brace: the tread used to hang in the air 0.2 m from the gear.
+    d.rod([side * 0.89, 0.35, 1.58], [side * 0.89, 0.35, -0.48], 0.02, trim);
     for (const z of [1.7, 0.55, -1.2])
       for (let n = 0; n < 10; n++)
         d.add(new T.SphereGeometry(0.0035, 5, 3), metal, q(z, 0.99 + n * 0.1, 0.002));
-    d.text('H145', q(-0.42, 1.15, 0.008), 0.09, (side * Math.PI) / 2, paint);
+    // Titles and registrations are livery lettering (liveries/aircraft/airbus-h145.mjs).
     // Rear clamshell seam and hinges, following the upward-sloping aft floor.
     const rear = [
       [-1.85, 0.85],
@@ -238,38 +265,66 @@ export function buildH145(s) {
   // Twin engine cowlings stand above the cabin: upright flanks leaning in slightly under a
   // rounded crown, their foot following the roof as it rolls over the shoulders.
   const cr = (z, w, b, t) => {
-    // The underside follows the roof, so no slab hangs inside the cabin.
-    const under = (x) => Math.min(b, shell.at(z, roof(z, x))[1] - 0.03),
-      foot = under(w),
+    const foot = Math.min(b, shell.at(z, roof(z, w))[1] - 0.03),
       y = t - (t - foot) * 0.62;
     return {
       z,
+      w,
+      arc: Array.from({ length: 13 }, (_, k) => {
+        const a = ((k - 6) * Math.PI) / 12,
+          s = Math.sin(a),
+          h = y + (t - y) * Math.pow(Math.cos(a), 2 / 2.6);
+        return [
+          w *
+            (1 - (0.08 * (h - foot)) / (t - foot)) *
+            Math.sign(s) *
+            Math.pow(Math.abs(s), 2 / 2.6),
+          h,
+        ];
+      }),
+    };
+  };
+  // The flanks keep their shape (feet 3 cm under the roof), but the side walls stop on
+  // the skin and the underside rides 15 mm over it, re-fitted every 0.2 m between the stations
+  // (each in-between arc on the old straight loft). The old straight underside ran below the
+  // curved roof for 10-15 cm in from each foot: broad blue bands on the cabin ceiling.
+  const section = ({ z, w, arc }) => {
+    const roofY = (x) => shell.at(z, roof(z, x))[1],
+      base = roofY(w) + 0.001;
+    return {
+      z,
       points: [
-        [-w, foot],
-        ...Array.from({ length: 13 }, (_, k) => {
-          const a = ((k - 6) * Math.PI) / 12,
-            s = Math.sin(a),
-            h = y + (t - y) * Math.pow(Math.cos(a), 2 / 2.6);
-          return [
-            w *
-              (1 - (0.08 * (h - foot)) / (t - foot)) *
-              Math.sign(s) *
-              Math.pow(Math.abs(s), 2 / 2.6),
-            h,
-          ];
-        }),
-        [w, foot],
-        ...[0.6, 0, -0.6].map((k) => [k * w, under(k * w) + 0.05]),
+        [-w, base],
+        ...arc,
+        [w, base],
+        ...[0.9, 0.75, 0.6, 0.4, 0.2, 0, -0.2, -0.4, -0.6, -0.75, -0.9].map((k) => [
+          k * w,
+          roofY(k * w) + 0.015,
+        ]),
       ],
     };
   };
-  const cowls = [
+  const stations = [
     cr(1.48, 0.32, 2.36, 2.62),
     cr(0.68, 0.61, 2.37, 2.99),
     cr(-0.45, 0.65, 2.3, 3.0),
     cr(-1.5, 0.56, 2.23, 2.75),
     cr(-2.6, 0.3, 2.06, 2.35),
   ];
+  const cowls = stations.flatMap((a, i) => {
+    const b = stations[i + 1];
+    if (!b) return [section(a)];
+    const n = Math.ceil((a.z - b.z) / 0.2);
+    return Array.from({ length: n }, (_, k) => {
+      const u = k / n,
+        mix = (p, q) => p + (q - p) * u;
+      return section({
+        z: mix(a.z, b.z),
+        w: mix(a.w, b.w),
+        arc: a.arc.map((p, j) => p.map((c, m) => mix(c, b.arc[j][m]))),
+      });
+    });
+  });
   loft(d, cowls, paint);
   /** Half width of the cowling at station z and height y (its +X flank). */
   const cowlX = (z, y) => {
@@ -357,18 +412,21 @@ export function buildH145(s) {
   // Fenestron has a real through-duct; no opaque disk behind its ten blades. The shroud is
   // 0.4 m thick round the duct and its faces bevel down to a slim rim, so from the rear it
   // reads as a faired duct, not a plate; the fin above it thins toward the tip.
-  const yz = [
+  // The shroud rounds off behind and under the duct (side photographs): the booklet trace's
+  // four corners there made a hexagon of it.
+  const cy = 2.12,
+    cz = -7.02,
+    yz = [
       [2.3, -5.91],
       [3.96, -7.06],
       [4, -8.1],
-      [3.03, -7.77],
-      [2.1, -8.19],
-      [1.05, -7.66],
-      [0.98, -6.71],
+      ...[45, 63, 81, 99, 117, 135, 153, 171, 186, 200].map((deg) => {
+        const a = (deg * Math.PI) / 180,
+          rr = deg < 120 ? 1.16 : 1.16 + (0.04 * (deg - 120)) / 80;
+        return [cy + rr * Math.cos(a), cz - rr * Math.sin(a)];
+      }),
       [1.63, -6.28],
     ],
-    cy = 2.12,
-    cz = -7.02,
     r = 0.575,
     half = (y) => (y <= 2.75 ? 0.2 : 0.2 - (0.08 * (y - 2.75)) / 1.25),
     rim = (y) => half(y) * 0.4;
@@ -439,11 +497,13 @@ export function buildH145(s) {
       -Math.cos((i * Math.PI) / 20),
     ]);
   for (const side of [-1, 1]) {
+    // The stabilizer runs out to its endplate (6 mm short, so its tip rib does not lie in the
+    // plate). It used to stop 8.5 cm inboard with only the leading-edge rod between them.
     wing(
       d,
       [
         [side * 0.15, 2.1, -5.18, -5.76],
-        [side * 1.27, 2.1, -5.18, -5.76],
+        [side * 1.349, 2.1, -5.18, -5.76],
       ],
       white,
       0.07,
@@ -478,6 +538,9 @@ export function buildH145(s) {
     md = detailKit(mast, 'mast');
   md.rod([0, -0.58, 0], [0, 0.03, 0], 0.055, metal);
   md.ring(0.18, 0.025, [0, -0.28, 0], metal, 'y');
+  // The swashplate is a plate on the mast with that ring as its rim; the bare ring hung round
+  // the mast without touching it.
+  md.add(new T.CylinderGeometry(0.168, 0.168, 0.03, 16), metal, [0, -0.28, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, 'H145-five-blade-head');
@@ -506,13 +569,18 @@ export function buildH145(s) {
   rd.finish();
   d.rod([0, 2.37, 1.5], [0, 2.73, 1.0], 0.008, trim);
   d.rod([0, 2.3, -3.6], [0, 2.8, -3.8], 0.008, trim);
-  d.box([0.055, 0.05, 0.055], [0, 4.025, -7.1], d.red);
+  // Beacon seated 1 cm into the fin cap (3.96 m here); it used to hover 4 cm over it.
+  d.box([0.055, 0.05, 0.055], [0, 3.975, -7.1], d.red);
   for (const side of [-1, 1]) {
     d.rod(onRoof(3.2, side * 0.2, 0.014), onRoof(2.65, side * 0.5, 0.014), 0.008, trim);
     d.rod(onRoof(2.65, side * 0.5, 0.014), onRoof(2.45, side * 0.68, 0.014), 0.006, trim);
   }
   d.finish();
-  const interior = cockpit(root, { white, paint, trim, metal }, shell);
+  const interior = cockpit(root, { white, paint, trim, metal }, shell, [
+    ...panes,
+    ...windows,
+    ...chins,
+  ]);
   cleanGeometry(root);
   return {
     root,
@@ -532,11 +600,14 @@ export function buildH145(s) {
   };
 }
 
-function cockpit(root, m, shell) {
+function cockpit(root, m, shell, apertures) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'H145-cockpit'),
     bindings = [],
-    face = mat('H145-panel', '#384248'),
+    derived = {},
+    // Neutral near-black panel and cabin trim (H145 and UH-72B cockpit photographs), not the
+    // blue slate it was.
+    face = mat('H145-panel', '#303437'),
     upholstery = mat('H145-seats', '#51616b'),
     belt = mat('H145-harness', '#b1b2a9'),
     z = 2.24,
@@ -578,7 +649,42 @@ function cockpit(root, m, shell) {
       b = contour[(i + 1) % contour.length];
     quad(d, a, b, [b[0], b[1], z + 0.2], [a[0], a[1], z + 0.2], m.trim, [0, 1, 0]);
   }
-  outline(d, contour.slice(0, 8), 0.026, m.trim, false);
+  // The Helionix glare visor (H145 and UH-72B cockpit photographs): a broad black hood wider than
+  // the panel that overhangs the screens by some 20 cm, its ears dropping to mid-screen at the
+  // panel face and sweeping up to a shallow rolled lip at its aft edge.
+  {
+    const visor = mat('H145-visor', '#1e2225', { side: T.DoubleSide, roughness: 0.8 }),
+      half = 0.405,
+      top = py(636) + 0.016,
+      r = 0.035,
+      arc = (cx, cy, a0, a1) =>
+        [0, 1, 2, 3].map((i) => {
+          const a = a0 + ((a1 - a0) * i) / 3;
+          return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+        }),
+      sections = [2.26, 2.2, 2.14, 2.09, 2.055, 2.035].map((zz) => {
+        const t = (zz - 2.035) / 0.225,
+          bottom = top - 0.04 - 0.22 * Math.pow(t, 1.4);
+        return [
+          [half, bottom],
+          ...arc(half - r, top - r, 0, Math.PI / 2),
+          [0, top + 0.008],
+          ...arc(-half + r, top - r, Math.PI / 2, Math.PI),
+          [-half, bottom],
+        ].map(([x, y]) => [x, y, zz]);
+      });
+    for (let i = 0; i + 1 < sections.length; i++)
+      for (let j = 0; j + 1 < sections[i].length; j++) {
+        const a = sections[i][j],
+          b = sections[i][j + 1],
+          c = sections[i + 1][j + 1],
+          e = sections[i + 1][j];
+        quad(d, a, b, c, e, visor, [0, 1, 0]);
+      }
+    // Rolled lip along the aft edge.
+    outline(d, sections.at(-1), 0.012, visor, false);
+  }
+  const pfd = (name) => ({ parent: cabin, name, bindings, derived });
   const screen = (u, v, w, h, kind) => {
     const x = px(u),
       y = py(v);
@@ -614,7 +720,17 @@ function cockpit(root, m, shell) {
         );
       }
       d.text('ENG 1   ENG 2', [x, y - h * 0.43, z - 0.047], 0.013, Math.PI, d.ivory);
-    } else glassDisplay(d, x, y, z - 0.018, w, h, kind);
+    } else
+      glassDisplay(
+        d,
+        x,
+        y,
+        z - 0.018,
+        w,
+        h,
+        kind,
+        kind === 'attitude' ? pfd(`H145-pfd-${u}`) : undefined,
+      );
     for (const side of [-1, 1])
       for (let i = 0; i < 11; i++)
         d.box(
@@ -632,16 +748,19 @@ function cockpit(root, m, shell) {
     pt.knob(x - w * 0.48, y - h * 0.56, z - 0.04, 0.011);
     return [x, y];
   };
-  for (const u of [339, 980]) {
-    const [x, y] = screen(u, 866, 0.239 * fit, 0.323 * fit, 'attitude');
-    const g = group(cabin, `H145-horizon-${u}`, [x, y + 0.057 * fit, z - 0.062]),
-      dd = detailKit(g, 'horizon');
-    dd.box([0.061 * fit, 0.0014, 0.001], [0, 0, 0], dd.amber);
-    dd.finish();
-    bindings.push({ node: g.name, source: 'roll', property: 'rotation', axis: 'z', scale: -1 });
-  }
+  // Pilot and copilot flight displays either side of the engine display, and the standby.
+  for (const u of [339, 980]) screen(u, 866, 0.239 * fit, 0.323 * fit, 'attitude');
   screen(720, 866, 0.239 * fit, 0.323 * fit, 'engine');
-  glassDisplay(d, px(522), py(811), z - 0.018, 0.092 * fit, 0.094 * fit, 'attitude');
+  glassDisplay(
+    d,
+    px(522),
+    py(811),
+    z - 0.018,
+    0.092 * fit,
+    0.094 * fit,
+    'attitude',
+    pfd('H145-standby'),
+  );
   d.box([0.46 * fit, 0.066 * fit, 0.025], at(675, 675, -0.006), m.trim);
   for (const u of [515, 780]) {
     d.box([0.031 * fit, 0.035 * fit, 0.013], at(u, 678, -0.025), d.red);
@@ -665,9 +784,31 @@ function cockpit(root, m, shell) {
         r === 0 ? d.amber : d.dark,
       );
   d.text('FIRE', [0, py(635), z - 0.032], 0.013, Math.PI, d.ivory);
-  for (const u of [610, 810]) {
-    pt.knob(px(u), py(1064), z - 0.04, 0.016 * fit);
-    d.rod(at(u, 1055, -0.043), at(u, 1083, -0.065), 0.006, d.amber);
+  // Engine main switches (FLIGHT / IDLE / OFF) at the ends of the engine control panel under
+  // the centre display (VFS photograph of N515AH, Heli-Expo 2019; ADAC ground rescue booklet):
+  // yellow levers, each with its red flip guard outboard. Together they are the engine master.
+  for (const [n, u] of [
+    [1, 612],
+    [2, 808],
+  ]) {
+    d.box([0.006, 0.034, 0.02], at(u + 16, 1060, -0.045), d.red);
+    d.add(
+      new T.CylinderGeometry(0.0075, 0.0075, 0.012, 14).rotateX(Math.PI / 2),
+      m.metal,
+      at(u, 1060, -0.039),
+    );
+    const { d: lever } = authoredControl(
+      cabin,
+      `H145-eng-mode-${n}`,
+      at(u, 1060, -0.044),
+      [0, Math.PI / 2, 0],
+      {
+        action: 'engine',
+        motion: { property: 'rotation', axis: 'z', scale: 1.05, offset: -1.05 },
+      },
+    );
+    engineMainSwitch(lever);
+    lever.finish();
   }
   for (const u of [650, 690, 730, 770]) {
     d.box([0.03 * fit, 0.045 * fit, 0.015], at(u, 1073, -0.018), m.trim);
@@ -683,7 +824,7 @@ function cockpit(root, m, shell) {
     for (const v of [655, 1036])
       d.add(new T.CircleGeometry(0.003, 8).rotateY(Math.PI), m.metal, at(u, v, -0.005));
   const pg = group(cabin, 'H145-pedestal', [0, 1.15, 1.96]);
-  d.box([0.39, 0.05, 0.16], [0, 1.46, 2.16], face);
+  d.box([0.39, 0.05, 0.05], [0, 1.46, 2.225], face);
   pg.rotation.x = 0.7;
   const pd = detailKit(pg, 'pedestal'),
     ppt = panelTools(pd);
@@ -693,17 +834,26 @@ function cockpit(root, m, shell) {
     glassDisplay(pd, x, 0.22, -0.033, 0.2, 0.18, 'map');
     ppt.knob(x - 0.09, 0.1, -0.065, 0.012);
   }
-  for (let row = 0; row < 3; row++) {
-    pd.box([0.46, 0.07, 0.015], [0, -0.02 - row * 0.094, -0.025], m.trim);
-    pd.box([0.27, 0.025, 0.003], [0, -0.01 - row * 0.094, -0.035], pd.dark);
-    pd.text(
-      ['COM 1 124.85', 'NAV 1 114.20', 'TRANSPONDER'][row],
-      [0, -0.015 - row * 0.094, -0.04],
-      0.011,
-      Math.PI,
-      pd.green,
-    );
-    for (const x of [-0.2, 0.2]) ppt.knob(x, -0.02 - row * 0.094, -0.05, 0.015);
+  // Under the navigators (VFS photograph of N515AH, Heli-Expo 2019; AERO 2016 H145): the ELT
+  // strip with its red switch and a small selector beside it, then the two crew audio
+  // panels side by side, each a row of eight receiver volume knobs above and below the
+  // transmit selector, intercom volume, red back-up switch and test/voice buttons.
+  pd.box([0.2, 0.034, 0.012], [0.03, -0.003, -0.025], m.trim);
+  pd.text('ELT', [0.105, -0.003, -0.0315], 0.009, Math.PI, pd.ivory);
+  pd.box([0.022, 0.012, 0.007], [0.03, -0.003, -0.0345], pd.red);
+  pd.box([0.06, 0.034, 0.012], [-0.13, -0.003, -0.025], m.trim);
+  ppt.knob(-0.13, -0.003, -0.0375, 0.009);
+  for (const x0 of [-0.116, 0.116]) {
+    pd.box([0.222, 0.21, 0.015], [x0, -0.14, -0.025], m.trim);
+    for (const y of [-0.065, -0.215])
+      for (let i = 0; i < 8; i++) ppt.knob(x0 - 0.0875 + i * 0.025, y, -0.039, 0.0075);
+    ppt.knob(x0, -0.14, -0.039, 0.011);
+    ppt.knob(x0 - 0.065, -0.14, -0.039, 0.012);
+    pd.text('TX', [x0, -0.115, -0.0335], 0.007, Math.PI, pd.ivory);
+    pd.box([0.016, 0.016, 0.006], [x0 + 0.045, -0.135, -0.0355], pd.dark);
+    pd.box([0.006, 0.006, 0.012], [x0 + 0.045, -0.135, -0.0435], pd.red);
+    for (const y of [-0.12, -0.155])
+      pd.box([0.018, 0.013, 0.006], [x0 + 0.087, y, -0.0355], pd.dark);
   }
   pd.finish();
   // Crew sit high in the photographs: 0.3 m above the belly, the cushion is 0.8 m under the eye.
@@ -716,6 +866,33 @@ function cockpit(root, m, shell) {
     })),
     m.trim,
     { y: 0.88, front: 2.065, back: -1.845, width: 1.6, thickness: 0.04 },
+  );
+  // Cabin lining 2 cm inside the skin, open at every window, with reveals round each opening.
+  // The headliner and door skins are light grey (UH-72A/B and H145M cabin photographs); the
+  // reveals round the windows and the windscreen post keep the dark grey of the posts.
+  const lining = mat('H145-cabin-lining', '#b9bcb8');
+  shell.build(
+    d,
+    lining,
+    apertures.map((poly) => ({ poly, material: null })),
+    shell.samples(0.35).filter((q) => q > -2.32 && q < 3.36),
+    22,
+    0.02,
+  );
+  for (const poly of apertures) shell.reveal(d, poly, 0.021, face);
+  // The slim post between the windscreen halves, seen from the seats: dark inside the glass.
+  shell.strip(
+    d,
+    [
+      [1.7, 0],
+      [3.36, 0],
+    ],
+    0.09,
+    face,
+    true,
+    false,
+    0.004,
+    -0.006,
   );
   const addSeat = (x, y, z) => {
     beveledBox(d, [0.43, 0.12, 0.48], [x, y, z], upholstery);
@@ -740,22 +917,45 @@ function cockpit(root, m, shell) {
   for (const side of [-1, 1]) {
     const x = side * 0.43;
     addSeat(x, 1.22, 1.36);
+    // Cranked cyclic with the Helionix grip: four-way trim beeper on the head, the AP/trim
+    // release and the red cargo-hook guard under the thumb, the radio trigger in front.
     const cg = group(cabin, `H145-cyclic-${side}`, [x, 0.88, 1.82]),
       cd = detailKit(cg, 'cyclic');
-    outline(
-      cd,
+    addParts(cd, [
       [
-        [0, 0, 0],
-        [0, 0.26, 0],
-        [0, 0.4, -0.21],
-        [0, 0.57, -0.21],
+        m.trim,
+        lathe(
+          [
+            [0, 0],
+            [0.05, 0],
+            [0.047, 0.014],
+            [0.035, 0.024],
+            [0.033, 0.036],
+            [0.023, 0.05],
+            [0.02, 0.065],
+            [0, 0.065],
+          ],
+          18,
+          28,
+        ),
       ],
-      0.018,
-      m.trim,
-      false,
-    );
-    beveledBox(cd, [0.065, 0.14, 0.07], [0, 0.58, -0.21], m.trim, 0.01);
-    cd.box([0.02, 0.018, 0.015], [0, 0.64, -0.25], cd.red);
+      [
+        cd.dark,
+        tube(
+          [
+            [0, 0.05, 0],
+            [0, 0.25, 0],
+            [0, 0.31, -0.07],
+            [0, 0.38, -0.18],
+            [0, 0.43, -0.207],
+            [0, 0.505, -0.21],
+          ],
+          0.014,
+          14,
+        ),
+      ],
+    ]);
+    h145Grip(posedKit(cd, [0, 0.5, -0.21]));
     cd.finish();
     bindings.push(
       { node: cg.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.15 },
@@ -763,15 +963,17 @@ function cockpit(root, m, shell) {
     );
     const lg = group(cabin, `H145-collective-${side}`, [x + 0.25, 1.01, 1.08]),
       ld = detailKit(lg, 'collective');
-    ld.rod([0, 0, 0], [0, 0.14, 0.45], 0.021, m.trim);
-    ld.box([0.065, 0.06, 0.15], [0, 0.14, 0.45], m.trim);
+    turbineCollective(posedKit(ld, [0, 0, 0], [Math.atan2(0.45, 0.14), 0, 0]), {
+      head: 'h145',
+      length: 0.52,
+      side: -1,
+    });
     ld.finish();
     bindings.push({ node: lg.name, source: 'power', property: 'rotation', axis: 'x', scale: -0.4 });
     for (const j of [-1, 1]) {
       const g = group(cabin, `H145-pedal-${side}-${j}`, [x + j * 0.12, 0.98, 2.2]),
         dd = detailKit(g, 'pedal');
-      dd.rod([-0.075, 0, 0], [0.075, 0, 0], 0.017, m.trim);
-      dd.rod([0, 0, 0], [0, -0.08, 0.06], 0.012, m.metal);
+      pedalGeometry(dd, { style: 'heli', side: j, scale: 1.12, lean: 0.25, drop: 0.04 });
       dd.finish();
       bindings.push({
         node: g.name,
@@ -783,17 +985,227 @@ function cockpit(root, m, shell) {
     }
   }
   for (const z of [0.06, -1.08]) for (const x of [-0.54, 0, 0.54]) addSeat(x, 1.2, z);
-  // Narrow overhead switch bank and rotor brake, visible from the crew seats.
-  const og = group(cabin, 'H145-overhead', [0, 2.3, 1.14]),
-    od = detailKit(og, 'overhead');
-  od.box([0.3, 0.04, 0.72], [0, 0, 0], m.trim);
-  for (let r = 0; r < 7; r++)
-    for (const x of [-0.085, 0, 0.085])
-      od.rod([x, -0.025, -0.25 + r * 0.075], [x, -0.065, -0.24 + r * 0.075], 0.004, m.metal);
+  // Overhead console (UH-72B photographs, SC National Guard 2023; UH-72A, DVIDS 2024; the H145
+  // D3 keeps this upper console): one dark moulded console on the centreline, a shield widest
+  // over the crew's heads that narrows into a neck running forward along the windscreen post
+  // between the upper panes. Circuit breakers in two blocks either side of a spine fill its aft
+  // two-thirds; rows of silver bat toggles cross its forward end. No engine controls here.
+  const og = group(cabin, 'H145-overhead', [0, 0, 0]),
+    od = detailKit(og, 'overhead'),
+    OP = partPalette(),
+    plan = [
+      // [z, half width, underside y, top y]
+      [1.06, 0.16, 2.305, 2.372],
+      [1.075, 0.212, 2.292, 2.372],
+      [1.1, 0.235, 2.288, 2.372],
+      [1.3, 0.23, 2.288, 2.372],
+      [1.48, 0.2, 2.289, 2.372],
+      [1.6, 0.152, 2.295, 2.372],
+      [1.7, 0.092, 2.305, 2.372],
+      [1.8, 0.06, 2.317, 2.372],
+      [1.95, 0.048, 2.333, 2.37],
+      [2.08, 0.045, 2.343, 2.359],
+    ];
+  od.add(
+    place(
+      loftUp(
+        plan.map(([zz, w, under, over]) => ({
+          y: zz,
+          points: superellipse(0, -(under + over) / 2, w, (over - under) / 2, 24, 6),
+        })),
+      ),
+      [0, 0, 0],
+      [Math.PI / 2, 0, 0],
+    ),
+    face,
+  );
+  const under = 2.2875,
+    halfAt = (zz) => {
+      const i = plan.findIndex(([pz]) => pz > zz);
+      const [z0, w0] = plan[i - 1],
+        [z1, w1] = plan[i];
+      return w0 + ((w1 - w0) * (zz - z0)) / (z1 - z0);
+    },
+    plate = (z0, z1, x0, x1, material) =>
+      sheet(
+        od,
+        [
+          [x0, under - 0.001, z0],
+          [x1, under - 0.001, z0],
+          [x1, under - 0.001, z1],
+          [x0, under - 0.001, z1],
+        ],
+        material,
+        [0, -1, 0],
+      );
+  // Breaker blocks: black plates, rows of breaker heads over white legend lines.
+  for (const side of [-1, 1]) {
+    plate(1.1, 1.405, side * 0.018, side * 0.198, OP.black);
+    for (let r = 0; r < 8; r++) {
+      const zz = 1.122 + r * 0.038;
+      od.box([0.17, 0.0015, 0.0025], [side * 0.108, under - 0.0017, zz - 0.012], od.ivory);
+      for (let j = 0; j < 8; j++)
+        od.box([0.0105, 0.007, 0.0105], [side * (0.036 + j * 0.0205), under - 0.004, zz], od.dark);
+    }
+  }
+  // Toggle rows at the forward end, on a black plate that follows the narrowing shield.
+  sheet(
+    od,
+    [
+      [halfAt(1.43) - 0.02, under - 0.001, 1.43],
+      [-halfAt(1.43) + 0.02, under - 0.001, 1.43],
+      [-halfAt(1.585) + 0.02, under - 0.0005, 1.585],
+      [halfAt(1.585) - 0.02, under - 0.0005, 1.585],
+    ],
+    OP.black,
+    [0, -1, 0],
+  );
+  for (const [zz, count] of [
+    [1.45, 11],
+    [1.495, 10],
+    [1.545, 8],
+  ]) {
+    const span = 0.034;
+    for (let j = 0; j < count; j++) {
+      const x = (j - (count - 1) / 2) * span;
+      od.add(bar([x, under - 0.002, zz], [x, under - 0.019, zz - 0.006], 0.0022, 8), OP.alloy);
+      od.box([0.012, 0.0015, 0.003], [x, under - 0.0017, zz + 0.014], od.ivory);
+    }
+  }
+  // Guards over the battery master and generator switches, red at the aft centre.
+  for (const x of [0.085, -0.085])
+    od.box([0.016, 0.012, 0.022], [x, under - 0.007, 1.45], OP.black);
+  od.box([0.022, 0.006, 0.03], [0, under - 0.004, 1.12], d.red);
   od.finish();
-  d.rod([0.12, 1.0, 0.72], [0.12, 1.3, 0.81], 0.012, d.red);
+  // Rotor brake (ADAC ground rescue booklet): a floor lever outboard of the pilot's (right)
+  // seat, pulled back to brake: rubber boot, grey shaft with a yellow band, release knob on top.
+  addParts(
+    d,
+    [
+      [
+        d.dark,
+        lathe(
+          [
+            [0.03, 0],
+            [0.028, 0.012],
+            [0.016, 0.04],
+            [0.011, 0.06],
+            [0, 0.062],
+          ],
+          14,
+        ).translate(0, 0.9, 0),
+      ],
+      [m.metal, bar([0, 0.92, 0], [0, 1.3, 0.11], 0.0095, 12)],
+      [d.amber, bar([0, 1.13, 0.051], [0, 1.18, 0.066], 0.0105, 12)],
+      [d.dark, place(roundedBox([0.03, 0.05, 0.03], 0.01), [0, 1.31, 0.115], [0.28, 0, 0])],
+    ].map(([material, geometry]) => [material, geometry.translate(-0.715, 0, 1.18)]),
+  );
+  // Header over the clamshell doors: the tail boom's root, inside the pod's rear dome, showed
+  // from the cabin as a blue disc under the ceiling.
+  const header = shell.vAt(-2.3, 1.76, 1);
+  sheet(
+    d,
+    Array.from({ length: 25 }, (_, j) => {
+      const [x, y] = shell.at(-2.3, -header + (2 * header * j) / 24);
+      return [x * 0.985, 1.76 + (y - 1.76) * 0.97, -2.3];
+    }),
+    face,
+    [0, 0, 1],
+  );
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  return { nodes: ['cockpit'], bindings, derived };
+}
+
+/** An engine main switch from its pivot, in a mount turned so local +X points at the crew and
+ * the bound rotation about local Z swings it from FLIGHT (up) through IDLE to OFF (down): an
+ * alloy stem and the yellow teardrop paddle, its broad face toward the crew. */
+function engineMainSwitch(d) {
+  const P = partPalette(),
+    up = 0.5,
+    tip = [Math.cos(up) * 0.01, Math.sin(up) * 0.01, 0];
+  addParts(d, [
+    [P.alloy, bar([0, 0, 0], tip, 0.0026, 10)],
+    [
+      P.yellow,
+      place(
+        lathe(
+          [
+            [0, 0],
+            [0.0042, 0.002],
+            [0.0046, 0.011],
+            [0.0072, 0.021],
+            [0.0078, 0.027],
+            [0.0052, 0.033],
+            [0, 0.034],
+          ],
+          14,
+        ),
+        tip,
+        [0, 0, up - Math.PI / 2],
+        [0.55, 1, 1],
+      ),
+    ],
+  ]);
+}
+
+/** The Helionix cyclic grip from its base (+Y up, trigger forward +Z, the pilot at -Z). */
+function h145Grip(d) {
+  const P = partPalette();
+  addParts(d, [
+    [
+      P.alloy,
+      lathe(
+        [
+          [0, 0],
+          [0.017, 0],
+          [0.018, 0.012],
+          [0, 0.012],
+        ],
+        16,
+      ),
+    ],
+    [
+      P.grip,
+      gripBody([
+        [0.01, 0, 0.017, 0.019, 2],
+        [0.045, 0.002, 0.0195, 0.022, 2],
+        [0.085, 0.004, 0.0195, 0.022, 2.1],
+        [0.11, 0.01, 0.023, 0.026, 2.4],
+        [0.13, 0.016, 0.027, 0.03, 2.8],
+        [0.147, 0.018, 0.026, 0.029, 2.8],
+        [0.155, 0.018, 0.015, 0.018, 2.4],
+      ]),
+    ],
+    // Four-way beeper: a cross hat on a boss, under the thumb on the head.
+    [P.black, place(new T.CylinderGeometry(0.008, 0.009, 0.006, 16), [0.004, 0.157, 0.006])],
+    [P.black, place(roundedBox([0.016, 0.004, 0.006], 0.0015), [0.004, 0.161, 0.006])],
+    [P.black, place(roundedBox([0.006, 0.004, 0.016], 0.0015), [0.004, 0.161, 0.006])],
+    // AP/trim release on the back of the head, the red cargo release under its guard.
+    [
+      P.black,
+      place(
+        new T.CylinderGeometry(0.0055, 0.0055, 0.008, 14),
+        [-0.008, 0.142, -0.012],
+        [Math.PI / 2, 0, 0],
+      ),
+    ],
+    [P.red, place(roundedBox([0.01, 0.01, 0.008], 0.002), [0.02, 0.138, -0.006])],
+    [P.black, place(roundedBox([0.003, 0.016, 0.016], 0.001), [0.027, 0.14, -0.004])],
+    [P.yellow, place(roundedBox([0.01, 0.008, 0.008], 0.002), [-0.022, 0.133, 0.012])],
+    // Radio trigger in front.
+    [
+      P.black,
+      tube(
+        [
+          [0, 0.112, 0.026],
+          [0, 0.1, 0.036],
+          [0, 0.088, 0.032],
+        ],
+        0.005,
+        10,
+      ),
+    ],
+  ]);
 }
 
 /** Convex (z, y) outline with every corner rounded off `r` along both of its edges. */

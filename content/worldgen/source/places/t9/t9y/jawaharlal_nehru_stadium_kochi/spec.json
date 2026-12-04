@@ -1,0 +1,236 @@
+{
+  "id": "jawaharlal_nehru_stadium_kochi",
+  "assetId": "molen.worldgen.structure.jawaharlal_nehru_stadium_kochi",
+  "title": "Jawaharlal Nehru International Stadium, Kochi",
+  "category": "stadium",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.3008675724268,
+    "latitude": 9.997229955407054
+  },
+  "visualBrief": "Circular concrete stadium with a segmented terracotta canopy, four curved floodlight masts and a three-tier seating bowl around an open green field.",
+  "size": [
+    228.30449676513672,
+    42.15872573852539,
+    264.0890808105469
+  ],
+  "actualBounds": {
+    "min": [
+      -118.45761108398438,
+      -2,
+      -133.29901123046875
+    ],
+    "max": [
+      109.84688568115234,
+      40.15872573852539,
+      130.79006958007812
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z south-southeast along the field toward Stadium Round. +X east-northeast across the field toward the east stand.",
+    "origin": "Pitch center at the placement datum"
+  },
+  "sourceFacts": [
+    "The Kerala Blasters ground in Kaloor dates to 1996.",
+    "The club describes the distinctive three-tier stands, sloping roof and floodlights that rise through the canopy.",
+    "FIFA describes giant convex pylons. Four lighting masts are reported by the GCDA renovation coverage.",
+    "Stadium Round, the cleared infield and the long pitch axis are retained map features."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://keralablastersfc.in/home-stadium/",
+    "https://inside.fifa.com/news/jawaharlal-nehru-international-stadium-jni-kochi-2847647",
+    "https://www.manoramaonline.com/sports/football/2023/09/08/isl-football-from-september-21-first-match-in-kochi.html",
+    "https://english.mathrubhumi.com/news/kerala/kaloor-stadium-international-stadium-kochi-e677cfee",
+    "https://sportonmedia.in/football/2025/10/31/scam-2025-kaloor-stadium-renovation-controversy/",
+    "https://www.newindianexpress.com/cities/kochi/2011/Mar/10/lights-camera-234244.html",
+    "https://www.openstreetmap.org/relation/5400182",
+    "https://mapcarta.com/W37768684"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      76.3008675724268,
+      9.997229955407054
+    ],
+    "heading": 0.3578596471345975,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/5400182",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Anchor is the retained pitch center. The 8.8 metre display datum follows ordinary south perimeter terrain and puts the flat playing surface within the lower bowl; the interior-only cutout leaves surrounding native grade and roads intact."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Approximate exterior canopy sections, concourse openings and pylon spacing.",
+    "No signage, seating furniture, functional lighting or interior circulation is represented.",
+    "Placement fit is measured separately against the ordinary retained terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "exterior-south",
+      "position": [
+        160,
+        82,
+        210
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "pitch-and-masts",
+      "position": [
+        -165,
+        171,
+        -178
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t9/t9y/jawaharlal_nehru_stadium_kochi/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.86
+      },
+      "deck": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.83,
+        "metallic": 0.12
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.73,
+        "metallic": 0.2
+      },
+      "color": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.77
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.86
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.83,
+            "metallic": 0.12
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.2
+          },
+          "color": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.77
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.86
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.83,
+            "metallic": 0.12
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.2
+          },
+          "color": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.77
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10353,
+    "vertices": 20705,
+    "materials": 5,
+    "bytes": 872916,
+    "sha256": "sha256:569ad3031d1ee2e6246c68652adcbf2917afd24ec4b03a4af2cd2be4d4a4b2b8"
+  }
+}

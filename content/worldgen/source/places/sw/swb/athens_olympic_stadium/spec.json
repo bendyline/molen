@@ -1,0 +1,189 @@
+{
+  "id": "athens_olympic_stadium",
+  "assetId": "molen.worldgen.structure.athens_olympic_stadium",
+  "title": "Athens Olympic Stadium",
+  "category": "athletics stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.7876,
+    "latitude": 38.03606806
+  },
+  "visualBrief": "Long suspended twin white arches span an open blue athletics bowl. Paired translucent roof ribbons taper around the running track and bright playing field.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the principal visible arrival elevation. Confirm WGS84 bearing, mapped footprint and terrain before activation."
+  },
+  "sourceFacts": {
+    "roofSpanMeters": 304,
+    "nominalArchHeightMeters": 72,
+    "fieldLengthMeters": 105,
+    "fieldWidthMeters": 68
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://oaka.com.gr/en/facilities/main-olympic-stadium/",
+    "https://www.straus7.com/atene01e.htm",
+    "https://hiscs.gr/olympic-stadiums-bearings-inspection-evaluation/",
+    "https://reforms-investments.ec.europa.eu/document/download/b988a37b-9ec1-45e6-91ad-bf73beb21f1f_en?filename=Preliminary+assessment+of+the+ninth+payment+request+of+Greece.pdf&prefLang=mt#page=61",
+    "https://en.wikipedia.org/wiki/Olympic_Stadium_(Athens)",
+    "https://whc.unesco.org/en/list/404/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      23.7876,
+      38.03606806
+    ],
+    "heading": 1.62,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Olympic_Stadium_(Athens)",
+    "sourceDocument": "site-reference.json",
+    "note": "Documented Spyridon Louis stadium point in Marousi. This asset covers the bowl and main Calatrava canopy. Place the four foundations against the stadium map and the external plaza. The adjacent Velodrome and leisure structures are outside scope."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sw/swb/athens_olympic_stadium/models/athens-olympic-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84
+          },
+          "seat": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          },
+          "pitch": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "twin-arches-and-bowl",
+      "position": [
+        212,
+        168,
+        286
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "arch-and-seats",
+      "position": [
+        108,
+        58,
+        194
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "roof-open-field",
+      "position": [
+        -165,
+        245,
+        -218
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    312.70001220703125,
+    71.90453338623047,
+    206
+  ],
+  "actualBounds": {
+    "min": [
+      -156.35000610351562,
+      0,
+      -103
+    ],
+    "max": [
+      156.35000610351562,
+      71.90453338623047,
+      103
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6920,
+    "vertices": 17256,
+    "materials": 6,
+    "bytes": 707840,
+    "sha256": "sha256:6a785203e5c9159793e316aac67139904aa11adac7aa76d57d7377aa3a102f9a"
+  }
+}

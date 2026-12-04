@@ -1,0 +1,201 @@
+{
+  "id": "bara_imambara_lucknow",
+  "assetId": "molen.worldgen.structure.bara_imambara_lucknow",
+  "title": "Bara Imambara",
+  "category": "assembly hall",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.91270833,
+    "latitude": 26.86844722
+  },
+  "visualBrief": "A long lime-plastered Nawabi assembly hall with three tall facade tiers, dark recessed arches, raised rear roof and small finials.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the northerly axial forecourt. Local Y 0 is the first plinth riser.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 23.92,
+    "centralHallLengthMeters": 49.71,
+    "centralHallWidthMeters": 16.16,
+    "centralHallHeightMeters": 14.95,
+    "parallelVerandahsMeters": [
+      8.3,
+      8.8
+    ]
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://nma.gov.in/showfile.php?lang=1&level=1&lid=1425&ls_id=1163&nma_type=0#page=12",
+    "https://nma.gov.in/showfile.php?lang=1&level=1&lid=1425&ls_id=1163&nma_type=0#page=16",
+    "https://nma.gov.in/showfile.php?lang=1&level=1&lid=1425&ls_id=1163&nma_type=0#page=8",
+    "https://mapcarta.com/W212500740",
+    "https://commons.wikimedia.org/wiki/File:The_Entrance_Gate_to_Bara_Imamabara_Lucknow_Uttar_Pradesh.jpg",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.91270833,
+      26.86844722
+    ],
+    "heading": 3.12,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/212500740",
+    "sourceDocument": "site-reference.json",
+    "note": "The main hall uses the separate National Monuments Authority GPS. It corresponds to the building feature, not the broader site way 212500767. The front axis is provisional from the north forecourt and geotagged photo. The mapped exterior and grade need native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tuc/bara_imambara_lucknow/models/bara-imambara.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "sandstone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.86
+          },
+          "shade": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 1
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model represents the assembly hall and immediate plinth. The gateways, Asafi Mosque, wells and landscaping are outside the scope.",
+    "The cited chamber dimensions are interior. The exterior footprint, roofs and archival detailing use medium-fi estimates. Site grade and clearances remain unresolved."
+  ],
+  "qaCameras": [
+    {
+      "name": "north-court",
+      "position": [
+        24,
+        18,
+        75
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "upper-parapets",
+      "position": [
+        60,
+        50,
+        56
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "facade-bays",
+      "position": [
+        -30,
+        5,
+        41
+      ],
+      "lookAt": [
+        -13,
+        9,
+        12
+      ],
+      "fov": 66
+    },
+    {
+      "name": "rear-roof",
+      "position": [
+        -52,
+        47,
+        -62
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    84,
+    23.920000076293945,
+    43.3799991607666
+  ],
+  "actualBounds": {
+    "min": [
+      -42,
+      0,
+      -21
+    ],
+    "max": [
+      42,
+      23.920000076293945,
+      22.3799991607666
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6716,
+    "vertices": 12334,
+    "materials": 5,
+    "bytes": 527808,
+    "sha256": "sha256:040ff1a5eab1aec6a15518eff0c956ef3b8a9eb7cefa8606280853ec59ff3102"
+  }
+}

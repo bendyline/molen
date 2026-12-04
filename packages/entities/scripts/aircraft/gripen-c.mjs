@@ -1,6 +1,19 @@
 /** JAS 39C: single-seat, RM12, portrait CMFD cockpit. See reference-review.json.
  * Metres, +Y up, +Z forward, +X pilot left. No external stores.
  */
+
+import { cockpitBulkhead, skinSection, wallAt } from './cockpit-fit.mjs';
+import {
+  contour,
+  leverGeometry,
+  loftUp,
+  partPalette,
+  pedalGeometry,
+  place,
+  roundedBox,
+  tube,
+} from './cockpit-parts.mjs';
+import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -30,6 +43,39 @@ export const gripenFrame = () => ({
   floor: 1.15,
 });
 
+/** Ray-casts onto the triangles `build(kit)` emits (the same quads the airframe uses) and lifts
+ * the hit along the face normal toward the caster, for laying panel lines on the actual skin. */
+function surfaceCaster(build, lift = 0.005) {
+  const holder = new T.Group(),
+    surface = new T.MeshBasicMaterial({ side: T.DoubleSide });
+  build({ add: (geometry) => holder.add(new T.Mesh(geometry, surface)) });
+  holder.updateMatrixWorld(true);
+  const ray = new T.Raycaster();
+  return (origin, direction) => {
+    const dir = new T.Vector3(...direction).normalize();
+    ray.set(new T.Vector3(...origin), dir);
+    const hit = ray.intersectObject(holder, true)[0];
+    if (!hit) throw Error(`Gripen marking misses the skin at ${origin}`);
+    const normal = hit.face.normal.clone();
+    if (normal.dot(dir) > 0) normal.negate();
+    return hit.point.addScaledVector(normal, lift).toArray();
+  };
+}
+/** Points every `step` along a polyline of 2-D corners, each mapped by `at`. A straight tube
+ * between two corners would cut through the creases between loft facets or float over the
+ * wing's camber. */
+function sampledPath(corners, at, step, closed = true) {
+  const points = [];
+  for (let i = 0; i < (closed ? corners.length : corners.length - 1); i++) {
+    const [ua, va] = corners[i],
+      [ub, vb] = corners[(i + 1) % corners.length],
+      steps = Math.max(1, Math.ceil(Math.hypot(ub - ua, vb - va) / step));
+    for (let k = 0; k < steps; k++)
+      points.push(at(ua + ((ub - ua) * k) / steps, va + ((vb - va) * k) / steps));
+  }
+  if (!closed) points.push(at(...corners.at(-1)));
+  return points;
+}
 export function buildGripenC(s) {
   const root = new T.Group();
   root.name = s.slug;
@@ -107,7 +153,11 @@ export function buildGripenC(s) {
       b + Math.sin((i * Math.PI) / 20) * (t - b),
     ]),
   }));
-  loft(d, cr, glass, { caps: false, skip: (_, j) => j === 20 });
+  // Glazing ends at z 2.05, about 0.8 m behind the eye (side photographs and the 3-view put the
+  // rear of the transparency 4.9-5.0 m aft of the radome tip); a painted fairing carries the
+  // canopy line down into the spine. Glass all the way to z 1.05 made the canopy a metre long.
+  loft(d, cr.slice(0, 5), glass, { caps: false, skip: (_, j) => j === 20 });
+  loft(d, cr.slice(4), paint, { caps: false, skip: (_, j) => j === 20 });
   for (const k of [0, 20])
     outline(
       d,
@@ -116,12 +166,42 @@ export function buildGripenC(s) {
       paint,
       false,
     );
-  for (const i of [0, 1, 5])
+  outline(
+    d,
+    cr[4].points.map(([x, y]) => [x * 1.01, y + 0.004, cr[4].z]),
+    0.02,
+    seam,
+    false,
+  );
+  for (const i of [0, 1])
     outline(
       d,
       cr[i].points.map((p) => [...p, cr[i].z]),
       i === 1 ? 0.017 : 0.013,
       paint,
+      false,
+    );
+  // The frames' inboard faces are the dark canopy seal: from the seat the bow and the sill rails
+  // read black, as in the cockpit photographs, not as the gray paint they wear outside.
+  outline(
+    d,
+    cr[1].points.map(([x, y]) => [x * 0.975, y - 0.006, cr[1].z - 0.012]),
+    0.017,
+    seam,
+    false,
+  );
+  for (const k of [0, 20])
+    outline(
+      d,
+      cr
+        .slice(1, 5)
+        .map((r) => [
+          r.points[k][0] - Math.sign(r.points[k][0]) * 0.01,
+          r.points[k][1] + 0.006,
+          r.z,
+        ]),
+      0.014,
+      seam,
       false,
     );
   // Thin canopy sill bridges close the shell without putting a solid block through the pilot.
@@ -135,10 +215,29 @@ export function buildGripenC(s) {
       u = (a[0] - z) / (a[0] - b[0]);
     return a.map((v, k) => v + (b[k] - v) * u);
   };
+  const canopyAt = (z) => {
+    const i = Math.max(
+      0,
+      canopy.findIndex((a, k) => k < canopy.length - 1 && z <= a[0] && z >= canopy[k + 1][0]),
+    );
+    const a = canopy[i],
+      b = canopy[i + 1],
+      u = (a[0] - z) / (a[0] - b[0]);
+    return a.map((v, k) => v + (b[k] - v) * u);
+  };
+  // Bridge on every fuselage and canopy station: the forebody loft kinks at z 3.7, between two
+  // canopy stations, and a bridge drawn only on the canopy stations left a sliver of sky there.
+  const sill = [
+    ...new Set(
+      [...canopy.map((r) => r[0]), ...foreData.map((r) => r[0])].filter(
+        (z) => z <= canopy[0][0] && z >= canopy.at(-1)[0],
+      ),
+    ),
+  ].sort((a, b) => b - a);
   for (const side of [-1, 1])
-    for (let i = 0; i < canopy.length - 1; i++) {
-      const a = canopy[i],
-        b = canopy[i + 1],
+    for (let i = 0; i < sill.length - 1; i++) {
+      const a = canopyAt(sill[i]),
+        b = canopyAt(sill[i + 1]),
         fa = foreAt(a[0]),
         fb = foreAt(b[0]);
       const p = (r) => [
@@ -151,6 +250,11 @@ export function buildGripenC(s) {
         1,
         0,
       ]);
+    }
+  for (const side of [-1, 1])
+    for (let i = 0; i < canopy.length - 1; i++) {
+      const a = canopy[i],
+        b = canopy[i + 1];
       for (let j = 0; j < 6; j++) {
         const u = j / 6;
         d.add(new T.SphereGeometry(0.0028, 5, 3), metal, [
@@ -191,21 +295,10 @@ export function buildGripenC(s) {
     ],
   }));
   loft(d, aft, paint, { caps: false });
-  const atSide = (side, y, z) => {
-    let i = aft.findIndex((r, k) => k < aft.length - 1 && z <= r.z && z >= aft[k + 1].z);
-    i = Math.max(0, i);
-    const a = aft[i],
-      b = aft[i + 1],
-      u = (a.z - z) / (a.z - b.z),
-      ps = a.points.map((p, j) => p.map((v, k) => v + (b.points[j][k] - v) * u));
-    for (let j = 0; j < 7; j++) {
-      const p = ps[j],
-        q = ps[j + 1];
-      if (y <= p[1] && y >= q[1])
-        return [side * (p[0] + ((q[0] - p[0]) * (p[1] - y)) / (p[1] - q[1]) + 0.003), y, z];
-    }
-    return [side * 0.5, y, z];
-  };
+  // Panel markings lie on the loft's actual triangles (hit from outboard, lifted along the face
+  // normal): corners interpolated between rings sank under the warped quads' diagonals.
+  const onSkin = surfaceCaster((kit) => loft(kit, aft, null, { caps: false, smooth: false }));
+  const atSide = (side, y, z) => onSkin([side * 3, y, z], [-side, 0, 0]);
   for (const side of [-1, 1]) {
     // D-shaped mouth: flat inboard splitter side, rounded outboard side (front elevation).
     const mouth = Array.from({ length: 11 }, (_, k) => {
@@ -217,7 +310,13 @@ export function buildGripenC(s) {
         1.55 + 0.39 * Math.sign(s) * Math.pow(Math.abs(s), 0.72),
       ];
     }).map(([x, y]) => [side * x, y, 3.05 + (y - 1.55) * 0.1]);
-    const inside = mouth.map(([x, y, z]) => [x * 0.98, 1.55 + (y - 1.55) * 0.91, z - 0.8]);
+    // The duct necks in toward its own centre: kept at 98 % of the mouth it ran only 2-4 cm inside
+    // the outer cowl, and a fixed-point depth buffer showed it through the cowl at range.
+    const inside = mouth.map(([x, y, z]) => [
+      side * (0.78 + (Math.abs(x) - 0.78) * 0.8),
+      1.55 + (y - 1.55) * 0.85,
+      z - 0.8,
+    ]);
     // A painted lip band inside the mouth, so the opening reads as a lipped D, not a dark slot.
     const lip = mouth.map((p, i) => p.map((v, k) => v + (inside[i][k] - v) * 0.16));
     const back = mouth.map(([x, y]) => [x * 1.06, 1.58 + (y - 1.55) * 1.2, 1.05]);
@@ -245,6 +344,28 @@ export function buildGripenC(s) {
       paint,
       [side, 0, 0],
     );
+    // Fillets close the crevices between the round fuselage and the flat inboard wall of the
+    // intake trunk, above and below, from the end of the splitter back to the body. The trunk
+    // only touched the fuselage at mid-height, so from above and below a slit of sky ran along
+    // it. The boundary-layer gap ahead of the fillets stays open.
+    for (const k of [0, 10]) {
+      const strip = [2.62, 2.1, 1.6, 1.06].map((z) => {
+        const f = (mouth[k][2] - z) / (mouth[k][2] - back[k][2]),
+          [x, y] = mouth[k].map((v, n) => v + (back[k][n] - v) * f),
+          [, w, b, t] = foreAt(z),
+          u = (2 * y - b - t) / (t - b);
+        return [
+          [side * (w * Math.sqrt(Math.max(0, 1 - u * u)) - 0.01), y, z],
+          [x + side * 0.005, y, z],
+        ];
+      });
+      for (let i = 0; i < strip.length - 1; i++)
+        quad(d, strip[i][0], strip[i][1], strip[i + 1][1], strip[i + 1][0], paint, [
+          0,
+          k ? -1 : 1,
+          0,
+        ]);
+    }
     wing(
       d,
       [
@@ -259,11 +380,13 @@ export function buildGripenC(s) {
       mix = (u) => a.map((v, i) => v + (b[i] - v) * u),
       mid = mix(0.53),
       cut = (p, f) => p[2] + (p[3] - p[2]) * f;
-    wing(
-      d,
-      [a, b].map((p) => [side * p[0], p[1], cut(p, 0.1), cut(p, 0.79), p[4]]),
-      paint,
-    );
+    const fixedWing = [a, b].map((p) => [side * p[0], p[1], cut(p, 0.1), cut(p, 0.79), p[4]]);
+    wing(d, fixedWing, paint);
+    const onWing = surfaceCaster((kit) => wing(kit, fixedWing, null), 0.004),
+      wingAt = (u, f) => {
+        const p = mix(u);
+        return onWing([side * p[0], 4, cut(p, f)], [0, -1, 0]);
+      };
     for (const [j, ss] of [
       [0, [a, mid]],
       [1, [mid, b]],
@@ -343,42 +466,86 @@ export function buildGripenC(s) {
       axis: 'x',
       scale: -0.26,
     });
+    // Canard root fairing: the body's shoulder carried forward along the intake's upper corner
+    // to the canard's leading edge, its outboard face 1.5 cm from the root rib, with the pivot
+    // shaft through both, then down onto the cowl at the lip. The canard's root used to hang
+    // 0.15 to 0.25 m above the cowl, meeting the body only at its trailing corner (and on the
+    // right not even there).
+    loft(
+      d,
+      [
+        [0.6, 0.9, 2.04, 1.9, 0.72, 1.95],
+        [1, 0.925, 2.13, 1.93, 0.72, 1.99],
+        [1.65, 0.925, 2.13, 1.89, 0.72, 1.96],
+        [2.75, 0.925, 2.13, 1.81, 0.74, 1.9],
+        [3, 0.925, 1.82, 1.79, 0.85, 1.86],
+      ].map(([z, outer, crest, foot, inner, heel]) => ({
+        z,
+        points: [
+          [side * outer, crest],
+          [side * outer, foot],
+          [side * inner, heel],
+        ],
+      })),
+      paint,
+    );
+    d.rod([side * 0.912, 2.1, 1.65], [side * 0.99, 2.1, 1.65], 0.022, dark);
     // Wingtip fairing only: missiles and drawing's weapons pylons are excluded.
     beveledBox(d, [0.04, 0.07, 1.37], [side * 4.18, 1.7, -3.81], paint, 0.01);
+    // Hinge and rib lines lie on the fixed wing's surface; drawn at the crest height they floated
+    // up to 8 cm over the leading and trailing edges.
     for (const f of [0.105, 0.785])
       outline(
         d,
-        [a, b].map((p) => [side * p[0], p[1] + p[4] + 0.002, cut(p, f)]),
+        sampledPath(
+          [
+            [0.01, f],
+            [0.99, f],
+          ],
+          wingAt,
+          0.1,
+          false,
+        ),
         0.003,
         seam,
         false,
       );
-    for (const u of [0.23, 0.53, 0.78]) {
-      const p = mix(u);
+    for (const u of [0.23, 0.53, 0.78])
       outline(
         d,
-        [
-          [side * p[0], p[1] + p[4] + 0.002, cut(p, 0.16)],
-          [side * p[0], p[1] + p[4] + 0.002, cut(p, 0.73)],
-        ],
+        // Corners on the section's 25 % and 75 % creases of the fixed chord (0.1 to 0.79).
+        sampledPath(
+          [
+            [u, 0.16],
+            [u, 0.2725],
+            [u, 0.6175],
+            [u, 0.73],
+          ],
+          wingAt,
+          1,
+          false,
+        ),
         0.0025,
         seam,
         false,
       );
-    }
     for (const [za, zb, ya, yb] of [
       [0.1, -1.3, 2.14, 1.93],
       [-1.6, -2.7, 2.23, 2.02],
-      [-3.2, -4.7, 2.06, 1.83],
+      [-3.2, -4.7, 2.06, 1.88],
     ]) {
       outline(
         d,
-        [
-          [ya, za],
-          [ya, zb],
-          [yb, zb],
-          [yb, za],
-        ].map(([y, z]) => atSide(side, y, z)),
+        sampledPath(
+          [
+            [ya, za],
+            [ya, zb],
+            [yb, zb],
+            [yb, za],
+          ],
+          (y, z) => atSide(side, y, z),
+          0.08,
+        ),
         0.003,
         seam,
       );
@@ -515,6 +682,20 @@ export function buildGripenC(s) {
   });
   loft(d, [throat(-6.7, 0.385), throat(-6.22, 0.38)], dark, { caps: false });
   d.add(new T.CircleGeometry(0.38, 28).rotateY(Math.PI), dark, [0, 1.8, -6.21]);
+  // Close the tail. From dead astern the gaps between the flaps and petal tips, between the flat
+  // petals and the round shroud, and at the fuselage's lower corners (which reach outside the
+  // shroud circle) looked straight up the hollow fuselage into the cockpit. A dark ring behind
+  // the end plate fills the nozzle gaps; a painted aft face on the last fuselage section closes
+  // the rest.
+  const tailRing = (r, z) =>
+    Array.from({ length: 28 }, (_, i) => nozzleAt((i * Math.PI) / 14, r, z));
+  sheet(d, tailRing(0.5, -6.2), dark, [0, 0, -1], [tailRing(0.37, -6.2)]);
+  sheet(
+    d,
+    aft.at(-1).points.map((p) => [...p, aft.at(-1).z]),
+    paint,
+    [0, 0, -1],
+  );
   for (let i = 0; i < 14; i++)
     outline(
       d,
@@ -523,33 +704,7 @@ export function buildGripenC(s) {
       seam,
       false,
     );
-  // Low-visibility Swedish roundel geometry, not a photographic decal.
-  for (const side of [-1, 1]) {
-    const g = group(root, `Gripen-roundel-${side}`, [side * 0.495, 1.72, 4.65]);
-    g.rotation.y = (side * Math.PI) / 2;
-    const gd = detailKit(g, g.name);
-    gd.ring(0.13, 0.006, [0, 0, 0], seam);
-    for (const [x, y] of [
-      [-0.042, 0.035],
-      [0.042, 0.035],
-      [0, -0.042],
-    ])
-      sheet(
-        gd,
-        [
-          [x - 0.025, y - 0.012, 0],
-          [x - 0.025, y + 0.02, 0],
-          [x - 0.012, y + 0.008, 0],
-          [x, y + 0.026, 0],
-          [x + 0.012, y + 0.008, 0],
-          [x + 0.025, y + 0.02, 0],
-          [x + 0.025, y - 0.012, 0],
-        ],
-        seam,
-        [0, 0, 1],
-      );
-    gd.finish();
-  }
+  // National markings are livery decals (liveries/aircraft/gripen-c.mjs): operators differ.
   for (const [name, x, z, r, w, top] of [
     ['left', 1.02, -1.55, 0.34, 0.22, 1.2],
     ['right', -1.02, -1.55, 0.34, 0.22, 1.2],
@@ -558,13 +713,26 @@ export function buildGripenC(s) {
     const g = group(root, `Gripen-gear-${name}`, [x, top, z]),
       gd = detailKit(g, g.name);
     gd.rod([0, 0, -0.13], [0, r - top, 0], 0.036, metal);
-    gd.rod([0, -0.05, -0.43], [0, r - top + 0.18, 0], 0.024, metal);
+    // Drag brace: the nose leg's runs up into the keel, the main legs' inboard into the lower
+    // fuselage corner (their upper ends used to stop in the air under the wing).
+    gd.rod(
+      name === 'nose' ? [0, -0.05, -0.43] : [-Math.sign(x) * 0.3, 0.12, -0.43],
+      [0, r - top + 0.18, 0],
+      0.024,
+      metal,
+    );
     if (name !== 'nose') {
       // Torque-link scissor ahead of the oleo, clear of the tyre.
       const leg = (f) => [0, (r - top) * f, -0.13 * (1 - f)],
-        knee = [0, (r - top) * 0.46, 0.1];
+        knee = [0, (r - top) * 0.46, 0.1],
+        doorX = x > 0 ? 0.15 : -0.15;
       gd.rod(leg(0.34), knee, 0.012, metal);
       gd.rod(knee, leg(0.56), 0.012, metal);
+      // The leg's trunnion arm cranks inboard and up into the fuselage side, and the door rides
+      // on the leg on two links. The upright leg used to end in the air under the wing, 0.2 m
+      // outboard of the body, with its door hanging beside it.
+      gd.rod(leg(0), [-Math.sign(x) * 0.32, 0.2, -0.13], 0.04, metal);
+      for (const f of [0.1, 0.32]) gd.rod(leg(f), [doorX, leg(f)[1], leg(f)[2]], 0.012, metal);
     }
     for (const off of name === 'nose' ? [-0.1, 0.1] : [0]) {
       gd.add(new T.CylinderGeometry(r, r, w, 24).rotateZ(Math.PI / 2), seam, [off, r - top, 0]);
@@ -582,7 +750,9 @@ export function buildGripenC(s) {
         );
       }
     }
-    if (name === 'nose') gd.box([0.32, 0.38, 0.035], [0, -0.05, 0.15], paint);
+    // Nose bay door hangs along the leg below the belly; a transverse plate stood 0.1 m up
+    // through the cockpit floor in front of the pedals.
+    if (name === 'nose') gd.box([0.025, 0.34, 0.5], [0.17, -0.2, -0.05], paint);
     else gd.box([0.025, 0.42, 0.54], [x > 0 ? 0.15 : -0.15, -0.15, -0.16], paint);
     gd.finish();
     bindings.push(
@@ -598,7 +768,7 @@ export function buildGripenC(s) {
     );
   }
   d.finish();
-  const interior = gripenCockpit(root, { metal, glass });
+  const { stations: controlStations, hud, ...interior } = gripenCockpit(root, { metal, glass });
   Object.assign(interior.derived, {
     pitchDeflection: { op: 'multiply', args: ['pitchInput', 0.28] },
     rollDeflection: { op: 'multiply', args: ['rollInput', 0.24] },
@@ -608,7 +778,7 @@ export function buildGripenC(s) {
   cleanGeometry(root);
   return {
     root,
-    frame: gripenFrame(),
+    frame: { ...gripenFrame(), controlStations },
     enginePoints: [{ id: 'engine-1', position: [0, 1.8, -6.3] }],
     visual: {
       rotors: [],
@@ -617,6 +787,7 @@ export function buildGripenC(s) {
       ailerons: [],
       animation: { bindings },
       interior,
+      hud,
     },
     modelSignals: {
       sources: interior.sources,
@@ -714,8 +885,9 @@ function gripenCockpit(root, m) {
       d,
       [...a, z],
       [...b, z],
-      [b[0] * 0.75, b[1] - 0.08, z + 0.3],
-      [a[0] * 0.75, a[1] - 0.08, z + 0.3],
+      // Narrow enough at its forward end to stay inside the windscreen's base and sill.
+      [b[0] * 0.7, b[1] - 0.08, z + 0.3],
+      [a[0] * 0.7, a[1] - 0.08, z + 0.3],
       button,
       [0, 1, 0],
     );
@@ -814,20 +986,34 @@ function gripenCockpit(root, m) {
   const hud = group(cabin, 'Gripen-HUD', [0, 2.21, 3.95]),
     hd = detailKit(hud, hud.name);
   hud.rotation.x = -0.18;
+  // A shield of glass (Czech pilot's in-flight seat photograph; ADAS 2018 seat view): a gently
+  // arched top with small chamfers, straight sides, the lower 40% tapering to a foot three
+  // quarters as wide, with a thin gold edge and no frame. Black posts rise from the coaming
+  // outboard of the foot to clamps at mid-height. Its top stands 5° above the boresight.
   const hc = [
-    [-0.16, 0, 0],
-    [-0.2, 0.18, 0],
-    [-0.2, 0.23, 0],
-    [-0.14, 0.29, 0],
-    [0.14, 0.29, 0],
-    [0.2, 0.23, 0],
-    [0.2, 0.18, 0],
-    [0.16, 0, 0],
+    [-0.15, 0, 0],
+    [-0.2, 0.145, 0],
+    [-0.2, 0.28, 0],
+    [-0.155, 0.33, 0],
+    [-0.1162, 0.3431, 0],
+    [-0.0775, 0.3525, 0],
+    [-0.0388, 0.3581, 0],
+    [0.0, 0.36, 0],
+    [0.0388, 0.3581, 0],
+    [0.0775, 0.3525, 0],
+    [0.1162, 0.3431, 0],
+    [0.155, 0.33, 0],
+    [0.2, 0.28, 0],
+    [0.2, 0.145, 0],
+    [0.15, 0, 0],
   ];
   sheet(hd, hc, m.glass, [0, 0, -1]);
-  outline(hd, hc, 0.0027, black);
-  for (const side of [-1, 1])
-    hd.rod([side * 0.17, -0.035, 0.015], [side * 0.198, 0.22, 0], 0.01, button);
+  const hudOutline = [hud, hc];
+  outline(hd, hc, 0.0022, mat('Gripen-HUD-edge', '#b08d4a', { metalness: 0.6, roughness: 0.35 }));
+  for (const side of [-1, 1]) {
+    hd.rod([side * 0.17, -0.035, 0.015], [side * 0.205, 0.17, 0], 0.009, button);
+    hd.box([0.014, 0.022, 0.01], [side * 0.203, 0.17, 0], button);
+  }
   hd.finish();
   const lamp = group(panelMount, 'Gripen-gear-lamp', [0.34, 2.02, z - 0.027]),
     ld = detailKit(lamp, lamp.name);
@@ -846,7 +1032,20 @@ function gripenCockpit(root, m) {
   // Tub, side consoles and the short centre stick from the installed cockpit arrangement.
   // The tub stays inside the lower forebody and below the canopy-sill bridges: a full-width
   // floor and upright walls used to show through the belly and the sill as dark strips.
+  // The floor runs wall to wall and up to the front bulkhead: a narrow floor ending at z 3.8
+  // left open strips through which the pilot saw down into the nose-gear bay.
   d.box([0.36, 0.035, 1.9], [0, 1.17, 2.85], panel);
+  sheet(
+    d,
+    [
+      [-0.205, 1.19, 1.95],
+      [0.205, 1.19, 1.95],
+      [0.265, 1.19, 4.16],
+      [-0.265, 1.19, 4.16],
+    ],
+    panel,
+    [0, 1, 0],
+  );
   sheet(
     d,
     [
@@ -860,16 +1059,31 @@ function gripenCockpit(root, m) {
     panel,
     [0, 0, -1],
   );
+  // Fit: dark liners follow the skin from the floor up to the canopy sill, the console tops run out
+  // to them and a bulkhead closes the nose ahead of the pedals, so no painted skin shows beside
+  // the consoles, around the panel or along the sill (it did all round the old sloped walls).
+  sillLiner(d, root, {
+    zFrom: 1.95,
+    zTo: 4.16,
+    yFrom: 1.15,
+    yTo: 2.3,
+    material: panel,
+    zSteps: 24,
+    inset: 0.012,
+  });
+  consoleShelf(d, root, { zFrom: 2.2, zTo: 3.6, y: 1.68, x: 0.44, material: panel, inset: 0.025 });
+  // The floor runs out to the liners: past its edges the lower skin showed as light lines.
+  consoleShelf(d, root, {
+    zFrom: 1.95,
+    zTo: 4.16,
+    y: 1.187,
+    x: 0.19,
+    material: panel,
+    steps: 12,
+    inset: 0.025,
+  });
+  cockpitBulkhead(d, root, { z: 4.16, yFrom: 1.15, yTo: 2.06, material: panel });
   for (const side of [-1, 1]) {
-    quad(
-      d,
-      [side * 0.2, 1.17, 1.95],
-      [side * 0.26, 1.17, 4.2],
-      [side * 0.4, 1.8, 4.2],
-      [side * 0.44, 1.98, 1.95],
-      panel,
-      [-side, 0, 0],
-    );
     d.box([0.18, 0.14, 1.4], [side * 0.35, 1.61, 2.9], panel);
     const g = group(cabin, `Gripen-console-${side}`, [side * 0.35, 1.69, 2.9]);
     g.rotation.x = Math.PI / 2;
@@ -889,20 +1103,26 @@ function gripenCockpit(root, m) {
         black,
       );
       gd.text(
-        (side === 1 ? ['ENGINE', 'RADIO', 'POWER', 'FUEL'] : ['LIGHT', 'ECS', 'OXY', 'CANOPY'])[i],
+        (side === 1 ? ['ENGINE', 'RADIO', 'POWER', 'FUEL'] : ['LIGHT', 'CANOPY', 'OXY', 'ECS'])[i],
         [0, y + 0.09, -0.009],
         0.006,
         Math.PI,
         ink,
       );
+      // The throttle stands on the left RADIO plate; the ENGINE and CANOPY plates carry stations.
+      if ((side === 1 && i < 2) || (side === -1 && i === 1)) continue;
       for (let j = 0; j < 3; j++) {
-        gd.rod(
-          [-0.048 + j * 0.048, y - 0.02, -0.008],
-          [-0.048 + j * 0.048, y - 0.014, -0.034],
-          0.003,
-          m.metal,
-        );
-        gd.box([0.009, 0.009, 0.006], [-0.048 + j * 0.048, y - 0.014, -0.037], button);
+        const x = -0.048 + j * 0.048;
+        gd.add(new T.CylinderGeometry(0.004, 0.004, 0.004, 6).rotateX(Math.PI / 2), m.metal, [
+          x,
+          y - 0.02,
+          -0.007,
+        ]);
+        gd.add(new T.CylinderGeometry(0.0016, 0.0024, 0.018, 10).rotateX(-1.2), m.metal, [
+          x,
+          y - 0.016,
+          -0.016,
+        ]);
       }
     }
     gd.finish();
@@ -931,20 +1151,10 @@ function gripenCockpit(root, m) {
     ]);
   }
   sd.finish();
+  // Short centre stick: a rubber gaiter, a slim shaft and the Gripen's rounded grip.
   const stick = group(cabin, 'Gripen-stick', [0, 1.46, 3.26]),
     st = detailKit(stick, stick.name);
-  st.add(new T.CylinderGeometry(0.06, 0.075, 0.09, 16), black, [0, 0.045, 0]);
-  st.rod([0, 0.07, 0], [0, 0.3, -0.035], 0.019, black);
-  beveledBox(st, [0.085, 0.13, 0.075], [0, 0.35, -0.045], button, 0.015);
-  for (const [x, y] of [
-    [-0.022, 0.39],
-    [0.022, 0.36],
-  ])
-    st.add(new T.CylinderGeometry(0.012, 0.012, 0.009, 10).rotateX(Math.PI / 2), black, [
-      x,
-      y,
-      -0.087,
-    ]);
+  gripenStickGeometry(st);
   st.finish();
   bindings.push(
     { node: stick.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.15 },
@@ -952,9 +1162,10 @@ function gripenCockpit(root, m) {
   );
   const th = group(cabin, 'Gripen-throttle', [0.32, 1.7, 3.04]),
     td = detailKit(th, th.name);
-  td.rod([0, 0, 0], [0, 0.12, 0], 0.012, black);
-  beveledBox(td, [0.11, 0.07, 0.13], [0, 0.15, 0], button, 0.015);
+  leverGeometry(td, { style: 'hotas-euro', height: 0.075, rake: -0.01, side: 1 });
   td.finish();
+  // The throttle's quadrant slot on the left console.
+  d.box([0.012, 0.003, 0.2], [0.32, 1.6965, 3.04], button);
   bindings.push({
     node: th.name,
     source: 'power',
@@ -966,9 +1177,7 @@ function gripenCockpit(root, m) {
   for (const side of [-1, 1]) {
     const g = group(cabin, `Gripen-pedal-${side}`, [side * 0.14, 1.31, 3.62]),
       gd = detailKit(g, g.name);
-    gd.box([0.12, 0.14, 0.025], [0, 0, 0], m.metal);
-    for (let i = 0; i < 5; i++)
-      gd.box([0.105, 0.005, 0.005], [0, -0.052 + i * 0.026, -0.015], black);
+    pedalGeometry(gd, { style: 'fighter', side, drop: 0.06, scale: 0.92, lean: 0.34 });
     gd.finish();
     bindings.push({
       node: g.name,
@@ -979,5 +1188,218 @@ function gripenCockpit(root, m) {
     });
   }
   d.finish();
-  return { nodes: ['cockpit'], sources, derived, bindings };
+  // Where the controls are (reference-review.json cockpit sources): the gear handle on the panel's
+  // lower left beside its lamp, the flap override and the parking brake handle on the lower right,
+  // the speed brake on the throttle grip, the engine start button forward on the left console and
+  // the canopy handle on the right console, ahead of the seat. The panel assembly sits 0.18 m lower than drawn.
+  const panelAt = (x, y) => [x, y - 0.18, z - 0.002],
+    top = [Math.PI / 2, 0, 0];
+  const stations = [
+    {
+      action: 'gear',
+      style: 'jet',
+      scale: 0.7,
+      at: panelAt(0.345, 2.17),
+      label: 'LDG GEAR',
+      labelAt: [0, 0.034, -0.002],
+      labelHeight: 0.006,
+    },
+    {
+      action: 'flaps',
+      style: 'toggle',
+      scale: 1.15,
+      at: panelAt(-0.345, 2.2),
+      label: 'FLAPS',
+      labelAt: [0, 0.028, -0.002],
+      labelHeight: 0.006,
+    },
+    {
+      action: 'brake',
+      style: 'tee',
+      scale: 0.7,
+      at: panelAt(-0.345, 2.07),
+      label: 'PARK BRK',
+      labelAt: [0, 0.026, -0.002],
+      labelHeight: 0.006,
+    },
+    {
+      action: 'speedBrake',
+      style: 'slider',
+      parent: 'Gripen-throttle',
+      at: [0.299, 1.835, 3.032],
+      rotation: [0, Math.PI / 2, 0],
+    },
+    {
+      action: 'engine',
+      style: 'button',
+      at: [0.35, 1.696, 3.38],
+      rotation: top,
+      label: 'ENG START',
+      labelAt: [0, 0.036, -0.002],
+    },
+    {
+      action: 'canopy',
+      style: 'canopy',
+      at: [-0.35, 1.696, 3.06],
+      rotation: top,
+      label: 'CANOPY',
+      labelAt: [0, -0.045, -0.002],
+    },
+  ];
+  return {
+    nodes: ['cockpit'],
+    sources,
+    derived,
+    bindings,
+    stations,
+    hud: hudSpec(...hudOutline, { profile: 'euro', field: [28, 22], center: -6.6 }),
+  };
+}
+
+/** Sidewall liners from `yFrom` up to the canopy sill, `inset` inside the skin. Each station's
+ * column climbs the wall in 1 cm steps and stops below `yTo` where that side's skin ends or jumps
+ * to another surface (a shoulder or chine outboard), so the liner meets the sill instead of
+ * leaving a painted strip above its last row, and never reaches out through the skin. */
+function sillLiner(
+  d,
+  root,
+  { zFrom, zTo, yFrom, yTo, material, zSteps = 14, ySteps = 8, inset = 0.008 },
+) {
+  for (const side of [1, -1]) {
+    const columns = [];
+    for (let i = 0; i <= zSteps; i++) {
+      const z = zFrom + ((zTo - zFrom) * i) / zSteps,
+        segments = skinSection(root, z);
+      let lo = yFrom,
+        last = wallAt(segments, yFrom, side);
+      if (last === undefined) {
+        columns.push(undefined);
+        continue;
+      }
+      for (let y = yFrom + 0.01; y <= yTo + 1e-9; y += 0.01) {
+        const x = wallAt(segments, y, side);
+        if (x === undefined || Math.abs(x - last) > 0.03) break;
+        lo = y;
+        last = x;
+      }
+      columns.push(
+        Array.from({ length: ySteps + 1 }, (_, j) => {
+          const y = yFrom + ((lo - yFrom) * j) / ySteps,
+            x = wallAt(segments, y, side);
+          return x === undefined ? undefined : [x - side * inset, y, z];
+        }),
+      );
+    }
+    for (let i = 0; i < zSteps; i++)
+      for (let j = 0; j < ySteps; j++) {
+        const corners = [
+          columns[i]?.[j],
+          columns[i + 1]?.[j],
+          columns[i + 1]?.[j + 1],
+          columns[i]?.[j + 1],
+        ];
+        if (corners.every(Boolean)) quad(d, ...corners, material, [-side, 0, 0]);
+      }
+  }
+}
+/** A console top at height `y` from its outboard edge `x` out to the skin, both sides. */
+function consoleShelf(d, root, { zFrom, zTo, y, x, material, steps = 8, inset = 0.008 }) {
+  for (const side of [1, -1]) {
+    const row = [];
+    for (let i = 0; i <= steps; i++) {
+      const z = zFrom + ((zTo - zFrom) * i) / steps,
+        wall = wallAt(skinSection(root, z), y, side);
+      if (wall !== undefined) row.push([z, wall - side * inset]);
+    }
+    for (let i = 0; i + 1 < row.length; i++) {
+      const [z0, w0] = row[i],
+        [z1, w1] = row[i + 1];
+      quad(d, [side * x, y, z0], [side * x, y, z1], [w1, y, z1], [w0, y, z0], material, [0, 1, 0]);
+    }
+  }
+}
+/** Gripen centre stick: a ribbed gaiter on its pedestal, a slim raked shaft and a rounded grip
+ * whose broad head overhangs forward and to the thumb (+X) side; trim hat, two buttons and a
+ * castle switch on top, the trigger in front and a pinky paddle low on the front. */
+function gripenStickGeometry(d) {
+  const P = partPalette();
+  d.add(
+    loftUp(
+      [0, 0.02, 0.035, 0.05, 0.065, 0.08, 0.09].map((y, i) => ({
+        y,
+        points: contour(
+          0,
+          0,
+          [0.07, 0.066, 0.052, 0.046, 0.034, 0.028, 0.02][i],
+          [0.07, 0.066, 0.052, 0.046, 0.034, 0.028, 0.02][i],
+          18,
+          2,
+        ),
+      })),
+      30,
+    ),
+    P.tread,
+  );
+  const topAt = [0, 0.28, -0.03],
+    tilt = Math.atan2(-0.03, 0.28);
+  d.add(
+    loftUp([
+      { y: 0.08, points: contour(0, 0, 0.012, 0.012, 14, 2) },
+      { y: 0.28, points: contour(0, -0.03, 0.011, 0.011, 14, 2) },
+    ]),
+    P.alloy,
+  );
+  const mount = (g) => place(g, topAt, [tilt, 0, 0]);
+  const rows = [
+    [0, 0, 0.017, 0.02, 2.1],
+    [0.035, 0.002, 0.019, 0.023, 2.1],
+    [0.07, 0.003, 0.0195, 0.024, 2.1],
+    [0.1, 0.006, 0.021, 0.026, 2.3],
+    [0.118, 0.012, 0.025, 0.031, 2.6],
+    [0.13, 0.014, 0.025, 0.031, 2.7],
+    [0.136, 0.014, 0.017, 0.022, 2.5],
+  ];
+  d.add(
+    mount(
+      loftUp(rows.map(([y, cz, rx, rz, p]) => ({ y, points: contour(0.002, cz, rx, rz, 18, p) }))),
+    ),
+    P.grip,
+  );
+  d.add(
+    mount(
+      tube(
+        [
+          [0, 0.1, 0.028],
+          [0, 0.088, 0.04],
+          [0, 0.074, 0.035],
+        ],
+        0.0055,
+        10,
+      ),
+    ),
+    P.black,
+  );
+  d.add(
+    mount(place(new T.CylinderGeometry(0.0058, 0.0058, 0.007, 14), [0.008, 0.137, -0.004])),
+    P.black,
+  );
+  d.add(
+    mount(
+      place(new T.SphereGeometry(0.004, 10, 6), [0.008, 0.141, -0.004], [0, 0, 0], [1, 0.6, 1]),
+    ),
+    P.black,
+  );
+  d.add(
+    mount(place(new T.CylinderGeometry(0.0042, 0.0042, 0.005, 12), [-0.008, 0.137, 0.018])),
+    P.red,
+  );
+  d.add(
+    mount(place(new T.CylinderGeometry(0.0038, 0.0038, 0.005, 12), [0.012, 0.137, 0.022])),
+    P.black,
+  );
+  d.add(mount(place(roundedBox([0.008, 0.012, 0.012], 0.002), [0.025, 0.122, -0.002])), P.black);
+  d.add(
+    mount(place(roundedBox([0.012, 0.012, 0.008], 0.002), [0, 0.032, 0.022], [0.3, 0, 0])),
+    P.black,
+  );
 }

@@ -12,6 +12,7 @@ import {
   createFigureMaterial,
   descriptorKey,
   evaluatePose,
+  FIGURE_STROKE_LENGTH,
   type FigureData,
   FigureGeometryCache,
   type FigureMesh,
@@ -22,6 +23,7 @@ import {
   figureBodyToSkinnedMesh,
   figureSeed,
   figureStrideRate,
+  figureStrokeRate,
   type ResolvedFigureDescriptor,
   resolveFigureDescriptor,
   worldToFigure,
@@ -41,10 +43,18 @@ export interface WalkerView {
   hidden: boolean;
   /**
    * The gait: `idle` or `walk` from `speed` by default, `run` for the running gait, `sit` for a
-   * seated pose (a passenger). Seated and eye-anchored walkers draw only at the animated detail
-   * tiers, since a rigid stand-in cannot sit.
+   * seated pose (a passenger), `swim` afloat (treading water when still). Seated, swimming and
+   * eye-anchored walkers draw only at the animated detail tiers, since a rigid stand-in cannot sit
+   * or swim.
    */
-  mode?: 'idle' | 'walk' | 'run' | 'sit';
+  mode?: 'idle' | 'walk' | 'run' | 'sit' | 'swim';
+  /**
+   * In water. `swim` (0..1) eases the walker's gait into swimming as it floats off, and back as it
+   * finds its feet; a swimmer's `pos` is on the water's surface rather than at its feet, so a host
+   * moves it there by the same share. `depth` is how deep a standing walker's feet are under the
+   * surface, meters: in deep water they lean into it and hold their hands clear.
+   */
+  water?: { swim?: number; depth?: number };
   /**
    * Which point of the body sits at `pos`: the feet (`origin`, default) or the eye (`eye`, the
    * point a vehicle seat names).
@@ -61,9 +71,26 @@ export interface WalkerView {
   lookAt?: readonly [number, number, number];
 }
 
+/** How far a walker has gone from standing to swimming, 0..1. */
+function swimShare(walker: WalkerView): number {
+  return walker.mode === 'swim' ? 1 : Math.min(1, Math.max(0, walker.water?.swim ?? 0));
+}
+
 /** Whether a walker's pose depends on more than its gait, so a rigid stand-in would be wrong. */
 function posed(walker: WalkerView): boolean {
-  return walker.mode === 'sit' || (walker.anchor !== undefined && walker.anchor !== 'origin');
+  return (
+    walker.mode === 'sit' ||
+    swimShare(walker) > 0 ||
+    (walker.anchor !== undefined && walker.anchor !== 'origin')
+  );
+}
+
+/**
+ * Culling bounds for a body that is swimming or on its way to it, figure space: a swimmer lies
+ * out behind an origin on the surface (see the figures' swimPose), well outside the standing body's.
+ */
+function swimBounds(height: number): THREE.Sphere {
+  return new THREE.Sphere(new THREE.Vector3(0, 0.15 * height, -0.25 * height), 1.05 * height);
 }
 
 /** A body still on screen while the one replacing it builds its shaders. */
@@ -91,6 +118,8 @@ interface Active {
   last: [number, number] | undefined;
   distance: number;
   seen: number;
+  /** The body's own culling bounds, kept while a swimmer's stand in for them. */
+  standing?: THREE.Sphere;
 }
 
 export interface FigureBudget {
@@ -318,6 +347,20 @@ export class AmbientFigures {
       current.last = [w.pos[0], w.pos[2]];
       current.mesh.root.position.set(w.pos[0], w.pos[1], w.pos[2]);
       current.mesh.root.quaternion.set(w.rot[0], w.rot[1], w.rot[2], w.rot[3]);
+      // A swimmer lies out past the standing body's bounds: cull it by a swimmer's. (Only skinned
+      // bodies swim: a rigid stand-in is never drawn for one, see `posed`.)
+      const body = current.mesh.mesh as THREE.SkinnedMesh;
+      if (!body.isSkinnedMesh) {
+        // A rigid body culls by its geometry's own bounds.
+      } else if (swimShare(w) > 0) {
+        if (current.standing === undefined && body.boundingSphere !== null) {
+          current.standing = body.boundingSphere;
+          body.boundingSphere = swimBounds(current.descriptor.height);
+        }
+      } else if (current.standing !== undefined) {
+        body.boundingSphere = current.standing;
+        current.standing = undefined;
+      }
       if (current.outgoing !== undefined) {
         if (this.preparing.has(current.mesh)) {
           current.outgoing.mesh.root.position.set(w.pos[0], w.pos[1], w.pos[2]);
@@ -367,17 +410,38 @@ export class AmbientFigures {
       const walker = byId.get(id);
       if (walker === undefined) continue;
       const seated = walker.mode === 'sit';
-      const moving = !seated && walker.speed > 0.05 && walker.mode !== 'idle';
+      const swim = seated ? 0 : swimShare(walker);
+      const moving =
+        !seated && walker.speed > 0.05 && walker.mode !== 'idle' && walker.mode !== 'swim';
       const strideRate = moving ? figureStrideRate(entry.rig, walker.speed) : 0;
       const stride = strideRate > 0 ? walker.speed / strideRate : 1;
-      const state: FigureStateData = {
-        mode: seated ? 'sit' : moving ? (walker.mode === 'run' ? 'run' : 'walk') : 'idle',
-        speed: moving ? walker.speed : 0,
-        strideRate,
-        phaseAt: moving ? (entry.walked / stride) % 1 : 0,
-        phaseAtTick: tick,
-        modeAtTick: walker.since,
-      };
+      // A swimmer strokes once every so far through the water, and treads water when still.
+      const strokePhase = (entry.walked / (FIGURE_STROKE_LENGTH * entry.rig.height)) % 1;
+      const state: FigureStateData =
+        swim >= 1
+          ? {
+              mode: 'swim',
+              speed: walker.speed,
+              strideRate: figureStrokeRate(entry.rig, walker.speed),
+              phaseAt: strokePhase,
+              phaseAtTick: tick,
+              modeAtTick: walker.since,
+            }
+          : {
+              mode: seated ? 'sit' : moving ? (walker.mode === 'run' ? 'run' : 'walk') : 'idle',
+              speed: moving || swim > 0 ? walker.speed : 0,
+              strideRate,
+              phaseAt: moving ? (entry.walked / stride) % 1 : 0,
+              phaseAtTick: tick,
+              modeAtTick: walker.since,
+            };
+      const depth = walker.water?.depth;
+      const water =
+        swim > 0 && swim < 1
+          ? { swim, phase: strokePhase, ...(depth !== undefined ? { depth } : {}) }
+          : swim === 0 && depth !== undefined && depth > 0
+            ? { depth }
+            : undefined;
       const lookTarget =
         walker.lookAt !== undefined
           ? worldToFigure({ pos: [...walker.pos], rot: [...walker.rot] }, [
@@ -399,6 +463,7 @@ export class AmbientFigures {
             ? { anchor: walker.anchor }
             : {}),
           ...(walker.floor !== undefined ? { floor: walker.floor } : {}),
+          ...(water !== undefined ? { water } : {}),
         },
         entry.pose,
       );

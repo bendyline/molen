@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_regis_chicago_tower",
+  "kind": "static-structure",
+  "title": "The St. Regis Chicago (formerly Vista Tower)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_regis_chicago_tower",
+        "output": "assets/places/dp/dp3/st_regis_chicago_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:276ed5798f275d90d6371f444c67437cde6e66ed135b64fbd09e9c48cef7e0db"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/regis.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json",
+      "native-placement-diagnostic.json",
+      "native-placement-review.json"
+    ]
+  }
+}

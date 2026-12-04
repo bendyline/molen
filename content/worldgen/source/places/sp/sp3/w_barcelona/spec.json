@@ -1,0 +1,209 @@
+{
+  "id": "w_barcelona",
+  "assetId": "molen.worldgen.structure.w_barcelona",
+  "title": "W Barcelona",
+  "category": "hotel",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.19005,
+    "latitude": 41.36872
+  },
+  "visualBrief": "A slim blue-green glass sail rises sharply from pale waterfront terraces, with a curved trailing edge, tightly stacked guestroom rows and a low glazed podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the southwestern harbor side of the broad glass sail. The opposing face opens toward the beach.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Ricardo Bofill Taller de Arquitectura",
+    "completed": 2009,
+    "publishedHeightMeters": 98.8,
+    "publishedAboveGroundFloors": 27
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.archdaily.com/297165/w-barcelona-hotel-ricardo-bofill",
+    "https://www.reiter.es/en/projects/hotels/w-hotel",
+    "https://www.skyscrapercenter.com/building/w-barcelona-hotel/8991",
+    "https://www.arquitecturacatalana.cat/es/obras/hotel-w",
+    "https://commons.wikimedia.org/wiki/File:Hotel_W_Barcelona.jpg",
+    "https://mapcarta.com/W908035012",
+    "https://whc.unesco.org/en/statesparties/es/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      2.19005,
+      41.36872
+    ],
+    "heading": -0.929,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W908035012",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap W908035012 identifies the contemporary hotel building at the Rosa dels Vents pier. The architect sets the sail perpendicular to the local dock, dividing sea and city views. The draft southwest normal is estimated opposite the bearing to Victoriano Javier Tornel García’s geotagged beach-side photograph. The photograph provides an oblique control and no surveyed normal. Native vector and aerial review should establish the signed roof profile, slab edge and grade."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sp/sp3/w_barcelona/models/waterfront-sail.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "ground": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.74,
+            "metallic": 0.08
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.43,
+            "metallic": 0.21
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.23,
+            "metallic": 0.19
+          },
+          "water": {
+            "localRef": "palette:#baf8f3",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior includes the sail, pale terraces, dark glazed lower venues and a schematic pool. Venue fit-out, signage, marina infrastructure and adjacent shore works are outside this model.",
+    "Podium contours and bay proportions interpret published photographs. Native footprint and grading remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "harbor-sail",
+      "position": [
+        75,
+        54,
+        143
+      ],
+      "lookAt": [
+        0,
+        47,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "sea-facing-reverse",
+      "position": [
+        -54,
+        76,
+        -138
+      ],
+      "lookAt": [
+        1,
+        44,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "waterfront-terraces",
+      "position": [
+        42,
+        6,
+        74
+      ],
+      "lookAt": [
+        0,
+        17,
+        4
+      ],
+      "fov": 63
+    },
+    {
+      "name": "slim-crown-and-podium",
+      "position": [
+        -75,
+        137,
+        45
+      ],
+      "lookAt": [
+        0,
+        45,
+        0
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    108,
+    98.80000305175781,
+    59
+  ],
+  "actualBounds": {
+    "min": [
+      -57,
+      0,
+      -19
+    ],
+    "max": [
+      51,
+      98.80000305175781,
+      40
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9860,
+    "vertices": 19776,
+    "materials": 6,
+    "bytes": 833800,
+    "sha256": "sha256:80efce77e280813c703b45b88acec1844bc33c4d5e42019d37d73d1ce883561c"
+  }
+}

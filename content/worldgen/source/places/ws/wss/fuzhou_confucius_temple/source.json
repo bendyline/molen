@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fuzhou_confucius_temple",
+  "kind": "static-structure",
+  "title": "Fuzhou Confucius Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fuzhou_confucius_temple",
+        "output": "assets/places/ws/wss/fuzhou_confucius_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1186c2d02d757c6196c5ca297ff0451e119c9e55c4ea7375088a6692401e1c6b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/fuzhou-confucius.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

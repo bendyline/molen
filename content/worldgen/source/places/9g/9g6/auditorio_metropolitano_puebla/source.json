@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auditorio_metropolitano_puebla",
+  "kind": "static-structure",
+  "title": "Auditorio Metropolitano Puebla",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auditorio_metropolitano_puebla",
+        "output": "assets/places/9g/9g6/auditorio_metropolitano_puebla/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2a03529f61233e54c6f2773adafcfe7b7746934ae4875b34f383ea2a5a0b7e5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "plan",
+        "path": "models/retained-plan.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/metropolitano-exterior.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

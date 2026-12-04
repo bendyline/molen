@@ -1,0 +1,313 @@
+{
+  "id": "azuri_towers_lagos",
+  "assetId": "molen.worldgen.structure.azuri_towers_lagos",
+  "title": "Azuri Towers",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.40618,
+    "latitude": 6.40274
+  },
+  "visualBrief": "Three separate Marina District towers share a low waterside podium. Pale concrete fins, darker glazing, warm red accent panels and stacked residential terraces articulate the ensemble.",
+  "size": [
+    116.73259735107422,
+    147.20000004768372,
+    112.46359825134277
+  ],
+  "actualBounds": {
+    "min": [
+      -45.702301025390625,
+      -1.2000000476837158,
+      -27.32819938659668
+    ],
+    "max": [
+      71.0302963256836,
+      146,
+      85.1353988647461
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X from Oban toward Orun, about east-northeast",
+    "front": "+Z toward Zuna and the southern terrace side",
+    "origin": "Mapped Azuri Peninsula complex reference point"
+  },
+  "sourceFacts": {
+    "towerCount": 3,
+    "residentialTowerCount": 2,
+    "officeTowerCount": 1,
+    "documentedTallResidenceHeightMeters": 146,
+    "towerNames": [
+      "Oban",
+      "Orun",
+      "Zuna"
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.pdammous.com/ProjectDetails.aspx?PageID=698&Type=Mixed+Use",
+    "https://eko-development.com/azuri-towers-offices/",
+    "https://estateintel.com/app/projects/azuri-towers",
+    "https://www.skyscrapercenter.com/complex/3937",
+    "https://mapcarta.com/W743462619",
+    "https://whc.unesco.org/en/statesparties/ng/",
+    "https://www.openstreetmap.org/way/743462617",
+    "https://www.openstreetmap.org/way/743462616",
+    "https://www.openstreetmap.org/way/743462618",
+    "https://eko-development.com/wp-content/uploads/2022/04/Azuri-Towers-Brochures.pdf",
+    "https://www.doka.com/web/media/files/newsroom/DOKA_Xpress_MEA_2019.pdf#page=6",
+    "https://www.skyscrapercenter.com/building/orun-tower/34510"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      3.40618,
+      6.40274
+    ],
+    "heading": 0.4505931309,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W743462619",
+    "featureId": "way/743462619",
+    "note": "Three named outline controls now set individual shaft bearings, footprints and centers. The five-level podium is an approximate shape conservatively bounded within W743462619. The surrounding public roads and marina stay independent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Oban follows the engineer’s published 146 m height. Orun 98 m and Zuna 130 m use retained mapped height estimates. The operator describes Orun as the smaller residential tower and the current registry gives 29 floors without a measured height. Podium perimeter and facade details are approximate.",
+    "Reconstruction includes the two residential towers and distinct third tower, without the marina, boats, landscaped surroundings or interior.",
+    "Native retained zoom-15 shore and roads with effective zoom-13 elevation support standard World Explorer fit on reclaimed land."
+  ],
+  "qaCameras": [
+    {
+      "name": "waterside-podium",
+      "position": [
+        85,
+        11,
+        150
+      ],
+      "lookAt": [
+        5,
+        33,
+        28
+      ],
+      "fov": 53
+    },
+    {
+      "name": "three-tower-spacing",
+      "position": [
+        91,
+        239,
+        -151
+      ],
+      "lookAt": [
+        4,
+        60,
+        29
+      ],
+      "fov": 42
+    },
+    {
+      "name": "frames-and-terraces",
+      "position": [
+        -92,
+        103,
+        49
+      ],
+      "lookAt": [
+        -6,
+        83,
+        2
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s14/azuri_towers_lagos/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "frame": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.75,
+        "metallic": 0
+      },
+      "terrace": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.13
+      },
+      "clay": {
+        "slot": "wall",
+        "localRef": "palette:#aa786a",
+        "name": "warm residential accent panels",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#62838a",
+        "name": "dark blue-green glazing",
+        "roughness": 0.25,
+        "metallic": 0.2
+      },
+      "water": {
+        "slot": "foundation",
+        "localRef": "palette:#468285",
+        "name": "quiet terrace pool surface",
+        "roughness": 0.25,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "frame": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.13
+          },
+          "clay": {
+            "slot": "wall",
+            "localRef": "palette:#aa786a",
+            "name": "warm residential accent panels",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#62838a",
+            "name": "dark blue-green glazing",
+            "roughness": 0.25,
+            "metallic": 0.2
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#468285",
+            "name": "quiet terrace pool surface",
+            "roughness": 0.25,
+            "metallic": 0.13
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "frame": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "terrace": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.13
+          },
+          "clay": {
+            "slot": "wall",
+            "localRef": "palette:#aa786a",
+            "name": "warm residential accent panels",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#62838a",
+            "name": "dark blue-green glazing",
+            "roughness": 0.25,
+            "metallic": 0.2
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#468285",
+            "name": "quiet terrace pool surface",
+            "roughness": 0.25,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6342,
+    "vertices": 12596,
+    "materials": 7,
+    "bytes": 533528,
+    "sha256": "sha256:63518b76ef8aa609d5bce1d12651d7fe8d826123f36d5db9730393c9837460a1"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.el_haramlik_palace_montaza",
+  "kind": "static-structure",
+  "title": "El-Haramlik Palace, Montaza",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.el_haramlik_palace_montaza",
+        "output": "assets/places/st/stt/el_haramlik_palace_montaza/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:487a9c8c086c1a171150770b9dbe943cd769e3982141d2c3ad373d1199631dd8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/el-haramlik-palace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

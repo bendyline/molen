@@ -1,0 +1,314 @@
+{
+  "id": "poliedro_de_caracas",
+  "assetId": "molen.worldgen.structure.poliedro_de_caracas",
+  "title": "Poliedro de Caracas",
+  "category": "indoor arena",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -66.93851134513855,
+    "latitude": 10.433751251129852
+  },
+  "visualBrief": "Broad white triangular geodesic shell, dark geometric concourse and a pair of directed public approaches from La Rinconada.",
+  "size": [
+    118.28329086303711,
+    47,
+    133.40896606445312
+  ],
+  "actualBounds": {
+    "min": [
+      -58.93299865722656,
+      -14,
+      -64.40896606445312
+    ],
+    "max": [
+      59.35029220581055,
+      33,
+      69
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points east-northeast to the paired La Rinconada station-side entrances.",
+    "origin": "Centroid of the two exact buffered pieces of the retained hall outline. The origin Y approximates the paired entry deck grade."
+  },
+  "sourceFacts": {
+    "opened": 1974,
+    "mappedBuildingWay": 191586176,
+    "reportedDomeDiameterMeters": [
+      143,
+      145
+    ],
+    "reportedRiseFromTrackMeters": 38,
+    "modelTrackDatumY": -5,
+    "reportedKeySupports": 4
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.ccscity450.com/otras_obras/poliedro-de-caracas/",
+    "https://fundaayc.com/2018/09/13/1974-se-inaugura-el-poliedro-de-caracas/",
+    "https://noticiasvenevision.com/noticias/entretenimiento/el-poliedro-de-caracas-sera-la-sede-oficial-de-los-internacionales-premios-heat-2025",
+    "https://arquitecturayempresa.es/noticia/poliedro-de-caracas-arquitectura-geodesica",
+    "https://www.openstreetmap.org/way/191586176",
+    "https://www.openstreetmap.org/way/284708992"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -66.93851134513855,
+      10.433751251129852
+    ],
+    "heading": 2.0238947901095385,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/191586176",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Retain the western service loop, adjacent stadium, lower transit corridor and both native pedestrian approaches."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The geodesic panel network is an exterior visualization of the documented dome. The established sources report 143–145 m diameter and 38 m rise above the arena track. Exterior grades use retained Mapzen and native rendered surfaces."
+  ],
+  "qaCameras": [
+    {
+      "name": "bridges and geodesic dome",
+      "position": [
+        67,
+        62,
+        149
+      ],
+      "lookAt": [
+        0,
+        11,
+        13
+      ],
+      "fov": 44
+    },
+    {
+      "name": "rear roof network",
+      "position": [
+        -94,
+        112,
+        -117
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d9/d9b/poliedro_de_caracas/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "wall": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.81
+      },
+      "roof": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.67,
+        "metallic": 0.09
+      },
+      "ribs": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.73
+      },
+      "trim": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.84
+      },
+      "glass": {
+        "localRef": "palette:#405855",
+        "name": "shaded concourse doors",
+        "slot": "window",
+        "roughness": 0.4,
+        "metallic": 0.08,
+        "baseColorFactor": [
+          0.21,
+          0.33,
+          0.32,
+          1
+        ]
+      },
+      "panel": {
+        "localRef": "palette:#468264",
+        "name": "green entrance lettering panel",
+        "slot": "trim",
+        "roughness": 0.81,
+        "baseColorFactor": [
+          0.2,
+          0.47,
+          0.32,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.81
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.67,
+            "metallic": 0.09
+          },
+          "ribs": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.73
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.84
+          },
+          "glass": {
+            "localRef": "palette:#405855",
+            "name": "shaded concourse doors",
+            "slot": "window",
+            "roughness": 0.4,
+            "metallic": 0.08,
+            "baseColorFactor": [
+              0.21,
+              0.33,
+              0.32,
+              1
+            ]
+          },
+          "panel": {
+            "localRef": "palette:#468264",
+            "name": "green entrance lettering panel",
+            "slot": "trim",
+            "roughness": 0.81,
+            "baseColorFactor": [
+              0.2,
+              0.47,
+              0.32,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.81
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.67,
+            "metallic": 0.09
+          },
+          "ribs": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.73
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.84
+          },
+          "glass": {
+            "localRef": "palette:#405855",
+            "name": "shaded concourse doors",
+            "slot": "window",
+            "roughness": 0.4,
+            "metallic": 0.08,
+            "baseColorFactor": [
+              0.21,
+              0.33,
+              0.32,
+              1
+            ]
+          },
+          "panel": {
+            "localRef": "palette:#468264",
+            "name": "green entrance lettering panel",
+            "slot": "trim",
+            "roughness": 0.81,
+            "baseColorFactor": [
+              0.2,
+              0.47,
+              0.32,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5342,
+    "vertices": 12076,
+    "materials": 7,
+    "bytes": 502904,
+    "sha256": "sha256:350a028f6775fb0bd02e3abc56d80ff49e294bd823cbf73eb5caace94cdc0db3"
+  }
+}

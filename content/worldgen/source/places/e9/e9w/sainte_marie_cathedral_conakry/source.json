@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sainte_marie_cathedral_conakry",
+  "kind": "static-structure",
+  "title": "Cathédrale Sainte-Marie de Conakry",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sainte_marie_cathedral_conakry",
+        "output": "assets/places/e9/e9w/sainte_marie_cathedral_conakry/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:03f067d6ae5e7535d070cfc558c5775f2f997a9244f78d1fb41543a52a3bc1eb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

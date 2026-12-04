@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aleppo_international_stadium",
+  "kind": "static-structure",
+  "title": "Aleppo International Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aleppo_international_stadium",
+        "output": "assets/places/sy/sy6/aleppo_international_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:26ce728edb22857bf48ac9d30d96efc252ea8252cb3263d53d48fd37efeea216"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/aleppo-stadium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tianjin_juilliard_school",
+  "kind": "static-structure",
+  "title": "Tianjin Juilliard School",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tianjin_juilliard_school",
+        "output": "assets/places/ww/wwg/tianjin_juilliard_school/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:84cb5242c89240bc5be078e4cc1c961803b2d7b5ffff3fc74a34bdafa36c4a9c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/juilliard-pavilions.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

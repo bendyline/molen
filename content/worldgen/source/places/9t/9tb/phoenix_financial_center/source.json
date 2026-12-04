@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.phoenix_financial_center",
+  "kind": "static-structure",
+  "title": "Phoenix Financial Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.phoenix_financial_center",
+        "output": "assets/places/9t/9tb/phoenix_financial_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1e75f5e25cfc7f9a9126bb25533f187711dc3376ae2dff08a616799f3341e4e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/punched-crescent-and-rotundas.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

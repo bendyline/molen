@@ -1,0 +1,218 @@
+{
+  "id": "queshi_bridge",
+  "assetId": "molen.worldgen.structure.queshi_bridge",
+  "title": "Queshi Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.66,
+    "latitude": 23.3436
+  },
+  "visualBrief": "Twin tapered diamond concrete pylons, pale yellow fan stays and a thin red-edged composite deck, with short concrete end spans adjoining the 518 m main channel.",
+  "size": [
+    43.880001068115234,
+    148.69999998807907,
+    910.2999877929688
+  ],
+  "actualBounds": {
+    "min": [
+      -21.940000534057617,
+      -0.699999988079071,
+      -455.1499938964844
+    ],
+    "max": [
+      21.940000534057617,
+      148,
+      455.1499938964844
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the approximate southeast direction toward the Nanbin Road approach.",
+    "origin": "Main span center at provisional sea level"
+  },
+  "sourceFacts": {
+    "openedYear": 1999,
+    "towerHeightMeters": 148,
+    "mainSpanMeters": 518,
+    "modeledLengthMeters": 906,
+    "deckWidthMeters": 30.35,
+    "modeledSpanSequenceMeters": [
+      47,
+      47,
+      100,
+      518,
+      100,
+      47,
+      47
+    ],
+    "publishedNavigationClearanceMeters": 38
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://en.crbbg.com/info/1732/12423.htm",
+    "https://ptmc.tongji.edu.cn/yyljs/article/pdf/200102005#page=1",
+    "https://trid.trb.org/View/722270",
+    "https://www.newton.com.tw/wiki/汕頭礐石大橋",
+    "https://commons.wikimedia.org/wiki/File:Queshi_Bridge,_Shantou_City_(82712).jpg",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      116.66,
+      23.3436
+    ],
+    "heading": 0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Queshi_Bridge",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The published bridge point and route direction establish an approximate corridor pose. The actual pylon midpoint and line, real approach connections, water datum and native appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Scope is the 906 m river unit. The approach viaducts and interchanges beyond the 47 m end spans are outside the asset.",
+    "The center point and corridor description cannot resolve surveyed individual pylon coordinates, exact deck profiles or bank relief."
+  ],
+  "qaCameras": [
+    {
+      "name": "queshi-main-span",
+      "position": [
+        760,
+        219,
+        272
+      ],
+      "lookAt": [
+        0,
+        43,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "diamond-and-fans",
+      "position": [
+        171,
+        64,
+        116
+      ],
+      "lookAt": [
+        0,
+        46,
+        -91
+      ],
+      "fov": 57
+    },
+    {
+      "name": "steel-concrete-transition",
+      "position": [
+        143,
+        95,
+        -492
+      ],
+      "lookAt": [
+        0,
+        57,
+        -314
+      ],
+      "fov": 57
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/ws4/queshi_bridge/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.81
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.34,
+        "roughness": 0.55
+      },
+      "road": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "name": "Dark composite deck pavement",
+        "roughness": 0.92
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.34,
+            "roughness": 0.55
+          },
+          "road": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Dark composite deck pavement",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.34,
+            "roughness": 0.55
+          },
+          "road": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Dark composite deck pavement",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4552,
+    "vertices": 9880,
+    "materials": 3,
+    "bytes": 412628,
+    "sha256": "sha256:c5ab2b669d36b72f2278c4c0d459589cf70ccc41da7d0f9cfa2e3273d4b49af0"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "source": {
+    "map": "examples/world-explorer/public/terrain/seattle-bellevue-sammamish/world.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "examples/world-explorer/public/terrain/seattle-bellevue-sammamish/elevation.pmtiles",
+    "groundZoom": 14,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per the region LICENSES.md",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --center=-122.3499964,47.6212345 --radius=90 --features=35184533698265 --anchor=-122.3499964,47.6212345 --heading=edge:35184533698265"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [
+    -122.3499964,
+    47.6212345
+  ],
+  "heading": 0.023711,
+  "headingBasis": "longest mapped edge of feature 35184533698265",
+  "groundAtAnchor": 40.13,
+  "groundRelative": {
+    "min": -2.18,
+    "max": 0.76
+  },
+  "features": [
+    {
+      "id": "35184533698265",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/5247/11441",
+          "crossesTileEdge": false,
+          "outline": [
+            [
+              44.32,
+              -11.17
+            ],
+            [
+              44.67,
+              7.97
+            ],
+            [
+              -5.35,
+              12.01
+            ],
+            [
+              -6.61,
+              -11.17
+            ],
+            [
+              44.32,
+              -11.17
+            ]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            -2.18,
+            -0.06,
+            0.76,
+            -0.98,
+            -2.18
+          ]
+        }
+      ]
+    }
+  ]
+}

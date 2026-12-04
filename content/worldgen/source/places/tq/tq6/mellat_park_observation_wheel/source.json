@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mellat_park_observation_wheel",
+  "kind": "static-structure",
+  "title": "Mellat Park observation wheel",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mellat_park_observation_wheel",
+        "output": "assets/places/tq/tq6/mellat_park_observation_wheel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6fe7b022e4d2f5204929f521d7744acf15236deace11e697283c77bc4f0fb6bf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

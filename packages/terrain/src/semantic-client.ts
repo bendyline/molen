@@ -3,7 +3,6 @@ import type { WaterWave } from '@bendyline/molen-schema';
 
 import { InstanceBatch } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { MeshPhysicalNodeMaterial, Node } from 'three/webgpu';
 import { agricultureFarColor, appendAgricultureAttributes } from './agriculture-surface';
 import {
@@ -69,6 +68,7 @@ import {
 } from './surface-client';
 import type { TerrainSurfaceOptions } from './surface-styles';
 import { tagTerrainObject } from './tagged-objects';
+import { setTerrainWaterShores } from './water-depth';
 import {
   WATER_NORMAL_VARIANCE,
   WATER_RIPPLE_AREA,
@@ -79,7 +79,21 @@ import {
   waterRippleOffsets,
   waterRippleTexture,
 } from './water-ripples';
+import {
+  openWaterShoreAttribute,
+  WATER_SHORE_ATTRIBUTE,
+  WaterShore,
+  type WaterShoreBody,
+  WaterShoreSurfaceBuilder,
+} from './water-shore';
 import { buildTerrainWaterBanks } from './water-shoreline';
+import {
+  updateWaterSurf,
+  WATER_SURF_GLSL,
+  WATER_SURF_VERTEX_GLSL,
+  type WaterSurfState,
+  waterSurfNodes,
+} from './water-surf';
 import { weldVertices } from './weld-vertices';
 
 export interface TerrainSemanticTileSource {
@@ -144,6 +158,8 @@ interface TerrainWaterShaderState {
   areaOffset: THREE.IUniform<THREE.Vector2>;
   layerOffsets: ReadonlyArray<THREE.IUniform<THREE.Vector2>>;
   swellPhases: ReadonlyArray<THREE.IUniform<number>>;
+  /** Shallows, foam and surf along shores (see water-surf.ts). */
+  surf: WaterSurfState;
 }
 
 const terrainWaterShaderStates = new WeakMap<THREE.Material, TerrainWaterShaderState>();
@@ -172,6 +188,7 @@ function updateTerrainWaterState(
     const uniform = state.swellPhases[index];
     if (uniform) uniform.value = swellPhase(wave, origin, seconds);
   });
+  updateWaterSurf(state.surf, seconds, origin);
 }
 
 function terrainWaterParameters(
@@ -210,6 +227,7 @@ export function createTerrainWaterMaterial(
     swells,
     () => ({ value: new THREE.Vector2() }),
     (_, value) => ({ value }),
+    () => ({ value: new THREE.Vector4() }),
   );
   const literal = (n: number): string => Number(n).toFixed(9);
   const slopes = swells
@@ -231,6 +249,8 @@ export function createTerrainWaterMaterial(
       terrainWaterWaveStrength: state.waveStrength,
       terrainWaterAreaOffset: state.areaOffset,
       terrainWaterRipples: { value: waterRippleTexture() },
+      terrainWaterSurfTime: state.surf.time,
+      terrainWaterFoamOffset: state.surf.foam,
       ...Object.fromEntries(
         state.layerOffsets.map((offset, index) => [`terrainWaterLayerOffset${index}`, offset]),
       ),
@@ -242,10 +262,12 @@ export function createTerrainWaterMaterial(
     // arrives folded into the ripple offsets and swell phases.
     shader.vertexShader = `
       varying vec2 vTerrainWaterPosition;
+      ${WATER_SURF_VERTEX_GLSL}
     ${shader.vertexShader}`.replace(
       '#include <begin_vertex>',
       `#include <begin_vertex>
-       vTerrainWaterPosition = (modelMatrix * vec4(transformed, 1.0)).xz;`,
+       vTerrainWaterPosition = (modelMatrix * vec4(transformed, 1.0)).xz;
+       vTerrainWaterShore = ${WATER_SHORE_ATTRIBUTE};`,
     );
     // Evaluate distance per fragment: a large water polygon can pass under the camera
     // even when all its corners are beyond the ripple fade distance.
@@ -256,19 +278,23 @@ export function createTerrainWaterMaterial(
       ${swells.map((_, index) => `uniform float terrainWaterSwellPhase${index};`).join('\n')}
 
       ${WATER_RIPPLES_GLSL}
+      ${WATER_SURF_GLSL}
     ${shader.fragmentShader}`
       .replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
-         vec2 slope = terrainWaterSurface.xy;
+         // Foam smooths the ripples it covers; surf rolls its swell in toward the shore.
+         vec2 slope = terrainWaterSurface.xy * (1.0 - 0.75 * terrainWaterShoreSurf.x);
          ${slopes}
+         slope += terrainWaterShoreSurf.zw;
          slope *= terrainWaterDistanceFade;
          vec3 terrainWaterNormal = normalize(vec3(-slope.x, 1.0, -slope.y));
          normal = normalize(mat3(viewMatrix) * terrainWaterNormal);
          // Ripples are faded by distance twice, so their variance by its fourth power.
          float terrainWaterVariance = terrainWaterNormalVariance(terrainWaterNormal) +
            terrainWaterSurface.w * pow(terrainWaterDistanceFade, 4.0);
-         roughnessFactor = terrainWaterRoughness(roughnessFactor, terrainWaterVariance);`,
+         roughnessFactor = terrainWaterRoughness(roughnessFactor, terrainWaterVariance);
+         roughnessFactor = mix(roughnessFactor, 0.9, terrainWaterShoreSurf.x);`,
       )
       .replace(
         '#include <clearcoat_normal_fragment_maps>',
@@ -283,6 +309,7 @@ export function createTerrainWaterMaterial(
          #ifdef USE_CLEARCOAT
            material.clearcoatRoughness =
              terrainWaterRoughness(material.clearcoatRoughness, terrainWaterVariance);
+           material.clearcoat *= 1.0 - terrainWaterShoreSurf.x;
          #endif`,
       )
       .replace(
@@ -291,7 +318,9 @@ export function createTerrainWaterMaterial(
          vec4 terrainWaterSurface = terrainWaterDetail(vTerrainWaterPosition);
          float terrainWaterDistanceFade = 1.0 - smoothstep(120.0, 1600.0, length(vViewPosition));
          terrainWaterSurface.xyz *= terrainWaterDistanceFade;
-         diffuseColor.rgb *= 1.0 + terrainWaterSurface.z * 0.35;`,
+         diffuseColor.rgb *= 1.0 + terrainWaterSurface.z * 0.35;
+         vec4 terrainWaterShoreSurf = terrainWaterSurf(vTerrainWaterPosition, terrainWaterDistanceFade);
+         diffuseColor.rgb = terrainWaterShoreColor(diffuseColor.rgb, terrainWaterShoreSurf);`,
       )
       .replace(
         '#include <roughnessmap_fragment>',
@@ -303,7 +332,7 @@ export function createTerrainWaterMaterial(
          );`,
       );
   };
-  material.customProgramCacheKey = (): string => `terrain-water@4:${JSON.stringify(swells)}`;
+  material.customProgramCacheKey = (): string => `terrain-water@5:${JSON.stringify(swells)}`;
   terrainWaterShaderStates.set(material, state);
   return material;
 }
@@ -314,6 +343,7 @@ function terrainWaterState(
   swells: readonly WaterWave[],
   vector: (name: string) => THREE.IUniform<THREE.Vector2>,
   scalar: (name: string, value: number) => THREE.IUniform<number>,
+  vector4: (name: string) => THREE.IUniform<THREE.Vector4>,
 ): TerrainWaterShaderState {
   const state: TerrainWaterShaderState = {
     waveScale: scalar('terrainWaterWaveScale', options.waveScale ?? 0.035),
@@ -323,6 +353,10 @@ function terrainWaterState(
     areaOffset: vector('terrainWaterAreaOffset'),
     layerOffsets: WATER_RIPPLE_LAYERS.map((_, index) => vector(`terrainWaterLayerOffset${index}`)),
     swellPhases: swells.map((_, index) => scalar(`terrainWaterSwellPhase${index}`, 0)),
+    surf: {
+      time: scalar('terrainWaterSurfTime', 0),
+      foam: vector4('terrainWaterFoamOffset'),
+    },
   };
   updateTerrainWaterState(state, 0, [0, 0]);
   return state;
@@ -338,27 +372,30 @@ export async function createTerrainWaterMaterialAsync(
   backend: 'webgl' | 'webgpu' = 'webgl',
 ): Promise<TerrainWaterMaterial> {
   if (backend === 'webgl') return createTerrainWaterMaterial(options);
-  const [
-    { MeshPhysicalNodeMaterial },
-    {
-      materialColor,
-      materialRoughness,
-      positionWorld,
-      positionView,
-      uniform,
-      texture,
-      vec2,
-      vec4,
-      vec3,
-      float,
-      fwidth,
-      smoothstep,
-      cameraViewMatrix,
-      dFdx,
-      dFdy,
-      materialClearcoatRoughness,
-    },
-  ] = await Promise.all([import('three/webgpu'), import('three/tsl')]);
+  const [{ MeshPhysicalNodeMaterial }, tsl] = await Promise.all([
+    import('three/webgpu'),
+    import('three/tsl'),
+  ]);
+  const {
+    materialColor,
+    materialRoughness,
+    positionWorld,
+    positionView,
+    uniform,
+    texture,
+    vec2,
+    vec4,
+    vec3,
+    float,
+    fwidth,
+    smoothstep,
+    cameraViewMatrix,
+    dFdx,
+    dFdy,
+    materialClearcoatRoughness,
+    materialClearcoat,
+    mix,
+  } = tsl;
   const swells = options.swells ?? [];
   // The same uniform shapes the GLSL path uses, as nodes; see TerrainWaterShaderState.
   const state = terrainWaterState(
@@ -366,6 +403,7 @@ export async function createTerrainWaterMaterialAsync(
     swells,
     (name) => uniform(new THREE.Vector2()).setName(name),
     (name, value) => uniform(value).setName(name),
+    (name) => uniform(new THREE.Vector4()).setName(name),
   );
   // The state holds the uniform nodes created above under the shared IUniform shape.
   const scalarNode = (value: THREE.IUniform<number>): Node<'float'> =>
@@ -415,7 +453,9 @@ export async function createTerrainWaterMaterialAsync(
   // with the whole slope); swells and the color variation once. Faded once here, water between
   // 120 m and 1.6 km carried up to twice the ripple slope it does on WebGL.
   const rippleFade = distanceFade.mul(distanceFade).toVar();
-  const rippleSlope = detail.mul(gain).mul(rippleFade).toVar();
+  const shore = waterSurfNodes(tsl, state.surf, ripples, position, distanceFade);
+  // Foam smooths the ripples it covers (see the GLSL path).
+  const rippleSlope = detail.mul(gain).mul(rippleFade).mul(shore.foam.mul(-0.75).add(1)).toVar();
   const variation = patch.b
     .mul(waveStrength)
     .mul(keep(WATER_RIPPLE_AREA.scale))
@@ -430,9 +470,14 @@ export async function createTerrainWaterMaterialAsync(
   const baseRoughness = materialRoughness as unknown as Node<'float'>;
   const baseClearcoatRoughness = materialClearcoatRoughness as unknown as Node<'float'>;
   // Affect only RGB, preserving authored opacity and any subsequently attached color map alpha.
-  material.colorNode = vec4(baseColor.rgb.mul(variation.mul(0.35).add(1)), baseColor.a);
-  let slopeX: Node<'float'> = float(rippleSlope.x),
-    slopeZ: Node<'float'> = float(rippleSlope.y);
+  material.colorNode = vec4(
+    shore.color(baseColor.rgb.mul(variation.mul(0.35).add(1)) as unknown as Node<'vec3'>),
+    baseColor.a,
+  );
+  // Surf rolls its swell in toward the shore, faded like the swells.
+  const surfSlope = shore.slope.mul(distanceFade);
+  let slopeX: Node<'float'> = float(rippleSlope.x).add(surfSlope.x),
+    slopeZ: Node<'float'> = float(rippleSlope.y).add(surfSlope.y);
   swells.forEach((wave, index) => {
     const k = (2 * Math.PI) / wave.wavelength;
     const dx = Math.sin(wave.direction),
@@ -464,8 +509,16 @@ export async function createTerrainWaterMaterialAsync(
     roughness.pow(4).add(variance).clamp(0, 1).pow(0.25);
   material.normalNode = cameraViewMatrix.mul(vec4(normal, 0)).xyz.normalize();
   material.clearcoatNormalNode = material.normalNode;
-  material.roughnessNode = widen(baseRoughness.add(variation.mul(1.5)).clamp(0.08, 1));
+  material.roughnessNode = mix(
+    widen(baseRoughness.add(variation.mul(1.5)).clamp(0.08, 1)),
+    0.9,
+    shore.foam,
+  );
   material.clearcoatRoughnessNode = widen(baseClearcoatRoughness);
+  // Foam is matte: no varnish of clearcoat over it.
+  material.clearcoatNode = (materialClearcoat as unknown as Node<'float'>).mul(
+    shore.foam.oneMinus(),
+  );
   terrainWaterShaderStates.set(material, state);
   return material;
 }
@@ -532,9 +585,21 @@ const PAINTED_BUILDING_MATERIAL = new THREE.MeshStandardMaterial({
   vertexColors: true,
 });
 const DEFAULT_WATER_MATERIAL = createTerrainWaterMaterial();
+/** Bank colors are per vertex: earth, or a beach's sand (see buildTerrainWaterBanks). */
 const DEFAULT_WATER_BANK_MATERIAL = new THREE.MeshStandardMaterial({
-  color: '#77725b',
+  color: '#ffffff',
+  vertexColors: true,
   roughness: 1,
+  side: THREE.DoubleSide,
+});
+/** Darkening over beach sand at the waterline, fading up the beach (see WaterShore.wetSand). */
+const DEFAULT_WET_SAND_MATERIAL = new THREE.MeshStandardMaterial({
+  color: '#ffffff',
+  vertexColors: true,
+  transparent: true,
+  depthWrite: false,
+  // Wet sand has a sheen dry sand lacks.
+  roughness: 0.4,
   side: THREE.DoubleSide,
 });
 const DEFAULT_FOREST_CLASSES = ['forest', 'wood', 'trees'];
@@ -731,6 +796,19 @@ function landcoverColor(value: string, options: TerrainSemanticMeshOptions): THR
   // where a host palette does not name it.
   if (normalized === 'railway') return new THREE.Color(TERRAIN_RAILWAY_GROUND);
   return new THREE.Color('#78836b');
+}
+
+/**
+ * The color the land cover is painted with for an appearance (`landcoverAppearance`) under a
+ * palette (`TerrainSemanticMeshOptions.landcoverColors`; default the built-in one): the class's
+ * own, the first palette class its name contains, or the generic ground green. For what a host
+ * draws on that ground in its color (tufts of grass, say).
+ */
+export function terrainLandcoverColor(
+  appearance: string,
+  colors?: Readonly<Record<string, string>>,
+): THREE.Color {
+  return landcoverColor(appearance, colors !== undefined ? { landcoverColors: colors } : {});
 }
 
 function classMatches(value: string, candidates: readonly string[]): boolean {
@@ -953,6 +1031,8 @@ function createWaterwayMesh(
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  // Open water to the shaders: ribbons carry no shores of their own.
+  geometry.setAttribute(WATER_SHORE_ATTRIBUTE, openWaterShoreAttribute(positions.length / 3));
   geometry.setIndex(indices);
   const mesh = new THREE.Mesh(geometry, options.materials?.water ?? DEFAULT_WATER_MATERIAL);
   mesh.name = 'semantic:waterways';
@@ -961,6 +1041,9 @@ function createWaterwayMesh(
   mesh.userData.shadowReceiver = false;
   mesh.renderOrder = 1;
   mesh.userData.terrainOwnedGeometry = true;
+  // Not 'water': the ground under a ribbon is not cut, so a walker wades it on the ground, and a
+  // boat (which floats only on 'water') never finds a creek to sail.
+  tagTerrainObject('waterway', mesh);
   return mesh;
 }
 
@@ -1502,10 +1585,12 @@ function* waterMeshSteps(
   options: TerrainSemanticMeshOptions,
   clock: SliceClock,
 ): Generator<void, THREE.Mesh | undefined> {
-  const geometries: THREE.BufferGeometry[] = [];
   const shoreline: TerrainGroundOutline[] = [];
-  const shorelineLevels: number[] = [];
-  const waters: { polygon: TerrainSemanticPolygon; height: number; fixedStage: boolean }[] = [];
+  // The body each ground opening belongs to: it opens the ground down to that body's lowest
+  // surface, which is below its level where its edge drops to meet low ground.
+  const shorelineBodies: number[] = [];
+  const waters: WaterShoreBody[] = [];
+  const offset = options.waterOffset ?? 0.65;
   for (const feature of tile.water) {
     if (!feature.polygons?.length || options.waterFeatureStyle?.(feature)?.hidePolygons) continue;
     for (const polygon of feature.polygons ?? []) {
@@ -1516,29 +1601,32 @@ function* waterMeshSteps(
       geometry.rotateX(-Math.PI / 2);
       const positions = geometry.getAttribute('position');
       const elevation = options.waterFeatureStyle?.(feature, { polygon, context })?.elevation;
+      const fixedStage = elevation !== undefined && Number.isFinite(elevation);
       const height = terrainWaterSurfaceHeight(
         polygon,
         context,
-        options.waterOffset ?? 0.65,
+        offset,
         options.seaLevel,
         elevation,
         feature.class,
       );
-      for (let index = 0; index < positions.count; index++) {
-        positions.setY(index, height);
-      }
-      positions.needsUpdate = true;
+      const body = waters.length;
       waters.push({
         polygon,
         height,
-        fixedStage: elevation !== undefined && Number.isFinite(elevation),
+        fixedStage,
+        sea:
+          !fixedStage &&
+          options.seaLevel !== undefined &&
+          height === options.seaLevel + SEA_MARGIN + offset,
+        ...(feature.class !== undefined ? { class: feature.class } : {}),
+        ...(feature.subclass !== undefined ? { subclass: feature.subclass } : {}),
       });
-      // Flat: ShapeGeometry's normals, turned up with the shape, are already exact.
-      geometries.push(geometry);
       yield* pauseWhenDue(clock);
       // The water's ground openings, as its triangles merged into convex pieces: ground is cut
       // one convex opening at a time, and a river's 1,400 triangles held a tile's cut for 180 ms
-      // of main thread. A river's merge is a slice of its own, after its triangulation.
+      // of main thread. A river's merge is a slice of its own, after its triangulation. The
+      // surface is laid on the same pieces (see WaterShoreSurfaceBuilder).
       const indices = geometry.index;
       const corners: [number, number][] = [];
       for (let v = 0; v < positions.count; v++)
@@ -1550,17 +1638,25 @@ function* waterMeshSteps(
           indices?.getX(i + 1) ?? i + 1,
           indices?.getX(i + 2) ?? i + 2,
         ]);
+      geometry.dispose();
       for (const piece of convexTrianglePieces(corners, triangles)) {
-        shorelineLevels.push(height);
+        shorelineBodies.push(body);
         shoreline.push(piece.map((v) => corners[v] as [number, number]));
       }
     }
   }
-  if (geometries.length === 0) return undefined;
+  if (waters.length === 0) return undefined;
   yield* pauseWhenDue(clock);
-  const geometry = mergeGeometries(geometries, false);
-  for (const source of geometries) source.dispose();
-  if (geometry === null) return undefined;
+  const groundOffset = options.shorelineGroundOffset ?? options.landcoverOffset ?? 0.18;
+  const shore = new WaterShore(waters, context, groundOffset, tile.landcover);
+  const surface = new WaterShoreSurfaceBuilder(shore);
+  for (const [index, piece] of shoreline.entries()) {
+    yield* pauseWhenDue(clock);
+    surface.addPiece(piece, shorelineBodies[index] as number);
+  }
+  const geometry = surface.geometry();
+  if (geometry === undefined) return undefined;
+  const shorelineLevels = shorelineBodies.map((body) => surface.lowest[body] as number);
   const mesh = new THREE.Mesh(geometry, options.materials?.water ?? DEFAULT_WATER_MATERIAL);
   mesh.name = 'semantic:water';
   markTerrainWaterSurface(mesh);
@@ -1572,11 +1668,10 @@ function* waterMeshSteps(
   tagTerrainObject('water', mesh);
   setTerrainShorelineCutouts(mesh, shoreline, shorelineLevels);
   yield* pauseWhenDue(clock);
-  const bankGeometry = buildTerrainWaterBanks(
-    waters,
-    context,
-    options.shorelineGroundOffset ?? options.landcoverOffset ?? 0.18,
-  );
+  // Its shores, for how deep a walker finds it (water-depth.ts).
+  setTerrainWaterShores(mesh, shore.shores());
+  yield* pauseWhenDue(clock);
+  const bankGeometry = buildTerrainWaterBanks(waters, context, groundOffset, shore);
   if (bankGeometry) {
     const bank = new THREE.Mesh(bankGeometry, DEFAULT_WATER_BANK_MATERIAL);
     bank.name = 'semantic:water-banks';
@@ -1587,6 +1682,17 @@ function* waterMeshSteps(
     // Ignore the water's own shoreline cutout so the bank still closes ordinary shores.
     markTerrainGroundSurface(bank, false);
     mesh.add(bank);
+  }
+  const wetSandGeometry = shore.wetSand();
+  if (wetSandGeometry) {
+    const wetSand = new THREE.Mesh(wetSandGeometry, DEFAULT_WET_SAND_MATERIAL);
+    wetSand.name = 'semantic:wet-sand';
+    wetSand.userData.terrainOwnedGeometry = true;
+    wetSand.userData.shadowCaster = false;
+    wetSand.receiveShadow = true;
+    // Over the ground, the land cover and a beach's face, under the water.
+    wetSand.renderOrder = 3;
+    mesh.add(wetSand);
   }
   return mesh;
 }

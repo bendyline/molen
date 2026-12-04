@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cidade_das_artes_rio",
+  "kind": "static-structure",
+  "title": "Cidade das Artes",
+  "files": {
+    "definitions": [
+      "scene.json",
+      "spec.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cidade_das_artes_rio",
+        "output": "assets/places/75/75c/cidade_das_artes_rio/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b7eb0c4cab7d736bdc6cbf43f8e18b61f82efceac59f100ab0326067765145c6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/raised-arts-terrace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "site-reference.json",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json"
+    ]
+  }
+}

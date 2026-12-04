@@ -1,0 +1,235 @@
+{
+  "id": "his_majestys_theatre_perth",
+  "assetId": "molen.worldgen.structure.his_majestys_theatre_perth",
+  "title": "His Majesty’s Theatre, Perth",
+  "category": "Edwardian theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 115.85437595844269,
+    "latitude": -31.953049806728032
+  },
+  "visualBrief": "Cream Federation Free Classical theatre with a triangular Hay Street pediment, smaller arched crests, enriched upper-storey bays, and two reinstated wraparound verandas on slender columns.",
+  "size": [
+    44.97517967224121,
+    37.60000038146973,
+    55.422462463378906
+  ],
+  "actualBounds": {
+    "min": [
+      -22.022558212280273,
+      -13,
+      -26.62445831298828
+    ],
+    "max": [
+      22.952621459960938,
+      24.600000381469727,
+      28.798004150390625
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces Hay Street; +X is King Street.",
+    "origin": "Retained same-ID theatre POI at 30.1 m sea level."
+  },
+  "sourceFacts": {
+    "architect": "William Wolf",
+    "opened": 1904,
+    "storeys": 4,
+    "balconyReopening": 2023,
+    "restoredDeckAreaSquareMetres": 400,
+    "mappedEnvelopeWay": 147743499
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.artsculturetrust.wa.gov.au/venues/his-majestys-theatre/your-visit/theatre-and-spaces/history/",
+    "https://perth.wa.gov.au/-/media/Project/COP/COP/COP/Documents-and-Forms/Develop/Documents/Planning-Framework/Planning-registers-and-lists/Local-Heritage-Survey/Hay-Street/242---Heritage-Place-Record---Hay-Street---825-839---His-Majestys-Theatre---2006.pdf#page=2",
+    "https://inherit.dplh.wa.gov.au/Admin/api/file/4fcf5207-ed81-68f6-33e3-76d42c942da8#page=6",
+    "https://www.cits.wa.gov.au/department/news/news-article/2023/02/13/stunning-heritage-balconies-at-his-majesty-s-theatre-open",
+    "https://www.artsculturetrust.wa.gov.au/venues/his-majestys-theatre/your-visit/theatre-and-spaces/balconies/",
+    "https://www.openstreetmap.org/way/147743499"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      115.85437595844269,
+      -31.953049806728032
+    ],
+    "heading": -0.3606918974936816,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/147743499",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Street facades follow the exact retained outline. Restored veranda supports and doors follow sampled corner and sidewalk grade."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Representative restored exterior. Absolute roof and veranda levels, bay and casting detail, roof fittings and roof sculpture are approximations. Original signage and coat of arms are represented by unlettered architectural relief.",
+  "qaCameras": [
+    {
+      "name": "Hay and King corner",
+      "position": [
+        50,
+        30,
+        65
+      ],
+      "lookAt": [
+        3,
+        10,
+        8
+      ],
+      "fov": 47
+    },
+    {
+      "name": "King and rear",
+      "position": [
+        68,
+        34,
+        -44
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qd/qd6/his_majestys_theatre_perth/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.86
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.68,
+        "metallic": 0.14
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.76,
+        "metallic": 0.08
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55,
+        "metallic": 0.09
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.68,
+            "metallic": 0.14
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.08
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.09
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.68,
+            "metallic": 0.14
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.08
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.09
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 18947,
+    "vertices": 38555,
+    "materials": 5,
+    "bytes": 1618640,
+    "sha256": "sha256:d6fed30534eed889f5dfdaf7247e3b761f5c0cab496fb01f47bc63e7f8fa6891"
+  }
+}

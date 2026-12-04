@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.salk_institute_la_jolla",
+  "kind": "static-structure",
+  "title": "Salk Institute Laboratory Complex",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.salk_institute_la_jolla",
+        "output": "assets/places/9m/9mu/salk_institute_la_jolla/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:749fec3bdd003de90e84529c9f92ae8175626f3aa5398c815bf6290c774591a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/salk-institute-la-jolla.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

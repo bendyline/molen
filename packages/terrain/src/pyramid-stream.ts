@@ -31,6 +31,7 @@ import {
   neighborTileIndices,
   refreshChunkEdgeNormals,
   type TerrainNeighborHeightSampler,
+  terrainCellIndexedNwSe,
 } from './mesh';
 import { TerrainCameraTrack } from './pyramid-motion';
 import {
@@ -44,6 +45,7 @@ import {
   terrainPyramidTileOrigin,
   terrainPyramidTileSize,
 } from './pyramid-types';
+import { terrainCellHeight } from './rendered-ground';
 import { retireTerrainObjects } from './retire';
 import type { RoadEarthworksRequest } from './road-earthworks';
 import type { RoadSeparationRequest, RoadSeparationResult } from './road-separation';
@@ -121,6 +123,21 @@ export interface TerrainPyramidSelectionOptions {
   surroundDetail?: number;
   /** How far round the camera `surroundDetail` reaches, world units (default: `viewDistance`). */
   surroundDistance?: number;
+  /**
+   * Share of `maxSelectedTiles` that tiles the previous selection had not refined leave free, in
+   * [0, 1) (default 0; it applies with `previousTiles`). The reserve is at least one refinement's
+   * three tiles and at most a quarter of the budget; refinements already made keep all of it.
+   *
+   * A view short of tiles spends every one of them, and what the nearest ground needs changes by
+   * a refinement or two as the camera moves. Without a reserve that came out of whatever ranked
+   * last, and went back to it a few seconds later: ground on screen stepped down a level for a
+   * second for want of one tile, and a tile at the edge of the view distance, which has one or
+   * two children in reach and so refines for a tile or two, took and lost whatever was left over
+   * (from a circling aircraft, 26 km of the horizon changed level eight times in 40 s). With one,
+   * the ground nearest the camera still refines first, since it ranks first; what ranks last
+   * waits for room, and keeps its place once it has it.
+   */
+  refinementReserve?: number;
 }
 
 export interface TerrainPyramidSelection {
@@ -533,8 +550,11 @@ export interface TerrainPyramidStream {
    * diagnostics panel passes `{ geometry: 'tracked' }`.
    */
   stats(options?: TerrainPyramidStatsOptions): TerrainPyramidStreamStats;
-  /** Tiles and layers loading now, in constant time. */
-  loading(): { tiles: number; layers: number };
+  /**
+   * Tiles and layers loading now, and tiles still morphing into their refined shape (each takes
+   * `morphMilliseconds` of the clock `updateTransitions` is given), in constant time.
+   */
+  loading(): { tiles: number; layers: number; morphing?: number };
   /**
    * What the camera sees right now, by distance: `edges` are ascending band limits in world units.
    * Walks the selection, so sample it a few times a second at most.
@@ -704,6 +724,14 @@ function requireSelectionOptions(options: TerrainPyramidSelectionOptions): void 
     (!Number.isFinite(options.surroundDistance) || options.surroundDistance <= 0)
   ) {
     throw new Error('terrain pyramid surroundDistance must be finite and positive');
+  }
+  if (
+    options.refinementReserve !== undefined &&
+    (!Number.isFinite(options.refinementReserve) ||
+      options.refinementReserve < 0 ||
+      options.refinementReserve >= 1)
+  ) {
+    throw new Error('terrain pyramid refinementReserve must be in [0, 1)');
   }
 }
 
@@ -1048,12 +1076,18 @@ export function selectTerrainPyramidTiles(
   // less, in the threshold and in the order a tight tile budget goes: ranked by bare error, the
   // last refinements the budget allows changed hands as the camera moved, and ground in view
   // stepped back and forth between levels.
-  type Candidate = { tile: TerrainPyramidTileAddress; error: number; priority: number };
+  type Candidate = {
+    tile: TerrainPyramidTileAddress;
+    error: number;
+    priority: number;
+    /** Refined in the previous selection. */
+    refined: boolean;
+  };
   const heap: Candidate[] = [];
   const push = (tile: TerrainPyramidTileAddress): void => {
     const error = excess(tile);
     const refined = previousRefined.has(terrainPyramidTileKey(tile));
-    const item = { tile, error, priority: error / (refined ? 1 - hysteresis : 1) };
+    const item = { tile, error, priority: error / (refined ? 1 - hysteresis : 1), refined };
     let index = heap.length;
     heap.push(item);
     while (index > 0) {
@@ -1084,13 +1118,26 @@ export function selectTerrainPyramidTiles(
   for (const tile of selected.values()) push(tile);
   let effectiveError = options.maxScreenSpaceError;
   const finestLevel = Math.min(descriptor.maxLevel, options.maxLevel ?? descriptor.maxLevel);
+  // What a refinement the previous selection did not have may fill the selection to (see
+  // `refinementReserve`): the reserve is a share of the budget, at least one refinement's three
+  // tiles and at most a quarter of it.
+  const reserve = previousRefined.size > 0 ? (options.refinementReserve ?? 0) : 0;
+  const newLimit =
+    options.maxSelectedTiles -
+    (reserve > 0
+      ? Math.min(
+          Math.floor(options.maxSelectedTiles / 4),
+          Math.max(3, Math.round(options.maxSelectedTiles * reserve)),
+        )
+      : 0);
   while (heap.length > 0) {
-    const { tile, error, priority } = pop();
+    const { tile, error, priority, refined } = pop();
     if (tile.level >= finestLevel) continue;
     if (priority <= options.maxScreenSpaceError) continue;
     const children = childAddresses(tile).filter(visible);
     if (children.length === 0) continue;
-    if (selected.size + children.length - 1 > options.maxSelectedTiles) {
+    const limit = refined || children.length === 1 ? options.maxSelectedTiles : newLimit;
+    if (selected.size + children.length - 1 > limit) {
       effectiveError = Math.max(effectiveError, error);
       continue;
     }
@@ -1189,6 +1236,20 @@ const RENDER_BOUNDS_PADDING = 8;
  * does not draw the tile's bare terrain surface, which it would hide completely.
  */
 export const TERRAIN_COVERS_GROUND: 'terrainCoversGround' = 'terrainCoversGround';
+
+/** Every stream's `object`, for {@link terrainPyramidStreamRoot}. */
+const streamRoots = new WeakSet<THREE.Object3D>();
+
+/**
+ * The `object` of the terrain stream `object` is drawn under, or undefined while it is under
+ * none. Tile content asks queries that take a stream's root (`sampleTerrainTunnel`) with it,
+ * in its frame: a tile layer's object lies a translation from it (`terrainRootOffset`).
+ */
+export function terrainPyramidStreamRoot(object: THREE.Object3D): THREE.Object3D | undefined {
+  for (let cursor: THREE.Object3D | null = object; cursor !== null; cursor = cursor.parent)
+    if (streamRoots.has(cursor)) return cursor;
+  return undefined;
+}
 
 interface ResidentTile {
   /** Whether the tile's group is among the stream object's children. */
@@ -1685,6 +1746,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       ...(options.surroundDistance === undefined
         ? {}
         : { surroundDistance: options.surroundDistance }),
+      ...(options.refinementReserve === undefined
+        ? {}
+        : { refinementReserve: options.refinementReserve }),
     };
     requireBudget(this.budget);
     this.independentCategories = new Set(options.independentLayers ?? ['hydrology']);
@@ -1696,6 +1760,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       this.retryPolicy,
     );
     this.object.name = `terrain-pyramid:${descriptor.name}`;
+    streamRoots.add(this.object);
     // A static root: recomposing it every frame would dirty every resident tile's world matrix.
     // Hosts that move the stream call `object.updateMatrix()` afterwards.
     this.object.matrixAutoUpdate = false;
@@ -2324,7 +2389,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       if (tile === undefined) continue;
       // Read the live grid so queries follow both reduced resolution and in-progress morphs.
       // Cutouts replace its topology; the original grid remains the terrain anchoring surface.
-      const position = terrainGroundSourceGeometry(tile.surface).getAttribute('position');
+      const source = terrainGroundSourceGeometry(tile.surface);
+      const position = source.getAttribute('position');
       const cells = tile.surfaceResolution - 1;
       const size = terrainPyramidTileSize(this.descriptor, level);
       const origin = terrainPyramidTileOrigin(this.descriptor, address);
@@ -2335,14 +2401,19 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       const u = gx - col;
       const v = gz - row;
       const nw = row * tile.surfaceResolution + col;
-      const ne = position.getY(nw + 1);
-      const sw = position.getY(nw + tile.surfaceResolution);
-      const height =
-        u + v <= 1
-          ? position.getY(nw) * (1 - u - v) + ne * u + sw * v
-          : position.getY(nw + tile.surfaceResolution + 1) * (u + v - 1) +
-            ne * (1 - v) +
-            sw * (1 - u);
+      // On the mesh's own triangles: its heights move during a morph, its split does not.
+      const index = source.getIndex()?.array;
+      const height = terrainCellHeight(
+        position.getY(nw),
+        position.getY(nw + 1),
+        position.getY(nw + tile.surfaceResolution),
+        position.getY(nw + tile.surfaceResolution + 1),
+        u,
+        v,
+        index === undefined
+          ? undefined
+          : terrainCellIndexedNwSe(index, tile.surfaceResolution, row, col),
+      );
       if (this.displayed.has(key)) return height;
       fallback ??= height;
     }
@@ -2618,8 +2689,12 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     };
   }
 
-  loading(): { tiles: number; layers: number } {
-    return { tiles: this.pending.size, layers: this.pendingLayers.size };
+  loading(): { tiles: number; layers: number; morphing: number } {
+    return {
+      tiles: this.pending.size,
+      layers: this.pendingLayers.size,
+      morphing: this.morphing.size,
+    };
   }
 
   viewCoverage(edges: readonly number[]): TerrainPyramidCoverageBand[] {

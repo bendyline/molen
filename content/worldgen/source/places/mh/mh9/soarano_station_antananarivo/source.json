@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.soarano_station_antananarivo",
+  "kind": "static-structure",
+  "title": "Gare de Soarano",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.soarano_station_antananarivo",
+        "output": "assets/places/mh/mh9/soarano_station_antananarivo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5b682f9cccf5c30f45f3fc0ddcfca7bb2e2b533c3742130e4a9fb884c9fc4b53"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

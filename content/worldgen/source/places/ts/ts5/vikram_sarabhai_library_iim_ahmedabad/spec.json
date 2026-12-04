@@ -1,0 +1,248 @@
+{
+  "id": "vikram_sarabhai_library_iim_ahmedabad",
+  "assetId": "molen.worldgen.structure.vikram_sarabhai_library_iim_ahmedabad",
+  "title": "Vikram Sarabhai Library",
+  "category": "library",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 72.5363514,
+    "latitude": 23.0316322
+  },
+  "visualBrief": "Two deep red-brick wings with recessed glazed circular openings, a central raised entry and prominent brick stair and side piers.",
+  "size": [
+    69,
+    23.430000007152557,
+    54.400001525878906
+  ],
+  "actualBounds": {
+    "min": [
+      -34.5,
+      -0.4300000071525574,
+      -21
+    ],
+    "max": [
+      34.5,
+      23,
+      33.400001525878906
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the provisional eastward ceremonial approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "IIM and the conservation architect describe five stories, two wings, 4,580 m² and a triple-height reading hall with circular openings.",
+    "The historic IIMA complex and external Harvard Steps remain identifiable separately from the newer campus."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.iima.ac.in/the-institute/campus/iima-Restoration",
+    "https://www.somayasampat.com/project.php?pid=38",
+    "https://www.docomomo.pt/wp-content/uploads/2019/04/DocomomoJournal58_2018_BSomaya.pdf#page=2",
+    "https://www.iima.ac.in/sites/default/files/2022-09/2019_WIMWIAN_February_Volume_01_Issue_03.pdf#page=8",
+    "https://www.latlong.net/poi/vikram-sarabhai-library-518144",
+    "https://whc.unesco.org/en/list/1551/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      72.5363514,
+      23.0316322
+    ],
+    "heading": 1.570796,
+    "groundModelY": 0,
+    "source": "https://www.latlong.net/poi/vikram-sarabhai-library-518144",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named library point and conservation record identify the original Louis Kahn complex. East-side school entry is an approach proxy. Exact library frontage axis, building polygon and grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Plan dimensions, 23 m upper parapet, and interior glazing behind relief walls are visual interpretations.",
+    "Only the library and immediate ceremonial steps are authored. Other IIM courtyard buildings and interior collections are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "brick-volumes",
+      "position": [
+        75,
+        48,
+        94
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "plaza-and-circular-openings",
+      "position": [
+        7,
+        7,
+        63
+      ],
+      "lookAt": [
+        0,
+        12,
+        10
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -77,
+        53,
+        -78
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/ts5/vikram_sarabhai_library_iim_ahmedabad/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.93
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.92
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.15
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Recessed reading-hall glazing",
+        "roughness": 0.4,
+        "metallic": 0.17
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed reading-hall glazing",
+            "roughness": 0.4,
+            "metallic": 0.17
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.93
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed reading-hall glazing",
+            "roughness": 0.4,
+            "metallic": 0.17
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2452,
+    "vertices": 5472,
+    "materials": 5,
+    "bytes": 229612,
+    "sha256": "sha256:a510f6a15c85bc6ad11bf0ffaeebcf0695a1d7e798608cc3099f9092fad4acdb"
+  }
+}

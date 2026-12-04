@@ -1,0 +1,273 @@
+{
+  "id": "nordic_museum_stockholm",
+  "assetId": "molen.worldgen.structure.nordic_museum_stockholm",
+  "title": "Nordic Museum, Stockholm",
+  "category": "museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.09392,
+    "latitude": 59.32916
+  },
+  "visualBrief": "The long Renaissance Revival sandstone ranges, steep grey slate, four oxidised copper corner turrets and a high stepped tower above the central east portal.",
+  "size": [
+    154.22206115722656,
+    86.40000009536743,
+    62.00218391418457
+  ],
+  "actualBounds": {
+    "min": [
+      -76.4034423828125,
+      -5.400000095367432,
+      -29.702184677124023
+    ],
+    "max": [
+      77.81861877441406,
+      81,
+      32.29999923706055
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the central public portal and Djurgårdsvägen.",
+    "origin": "Retained median building grade at map anchor"
+  },
+  "sourceFacts": {
+    "opened": 1907,
+    "architect": "Isak Gustaf Clason",
+    "publishedLengthMeters": 153,
+    "architecturalHeightMeters": 81,
+    "wallMaterial": "Roslagen sandstone with limestone dressings",
+    "foundation": "Sundbyberg granite",
+    "roofing": "Grythyttan slate and copper corner towers"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.nordiskamuseet.se/en/about-us/the-history-of-the-building/",
+    "https://www.nordiskamuseet.se/en/visit-us/",
+    "https://www.openstreetmap.org/way/348345482",
+    "https://gocity.com/en/stockholm/attractions/nordic-museum",
+    "https://whc.unesco.org/en/list/558/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      18.09392,
+      59.32916
+    ],
+    "heading": 2.1026884612820678,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/348345482",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named building stitched across both retained vector tiles. Independent adjacent paths and road routes checked in the site review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative exterior. Window mouldings, vertical tower sections and roof details are interpreted from public evidence.",
+    "Stair and accessible approach are fitted to the retained normal-grade viewer. The separate statue, forecourt sculpture and surrounding park are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "portal-and-east-range",
+      "position": [
+        85,
+        57,
+        164
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 32
+    },
+    {
+      "name": "western-range-and-apse",
+      "position": [
+        -89,
+        57,
+        -161
+      ],
+      "lookAt": [
+        0,
+        31,
+        0
+      ],
+      "fov": 33
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u6/u6s/nordic_museum_stockholm/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.94
+      },
+      "limestone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.85
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.92
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.87
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.72,
+        "metallic": 0.16
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "mullioned windows",
+        "roughness": 0.36
+      },
+      "timber": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "name": "oak doors",
+        "roughness": 0.87
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.87
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.72,
+            "metallic": 0.16
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "mullioned windows",
+            "roughness": 0.36
+          },
+          "timber": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "oak doors",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.87
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.72,
+            "metallic": 0.16
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "mullioned windows",
+            "roughness": 0.36
+          },
+          "timber": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "oak doors",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14816,
+    "vertices": 30908,
+    "materials": 7,
+    "bytes": 1294536,
+    "sha256": "sha256:04abe7f0590fe14a319668b55b4926a2dec72b6502e3600bd41e450900f8d6de"
+  }
+}

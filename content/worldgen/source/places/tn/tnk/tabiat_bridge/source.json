@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tabiat_bridge",
+  "kind": "static-structure",
+  "title": "Tabiat Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tabiat_bridge",
+        "output": "assets/places/tn/tnk/tabiat_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:22413892506ea5002b9e3b2dca9ad31df7e18d3790fa9f004e6b59d1d83a2929"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bundle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/bridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json"
+    ]
+  }
+}

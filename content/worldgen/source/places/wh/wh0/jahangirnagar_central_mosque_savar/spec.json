@@ -1,0 +1,264 @@
+{
+  "id": "jahangirnagar_central_mosque_savar",
+  "assetId": "molen.worldgen.structure.jahangirnagar_central_mosque_savar",
+  "title": "Central Mosque, Jahangirnagar University",
+  "category": "mosque",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 90.27234,
+    "latitude": 23.88039
+  },
+  "visualBrief": "Wide pastel rose cream campus prayer hall with a crenellated parapet, white central dome, pair of slender minarets and recessed arched entrance above a low flight of steps.",
+  "size": [
+    40.130001068115234,
+    21.940000757575035,
+    34.58000087738037
+  ],
+  "actualBounds": {
+    "min": [
+      -20.065000534057617,
+      -0.23999999463558197,
+      -14.380000114440918
+    ],
+    "max": [
+      20.065000534057617,
+      21.700000762939453,
+      20.200000762939453
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the front portico",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The directly named campus GIS locator covers approximately 0.3 acres and places the site in the central academic precinct.",
+    "The credited 2023 campus photographs and the 2025 report show pastel rose masonry, a crenellated parapet, repeated arch openings, a central entry landing, pale dome and slender minarets."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://visually-ju.vercel.app/places/central-mosque-jahangirnagar-university",
+    "https://visually-ju.vercel.app/places/dairy-gate-main-gate",
+    "https://commons.wikimedia.org/wiki/File:Central_Mosque_at_Jahangir_Nagar_University_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Central_Mosque_at_Jahangir_Nagar_University_09.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Central_Mosque,_Jahangirnagar_University",
+    "https://barta24.com/details/islam/288637",
+    "https://mapcarta.com/W306087532",
+    "https://whc.unesco.org/en/tentativelists/6674/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      90.27234,
+      23.88039
+    ],
+    "heading": 0.78,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W306087532",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OSM W306087532 named occupied building center within about 3 m of the campus survey center. The approach axis is provisional and uses the southeast campus arrival sector. Survey the physical façade bearing, porch grade and paths, minaret bases, and any neighboring footprint overlap in World Explorer. UNESCO tentative list 6674 names the modern campus. Exact tentative component limits and intersection with the mosque footprint are unresolved."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The approximately 40 by 30 m scale is inferred from the rounded campus footprint area and photographic proportions. Roof, minaret heights and portico depths are proportional estimates.",
+    "The simplified exterior excludes the interiors, paved precinct and detached metal perimeter fence. The windows and gates are represented by exterior glass and shallow fixed geometry."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach",
+      "position": [
+        36,
+        18,
+        51
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -25,
+        8,
+        42
+      ],
+      "lookAt": [
+        0,
+        6,
+        4
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -41,
+        28,
+        -47
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wh/wh0/jahangirnagar_central_mosque_savar/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.91
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.87
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#5c6963",
+        "name": "Deep-set prayer hall glazing",
+        "roughness": 0.62
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5c6963",
+            "name": "Deep-set prayer hall glazing",
+            "roughness": 0.62
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5c6963",
+            "name": "Deep-set prayer hall glazing",
+            "roughness": 0.62
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10936,
+    "vertices": 23792,
+    "materials": 6,
+    "bytes": 991508,
+    "sha256": "sha256:0d2f0e04e48be8875d79673a0014d388cf68faf8a5d83a710060478d794c2237"
+  }
+}

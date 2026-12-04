@@ -4,6 +4,7 @@ import {
   AircraftState,
   aircraftFuelFlow,
   aircraftGear,
+  aircraftTotalFuelFlow,
   IDLE_AIRCRAFT_INPUT,
   initialAircraftState,
   installAircraft,
@@ -137,8 +138,28 @@ describe('landing gear', () => {
     // Struts with little damping throw it back into the air.
     const springy = touchdown({ ...nosewheel, gear: { damping: 0.08 } }, 3);
     expect(springy.aloft).toBeGreaterThan(firm.aloft + 0.2);
-    // Beyond the hard-landing speed it is damage, not a bounce.
-    expect(touchdown(nosewheel, mustang.hardLandingSpeed + 1).end.state.crashed).toBe(true);
+    // Past the hard-landing speed the struts still take it: a hard landing, not a crash. The
+    // engine runs on and nothing comes off.
+    const hard = touchdown(nosewheel, mustang.hardLandingSpeed + 1).end.state;
+    expect(hard.crashed).toBe(false);
+    expect(hard.debris).toBeUndefined();
+    expect(hard.engines?.main?.failed).toBe(false);
+    // Half again past it the legs give way.
+    expect(touchdown(nosewheel, 1.5 * mustang.hardLandingSpeed + 1).end.state.crashed).toBe(true);
+  });
+
+  it('lands banked on one wheel while the wingtips clear the runway', () => {
+    if (!viper.airplane) throw new Error('Missing physics');
+    // Beyond the F-16's hardLandingRoll, short of the bank its wingtips meet the runway at.
+    const banked = airborne(
+      { velocity: [0, -3, 70], gearPosition: 1, flapPosition: 0, pitch: 0.1, roll: 0.3, rpm: 0.3 },
+      0.4,
+    );
+    expect(banked.state.roll).toBeGreaterThan(viper.hardLandingRoll);
+    const end = fly(3, () => ({ ...clean, power: 0, gear: true }), banked, viper);
+    expect(end.state.grounded).toBe(true);
+    expect(end.state.crashed).toBe(false);
+    expect(end.state.damage).toBeUndefined();
   });
 
   it('pitches a taildragger up off its main wheels, and a nosewheel airplane down onto its nose', () => {
@@ -306,6 +327,29 @@ describe('fuel and weight', () => {
       aircraftFuelFlow(engine, { ...state, afterburner: 1 }) / aircraftFuelFlow(engine, state);
     expect(ratio).toBeGreaterThan(2);
     expect(ratio).toBeLessThan(3.5);
+  });
+
+  it('reports the burn the step applies, for a host to show', () => {
+    const tanked = fueled(viper, 3000);
+    for (const power of [0.6, 0.85, 1]) {
+      const settled = fly(
+        3,
+        () => ({ ...clean, power }),
+        airborne({ velocity: [0, 0, 220] }, 3000),
+        tanked,
+      );
+      const next = stepAircraft(
+        settled.transform,
+        settled.state,
+        { ...clean, power },
+        tanked,
+        1 / 60,
+        flat,
+      );
+      const burned = ((settled.state.fuel ?? 0) - (next.state.fuel ?? 0)) * 60;
+      expect(aircraftTotalFuelFlow(tanked, next.state, power)).toBeCloseTo(burned, 2);
+    }
+    expect(aircraftTotalFuelFlow(tanked, initialAircraftState(), 1)).toBe(0);
   });
 
   it('flies lighter on empty tanks, and the engine stops when they run dry', () => {

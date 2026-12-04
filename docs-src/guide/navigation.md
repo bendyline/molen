@@ -97,14 +97,47 @@ pass through ferns and moss. Meshes with all render layers disabled are skipped 
 Water materials are never solid. Visible landcover provides walking support, including when it
 replaces the bare terrain.
 
+Soft meshes, marked `userData.walkSoft = true`, are solid for walkers but left out of a
+neighborhood built with `ignoreSoft: true`. World generation marks the batches of soft plants
+(`isSoftPlant` from `@bendyline/molen-worldgen/kernel`: shrubs, hedges, ground plants, crops and
+sapling-thin broadleaves and conifers), and Earth view's cars, rides and aircraft pass
+`ignoreSoft`, so a walker stops at a garden hedge while a car drives through it. Trees, palms,
+bamboo, cacti, logs and rocks stay solid for everyone.
+
 Set `walker.sampleWaterHeight = (x, z) => ...` to enable automatic surface swimming. Return the
 water height in world meters, `null` on dry land, or `undefined` while water coverage is loading.
-The walker wades on shallow ground, floats with its eyes 45 cm above deep water, and resumes
-walking when its capsule meets the shore. `walker.swimming` reports this state; the walk input
-profile stays active, with Shift swimming faster and jumping available again on land. Solid
-walls and bridges still collide normally. Water also supports initial placement without a
-rendered lake bed. Earth view and world explorer supply this callback from their boat water
-coverage automatically, excluding tunnels beneath water.
+The walker wades on shallow ground, floats with its feet `walker.swimDepth` (default
+`SWIM_DEPTH`, 1.25 m: the eyes 45 cm above the water) under deep water, and resumes walking when
+it finds its feet again. `walker.water` reports `'dry'`, `'wading'` or `'swimming'`,
+`walker.immersion` how deep the feet are under the surface, `walker.waterSurface` the surface
+itself, and `walker.swimming` is true afloat (not wading). The walk input profile stays active,
+with Shift swimming faster and jumping available again on land. A wader slows as the water
+deepens, to a little over half walking speed at chest depth, and running fades to walking between
+knee and thigh depth. In the water, speed glides toward the stick's over a quarter second instead
+of starting and stopping dead.
+
+Water whose bed is not geometry (map water, whose ground is cut away) also needs
+`walker.sampleWaterDepth = (x, z) => ...`: the depth of the bed under the surface at that point,
+`undefined` where the bed is real geometry, `Infinity` in open water. The walker stands on that
+bed where it is shallower than `swimDepth` and swims where it is deeper, with 8 cm of hysteresis
+(`WALK_WATER_HYSTERESIS`) either way, so walking out from a beach wades in and then swims, and
+coming back stands up again, its height continuous throughout. `walker.float(x, z, surface, depth)`
+puts the body in water a host knows is there (over a boat's side): afloat, or standing on the bed
+where `depth` is shallow.
+
+Solid walls and bridges still collide normally. In the water, pushing into a bank or a jump press
+facing one climbs out onto the walkable surface ahead: the ground (a surface at the `sampleHeight`
+the walker is given) however high the bank, from a ledge a hand's height above the feet, or, from
+waist-deep water or afloat, anything else, such as a jetty, deck or boat, up to `CLIMB_OUT_RISE`
+(3 m) above the surface. Shin deep in a creek, a jump press beside a wall or a parked car is a
+jump. It takes the lowest upward-facing surface there with room for the body (the ground under a
+crown overhanging the bank, never the crown's inside), and nothing overhead may be in the way: a
+jetty is climbed from its edge, never up through its deck. A swimmer is held by the water, and a
+wader by its made-up bed, so the recovery that lifts a walker onto finer ground streamed in above
+them leaves them alone. Water also supports initial placement without a rendered lake bed, and
+`place` keeps a walker asked onto dry ground out of the water nearby unless no dry spot fits.
+Earth view and world explorer supply both callbacks automatically, from the terrain's water (its
+made-up bed included) and the streams drawn as ribbons, excluding tunnels beneath water.
 
 An aircraft can pass `instanceBounds: true`, which collides with each instance of an instanced mesh
 as its bounding box rather than its triangles. A missing terrain tile pauses movement until it
@@ -120,14 +153,39 @@ the walker out of the bore. Initial placement still uses the surface height to l
 `FollowController` trails a subject, given its position and compass heading, at a set distance
 and height. It eases after turns and bumps instead of welding to them. Look input swings the camera
 around the subject, and it drifts back behind the subject after the input stops. Call `reset()`
-after a teleport. For the cockpit and chase views of a mounted vehicle, see
+after a teleport. It keeps `minClearance` above the ground and, where the environment's optional
+`waterHeight(x, z)` knows of water, `waterClearance` (default 0.35 m) above its surface, so a
+swimmer's camera tilted down stays out of the water. For the cockpit and chase views of a mounted vehicle, see
 [vehicles](vehicles.md) (`vehicleCameraPose`).
+
+## Flyby
+
+`FlybyCamera` stands a camera beside the path ahead of an aircraft, a vehicle or a walker and
+turns it to follow the subject as it approaches and goes by; once the subject is farther than when
+the camera was placed (it has passed, or turned off), the camera moves ahead again to the other side
+of the path. `pose(transform, velocity, size, groundHeight, sight?)` returns an absolute pose each
+frame from the subject's base pose, velocity and `{ length, span, height }`. `AIRCRAFT_FLYBY`,
+`VEHICLE_FLYBY` and `WALKER_FLYBY` tune where it waits. A `FlybySight` keeps a ground subject's
+camera in front of walls and facades: `collisionObstruction(walkCollision)` is its ray against a
+`WalkCollision` that `prepare` builds round the way ahead. Call `reset()` when the view is left
+or its subject changes. The [Earth view](earth-view.md)'s V cycle uses it.
+
+## View zoom
+
+`ViewZoom` keeps a lens zoom for each view from a vehicle or an aircraft: `cockpit`, `chase` and
+`flyby`. The flyby starts at 2× (`VIEW_ZOOM_DEFAULTS`), the others at 1×, and each stays between
+`VIEW_ZOOM_MIN` (0.5×) and `VIEW_ZOOM_MAX` (8×). Each frame, call
+`update(subjectId, view, input.zoom)` and draw with `zoomedFov(60, zoom)`. A zoom narrows the field
+of view rather than moving the camera, so at 2× everything looks twice as large. Pass no view (a
+crash camera, a cutscene) to draw at 1× and keep the zooms set. Another subject, or none, starts
+every view at its default again. Pass the zoom to `AircraftVisual.updateView(camera, zoom)` too, so
+a cockpit seen through a long lens keeps its parts.
 
 ## Input
 
 `NavigationInputSource` combines an `InputMap` (keyboard, gamepad, software controls) with
 `NavigationPointer` gestures into one `NavigationInput` per frame: `move` (forward/right/up,
--1..1), `look`, `pan`, `zoom`, `twist`, `sprint`, `jump`, edge-triggered `interact`/`view` press
+-1..1), `look`, `pan`, `zoom` (the wheel, a pinch and the held zoom keys), `twist`, `sprint`, `jump`, edge-triggered `interact`/`view` press
 counts, and element-relative `taps` for picking. You can also build a `NavigationInput` yourself,
 which is useful in tests, replays and agent-driven cameras (`idleNavigationInput()` is the neutral
 value).
@@ -137,13 +195,33 @@ Default profiles come from `navigationInputProfiles()`:
 | Profile | Keys | Gamepad (standard mapping) |
 |---|---|---|
 | `orbit`, `fly` | WASD/arrows move, Q/E down/up, Shift sprint | left stick move, right stick look, bumpers up/down |
-| `walk`, `drive` | WASD/arrows move, Space jump/brake, E or F interact, V view, Shift sprint | left stick move, right stick look, A jump, X interact, Y view |
-| `pilot` | W/S or ↑/↓ nose down/up, A/D or ←/→ bank, Z/C rudder, =/− (or numpad +/−, Page Up/Down) power, I engine, G gear, F flaps, R recover, Space brake, V view, E exit | left stick pitch/bank, right stick look, triggers power, bumpers rudder, A brake, B engine, X exit, Y view |
+| `walk`, `drive` | WASD/arrows move, Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do; in a vehicle Q/E lean a cycle's rider, Backspace recovers and −/= zoom the view out/in | left stick move, right stick look, A jump, X interact, Y view |
+| `pilot` | W/S or ↑/↓ nose down/up, A/D or ←/→ bank, Q/E rudder, Z/C (or numpad −/+, Page Down/Up) power, −/= zoom the view out/in, I engine, G gear, F flaps, Backspace recover, Space brake, V view, R exit | left stick pitch/bank, right stick look, triggers power, bumpers rudder, A brake, B engine, X exit, Y view |
+
+The left-stick bindings (axes 0 and 1) apply to any controller, so a flight stick moves and flies
+without setup. The right-stick look bindings (axes 2 and 3) carry `device: { mapping: 'standard' }`
+and apply only to a pad the browser lays out as a standard gamepad. On other devices those axes are
+often a twist grip or a throttle slider. A throttle resting at its stop would otherwise turn the
+view as soon as the page loads. Map such axes on the **Controls** screen, where a recognized
+flight controller maps its levers itself (see [Controllers](controllers.md)).
 
 In the `pilot` profile each `NavigationInput` also carries `pilot`: the held `throttle` and `yaw`
 axes (-1..1) and edge-triggered `engine`, `gear`, `flaps` and `recover` presses. Pitch is
 `-move.forward` and bank is `move.right`, so the touch stick flies too; hold-to-throttle buttons
 can drive `NAVIGATION_ACTIONS.throttleUp`/`throttleDown` with `input.map.setVirtual(...)`.
+While mapped hardware is connected, `pilot` also carries absolute levers (`power`, `propeller`,
+`mixture`, `flapLever`, `vectorLever`, per-engine `engines`, a trim wheel's `trim`) and the
+positions switches commanded since the last frame (`gearCommand`, `engineCommand`,
+`parkingBrakeCommand`, `flapSteps`); see [Levers and switches](controllers.md#levers-and-switches).
+
+In the `drive` profile a held Q or E adds `lean` (-1..1, right positive) and Backspace adds
+`recover` presses. The lean is for ridden machines, where the steering asks for a lean:
+`EarthVehicles.update(dt, input, lean)` adds it to the steering of a cycle or a board and ignores
+it in a car, and the Earth view passes it through. A mapped brake pedal adds `brakePedal` (0..1).
+
+A key pressed with Ctrl held is never read as its action, so chords stay the browser's and the
+host's: the World Explorer ejects from an aircraft on Ctrl+R, where R alone only leaves one that
+has stopped.
 
 Call `input.setProfile(mode)` when navigation changes. The walk profile also turns on pointer lock
 for mouse-look, with drag-look as the fallback when pointer lock is declined. Replace any profile
@@ -166,7 +244,11 @@ stick.setVisible(matchMedia('(any-pointer: coarse)').matches);
 The stick drives the same `nav-forward`/`nav-back`/`nav-left`/`nav-right` actions through
 `InputMap.setVirtual`, so a phone moves exactly like a keyboard or gamepad. `TouchStick` is its
 DOM-free geometry, if you want to draw your own; `appearance: 'none'` leaves the zone invisible
-under a stick you draw.
+under a stick you draw. A walker's stick also runs: with `run: true` (or `setRun(true)` while the
+player is on foot) a knob pushed past `runThreshold` of the way up the screen (default 0.7) holds
+`nav-sprint` too, and the walk reaches full speed at that line rather than at the rim. Leave it
+off where sprint means something else, such as a car's handbrake. The vehicle console turns it on
+for its `walk` subject.
 
 For levers, handles and switches, `createTouchLeverZone` and `createTouchButtonZone` put an
 invisible zone over a rectangle you draw: a lever follows the thumb's travel from where it landed

@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cologne_central_mosque",
+  "kind": "static-structure",
+  "title": "Cologne Central Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cologne_central_mosque",
+        "output": "assets/places/u1/u1h/cologne_central_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:57ef3b644f7108a81f6c84bf66157ce8ba386441cd16ef9c41a62463978313a7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "outline",
+        "path": "models/site-outline.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/cologne-mosque.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

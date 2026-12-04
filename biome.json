@@ -22,6 +22,8 @@
       "!examples/*/public/packs",
       "!content/entities/gen",
       "!content/entities/types/generated-scripts",
+      "!packages/stage/src/primers.generated.ts",
+      "!packages/client/src/controllers/database.generated.ts",
       "!content/earth/source/signs/americana/*.svg",
       "!content/worldgen/source/places/**/reference-rights/**/*.html",
       "!content/worldgen/source/places/**/references/**/*.html",
@@ -89,6 +91,7 @@
     {
       "includes": [
         "content/worldgen/source/places/**/*.mjs",
+        "content/worldgen/source/structure-catalog/rila-monastery-geometry.mjs",
         "packages/worldgen/scripts/generalife-model.mjs",
         "packages/worldgen/scripts/generate-island-bridge.mjs",
         "packages/worldgen/scripts/generate-ponte-coperto.mjs",
@@ -113,6 +116,26 @@
             "useConst": "off",
             "useExponentiationOperator": "off",
             "useTemplate": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["content/worldgen/source/places/**/*.mjs"],
+      "formatter": {
+        "enabled": false
+      },
+      "assist": {
+        "actions": {
+          "source": {
+            "organizeImports": "off"
+          }
+        }
+      },
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "useIterableCallbackReturn": "off"
           }
         }
       }

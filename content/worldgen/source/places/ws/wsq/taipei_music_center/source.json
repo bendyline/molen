@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taipei_music_center",
+  "kind": "static-structure",
+  "title": "Taipei Music Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taipei_music_center",
+        "output": "assets/places/ws/wsq/taipei_music_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4f074b7c7fc8d80fc93e74ee67e2cec9ec68063b432acf2cd4d4b5f60f458ec3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/taipei-music.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

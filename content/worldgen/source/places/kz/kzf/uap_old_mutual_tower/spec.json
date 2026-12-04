@@ -1,0 +1,188 @@
+{
+  "id": "uap_old_mutual_tower",
+  "assetId": "molen.worldgen.structure.uap_old_mutual_tower",
+  "title": "UAP Old Mutual Tower",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.81938,
+    "latitude": -1.29925
+  },
+  "visualBrief": "Rectangular pale concrete office frame, narrow vertical glazing bays, recessed glazed crown and a single spire.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces southwest toward the geotagged Radisson Blu viewpoint."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 163,
+    "aboveGroundFloors": 33,
+    "completed": 2016
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/old-mutual-tower/16434",
+    "https://commons.wikimedia.org/wiki/File:Old_Mutual_Tower,_Nairobi,_KE.jpg",
+    "https://www.businessdailyafrica.com/bd/corporate/companies/old-mutual-ordered-to-deposit-sh500m-in-uap-tower-sale-row-4963560",
+    "https://mapcarta.com/W1577488302",
+    "https://whc.unesco.org/en/statesparties/ke/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      36.81938,
+      -1.29925
+    ],
+    "heading": -0.774,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1577488302",
+    "sourceDocument": "site-reference.json",
+    "note": "The named mapped office building is distinct from the surrounding UAP complex. A photograph made southwest of the tower shows the modeled broad profile and supports approximate signed orientation. Exact brick podium footprint and street grade are open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kz/kzf/uap_old_mutual_tower/models/old-mutual-piers.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Old Mutual inset blue glazing",
+            "slot": "window",
+            "metallic": 0.22,
+            "roughness": 0.27
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "podium": {
+            "graph": "brick",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.26,
+            "roughness": 0.6
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "pale-piers-and-spire",
+      "position": [
+        122,
+        84,
+        181
+      ],
+      "lookAt": [
+        0,
+        81,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "brick-podium",
+      "position": [
+        24,
+        6,
+        63
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 61
+    },
+    {
+      "name": "inset-crown",
+      "position": [
+        -72,
+        140,
+        -84
+      ],
+      "lookAt": [
+        0,
+        125,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    54.39999961853027,
+    163,
+    49.130001068115234
+  ],
+  "actualBounds": {
+    "min": [
+      -27,
+      0,
+      -22.200000762939453
+    ],
+    "max": [
+      27.399999618530273,
+      163,
+      26.93000030517578
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4492,
+    "vertices": 8976,
+    "materials": 5,
+    "bytes": 380252,
+    "sha256": "sha256:54c0df01b3fc54af3682a1fc61c0fe294df5ed6c1ab208cdd0b1396c1c2a68e9"
+  }
+}

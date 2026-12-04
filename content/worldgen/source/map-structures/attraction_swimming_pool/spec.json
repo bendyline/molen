@@ -1,0 +1,193 @@
+{
+  "id": "attraction_swimming_pool",
+  "assetId": "molen.worldgen.structure.attraction_swimming_pool",
+  "title": "Municipal open-air lido",
+  "category": "swimming-pool",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Red and white floats divide the blue race tank into six lanes. A smaller teaching pool, a springboard, a high white guard chair and a clock over the changing-house entrance complete the lido.",
+  "size": [
+    50,
+    6.03,
+    34
+  ],
+  "actualBounds": {
+    "min": [
+      -25,
+      -2.3564000129699707,
+      -17
+    ],
+    "max": [
+      25,
+      3.6700000762939453,
+      17
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Y=0 is the deck at the center of the site. The front gate faces +Z. The slab is 0.30 m thick and the shell below the deep end reaches Y=-2.36 m."
+  },
+  "scaleBasis": "50 × 34 m enclosure. The 25 × 12.5 m racing basin has 1.2 to 2.0 m of water depth and the 8 × 6 m learner basin has 0.6 m. Both waterlines are 0.15 m below deck. The changing house measures 24 × 5 m with a 3.2 m roof edge.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "concrete": "#e8e4da",
+      "coping": "#f6f1e4",
+      "tile": "#a7d8ea",
+      "lane": "#1f4e8c",
+      "water": "#3fa5d1",
+      "white": "#f4f2ec",
+      "blue": "#2f6db5",
+      "red": "#d23b2f",
+      "frame": "#9aa3a8",
+      "steel": "#c9d4d8",
+      "roof": "#c3c8c6",
+      "shadowBlue": "#30556b"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        2.4,
+        2.4
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_swimming_pool",
+    "footprint": [
+      50,
+      34
+    ],
+    "footprintBounds": [
+      [
+        -25,
+        -17
+      ],
+      [
+        25,
+        17
+      ]
+    ],
+    "height": 3.67,
+    "buriedDepth": 2.36,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        49.9,
+        33.9
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.4,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      50,
+      34
+    ],
+    "surface": "paved",
+    "notes": "At scale 1 cut the terrain at the two inside rectangles in model coordinates. Main pool spans X [-18, 7], Z [-4.75, 7.75]. Learner pool spans X [11, 19], Z [-2, 4]. Keep the paved ground beneath the deck surface and leave the central +Z gateway clear."
+  },
+  "limitations": [
+    "Static water, equipment and changing-room doors. TourCo supplies the swimmers, loungers and umbrellas.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        43,
+        1.7,
+        41
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "poolside",
+      "position": [
+        8.8,
+        1.65,
+        4.95
+      ],
+      "lookAt": [
+        -14,
+        -0.1,
+        1.65
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        1,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 8698,
+    "vertices": 18426,
+    "materials": 5,
+    "bytes": 770976,
+    "sha256": "sha256:8046346e0628f63dc476e4cf26017ac9c137135cbfd508e4db7a08ccd43e456f"
+  }
+}

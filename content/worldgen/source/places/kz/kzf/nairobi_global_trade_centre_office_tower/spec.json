@@ -1,0 +1,181 @@
+{
+  "id": "nairobi_global_trade_centre_office_tower",
+  "assetId": "molen.worldgen.structure.nairobi_global_trade_centre_office_tower",
+  "title": "Global Trade Centre Office Tower",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.80859,
+    "latitude": -1.27099
+  },
+  "visualBrief": "Flat-headed blue office tower with long pale fins, glass entrance canopy and a small linked low lobby podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +X follows the 44 m axis northeast. Local +Z faces southeast along the broad elevation."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 184,
+    "floorPlateWidthMeters": 44,
+    "floorPlateDepthMeters": 43,
+    "finDepthMeters": 0.8,
+    "architecturalStoreys": 43,
+    "completed": 2022
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/wd/33893",
+    "https://erepository.uonbi.ac.ke/server/api/core/bitstreams/19a22733-17d6-4b9b-96ae-807aa00bc404/content#page=107",
+    "https://www.capitalfm.co.ke/lifestyle/2022/03/14/nairobi-gtc-makes-pledge-to-go-green/",
+    "https://mapcarta.com/W1163592813",
+    "https://mapcarta.com/W1411388812",
+    "https://whc.unesco.org/en/statesparties/ke/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      36.80859,
+      -1.27099
+    ],
+    "heading": 0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1411388812",
+    "sourceDocument": "site-reference.json",
+    "note": "The individual named office building way, rather than the campus polygon or adjoining Marriott, fixes the draft center. University of Nairobi fieldwork documents the longer axis northeast–southwest and the office-to-mall connection. The source model is the office shaft and the immediately attached lobby, excluding separate complex towers."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kz/kzf/nairobi_global_trade_centre_office_tower/models/chiromo-blue-fins.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Westlands blue curtain wall",
+            "slot": "window",
+            "metallic": 0.24,
+            "roughness": 0.24
+          },
+          "fin": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.29,
+            "roughness": 0.54
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.87
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "westlands-office-slab",
+      "position": [
+        141,
+        94,
+        198
+      ],
+      "lookAt": [
+        0,
+        91,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "office-lobby-canopy",
+      "position": [
+        27,
+        6,
+        69
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "roof-and-fins",
+      "position": [
+        -65,
+        171,
+        -104
+      ],
+      "lookAt": [
+        0,
+        152,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    62.89999961853027,
+    184,
+    63.920000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -33.29999923706055,
+      0,
+      -27.899999618530273
+    ],
+    "max": [
+      29.600000381469727,
+      184,
+      36.02000045776367
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3864,
+    "vertices": 7728,
+    "materials": 4,
+    "bytes": 327364,
+    "sha256": "sha256:5414d5b8affb74dbf7a2b91fce93f26401e4c2718a030a866d3d715558bc2e24"
+  }
+}

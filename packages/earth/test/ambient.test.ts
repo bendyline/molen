@@ -1,4 +1,10 @@
-import { AmbientAgent, signalColor, signalTiming } from '@bendyline/molen-ambient/kernel';
+import {
+  AmbientAgent,
+  carOccupants,
+  fmix32,
+  signalColor,
+  signalTiming,
+} from '@bendyline/molen-ambient/kernel';
 import { World } from '@bendyline/molen-kernel/world';
 import type {
   TerrainPyramidTileLayerContext,
@@ -364,6 +370,65 @@ describe('earth ambient life', () => {
     ambient.dispose();
   });
 
+  it('lets people who stepped out of a car walk on over a small pedestrian cap', () => {
+    const parent = new THREE.Group();
+    const ambient = new EarthAmbient({
+      parent,
+      settings: { density: 0, rail: false, aircraft: false, boats: false },
+    });
+    // The lowest tier allows one or two walkers: a carful would be trimmed at once.
+    ambient.setBudget(earthPerformanceTier(0).ambient);
+    ambient.handle.addDocument({
+      format: 'molen/transport-network@1',
+      sidewalks: true,
+      ways: [
+        {
+          class: 'road',
+          subclass: 'residential',
+          points: [
+            [-200, 0],
+            [200, 0],
+          ],
+        },
+      ],
+    });
+    const seats = [
+      { id: 'driver', role: 'driver', position: [0.4, 1.1, 0] },
+      { id: 'front', role: 'passenger', position: [-0.4, 1.1, 0] },
+      { id: 'rear', role: 'passenger', position: [-0.4, 1.05, -0.8], row: 1 },
+    ] as const;
+    let seed = 0;
+    for (let i = 1; carOccupants(seed, seats).length < 3; i++) seed = fmix32(i);
+    const cap = (): number => ambient.handle.policy().pedestrian.max;
+    const base = cap();
+    expect(base).toBeLessThan(3);
+    const ids = ambient.alight(
+      carOccupants(seed, seats).map((occupant, i) => ({
+        occupant,
+        at: [i - 1, 0, i === 0 ? -1.6 : 1.6] as const,
+      })),
+    );
+    expect(ids).toHaveLength(3);
+    expect(cap()).toBe(base + 3);
+    // Two on one side of the street do not share a spot, and walk opposite ways.
+    const placed = ids.map((id) => ambient.world.get(id, AmbientAgent));
+    expect(new Set(placed.map((agent) => `${agent?.lane}:${agent?.s}`)).size).toBe(3);
+    // A footway out of reach, or far above the street, takes nobody.
+    const [occupant] = carOccupants(seed, seats);
+    if (occupant === undefined) throw new Error('No driver');
+    expect(ambient.alight([{ occupant, at: [0, 0, 60] }])).toEqual([]);
+    expect(ambient.alight([{ occupant, at: [0, 12, 1.6] }])).toEqual([]);
+    expect(cap()).toBe(base + 3);
+    // As they leave, the cap comes back down.
+    for (const id of ids) ambient.world.destroy(id);
+    ambient.sync(1000, { position: [0, 2, 0], direction: [0, 0, 1] });
+    expect(cap()).toBe(base);
+    // Turned off, nobody steps out of anything.
+    ambient.setEnabled(false);
+    expect(ambient.occupantsOf({ type: 'any', seed })).toEqual([]);
+    expect(ambient.alight([{ occupant, at: [0, 0, 1.6] }])).toEqual([]);
+    ambient.dispose();
+  });
   it('reports ambient cars as obstacles to a driven car', () => {
     const world = new World({ tickRate: 60, seed: 'shared' });
     const layer = new THREE.Group();

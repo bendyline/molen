@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gran_teatro_nacional_guatemala",
+  "kind": "static-structure",
+  "title": "Gran Teatro Nacional Miguel Ángel Asturias",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gran_teatro_nacional_guatemala",
+        "output": "assets/places/9f/9fx/gran_teatro_nacional_guatemala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:516abd3a6ddd0bfa9da7bbaafee36d0adac91b5f2475cdbdf8115e9f432cc536"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/gran-teatro-nacional-guatemala.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

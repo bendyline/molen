@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.farol_de_itapua_salvador",
+  "kind": "static-structure",
+  "title": "Farol de Itapuã",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.farol_de_itapua_salvador",
+        "output": "assets/places/7j/7js/farol_de_itapua_salvador/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fa1896b7f39adeab04178ae90d3c3f671ad51fe1d3ab74fe9dbda920b2896676"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

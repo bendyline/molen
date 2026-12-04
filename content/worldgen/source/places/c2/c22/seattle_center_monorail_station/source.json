@@ -1,0 +1,39 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.seattle_center_monorail_station",
+  "kind": "static-structure",
+  "title": "Seattle Center Monorail Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.seattle_center_monorail_station",
+        "output": "assets/places/c2/c22/seattle_center_monorail_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a5eec10580b49c75339aa66ce27de7f07bd9440b86e076bf80d166cdcc824c77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate-seattle-center-monorail-station",
+        "path": "models/generate-seattle-center-monorail-station.mjs"
+      },
+      {
+        "id": "seattle-center-monorail-station-model",
+        "path": "models/seattle-center-monorail-station-model.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "footprint.json",
+      "preview.png"
+    ]
+  }
+}

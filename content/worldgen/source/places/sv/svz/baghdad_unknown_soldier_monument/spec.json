@@ -1,0 +1,230 @@
+{
+  "id": "baghdad_unknown_soldier_monument",
+  "assetId": "molen.worldgen.structure.baghdad_unknown_soldier_monument",
+  "title": "Monument to the Unknown Soldier",
+  "category": "monument",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.38916,
+    "latitude": 33.30855
+  },
+  "visualBrief": "Inclined copper-gray shield over an open shadow chamber, with a tan stepped mound and layered dark memorial core.",
+  "size": [
+    250,
+    18.40588530898094,
+    250
+  ],
+  "actualBounds": {
+    "min": [
+      -125,
+      -0.3499999940395355,
+      -125
+    ],
+    "max": [
+      125,
+      18.055885314941406,
+      125
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the southwest Grand Festivities Square vicinity",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Archnet documents the 42 m shield, 12-degree tilt, 250 m artificial mound and red granite approach terraces.",
+    "A June 2026 academic article pictures and distinguishes the circular monument by Grand Festivities Square. The Iraqi Construction Ministry reported site rehabilitation in 2025 and a June 2026 status report shows work ongoing."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://next.archnet.org/sites/693",
+    "https://en.wikipedia.org/wiki/Monument_to_the_Unknown_Soldier%2C_Baghdad",
+    "https://cbej.uomustansiriyah.edu.iq/index.php/cbej/article/download/16348/12249/50392#page=18",
+    "https://www.youtube.com/watch?v=TRqSQpyTX6w",
+    "https://mukhtary.com/en/projects/11/",
+    "https://mapcarta.com/W1076927375",
+    "https://mapcarta.com/W835419642",
+    "https://whc.unesco.org/en/statesparties/iq/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      44.38916,
+      33.30855
+    ],
+    "heading": -1.086798,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1076927375",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Mapped shield monument and square establish the draft approach facing. The location of the shield’s low rim and access throat require verified geometry. Native plaza elevations and ongoing rehabilitation remain unverified."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 12-degree disc tilt and nominal mound diameter are from Archnet. Crest and chamber details are visual approximations. Current restoration finishes are unverified.",
+    "Includes the shield, local steps and 250 m mound. Excludes the original demolished Firdos memorial, Victory Arch, Al-Shaheed, the separate flag tower and the underground museum."
+  ],
+  "qaCameras": [
+    {
+      "name": "shield-and-stepped-mound",
+      "position": [
+        148,
+        103,
+        177
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "underside-and-chamber",
+      "position": [
+        20,
+        5.2,
+        60
+      ],
+      "lookAt": [
+        0,
+        9.4,
+        7
+      ],
+      "fov": 47
+    },
+    {
+      "name": "disc-and-outer-terraces",
+      "position": [
+        -131,
+        93,
+        -151
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/svz/baghdad_unknown_soldier_monument/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.84
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "trim",
+        "localRef": "palette:#ad9684",
+        "name": "Weathered copper shield",
+        "roughness": 0.52,
+        "metallic": 0.36
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.34
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.84
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "trim",
+            "localRef": "palette:#ad9684",
+            "name": "Weathered copper shield",
+            "roughness": 0.52,
+            "metallic": 0.36
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.34
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.84
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "trim",
+            "localRef": "palette:#ad9684",
+            "name": "Weathered copper shield",
+            "roughness": 0.52,
+            "metallic": 0.36
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.34
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4682,
+    "vertices": 13002,
+    "materials": 4,
+    "bytes": 527020,
+    "sha256": "sha256:5187fce38b32032e804696f1351ea5bdfc7d1398b37107408120cc40590dee92"
+  }
+}

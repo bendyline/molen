@@ -5,7 +5,15 @@
 
 import type { SceneAdmission } from '@bendyline/molen-client';
 import { type AircraftVisual, createAircraftVisual } from '@bendyline/molen-client/aircraft';
-import type { AircraftInputData, AircraftSpec, AircraftStateData } from '@bendyline/molen-schema';
+import {
+  type ActuatorInputs,
+  AIRCRAFT_LIGHT_ACTUATORS,
+  type AircraftInputData,
+  type AircraftSpec,
+  type AircraftStateData,
+  aircraftLightGroups,
+  automaticAircraftLights,
+} from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -250,6 +258,42 @@ const INPUT: AircraftInputData = {
   flaps: false,
 } as AircraftInputData;
 
+/** What traffic sees of the scene each frame, for its lights. */
+export interface AmbientAircraftScene {
+  /** Camera position, in the parent's coordinates. */
+  camera: readonly [number, number, number];
+  /** Artificial-light factor, 0 by day to 1 at night. */
+  night: number;
+  /** Seconds, for the flashing lamps. */
+  time: number;
+}
+
+/**
+ * The light switches a crew would have on in traffic: always flying with engines running and
+ * below 10,000 ft (approaches, departures and overflights near airports), gear down on approach.
+ */
+function trafficLights(
+  spec: AircraftSpec,
+  speed: number,
+  descending: boolean,
+  night: number,
+): ActuatorInputs | undefined {
+  const groups = aircraftLightGroups(spec);
+  if (groups.length === 0) return undefined;
+  const wanted = automaticAircraftLights({
+    engine: true,
+    grounded: false,
+    groundSpeed: speed,
+    altitudeAGL: descending ? 250 : 900,
+    gearDown: descending,
+    occupied: true,
+    night,
+  });
+  return Object.fromEntries(
+    groups.map((group) => [AIRCRAFT_LIGHT_ACTUATORS[group], wanted[group]]),
+  );
+}
+
 export class AmbientAircraft {
   private readonly active = new Map<string, Active>();
   private readonly loading = new Set<string>();
@@ -274,7 +318,10 @@ export class AmbientAircraft {
     return this.active.has(id);
   }
 
-  /** Keep models for live aircraft; returns ids that still need a proxy this frame. */
+  /**
+   * Keep models for live aircraft; returns ids that still need a proxy this frame. With `scene`,
+   * each turns its lights toward the camera and lights them as a crew would for its phase.
+   */
   sync(
     live: readonly {
       id: string;
@@ -285,6 +332,7 @@ export class AmbientAircraft {
       descending: boolean;
     }[],
     dt: number,
+    scene?: AmbientAircraftScene,
   ): void {
     const seen = new Set<string>();
     for (const plane of live) {
@@ -307,6 +355,11 @@ export class AmbientAircraft {
         plane.rot[2] ?? 0,
         plane.rot[3] ?? 1,
       );
+      if (scene !== undefined) entry.visual.updateView(scene.camera);
+      const lights =
+        entry.visual.lights === undefined
+          ? undefined
+          : trafficLights(entry.spec, plane.speed, plane.descending, scene?.night ?? 0);
       entry.visual.update(
         {
           rotorAngle: entry.rotor,
@@ -320,8 +373,15 @@ export class AmbientAircraft {
           gearPosition: entry.gear,
           flapPosition: entry.flaps,
         } as unknown as AircraftStateData,
-        { ...INPUT, gear: plane.descending, flaps: plane.descending },
+        {
+          ...INPUT,
+          gear: plane.descending,
+          flaps: plane.descending,
+          ...(lights !== undefined ? { actuators: lights } : {}),
+        },
         plane.pos[1] ?? 0,
+        scene !== undefined ? { night: scene.night } : undefined,
+        scene?.time,
       );
     }
     for (const [id, entry] of this.active)

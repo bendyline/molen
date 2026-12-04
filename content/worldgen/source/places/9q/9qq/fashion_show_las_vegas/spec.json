@@ -1,0 +1,113 @@
+{
+  "id": "fashion_show_las_vegas",
+  "assetId": "molen.worldgen.structure.fashion_show_las_vegas",
+  "title": "Fashion Show Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1716,
+    "latitude": 36.12724
+  },
+  "visualBrief": "Tilting silver ellipsoid canopy · Two slender supports over an open Strip plaza · Mapped mall and lifted Strip gallery",
+  "size": [
+    320.0295104980469,
+    45.71697688102722,
+    602.4368896484375
+  ],
+  "actualBounds": {
+    "min": [
+      -160.33702087402344,
+      -2.799999952316284,
+      -301.0562438964844
+    ],
+    "max": [
+      159.69248962402344,
+      42.91697692871094,
+      301.3806457519531
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.openstreetmap.org/way/180584255",
+    "https://www.openstreetmap.org/way/1421449927",
+    "https://www.openstreetmap.org/relation/19447588",
+    "https://www.bharathgowda.in/pdf/IASS%20Cloud%20paper.pdf",
+    "https://www.ggp.com/en/our-properties/fashion-show-las-vegas-277/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1716,
+      36.12724
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Retained main mall, Strip gallery and the Cloud with its two column openings.",
+    "terrainElevation": 634.4,
+    "terrainBasis": "Retained Protomaps and original effective zoom 13 elevation under standard World Explorer fitting.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/fashion_show_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Representative façade, roof details and column casing. The Cloud uses the inventoried outline and published slopes. Public footways and bridges remain native."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        128,
+        19,
+        350
+      ],
+      "lookAt": [
+        -23,
+        19,
+        238
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2329,
+    "vertices": 4575,
+    "materials": 4,
+    "bytes": 195420,
+    "sha256": "sha256:43c0e027a7368a2076802e771a9df8044d8402ccb7af4db30df41b5499135e78"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "id": "changchun_former_state_council",
+  "assetId": "molen.worldgen.structure.changchun_former_state_council",
+  "title": "Former Manchukuo State Council Building",
+  "category": "civic building",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 125.30313,
+    "latitude": 43.8743
+  },
+  "visualBrief": "A stone institutional building with a tall central pagoda-like roof tower, monumental classical entrance columns, projecting wings and a long formal facade.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the portico on Xinmin Street. Confirm exact street bearing, stair grade and relationship to the current university complex."
+  },
+  "sourceFacts": {
+    "originalUse": "State Council building"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://zhuanti.cnjiwang.com/ztgdwm/wmnr/202502/3925975.html",
+    "https://www.sucaisucai.com/sucai/06052923.html",
+    "https://mapcarta.com/W297866376",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      125.30313,
+      43.8743
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/297866376",
+    "sourceDocument": "site-reference.json",
+    "note": "The exact mapped historic State Council building in the Jilin University district is physically separate from Tongde Hall and other preserved institutional buildings."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wz/wzc/changchun_former_state_council/models/changchun-former-state-council.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "block": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.78
+          },
+          "under": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "state-council-and-roof-tower",
+      "position": [
+        97,
+        45,
+        139
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "stone-columns",
+      "position": [
+        26,
+        10,
+        70
+      ],
+      "lookAt": [
+        0,
+        16,
+        6
+      ],
+      "fov": 53
+    },
+    {
+      "name": "green-tiers-and-wings",
+      "position": [
+        -78,
+        86,
+        -106
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    146.32000732421875,
+    45.56999969482422,
+    63.369998931884766
+  ],
+  "actualBounds": {
+    "min": [
+      -73.16000366210938,
+      0,
+      -31.489999771118164
+    ],
+    "max": [
+      73.16000366210938,
+      45.56999969482422,
+      31.8799991607666
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8696,
+    "vertices": 20800,
+    "materials": 7,
+    "bytes": 857348,
+    "sha256": "sha256:7a5fa515c4eb8fc2c77135384107cf9d0b8c5c2abd3b360ae8d374c1172db179"
+  }
+}

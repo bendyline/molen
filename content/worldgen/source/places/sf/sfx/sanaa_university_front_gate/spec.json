@@ -1,0 +1,202 @@
+{
+  "id": "sanaa_university_front_gate",
+  "assetId": "molen.worldgen.structure.sanaa_university_front_gate",
+  "title": "Sana’a University New Campus Front Gate",
+  "category": "university gateway",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.187593,
+    "latitude": 15.367715
+  },
+  "visualBrief": "A red and brown masonry university gate with two wide traffic arches, pale stepped trim, a sculpted open-book crown and three stone piers. Temporary banners are excluded.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "World Bank Zone 1 supplies a campus-sector position adjacent to the photographed public gateway. The draft faces the external approach eastward. The mapped university campus polygon is wider than the gate and does not establish an exact gate anchor."
+  },
+  "sourceFacts": {
+    "publishedFrontGatePhotoYear": 2010,
+    "publicFieldReviewYear": 2023
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Sana%27a_New_University.JPG",
+    "https://documents1.worldbank.org/curated/en/099202501312333133/pdf/P1757910565c060d08bba0f78aad499249.pdf#page=14",
+    "https://mapcarta.com/30490906",
+    "https://su.edu.ye/37145/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      44.187593,
+      15.367715
+    ],
+    "heading": 1.55,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/30490906",
+    "sourceDocument": "site-reference.json",
+    "note": "World Bank Zone 1 supplies a campus-sector position adjacent to the photographed public gateway. The draft faces the external approach eastward. The mapped university campus polygon is wider than the gate and does not establish an exact gate anchor. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sf/sfx/sanaa_university_front_gate/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "brick_longformat",
+        "slot": "wall",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "page": {
+        "graph": "stone_marble",
+        "slot": "roof",
+        "roughness": 0.82,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "page": {
+            "graph": "stone_marble",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        39,
+        20,
+        50
+      ],
+      "lookAt": [
+        0,
+        5.4,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -38,
+        24,
+        -47
+      ],
+      "lookAt": [
+        0,
+        5.4,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        15,
+        4.3,
+        28
+      ],
+      "lookAt": [
+        0,
+        5,
+        2
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    39.7599983215332,
+    12.359999656677246,
+    4.820000171661377
+  ],
+  "actualBounds": {
+    "min": [
+      -19.8799991607666,
+      0,
+      -2.4100000858306885
+    ],
+    "max": [
+      19.8799991607666,
+      12.359999656677246,
+      2.4100000858306885
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 840,
+    "vertices": 1680,
+    "materials": 4,
+    "bytes": 73460,
+    "sha256": "sha256:c5c401f65b2ea8975dca1a3cb4e73dd96bbb2347cc24228f8c734b6b017a9229"
+  }
+}

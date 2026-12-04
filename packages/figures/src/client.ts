@@ -18,12 +18,15 @@ export { applyPose, figureBodyToSkinnedMesh, figureGeometry } from './client/upl
 export type { FigureAnchor, FigureData, FigureMode, FigureStateData } from './kernel/components';
 export { descriptorKey, resolveFigureDescriptor } from './kernel/descriptor';
 export { figureStrideRate, strideRateFor } from './kernel/gait';
+export type { FigureHusk, FigureHuskOptions } from './kernel/husk';
+export { figureHusk } from './kernel/husk';
 export type { FigurePose, PoseEvalOptions } from './kernel/pose';
 export { evaluatePose, worldToFigure } from './kernel/pose';
 export { cycleRiderPose } from './kernel/riding';
 export type { FigureRig } from './kernel/rig';
 export { figureSeed } from './kernel/seed';
 export type { FigureTier } from './kernel/skinned-mesh-builder';
+export { FIGURE_STROKE_LENGTH, figureStrokeRate } from './kernel/swim';
 export type { ResolvedFigureDescriptor } from './kernel/types';
 
 // A browser page validates scenes before it mounts: registering here means importing the

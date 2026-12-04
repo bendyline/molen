@@ -1,0 +1,419 @@
+{
+  "reviewedOn": "2026-12-02",
+  "status": "approved-preview",
+  "scope": "Medium-fi exterior",
+  "app": "World Explorer WebGL",
+  "asset": "molen.worldgen.structure.baotou_olympic_sports_centre_stadium",
+  "sourceHash": "sha256:13dbd63db35ccdf1d272546d8fdc5c7c3c4dd62838fb4c60812ecfd8e988370d",
+  "runtimeHash": "sha256:5f5738f9f4ab6eced096ee3a83cf442a4e7a57541cb20b7899052f011d7fd55d",
+  "placement": "content/earth/source/placements/wr/wrn/baotou.olympic.sports.centre.stadium.json",
+  "site": {
+    "anchor": [
+      109.91447657346725,
+      40.62684530256353
+    ],
+    "heading": 0,
+    "elevation": 1045.9678,
+    "datum": "sea-level"
+  },
+  "findings": "The 31-vertex annular stadium fits its retained outline, with separately shaped east and west silver canopies and two open seating levels. The native pitch markings remain visible and unobstructed. A corrected track surrounds the field at the rendered grade. The independently placed indoor hall and the retained stadium loop stay visible in the standard view.",
+  "limitations": "Roof sections, seating blocks and approach details are medium-fi approximations. Retained z15 vector data interpolates the z13 parent terrain, and the new track follows rendered grade. Some small procedural plants outside the playing lines remain around the stadium. The reviewed model covers the exterior and open viewing bowl.",
+  "map": {
+    "namedStadium": "way/479470073",
+    "ownedAnnulus": "relation/9090858",
+    "nativeBuilding": 52776567224106,
+    "perimeterVertices": 31,
+    "innerVertices": 21,
+    "bowlSquareMetres": 28027.22926369674,
+    "heading": 0,
+    "axis": "Mapped north–south pitch axis. Local +X east, +Z south.",
+    "pitchRetained": 35184989568654,
+    "trackPitchOverlapSquareMetres": 0,
+    "independentBuildingOverlaps": [],
+    "independentRoadCrossings": [],
+    "independentIndoorHall": {
+      "retainedFeature": 35184851558902,
+      "activePose": {
+        "id": "baotou.olympic.sports.centre.indoor.hall",
+        "title": "Baotou Olympic Sports Centre Indoor Hall",
+        "asset": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
+        "anchor": [
+          109.91107553243637,
+          40.62995630000108
+        ],
+        "heading": -1.5707963267948966,
+        "datum": "sea-level",
+        "elevation": 1047.0359,
+        "bounds": [
+          109.9104,
+          40.6294,
+          109.91179,
+          40.63047
+        ],
+        "replaceFootprint": false,
+        "buildingCutout": {
+          "minimumCoverage": 0.98,
+          "outline": [
+            [
+              -51.2142,
+              4.079
+            ],
+            [
+              -49.4013,
+              -14.7298
+            ],
+            [
+              -41.2433,
+              -31.9522
+            ],
+            [
+              -27.6466,
+              -45.3223
+            ],
+            [
+              -10.4241,
+              -53.2537
+            ],
+            [
+              8.3846,
+              -55.0666
+            ],
+            [
+              26.7402,
+              -50.3078
+            ],
+            [
+              42.3764,
+              -39.4304
+            ],
+            [
+              53.4803,
+              -24.2474
+            ],
+            [
+              58.6924,
+              -5.8919
+            ],
+            [
+              57.7859,
+              11.5572
+            ],
+            [
+              51.4408,
+              27.6466
+            ],
+            [
+              40.5635,
+              41.2433
+            ],
+            [
+              25.8337,
+              50.5344
+            ],
+            [
+              8.8379,
+              54.84
+            ],
+            [
+              -8.6112,
+              53.7069
+            ],
+            [
+              -24.7007,
+              47.1352
+            ],
+            [
+              -38.0707,
+              35.8046
+            ],
+            [
+              -47.1352,
+              21.0749
+            ]
+          ]
+        },
+        "mapIdentity": {
+          "names": [
+            "Baotou Olympic Sports Centre Indoor Hall",
+            "包头市体育馆"
+          ]
+        },
+        "orientation": "fixed",
+        "minLevel": 12,
+        "status": "preview",
+        "source": "https://www.openstreetmap.org/way/479470070"
+      },
+      "assetLod": "district"
+    },
+    "retainedLoopRoad": 35184909062482
+  },
+  "terrain": {
+    "fixture": ".artifacts/top-100-landmarks/native-review-terrain/baotou-sports-and-theater-screening",
+    "method": "Keep the native source tile address. Child grids interpolate the retained parent wherever exact elevation is absent. They add no survey detail.",
+    "tile": [
+      15,
+      26388,
+      12330
+    ],
+    "viewWindow": [
+      109.90745,
+      40.62535,
+      109.9179,
+      40.63047
+    ],
+    "foundationSamples": 93,
+    "foundationClearanceMetres": [
+      -6.705,
+      -1.521
+    ],
+    "trackGrade": {
+      "renderedProbes": 600,
+      "rawToRenderedOffsetMetres": [
+        -0.036,
+        0.488
+      ],
+      "originalReceipt": ".artifacts/next-200-landmarks/parallel-baotou-stadium/native-track-grade/track-grade.json",
+      "sourceTerrainScope": "The stadium mesh lies on the retained pitch surrounds and fits the drawn surface. World Explorer renders the original pitch."
+    },
+    "trackProbes": [
+      {
+        "x": -39,
+        "z": 0,
+        "track": 1047.22,
+        "surface": 1047.065,
+        "clearance": 0.155
+      },
+      {
+        "x": 39,
+        "z": 0,
+        "track": 1047.289,
+        "surface": 1047.134,
+        "clearance": 0.155
+      },
+      {
+        "x": -46,
+        "z": 0,
+        "track": 1048.235,
+        "surface": 1048.096,
+        "clearance": 0.138
+      },
+      {
+        "x": 46,
+        "z": 0,
+        "track": 1047.805,
+        "surface": 1047.65,
+        "clearance": 0.155
+      },
+      {
+        "x": 0,
+        "z": 82,
+        "track": 1048.654,
+        "surface": 1048.499,
+        "clearance": 0.155
+      },
+      {
+        "x": 0,
+        "z": -82,
+        "track": 1046.303,
+        "surface": 1046.148,
+        "clearance": 0.155
+      },
+      {
+        "x": 0,
+        "z": 89,
+        "track": 1048.497,
+        "surface": 1048.327,
+        "clearance": 0.17
+      },
+      {
+        "x": 0,
+        "z": -89,
+        "track": 1046.739,
+        "surface": 1046.581,
+        "clearance": 0.158
+      }
+    ],
+    "pitchProbes": [
+      {
+        "x": -25,
+        "z": -45,
+        "surface": 1046.67
+      },
+      {
+        "x": 25,
+        "z": -45,
+        "surface": 1046.055
+      },
+      {
+        "x": 25,
+        "z": 45,
+        "surface": 1047.38
+      },
+      {
+        "x": -25,
+        "z": 45,
+        "surface": 1046.857
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "surface": 1046.148
+      },
+      {
+        "x": 0,
+        "z": -47,
+        "surface": 1045.727
+      },
+      {
+        "x": 0,
+        "z": 48,
+        "surface": 1047.601
+      },
+      {
+        "x": -33,
+        "z": 0,
+        "surface": 1046.192
+      },
+      {
+        "x": 32,
+        "z": 0,
+        "surface": 1046.619
+      }
+    ],
+    "pavement": [
+      {
+        "x": -37.618,
+        "z": -169.336,
+        "surface": 1050.754
+      },
+      {
+        "x": 135.514,
+        "z": -29.063,
+        "surface": 1046.124
+      },
+      {
+        "x": -39.884,
+        "z": 163.103,
+        "surface": 1047.572
+      },
+      {
+        "x": -148.431,
+        "z": 27.137,
+        "surface": 1044.776
+      }
+    ]
+  },
+  "references": [
+    {
+      "url": "https://www.nmgesports.com/venue/118/8/1/order.shtml",
+      "role": "Official venue dimensions, 52.826 m peak, distinct east and west asymmetrical rising crescent canopies, two tiers and published exterior and bowl photographs."
+    },
+    {
+      "url": "https://www.nfty.com.cn/index.php?a=index&aid=711&c=View&m=home",
+      "role": "Contractor’s finished venue portfolio and 400 m running track."
+    },
+    {
+      "url": "https://www.baotounews.com.cn/445807/445798/2026/04/43194467.html",
+      "role": "2026 city press photos and reporting confirm retained infield, renewed running track and two tiers."
+    },
+    {
+      "url": "https://www.baotounews.com.cn/443566/2026/07/44336850.html",
+      "role": "July 2026 city report describes renewed red and blue spectator seating and resumed track preparation."
+    },
+    {
+      "url": "https://mousoukai-shenzhen.hatenablog.com/entry/2023/06/24/191108",
+      "role": "2023 oblique aerial shows open central pitch and the independent silver indoor dome separated by public space."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/479470073",
+      "role": "Named stadium POI in the retained tile, distinct from the indoor hall."
+    },
+    {
+      "url": "https://www.openstreetmap.org/relation/9090858",
+      "role": "Thirty-one vertex retained stadium annulus and separate mapped pitch."
+    }
+  ],
+  "sharedMaterialViews": [
+    {
+      "name": "baotou_olympic_sports_centre_stadium-front",
+      "pngHash": "sha256:d7ef764a1fe44c98b52afba33715b22d99686966b3e71e4eb1e67ceb7959c5cc",
+      "surfaceBindings": {
+        "matgraph:molen.worldgen.material.concrete_plain": 2,
+        "matgraph:molen.worldgen.material.metal_standing_seam": 1,
+        "matgraph:molen.worldgen.material.metal_painted": 1,
+        "matgraph:molen.worldgen.material.concrete_panel": 1,
+        "matgraph:molen.worldgen.material.window_grid": 1
+      }
+    },
+    {
+      "name": "baotou_olympic_sports_centre_stadium-rear",
+      "pngHash": "sha256:c8cf4730af1fcbe1e9e137b378fd50521aa8b228fe2662768556925d719fab0c",
+      "surfaceBindings": {
+        "matgraph:molen.worldgen.material.concrete_plain": 2,
+        "matgraph:molen.worldgen.material.metal_standing_seam": 1,
+        "matgraph:molen.worldgen.material.metal_painted": 1,
+        "matgraph:molen.worldgen.material.concrete_panel": 1,
+        "matgraph:molen.worldgen.material.window_grid": 1
+      }
+    }
+  ],
+  "detailLevels": [
+    {
+      "name": "skyline",
+      "hash": "sha256:783684d95aa92852d2d72041f0aae9030e049c7afdbe2798ddb5b6984668a489",
+      "triangles": 928
+    },
+    {
+      "name": "district",
+      "hash": "sha256:6f63a8ac8d05a60863bd1cb33060bf14332ce3b7bf4d0ae6cb718e51371e92b4",
+      "triangles": 2608
+    },
+    {
+      "name": "street",
+      "hash": "sha256:fbe7617965814ac21213c68addfc3b3adefdd79b6c1159acf2c421df61d2cfcf",
+      "triangles": 8376
+    },
+    {
+      "name": "closeup",
+      "hash": "sha256:e4be12752d8256072ad4520a8d1fc82b3acdea10c130ee847f90d70b9adbea6d",
+      "triangles": 15504
+    }
+  ],
+  "frames": [
+    {
+      "name": "north-forecourt",
+      "screenshot": ".artifacts/next-200-landmarks/parallel-baotou-stadium/native-final/north-forecourt.png",
+      "browserReceipt": ".artifacts/next-200-landmarks/parallel-baotou-stadium/native-final/north-forecourt.json",
+      "frameHash": "sha256:1b9792d4b6f0a998c4fb56bb0548fa98e0e65d992a510f5d171d3272cffca766",
+      "tier": "closeup"
+    },
+    {
+      "name": "west-crescent",
+      "screenshot": ".artifacts/next-200-landmarks/parallel-baotou-stadium/native-final/west-crescent.png",
+      "browserReceipt": ".artifacts/next-200-landmarks/parallel-baotou-stadium/native-final/west-crescent.json",
+      "frameHash": "sha256:44b89ce50254d9fadd49941071dc144ab2b9a9497f4249a5096ccbe635ecd011",
+      "tier": "closeup"
+    },
+    {
+      "name": "open-bowl",
+      "screenshot": ".artifacts/next-200-landmarks/parallel-baotou-stadium/native-final/open-bowl.png",
+      "browserReceipt": ".artifacts/next-200-landmarks/parallel-baotou-stadium/native-final/open-bowl.json",
+      "frameHash": "sha256:22a2c1e0a607212aef5bece4761cef281dd815a3e1c32c7eeb3443491d7d8370",
+      "tier": "closeup"
+    },
+    {
+      "name": "independent-indoor-hall",
+      "screenshot": ".artifacts/next-200-landmarks/parallel-baotou-stadium/native-final/independent-indoor-hall.png",
+      "browserReceipt": ".artifacts/next-200-landmarks/parallel-baotou-stadium/native-final/independent-indoor-hall.json",
+      "frameHash": "sha256:1aa1218d515d804647ab79e5de6fd73249c1a3f27fa6e37fa4a9f55d347a4fdb",
+      "tier": "closeup"
+    },
+    {
+      "name": "pitch-and-track",
+      "screenshot": ".artifacts/next-200-landmarks/parallel-baotou-stadium/native-final/pitch-and-track.png",
+      "browserReceipt": ".artifacts/next-200-landmarks/parallel-baotou-stadium/native-final/pitch-and-track.json",
+      "frameHash": "sha256:9691909702153301e21717ac8927b35d4e2295113fd2f381dd03a255379b00c4",
+      "tier": "closeup"
+    }
+  ]
+}

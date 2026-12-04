@@ -1,0 +1,299 @@
+{
+  "id": "saint_louis_central_library",
+  "assetId": "molen.worldgen.structure.saint_louis_central_library",
+  "title": "St. Louis Central Library",
+  "category": "public library",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.19946,
+    "latitude": 38.63076
+  },
+  "visualBrief": "The granite Cass Gilbert library, with triple arched Olive Street entrance and a modern Locust Street approach.",
+  "size": [
+    79.21894073486328,
+    16.59999978542328,
+    90.54229354858398
+  ],
+  "actualBounds": {
+    "min": [
+      -40.44458770751953,
+      -1.149999976158142,
+      -39.84229278564453
+    ],
+    "max": [
+      38.77435302734375,
+      15.449999809265137,
+      50.70000076293945
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X runs toward North 13th Street. +Z faces Olive Street.",
+    "origin": "Site center at the fitted base datum"
+  },
+  "sourceFacts": {
+    "opened": 1912,
+    "architect": "Cass Gilbert",
+    "restorationCompleted": 2012,
+    "exteriorMainSteps": 30,
+    "mappedLightCourtOpenings": 5
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.openstreetmap.org/relation/18049260",
+    "https://www.slpl.org/accessibility-and-accommodations/",
+    "https://www.cannondesign.com/work/st-louis-public-library-central-library",
+    "https://www.loc.gov/item/mo1087/",
+    "https://central.slpl.org/design.html",
+    "https://www.slpl.org/wp-content/uploads/sites/26/2024/07/IFB-24-999200-Snow-Removal-Services.pdf#page=16",
+    "https://www.openstreetmap.org/way/1315772437",
+    "https://www.slpl.org/wp-content/uploads/sites/26/2024/10/IFB-24-007037-PEOPLE-COUNTING-SYSTEMS.pdf#page=34",
+    "https://whc.unesco.org/en/list/198/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -90.19946,
+      38.63076
+    ],
+    "heading": -0.2561513825656035,
+    "groundModelY": 0,
+    "elevationMeters": 143.57,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0cba30baee8c6cc529b215fa0f346cd08e4efe7d3b52b45307fc51aafbbb632d",
+    "source": "https://www.openstreetmap.org/relation/18049260",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The historic granite library faces Olive Street, with a separate Locust Street approach. Five mapped light courts remain open."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Stone articulation, the roof interior group and the accessible ramp use representative exterior proportions and retained terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "olive-front",
+      "position": [
+        71,
+        41,
+        107
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 35
+    },
+    {
+      "name": "courtyard-roof",
+      "position": [
+        -44,
+        67,
+        -64
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "olive-entry",
+      "position": [
+        -13,
+        7,
+        68
+      ],
+      "lookAt": [
+        0,
+        7,
+        27
+      ],
+      "fov": 44
+    },
+    {
+      "name": "locust-approach",
+      "position": [
+        42,
+        14,
+        -54
+      ],
+      "lookAt": [
+        3,
+        6,
+        -31
+      ],
+      "fov": 42
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9y/9yz/saint_louis_central_library/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "panels": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.81,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.69,
+        "metallic": 0.28
+      },
+      "copper": {
+        "slot": "trim",
+        "graph": "metal_copper",
+        "roughness": 0.64,
+        "metallic": 0.26
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.23,
+        "metallic": 0.12
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "panels": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.28
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.64,
+            "metallic": 0.26
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "panels": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.28
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.64,
+            "metallic": 0.26
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3095,
+    "vertices": 6587,
+    "materials": 6,
+    "bytes": 277992,
+    "sha256": "sha256:903ea892c86ed4863f01f0eec9b3ff4cc33f9209a2e0a5dd6af7066d9e6161a9"
+  }
+}

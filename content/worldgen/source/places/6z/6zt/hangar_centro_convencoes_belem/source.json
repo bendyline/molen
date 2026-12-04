@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hangar_centro_convencoes_belem",
+  "kind": "static-structure",
+  "title": "Hangar Centro de Convenções da Amazônia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hangar_centro_convencoes_belem",
+        "output": "assets/places/6z/6zt/hangar_centro_convencoes_belem/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b664393f1ccba317b105372b6cc55086d7cf782c985026124f5eb449307bc68d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "plan",
+        "path": "models/plan.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

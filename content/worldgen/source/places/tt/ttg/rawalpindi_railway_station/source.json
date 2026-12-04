@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rawalpindi_railway_station",
+  "kind": "static-structure",
+  "title": "Rawalpindi railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rawalpindi_railway_station",
+        "output": "assets/places/tt/ttg/rawalpindi_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c6f33c1ed1aa1682e9e2c152d49017d6eb579a2606a0fd661c711bfa4cdc330"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/saddar-station-arches-and-gables.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

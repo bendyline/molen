@@ -425,3 +425,23 @@ describe('capability teardown', () => {
     expect(takeKeyframe(w).plugins.plugin).toBeUndefined();
   });
 });
+
+describe('event retention', () => {
+  it('keeps events for the next delta by default, and none when retainEvents is false', () => {
+    const run = (retainEvents?: boolean) => {
+      const w = new World({
+        tickRate: 30,
+        ...(retainEvents === undefined ? {} : { retainEvents }),
+      });
+      const heard: string[] = [];
+      w.on('bump', (event) => heard.push(event.type));
+      w.addSystem((world) => world.emit('bump', { n: 1 }), { name: 'bumper' });
+      w.stepN(3);
+      return { heard, events: takeDelta(w, 0).events };
+    };
+    expect(run().events).toHaveLength(3);
+    const quiet = run(false);
+    expect(quiet.heard).toEqual(['bump', 'bump', 'bump']);
+    expect(quiet.events).toEqual([]);
+  });
+});

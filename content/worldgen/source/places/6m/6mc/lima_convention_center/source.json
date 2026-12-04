@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lima_convention_center",
+  "kind": "static-structure",
+  "title": "Lima Convention Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lima_convention_center",
+        "output": "assets/places/6m/6mc/lima_convention_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f3c2e96b2677b6ba906348747229182363a8a1fd76704ced4402ba438e0b3951"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/lima-convention.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

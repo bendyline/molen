@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cticc_east_cape_town",
+  "kind": "static-structure",
+  "title": "Cape Town International Convention Centre East",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cticc_east_cape_town",
+        "output": "assets/places/k3/k3v/cticc_east_cape_town/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a23f33118633a88d4c01e0e4ace7be677f8923295cb11f2a5beb9ec439ec3b4b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

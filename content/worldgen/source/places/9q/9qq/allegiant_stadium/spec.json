@@ -1,0 +1,114 @@
+{
+  "id": "allegiant_stadium",
+  "assetId": "molen.worldgen.structure.allegiant_stadium",
+  "title": "Allegiant Stadium",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.183331706961,
+    "latitude": 36.09073344642924
+  },
+  "visualBrief": "Low graphite ovoid shell · Pale translucent roof crown · North lanai glazing and silver side ribbons",
+  "size": [
+    253.48699951171875,
+    71.90000295639038,
+    284.8730010986328
+  ],
+  "actualBounds": {
+    "min": [
+      -126.87999725341797,
+      -3.0999999046325684,
+      -142.2830047607422
+    ],
+    "max": [
+      126.60700225830078,
+      68.80000305175781,
+      142.58999633789062
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/Allegiant_Stadium",
+    "https://www.lvstadiumauthority.com/docs/2020/09/17/6d-Allegiant%20Stadium%20by%20the%20Numbers.pdf",
+    "https://www.rios.com/projects/allegiant-stadium/",
+    "https://www.openstreetmap.org/way/691478555",
+    "https://www.openstreetmap.org/way/1249542290",
+    "https://www.allegiantstadium.com/stadium-maps"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.183331706961,
+      36.09073344642924
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "mappedFootprint": "Retained named W691478555 stadium envelope and W1249542290 roof control.",
+    "terrainElevation": 666.8,
+    "terrainBasis": "Standard retained World Explorer terrain with effective location-specific zoom-13 relief.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/allegiant_stadium/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The ETFE roof profile, northern lanai and exterior ribbons are approximate. Gate buildings, plazas, paths and streets retain native map coverage."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        37.88655242919922,
+        3,
+        188.21765625
+      ],
+      "lookAt": [
+        -0.13649749755859375,
+        22,
+        0.15349578857421875
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1052,
+    "vertices": 2156,
+    "materials": 4,
+    "bytes": 93020,
+    "sha256": "sha256:d445910260662ee907d6c2115f79359c26ff3570ea85fc200dc4ad198af9375e"
+  }
+}

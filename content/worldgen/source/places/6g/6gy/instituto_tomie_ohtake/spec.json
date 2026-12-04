@@ -1,0 +1,283 @@
+{
+  "id": "instituto_tomie_ohtake",
+  "assetId": "molen.worldgen.structure.instituto_tomie_ohtake",
+  "title": "Instituto Tomie Ohtake",
+  "category": "art center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -46.6946911,
+    "latitude": -23.5614712
+  },
+  "visualBrief": "Sculptural purple and red contours frame a dark arched museum entrance below a taller rounded blue-glass tower and a lighter backward-tapered office wing.",
+  "size": [
+    87,
+    85.5,
+    64
+  ],
+  "actualBounds": {
+    "min": [
+      -44,
+      0,
+      -34
+    ],
+    "max": [
+      43,
+      85.5,
+      30
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X toward the lower office wing",
+    "front": "+Z toward the Rua Coropés visitor entrance",
+    "origin": "Provisional public entrance zone under the coauthored exterior complex"
+  },
+  "sourceFacts": {
+    "openedYear": 2001,
+    "publishedSiteAreaSquareMeters": 7653,
+    "mainTowerFloors": 22,
+    "secondaryTowerFloors": 6,
+    "instituteAreaSquareMeters": 4400
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://ohtake.com.br/arquitetura/ohtake-cultural/",
+    "https://agenciantz.com.br/wp-content/uploads/2025/03/Instituto-Tomie-Ohtake_Institucional_V2.pdf#page=2",
+    "https://acervo.margs.rs.gov.br/wp-content/uploads/tainacan-items/365/202530/RT00867.pdf#page=48",
+    "https://www.institutotomieohtake.org.br/visite/",
+    "https://visite.museus.gov.br/instituicoes/instituto-tomie-ohtake/",
+    "https://guiamapa.com/sp/sao-paulo/pinheiros/rua-dos-coropes",
+    "https://whc.unesco.org/en/statesparties/br/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -46.6946911,
+      -23.5614712
+    ],
+    "heading": 1.91,
+    "groundModelY": 0,
+    "source": "https://visite.museus.gov.br/instituicoes/instituto-tomie-ohtake/",
+    "note": "Public museum position with approximate east-northeast frontage toward Rua Coropés, supported by the published Coropés street reference and museum address. Footprint, signed yard alignment and grade remain provisional."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The architect's 22- and 6-floor count guides the tower masses. Façade radius, tower heights, panel divisions and the ribbon curvature are exterior approximations.",
+    "The composed entrance, cultural base and two office masses are represented. Exhibition artwork, interiors, named signs and other tenant fit-outs are outside the model.",
+    "Standard-viewer terrain tile 15/12133/18591 is absent from the local cache."
+  ],
+  "qaCameras": [
+    {
+      "name": "coropes-entrance",
+      "position": [
+        -21,
+        5.6,
+        82
+      ],
+      "lookAt": [
+        0,
+        17,
+        9
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rounded-glazing",
+      "position": [
+        -73,
+        65,
+        44
+      ],
+      "lookAt": [
+        -13,
+        45,
+        -7
+      ],
+      "fov": 52
+    },
+    {
+      "name": "opposite-towers",
+      "position": [
+        89,
+        79,
+        -98
+      ],
+      "lookAt": [
+        4,
+        30,
+        -10
+      ],
+      "fov": 42
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gy/instituto_tomie_ohtake/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_boardformed",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.62,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.52,
+        "metallic": 0.15
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "blue": {
+        "slot": "window",
+        "localRef": "palette:#587aab",
+        "name": "blue curtain glazing",
+        "roughness": 0.21,
+        "metallic": 0.22
+      },
+      "smoky": {
+        "slot": "window",
+        "localRef": "palette:#52666c",
+        "name": "dark exhibition lobby windows",
+        "roughness": 0.27,
+        "metallic": 0.17
+      },
+      "lavender": {
+        "slot": "trim",
+        "localRef": "palette:#8f55a2",
+        "name": "sweeping purple entrance ribbon",
+        "roughness": 0.56,
+        "metallic": 0.04
+      },
+      "red": {
+        "slot": "wall",
+        "localRef": "palette:#a44647",
+        "name": "wine-red crown and theatre accents",
+        "roughness": 0.64,
+        "metallic": 0.03
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.52,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "blue": {
+            "slot": "window",
+            "localRef": "palette:#587aab",
+            "name": "blue curtain glazing",
+            "roughness": 0.21,
+            "metallic": 0.22
+          },
+          "smoky": {
+            "slot": "window",
+            "localRef": "palette:#52666c",
+            "name": "dark exhibition lobby windows",
+            "roughness": 0.27,
+            "metallic": 0.17
+          },
+          "lavender": {
+            "slot": "trim",
+            "localRef": "palette:#8f55a2",
+            "name": "sweeping purple entrance ribbon",
+            "roughness": 0.56,
+            "metallic": 0.04
+          },
+          "red": {
+            "slot": "wall",
+            "localRef": "palette:#a44647",
+            "name": "wine-red crown and theatre accents",
+            "roughness": 0.64,
+            "metallic": 0.03
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4548,
+    "vertices": 8816,
+    "materials": 9,
+    "bytes": 376704,
+    "sha256": "sha256:bb9f07f8bc4a7deed48ce543b92c4475705e82ebb3616d8ab422ab3a922a4528"
+  }
+}

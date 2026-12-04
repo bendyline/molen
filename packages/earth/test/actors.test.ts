@@ -163,6 +163,93 @@ describe('Earth view actors', () => {
     car.geometry.dispose();
   });
 
+  it('wades into water from the shore, swims where it is deep, and is drawn at the surface', () => {
+    const world = new World({ tickRate: 60, seed: 'actor-swims' });
+    const root = new THREE.Group();
+    // Land west of x = 0 at 100 m; map water east of it (surface 100), its bed made up from the
+    // shore: 5 cm at the waterline, 17 cm deeper a metre out. Nothing solid under the water.
+    const land = new THREE.Mesh(new THREE.BoxGeometry(60, 2, 60));
+    land.position.set(-30, 99, 0);
+    root.add(land);
+    const director = new EarthActorDirector({
+      toWorld: (latitude, longitude) => [longitude, latitude],
+      toGeo: (x, z) => ({ latitude: z, longitude: x }),
+      groundHeight: () => 100,
+      waterAt: (x) =>
+        x > 0 ? { height: 100, depth: 0.05 + 0.17 * x, kind: 'area' as const } : null,
+      emit: () => {},
+    });
+    director.attach({ world, root, isAreaReady: () => true });
+    director.api.add({
+      id: 'swimmer',
+      figure: PERSON,
+      latitude: 0,
+      longitude: -3,
+      behaviour: { kind: 'goTo', to: { latitude: 0, longitude: 20 } },
+    });
+    const seen = new Set<string>();
+    const frame = () => {
+      director.update(
+        1 / 60,
+        0,
+        [0, 102, 0],
+        { position: [0, 100, 0], heading: 0, vehicle: undefined, eye: [0, 101.7, 0] },
+        { visible: false },
+      );
+      seen.add(director.api.pose('swimmer')?.water ?? 'dry');
+    };
+    for (let i = 0; i < 60 * 30; i++) frame();
+    const pose = director.api.pose('swimmer');
+    expect([...seen]).toEqual(['dry', 'wading', 'swimming']);
+    expect(pose?.water).toBe('swimming');
+    expect(pose?.longitude).toBeGreaterThan(10);
+    // Its feet hang under the surface, never sinking through it.
+    expect(pose?.altitude).toBeGreaterThan(100 - 1.4);
+    expect(pose?.altitude).toBeLessThan(100 - 1.1);
+    // Afloat, it is drawn from the surface, where a swimmer's figure is anchored.
+    expect(world.get('swimmer', Transform)?.pos[1]).toBeCloseTo(100, 3);
+    director.dispose();
+    land.geometry.dispose();
+  });
+
+  it("strolls the open ground with wander on 'ground', and stands without footways otherwise", async () => {
+    const { view } = await mountView();
+    await pump(10);
+    const home = START;
+    const dog = view.actors.add({
+      id: 'dog',
+      figure: { preset: 'dog' as const },
+      ...home,
+      behaviour: { kind: 'wander', around: home, radius: 8, on: 'ground' },
+    });
+    const footway = view.actors.add({
+      id: 'stroller',
+      figure: PERSON,
+      ...view.toGeo(...(([x, z]) => [x + 20, z] as [number, number])(at(view, home))),
+      behaviour: { kind: 'wander', around: home, radius: 8 },
+    });
+    await pump(3);
+    const startDog = view.actors.pose(dog);
+    const startStroller = view.actors.pose(footway);
+    let travelled = 0;
+    let last = startDog;
+    for (let second = 0; second < 20; second++) {
+      await pump(60);
+      const pose = view.actors.pose(dog);
+      travelled += apart(view, last, pose);
+      last = pose;
+      // Within its radius of home (with a little steering overshoot).
+      expect(apart(view, pose, home)).toBeLessThan(8 * 1.25 + 1);
+    }
+    expect(travelled).toBeGreaterThan(4);
+    // No ambient walk network in this view: a footway stroller has nowhere to go.
+    expect(apart(view, startStroller, view.actors.pose(footway))).toBeLessThan(0.05);
+    expect(() =>
+      view.actors.setBehaviour(dog, { kind: 'wander', around: home, on: 'sky' as 'ground' }),
+    ).toThrow("'footways' or 'ground'");
+    view.dispose();
+  });
+
   it('follows the walker at a distance and jogs to catch up', async () => {
     const { view, changes } = await mountView();
     const [x, z] = await startWalking(view);
@@ -377,14 +464,14 @@ describe('Earth view actors', () => {
       seen.push(`${interaction.kind}:${interaction.id ?? ''}`);
       interaction.claim();
     });
-    view.input.map.press('KeyE');
-    view.input.map.release('KeyE');
+    view.input.map.press('KeyR');
+    view.input.map.release('KeyR');
     await pump(1);
     expect(seen).toEqual(['actor:talker']);
     off();
     // Unclaimed, nothing happens: the view does not board or leave anything.
-    view.input.map.press('KeyE');
-    view.input.map.release('KeyE');
+    view.input.map.press('KeyR');
+    view.input.map.release('KeyR');
     await pump(1);
     expect(view.mode).toBe('walk');
     // The reach changes at run time: a shorter one leaves the talker out of reach.

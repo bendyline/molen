@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.barnes_foundation_philadelphia",
+  "kind": "static-structure",
+  "title": "Barnes Foundation, Philadelphia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.barnes_foundation_philadelphia",
+        "output": "assets/places/dr/dr4/barnes_foundation_philadelphia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3b3056c61d81bc089250e1d2eb22faae7839b805447d90f0296ce9fcc5ba6092"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/barnes.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

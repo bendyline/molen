@@ -1,0 +1,225 @@
+{
+  "id": "palau_sant_jordi",
+  "assetId": "molen.worldgen.structure.palau_sant_jordi",
+  "title": "Palau Sant Jordi",
+  "category": "arena",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.152669,
+    "latitude": 41.363437
+  },
+  "visualBrief": "A broad glazed-ceramic dome with curved zinc ribs rises from a low stone and brick base on Montjuïc. Shallow concourse steps frame the Olympic arena approach.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points toward Plaça de Nemesi Ponsati from the main arena roof-center reference.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Arata Isozaki",
+    "structuralEngineer": "Julio Martínez Calzón with Mamoru Kawaguchi",
+    "opened": 1990,
+    "architecturalHeightMeters": 45,
+    "mainRoofWidthMeters": 126,
+    "mainRoofLengthMeters": 140,
+    "mainRoofMaximumSpansMeters": [
+      105.6,
+      127.8
+    ],
+    "structuralSystem": "Pantadome",
+    "finishes": "Glazed ceramic, zinc, brick and travertine"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.mc2.es/en/proyect/sant-jordi-sports-arena/",
+    "https://www.arquitecturacatalana.cat/es/obras/palau-sant-jordi",
+    "https://www.pritzkerprize.com/sites/default/files/inline-files/2019PritzkerPrize_ImageBook.pdf#page=19",
+    "https://www.theiet.org/media/8755/smart-buildings-in-action.pdf#page=1",
+    "https://www.escofet.com/en/blog/arata-isozaki-1931-2022",
+    "https://palausantjordi.barcelona/en/palau-sant-jordi-celebrates-35-years-history-leading-venue-concerts-national-and-international",
+    "https://www2.poblesdecatalunya.cat/mapa_element.php?e=10262",
+    "https://bcnsostenible.cat/en/web/punt/palau-sant-jordi",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8289/6120.png",
+    "https://whc.unesco.org/en/statesparties/es/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      2.152669,
+      41.363437
+    ],
+    "heading": -0.182,
+    "groundModelY": 0,
+    "source": "https://www.mc2.es/en/proyect/sant-jordi-sports-arena/",
+    "sourceDocument": "site-reference.json",
+    "note": "The structural engineer’s project marker falls in the main roof area, near the independently published building midpoint. The bearing from that marker to the documented Plaça de Nemesi Ponsati coordinate suggests a 0.182 radian west-of-south direction. The thin approach coordinate is an address reference and the alignment remains provisional. The retained coarse terrain covers the center and south/west interfaces. Exact roof fit, eastern ground and street contact require native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sp/sp3/palau_sant_jordi/models/pantadome-arena.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "ground": {
+            "graph": "stone_travertine",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_glazed",
+            "slot": "roof",
+            "roughness": 0.61,
+            "metallic": 0.06
+          },
+          "zinc": {
+            "graph": "metal_standing_seam",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.18
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the main arena shell, ribbed roof, entrance glazing and approach stairs. The adjacent club, Olympic Ring precinct and venue interiors are external.",
+    "The roof is sized to the engineer’s enclosing rectangle and published height. Gate arrangement and seam pitch approximate completed photographs. Retained coarse elevations are documented as observations. Native review should fit the exact footprint and surrounding grade."
+  ],
+  "qaCameras": [
+    {
+      "name": "olympic-plaza-and-dome",
+      "position": [
+        112,
+        51,
+        191
+      ],
+      "lookAt": [
+        0,
+        21,
+        5
+      ],
+      "fov": 53
+    },
+    {
+      "name": "terraced-entrance",
+      "position": [
+        41,
+        8.1,
+        103
+      ],
+      "lookAt": [
+        0,
+        15,
+        36
+      ],
+      "fov": 62
+    },
+    {
+      "name": "pantadome-crown",
+      "position": [
+        -67,
+        150,
+        128
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "rear-shell-and-ribs",
+      "position": [
+        -124,
+        78,
+        -154
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    130.03199768066406,
+    45,
+    159.63999938964844
+  ],
+  "actualBounds": {
+    "min": [
+      -65.01599884033203,
+      0,
+      -72.23999786376953
+    ],
+    "max": [
+      65.01599884033203,
+      45,
+      87.4000015258789
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4786,
+    "vertices": 9144,
+    "materials": 6,
+    "bytes": 390332,
+    "sha256": "sha256:95ac61278e294fb87e26f1b9fcec9ea7814b8ab5e55a754e36d0c5ec6f938ad5"
+  }
+}

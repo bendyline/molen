@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wangjing_soho",
+  "kind": "static-structure",
+  "title": "Wangjing SOHO",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wangjing_soho",
+        "output": "assets/places/wx/wx4/wangjing_soho/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:57fc806d3d03ddd06ed3beeaeeb93adf00473be7207b9c1265b4147e38cfe66d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/three-peaks.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

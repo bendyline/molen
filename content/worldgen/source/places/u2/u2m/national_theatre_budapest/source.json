@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_theatre_budapest",
+  "kind": "static-structure",
+  "title": "National Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_theatre_budapest",
+        "output": "assets/places/u2/u2m/national_theatre_budapest/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:33f17c23c7a14a8b38ef0c9a935cdfe3c4dfb67a77d1d7f813f6a6c969df2686"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/national-theatre-budapest.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "site-geometry",
+        "path": "models/site-geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

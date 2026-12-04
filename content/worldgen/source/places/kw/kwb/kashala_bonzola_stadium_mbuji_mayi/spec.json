@@ -1,0 +1,232 @@
+{
+  "id": "kashala_bonzola_stadium_mbuji_mayi",
+  "assetId": "molen.worldgen.structure.kashala_bonzola_stadium_mbuji_mayi",
+  "title": "Stade Kashala Bonzola",
+  "category": "stadium",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.60523,
+    "latitude": -6.14518
+  },
+  "visualBrief": "An oval stadium bowl with exposed bright blue and concrete seating bands, open ends and one compact central stand roof. Include the pitch and outer stadium rim. Use the 2018 exterior for massing while treating seating coverage, current finish and sightlines as approximate.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z is the nominal short-end axis. The named stadium center is mapped, but the precise bearing of the pitch and its covered stand is pending native corner registration."
+  },
+  "sourceFacts": {
+    "reopenedAfterRehabilitationYear": 2018,
+    "reported2018Capacity": 22000,
+    "surface": "Synthetic football turf in published post-rehabilitation match photos",
+    "reportedCondition2026": "CAF inspected existing turf and drainage in January 2026; full completion or a new appearance was not verified"
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.mediacongo.net/publireportage-reportage-37754_le_stade_kashala_bonzola_enfin_operationnel.html",
+    "https://mapcarta.com/W666101066",
+    "https://www.radiookapi.net/node/193947",
+    "https://megaconstrucciones.net/?construccion=mbuji-mayi",
+    "https://acp.cd/sports/mbuji-mayi-infrastructures-sportives-visite-du-stade-kashala-bonzola-par-des-experts-de-la-caf/",
+    "https://actu7.cd/2024/01/07/mbuji-mayi-stade-kashala-bonzola-sieges-otes-bancs-de-reserve-delabres-murs-vetustes-un-patrimoine-delaisse/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      23.60523,
+      -6.14518
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W666101066",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z is the nominal short-end axis. The named stadium center is mapped, but the precise bearing of the pitch and its covered stand is pending native corner registration. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kw/kwb/kashala_bonzola_stadium_mbuji_mayi/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "wall": {
+        "graph": "concrete_panel",
+        "slot": "wall",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "blue": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.85,
+        "metallic": 0.06
+      },
+      "roof": {
+        "graph": "metal_corrugated",
+        "slot": "roof",
+        "roughness": 0.8,
+        "metallic": 0.14
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.78,
+        "metallic": 0.18
+      },
+      "turf": {
+        "localRef": "palette:#ffffff",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0,
+        "name": "Striped green football field"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "blue": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.85,
+            "metallic": 0.06
+          },
+          "roof": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0.14
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0.18
+          },
+          "turf": {
+            "localRef": "palette:#ffffff",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0,
+            "name": "Striped green football field"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        158,
+        119,
+        166
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -161,
+        109,
+        -148
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        -32,
+        14,
+        30
+      ],
+      "lookAt": [
+        -64,
+        10,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    151.50399780273438,
+    18.100000381469727,
+    196.51119995117188
+  ],
+  "actualBounds": {
+    "min": [
+      -75.75199890136719,
+      0,
+      -98.25559997558594
+    ],
+    "max": [
+      75.75199890136719,
+      18.100000381469727,
+      98.25559997558594
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5630,
+    "vertices": 16196,
+    "materials": 5,
+    "bytes": 653880,
+    "sha256": "sha256:06ee5fe45a094451a5df40d7e3ccfe2be15be4e82a7075b36886037be74688bf"
+  }
+}

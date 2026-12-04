@@ -1,0 +1,177 @@
+{
+  "id": "mit_kresge_auditorium",
+  "assetId": "molen.worldgen.structure.mit_kresge_auditorium",
+  "title": "Kresge Auditorium",
+  "category": "auditorium",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.09507,
+    "latitude": 42.35818
+  },
+  "visualBrief": "Three-point thin-shell roof over the central auditorium. Copper cladding on the curve of the restored roof. Tall glazed entrance under the concrete rim facing the MIT Chapel.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The entrance on the east side toward Saarinen’s chapel",
+    "origin": "Published reference point with local grade at zero"
+  },
+  "sourceFacts": {
+    "publishedRoofHeightFeet": 50,
+    "roofBearingPoints": 3,
+    "publicOpeningYear": 1955
+  },
+  "referencePages": [
+    "https://web.mit.edu/css/projects/kresge-building-w16.html",
+    "https://listart.mit.edu/sites/default/files/audio/transcripts/eero_saarinen_kresge_audio_transcript.pdf",
+    "https://mapcarta.com/22228594",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geometrySource": "Original procedural mesh based on measured design facts and appearance.",
+  "fidelityTarget": "medium-fi",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/drt/mit_kresge_auditorium/models/kresge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "shell": {
+            "graph": "metal_copper",
+            "slot": "roof",
+            "roughness": 0.66,
+            "metallic": 0.14
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.56,
+            "metallic": 0.18
+          },
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "auditorium curtain wall",
+            "slot": "window",
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              0.59,
+              0.71,
+              0.71,
+              0.66
+            ],
+            "roughness": 0.23,
+            "metallic": 0.04
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Shell outline and site slab dimensions are approximate pending the exact mapped footprint. Internal acoustic rigging, seating and chapel are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "east entrance under the concrete shell",
+      "position": [
+        43,
+        23,
+        57
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "three-point copper roof",
+      "position": [
+        -47,
+        39,
+        -40
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "glass façade and ribs",
+      "position": [
+        0,
+        15,
+        58
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "size": [
+    50.6483039855957,
+    15.709999769926071,
+    50.69560241699219
+  ],
+  "actualBounds": {
+    "min": [
+      -25.32415199279785,
+      -0.4699999988079071,
+      -29.142086029052734
+    ],
+    "max": [
+      25.32415199279785,
+      15.239999771118164,
+      21.553516387939453
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5724,
+    "vertices": 16740,
+    "materials": 5,
+    "bytes": 674596,
+    "sha256": "sha256:ddd17e3d89d9860409650f586592fcbbd50ac75d977b4ada45549d3619722248"
+  }
+}

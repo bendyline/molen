@@ -1,0 +1,194 @@
+{
+  "id": "depot_boijmans_van_beuningen_rotterdam",
+  "assetId": "molen.worldgen.structure.depot_boijmans_van_beuningen_rotterdam",
+  "title": "Depot Boijmans Van Beuningen",
+  "category": "public art collection depot",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 4.47113,
+    "latitude": 51.91395
+  },
+  "sourceFacts": {
+    "opened": 2021,
+    "buildingHeightMeters": 39.5,
+    "baseDiameterMeters": 40,
+    "roofDiameterMeters": 60,
+    "mirrorPanels": 1664
+  },
+  "visualBrief": "Mirrored vessel expanding from foot to roof. Gridded convex mirror panels and a recessed base entry. Low roof pavilion and green terrace with birch groups.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The trial entrance faces the Museumpark approach. The rounded footprint has a localized recessed portal to orient in imagery.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.boijmans.nl/en/about-us/buildings-of-boijmans/the-depot",
+    "https://www.boijmans.nl/en/news/design-by-mvrdv",
+    "https://www.boijmans.nl/en/visit/getting-here",
+    "https://mapcarta.com/N4879969842",
+    "https://whc.unesco.org/en/list/1441/maps/",
+    "https://mapcarta.com/N4879969842",
+    "https://whc.unesco.org/en/list/1441/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Published geometry controls the shell. The mirror panel cadence and roof vegetation are simplified for distance readability. Roof planting above the measured envelope represents height separately."
+  ],
+  "qaCameras": [
+    {
+      "name": "vessel profile and roof trees",
+      "position": [
+        72,
+        54,
+        86
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "reflective rear shell",
+      "position": [
+        -68,
+        58,
+        -83
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "entrance and mirror joints",
+      "position": [
+        13,
+        13,
+        64
+      ],
+      "lookAt": [
+        0,
+        19,
+        7
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u15/depot_boijmans_van_beuningen_rotterdam/models/depot-boijmans.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "mirror": {
+            "localRef": "palette:#d7dce0",
+            "name": "reflective convex mirror panels",
+            "slot": "wall",
+            "roughness": 0.115,
+            "metallic": 0.98,
+            "baseColorFactor": [
+              0.84,
+              0.88,
+              0.91,
+              1
+            ]
+          },
+          "joint": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0.09
+          },
+          "foot": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "lobby": {
+            "localRef": "palette:#ffffff",
+            "name": "clear entrance and rooftop glass",
+            "slot": "window",
+            "roughness": 0.33,
+            "metallic": 0.07
+          },
+          "foliage": {
+            "localRef": "palette:#ffffff",
+            "name": "roof birches and grasses",
+            "slot": "roof",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "bark": {
+            "graph": "wood_vertical",
+            "slot": "trim",
+            "roughness": 0.85,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    60.066001892089844,
+    46.72999954223633,
+    60.066001892089844
+  ],
+  "actualBounds": {
+    "min": [
+      -30.033000946044922,
+      0,
+      -30.033000946044922
+    ],
+    "max": [
+      30.033000946044922,
+      46.72999954223633,
+      30.033000946044922
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 12036,
+    "vertices": 23560,
+    "materials": 7,
+    "bytes": 996616,
+    "sha256": "sha256:f42a243c50b695c0a70a8b280b3c25a5955ff7b0f1fc78465e4d8633a204c98a"
+  }
+}

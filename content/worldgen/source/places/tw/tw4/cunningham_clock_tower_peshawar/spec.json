@@ -1,0 +1,223 @@
+{
+  "id": "cunningham_clock_tower_peshawar",
+  "assetId": "molen.worldgen.structure.cunningham_clock_tower_peshawar",
+  "title": "Cunningham Clock Tower",
+  "category": "clock tower",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 71.57576145,
+    "latitude": 34.00978984
+  },
+  "visualBrief": "A slender octagonal brick tower with cream banding, green arched shutters, a raised open balcony, round clock faces and a domed crown.",
+  "size": [
+    3.6585628986358643,
+    26.55000001192093,
+    3.6585628986358643
+  ],
+  "actualBounds": {
+    "min": [
+      -1.8292814493179321,
+      -0.550000011920929,
+      -1.8292814493179321
+    ],
+    "max": [
+      1.8292814493179321,
+      26,
+      1.8292814493179321
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces along the nominal southeast bazaar approach and +X faces northeast.",
+    "origin": "Center of the retained clock tower point at the local street datum."
+  },
+  "sourceFacts": [
+    "The federal Department of Archaeology identifies the tower in Peshawar and records its 1900 construction.",
+    "Photographs show the octagonal body, green shutters, pale balcony balusters and projecting clock level. A published account places the overall height at 26 m."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://doam.gov.pk/public/sites/4565",
+    "https://commons.wikimedia.org/wiki/File:Cunningham_clock_tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cunningham_clock_tower_Peshawar.jpg",
+    "https://en.wikipedia.org/wiki/Cunningham_Clock_Tower",
+    "https://mapcarta.com/N5755501822",
+    "https://whc.unesco.org/en/statesparties/pk/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      71.57576145,
+      34.00978984
+    ],
+    "heading": 0.596,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N5755501822",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The retained named point is the anchor. The signed façade angle is estimated from the bazaar approaches. The visible tower is centered on the street island, with room to pass on each side."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The octagonal masonry profile, balcony details and clock mechanisms are represented as an exterior reconstruction. The surrounding bazaar, utility wiring and signs are independent context. Base widths are inferred from photographs and available street space."
+  ],
+  "qaCameras": [
+    {
+      "name": "bazaar-approach",
+      "position": [
+        18,
+        13,
+        36
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "clock-and-cupola",
+      "position": [
+        -13,
+        19,
+        25
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "reverse",
+      "position": [
+        -18,
+        14,
+        -34
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tw/tw4/cunningham_clock_tower_peshawar/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "graph": "brick",
+        "slot": "wall",
+        "roughness": 0.87
+      },
+      "stone": {
+        "graph": "stone_sandstone",
+        "slot": "foundation",
+        "roughness": 0.89
+      },
+      "paint": {
+        "graph": "wood_plain",
+        "slot": "trim",
+        "roughness": 0.75
+      },
+      "clock": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.72
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.87
+          },
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "foundation",
+            "roughness": 0.89
+          },
+          "paint": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.75
+          },
+          "clock": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.87
+          },
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "foundation",
+            "roughness": 0.89
+          },
+          "paint": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.75
+          },
+          "clock": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.72
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2762,
+    "vertices": 4978,
+    "materials": 4,
+    "bytes": 215224,
+    "sha256": "sha256:12b38b6d035f4f2fa909352c7202361553ba9b51c1e4a35e1aa2423cb86c6d8c"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "sydney_town_hall",
+  "assetId": "molen.worldgen.structure.sydney_town_hall",
+  "title": "Sydney Town Hall",
+  "category": "civic",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 151.206323,
+    "latitude": -33.873235
+  },
+  "visualBrief": "The Victorian civic hall has a 55 m yellowblock sandstone clock tower, slate roof masses and repeating arches along ornate stone facades.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X points towards George Street and +Z towards Sydney Square.",
+    "origin": "Local Y 0 is the preliminary independent AHD 5 m center sample at 21.71 m."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 55,
+    "clockDiameterMetres": 2.5,
+    "turretColumns": 10,
+    "mainFacade": "George Street, east"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.cityofsydney.nsw.gov.au/building-facility-upgrades/sydney-town-hall-restoration",
+    "https://mhnsw.au/whats-on/events/town-hall-clock-tower-tour/",
+    "https://meetings.cityofsydney.nsw.gov.au/documents/s22027/Attachment%20A%20-%20Program%20and%20Plan%20of%20Works.pdf#page=3",
+    "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/protected-areas/world-heritage-listed-areas"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      151.206323,
+      -33.873235
+    ],
+    "heading": -0.087,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/104948253",
+    "sourceDocument": "site-reference.json",
+    "note": "The original Sydney tile has the Town Hall POI and complete building outline under the same vector ID. The dependent bare-earth AHD sample is 21.71 m versus 45.47 m in the composite tile. Use a bounded bare-earth preview and survey the George Street stair before activation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/r3/r3g/sydney_town_hall/models/town-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.89
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.79
+          },
+          "opening": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.73
+          },
+          "clock": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.77
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "This scope is the historic municipal building. The adjacent Town Hall House, St Andrew’s Cathedral and Queen Victoria Building remain separate.",
+    "The tower and clock dimensions are sourced. Roof heights, openings and stair profile use medium-fi estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "george-street",
+      "position": [
+        115,
+        41,
+        76
+      ],
+      "lookAt": [
+        1,
+        19,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "druitt-street",
+      "position": [
+        44,
+        35,
+        -104
+      ],
+      "lookAt": [
+        -11,
+        20,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "centennial-roof",
+      "position": [
+        -101,
+        88,
+        55
+      ],
+      "lookAt": [
+        -14,
+        19,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    97.4949951171875,
+    60,
+    56.879302978515625
+  ],
+  "actualBounds": {
+    "min": [
+      -62.56990051269531,
+      -5,
+      -30.320940017700195
+    ],
+    "max": [
+      34.92509460449219,
+      55,
+      26.55836296081543
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2263,
+    "vertices": 3881,
+    "materials": 5,
+    "bytes": 169992,
+    "sha256": "sha256:0d7cc9419f74bd6f912322495a7f1178a786fd192868a22c3cd77cfbaefe2191"
+  }
+}

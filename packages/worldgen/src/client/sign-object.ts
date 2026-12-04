@@ -15,13 +15,15 @@ export const SIGN_PLATE_PIXELS = 1.5;
  * `plateIndexCount` indices, the letters the rest. Thresholds are in pixels of the smallest name
  * and plate against the policy's viewport, whatever its pixel error. `material` is a sign
  * material (`createSignMaterialAsync`); its letters twin draws the letters. Geometry is owned
- * (`worldgenOwnedGeometry`); the materials are the caller's.
+ * (`worldgenOwnedGeometry`); the materials are the caller's. With `castShadow`, the plates
+ * (and anything else solid in the mesh, such as a free-standing sign's structure) cast shadows.
  */
 export function createSignMeshObject(
   signs: SignMeshBuffers,
   material: THREE.Material,
   policy?: ScreenSpaceLodPolicy,
   name = 'worldgen:signs',
+  options: { castShadow?: boolean } = {},
 ): THREE.Object3D {
   const attributes: Record<string, THREE.BufferAttribute | THREE.InterleavedBufferAttribute> = {
     position: new THREE.BufferAttribute(signs.positions, 3),
@@ -66,9 +68,11 @@ export function createSignMeshObject(
     mesh.position.copy(center).negate();
     mesh.updateMatrix();
     mesh.matrixAutoUpdate = false;
-    mesh.castShadow = false;
+    // Letters are blended over their plates and never cast; plates do when asked.
+    const casts = options.castShadow === true && drawn === material;
+    mesh.castShadow = casts;
     mesh.receiveShadow = true;
-    mesh.userData.shadowCaster = false;
+    mesh.userData.shadowCaster = casts;
     mesh.userData.worldgenOwnedGeometry = true;
     // Walked past and flown over, never stood on.
     mesh.userData.walkIgnore = true;

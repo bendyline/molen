@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.abuja_international_conference_centre",
+  "kind": "static-structure",
+  "title": "Bola Ahmed Tinubu International Conference Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/approach-fit.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.abuja_international_conference_centre",
+        "output": "assets/places/s1/s1t/abuja_international_conference_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a269197b3cc5fd98b745c9ec42393d38757c6b907c96b2b2444b7b887f14bd14"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

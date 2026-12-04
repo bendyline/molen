@@ -6,6 +6,7 @@ import { validateByKind } from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
 import { generateBuilding } from '../../src/kernel/building';
 import {
+  BUILDING_MATERIAL_MEANS,
   distantBuildingLook,
   GLASS_SHEEN,
   glazingFraction,
@@ -54,7 +55,13 @@ describe('distant building looks', () => {
       name.endsWith('.matgraph.json'),
     );
     const ids = files.map((name) => name.replace('.matgraph.json', '')).sort();
-    expect(Object.keys(SHARED_MATERIAL_MEANS).sort()).toEqual(ids);
+    // Every graph has a row in one table: the shared one, or the building-only one, which the
+    // landmark detail levels do not hash.
+    const means = { ...SHARED_MATERIAL_MEANS, ...BUILDING_MATERIAL_MEANS };
+    expect(Object.keys(means).sort()).toEqual(ids);
+    expect(
+      Object.keys(BUILDING_MATERIAL_MEANS).filter((id) => id in SHARED_MATERIAL_MEANS),
+    ).toEqual([]);
     for (const id of ids) {
       const result = validateByKind(
         'matgraph' as never,
@@ -70,7 +77,7 @@ describe('distant building looks', () => {
       for (let i = 0; i < image.data.length; i += 4)
         for (let c = 0; c < 3; c++) sum[c] += linear((image.data[i + c] as number) / 255);
       const pixels = image.data.length / 4;
-      const row = SHARED_MATERIAL_MEANS[id] as readonly number[];
+      const row = means[id] as readonly number[];
       for (let c = 0; c < 3; c++)
         expect(Math.abs((sum[c] as number) / pixels - (row[c] as number)), id).toBeLessThan(0.1);
     }

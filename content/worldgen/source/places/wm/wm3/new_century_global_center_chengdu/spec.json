@@ -1,0 +1,224 @@
+{
+  "id": "new_century_global_center_chengdu",
+  "assetId": "molen.worldgen.structure.new_century_global_center_chengdu",
+  "title": "New Century Global Center",
+  "category": "mixed-use building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 104.06056,
+    "latitude": 30.57111
+  },
+  "visualBrief": "A 500 by 400 m megastructure with a layered silver wave roof, a deep sea-blue central curtain wall and long, low glazed wings.",
+  "size": [
+    399.3999938964844,
+    100.35850524902344,
+    499.3999938964844
+  ],
+  "actualBounds": {
+    "min": [
+      -199.6999969482422,
+      0,
+      -249.6999969482422
+    ],
+    "max": [
+      199.6999969482422,
+      100.35850524902344,
+      249.6999969482422
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the east front toward its northern end",
+    "front": "+Z toward the east-northeast Tianfu Avenue forecourt",
+    "origin": "Ground at the nominal complex center"
+  },
+  "sourceFacts": {
+    "dimensionsMeters": {
+      "eastWest": 500,
+      "northSouth": 400,
+      "height": 100
+    },
+    "openYear": 2013,
+    "address": "1736 North Section, Tianfu Avenue",
+    "mainFacade": "sea-blue curtain wall behind white marine-inspired roof curves"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.mdpi.com/2075-5309/16/16/3201",
+    "https://webofproceedings.org/proceedings_series/ESR/ICEAMC%202017/ICEAMC_A003.pdf#page=1",
+    "https://architect-atlas.com/buildings/new-century-global-center-chengdu/",
+    "https://en.wikipedia.org/wiki/New_Century_Global_Center",
+    "https://mapcarta.com/N8636454517",
+    "https://indico.jacow.org/event/96/attachments/704/5656/CYC2025%20Conference%20Manual.pdf#page=20",
+    "https://whc.unesco.org/en/list/1001/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      104.06056,
+      30.57111
+    ],
+    "heading": 1.73,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/New_Century_Global_Center",
+    "note": "Published complex center and OSM Global Center attraction node [104.06308,30.57146], about 245 m east-northeast, bracket the Tianfu Avenue forecourt. Model +Z aims at that attraction node. Grade, complex corners and exact facade bearing remain draft. The local standard-viewer terrain tile 15/25855/13459 is absent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 500 m by 400 m footprint and approximately 100 m pinnacle follow published dimension sources. The roof rises, glazing grids, lower entrance loops and side courtyards are medium-fi interpretations.",
+    "Only the unified Global Center enclosure and immediately adjacent entrance apron are modeled. The surrounding forecourt and other buildings are outside this asset.",
+    "Native footprint, entrances and road or plaza contact require Earth viewer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-central-entrance",
+      "position": [
+        34,
+        11,
+        425
+      ],
+      "lookAt": [
+        0,
+        37,
+        228
+      ],
+      "fov": 60
+    },
+    {
+      "name": "wave-roof-and-glazed-wings",
+      "position": [
+        -288,
+        133,
+        444
+      ],
+      "lookAt": [
+        0,
+        51,
+        176
+      ],
+      "fov": 59
+    },
+    {
+      "name": "outer-structure",
+      "position": [
+        -318,
+        373,
+        -340
+      ],
+      "lookAt": [
+        0,
+        40,
+        0
+      ],
+      "fov": 62
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wm/wm3/new_century_global_center_chengdu/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.6,
+        "metallic": 0.2
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.61,
+        "metallic": 0.14
+      },
+      "window": {
+        "slot": "window",
+        "localRef": "palette:#4b7182",
+        "name": "sea-blue curtain wall",
+        "roughness": 0.27,
+        "metallic": 0.17
+      },
+      "entry": {
+        "slot": "door",
+        "localRef": "palette:#364d59",
+        "name": "sheltered door glazing",
+        "roughness": 0.47,
+        "metallic": 0.08
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.6,
+            "metallic": 0.2
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.14
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#4b7182",
+            "name": "sea-blue curtain wall",
+            "roughness": 0.27,
+            "metallic": 0.17
+          },
+          "entry": {
+            "slot": "door",
+            "localRef": "palette:#364d59",
+            "name": "sheltered door glazing",
+            "roughness": 0.47,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6500,
+    "vertices": 14344,
+    "materials": 5,
+    "bytes": 597572,
+    "sha256": "sha256:fb2b1d54cf066cd35817d9b5d2636c48bca47e420d1634c853b0244ce1dd6213"
+  }
+}

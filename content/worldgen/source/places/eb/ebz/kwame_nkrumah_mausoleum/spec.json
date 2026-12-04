@@ -1,0 +1,229 @@
+{
+  "id": "kwame_nkrumah_mausoleum",
+  "assetId": "molen.worldgen.structure.kwame_nkrumah_mausoleum",
+  "title": "Kwame Nkrumah Mausoleum",
+  "category": "mausoleum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.20268447697162628,
+    "latitude": 5.54435317299968
+  },
+  "visualBrief": "Four gray marble sword blades and deep portals beneath a black star on the mapped dry island.",
+  "size": [
+    14.639115333557129,
+    21.789173007011414,
+    15.873633861541748
+  ],
+  "actualBounds": {
+    "min": [
+      -7.331961154937744,
+      -0.7891730070114136,
+      -7.9579758644104
+    ],
+    "max": [
+      7.307154178619385,
+      21,
+      7.915657997131348
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X along the transverse stone plinth axis. +Z toward the long reflecting-pool approach and High Street.",
+    "origin": "Center of the retained dry-island mausoleum at normal World Explorer terrain grade."
+  },
+  "sourceFacts": [
+    "The memorial park operator credits Don Arthur, identifies Italian marble, the inverted sword and the black star.",
+    "The retained W316143864 building occupies the dry hole in the separate WGS84 water relation R4254180.",
+    "Retained W316143865 footbridge routes approach the plinth. The museum-side building and reflecting pools remain in the native park context."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://knmp.gov.gh/new/mausoleum/",
+    "https://www.motcca.gov.gh/en/wp-content/uploads/KNMP_ESMP.pdf#page=14",
+    "https://gna.org.gh/2023/07/refurbished-kwame-nkrumah-memorial-park-in-pictures/",
+    "https://docomomo.com/wp-content/uploads/2024/09/Landscapes_20240917_digital-2.pdf#page=266",
+    "https://mapcarta.com/W316143864",
+    "https://mapcarta.com/es/W13787230",
+    "https://whc.unesco.org/en/list/034/maps/",
+    "https://documents1.worldbank.org/curated/en/099140008302229383/pdf/P1642110c151c50950a08a00931b1c4c665.pdf#page=14",
+    "https://www.openstreetmap.org/relation/4254180",
+    "https://www.openstreetmap.org/way/316143865"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -0.20268447697162628,
+      5.54435317299968
+    ],
+    "heading": -2.474520272699663,
+    "groundModelY": 0,
+    "elevationMeters": 20.801534,
+    "source": "https://mapcarta.com/W316143864",
+    "orientationPolicy": "approximate-visualization",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:45b54f24784927c1bfea0c1cb0a2451f121bd2d511bde5c3e1ca6f709364f4d8",
+    "note": "The marble mausoleum occupies its own retained dry island. The front faces the long reflecting pools toward High Street. The museum side, water, paths and Independence Square surroundings use their retained map features."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The slab, marble courses and arch proportions use a medium-fi exterior approximation. World Explorer supplies the footbridge decks and parapets from the retained map routes."
+  ],
+  "qaCameras": [
+    {
+      "name": "sword-blades-and-reflecting-pools",
+      "position": [
+        30,
+        24,
+        50
+      ],
+      "lookAt": [
+        0,
+        6,
+        10
+      ],
+      "fov": 47
+    },
+    {
+      "name": "portal-and-black-star",
+      "position": [
+        3,
+        5.4,
+        36
+      ],
+      "lookAt": [
+        0,
+        9.1,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "marble-side-blades",
+      "position": [
+        -29,
+        19,
+        -34
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/eb/ebz/kwame_nkrumah_mausoleum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "marble": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.6
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.85
+      },
+      "shade": {
+        "slot": "door",
+        "localRef": "palette:#454743",
+        "name": "Shaded memorial chambers",
+        "roughness": 0.84
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.66
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.6
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "shade": {
+            "slot": "door",
+            "localRef": "palette:#454743",
+            "name": "Shaded memorial chambers",
+            "roughness": 0.84
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.6
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "shade": {
+            "slot": "door",
+            "localRef": "palette:#454743",
+            "name": "Shaded memorial chambers",
+            "roughness": 0.84
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2502,
+    "vertices": 5056,
+    "materials": 4,
+    "bytes": 214824,
+    "sha256": "sha256:32fc96f715bd742d4fbbfac0a3ecfd70fa8b4cae030a03b888c2d8763817e660"
+  }
+}

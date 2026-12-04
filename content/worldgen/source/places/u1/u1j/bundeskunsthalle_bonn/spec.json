@@ -1,0 +1,351 @@
+{
+  "id": "bundeskunsthalle_bonn",
+  "assetId": "molen.worldgen.structure.bundeskunsthalle_bonn",
+  "title": "Bundeskunsthalle",
+  "category": "exhibition hall",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.12202132,
+    "latitude": 50.71418153
+  },
+  "visualBrief": "Gustav Peichl’s broad pale sandstone exhibition hall with a planted walkable roof, three individually positioned blue majolica light towers, the steep Museumsplatz roof stair and sixteen rust-toned steel columns along Helmut-Kohl-Allee.",
+  "size": [
+    100.42911148071289,
+    37.700000047683716,
+    111.02311325073242
+  ],
+  "actualBounds": {
+    "min": [
+      -52.34000015258789,
+      -2.700000047683716,
+      -48.786155700683594
+    ],
+    "max": [
+      48.089111328125,
+      35,
+      62.23695755004883
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Centre of the mapped exhibition hall at 64.83 m sea-level in World Explorer"
+  },
+  "sourceFacts": [
+    "The modern exhibition hall opened in Bonn in 1992. Gustav Peichl designed the building in parallel with the independent neighboring Kunstmuseum Bonn.",
+    "The owner describes the public 8,000 square metre roof garden at 12 metres and three bright blue majolica light towers.",
+    "The source map independently records the 12 m shell and the three tower parts at heights 26, 30 and 35 metres.",
+    "Municipal and architectural records document sixteen Corten steel columns, sandstone cladding and the exterior stair from Museumsplatz."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.bundeskunsthalle.de/en/about-us",
+    "https://www.bundeskunsthalle.de/fileadmin/user_upload/Service/Vermietungen/Broschuere.pdf#page=21",
+    "https://www.bundeskunsthalle.de/fileadmin/user_upload/Pressemeldungen/2026/Interactions_2026/Press_kitt_INTERACTIONS_2026_.pdf#page=7",
+    "https://www.baukunst-nrw.de/objekte/292-kunst-und-ausstellungshalle-der-bundesrepublik-deutschland",
+    "https://www.museum-der-1000-orte.de/bauwerke/bauwerk/kunst-und-ausstellungshalle-der-bundesrepublik-deutschland",
+    "https://www.bonn.de/medien-global/amt-61/Vom-Parlaments-zum-Regierungsviertel-2004.pdf#page=133",
+    "https://www.bonn.de/medien-global/amt-03/bonn-info/Imagebroschuere_-_Bonn_laedt_ein.pdf#page=5",
+    "https://www.openstreetmap.org/relation/1517494",
+    "https://www.openstreetmap.org/way/208868535",
+    "https://www.openstreetmap.org/way/208868536",
+    "https://www.openstreetmap.org/way/208868537",
+    "https://www.openstreetmap.org/way/44332286",
+    "https://www.openstreetmap.org/relation/1517495"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      7.12202132,
+      50.71418153
+    ],
+    "heading": -2.4899268739748357,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/1517494",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Exact main shell, contained light towers and narrow staircase lead from the separate Museumsplatz to the deck."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 41-vertex exterior and four-vertex court are fit to the retained site. Garden beds, window details and tower crown profiles use representative public exterior proportions.",
+    "The stair follows the signed steps in the retained vector tile. World Explorer pavement and street fitting determine the toe elevations.",
+    "Temporary exhibitions and sculpture installations are outside the model scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "museumsplatz-front",
+      "position": [
+        36,
+        45,
+        126
+      ],
+      "lookAt": [
+        0,
+        9,
+        9
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-garden",
+      "position": [
+        -94,
+        58,
+        -75
+      ],
+      "lookAt": [
+        0,
+        13,
+        -4
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u1j/bundeskunsthalle_bonn/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "graph": "stone_sandstone_raw",
+        "slot": "wall",
+        "roughness": 0.87
+      },
+      "base": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.95
+      },
+      "pavement": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.88
+      },
+      "majolica": {
+        "graph": "tile_glazed",
+        "slot": "roof",
+        "roughness": 0.36
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.69
+      },
+      "glazing": {
+        "localRef": "palette:#3c5558",
+        "name": "blue-green glazing",
+        "slot": "window",
+        "baseColorFactor": [
+          0.56,
+          0.64,
+          0.65,
+          1
+        ],
+        "roughness": 0.45
+      },
+      "finial": {
+        "localRef": "palette:#627277",
+        "name": "weathered metallic crown",
+        "slot": "roof",
+        "baseColorFactor": [
+          0.7,
+          0.72,
+          0.72,
+          1
+        ],
+        "roughness": 0.69,
+        "metallic": 0.2
+      },
+      "garden": {
+        "localRef": "palette:#557242",
+        "name": "roof garden and planted borders",
+        "slot": "trim",
+        "baseColorFactor": [
+          0.64,
+          0.73,
+          0.53,
+          1
+        ],
+        "roughness": 1
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "graph": "stone_sandstone_raw",
+            "slot": "wall",
+            "roughness": 0.87
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.95
+          },
+          "pavement": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.88
+          },
+          "majolica": {
+            "graph": "tile_glazed",
+            "slot": "roof",
+            "roughness": 0.36
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.69
+          },
+          "glazing": {
+            "localRef": "palette:#3c5558",
+            "name": "blue-green glazing",
+            "slot": "window",
+            "baseColorFactor": [
+              0.56,
+              0.64,
+              0.65,
+              1
+            ],
+            "roughness": 0.45
+          },
+          "finial": {
+            "localRef": "palette:#627277",
+            "name": "weathered metallic crown",
+            "slot": "roof",
+            "baseColorFactor": [
+              0.7,
+              0.72,
+              0.72,
+              1
+            ],
+            "roughness": 0.69,
+            "metallic": 0.2
+          },
+          "garden": {
+            "localRef": "palette:#557242",
+            "name": "roof garden and planted borders",
+            "slot": "trim",
+            "baseColorFactor": [
+              0.64,
+              0.73,
+              0.53,
+              1
+            ],
+            "roughness": 1
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "graph": "stone_sandstone_raw",
+            "slot": "wall",
+            "roughness": 0.87
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.95
+          },
+          "pavement": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.88
+          },
+          "majolica": {
+            "graph": "tile_glazed",
+            "slot": "roof",
+            "roughness": 0.36
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.69
+          },
+          "glazing": {
+            "localRef": "palette:#3c5558",
+            "name": "blue-green glazing",
+            "slot": "window",
+            "baseColorFactor": [
+              0.56,
+              0.64,
+              0.65,
+              1
+            ],
+            "roughness": 0.45
+          },
+          "finial": {
+            "localRef": "palette:#627277",
+            "name": "weathered metallic crown",
+            "slot": "roof",
+            "baseColorFactor": [
+              0.7,
+              0.72,
+              0.72,
+              1
+            ],
+            "roughness": 0.69,
+            "metallic": 0.2
+          },
+          "garden": {
+            "localRef": "palette:#557242",
+            "name": "roof garden and planted borders",
+            "slot": "trim",
+            "baseColorFactor": [
+              0.64,
+              0.73,
+              0.53,
+              1
+            ],
+            "roughness": 1
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3992,
+    "vertices": 8064,
+    "materials": 8,
+    "bytes": 342664,
+    "sha256": "sha256:f68f602d46f4b72839f526047196471d81c2011278bcb9aba83fc7862bbd8e32"
+  }
+}

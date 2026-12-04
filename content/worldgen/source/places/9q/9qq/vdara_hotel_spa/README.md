@@ -1,0 +1,9 @@
+# Vdara Hotel & Spa
+
+- Three nested curved bands
+- Roofline stepping from the 174-meter central crescent
+- Low glazed drop-off in front of the southern bend
+
+Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.
+
+Generate with `node packages/worldgen/scripts/generate-las-vegas-strip.mjs --ids=vdara_hotel_spa`. The full model and four runtime levels are built from the original recipe. The regional scene uses an approximate geographic anchor and orientation. Research URLs and permitted use are recorded in [sources.json](reference-rights/sources.json).

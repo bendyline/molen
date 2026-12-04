@@ -1,0 +1,179 @@
+{
+  "id": "100_liverpool_street_london",
+  "assetId": "molen.worldgen.structure.100_liverpool_street_london",
+  "title": "100 Liverpool Street",
+  "category": "office_building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.08313,
+    "latitude": 51.518155
+  },
+  "visualBrief": "Curved brown-gray glazed office and retail podium, with a tall narrow wing and stepped green terraces over the concourse.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces approximately south-southwest toward Liverpool Street along the south edge."
+  },
+  "sourceFacts": {
+    "projectAreaSquareMeters": 69000,
+    "completed": 2020,
+    "newOfficeLevels": 3,
+    "mappedMaxHeightMeters": 53
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.hopkins.co.uk/projects/workplace/100-liverpool-street/",
+    "https://www.riba.org/explore/awards/uk-awards/regional-awards/2022/london/100-liverpool-street/",
+    "https://www.focchi.it/media/userfiles/files/Riba%20Awards%20Announcements%281%29.pdf#page=8",
+    "https://nla.london/projects/100-liverpool-street-1",
+    "https://en.wikipedia.org/wiki/100_Liverpool_Street",
+    "https://whc.unesco.org/en/list/488/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "anchor": [
+      -0.08313,
+      51.518155
+    ],
+    "heading": -0.3,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/30805758",
+    "sourceDocument": "site-reference.json",
+    "note": "Published Broadgate location agrees with the large compound mapped west of Liverpool Street Station, with linked Octagon Arcade retailers and stepped office building parts. The draft heading is perpendicular to the mapped Liverpool Street frontage. The nearby station and 135 Bishopsgate are distinct structures. Active Earth preview. See native-placement-review.json for the approved outline and grade evidence."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/gc/gcp/100_liverpool_street_london/models/broadgate-terraces.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "Broadgate glass facade",
+            "slot": "window",
+            "metallic": 0.25,
+            "roughness": 0.26
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.24,
+            "roughness": 0.59
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "planted": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.95
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "broadgate-south",
+      "position": [
+        113,
+        59,
+        117
+      ],
+      "lookAt": [
+        0,
+        23,
+        -17
+      ],
+      "fov": 46
+    },
+    {
+      "name": "octagon-front",
+      "position": [
+        -47,
+        8,
+        83
+      ],
+      "lookAt": [
+        0,
+        12,
+        39
+      ],
+      "fov": 62
+    },
+    {
+      "name": "terrace-levels",
+      "position": [
+        -114,
+        95,
+        -56
+      ],
+      "lookAt": [
+        2,
+        26,
+        -19
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    87.49278259277344,
+    54.39999997615814,
+    140.1018180847168
+  ],
+  "actualBounds": {
+    "min": [
+      -51.43278121948242,
+      -1.399999976158142,
+      -87.8139877319336
+    ],
+    "max": [
+      36.060001373291016,
+      53,
+      52.2878303527832
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 13509,
+    "vertices": 27623,
+    "materials": 4,
+    "bytes": 1159340,
+    "sha256": "sha256:4c5c85df14a6e4c2e9336963f6fb5fdf84df326623c9dc08b85e60bdc8681d6f"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vietnam_national_convention_center",
+  "kind": "static-structure",
+  "title": "Vietnam National Convention Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vietnam_national_convention_center",
+        "output": "assets/places/w7/w7e/vietnam_national_convention_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5999e36a7da16bb7e6e8c1f69038c10f296955941d2562c349a16666d120a929"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/wave-convention-center.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "id": "karaweik_palace",
+  "assetId": "molen.worldgen.structure.karaweik_palace",
+  "title": "Karaweik Palace",
+  "category": "pavilion",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 96.16798,
+    "latitude": 16.79523
+  },
+  "visualBrief": "Fixed twin gilded barge forms, tall bird neck prows and low forest-green enclosed wings under gilt Burmese tiered roofs.",
+  "size": [
+    38.5,
+    25.930000007152557,
+    81.72517776489258
+  ],
+  "actualBounds": {
+    "min": [
+      -19.25,
+      -0.4300000071525574,
+      -40.72517776489258
+    ],
+    "max": [
+      19.25,
+      25.5,
+      41
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z lakeward toward the paired mythic bird prows",
+    "origin": "Center of the fixed barge pavilion. Nominal local waterline at model y=0; actual lake stage unverified."
+  },
+  "sourceFacts": [
+    "The 1974 fixed concrete and stucco barge is attributed to U Ngwe Hlaing, with a roughly 82 by 39 m overall plan. The design uses tiered pyatthat roofing.",
+    "Government tourism strategy photo shows paired boat-bird forms, elevated roofs, gilded scrolls and green detail on the east shore."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://karaweikpalace.com/gallery",
+    "https://myantrade.gov.mm/files/2019/6/5d1599894143a7.30406757.pdf#page=58",
+    "https://www.maseana.iis.u-tokyo.ac.jp/assets/maseana-2015.pdf#page=72",
+    "https://en.wikipedia.org/wiki/Karaweik",
+    "https://commons.wikimedia.org/wiki/Category:Karaweik",
+    "https://mapcarta.com/W117381678",
+    "https://whc.unesco.org/en/statesparties/mm/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      96.16798,
+      16.79523
+    ],
+    "heading": -1.570796,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W117381678",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named Karaweik Palace restaurant way anchors the east-shore fixed barge pavilion. Lakeward west is a draft; the lake datum and roof footprint are unverified. No final seating elevation is assigned."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Height, crest, tail shape and carved detailing are approximate. Simplified original ornaments do not reproduce any logo or photographs.",
+    "Only the fixed pavilion is modeled. Native lake, causeway and nearby attractions are outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "golden-prows-and-roof",
+      "position": [
+        57,
+        37,
+        76
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "bird-prow-and-pyatthat",
+      "position": [
+        5.5,
+        10.2,
+        72
+      ],
+      "lookAt": [
+        0,
+        9.2,
+        20
+      ],
+      "fov": 47
+    },
+    {
+      "name": "twin-hulls-and-rear-tiers",
+      "position": [
+        -51,
+        47,
+        -69
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w4/w4u/karaweik_palace/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stucco": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.79
+      },
+      "glazed": {
+        "slot": "window",
+        "localRef": "palette:#565c4d",
+        "name": "Shadowed emerald hall panels",
+        "roughness": 0.7
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#c4a252",
+        "name": "Gilded stucco and roof ornament",
+        "roughness": 0.56,
+        "metallic": 0.32
+      },
+      "red": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.67
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.79
+          },
+          "glazed": {
+            "slot": "window",
+            "localRef": "palette:#565c4d",
+            "name": "Shadowed emerald hall panels",
+            "roughness": 0.7
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#c4a252",
+            "name": "Gilded stucco and roof ornament",
+            "roughness": 0.56,
+            "metallic": 0.32
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.67
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.79
+          },
+          "glazed": {
+            "slot": "window",
+            "localRef": "palette:#565c4d",
+            "name": "Shadowed emerald hall panels",
+            "roughness": 0.7
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#c4a252",
+            "name": "Gilded stucco and roof ornament",
+            "roughness": 0.56,
+            "metallic": 0.32
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.67
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6860,
+    "vertices": 13472,
+    "materials": 5,
+    "bytes": 570428,
+    "sha256": "sha256:d0670abe82cefdca465de6605deb837df2cd00185909e104abcc3ad9d272e283"
+  }
+}

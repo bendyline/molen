@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_garden_shed",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:ca6df7d7ce3a1f438588cdfbcd1444f136f6b3d00ec7d180498e293032ca825d",
+  "sourceHash": "sha256:1a3f656a59527320946b40c4c766d0be7e35a6f2c101861668423eccecd8ef42",
+  "runtimeHash": "sha256:58a4b7e20bf93fc3e52219992b23be1932aafa509f73187cbe95a6d6b7b0f73b",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/potting-bench.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/garden-shed.md (Qualla) and accepted without corrections. Inspected the street, block and skyline frames at noon and late afternoon in Economy and High, the untextured silhouette, the four level transitions and the model cameras eye-30m and potting-bench. At 30 m it reads as an allotment shed: sage-green vertical boards with cream corner posts, a blue braced door, a four-pane window, a dark felt pent roof with gutter and downpipe into a green water butt, and tools on the right wall. The potting-bench camera shows the timber bench with terracotta pots and seedlings. At 300 m it is a small green box with a dark roof.",
+    "captureReportHash": "sha256:05f151308dc64fdaf4cdf898f942ad9988260b2e9803b4782d5b96178836749a",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_grandstand,attraction_skate_park,attraction_garden_shed,attraction_agility_course"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 1000,
+      "drawCalls": 1,
+      "bytes": 27668,
+      "errorMeters": 0.07456106525217028
+    },
+    {
+      "name": "district",
+      "triangles": 3420,
+      "drawCalls": 5,
+      "bytes": 328256,
+      "errorMeters": 0
+    },
+    {
+      "name": "street",
+      "triangles": 3420,
+      "drawCalls": 5,
+      "bytes": 328256,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 3420,
+      "drawCalls": 5,
+      "bytes": 328256,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_garden_shed: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_garden_shed --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Generic type study, not a replica; no interior.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

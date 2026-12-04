@@ -1,0 +1,341 @@
+{
+  "id": "bangkok_art_and_culture_centre",
+  "assetId": "molen.worldgen.structure.bangkok_art_and_culture_centre",
+  "title": "Bangkok Art and Culture Centre",
+  "wikidataId": "Q1130188",
+  "category": "art center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 100.53027,
+    "latitude": 13.74675
+  },
+  "visualBrief": "A broad curved white gallery mass with glass balcony bands and a shallow gold rim, narrow slit windows on the angular wings, and a recessed glass entry beside the skywalk.",
+  "sourceFacts": {
+    "heightMeters": 42.8,
+    "approximateGalleryWidthMeters": 66,
+    "publishedStoreys": 9,
+    "publishedGrossFloorAreaSquareMeters": 25000,
+    "openedToPublic": 2008
+  },
+  "actualBounds": {
+    "min": [
+      -42.03310012817383,
+      -4.699999809265137,
+      -39.048099517822266
+    ],
+    "max": [
+      37.84659957885742,
+      42.79999923706055,
+      19.67099952697754
+    ]
+  },
+  "size": [
+    79.87969970703125,
+    47.499999046325684,
+    58.719099044799805
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the operator plan, published storey count and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for the curved gallery, bronze fascia and glazing.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.bacc.or.th/en/about",
+    "https://www.bacc.or.th/wp-content/uploads/2026/04/BACC-Annual-report-2025_s-1.pdf#page=3",
+    "https://www.bacc.or.th/en/publication/62278",
+    "https://visit.bangkok.go.th/place/2327",
+    "https://www.bacc.or.th/en/plan-your-visit/",
+    "https://commons.wikimedia.org/wiki/File:Bangkok_Art_and_Culture_Centre.jpg",
+    "https://commons.wikimedia.org/wiki/File:BKK_Art_and_Culture_Centre_(II).jpg",
+    "https://mapcarta.com/W48966995",
+    "https://whc.unesco.org/en/statesparties/TH/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      100.53027,
+      13.74675
+    ],
+    "heading": 0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W48966995",
+    "note": "Retained W48966995 shell and geolocated exterior views place the rounded galleries and their entrance toward the southeast Pathum Wan forecourt."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w4/w4r/bangkok_art_and_culture_centre/models/bacc.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68,
+        "metallic": 0.12
+      },
+      "gold": {
+        "slot": "roof",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.63,
+        "metallic": 0.23
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.22,
+        "metallic": 0.16
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.63,
+            "metallic": 0.23
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.16
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.63,
+            "metallic": 0.23
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.16
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.12
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.63,
+            "metallic": 0.23
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior massing, glazing and gold roof ribbon follow operator photographs and are approximate.",
+    "The mapped BTS structures, public skywalk system and outside approaches remain independent. Only the entrance landing inside the building envelope is represented.",
+    "Standard PMTiles provide approximate open-map ground and footprint fit. Effective elevation resolution is zoom 13, and the local raster rises substantially from west to east across this block."
+  ],
+  "qaCameras": [
+    {
+      "name": "pathum-wan-corner",
+      "position": [
+        49,
+        29,
+        93
+      ],
+      "lookAt": [
+        0,
+        19,
+        1
+      ],
+      "fov": 47
+    },
+    {
+      "name": "skylight-and-roof",
+      "position": [
+        -50,
+        67,
+        85
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "side-and-rear",
+      "position": [
+        -53,
+        44,
+        -78
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "skywalk-landing",
+      "position": [
+        23,
+        11,
+        50
+      ],
+      "lookAt": [
+        1,
+        18,
+        15
+      ],
+      "fov": 62
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3384,
+    "vertices": 6878,
+    "materials": 6,
+    "bytes": 291972,
+    "sha256": "sha256:391c6c856bbedf19f1f079a9c2919a668e0f36dc82abdfb41d32bbe3cd6657d1"
+  }
+}

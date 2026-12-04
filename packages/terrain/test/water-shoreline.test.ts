@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Heightfield } from '../src/heightfield';
 import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
 import { renderedGroundSampler } from '../src/rendered-ground';
+import { WATER_SHORE_MAX_DROP } from '../src/water-shore';
 import { buildTerrainWaterBanks } from '../src/water-shoreline';
 
 describe('mapped water banks', () => {
@@ -56,7 +57,7 @@ describe('mapped water banks', () => {
     expect(islandVertices).toBeGreaterThan(0);
     geometry.dispose();
   });
-  it('does not construct false banks along tile seams or above already submerged terrain', () => {
+  it('does not construct false banks along tile seams', () => {
     const polygon = {
       outer: [
         [0, 0],
@@ -66,25 +67,37 @@ describe('mapped water banks', () => {
       ] as [number, number][],
     };
     expect(buildTerrainWaterBanks([{ polygon, height: 0 }], context, 0)).toBeUndefined();
-    expect(
-      buildTerrainWaterBanks(
-        [
-          {
-            polygon: {
-              outer: [
-                [0.2, 0.2],
-                [0.8, 0.2],
-                [0.8, 0.8],
-                [0.2, 0.8],
-              ],
-            },
-            height: 30,
+  });
+  it('closes water standing above its shore down to the ground', () => {
+    // The sea is drawn above its datum: a beach lower than it once left the water's edge in the
+    // air over the cut-away ground, the sky showing under it. The surface drops to meet such
+    // ground (at most WATER_SHORE_MAX_DROP); the bank closes the rest, down past the ground.
+    const geometry = buildTerrainWaterBanks(
+      [
+        {
+          polygon: {
+            outer: [
+              [0.2, 0.2],
+              [0.8, 0.2],
+              [0.8, 0.8],
+              [0.2, 0.8],
+            ],
           },
-        ],
-        context,
-        0,
-      ),
-    ).toBeUndefined();
+          height: 30,
+        },
+      ],
+      context,
+      0,
+    );
+    if (!geometry) throw new Error('Expected the raised water to be closed');
+    const p = geometry.getAttribute('position');
+    const sample = renderedGroundSampler(context.heightfield, context.origin, context.tileSize);
+    for (let i = 0; i < p.count; i++) {
+      const y = p.getY(i);
+      if (Math.abs(y - (30 - WATER_SHORE_MAX_DROP)) < 1e-4) continue;
+      expect(y).toBeCloseTo(sample(200 + p.getX(i), 400 + p.getZ(i)) - 0.05, 4);
+    }
+    geometry.dispose();
   });
   it('closes the underside of an explicit water stage against lower dry terrain', () => {
     const geometry = buildTerrainWaterBanks(

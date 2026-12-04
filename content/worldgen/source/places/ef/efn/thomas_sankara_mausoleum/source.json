@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.thomas_sankara_mausoleum",
+  "kind": "static-structure",
+  "title": "Thomas Sankara Mausoleum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.thomas_sankara_mausoleum",
+        "output": "assets/places/ef/efn/thomas_sankara_mausoleum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8e73ec738dac4dc4324e9c8da82f4b2f46869aba88f6e5950ca1c7ba6da356c7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

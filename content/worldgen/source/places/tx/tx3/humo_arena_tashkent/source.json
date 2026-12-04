@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.humo_arena_tashkent",
+  "kind": "static-structure",
+  "title": "Humo Arena",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.humo_arena_tashkent",
+        "output": "assets/places/tx/tx3/humo_arena_tashkent/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52f92898c7dc7cb08edad17bf2b17bcc53c278db0770f0b35c5f0876a7e19506"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

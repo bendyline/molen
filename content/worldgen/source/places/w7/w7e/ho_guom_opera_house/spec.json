@@ -1,0 +1,206 @@
+{
+  "id": "ho_guom_opera_house",
+  "assetId": "molen.worldgen.structure.ho_guom_opera_house",
+  "title": "Hồ Gươm Opera",
+  "category": "performing arts",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 105.85177351557873,
+    "latitude": 21.022153709291217
+  },
+  "visualBrief": "A pale neoclassical colonnade wraps a deep glazed lobby beneath a shallow arched copper-toned roof on Hàng Bài.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces east toward Hàng Bài. Local +X extends along the frontage toward the north.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Hồ Thiệu Trị and Associates",
+    "opened": 2023,
+    "aboveGradeFloors": 6,
+    "belowGradeFloors": 3,
+    "siteSquareMetersApprox": 5000,
+    "publishedColumnCount": 52,
+    "publishedColumnHeightMeters": 18
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://sovhtt.hanoi.gov.vn/khanh-thanh-nha-hat-ho-guom/",
+    "https://cdt.gov.vn/data/nha-hat-ho-guom",
+    "https://www.hoguomopera.com/en/gioi-thieu/ve-nha-hat",
+    "https://milimet.com/ho-guom-opera-house-design-by-ho-thieu-tri-and-associates/",
+    "https://commons.wikimedia.org/wiki/File:NewOne_-_Ho_Guom_opera_house_02.jpg",
+    "https://mapcarta.com/W1189686007",
+    "https://whc.unesco.org/en/list/1328/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      105.85177351557873,
+      21.022153709291217
+    ],
+    "heading": 1.3465615756849858,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1189686007",
+    "sourceDocument": "site-reference.json",
+    "note": "The exact Hàng Bài façade anchors the recessed colonnade and fitted entrance stair. The shortened stair and lowered lowest treads stay beside the independent mapped service drive. The 2023 venue is at 40–40A Hàng Bài."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w7/w7e/ho_guom_opera_house/models/ho-guom-opera.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "copper": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.53,
+            "metallic": 0.24
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.43,
+            "metallic": 0.23
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.14
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the design’s exterior, including the column rhythm, entry steps and arched roof. Signage, performance interiors and mural patterns are external.",
+    "The public project establishes column height and count. Precise plan limits and roof profile are visual estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "hang-bai-frontage",
+      "position": [
+        47,
+        22,
+        79
+      ],
+      "lookAt": [
+        0,
+        13,
+        4
+      ],
+      "fov": 52
+    },
+    {
+      "name": "column-and-glazed-entry",
+      "position": [
+        -23,
+        3.6,
+        54
+      ],
+      "lookAt": [
+        2,
+        11,
+        21
+      ],
+      "fov": 62
+    },
+    {
+      "name": "copper-span",
+      "position": [
+        54,
+        77,
+        34
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "side-colonnade",
+      "position": [
+        -75,
+        18,
+        -31
+      ],
+      "lookAt": [
+        -2,
+        13,
+        2
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    48.94980049133301,
+    34.760000705718994,
+    98.78369903564453
+  ],
+  "actualBounds": {
+    "min": [
+      -24.441499710083008,
+      -2.1500000953674316,
+      -49.18370056152344
+    ],
+    "max": [
+      24.50830078125,
+      32.61000061035156,
+      49.599998474121094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8958,
+    "vertices": 16340,
+    "materials": 5,
+    "bytes": 699012,
+    "sha256": "sha256:5499ad1054e4236405dc6bd65cc120d25b7ee585c2134d3d00b5cdf1648700b1"
+  }
+}

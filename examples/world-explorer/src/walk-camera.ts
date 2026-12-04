@@ -1,4 +1,3 @@
-import type { WalkCollision } from '@bendyline/molen-client/navigation';
 import * as THREE from 'three';
 
 type Vec3 = [number, number, number];
@@ -12,9 +11,6 @@ const PADDING = 0.25;
 const DRAW_BACK = 5;
 /** Closer than this (m) there is no room behind the walker: the view is their own. */
 const NEAREST = 1;
-/** Surfaces looked through on the way back from the camera, and the step past each (m). */
-const MAX_BACK_HOPS = 8;
-const BACK_STEP = 1e-3;
 
 /**
  * The third-person walk camera: behind the walker along the look direction and a little above
@@ -58,31 +54,5 @@ export class WalkCamera {
   }
 }
 
-/**
- * The distance from one world point to the first surface between it and another. Collision rays
- * pass through the back of a surface and building shells have only one side, so the line is also
- * walked back from its far end.
- */
-export function collisionObstruction(
-  collision: WalkCollision,
-): (from: Vec3, to: Vec3) => number | undefined {
-  return (from, to) => {
-    const start = new THREE.Vector3().fromArray(from).sub(collision.origin);
-    const direction = new THREE.Vector3().fromArray(to).sub(collision.origin).sub(start);
-    const length = direction.length();
-    if (length < 1e-6) return undefined;
-    direction.divideScalar(length);
-    const first = collision.octree.rayIntersect(new THREE.Ray(start, direction));
-    let nearest = first && first.distance < length ? first.distance : length;
-    const back = direction.clone().negate();
-    for (let at = nearest, hops = 0; hops < MAX_BACK_HOPS; hops++) {
-      const point = start.clone().addScaledVector(direction, at);
-      const hit = collision.octree.rayIntersect(new THREE.Ray(point, back));
-      if (!hit || hit.distance >= at) break;
-      nearest = at - hit.distance;
-      at = nearest - BACK_STEP;
-      if (at <= 0) break;
-    }
-    return nearest < length ? nearest : undefined;
-  };
-}
+/** Moved to the engine (molen-client `/navigation`, beside the flyby camera); kept here for this sample's imports. */
+export { collisionObstruction } from '@bendyline/molen-client/navigation';

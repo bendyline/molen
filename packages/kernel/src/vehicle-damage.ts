@@ -135,7 +135,11 @@ export function resolveVehiclePartContacts(
     const joint = detached
       ? m.min(1, part.breakSpeed / incoming) * m.min(0.25, part.massFraction * 3)
       : 1;
-    applyPlanarContactImpulse(body, arm, contact.normal, incoming, { bounce: 1.05, joint });
+    // Pushed by what the car's horizontal motion closes on it: the plane's own rise and fall
+    // is the support's to answer.
+    const pushing = planarIncoming(body, arm, [contact.normal[0], 0, contact.normal[2]]);
+    if (pushing > 0)
+      applyPlanarContactImpulse(body, arm, contact.normal, pushing, { bounce: 1.05, joint });
     motion.yawRate = body.yawRate;
   }
   return impact;

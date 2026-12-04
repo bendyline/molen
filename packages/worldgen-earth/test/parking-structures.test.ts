@@ -33,7 +33,7 @@ beforeAll(async () => {
     await readFile(resolve(here, 'fixtures/bellevue-square-parking.semantic.json'), 'utf8'),
   ) as Fixture;
   pack = await loadDefaultPack();
-});
+}, 60_000); // Loads the whole default pack: 1.7 s alone, past the 10 s default in a full run.
 function geometry(): TileGeometry {
   return {
     level: 15,

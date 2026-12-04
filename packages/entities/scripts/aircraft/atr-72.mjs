@@ -135,7 +135,8 @@ export function buildATR72(s) {
   }));
   const p = (i, j) => [...rings[i].points[(j + 16) % 16], rings[i].z];
   loft(d, rings, paint, {
-    skip: (i, j) => i < noseEnd || (i <= noseEnd + 6 && [2, 3, 12, 13].includes(j)),
+    // Only the facet that carries the cabin windows is left out and rebuilt with openings.
+    skip: (i, j) => i < noseEnd || (i <= noseEnd + 6 && [3, 12].includes(j)),
   });
   const sample = (zz, k) => {
     for (let i = 0; i < stations.length - 1; i++)
@@ -323,6 +324,28 @@ export function buildATR72(s) {
   for (const side of [-1, 1]) {
     const sideX = (zz, yy) => side * skinX(zz, yy);
     const pt = (zz, yy, off = 0) => [sideX(zz, yy) + side * off, yy, zz];
+    // The same point on the built skin: the barrel is sixteen flat facets, up to 2.7 cm inside
+    // the drawn circle, and anything laid on it has to follow them.
+    const facetHeights = (zz) =>
+        Array.from(
+          { length: 9 },
+          (_, j) => skinCentre(zz) + Math.cos((j * Math.PI) / 8) * skinRadius(zz),
+        ),
+      facetPt = (zz, yy, off = 0) => {
+        const ys = facetHeights(zz),
+          j = Math.min(
+            7,
+            Math.max(
+              0,
+              ys.findIndex((h) => h < yy),
+            ) - 1,
+          ),
+          t = Math.min(1, Math.max(0, (ys[j] - yy) / (ys[j] - ys[j + 1]))),
+          x =
+            sample(zz, 1) *
+            (Math.sin((j * Math.PI) / 8) * (1 - t) + Math.sin(((j + 1) * Math.PI) / 8) * t);
+        return [side * (x + off), yy, zz];
+      };
     const holes = [];
     // Passenger belt: 25 openings per side.
     for (let j = 0; j < 25; j++) {
@@ -341,11 +364,14 @@ export function buildATR72(s) {
           [-w / 2 + r, h / 2],
           [-w / 2, h / 2 - r],
           [-w / 2, -h / 2 + r],
-        ].map(([dz, dy]) => pt(zz + dz, yy + dy)),
+        ].map(([dz, dy]) => facetPt(zz + dz, yy + dy)),
       );
     }
+    // The windows lie in one facet of the barrel, from 67.5 degrees down to the waterline. The
+    // belt used to be one flat strip from 45 degrees, up to 11 cm inside the round skin, with
+    // each pane standing out of it on the drawn circle.
     for (let i = noseEnd; i <= noseEnd + 6; i++) {
-      const upper = side > 0 ? 2 : 14,
+      const upper = side > 0 ? 3 : 13,
         lower = side > 0 ? 4 : 12,
         a = stations[i][0],
         b = stations[i + 1][0];
@@ -379,14 +405,20 @@ export function buildATR72(s) {
             [778, 206, 804, 277],
           ];
     for (const [a, b, c, e] of doors) {
-      const h = [
-        [a, b],
-        [c, b],
-        [c, e],
-        [a, e],
-      ].map(([u, v]) => pt(z(u), y(v), 0.006));
+      // Each outline runs over the facets it crosses, with a point at every facet edge. Drawn
+      // as four corners on the circle, the uprights cut through the body and the lintel stood
+      // clear of the belt, so a door showed as two floating brackets.
+      const upright = (u, down) => {
+          const zz = z(u),
+            inner = facetHeights(zz).filter((h) => h < y(b) - 1e-6 && h > y(e) + 1e-6);
+          return [y(b), ...inner, y(e)]
+            .sort((p, q) => (down ? q - p : p - q))
+            .map((yy) => facetPt(zz, yy, 0.004));
+        },
+        h = [...upright(c, true), ...upright(a, false)];
       outline(d, h, 0.003, dark);
-      d.rod(pt(z(c - 6), y(e - 18), 0.02), pt(z(c - 6), y(e - 28), 0.02), 0.011, metal);
+      // Half sunk in the skin (it stood 2 cm clear of it).
+      d.rod(facetPt(z(c - 6), y(e - 18), 0.002), facetPt(z(c - 6), y(e - 28), 0.002), 0.011, metal);
     }
     for (const u of [155, 234, 310, 410, 510, 610, 705, 770, 850, 930]) {
       const zz = z(u),
@@ -412,28 +444,53 @@ export function buildATR72(s) {
         [side, 0, 0],
       );
     }
-    const label = group(root, `ATR72-label-${side}`, [side * 1.434, 1.88, -3.5]);
-    label.rotation.y = (side * Math.PI) / 2;
-    const ld = detailKit(label, label.name);
-    ld.text('ATR 72 600', [0, 0, 0], 0.14, 0, accent);
-    ld.finish();
+    // No type lettering is modelled on the skin: titles and markings belong to the liveries.
     // Windscreen wiper on each main pane and the probe under each side of the window band.
     d.rod(onSkin(222, 566, side, 0.03), onSkin(248, 537, side, 0.03), 0.008, dark);
-    const probe = onSkin(214, 602, side, 0);
+    // Rooted 3 cm inside: the 16-sided barrel's flats lie up to 2.7 cm inside the drawn circle.
+    const probe = onSkin(214, 602, side, -0.03);
     d.rod(probe, [probe[0] + side * 0.07, probe[1], probe[2] + 0.32], 0.011, metal);
   }
   // High wing, straight inner panel and tapered outer panel. Printed 61 m² takes priority over artwork.
   const wy = (x) => 3.58 + Math.max(0, x - 4.05) * 0.013,
     le = (x) => 2.72 - Math.max(0, x - 4.05) * 0.073,
     te = (x) => -0.14 + Math.max(0, x - 4.05) * 0.06;
+  // The wing's upper skin at span x and station zz, as `wing` draws the main panel: full section
+  // height a quarter of the way back, 0.52 of it at three quarters, nothing at either edge.
+  // The main panel ends on the hinge line of what hangs behind it: the flap's, straight at 0.4
+  // as far as 9.5 m, then the aileron's. It used to run straight from 4.05 m to the tip, which
+  // left a slit up to 0.24 m wide ahead of the outer flap and the inner aileron.
+  const wingBack = (x) =>
+      x <= 9.5 ? 0.4 : x >= 9.56 ? te(x) + 0.35 : 0.4 + ((x - 9.5) / 0.06) * (te(9.56) - 0.05),
+    wingHalf = (x) => 0.17 - (Math.max(0, x - 4.05) * 0.07) / 9.23,
+    wingTop = (x, zz) => {
+      const chord = le(x) - wingBack(x),
+        g = Math.min(1, Math.max(0, (le(x) - zz) / chord)),
+        height =
+          g < 0.25 ? g / 0.25 : g < 0.75 ? 1 - (0.48 * (g - 0.25)) / 0.5 : (0.52 * (1 - g)) / 0.25;
+      return wy(x) + wingHalf(x) * height;
+    };
   for (const side of [-1, 1]) {
+    // The wing carries through over the cabin crown. Its root rib used to end 0.9 m out, where
+    // the round body is 0.16 m lower, so the whole wing stood clear of the fuselage.
     wing(
       d,
       [
-        [side * 0.9, wy(0.9), le(0.9), 0.4, 0.17],
+        [0, wy(0), le(0), 0.4, 0.17],
         [side * 4.05, wy(4.05), le(4.05), 0.4, 0.17],
-        [side * 13.28, wy(13.28), le(13.28), te(13.28) + 0.35, 0.1],
+        [side * 9.5, wy(9.5), le(9.5), wingBack(9.5), wingHalf(9.5)],
+        [side * 9.56, wy(9.56), le(9.56), wingBack(9.56), wingHalf(9.56)],
+        [side * 13.28, wy(13.28), le(13.28), wingBack(13.28), wingHalf(13.28)],
         [side * 13.525, wy(13.525), le(13.525) - 0.13, te(13.525) + 0.12, 0.045],
+      ],
+      paint,
+    );
+    // Fixed trailing edge inboard of the flap, a finger short of the flap's end rib.
+    wing(
+      d,
+      [
+        [0, wy(0), 0.4, te(0), 0.028],
+        [side * 1.44, wy(1.44), 0.4, te(1.44), 0.028],
       ],
       paint,
     );
@@ -476,10 +533,18 @@ export function buildATR72(s) {
         ],
         paint,
       );
+      // Track fairings hang from the flap's own lower skin: the flap rises with the outer
+      // panel's dihedral, and at a fixed height the outboard fairings hung up to 7 cm under it.
       if (kind === 'flap')
         for (let x = a + 0.35; x < b; x += 1.15) {
-          dd.rod([side * (x - a), -0.04, -0.03], [side * (x - a), -0.19, -0.27], 0.019, metal);
-          dd.rod([side * (x - a), -0.19, -0.27], [side * (x - a), -0.13, -0.43], 0.025, dark);
+          const rise = wy(x) - wy(a);
+          dd.rod([side * (x - a), rise, -0.03], [side * (x - a), rise - 0.19, -0.27], 0.019, metal);
+          dd.rod(
+            [side * (x - a), rise - 0.19, -0.27],
+            [side * (x - a), rise - 0.13, -0.43],
+            0.025,
+            dark,
+          );
         }
       dd.finish();
       bindings.push({
@@ -490,14 +555,22 @@ export function buildATR72(s) {
         scale: kind === 'flap' ? -Math.PI / 6 : -side * 0.35,
       });
     }
+    // Chordwise rivet lines lie on the upper skin from its crest to the trailing edge. They were
+    // one straight rod at the root's section height, up to 7 cm above the thinner outer panel.
     for (let x = 1.6; x < 13; x += 0.6) {
-      d.rod([side * x, wy(x) + 0.171, le(x) - 0.6], [side * x, wy(x) + 0.07, 0.44], 0.0017, metal);
-      for (let u = 0.2; u < 0.8; u += 0.17)
-        d.add(new T.SphereGeometry(0.003, 4, 2), metal, [
-          side * x,
-          wy(x) + 0.16 - (u - 0.25) * 0.17,
-          le(x) - u * (le(x) - 0.4),
-        ]);
+      const chord = le(x) - wingBack(x),
+        stations = [le(x) - chord * 0.25, wingBack(x) + chord * 0.25, wingBack(x) + 0.04];
+      for (let i = 0; i < stations.length - 1; i++)
+        d.rod(
+          [side * x, wingTop(x, stations[i]) + 0.001, stations[i]],
+          [side * x, wingTop(x, stations[i + 1]) + 0.001, stations[i + 1]],
+          0.0017,
+          metal,
+        );
+      for (let u = 0.2; u < 0.8; u += 0.17) {
+        const zz = le(x) - u * chord;
+        d.add(new T.SphereGeometry(0.003, 4, 2), metal, [side * x, wingTop(x, zz) + 0.001, zz]);
+      }
     }
     ellipsoid(
       d,
@@ -571,6 +644,13 @@ export function buildATR72(s) {
       [z(987), y(43)],
       [z(1047), 7.65],
       [z(998), y(207)],
+      // The foot follows the tail cone's crown, 3 cm inside it. One straight edge from the
+      // hinge to the dorsal fin's nose stood up to 7 cm above the cone, a slit 3 m long.
+      [z(998), y(210.6)],
+      [z(960), y(208.2)],
+      [z(880), y(203.2)],
+      [z(800), y(199.2)],
+      [z(742), y(195.2)],
     ],
     paint,
   );
@@ -679,18 +759,20 @@ export function buildATR72(s) {
   for (const side of [-1, 1]) {
     const sg = group(root, `ATR72-sponson-${side}`, [side * 1.33, 1.21, 0.4]),
       sd = detailKit(sg, sg.name);
+    // Both tips turn in to end inside the body's lower flank, which is 0.82 m out at this
+    // height. On the fairing's own axis they ended half a metre clear of it.
     loft(
       sd,
       [
-        [3.3, 0.05, 0.05],
-        [2.1, 0.48, 0.34],
-        [0.5, 0.64, 0.44],
-        [-1.6, 0.51, 0.25],
-        [-2.7, 0.02, 0.035],
-      ].map(([zz, w, h]) => ({
+        [3.3, 0.05, 0.05, 0.53],
+        [2.1, 0.48, 0.34, 0],
+        [0.5, 0.64, 0.44, 0],
+        [-1.6, 0.51, 0.25, 0],
+        [-2.7, 0.02, 0.035, 0.53],
+      ].map(([zz, w, h, inboard]) => ({
         z: zz,
         points: Array.from({ length: 12 }, (_, j) => [
-          Math.sin((j * Math.PI) / 6) * w,
+          Math.sin((j * Math.PI) / 6) * w - side * inboard,
           Math.cos((j * Math.PI) / 6) * h,
         ]),
       })),
@@ -708,7 +790,14 @@ export function buildATR72(s) {
       dx = i ? Math.sign(x) * 0.45 : 0;
     gd.rod([0, 0, 0], [dx, r - top, 0], i ? 0.075 : 0.048, metal);
     gd.rod([0, -0.03, -0.42], [dx, r - top + 0.16, 0], 0.036, dark);
-    gd.rod([dx, r - top + 0.24, 0.07], [dx, r - top + 0.07, 0.15], 0.018, metal);
+    // The torque link's upper end is on the leaning leg, not straight above the axle (where it
+    // hung 2.5 cm clear of the main legs).
+    gd.rod(
+      [dx * (1 + 0.24 / (r - top)), r - top + 0.24, 0.07],
+      [dx, r - top + 0.07, 0.15],
+      0.018,
+      metal,
+    );
     for (const off of [-0.16, 0.16]) {
       gd.add(new T.CylinderGeometry(r, r, 0.22, 28).rotateZ(Math.PI / 2), rubber, [
         dx + off,
@@ -751,7 +840,7 @@ export function buildATR72(s) {
   ])
     d.rod([0, 3.61, z(u)], [0, 3.61 + h, z(u) - 0.1], 0.015, dark);
   d.finish();
-  const interior = buildATR72Cockpit(
+  const { stations: controlStations, ...interior } = buildATR72Cockpit(
     root,
     {
       paint,
@@ -767,7 +856,7 @@ export function buildATR72(s) {
   smoothNormals(root.getObjectByName('ATR72-nose-ATR72-ivory'));
   return {
     root,
-    frame: atr72Frame(),
+    frame: { ...atr72Frame(), controlStations },
     enginePoints,
     visual: { rotors, gearNodes: [], flaps: [], ailerons: [], animation: { bindings }, interior },
     modelSignals: {

@@ -1,0 +1,339 @@
+{
+  "id": "singapore_national_stadium",
+  "assetId": "molen.worldgen.structure.singapore_national_stadium",
+  "title": "Singapore National Stadium",
+  "wikidataId": "Q4201688",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 103.87435,
+    "latitude": 1.30444
+  },
+  "visualBrief": [
+    "Broad 310 m steel dome over circular venue",
+    "Parted roof with long open rectangular cut and visible bowl",
+    "Open southwest side framing water and the city skyline"
+  ],
+  "sourceFacts": {
+    "heightMeters": 83,
+    "heightEstimated": false,
+    "roofDiameterMeters": 310,
+    "roofOpeningLengthMeters": 220,
+    "roofOpeningWidthMeters": 82,
+    "nationalVenueFootballCapacity": 55000
+  },
+  "actualBounds": {
+    "min": [
+      -154.99000549316406,
+      0,
+      -154.98123168945312
+    ],
+    "max": [
+      154.99000549316406,
+      83.05348205566406,
+      152.32763671875
+    ]
+  },
+  "size": [
+    309.9800109863281,
+    83.05348205566406,
+    307.3088684082031
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.arup.com/en-us/projects/singapore-sports-hub/",
+    "https://assets.niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_application-of-high-strength-niobium-grain-refined-steels-to-a-re-design-of-the-singapore-1.pdf#page=3",
+    "https://www.thekallang.com.sg/en/plan-your-visit/venues-and-amenities/national-stadium.html",
+    "https://www.channelnewsasia.com/singapore/ndp-2026-state-flag-flypast-kallang-basin-behind-scenes-6229951",
+    "https://en.wikipedia.org/wiki/National_Stadium%2C_Singapore",
+    "https://mapcarta.com/W182827369"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      103.87435,
+      1.30444
+    ],
+    "heading": -0.82,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W182827369",
+    "note": "The engineering report signs the roof opening and framing of the southwest stands. Its open bay approach is drafted toward central Singapore across Kallang Basin."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w2/w21/singapore_national_stadium/models/national-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.28,
+        "roughness": 0.62
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.25,
+        "roughness": 0.7
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "field": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.17,
+        "roughness": 0.55
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.62
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.7
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.55
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.62
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.7
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.55
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.62
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.7
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.55
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Fixed roof and retractable sections are represented in the open configuration.",
+    "Lower bowl and seating, steel member spacing and exact roof rails are schematic.",
+    "National Stadium only. Adjacent Kallang Wave Mall, bridges and Indoor Stadium are separate.",
+    "Native footprints and apron/river grades are pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "southwest-opening",
+      "position": [
+        214,
+        162,
+        295
+      ],
+      "lookAt": [
+        0,
+        35,
+        1
+      ],
+      "fov": 55
+    },
+    {
+      "name": "dome-and-retracted-panels",
+      "position": [
+        -78,
+        293,
+        -202
+      ],
+      "lookAt": [
+        0,
+        41,
+        7
+      ],
+      "fov": 58
+    },
+    {
+      "name": "field-and-roof-rails",
+      "position": [
+        -22,
+        15,
+        75
+      ],
+      "lookAt": [
+        6,
+        44,
+        -26
+      ],
+      "fov": 62
+    },
+    {
+      "name": "waterfront-approach",
+      "position": [
+        31,
+        13,
+        209
+      ],
+      "lookAt": [
+        2,
+        25,
+        96
+      ],
+      "fov": 60
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 23256,
+    "vertices": 46128,
+    "materials": 6,
+    "bytes": 1943328,
+    "sha256": "sha256:b6d80c58ff60410d889e8daaf38bacc3c2e24a98451bed9a5fcc1abdbb22a9c0"
+  }
+}

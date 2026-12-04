@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_circus_kyiv",
+  "kind": "static-structure",
+  "title": "National Circus of Ukraine",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_circus_kyiv",
+        "output": "assets/places/u8/u8v/national_circus_kyiv/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a8ff80122fc7b728975f88671b8e0d5a4d94fbbbc46ef7c1b4e9e6418ad46893"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/national-circus.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

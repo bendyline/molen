@@ -1,0 +1,190 @@
+{
+  "id": "sanskrit_university_queens_building_varanasi",
+  "assetId": "molen.worldgen.structure.sanskrit_university_queens_building_varanasi",
+  "title": "Sampurnanand Sanskrit University Queen’s Building",
+  "category": "university hall",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 82.99788,
+    "latitude": 25.32997
+  },
+  "visualBrief": "A reddish sandstone collegiate hall with a high pointed central window, symmetrical arched galleries and layered stone pinnacles. The central portal and two main towers organize the frontage.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the fountain court shown in the university’s original frontage photograph. Exact compass heading is pending.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "constructionInterval": [
+      1848,
+      1852
+    ],
+    "principalMaterial": "sandstone"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.ssvv.ac.in/download/aqar/UPUNGN10130_Sampurnanand_Sanskrit_University_Varanasi_UP_17-18.pdf#page=1",
+    "https://www.hindustantimes.com/cities/others/sampoornanand-sanskrit-university-to-open-heritage-gallery-and-cultural-club-in-varanasi-to-showcase-233-years-of-achievements-and-artefacts-heritagegallery-culturalclub-varanasi-sanskrituniversity-cultureministry-upheritage-raremanuscripts-gothicart-101682608123036.html",
+    "https://commons.wikimedia.org/wiki/Category:Prahladpur_Inscribed_Pillar",
+    "https://mapcarta.com/W26738587",
+    "https://whc.unesco.org/en/tentativelists/6526",
+    "https://whc.unesco.org/en/list/927/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      82.99788,
+      25.32997
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/26738587",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W26738587 denotes the university precinct, so the published point is a search anchor. A separately mapped Prahladpur monolith is near the Queen’s Building and is absent from this asset. Obtain the actual hall perimeter, fountain axis and landings before approval."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tue/sanskrit_university_queens_building_varanasi/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "cream": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.47,
+            "metallic": 0.15
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.79
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior follows published university photographs and architectural descriptions. Width, tower heights and details are proportioned without a measured survey.",
+    "Native site orientation, contact and surrounding overlap remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        78,
+        30,
+        105
+      ],
+      "lookAt": [
+        0,
+        13,
+        4
+      ],
+      "fov": 41
+    },
+    {
+      "name": "Opposite aerial view",
+      "position": [
+        -75,
+        44,
+        81
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Facade and footing",
+      "position": [
+        20,
+        12,
+        55
+      ],
+      "lookAt": [
+        0,
+        14,
+        11
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    78.19999694824219,
+    29.319999396800995,
+    37.35500144958496
+  ],
+  "actualBounds": {
+    "min": [
+      -39.099998474121094,
+      -0.18000000715255737,
+      -16.200000762939453
+    ],
+    "max": [
+      39.099998474121094,
+      29.139999389648438,
+      21.155000686645508
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5422,
+    "vertices": 10454,
+    "materials": 4,
+    "bytes": 444356,
+    "sha256": "sha256:74d5954e50a5aabc0a7c83b2664d09f8e74b2dbef68dd8758202df91a077a337"
+  }
+}

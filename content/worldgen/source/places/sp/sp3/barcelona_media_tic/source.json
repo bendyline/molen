@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.barcelona_media_tic",
+  "kind": "static-structure",
+  "title": "Media-TIC",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.barcelona_media_tic",
+        "output": "assets/places/sp/sp3/barcelona_media_tic/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d007c55c89a7a1311f1a7a94a757c6da87b6fb0e7253b461e3f626e379357442"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/etfe-cloud-truss.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

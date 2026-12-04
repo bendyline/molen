@@ -20,4 +20,4 @@ Facade saints use statically baked public Molen figure anatomy under original lo
 
 The fixed west/front approach[0,53]controls approximate datum, with bounded intrinsic front steps and nave floors near.85m. Footing extends.25m below datum. Exact thresholds, original grade/drainage, demolished foundations and contact with host terrain remain unverified; source relief is preserved without a whole-site platform.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=antigua_guatemala_cathedral`. Add `--check` to verify exact regeneration. 57240 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=antigua_guatemala_cathedral`. Add `--check` to verify exact regeneration. 125162 triangles; 6 materials; no embedded photographs.

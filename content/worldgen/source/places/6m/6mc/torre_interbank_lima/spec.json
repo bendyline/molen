@@ -1,0 +1,207 @@
+{
+  "id": "torre_interbank_lima",
+  "assetId": "molen.worldgen.structure.torre_interbank_lima",
+  "title": "Torre Interbank",
+  "category": "office tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.0227,
+    "latitude": -12.08945
+  },
+  "visualBrief": "A curved titanium-screened tower leans over a heavy stone podium beside a low, glazed wing and its cantilevered cube.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces west toward the Paseo de la República interchange and follows the direction of the tower’s lean.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 88,
+    "architectRoundedHeightMeters": 90,
+    "lowerWingHeightMeters": 26,
+    "floors": 20,
+    "publicOwnerReportedTiltMeters": 5,
+    "contractorReportedFloorOffsetMeters": 3.4,
+    "projectedCubeSideMeters": 16,
+    "opening": "2001-01-30"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://hollein.com/eng/Architecture/Typology/office-commercial-buildings/Torre-Interbank",
+    "https://ifs.com.pe/web/guest/blog/sala-de-prensa/25-anos-torre-interbank-icono-arquitectonico",
+    "https://www.cosapi.com.pe/Upload/boletin/archivo/cuadrilla121-1999.pdf#page=12",
+    "https://ramirodelcarpio.com/intercorp-corporate-exteriors",
+    "https://www.corrientealterna.edu.pe/sites/default/files/brochure/Fundamentos%20del%20dibujo%202025.pdf#page=3",
+    "https://www.wikidata.org/wiki/Q5818145",
+    "https://whc.unesco.org/en/list/0500/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -77.0227,
+      -12.08945
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q5818145",
+    "sourceDocument": "site-reference.json",
+    "note": "The named tower point is recorded on Wikidata Q5818145. Hollein aligns the curved facade with the Paseo de la República loop, and Cosapi describes the tower leaning toward the expressway. The public vicinity map locates the tower east of that road. The draft fixes a nominal westward heading. Exact pod­ium wall alignment, access grade and roadway offsets await native verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6m/6mc/torre_interbank_lima/models/torre-interbank.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.42,
+            "metallic": 0.29
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.31,
+            "metallic": 0.17
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model shows the visible 2001 headquarters complex with its metal screen, stone podium, glazed wing and roof landing platform.",
+    "The tower reaches the owner’s published 88 m and uses its reported 5 m facade lean. The architect rounds the height to 90 m. Cosapi’s construction-period floor offset uses a different reference and totals 3.40 m. Plan dimensions, screen density and podium details are approximate."
+  ],
+  "qaCameras": [
+    {
+      "name": "expressway-curve",
+      "position": [
+        60,
+        56,
+        129
+      ],
+      "lookAt": [
+        5,
+        37,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "tilt-profile",
+      "position": [
+        123,
+        61,
+        42
+      ],
+      "lookAt": [
+        7,
+        42,
+        -3
+      ],
+      "fov": 44
+    },
+    {
+      "name": "cantilever-and-podium",
+      "position": [
+        77,
+        10,
+        46
+      ],
+      "lookAt": [
+        15,
+        20,
+        -5
+      ],
+      "fov": 58
+    },
+    {
+      "name": "landing-platform",
+      "position": [
+        -68,
+        122,
+        -84
+      ],
+      "lookAt": [
+        6,
+        46,
+        -4
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    70.65999984741211,
+    88,
+    53.235008239746094
+  ],
+  "actualBounds": {
+    "min": [
+      -23.84000015258789,
+      0,
+      -30.795000076293945
+    ],
+    "max": [
+      46.81999969482422,
+      88,
+      22.44000816345215
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4360,
+    "vertices": 8696,
+    "materials": 5,
+    "bytes": 368600,
+    "sha256": "sha256:d40ed2c1352b4f51353aa674fa61043a73904475db77c2d5eb7d5bcca9bd1161"
+  }
+}

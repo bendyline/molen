@@ -1,0 +1,260 @@
+{
+  "id": "mishkal_mosque_kozhikode",
+  "assetId": "molen.worldgen.structure.mishkal_mosque_kozhikode",
+  "title": "Mishkal Mosque",
+  "category": "mosque",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.77612,
+    "latitude": 11.24562
+  },
+  "visualBrief": "Four diminishing levels of timber and deep terracotta eaves. Carved entry bays, with no dome or minaret. Raised plinth and shaded street-facing porch.",
+  "size": [
+    24.100000381469727,
+    19.149999618530273,
+    26.04485034942627
+  ],
+  "actualBounds": {
+    "min": [
+      -12.050000190734863,
+      -2.75,
+      -12.394850730895996
+    ],
+    "max": [
+      12.050000190734863,
+      16.399999618530273,
+      13.649999618530273
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the east public porch.",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Kerala Tourism describes four extant timber stories, 24 carved supporting pillars, 47 carved doors and entrance arches influenced by temple gopurams."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.keralatourism.org/malabar/mishkal-mosque/79",
+    "https://commons.wikimedia.org/wiki/File:Mishkal_mosque_calicut.jpg",
+    "https://mapcarta.com/W362581916",
+    "https://whc.unesco.org/en/statesparties/IN",
+    "https://link.springer.com/article/10.1186/s43238-026-00272-w",
+    "https://digitalarchiveproject.co/documentation/mishkal-mosque-kozhikode-kerala"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      75.77612,
+      11.24562
+    ],
+    "heading": 1.557,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W362581916",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Architectural documentation records entry from the east and gives the historic main volume as approximately 30 by 20 m. The published south camera is a side view across the pond."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Dimensional grid and details are adapted from photographs. Interior fabric, lettering and public grounds are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach-and-roof",
+      "position": [
+        21.56,
+        13.611999999999998,
+        33.88
+      ],
+      "lookAt": [
+        0,
+        7.052,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "entrance-and-facade",
+      "position": [
+        -8.58,
+        6.887999999999999,
+        20.9
+      ],
+      "lookAt": [
+        0,
+        6.56,
+        4.84
+      ],
+      "fov": 51
+    },
+    {
+      "name": "side-and-rear",
+      "position": [
+        -27.06,
+        20.663999999999998,
+        -39.6
+      ],
+      "lookAt": [
+        0,
+        7.38,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t9/t9v/mishkal_mosque_kozhikode/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.87
+      },
+      "wood": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.83
+      },
+      "masonry": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.89
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.84
+      },
+      "inset": {
+        "slot": "window",
+        "localRef": "palette:#60594b",
+        "name": "Carved timber recess",
+        "roughness": 0.84
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.87
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "inset": {
+            "slot": "window",
+            "localRef": "palette:#60594b",
+            "name": "Carved timber recess",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.87
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "inset": {
+            "slot": "window",
+            "localRef": "palette:#60594b",
+            "name": "Carved timber recess",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3668,
+    "vertices": 7440,
+    "materials": 6,
+    "bytes": 315536,
+    "sha256": "sha256:c06100fc3588133253c83208af5ea7b0fd90f1b33e8081ae8de4b7a5ae5875f8"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.chittagong_court_building",
+  "kind": "static-structure",
+  "title": "Chittagong Court Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.chittagong_court_building",
+        "output": "assets/places/w5/w5c/chittagong_court_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37aed2be3f1b1fbb63812e7134746f373adad038380894e16e57a88daefd9ea4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/fairy-hill-court.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

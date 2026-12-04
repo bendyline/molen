@@ -7,7 +7,7 @@ and frame/interlayer failure is independent of fracture.
 Generic vehicles use the Bendy house brand, with stable asset/type IDs. The Bendy Bus and
 Bendy Light Rail are also mountable through the vehicle API. World Explorer has buttons for
 both at the practice area: W/S applies traction or reverse, Space brakes, V switches view,
-and E exits after stopping. The bus steers with A/D. Locomotives, rail cars and light rail
+and R exits after stopping. The bus steers with A/D. Locomotives, rail cars and light rail
 follow real track when the host supplies a track network; see
 [Trains and track-guided vehicles](#trains-and-track-guided-vehicles).
 See the [close-view vehicle standard](medium-fi.md#controllable-vehicles-close-view-fidelity)
@@ -29,9 +29,9 @@ approaching or entering one loads its independent GLB with its own interior and 
 into schema, kernel, or client. The P-51D Mustang and OH-6 share the same mount/seat foundation
 and add separate flight controls, physics, assets and cockpit cameras; see [Aircraft](aircraft.md).
 
-In **Walk mode**, approach a car and press **E** to enter its driver seat. **W/S** accelerate or
+In **Walk mode**, approach a car and press **R** to enter its driver seat. **W/S** accelerate or
 brake then reverse; **A/D** steer; **Space** brakes; **Shift** pulls the handbrake; **V** switches
-cockpit/chase views. Mouse look works while seated. Stop and press **E** to exit.
+cockpit/chase views. Mouse look works while seated. Stop and press **R** to exit.
 
 Every car drives like itself. Each has its own engine and gearbox, weight and weight
 distribution, tires, suspension and aerodynamics, fitted to what a real one of its kind does: a
@@ -130,8 +130,9 @@ sounds or effects.
 
 A car whose spec has `wheels` (every calibrated road vehicle does) stands on four of them, each
 on its own strut. Each wheel carries its own load, meets its own patch of road (the host's
-`surface` is sampled under each, so two wheels on ice and two on asphalt is exactly that) and
-turns at its own speed: `vehicleState.wheelSpin` in rad/s and `wheelLoad` in newtons, front
+`surface` is sampled under each, so two wheels on ice and two on asphalt is exactly that, and
+so is its `groundHeight`: see [Uneven road](#uneven-road)) and turns at its own speed:
+`vehicleState.wheelSpin` in rad/s, `wheelLoad` in newtons and `wheelTravel` in meters, front
 left, front right, rear left, rear right.
 
 - **Wheelspin and lock-up are what the wheels do.** Engine torque reaches the driven wheels
@@ -184,6 +185,60 @@ makes every car neutral at any weight distribution.
 travel: the wheels move against the lean and stay on the road. At walking pace the car simply
 rolls where its wheels point, so it never turns in place and parks exactly.
 
+### Uneven road
+
+Each strut stands on the road under its own wheel. A car on four wheels is solved in a plane
+laid through the road under all four (`pitch`, `roll` and the transform's height follow that
+plane), and its body rides on its springs above it. Where the road under one wheel stands
+above the plane, or below it, that wheel's strut closes or opens by as much, and the body is
+moved only by what its springs and dampers pass on:
+
+- A bump under one wheel closes that wheel's strut and barely lifts the car. A sedan crossing a
+  6 cm hump with its left wheels at 30 km/h closes each left strut about 4 cm in turn, rises
+  about a centimeter and leans a degree.
+- A speed bump is taken by the front axle and, a wheelbase later, the rear.
+- A wheel over a pothole drops into it on its strut. Over a hole deeper than the strut is long
+  it hangs at the end of it, carrying nothing, while the other three hold the car up.
+- Standing with one wheel on a curb, the car is twisted onto it: that strut and the one
+  diagonally opposite close, and the other two open.
+- A crest unloads the springs and a dip loads them, as the road falls away or comes up faster
+  than the body follows. On a steady grade the car rides at its ordinary height.
+
+`vehicleState.wheelTravel` is how far the road holds each wheel up its strut from the ride
+height, in meters: positive closed, negative open, and never further open than the spring's
+own static deflection, where the wheel hangs clear. It is there in the air too (all four hang)
+and through a landing. `wheelRoad` and `wheelRoadRate` are the road under each wheel against
+the plane and how fast it is rising there; both are absent on a level road.
+
+A strut closes to one and a half times `wheels.travel` and no further. From there the road
+carries that corner of the car directly, as it would a car with no springs, so the foot of a
+ramp met far too fast still lifts the car up the ramp. A strut that was closed solid has spent
+its travel: it opens again slowly, against several times its usual damping, instead of
+throwing the car off the road it has just been carried up (`wheelSpent`, present only while
+one is opening). The edge that closed it pushes back as well as up, so the blow costs the car
+forward speed: a pickup that meets a 28 cm edge at 22 km/h leaves it at about 14.
+
+Each wheel follows the road under it on its tire, at about 12 Hz. Below about 35 km/h it climbs
+an edge over the ground it covers instead, about half a meter for most of a curb's height, so a
+15 cm curb taken at walking pace is a jolt the springs take, not a blow that throws the car off
+it. A car on struts climbs an edge up to three quarters of its wheel's radius above the bottom
+of the tire, whether it stands on its wheels or is hopping on them: about 30 cm for a pickup,
+27 cm for a compact SUV, 24 cm for a sedan. That holds whatever its `maxStepHeight`, which for
+such a car only limits how far the ground under all four wheels together may rise in one step.
+Anything higher on the tire is a wall. A vehicle without struts (a cycle, or a car with no
+`wheels` block) climbs an edge only under both `maxStepHeight` and 0.6 of its wheel's radius. A
+low body panel still meets an edge as a panel: a sedan's sills, 15 cm up, stop it at a 21 cm
+edge its tires would climb.
+
+The host's `groundHeight` is asked under each wheel, every step. Answer with what a tire
+would rest on: a tire spans a crack between two road meshes and rolls over the lip of a
+painted line, and a host that reports them as steps will have them felt as steps.
+
+Draw the travel with the car visual: among its signals, `wheelTravelSignals(state.wheelTravel)`
+from `@bendyline/molen-client/vehicles` moves each wheel node up or down its strut by its own
+travel, and a wheel that stands between the corners (a third axle) by the travel of the struts
+beside it. Without those signals the wheels are placed from the body's lean alone.
+
 ### Off its wheels
 
 A car with `wheels` is in the plane of its road only while the road holds it there. It
@@ -201,7 +256,7 @@ meets the ground itself: on its sills, the corners of its roof and its bottomed 
 friction and very little bounce. What follows is not scripted:
 
 - **A jump.** A car leaves a ramp with the climb the ramp gave it, flies a ballistic arc
-  (the world's travel boost carries it four times as far), pitches nose-down off a ledge
+  (the player's travel boost carries it four times as far), pitches nose-down off a ledge
   because its rear wheels are still on it as the front falls, and lands on its springs.
 - **A rollover.** A vehicle tips when its tires grip harder than its track and the height of
   its center of mass can stand. On a tilting table it goes over near the angle whose tangent
@@ -215,9 +270,11 @@ friction and very little bounce. What follows is not scripted:
 It is a car on the road again once it is back on at least three wheels, upright, nearly
 still in roll and pitch, and on ground it could drive on. A car that has stopped off its
 wheels stays there: its driver can get out beside it, and `rightVehicle(world, id, env)` from
-`kernel/vehicles` sets a stopped car back on its wheels where it lies. Earth view and World Explorer do that on **R**, with
+`kernel/vehicles` sets a stopped car back on its wheels where it lies. Earth view and World Explorer do that on **Backspace**, with
 the repair. `vehicleState.freeBody` carries the body's velocity and angular velocity while
-it is free, and is absent on the road, so a keyframe taken in mid-air resumes there. A
+it is free, and is absent on the road, so a keyframe taken in mid-air resumes there. A free
+body the host's `canOccupy` blocks stays at its last free pose and keeps no vertical speed, so a
+wreck caught in a tree reports the stillness it has. A
 vehicle without `wheels` (the two-axle model, cycles, rail) is never released.
 
 Not modeled: one vehicle pushing or tipping another (other vehicles are static obstacles to
@@ -372,13 +429,16 @@ Each part declares `id`, `role` (`frontWheel`, `rearWheel`, `panel` or `engine`)
 An optional `hinge` has a `pivot`, unit `axis`, full-travel `angle` and `actuator` name; it moves
 door, hood and trunk probes with the panel. Joint strengths are gameplay tuning. Hosts supply
 `VehicleEnvironment.contacts(probes, entity)` for detailed obstacles alongside `canOccupy` for
-the chassis. Chassis impacts also load nearby joints using the inferred contact point, even
+the chassis. On its wheels a car meets a contact in the plane of its road: what its horizontal
+motion closes on the surface is stopped by the horizontal share of the impulse, so a wall stops
+it, a face leaning back to 45° takes half of it, and a panel brushing a surface it lies on
+slides over it. Chassis impacts also load nearby joints using the inferred contact point, even
 with only `canOccupy`. `vehicleObstacleContacts` from `client/vehicles` adapts resident triangle geometry
 and nearby vehicles. Detailed contacts additionally detect parts extending beyond the chassis.
 
 `vehicleState.damage` and `debris` survive keyframes. Debris expires after 20 simulation seconds;
 the part stays missing. Pass the state as the sixth argument to `VehicleVisual.update` to apply
-damage after animation; Earth view and World Explorer do this automatically. Press **R** once
+damage after animation; Earth view and World Explorer do this automatically. Press **Backspace** once
 stopped to repair parts in place, and to set a car that has come to rest off its wheels back
 on them. Hosts can call `EarthVehicles.recover()`, `EarthView.recover()` in drive mode, or
 `repairVehicle(world, id)` and `rightVehicle(world, id, env)` from `kernel/vehicles`. Glass has its own fracture
@@ -463,7 +523,13 @@ Passengers use the same mount contract. A `mountable` lists seats with a role: `
 drive, `passenger` seats ride. `mountEntity(world, actor, vehicle, 'passenger')` seats someone
 beside the driver (stopped vehicle, within `reach` of the seat), the `mounted-seats` system carries
 them along, and `unmountEntity` lets any seat out by the exits once the vehicle has stopped. A
-passenger climbing in or out leaves the driver's controls alone; the driver leaving idles them.
+road vehicle (not a boat, rail car or aircraft) whose exits are all blocked is climbed out of on
+the nearest open ground around its footprint that `canExit` accepts; standing on its wheels with
+nowhere clear, it keeps its occupant, who can drive out. A wreck (lying off its wheels, or
+`unmountEntity(world, actor, env, { wreck: true })` from a host that has watched it hold still
+while its state reports speed) is left whatever: beside it on the ground when nowhere around it
+is clear, and with `wreck` whatever speed it reports.
+A passenger climbing in or out leaves the driver's controls alone; the driver leaving idles them.
 `driveVehicle` accepts input only from a driver seat, and `self.occupied` engine sounds count only
 non-passenger seats. The entities pack's cars and the OH-6 have a `passenger` seat and the P-51D a
 rear one. In the Earth view, actors board and leave them (`{ kind: 'board', vehicle }` and
@@ -501,7 +567,9 @@ the distance in meters from the leader's center back to the car's center. The le
 trail of the track it ran over in `vehicleState.track.trail`. Its coupled cars ride that trail, so a
 train leaving a siding keeps its tail on the siding until the tail passes the switch. Powered cars
 add their traction to the leader's (multiple-unit control), and every car adds its mass and brakes.
-`consistOffsets(specs)` gives the offsets for cars listed front to back.
+`consistOffsets(specs)` gives the offsets for cars listed front to back. `"turned": true` couples a
+car facing the rear of the train, such as the far cab of a push-pull set or of an articulated
+monorail: its yaw is half a turn round from the trail's, and its speed and wheels run the other way.
 
 ```js
 import {
@@ -526,7 +594,12 @@ settleRailConsist(world, 'loco', env); // lay the trail and stand each car on th
 
 A `TrackGuide` has two calls. `snap(pose, radius)` finds the nearest track point. `advance(pose,
 distance, route)` walks along the track and reports whether it passed a switch. `railTop` is the
-height of the rail heads above the surface `groundHeight` reports on the track. `TrackNetwork` is
+height of the rail heads above the surface `groundHeight` reports on the track. An optional
+`elevation(x, z)` gives the rail head's absolute height where the guide itself models what carries
+the track, such as a monorail's beam high over the street. It returns undefined on ordinary track,
+which lies on the ground, and NaN on such a structure whose height is not known yet, where the
+vehicle keeps the height it has. Rail cars' exits are judged at the door, so a monorail's
+passengers step out onto a platform at its floor, never down to the street. `TrackNetwork` is
 the stock guide over polylines. You hand it track centerlines in groups with `set(group, lines)`
 and remove them with `delete(group)`, one group per streamed map tile for example. It continues
 across the pieces map data splits a railway into. It treats near-identical copies (tile buffers,
@@ -538,8 +611,17 @@ starting point by line tags and `tagsAt(pose)` reads a line's tags back.
 
 `EarthRailNetwork` observes the human-features tiles: wrap the features renderer with
 `observeSemanticTiles(renderer, rail)`. It builds a `TrackNetwork` from their live railway lines
-(not disused lines, tunnels or platforms) and collects stations and platforms. Pass `rail.network`
+(not disused lines or platforms) and collects stations and platforms. Pass `rail.network`
 as `track` to `EarthVehicles`. Then `EarthTrains` makes up and runs trains on it.
+
+Track in a tunnel, and in the trough down to its portal, runs on the floor of the bore the
+terrain draws (see [Tunnels](surface-rendering.md#tunnels)). `EarthTrains` hands the network
+`rail.bores((x, z) => sampleTerrainTunnelFloor(vehicles.root, x, z))` unless the host already
+gave it one, and calls `rail.admitBored()` twice a second. A tunnel line joins the network only
+once a bore is found along most of it, and its rail heads stand the rail height over the bore's
+floor (`rail.network.elevation`). Where the terrain draws no bore (a tile too coarse for bores, a
+tunnel it could not follow to its portals), a train stops at the portal as at the end of the line
+rather than run over the hill above.
 
 ```js
 const rail = new EarthRailNetwork();
@@ -558,7 +640,7 @@ manifest in blocks of alike cars. A commuter train is a locomotive and bilevel c
 train is two cars. You can also pass your own `cars`. Riding as a passenger, an engineer drives for
 you. It keeps to line speed and slows for curves, stops with the middle of the train at each station
 or platform, and waits and runs back the other way at the end of the line. Walking up to a stopped
-train and pressing **E** takes the cab's driver's seat, or a free passenger seat in a coach;
+train and pressing **R** takes the cab's driver's seat, or a free passenger seat in a coach;
 `EarthVehicles.freeSeat` picks it. `trains.status()` describes the train the viewer is aboard for a
 HUD: speed, mass, line name, route at the next switch and next stop.
 
@@ -574,8 +656,45 @@ with three to eight cars on a stretch clear of standing cars. Its own engineer r
 at about 15 km/h in moves of 70 to 300 m, waiting between them, and never takes it onto the main
 line. Switchers left far behind go. You can ride one: walk up and take the conductor's seat.
 
+### Monorails
+
+`EarthGuideways` draws mapped monorail lines as concrete straddle beams (0.9 m wide, 1.5 m deep) on
+columns. It draws them on bridges, at grade and through the buildings they pass. Observe the
+human-features tiles with it as with `EarthRailNetwork`. Set `monorails: 'host'` on the surface
+details and on the road grading, so neither paints, grades nor banks up those lines (see
+[surface rendering](surface-rendering.md)). Then `rail.carry(guideways)` runs monorail trains on
+the beams' tops. A station placement pins its beams with `guideways` (see
+[structure placements](../schemas/structure-placements.md)): inside its outline they run level at
+its authored height, so its platforms meet the trains. Between two stations the line is graded
+straight. Elsewhere a beam rides 6.5 m over the smoothed ground. Columns stand on a world grid
+along the beams, one with a cross head under twin beams, and none inside a station. A buffer
+block caps each line end.
+
+```js
+const guideways = new EarthGuideways({
+  stations: (x, z, radius) => earthGuidewayStations(structures.query(bounds), metersPerUnit),
+});
+const rail = new EarthRailNetwork();
+rail.carry(guideways);
+// observeSemanticTiles(observeSemanticTiles(renderer, rail), guideways)
+const train = trains.spawn('monorail', x, z); // a cab, two cars and a turned cab
+```
+
+A `monorail` train is the `alweg_monorail_cab` and `alweg_monorail_car` rail types, red or blue.
+Its engineer runs from terminus to terminus at up to 18 m/s and stands 3 m short of a beam's end
+inside a station. It waits there, then runs back. An end outside any station is track still
+streaming in, so it waits there for the beam ahead. Light-rail trains, ambient trams and heavy
+trains keep off monorail beams.
+
+### World Explorer
+
 In World Explorer, **Drive freight**, **Drive commuter** and **Ride commuter** put you on a train
 on the nearest railway, and `?train=freight|commuter|ride|light-rail` does the same at startup.
+**Ride monorail** (`?train=monorail`) seats you on a monorail. Walking up to a monorail station is
+enough, though. A train waits along the platform of the beam nearest you, and **R** by its door
+boards it. It leaves a few seconds later, runs to the other station and waits there, and **R**
+steps you out onto the platform. Seattle's two stations, Seattle Center and Westlake Center, have
+an elevator (**R** at its door) and stairs between the street and the platform.
 Yards fill with standing cuts wherever parked cars are drawn, and with ambient life on,
 switchers work near the camera.
 `?yard=0` leaves the switchers out, and `?railCars=0.5` (an occupancy) thins the standing cars.
@@ -591,8 +710,9 @@ and `cargo_bicycle`; an `underbone_moped` (the step-through commuter of South an
 and an `electric_moped`; a shared electric `kick_scooter`; and a push `skateboard` and an
 `electric_skateboard`. Mount, drive and exit them with the same APIs as cars. In the Earth view
 example, select one beside **Drive**, then press **Drive**. **W** supplies motor or pedal power (on
-the skateboard, the rider pushes off), **S** and **Space** brake, **A/D** steer, **V** changes view,
-and **E** steps off once stopped. None has powered reverse. Two more ride on runners over lying
+the skateboard, the rider pushes off), **S** and **Space** brake, **A/D** steer (**Q/E** lean the
+rider, which on a ridden machine is the same request), **V** changes view,
+and **R** steps off once stopped. None has powered reverse. Two more ride on runners over lying
 snow, `skis` and a `snowboard`, beside the `molen.entities.vehicle.snowmobile`: gravity moves
 them down a slope, and [Snow cover](snow.md#the-three-rides) describes them. The Earth view API
 accepts the full type ID:
@@ -725,6 +845,84 @@ High). Coarser than 0.027 m, the vehicle casts no sun shadow; at 0.025 m or fine
 again. It still receives shadows from terrain, buildings, trees, other vehicles and clouds.
 `EarthVehicles` does this for the mounted vehicle from its `shadowTexel` field, which the Earth
 view and the world explorer set each frame (to `undefined` while the vehicle has its own map).
+
+### Screens and a moving map
+
+A road dashboard's centre screen is a box of `display-glass` with a still map printed on it.
+`findVehicleCenterDisplay(model, { eye: spec.driverEye })` finds its face in a loaded model: the
+largest display face square to the vehicle's long axis, on its centre line, on the seats' side and
+at least 15 by 8 cm, so a car with only a radio or only a driver's cluster has none.
+`findCockpitMapDisplay(model, { eye: spec.pilotEye, bindings: spec.visual.interior?.bindings })`
+finds an aircraft's map display: a glass NAV page's own map area (`avionics-terrain`) where it has
+one, otherwise the largest screen within the pilot's reach that the cockpit's live parts leave
+clear. A part a binding moves in front of a screen (a horizon card, a tape, an engine needle) is
+cut out of it, and at least half the screen must be left (a quarter of a panoramic display, which
+is used in portals), so a primary flight display is never covered and a G1000 MFD keeps its map
+pane beside its live engine strip. Parts that only follow heading, or are shown only while their
+system is available (a binding on a source ending `.available`), do not count. A black sheet counts as a screen only in a glass cockpit (one with a node named for a
+display, such as `PFD` or `DDI`, or an airframe's own display material), so a cockpit of round
+gauges has none. `findHelmChartDisplay(model, { eye: boatSpec.driverEye })` finds a boat's chart
+plotter: the helm's screens facing its eye within 1.4 m, at least 15 by 8 cm (a sailboat's engine
+heads and a VHF strip are smaller). They may lie off the centre line and in a sloped desk. Where
+a ship's console stands several of one size (radar, chart and engine pages), the one whose
+printed picture spans most of it is the chart.
+
+All three return the face's middle, normal, up direction and size in the model's frame, the node its
+mesh hangs from, and how far the printed symbology stands in front of the glass (`relief`).
+`createVehicleScreen(model, display)` lays a slab that deep on the face, beside the screen's own
+mesh so it moves and hides with the cabin: paint its `context` (a canvas of the face's aspect, 512
+pixels on its long side) and call `refresh()`; `dispose()` takes it off again. It is unlit, casts
+no shadow and is no obstacle to walkers.
+
+`EarthMovingMap` (in `@bendyline/molen-earth/client`) paints a moving map there: observe the
+human-features layer with `map.observer` and pass the map to `new EarthVehicles({ map, ... })` and
+`new EarthAircraft({ map, ... })`. While a road vehicle is boarded, its screen shows the streamed
+roads and water around it, turned so the way it is going is up, the street it is on along the
+bottom and north in a corner, zooming out with speed (about 260 m across standing, up to 1.1 km).
+A flown aircraft's display shows the same without the street, at 800 m across on the ground and
+half a minute of flight across at speed, up to 25 km; side streets drop out past 4.5 km across.
+A boarded boat's plotter is drawn as a chart (buff land, blue water, the boat with its course over
+the ground drawn ahead), 700 m across lying still and wider under way, up to 6 km. A column on its
+right reads the boat's speed over the ground on a dial in knots, numbered as the console's
+speedometer is for that boat, with the speed in digits and the course over the ground (COG) in
+degrees under it. They paint from the seat (the cockpit or helm view) only, at most 30 times a
+second. `EarthMapScreen` keeps one map on whichever model a host of its own is in; its `update`
+takes the view options for each model it fits (`{ zoom: 'sea', street: false, chart: { maxSpeed } }`
+for a boat). `mountEarthView` does all this unless
+`movingMap: false`; World Explorer takes `?gps=0`.
+
+### The instrument cluster
+
+A dashboard's dials have tick bars but no numerals. One of them, the speedometer, has a live
+`speed-needle` that the interior's `speed` binding turns; the dial beside it (a tachometer on
+most cars) never moves. `findVehicleCluster(model, { eye: spec.driverEye })` finds a car's
+cluster from its loaded model:
+
+- **Round dials** are found as discs about the needle. In a row of dials of one size, the
+  speedometer goes to the leftmost and the tachometer to the rightmost. Beside a larger
+  speedometer (a CTS, an Element, a BRZ), the largest smaller dial, at least 0.6 of its size,
+  becomes the tachometer. A dial on its own is a speedometer only.
+- **A digital cluster** is the display its needle sweeps or, with no needle, the largest
+  display straight ahead of the driver. It gets the two dials side by side.
+
+A car with only a centre screen (a Model 3) has no cluster.
+
+`createVehicleClusterGauges(model, cluster, { maxSpeed, unit, powertrain })` lays the gauges on
+and hides the model's own needle. Each dial gets a slab as deep as the printed marks stand, so
+it covers them. Its painted face has numerals, minor ticks, the units and a red zone, with a
+needle and a readout window in front. A digital display is painted at most 30 times a second.
+`update({ speed, rpm, gear, load }, paint)` turns the needles: the speedometer's window shows the
+speed in digits and the tachometer's the gear (R, N, a number, or D for a single or continuous
+ratio). `dispose()` takes the gauges off and shows the needle again.
+
+The speedometer is numbered as the console kit's is (`speedometerDial`, after
+`speedometerScale`). The tachometer counts thousands of rev/min to a thousand past the redline,
+red from the redline on (`tachometerDial`). An electric car gets a power meter in kW instead. A
+car without a powertrain shows the speedometer only. `paintDialFace`, `paintDialNeedle` and
+`paintDialReadout` draw these dials on any 2D canvas. In the engine's fleet, 59 cars have round
+dials (53 of them with a tachometer) and 61 have digital clusters. `EarthVehicles` fits the
+gauges to the car it drives, reading speed in its `speedUnit` option (`'km/h'` by default), which
+`mountEarthView` passes from its own.
 
 Surface objects expose `userData.vehicles: VehiclePlacement[]`; each record has an `id`, external
 type `kind`, `color`, resolved `spec`, absolute metric `position`, and `yaw`, with optional

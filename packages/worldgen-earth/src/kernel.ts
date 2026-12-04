@@ -40,6 +40,13 @@ export type {
 } from './kernel/ecology-atlas';
 export { checkEcologyAtlas, createEcologyResolver } from './kernel/ecology-atlas';
 export { ECOLOGY_ATLAS_EXAMPLE, registerEcologyAtlasSchema } from './kernel/ecology-atlas-schema';
+export type { FloatingHome, FloatingHomeWater } from './kernel/floating-homes';
+export {
+  associateFloatingHomes,
+  FLOATING_HOME_LABEL,
+  FLOATING_HOME_STYLE,
+  floatingWaterLevel,
+} from './kernel/floating-homes';
 export { buildingLabels, contextLabelAt, landcoverLabel } from './kernel/labels';
 export type { LandSiteOptions } from './kernel/land-sites';
 export { LAND_SITE_COLORS, landSiteProps, prepareLandSites } from './kernel/land-sites';
@@ -47,6 +54,8 @@ export type { MapOverrideStructureOptions } from './kernel/map-override-structur
 export { withMapOverrideStructures } from './kernel/map-override-structures';
 export {
   isMapOverrideFeature,
+  MAP_OVERRIDE_BOARD_CLASS,
+  MAP_OVERRIDE_BOARD_TAG,
   MAP_OVERRIDE_COLOR_TAG,
   MAP_OVERRIDE_COVER_CLASS,
   MAP_OVERRIDE_ID_PREFIX,
@@ -59,22 +68,37 @@ export {
   MAP_OVERRIDE_WALL_TAG,
   mapOverrideFeatureId,
 } from './kernel/map-override-tags';
-export { applyMapOverrides, mapOverrideTileKey } from './kernel/map-override-tile';
+export {
+  applyMapOverrides,
+  MAP_OVERRIDE_CLEAR_SHARE,
+  mapOverrideClears,
+  mapOverrideCoverage,
+  mapOverrideTileKey,
+} from './kernel/map-override-tile';
 export type {
   MapOverride,
   MapOverrideArea,
+  MapOverrideBoard,
   MapOverrideBuilding,
   MapOverrideChange,
   MapOverrideClear,
   MapOverrideFrame,
+  MapOverrideGround,
   MapOverrideModel,
+  MapOverrideModelGround,
+  MapOverridePath,
+  MapOverridePathKind,
   MapOverridePoint,
   MapOverrideProp,
   MapOverrideSet,
   MapOverrideSurface,
   ResolvedMapOverride,
+  ResolvedMapOverrideBoard,
   ResolvedMapOverrideBuilding,
+  ResolvedMapOverrideGround,
   ResolvedMapOverrideModel,
+  ResolvedMapOverridePath,
+  ResolvedMapOverridePolygon,
   ResolvedMapOverrideProp,
 } from './kernel/map-overrides';
 export {
@@ -101,7 +125,7 @@ export {
   type PlacesContent,
   type PlacesContentDocs,
 } from './kernel/places';
-export { unprojectMercator } from './kernel/projection';
+export { projectWgs84, unprojectMercator } from './kernel/projection';
 export type {
   ProjectedRegion,
   RegionResolver,
@@ -136,6 +160,8 @@ export {
 } from './kernel/regional-content-schema';
 export type { RegionalEnvironment, RegionalEnvironmentDocs } from './kernel/regional-environment';
 export { createRegionalEnvironment } from './kernel/regional-environment';
+export type { RoadsideBoardsInput } from './kernel/roadside-boards';
+export { roadsideBoards, signageRoad } from './kernel/roadside-boards';
 export type {
   SemanticAdapterOptions,
   SemanticBatch,
@@ -149,10 +175,41 @@ export {
   scatterRequestFromTile,
   semanticTileToBatch,
 } from './kernel/semantic-adapter';
-export type { SignLook, SignLooksDoc } from './kernel/sign-looks-schema';
+export type {
+  SignCase,
+  SignFamily,
+  SignIconRule,
+  SignLettering,
+  SignLine,
+  SignLook,
+  SignLooksDoc,
+  SignPalette,
+} from './kernel/sign-looks-schema';
 export { registerSignLooksSchema, validateSignLooks } from './kernel/sign-looks-schema';
-export type { SignNamer } from './kernel/sign-names';
+export type { NamedSign, SignNamer } from './kernel/sign-names';
 export { createSignNamer } from './kernel/sign-names';
+export type { Signage, SignageProfileAt } from './kernel/signage';
+export { createSignage, fictionalNumber } from './kernel/signage';
+export type {
+  Advertiser,
+  AdvertisersDoc,
+  SignageArea,
+  SignageBoardKind,
+  SignageContent,
+  SignageCopy,
+  SignageDoc,
+  SignageLine,
+  SignagePhone,
+  SignageProfile,
+  SignageRoad,
+  SignageRoadside,
+  SignageStorefront,
+} from './kernel/signage-schema';
+export {
+  registerSignageSchemas,
+  validateAdvertisers,
+  validateSignage,
+} from './kernel/signage-schema';
 export {
   type HistoricalStructureAppearance,
   isHistoricalStructureAppearance,
@@ -160,6 +217,14 @@ export {
   isStructureViewingDateInRange,
   isStructureViewingDateRange,
 } from './kernel/structure-date';
+export {
+  guidewayContains,
+  STRUCTURE_GUIDEWAY_LIMITS,
+  type StructureGuideway,
+  type StructureGuidewayProblem,
+  structureGuidewayIssues,
+  structureGuidewayProblems,
+} from './kernel/structure-guideways';
 export type {
   StructureCatalogDoc,
   StructureIndex,
@@ -168,6 +233,7 @@ export type {
   StructurePlacement,
   StructureQueryOptions,
   StructureRoadReplacement,
+  StructureScene,
   StyleSuggestion,
 } from './kernel/structure-index';
 export {
@@ -182,6 +248,20 @@ export {
   orientMappedStructure,
   orientMappedStructures,
 } from './kernel/structure-matching';
+export {
+  portalAreaContains,
+  portalAreaRing,
+  STRUCTURE_PORTAL_CAR,
+  STRUCTURE_PORTAL_LIMITS,
+  STRUCTURE_PORTAL_REACH,
+  type StructurePortal,
+  type StructurePortalArea,
+  type StructurePortalCar,
+  type StructurePortalProblem,
+  type StructurePortalStop,
+  structurePortalIssues,
+  structurePortalProblems,
+} from './kernel/structure-portals';
 export type { WorldgenQualityPreset } from './kernel/tile-budgets';
 export { worldgenBuildingCellSize, worldgenTileBudgetForQuality } from './kernel/tile-budgets';
 export type { EdgeDecision } from './kernel/tile-edges';
@@ -217,6 +297,7 @@ import { registerMapOverridesSchema } from './kernel/map-overrides-schema';
 import { registerRegionAtlasSchema } from './kernel/region-atlas-schema';
 import { registerRegionalCatalogSchema } from './kernel/regional-content-schema';
 import { registerSignLooksSchema } from './kernel/sign-looks-schema';
+import { registerSignageSchemas } from './kernel/signage-schema';
 import { registerStructurePlacementsSchema } from './kernel/structure-index-schema';
 import { registerWildlifeRangesSchema } from './kernel/wildlife-ranges';
 
@@ -227,6 +308,7 @@ registerWildlifeRangesSchema();
 registerRegionalCatalogSchema();
 registerBusinessCatalogSchema();
 registerSignLooksSchema();
+registerSignageSchemas();
 registerStructurePlacementsSchema();
 registerMapOverridesSchema();
 

@@ -1,0 +1,213 @@
+{
+  "id": "torre_ypf_puerto_madero",
+  "assetId": "molen.worldgen.structure.torre_ypf_puerto_madero",
+  "title": "Torre YPF",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -58.36222,
+    "latitude": -34.60547
+  },
+  "visualBrief": "A curved glass prow and inclined roof face the Río de la Plata. The darker city elevation has a steel grid and the high winter garden.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z follows the approximate east-northeast river prow, with the winter garden on the city side opposite it.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 160,
+    "reportedOfficeFloors": 36,
+    "cityWinterGardenFloorSpan": [
+      26,
+      31
+    ],
+    "opened": 2008
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://puertomadero.com/nuevo-sitio/torre-ypf/",
+    "https://www.skyscrapercenter.com/building/id/3358",
+    "https://zinco-usa.com/references/torre-ypf-buenos-aires",
+    "https://static.buenosaires.gob.ar/sites/default/files/media/document/2020/09/17/bfe1d71fe7d64e3381d981786e16458a15eafa57.pdf#page=159",
+    "https://mapcarta.com/W185230283",
+    "https://whc.unesco.org/en/list/1681/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -58.36222,
+      -34.60547
+    ],
+    "heading": 1.81,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W185230283",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OpenStreetMap tower way supplies the approximate building center. The Puerto Madero development authority identifies the river prow versus the city-side winter garden. Published points differ slightly and the wing extents and grade remain to be fitted."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/69/69y/torre_ypf_puerto_madero/models/ypf-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.19
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.29,
+            "metallic": 0.16
+          },
+          "winter": {
+            "localRef": "palette:#fffffa",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.11,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.6
+            ]
+          },
+          "foliage": {
+            "localRef": "palette:#efffee",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The folded plan and twin facade palettes follow published photos and design descriptions. Exact footprint, crown fit, glazing modules and lobby dimensions remain approximations.",
+    "The winter garden uses two stylized trees behind translucent glazing and steel trim. The offline image shows opaquely tinted panes."
+  ],
+  "qaCameras": [
+    {
+      "name": "city-garden-overview",
+      "position": [
+        154,
+        115,
+        -209
+      ],
+      "lookAt": [
+        0,
+        79,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "winter-garden",
+      "position": [
+        23,
+        120,
+        -75
+      ],
+      "lookAt": [
+        0,
+        118,
+        -14
+      ],
+      "fov": 50
+    },
+    {
+      "name": "river-prow",
+      "position": [
+        163,
+        106,
+        201
+      ],
+      "lookAt": [
+        0,
+        79,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "city-lobby",
+      "position": [
+        -36,
+        7,
+        -64
+      ],
+      "lookAt": [
+        0,
+        22,
+        -10
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    54.700706481933594,
+    161.4097100496292,
+    98.78634834289551
+  ],
+  "actualBounds": {
+    "min": [
+      -21.666149139404297,
+      -1.4097100496292114,
+      -70.89492797851562
+    ],
+    "max": [
+      33.0345573425293,
+      160,
+      27.891420364379883
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8890,
+    "vertices": 18084,
+    "materials": 6,
+    "bytes": 761216,
+    "sha256": "sha256:8c828b2eed0f2a5bb38de03dabcb78059ef7f2afd6217a70229f61c444ceadf9"
+  }
+}

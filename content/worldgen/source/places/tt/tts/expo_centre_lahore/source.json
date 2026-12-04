@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.expo_centre_lahore",
+  "kind": "static-structure",
+  "title": "Expo Centre Lahore",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.expo_centre_lahore",
+        "output": "assets/places/tt/tts/expo_centre_lahore/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:055ec68a16a797e374f6d690466108db60428d59386cb7bf69a3647c936ca0e2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/lahore-expo-halls.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "id": "deniz_mall_baku",
+  "assetId": "molen.worldgen.structure.deniz_mall_baku",
+  "title": "Deniz Mall",
+  "category": "shopping centre",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 49.83741,
+    "latitude": 40.35825
+  },
+  "visualBrief": "Eight star-shaped white shell wings. Tall tapered central flame-shaped tower. Dark radial glass around a low waterfront base.",
+  "size": [
+    166,
+    70.37999999523163,
+    166
+  ],
+  "actualBounds": {
+    "min": [
+      -83,
+      -0.3799999952316284,
+      -83
+    ],
+    "max": [
+      83,
+      70,
+      83
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal landward approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Chapman Taylor describes eight star-shaped wings around the viewing tower and five occupied levels.",
+    "The foundation contractor describes a central tower rising to approximately 70 m."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.chapmantaylor.com/projects/deniz-mall",
+    "https://www.zetasyapi.com/portfolio/denizmall/",
+    "https://mapcarta.com/W732972138",
+    "https://whc.unesco.org/en/list/958/maps",
+    "https://whc.unesco.org/en/statesparties/az"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      49.83741,
+      40.35825
+    ],
+    "heading": 3.85,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W732972138",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OSM building way 732972138. Fit the shell petals to the shoreline parcel and inspect access ramps, curb height and clearances from the neighbouring sports hall and seawall."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The angle and extent of individual shells follow visual reference. Reclaimed ground, promenade and shoreline are outside the mesh footprint."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        104.39999999999999,
+        66.5,
+        170.52
+      ],
+      "lookAt": [
+        0,
+        30.099999999999998,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -64.38,
+        45.5,
+        132.24
+      ],
+      "lookAt": [
+        0,
+        29.4,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -123.53999999999999,
+        91,
+        -179.22
+      ],
+      "lookAt": [
+        0,
+        30.8,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tp/tp5/deniz_mall_baku/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "shell": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.82
+      },
+      "ribs": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.73
+      },
+      "tower": {
+        "slot": "wall",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7
+      },
+      "window": {
+        "slot": "window",
+        "localRef": "palette:#687f84",
+        "name": "Mall glass wings",
+        "roughness": 0.54
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "ribs": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "tower": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#687f84",
+            "name": "Mall glass wings",
+            "roughness": 0.54
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "ribs": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "tower": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#687f84",
+            "name": "Mall glass wings",
+            "roughness": 0.54
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5992,
+    "vertices": 15296,
+    "materials": 5,
+    "bytes": 625736,
+    "sha256": "sha256:ffcadf93caa24fd46e1d3bdc0fdea009b810df39e9619a79b08c6582054ad5cb"
+  }
+}

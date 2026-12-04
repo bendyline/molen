@@ -1,0 +1,186 @@
+{
+  "id": "london_aquatics_centre",
+  "assetId": "molen.worldgen.structure.london_aquatics_centre",
+  "title": "London Aquatics Centre",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.01058936119,
+    "latitude": 51.54015629619
+  },
+  "visualBrief": "Post-Games glazed aquatics hall under a double-curvature aluminum wave, with timber soffit and broad cantilevered ends.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z runs northwest toward the Stratford City Bridge principal public approach."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 45,
+    "roofLengthMeters": 160,
+    "roofMaxWidthMeters": 80,
+    "roofSupports": 3,
+    "legacyGlazingYear": 2013
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.zaha-hadid.com/architecture/london-aquatics-centre/",
+    "https://www.queenelizabetholympicpark.co.uk/our-stories/stunning-new-pictures-zaha-hadids-former-olympic-and-paralympic-aquatics-centre",
+    "https://www.newsteelconstruction.com/wp/iconic-roof-dives-into-action/",
+    "https://mapcarta.com/27686756",
+    "https://whc.unesco.org/en/list/488/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -0.01058936119,
+      51.54015629619
+    ],
+    "heading": -2.435,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1169737833",
+    "sourceDocument": "site-reference.json",
+    "note": "ZHA marks the twin roof supports and main bridge approach on the northwest end. Stratford station PMTiles identifies the same Aquatics Centre way. The coarse adjacent terrain grid indicates a pronounced grade difference from bridge-side approach to the southeast. The model has an approximate stepped podium with separate approach and toe levels."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/gc/gcp/london_aquatics_centre/models/legacy-wave.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.42,
+            "roughness": 0.55
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.22,
+            "roughness": 0.64
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "timber": {
+            "localRef": "palette:#ffffff",
+            "name": "warm slatted timber soffit",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.77
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "post-Games glazing",
+            "slot": "window",
+            "metallic": 0.21,
+            "roughness": 0.27
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "legacy-wave",
+      "position": [
+        125,
+        72,
+        135
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "bridge-end",
+      "position": [
+        47,
+        12,
+        101
+      ],
+      "lookAt": [
+        0,
+        17,
+        25
+      ],
+      "fov": 59
+    },
+    {
+      "name": "pool-hall-wave",
+      "position": [
+        -117,
+        55,
+        -80
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    80,
+    52.957470417022705,
+    160
+  ],
+  "actualBounds": {
+    "min": [
+      -40,
+      -7.957470417022705,
+      -80
+    ],
+    "max": [
+      40,
+      45,
+      80
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7764,
+    "vertices": 15876,
+    "materials": 5,
+    "bytes": 667804,
+    "sha256": "sha256:093d3b532fd04d7b3e0958d940dfb3d5e715ef79f817822cd20cb40043f4015a"
+  }
+}

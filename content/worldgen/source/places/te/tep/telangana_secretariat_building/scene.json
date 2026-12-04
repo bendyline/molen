@@ -1,0 +1,108 @@
+{
+  "format": "molen/scene@3",
+  "name": "Telangana Secretariat building exterior review",
+  "seed": "telangana_secretariat_building",
+  "tickRate": 30,
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.telangana_secretariat_building",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.12,
+            0
+          ],
+          "scale": [
+            500,
+            0.2,
+            500
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#c0b7a6",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#d3e4e9",
+            "ground": "#9b9586",
+            "intensity": 1.8
+          },
+          "sun": {
+            "direction": [
+              -6,
+              10,
+              7
+            ],
+            "color": "#fff1d4",
+            "intensity": 2.8,
+            "castShadow": true
+          },
+          "background": "#bfdae4",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -115,
+      57,
+      192
+    ],
+    "lookAt": [
+      0,
+      28,
+      3
+    ],
+    "fov": 47
+  },
+  "physics": {
+    "engine": "none"
+  }
+}

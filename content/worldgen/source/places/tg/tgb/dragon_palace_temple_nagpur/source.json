@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dragon_palace_temple_nagpur",
+  "kind": "static-structure",
+  "title": "Dragon Palace Temple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dragon_palace_temple_nagpur",
+        "output": "assets/places/tg/tgb/dragon_palace_temple_nagpur/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5a0a8441e5bbc54b3961c6646828c54d18d68a89a68a0469f5f323b146815172"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

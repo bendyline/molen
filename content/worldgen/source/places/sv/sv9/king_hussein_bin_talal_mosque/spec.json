@@ -1,0 +1,198 @@
+{
+  "id": "king_hussein_bin_talal_mosque",
+  "assetId": "molen.worldgen.structure.king_hussein_bin_talal_mosque",
+  "title": "King Hussein Bin Talal Mosque",
+  "category": "mosque",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 35.8228,
+    "latitude": 31.98569
+  },
+  "visualBrief": "Square limestone mosque with four square towers, broad pointed arches, inset courts, and low crenellated parapets.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces northeast toward the geotagged exterior approach view."
+  },
+  "sourceFacts": {
+    "mainMinaretCount": 4,
+    "inaugurated": 2006,
+    "publishedSiteAltitudeMeters": 1013
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.archnet.org/sites/7087",
+    "https://rhc.jo/en/news/his-majesty-inaugurates-king-hussein-ben-talal-mosque",
+    "https://www.sup.pvt.jo/en/king-hussein-bin-talal-mosque",
+    "https://alfozan.com/sites/default/files/2022-11/The%20Moment%20and%20The%20Place.pdf#page=197",
+    "https://commons.wikimedia.org/wiki/File:King_Hussein_Bin_Talal_Mosque_-_panoramio.jpg",
+    "https://tours.safrita.com/en/explore-jordan/king-hussein-bin-talal-mosque",
+    "https://mapcarta.com/W199813599",
+    "https://whc.unesco.org/en/statesparties/jo/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      35.8228,
+      31.98569
+    ],
+    "heading": 2.5,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/199813599",
+    "sourceDocument": "site-reference.json",
+    "note": "The named mosque polygon and Royal Court identify this precinct in Al Hussein Public Parks. A geotagged exterior view just northeast of the polygon supplies a signed viewing ray. The approach-door position and yaw need confirmation against the mapped precinct outline. The Royal Automobile Museum and other park attractions remain separate."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/sv9/king_hussein_bin_talal_mosque/models/fortlike-sandstone-precinct.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "cap": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.35,
+            "roughness": 0.56
+          },
+          "oak": {
+            "localRef": "palette:#ffffff",
+            "name": "dark timber viewing galleries",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.73
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed mosque windows and doors",
+            "slot": "window",
+            "metallic": 0.07,
+            "roughness": 0.55
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "four-corner-minarets",
+      "position": [
+        99,
+        59,
+        109
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "approach-arches-and-crenellations",
+      "position": [
+        -16,
+        8,
+        77
+      ],
+      "lookAt": [
+        0,
+        14,
+        17
+      ],
+      "fov": 47
+    },
+    {
+      "name": "inset-prayer-courtyards",
+      "position": [
+        -95,
+        82,
+        -92
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    88.5999984741211,
+    35.25000047683716,
+    83.29999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -44.29999923706055,
+      -3.4000000953674316,
+      -35.599998474121094
+    ],
+    "max": [
+      44.29999923706055,
+      31.850000381469727,
+      47.70000076293945
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6262,
+    "vertices": 12408,
+    "materials": 6,
+    "bytes": 525496,
+    "sha256": "sha256:ab9cfce7e983d4558da5ff76959a8ae05b433bed8660b02e89ae2eedae1218d3"
+  }
+}

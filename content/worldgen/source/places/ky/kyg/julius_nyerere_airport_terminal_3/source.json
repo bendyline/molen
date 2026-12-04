@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.julius_nyerere_airport_terminal_3",
+  "kind": "static-structure",
+  "title": "Julius Nyerere International Airport Terminal 3",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.julius_nyerere_airport_terminal_3",
+        "output": "assets/places/ky/kyg/julius_nyerere_airport_terminal_3/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54c161bdcf45eccc2210682dbfc7f2b9d1b21fe7ae488ae8345768592fd59042"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/jnia-departures-wave.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

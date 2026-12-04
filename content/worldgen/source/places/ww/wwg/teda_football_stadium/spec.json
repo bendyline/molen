@@ -1,0 +1,201 @@
+{
+  "id": "teda_football_stadium",
+  "assetId": "molen.worldgen.structure.teda_football_stadium",
+  "title": "TEDA Football Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.71908,
+    "latitude": 39.03032
+  },
+  "visualBrief": "A silver oval canopy rings the open football pitch. Tall bow-shaped trusses and cable stays rise above it, with a broad entrance staircase toward the light rail station.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces approximately east-southeast toward the Convention and Exhibition Center light rail approach.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "principalBuildingHeightMeters": 33,
+    "roofSupportApproximateHeightMeters": 50,
+    "roofSpanMeters": 29,
+    "mainStairApproximateWidthMeters": 80,
+    "opened": 2004,
+    "reopenedAfterUpgrade": 2023
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.tadi.net.cn/zuopin/m-B3147B.html",
+    "https://www.aurecongroup.com/projects/property/teda-soccer-stadium",
+    "https://ascelibrary.com/doi/10.1061/ciegag.0000037",
+    "https://www.teda.gov.cn/contents/21/31122.html",
+    "https://sports.enorth.com.cn/system/2007/12/11/002462982.shtml",
+    "https://mapcarta.com/W365404952",
+    "https://mapcarta.com/N11060847638",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      117.71908,
+      39.03032
+    ],
+    "heading": 1.33,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W365404952",
+    "sourceDocument": "site-reference.json",
+    "note": "The named stadium way supplies the draft center. The described stepped entrance facing the light rail and the mapped station east-southeast inform the provisional bearing. The pitch azimuth, swept footprint and grade await native verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwg/teda_football_stadium/models/teda-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.52,
+            "metallic": 0.19
+          },
+          "fabric": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.31,
+            "metallic": 0.14
+          },
+          "grass": {
+            "localRef": "palette:#ffffed",
+            "slot": "wall",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 2023 stadium model uses the documented major height and span relationships. Exact roof bays, truss counts and cable attachments are photo-based exterior approximations.",
+    "Seat colors and heads, gates, pitch markings and the diamond canopy are simplified. Surrounding plazas and ancillary facilities are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "canopy-and-pitch",
+      "position": [
+        147,
+        138,
+        199
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "oval-roof-plan",
+      "position": [
+        34,
+        268,
+        59
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "station-entrance",
+      "position": [
+        -36,
+        9,
+        127
+      ],
+      "lookAt": [
+        0,
+        17,
+        55
+      ],
+      "fov": 68
+    },
+    {
+      "name": "west-trusses",
+      "position": [
+        188,
+        73,
+        -156
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    217.81741333007812,
+    50.065521240234375,
+    177.4623794555664
+  ],
+  "actualBounds": {
+    "min": [
+      -108.9000015258789,
+      0,
+      -86.9623794555664
+    ],
+    "max": [
+      108.91741180419922,
+      50.065521240234375,
+      90.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6308,
+    "vertices": 13256,
+    "materials": 5,
+    "bytes": 556052,
+    "sha256": "sha256:87a6bdcbdf92c14d5e6f265ddb458ffea35aec08a20009ca390a49559def285b"
+  }
+}

@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:77cfadc35ed2f8951abad3f9dd508f7c7ef3f90c9979c0576512a894a864f4bd",
-  "sourceHash": "sha256:e71a46e058eabe86d9043b6eaab7821073eb14d537e08478638be7ab9aa49a5b",
+  "hash": "sha256:c5cea72b60290928fdead5dc50fffe4ed8e8e6b217fd990403c1b87e14dfa926",
+  "sourceHash": "sha256:8b86c539682bdbcf65485d056827dcc1ed775fb94a6f768a381409b0891a8e50",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 71982,
-    "vertices": 44229,
-    "meshes": 245,
-    "primitives": 245,
+    "triangles": 73427,
+    "vertices": 48558,
+    "meshes": 262,
+    "primitives": 262,
     "materials": 40,
     "textures": 22,
     "animations": 0,
-    "sizeBytes": 2204336
+    "sizeBytes": 2296936
   },
   "nodes": [
     {
@@ -47,7 +47,7 @@
     },
     {
       "name": "cabin-interior",
-      "triangles": 9208
+      "triangles": 11000
     },
     {
       "name": "lower-windshield-glazing",
@@ -310,14 +310,6 @@
       "triangles": 48
     },
     {
-      "name": "army-stencil",
-      "triangles": 1024
-    },
-    {
-      "name": "aircraft-serial",
-      "triangles": 320
-    },
-    {
       "name": "belly-antenna",
       "triangles": 96
     },
@@ -435,7 +427,7 @@
     },
     {
       "name": "airspeed-hub",
-      "triangles": 720
+      "triangles": 48
     },
     {
       "name": "airspeed-cover",
@@ -491,7 +483,7 @@
     },
     {
       "name": "rpm-hub",
-      "triangles": 720
+      "triangles": 48
     },
     {
       "name": "rpm-short-pointer",
@@ -552,6 +544,14 @@
     {
       "name": "altimeter-number-9",
       "triangles": 2
+    },
+    {
+      "name": "altimeter-label",
+      "triangles": 6
+    },
+    {
+      "name": "altimeter-units",
+      "triangles": 12
     }
   ],
   "nodesTruncated": true,
@@ -566,7 +566,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "interior-green",
+      "name": "cabin-lining-black",
       "slots": [
         "baseColor"
       ],
@@ -652,15 +652,6 @@
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "cockpit-charcoal-technical-font",
-      "slots": [
-        "baseColor",
-        "emissive"
-      ],
-      "doubleSided": false,
-      "alphaMode": "BLEND"
     },
     {
       "name": "detail-alloy",
@@ -810,6 +801,17 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "flight-control-alloy-brushed",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "cabin-floor-paint-paint",
       "slots": [
         "baseColor",
@@ -854,34 +856,20 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "flight-control-panel-panel",
-      "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "flight-control-alloy-brushed",
-      "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
       "name": "flight-control-grip-rubber",
       "slots": [
         "baseColor",
         "roughness",
         "metalness",
         "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-black",
+      "slots": [
+        "baseColor"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
@@ -895,7 +883,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "flight-control-legend",
+      "name": "interior-green",
       "slots": [
         "baseColor"
       ],
@@ -903,13 +891,20 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "flight-control-legend-technical-font",
+      "name": "flight-control-tread",
       "slots": [
-        "baseColor",
-        "emissive"
+        "baseColor"
       ],
       "doubleSided": false,
-      "alphaMode": "BLEND"
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "cockpit-frame-lining",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
     },
     {
       "name": "rotor-blade-coating",
@@ -954,30 +949,30 @@
       {
         "node": "cabin-interior",
         "points": [
-          -0.6809,
-          0.3979,
+          -0.695,
+          0.3978,
           -0.8978,
-          -0.6809,
-          0.3979,
-          1.6659,
-          -0.6809,
-          2.1256,
+          -0.695,
+          0.3978,
+          1.675,
+          -0.695,
+          2.1395,
           -0.8978,
-          -0.6809,
-          2.1256,
-          1.6659,
-          0.6809,
-          0.3979,
+          -0.695,
+          2.1395,
+          1.675,
+          0.695,
+          0.3978,
           -0.8978,
-          0.6809,
-          0.3979,
-          1.6659,
-          0.6809,
-          2.1256,
+          0.695,
+          0.3978,
+          1.675,
+          0.695,
+          2.1395,
           -0.8978,
-          0.6809,
-          2.1256,
-          1.6659
+          0.695,
+          2.1395,
+          1.675
         ]
       },
       {
@@ -2866,64 +2861,6 @@
         ]
       },
       {
-        "node": "army-stencil",
-        "points": [
-          -0.2227,
-          1.4008,
-          -3.5507,
-          -0.2227,
-          1.4008,
-          -1.4141,
-          -0.2227,
-          1.8127,
-          -3.5507,
-          -0.2227,
-          1.8127,
-          -1.4141,
-          0.2225,
-          1.4008,
-          -3.5507,
-          0.2225,
-          1.4008,
-          -1.4141,
-          0.2225,
-          1.8127,
-          -3.5507,
-          0.2225,
-          1.8127,
-          -1.4141
-        ]
-      },
-      {
-        "node": "aircraft-serial",
-        "points": [
-          -0.2345,
-          1.9829,
-          -1.4529,
-          -0.2345,
-          1.9829,
-          -0.8935,
-          -0.2345,
-          2.1998,
-          -1.4529,
-          -0.2345,
-          2.1998,
-          -0.8935,
-          0.2348,
-          1.9829,
-          -1.4529,
-          0.2348,
-          1.9829,
-          -0.8935,
-          0.2348,
-          2.1998,
-          -1.4529,
-          0.2348,
-          2.1998,
-          -0.8935
-        ]
-      },
-      {
         "node": "belly-antenna",
         "points": [
           -0.1063,
@@ -3768,29 +3705,29 @@
         "node": "airspeed-hub",
         "points": [
           -0.0414,
-          1.5688,
-          1.0797,
+          1.5686,
+          1.0808,
           -0.0414,
-          1.5688,
-          1.0857,
+          1.5686,
+          1.0845,
           -0.0414,
-          1.5755,
-          1.0797,
+          1.5757,
+          1.0808,
           -0.0414,
-          1.5755,
-          1.0857,
+          1.5757,
+          1.0845,
           -0.0346,
-          1.5688,
-          1.0797,
+          1.5686,
+          1.0808,
           -0.0346,
-          1.5688,
-          1.0857,
+          1.5686,
+          1.0845,
           -0.0346,
-          1.5755,
-          1.0797,
+          1.5757,
+          1.0808,
           -0.0346,
-          1.5755,
-          1.0857
+          1.5757,
+          1.0845
         ]
       },
       {
@@ -4174,29 +4111,29 @@
         "node": "rpm-hub",
         "points": [
           -0.0414,
-          1.4744,
-          1.069,
+          1.4742,
+          1.0701,
           -0.0414,
-          1.4744,
-          1.075,
+          1.4742,
+          1.0738,
           -0.0414,
-          1.4811,
-          1.069,
+          1.4813,
+          1.0701,
           -0.0414,
-          1.4811,
-          1.075,
+          1.4813,
+          1.0738,
           -0.0346,
-          1.4744,
-          1.069,
+          1.4742,
+          1.0701,
           -0.0346,
-          1.4744,
-          1.075,
+          1.4742,
+          1.0738,
           -0.0346,
-          1.4811,
-          1.069,
+          1.4813,
+          1.0701,
           -0.0346,
-          1.4811,
-          1.075
+          1.4813,
+          1.0738
         ]
       },
       {
@@ -4632,6 +4569,64 @@
           -0.205,
           1.5941,
           1.0962
+        ]
+      },
+      {
+        "node": "altimeter-label",
+        "points": [
+          -0.2284,
+          1.5624,
+          1.0906,
+          -0.2284,
+          1.5624,
+          1.0912,
+          -0.2284,
+          1.568,
+          1.0906,
+          -0.2284,
+          1.568,
+          1.0912,
+          -0.2155,
+          1.5624,
+          1.0906,
+          -0.2155,
+          1.5624,
+          1.0912,
+          -0.2155,
+          1.568,
+          1.0906,
+          -0.2155,
+          1.568,
+          1.0912
+        ]
+      },
+      {
+        "node": "altimeter-units",
+        "points": [
+          -0.2349,
+          1.5545,
+          1.0897,
+          -0.2349,
+          1.5545,
+          1.0903,
+          -0.2349,
+          1.56,
+          1.0897,
+          -0.2349,
+          1.56,
+          1.0903,
+          -0.2089,
+          1.5545,
+          1.0897,
+          -0.2089,
+          1.5545,
+          1.0903,
+          -0.2089,
+          1.56,
+          1.0897,
+          -0.2089,
+          1.56,
+          1.0903
         ]
       }
     ]

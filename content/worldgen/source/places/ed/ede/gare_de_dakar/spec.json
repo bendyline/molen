@@ -1,0 +1,226 @@
+{
+  "id": "gare_de_dakar",
+  "assetId": "molen.worldgen.structure.gare_de_dakar",
+  "title": "Historic Gare de Dakar",
+  "category": "railway station",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -17.43336484938391,
+    "latitude": 14.675603355020316
+  },
+  "visualBrief": "A restored pale railway hall with three high front arches, a central clock tower, shallow terracotta hips and long public wings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the provisional southeast historic forecourt. Local X follows the main facade line.",
+    "origin": "Retained World Explorer terrain at the outside edge of the entrance steps."
+  },
+  "sourceFacts": {
+    "historicYear": 1914,
+    "clockTower": true,
+    "scope": "Historic envelope excluding architecturally detached 2016+ extension"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://next.archnet.org/sites/21992",
+    "https://www.openstreetmap.org/way/27294596",
+    "https://mapcarta.com/W1016285866",
+    "https://thematicgo.com/fr-sn/places/gare-de-dakar",
+    "https://whc.unesco.org/en/list/26/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -17.43335508822312,
+      14.675585484264083
+    ],
+    "heading": 0.4861,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/27294596",
+    "sourceDocument": "site-reference.json",
+    "note": "The exact historic train station way W27294596 is separate from the broader W1016285866 TER station locator and from the harbor Gare Maritime. Its nine-node building ring sets the position and envelope. Terrace, rail-side extension gap and grade need native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ed/ede/gare_de_dakar/models/gare-de-dakar.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "pale": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.89
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.46
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "pale": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.89
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.46
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "This is the historic station building. The modern detached TER station extension, rail platforms, tracks and the harbor terminal stay separate.",
+    "The main envelope uses mapped dimensions. Clock tower height, relief tiles and roof profile are approximate."
+  ],
+  "qaCameras": [
+    {
+      "name": "historic-station-frontage",
+      "position": [
+        21,
+        13,
+        55
+      ],
+      "lookAt": [
+        0,
+        9,
+        4
+      ],
+      "fov": 52
+    },
+    {
+      "name": "clock-and-three-arches",
+      "position": [
+        -11,
+        7,
+        32
+      ],
+      "lookAt": [
+        0,
+        10,
+        10
+      ],
+      "fov": 65
+    },
+    {
+      "name": "roof-and-side-wings",
+      "position": [
+        44,
+        40,
+        31
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "rail-side-envelope",
+      "position": [
+        -43,
+        36,
+        -37
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    48.91999816894531,
+    20.87000012397766,
+    30.24000072479248
+  ],
+  "actualBounds": {
+    "min": [
+      -24.459999084472656,
+      -1.9500000476837158,
+      -13.880000114440918
+    ],
+    "max": [
+      24.459999084472656,
+      18.920000076293945,
+      16.360000610351562
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1452,
+    "vertices": 3094,
+    "materials": 5,
+    "bytes": 132072,
+    "sha256": "sha256:6c1e21b4d6de6d36cf4567fb423f51056a8779c55147ebd6a1b10586b9967c6e"
+  }
+}

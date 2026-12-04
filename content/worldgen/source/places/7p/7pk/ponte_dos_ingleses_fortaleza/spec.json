@@ -1,0 +1,191 @@
+{
+  "id": "ponte_dos_ingleses_fortaleza",
+  "assetId": "molen.worldgen.structure.ponte_dos_ingleses_fortaleza",
+  "title": "Ponte dos Ingleses",
+  "category": "ocean pier",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -38.516889,
+    "latitude": -3.718162
+  },
+  "visualBrief": "A narrow rebuilt concrete deck projects from Iracema Beach on closely spaced piles. Bright open railings border a wider seaward platform.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The named pier point and 2025 shore and seaward camera positions identify an approach about 17 degrees east of north. Local positive X points seaward. Deck datum, exact pile feet and water clearance require native terrain and shoreline review."
+  },
+  "sourceFacts": {
+    "cityProjectAreaSquareMeters": 2369,
+    "publicReopening": 2024,
+    "existingSupportBayMeters": 6,
+    "historicRebuiltDeckLengthMeters": 130,
+    "reportedSectionLevelMeters": 5.4
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.fortaleza.ce.gov.br/noticias/prefeito-jose-sarto-fiscaliza-obras-de-requalificacao-da-ponte-dos-ingleses",
+    "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=77af59e6-f649-4d16-b2f5-d1b10c1a4e90#page=7",
+    "https://www.pontosbr.com/turismo-e-diversao/pontos-turisticos/ponte-dos-ingleses-ponte-metalica/",
+    "https://commons.wikimedia.org/wiki/File:Ponte_dos_Ingleses_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ponte_dos_Ingleses_44.jpg",
+    "https://repositorio.ufc.br/bitstream/riufc/76883/3/tcc_2022_solucas.pdf#page=20",
+    "https://site.abece.com.br/wp-content/uploads/2024/10/241025-RevEstrut15_WEB.pdf#page=41"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -38.516889,
+      -3.718162
+    ],
+    "heading": 1.28,
+    "groundModelY": 0,
+    "source": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=77af59e6-f649-4d16-b2f5-d1b10c1a4e90#page=7",
+    "sourceDocument": "site-reference.json",
+    "note": "The named pier point and 2025 shore and seaward camera positions identify an approach about 17 degrees east of north. Local positive X points seaward. Deck datum, exact pile feet and water clearance require native terrain and shoreline review. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7p/7pk/ponte_dos_ingleses_fortaleza/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "paving": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "rail": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.68,
+        "metallic": 0.15
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "paving": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "rail": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        91,
+        49,
+        102
+      ],
+      "lookAt": [
+        0,
+        3.9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -92,
+        54,
+        -109
+      ],
+      "lookAt": [
+        0,
+        3.9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        46,
+        10.6,
+        33
+      ],
+      "lookAt": [
+        22,
+        4.1,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    130.07013702392578,
+    6.61899995803833,
+    15.899999618530273
+  ],
+  "actualBounds": {
+    "min": [
+      -65.04100036621094,
+      0,
+      -7.949999809265137
+    ],
+    "max": [
+      65.02913665771484,
+      6.61899995803833,
+      7.949999809265137
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6206,
+    "vertices": 12412,
+    "materials": 3,
+    "bytes": 523744,
+    "sha256": "sha256:292ccaa2cf90134dcc870a2c3e5411f9a0eadc69182e3060084f8282f1939f30"
+  }
+}

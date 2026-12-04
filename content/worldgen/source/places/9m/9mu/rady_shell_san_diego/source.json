@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rady_shell_san_diego",
+  "kind": "static-structure",
+  "title": "The Rady Shell at Jacobs Park",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rady_shell_san_diego",
+        "output": "assets/places/9m/9mu/rady_shell_san_diego/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37727d5ec76448760c5ff049cca7ec49b547add09302cc565d4e0eb45b72ecea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/rady-shell-san-diego.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

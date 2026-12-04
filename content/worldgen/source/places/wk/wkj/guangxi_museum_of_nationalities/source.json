@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guangxi_museum_of_nationalities",
+  "kind": "static-structure",
+  "title": "Guangxi Museum of Nationalities",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guangxi_museum_of_nationalities",
+        "output": "assets/places/wk/wkj/guangxi_museum_of_nationalities/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ffc75146150679a05a704ec6804509031d835a7d8d79b5aecaaf85b7e550a8c0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/guangxi-nationalities.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

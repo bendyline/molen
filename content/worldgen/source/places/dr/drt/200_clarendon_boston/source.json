@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.200_clarendon_boston",
+  "kind": "static-structure",
+  "title": "200 Clarendon Street",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.200_clarendon_boston",
+        "output": "assets/places/dr/drt/200_clarendon_boston/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e5550611d82ae07a37126cfbc738be157ee7598c23ff699bbfb4dbe75e30bfdd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/clarendon.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "id": "abdel_gaiyum_gate",
+  "assetId": "molen.worldgen.structure.abdel_gaiyum_gate",
+  "title": "Abdel Gaiyum Gate",
+  "category": "monument",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.49099,
+    "latitude": 15.63386
+  },
+  "visualBrief": "One broad horseshoe brick arch with thick splayed piers, low red brick crest and short surviving wall returns.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the former outer gate approach. The exact signed roadway axis remains open."
+  },
+  "sourceFacts": {
+    "representedYear": 2026,
+    "gateCount": 1
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.sudanow-magazine.net/page.php?Id=1997&subId=25",
+    "https://commons.wikimedia.org/wiki/File:Bab_al_Abdel_Gaoum_(8626640338).jpg",
+    "https://mapcarta.com/N290115949",
+    "https://mapcarta.com/N11871657677",
+    "https://whc.unesco.org/en/statesparties/sd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.49099,
+      15.63386
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/11871657677",
+    "sourceDocument": "site-reference.json",
+    "note": "The named historic node stands by the older duplicate Abdul Qaum Gate tag. Sudanow identifies the southern entrance of old Omdurman, rehabilitated in 2025–26. The named gate is distinct from the nearby Eltabya fort wall. The exact model orientation and arch threshold need local verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sd/sdz/abdel_gaiyum_gate/models/omdurman-brick-arch.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "arch": {
+            "graph": "brick",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "footing": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "plaque": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0.06,
+            "roughness": 0.76
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "restored-gateway",
+      "position": [
+        15,
+        7,
+        18
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "under-the-arch",
+      "position": [
+        3.8,
+        1.65,
+        12
+      ],
+      "lookAt": [
+        0,
+        3.2,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "wall-returns",
+      "position": [
+        -10,
+        12,
+        -17
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    24.299999237060547,
+    6.739999771118164,
+    5.539999961853027
+  ],
+  "actualBounds": {
+    "min": [
+      -12.149999618530273,
+      0,
+      -2.7200000286102295
+    ],
+    "max": [
+      12.149999618530273,
+      6.739999771118164,
+      2.819999933242798
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 848,
+    "vertices": 1696,
+    "materials": 4,
+    "bytes": 74080,
+    "sha256": "sha256:125be3c14bb250aaa867f2c1c7765526497850e8270a9c3f62c744449ab826cd"
+  }
+}

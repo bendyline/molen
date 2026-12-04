@@ -1,0 +1,212 @@
+{
+  "id": "utec_vertical_campus_lima",
+  "assetId": "molen.worldgen.structure.utec_vertical_campus_lima",
+  "title": "UTEC vertical campus",
+  "category": "university building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.02172,
+    "latitude": -12.13493
+  },
+  "visualBrief": "Exposed, leaning concrete ribs carry deep open galleries and planted terraces down toward Barranco.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the terraced Barranco side. The tall cliff facade faces the Armendáriz ravine on local −Z.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 43,
+    "floors": 10,
+    "originalPhaseAreaSquareMetersApprox": 34000,
+    "completion": "2015-04",
+    "phase2Opening": "2025-05"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.shellarquitectos.com/portfolio-item/universidad-de-ingenieria-y-tecnologia-utec/",
+    "https://www.architecturalrecord.com/articles/10225-utec-campus-by-grafton-architects",
+    "https://www.mchap.co/mchap-2016-projects/new-campus-for-the-university-of-engineering-and-technology-%28utec%29",
+    "https://dvc.com.pe/ampliacion-utec-alta-eficiencia-y-seguridad-estructural/",
+    "https://gestion.pe/economia/empresas/nuevo-campus-de-utec-inicia-operaciones-tras-inversion-de-us-30-millones-noticia/",
+    "https://arquitectatrotamundos.com/atlas/pe-lim-002-campus-utec/",
+    "https://aroundus.com/p/4191714-utec-campus",
+    "https://mapcarta.com/W437212067",
+    "https://whc.unesco.org/en/list/0500/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -77.02172,
+      -12.13493
+    ],
+    "heading": 0.45,
+    "groundModelY": 0,
+    "source": "https://arquitectatrotamundos.com/atlas/pe-lim-002-campus-utec/",
+    "sourceDocument": "site-reference.json",
+    "note": "The architecture atlas and the named UTEC campus record locate the original 2015 building at the proposed point. Shell documents the open north frontage and terraced southern side. The initial south-southeast yaw uses the corridor suggested by the east-northeast original-block point relative to the neighboring mapped UTEC parcel feature. The surveyed outline and the height difference between the ravine and entrance remain pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6m/6mc/utec_vertical_campus_lima/models/utec-campus.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "tube": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.54,
+            "metallic": 0.14
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.31,
+            "metallic": 0.15
+          },
+          "garden": {
+            "localRef": "palette:#ffffff",
+            "slot": "roof",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the 2015 Grafton and Shell vertical campus. The adjoining 2025 addition and the Armendáriz roadway are neighboring context.",
+    "The 43 m height uses the local architect’s project data. Horizontal scale, seating, gardens, and the position of individual stair flights are inferred from published references."
+  ],
+  "qaCameras": [
+    {
+      "name": "armendariz-cliff",
+      "position": [
+        -86,
+        43,
+        -98
+      ],
+      "lookAt": [
+        0,
+        20,
+        -4
+      ],
+      "fov": 53
+    },
+    {
+      "name": "barranco-gardens",
+      "position": [
+        62,
+        65,
+        99
+      ],
+      "lookAt": [
+        0,
+        17,
+        6
+      ],
+      "fov": 52
+    },
+    {
+      "name": "ravine-low",
+      "position": [
+        -27,
+        5,
+        -52
+      ],
+      "lookAt": [
+        6,
+        21,
+        -11
+      ],
+      "fov": 71
+    },
+    {
+      "name": "deep-section",
+      "position": [
+        121,
+        39,
+        19
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    120,
+    43,
+    58.29999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -60.20000076293945,
+      0,
+      -32.099998474121094
+    ],
+    "max": [
+      59.79999923706055,
+      43,
+      26.200000762939453
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7344,
+    "vertices": 14688,
+    "materials": 6,
+    "bytes": 620492,
+    "sha256": "sha256:bb17e60205e2181fd498d6c8e61a7e332919f1a5a458e987c9c7235095ce4615"
+  }
+}

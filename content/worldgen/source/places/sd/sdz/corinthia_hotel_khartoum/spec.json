@@ -1,0 +1,183 @@
+{
+  "id": "corinthia_hotel_khartoum",
+  "assetId": "molen.worldgen.structure.corinthia_hotel_khartoum",
+  "title": "Corinthia Hotel Khartoum",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.51365,
+    "latitude": 15.6064
+  },
+  "visualBrief": "Tapered egg-like sail tower with pale outer rails, curved blue glazing, visible simplified facade loss and lower lobby wings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z marks the modeled river-facing elevation, approximately north."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 85,
+    "structuralProfileLevels": 18,
+    "facadeConditionRepresented": "schematic damage observed in published 2025 and 2026 imagery"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.maegspa.com/en/portfolio/corinthia-hotel",
+    "https://www.aljazeera.net/ebusiness/2025/7/23/%D8%A7%D9%84%D8%AE%D8%B1%D8%B7%D9%88%D9%85-%D9%85%D9%86%D8%B2%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9-%D9%87%D8%AF%D9%88%D8%A1-%D8%A8%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82",
+    "https://www.youtube.com/watch?v=U0L9EiU8yD0",
+    "https://mapcarta.com/W164057589",
+    "https://whc.unesco.org/en/statesparties/sd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.51365,
+      15.6064
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/164057589",
+    "sourceDocument": "site-reference.json",
+    "note": "The named commercial building way on Nile Street identifies the Al-Mogran hotel beside the Tuti approach. The waterfront relation informs the rough bearing. Recent AP photography shows severe facade damage. Native polygon, exact glazing-loss distribution and construction grade need verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sd/sdz/corinthia_hotel_khartoum/models/scarred-river-sail.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "frame": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "edge": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.27,
+            "roughness": 0.66
+          },
+          "podium": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "interior": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.97
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "original blue curtain wall",
+            "slot": "window",
+            "metallic": 0.24,
+            "roughness": 0.28
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "egg-silhouette",
+      "position": [
+        62,
+        46,
+        102
+      ],
+      "lookAt": [
+        0,
+        41,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "lobby-and-damaged-façade",
+      "position": [
+        25,
+        6,
+        58
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "outer-sail-frame",
+      "position": [
+        -71,
+        71,
+        -85
+      ],
+      "lookAt": [
+        0,
+        45,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    69.29000091552734,
+    85,
+    46.35000038146973
+  ],
+  "actualBounds": {
+    "min": [
+      -34.56999969482422,
+      0,
+      -23.450000762939453
+    ],
+    "max": [
+      34.720001220703125,
+      85,
+      22.899999618530273
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7008,
+    "vertices": 14078,
+    "materials": 4,
+    "bytes": 593696,
+    "sha256": "sha256:5e26e9b963876c138fccf696785032b437eb394bae49bb98a57b2da6464e5803"
+  }
+}

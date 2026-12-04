@@ -1,0 +1,185 @@
+{
+  "id": "capilla_de_yurrita_guatemala",
+  "assetId": "molen.worldgen.structure.capilla_de_yurrita_guatemala",
+  "title": "Capilla de Yurrita",
+  "category": "chapel",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.51489,
+    "latitude": 14.61596
+  },
+  "visualBrief": "An ornate red brick chapel with contrasting pale trim, small balconies and pinnacles, an east-side square clock tower and tapering patterned spire.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the provisional public-entrance direction. Derive the exact portal-to-street yaw from current mapping."
+  },
+  "sourceFacts": {
+    "reportedTowerHeightMeters": 25,
+    "inauguratedYear": 1941,
+    "reportedTowerHeightAlternateMeters": 50
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://cedulas.muniguate.com/index.php?a=ver&c=sitio&idSitio=693",
+    "https://turismo.muniguate.com/backstage/files/guiasturisticas/pdf_en/ba303d68-80fc-4114-969c-777590bd74f6/Tour%20Iglesias%20%281%29%20INGLES.pdf#page=7",
+    "https://www.prensalibre.com/hemeroteca/capilla-de-nuestra-seora-de-las-angustias/",
+    "https://www.guatevalley.com/que-visitar/iglesia-yurrita-guatemala---historia%2C-horario-y-telefono-guatemala",
+    "https://www.arquitecturamodernista.cat/obres/gt/guatemala/tots/palacio-felipe-yurrita-castaneda-casa-capella",
+    "https://ls3.usac.edu.gt/revindex/articulos/editor5-r265_pi1_pfi16_ra503155.pdf#page=16",
+    "https://mapcarta.com/N2071061835",
+    "https://whc.unesco.org/en/statesparties/gt/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -90.51489,
+      14.61596
+    ],
+    "heading": 2.87,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/2071061835",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the named chapel node on Ruta 6. Confirm the tower position inside the building and the plaza-side portal axis, chapel wing outline, facade-to-street offset and arrival grade against native map and terrain."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9f/9fx/capilla_de_yurrita_guatemala/models/capilla-de-yurrita-guatemala.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.84
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "red-spire-and-entry",
+      "position": [
+        28,
+        20,
+        45
+      ],
+      "lookAt": [
+        0,
+        10,
+        1
+      ],
+      "fov": 47
+    },
+    {
+      "name": "nave-and-side-turrets",
+      "position": [
+        -31,
+        25,
+        -49
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "clock-and-balcony",
+      "position": [
+        13,
+        14,
+        25
+      ],
+      "lookAt": [
+        0,
+        14,
+        7
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    19.22000026702881,
+    25.399999618530273,
+    29.550000190734863
+  ],
+  "actualBounds": {
+    "min": [
+      -9.390000343322754,
+      0,
+      -14.220000267028809
+    ],
+    "max": [
+      9.829999923706055,
+      25.399999618530273,
+      15.329999923706055
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2119,
+    "vertices": 4249,
+    "materials": 5,
+    "bytes": 181612,
+    "sha256": "sha256:c86a4e2f0e98da205270cc9cc742d641ae27070886c8dcea0e05eee856448f8d"
+  }
+}

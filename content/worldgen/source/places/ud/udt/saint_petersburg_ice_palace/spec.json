@@ -1,0 +1,222 @@
+{
+  "id": "saint_petersburg_ice_palace",
+  "assetId": "molen.worldgen.structure.saint_petersburg_ice_palace",
+  "title": "Ice Palace",
+  "category": "arena",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.46759,
+    "latitude": 59.92163
+  },
+  "visualBrief": "Blue-glazed oval arena with a low stepped canopy, curved roof, vertical stair wing and side terrace.",
+  "size": [
+    177.52000427246094,
+    35.34000000357628,
+    143.72000122070312
+  ],
+  "actualBounds": {
+    "min": [
+      -88.76000213623047,
+      -0.3400000035762787,
+      -65.80000305175781
+    ],
+    "max": [
+      88.76000213623047,
+      35,
+      77.91999816894531
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the western/southwestern Prospekt Bolshevikov public approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Original project team reports 35 m for the arena main volume, four surrounding public levels and a connected one-story ancillary terrace. IIHF-era source dates the project to 2000.",
+    "Architectural photography shows a horizontally banded blue-grey facade, distinct tower and pedestrian canopy."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://proektnaya-kultura.ru/ledovyy-dvorec-sankt-peterburg",
+    "https://visit-petersburg.ru/en/leisure/razvlecheniya/tp-196643-ledovyy-dvorets/",
+    "https://hansa-dom.ru/upload/Presentation_Hansa_fi.pdf#page=24",
+    "https://mapcarta.com/W89289491",
+    "https://mapcarta.com/N211439603",
+    "https://whc.unesco.org/en/list/540/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      30.46759,
+      59.92163
+    ],
+    "heading": -1.248083,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W89289491",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named Ice Palace way W89289491 identifies the Pyatiletok parcel. The nearby metro gives the published visitor approach direction. Native frontage and ground controls need review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Approximate façade bands, tower, roof relief and plan outline are visual estimates. The mapped 6 m tag conflicts with the architect’s main-volume height and is not used.",
+    "Only the original arena and immediately connected terrace are modeled. Separate training facilities, street, transit and modern SKA Arena are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "blue-oval-and-terrace",
+      "position": [
+        132,
+        72,
+        174
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "entrance-canopy-and-tower",
+      "position": [
+        16,
+        9,
+        179
+      ],
+      "lookAt": [
+        -11,
+        14.5,
+        51
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-shell-and-side-access",
+      "position": [
+        -124,
+        80,
+        -128
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ud/udt/saint_petersburg_ice_palace/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6a8395",
+        "name": "Cool blue arena curtain wall",
+        "roughness": 0.44
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6a8395",
+            "name": "Cool blue arena curtain wall",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6a8395",
+            "name": "Cool blue arena curtain wall",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4936,
+    "vertices": 9656,
+    "materials": 4,
+    "bytes": 409636,
+    "sha256": "sha256:b10769bbd800143ddc3f132c69628ff2a03b9bff8522c50bb025898e3d9da688"
+  }
+}

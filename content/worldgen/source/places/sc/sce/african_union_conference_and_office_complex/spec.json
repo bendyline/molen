@@ -1,0 +1,210 @@
+{
+  "id": "african_union_conference_and_office_complex",
+  "assetId": "molen.worldgen.structure.african_union_conference_and_office_complex",
+  "title": "African Union Conference and Office Complex",
+  "category": "conference center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 38.74407,
+    "latitude": 9.00005
+  },
+  "visualBrief": "The broad silver plenary disc sits beside a slender glazed office slab. Radial low wings and a lobby podium join both volumes.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the eastern arrival side. Local +X points north toward the office tower on the north side of the conference hall.",
+    "origin": "Local Y 0 is the grade beneath the conference hall centroid."
+  },
+  "sourceFacts": {
+    "mainTowerHeightMeters": 99.9,
+    "earlyAuReportedOfficeTowerOverallMeters": 113.2,
+    "structuralSurveyHeightMetersApprox": 98.4,
+    "officeSlabPlanMetersApprox": [
+      17,
+      61
+    ],
+    "officeFloors": 20,
+    "structuralPodiumHeightMetersApprox": 24,
+    "completion": "2012-01-28"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://au.int/en/pressreleases/20110125",
+    "https://www.tandfonline.com/doi/full/10.1080/13264826.2023.2240445",
+    "https://sdgs.jsdk.cn/jsdzgc/kcchl/content/2fbdbbde-128a-43eb-a352-b3cf1d324823.html",
+    "https://au.int/sites/default/files/documents/29945-doc-bulletin_mai_2013.pdf#page=91",
+    "https://commons.wikimedia.org/wiki/Category:African_Union_Conference_Center_in_Addis_Ababa",
+    "https://mapcarta.com/W1409395227",
+    "https://mapcarta.com/W148082748",
+    "https://whc.unesco.org/en/statesparties/et/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      38.74407,
+      9.00005
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1409395227",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap W1409395227 identifies the 2012 conference building. The separate mapped old headquarters and campus boundary lie west. The surveyed planning description places the office slab north of the four-level fan-shaped podium. Published exterior sources show the eastward arrival side. Native review is needed to fit the hall and tower together to their actual outlines and confirm grade."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sc/sce/african_union_conference_and_office_complex/models/au-conference-complex.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.45,
+            "metallic": 0.2
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0.08
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.31,
+            "metallic": 0.19
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model represents the 2012 Tongji conference hall, podium and office slab. The earlier west-side headquarters, later institutions, visitor reception facilities and landscaping are separate context.",
+    "The model uses the widely documented 99.9 m main roof line. The 2011 AU preopening release also reports a 113.2 m overall tower height. The modeled façade, external crown, podium arc and hall position within the wider campus are approximate."
+  ],
+  "qaCameras": [
+    {
+      "name": "hall-and-office",
+      "position": [
+        138,
+        71,
+        161
+      ],
+      "lookAt": [
+        20,
+        39,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "conference-disc",
+      "position": [
+        -92,
+        38,
+        113
+      ],
+      "lookAt": [
+        5,
+        22,
+        1
+      ],
+      "fov": 54
+    },
+    {
+      "name": "public-arrival",
+      "position": [
+        -22,
+        6.7,
+        76
+      ],
+      "lookAt": [
+        11,
+        20,
+        18
+      ],
+      "fov": 66
+    },
+    {
+      "name": "podium-wings",
+      "position": [
+        -77,
+        140,
+        -102
+      ],
+      "lookAt": [
+        20,
+        32,
+        -7
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    151.8359832763672,
+    99.9000015258789,
+    124.0716552734375
+  ],
+  "actualBounds": {
+    "min": [
+      -74.29270935058594,
+      0,
+      -61.99165344238281
+    ],
+    "max": [
+      77.54327392578125,
+      99.9000015258789,
+      62.08000183105469
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2978,
+    "vertices": 5890,
+    "materials": 5,
+    "bytes": 251040,
+    "sha256": "sha256:6e1a3f1b609a4d9bddefffe5974262a86fc0631369ff592850ad8e2cd534cd0f"
+  }
+}

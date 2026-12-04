@@ -1,0 +1,193 @@
+{
+  "id": "guiyang_jiaxiu_pavilion",
+  "assetId": "molen.worldgen.structure.guiyang_jiaxiu_pavilion",
+  "title": "Jiaxiu Pavilion",
+  "category": "pavilion",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.71593,
+    "latitude": 26.57494
+  },
+  "visualBrief": "An elevated gray-tiled timber pavilion above a white stone bridge landing on the Nanming River.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the draft walking axis. Verify bridge deck, riverbank transitions and exposed stone contact before activating."
+  },
+  "sourceFacts": {
+    "site": "Nanming River",
+    "structure": "timber pavilion on stone landing",
+    "stories": 3,
+    "reportedPavilionHeightMeters": 20,
+    "stoneColumns": 12
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://english.guiyang.gov.cn/2024-12/23/c_1112813.htm",
+    "https://english.guiyang.gov.cn/nanming/2026-07/23/c_1199679.htm",
+    "https://mapcarta.com/W1058249912",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.71593,
+      26.57494
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1058249912",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact named OSM building way locates the historic pavilion on Fuyu Bridge, separate from the temple and modern urban fabric."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wk/wke/guiyang_jiaxiu_pavilion/models/guiyang-jiaxiu-pavilion.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.8
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.89
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.89
+          },
+          "pier": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "pavilion-and-stone-landing",
+      "position": [
+        54,
+        28,
+        81
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "timber-eaves-and-bridge",
+      "position": [
+        22,
+        7,
+        46
+      ],
+      "lookAt": [
+        0,
+        9,
+        9
+      ],
+      "fov": 53
+    },
+    {
+      "name": "pavilion-over-riverward-edge",
+      "position": [
+        -46,
+        50,
+        -64
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    39.43000030517578,
+    21.459999084472656,
+    18.920000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -13,
+      0,
+      -10.199999809265137
+    ],
+    "max": [
+      26.43000030517578,
+      21.459999084472656,
+      8.720000267028809
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6230,
+    "vertices": 16426,
+    "materials": 6,
+    "bytes": 669784,
+    "sha256": "sha256:c11f85ad0299cf94e4466f915ac559799e372cccd0511a9ffe86e5dcab9a3b5d"
+  }
+}

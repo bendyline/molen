@@ -1,0 +1,218 @@
+{
+  "id": "liberation_tower_kuwait",
+  "assetId": "molen.worldgen.structure.liberation_tower_kuwait",
+  "title": "Liberation Tower",
+  "category": "communications and observation tower",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 47.97501,
+    "latitude": 29.36824
+  },
+  "visualBrief": "A very tall pale geometric tile shaft, a flared observation pod carried on exposed radial supports, an upper equipment pod, and a tapering antenna reaching 372 meters.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The named OSM way ties the axis to the tower shaft. The rotationally symmetric shaft and two platforms have north-aligned local axes for the draft. Native review must align the base edges, adjacent ministry buildings and contact elevation."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 372,
+    "ctbuhObservatoryMeters": 165,
+    "publicDeckReportedMeters": 150,
+    "completed": 1996
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.moc.gov.kw/en/about-moc",
+    "https://www.skyscrapercenter.com/building/liberation-tower/9396",
+    "https://kuwaittimes.com/liberation-towers-observation-deck-opens-from-feb-6/",
+    "https://mapcarta.com/W1456434409"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      47.97501,
+      29.36824
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1456434409",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OSM way ties the axis to the tower shaft. The rotationally symmetric shaft and two platforms have north-aligned local axes for the draft. Native review must align the base edges, adjacent ministry buildings and contact elevation. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tj/tj4/liberation_tower_kuwait/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "cladding": {
+        "graph": "tile_ceramic",
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.79
+      },
+      "foundation": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.93
+      },
+      "steel": {
+        "graph": "metal_stainless",
+        "slot": "trim",
+        "metallic": 0.39,
+        "roughness": 0.55
+      },
+      "painted": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "metallic": 0.19,
+        "roughness": 0.63
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "blue-gray observation glazing",
+        "slot": "window",
+        "metallic": 0.13,
+        "roughness": 0.32
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "cladding": {
+            "graph": "tile_ceramic",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.79
+          },
+          "foundation": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.93
+          },
+          "steel": {
+            "graph": "metal_stainless",
+            "slot": "trim",
+            "metallic": 0.39,
+            "roughness": 0.55
+          },
+          "painted": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.19,
+            "roughness": 0.63
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue-gray observation glazing",
+            "slot": "window",
+            "metallic": 0.13,
+            "roughness": 0.32
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        340,
+        214,
+        435
+      ],
+      "lookAt": [
+        0,
+        183,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -366,
+        213,
+        -420
+      ],
+      "lookAt": [
+        0,
+        183,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        79,
+        129,
+        105
+      ],
+      "lookAt": [
+        0,
+        169,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    42,
+    372,
+    42
+  ],
+  "actualBounds": {
+    "min": [
+      -21,
+      0,
+      -21
+    ],
+    "max": [
+      21,
+      372,
+      21
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3632,
+    "vertices": 7044,
+    "materials": 5,
+    "bytes": 300348,
+    "sha256": "sha256:8887d1c6f46127f6eb42daa54806d9629394db9e52fbeff11883ae5a0a4982fe"
+  }
+}

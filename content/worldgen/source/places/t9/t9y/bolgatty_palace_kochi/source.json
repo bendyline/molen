@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bolgatty_palace_kochi",
+  "kind": "static-structure",
+  "title": "Bolgatty Palace, Kochi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bolgatty_palace_kochi",
+        "output": "assets/places/t9/t9y/bolgatty_palace_kochi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c910a76af0ad21f70010a0fd299c2144e625187b4ae40a36dae1bcc040b93caf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

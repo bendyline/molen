@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:e9c03e9dc96d609206471e8fb66bacc754488015e68d60f14bd2f6742d525f25",
-  "sourceHash": "sha256:056eaf5a9f9cb5d0b85e3ef74546188e8b0476806001ecce5c55c16429c5578c",
+  "hash": "sha256:556c20d9ffcc72fc4983829ef97715e1efbe0e7323d1f7e956e0eea7c3acb954",
+  "sourceHash": "sha256:e7dc79c34f432b4d33627667cb977a44e8f415abdf7548beafa954109cb2827e",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 18505,
-    "vertices": 21686,
-    "meshes": 112,
-    "primitives": 112,
-    "materials": 32,
+    "triangles": 31118,
+    "vertices": 29646,
+    "meshes": 130,
+    "primitives": 130,
+    "materials": 37,
     "textures": 11,
     "animations": 0,
-    "sizeBytes": 999060
+    "sizeBytes": 1226028
   },
   "nodes": [
     {
@@ -51,7 +51,7 @@
     },
     {
       "name": "Typhoon-airframe-Typhoon-seal",
-      "triangles": 3288
+      "triangles": 7132
     },
     {
       "name": "Typhoon-airframe-Typhoon-glass",
@@ -59,19 +59,19 @@
     },
     {
       "name": "Typhoon-airframe-Typhoon-alloy",
-      "triangles": 1320
+      "triangles": 1200
     },
     {
       "name": "Typhoon-airframe-Typhoon-duct",
       "triangles": 50
     },
     {
-      "name": "Typhoon-airframe-Typhoon-roundel-blue",
-      "triangles": 48
+      "name": "Typhoon-airframe-Typhoon-gray-lining",
+      "triangles": 152
     },
     {
-      "name": "Typhoon-airframe-Typhoon-roundel-red",
-      "triangles": 48
+      "name": "Typhoon-airframe-Typhoon-alloy-lining",
+      "triangles": 17
     },
     {
       "name": "Typhoon-canard--1-Typhoon-gray",
@@ -170,16 +170,20 @@
       "triangles": 12
     },
     {
+      "name": "Typhoon-cabin-Typhoon-panel",
+      "triangles": 852
+    },
+    {
       "name": "Typhoon-cabin-Typhoon-key",
-      "triangles": 388
+      "triangles": 366
+    },
+    {
+      "name": "Typhoon-cabin-Typhoon-bezel",
+      "triangles": 12
     },
     {
       "name": "Typhoon-cabin-Typhoon-instrument-black",
-      "triangles": 1148
-    },
-    {
-      "name": "Typhoon-cabin-Typhoon-panel",
-      "triangles": 58
+      "triangles": 1028
     },
     {
       "name": "Typhoon-cabin-Typhoon-display-display-print",
@@ -548,10 +552,6 @@
     {
       "name": "Typhoon-vertical-speed-3-1-Typhoon-display",
       "triangles": 12
-    },
-    {
-      "name": "Typhoon-vertical-speed-3-2-Typhoon-display",
-      "triangles": 12
     }
   ],
   "nodesTruncated": true,
@@ -606,15 +606,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "Typhoon-roundel-blue",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "Typhoon-roundel-red",
+      "name": "cockpit-frame-lining",
       "slots": [
         "baseColor"
       ],
@@ -630,7 +622,26 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "Typhoon-panel-satin",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": true,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "Typhoon-key",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "Typhoon-bezel",
       "slots": [
         "baseColor"
       ],
@@ -643,17 +654,6 @@
         "baseColor"
       ],
       "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "Typhoon-panel-satin",
-      "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
-      ],
-      "doubleSided": true,
       "alphaMode": "OPAQUE"
     },
     {
@@ -742,6 +742,14 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "Typhoon-HUD-edge",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "Typhoon-alloy-brushed",
       "slots": [
         "baseColor",
@@ -769,20 +777,9 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "turbine-blades",
+      "name": "flight-control-tread",
       "slots": [
         "baseColor"
-      ],
-      "doubleSided": true,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "flight-control-panel-satin",
-      "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
@@ -810,16 +807,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "flight-control-legend-technical-font",
-      "slots": [
-        "baseColor",
-        "emissive"
-      ],
-      "doubleSided": false,
-      "alphaMode": "BLEND"
-    },
-    {
-      "name": "flight-control-legend",
+      "name": "flight-control-black",
       "slots": [
         "baseColor"
       ],
@@ -832,6 +820,55 @@
         "baseColor"
       ],
       "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-steel",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-knob",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-lamp",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-legend-technical-font",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ],
+      "doubleSided": false,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "flight-control-caution",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "turbine-blades",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
       "alphaMode": "OPAQUE"
     }
   ],
@@ -899,86 +936,86 @@
         "node": "Typhoon-airframe-Typhoon-seal",
         "points": [
           -5.2531,
-          1.5015,
-          -3.3326,
+          1.4815,
+          -2.6294,
           -5.2531,
-          1.5015,
-          6.8479,
+          1.4815,
+          6.8481,
           -5.2531,
-          2.9341,
-          -3.3326,
+          3.2398,
+          -2.6294,
           -5.2531,
-          2.9341,
-          6.8479,
+          3.2398,
+          6.8481,
           5.2531,
-          1.5015,
-          -3.3326,
+          1.4815,
+          -2.6294,
           5.2531,
-          1.5015,
-          6.8479,
+          1.4815,
+          6.8481,
           5.2531,
-          2.9341,
-          -3.3326,
+          3.2398,
+          -2.6294,
           5.2531,
-          2.9341,
-          6.8479
+          3.2398,
+          6.8481
         ]
       },
       {
         "node": "Typhoon-airframe-Typhoon-glass",
         "points": [
-          -0.495,
+          -0.4812,
           2.49,
-          5.1,
-          -0.495,
-          2.49,
-          6.985,
-          -0.495,
-          3.285,
-          5.1,
-          -0.495,
-          3.285,
-          6.985,
-          0.495,
-          2.49,
-          5.1,
-          0.495,
+          5.47,
+          -0.4812,
           2.49,
           6.985,
-          0.495,
-          3.285,
-          5.1,
-          0.495,
-          3.285,
+          -0.4812,
+          3.2341,
+          5.47,
+          -0.4812,
+          3.2341,
+          6.985,
+          0.4812,
+          2.49,
+          5.47,
+          0.4812,
+          2.49,
+          6.985,
+          0.4812,
+          3.2341,
+          5.47,
+          0.4812,
+          3.2341,
           6.985
         ]
       },
       {
         "node": "Typhoon-airframe-Typhoon-alloy",
         "points": [
-          -1.0503,
-          2.1375,
-          -2.1271,
-          -1.0503,
-          2.1375,
+          -1.0307,
+          2.1413,
+          -2.1273,
+          -1.0307,
+          2.1413,
           6.8429,
-          -1.0503,
-          2.7441,
-          -2.1271,
-          -1.0503,
-          2.7441,
+          -1.0307,
+          2.7053,
+          -2.1273,
+          -1.0307,
+          2.7053,
           6.8429,
-          1.0499,
-          2.1375,
-          -2.1271,
-          1.0499,
-          2.1375,
+          1.0729,
+          2.1413,
+          -2.1273,
+          1.0729,
+          2.1413,
           6.8429,
-          1.0499,
-          2.7441,
-          -2.1271,
-          1.0499,
-          2.7441,
+          1.0729,
+          2.7053,
+          -2.1273,
+          1.0729,
+          2.7053,
           6.8429
         ]
       },
@@ -1012,61 +1049,61 @@
         ]
       },
       {
-        "node": "Typhoon-airframe-Typhoon-roundel-blue",
+        "node": "Typhoon-airframe-Typhoon-gray-lining",
         "points": [
-          -3.82,
-          1.54,
-          -1.8701,
-          -3.82,
-          1.54,
-          -1.4299,
-          -3.82,
-          1.54,
-          -1.8701,
-          -3.82,
-          1.54,
-          -1.4299,
-          3.82,
-          1.54,
-          -1.8701,
-          3.82,
-          1.54,
-          -1.4299,
-          3.82,
-          1.54,
-          -1.8701,
-          3.82,
-          1.54,
-          -1.4299
+          -0.6389,
+          1.6346,
+          2.8526,
+          -0.6389,
+          1.6346,
+          6.2049,
+          -0.6389,
+          3.2451,
+          2.8526,
+          -0.6389,
+          3.2451,
+          6.2049,
+          0.6389,
+          1.6346,
+          2.8526,
+          0.6389,
+          1.6346,
+          6.2049,
+          0.6389,
+          3.2451,
+          2.8526,
+          0.6389,
+          3.2451,
+          6.2049
         ]
       },
       {
-        "node": "Typhoon-airframe-Typhoon-roundel-red",
+        "node": "Typhoon-airframe-Typhoon-alloy-lining",
         "points": [
-          -3.693,
-          1.541,
-          -1.7429,
-          -3.693,
-          1.541,
-          -1.5571,
-          -3.693,
-          1.541,
-          -1.7429,
-          -3.693,
-          1.541,
-          -1.5571,
-          3.693,
-          1.541,
-          -1.7429,
-          3.693,
-          1.541,
-          -1.5571,
-          3.693,
-          1.541,
-          -1.7429,
-          3.693,
-          1.541,
-          -1.5571
+          -0.4618,
+          2.6914,
+          5.5946,
+          -0.4618,
+          2.6914,
+          5.6004,
+          -0.4618,
+          2.6965,
+          5.5946,
+          -0.4618,
+          2.6965,
+          5.6004,
+          0.4612,
+          2.6914,
+          5.5946,
+          0.4612,
+          2.6914,
+          5.6004,
+          0.4612,
+          2.6965,
+          5.5946,
+          0.4612,
+          2.6965,
+          5.6004
         ]
       },
       {
@@ -1766,13 +1803,42 @@
         ]
       },
       {
+        "node": "Typhoon-cabin-Typhoon-panel",
+        "points": [
+          -0.5887,
+          1.67,
+          3.73,
+          -0.5887,
+          1.67,
+          5.835,
+          -0.5887,
+          2.8643,
+          3.73,
+          -0.5887,
+          2.8643,
+          5.835,
+          0.5886,
+          1.67,
+          3.73,
+          0.5886,
+          1.67,
+          5.835,
+          0.5886,
+          2.8643,
+          3.73,
+          0.5886,
+          2.8643,
+          5.835
+        ]
+      },
+      {
         "node": "Typhoon-cabin-Typhoon-key",
         "points": [
           -0.44,
-          2.11,
+          2.287,
           5.5185,
           -0.44,
-          2.11,
+          2.287,
           5.81,
           -0.44,
           2.86,
@@ -1781,10 +1847,10 @@
           2.86,
           5.81,
           0.44,
-          2.11,
+          2.287,
           5.5185,
           0.44,
-          2.11,
+          2.287,
           5.81,
           0.44,
           2.86,
@@ -1795,61 +1861,61 @@
         ]
       },
       {
-        "node": "Typhoon-cabin-Typhoon-instrument-black",
+        "node": "Typhoon-cabin-Typhoon-bezel",
         "points": [
-          -0.4469,
-          2.1031,
-          5.507,
-          -0.4469,
-          2.1031,
-          5.554,
-          -0.4469,
-          2.8669,
-          5.507,
-          -0.4469,
-          2.8669,
-          5.554,
-          0.4469,
-          2.1031,
-          5.507,
-          0.4469,
-          2.1031,
-          5.554,
-          0.4469,
-          2.8669,
-          5.507,
-          0.4469,
-          2.8669,
-          5.554
+          -0.325,
+          2.374,
+          5.541,
+          -0.325,
+          2.374,
+          5.541,
+          -0.325,
+          2.685,
+          5.541,
+          -0.325,
+          2.685,
+          5.541,
+          0.325,
+          2.374,
+          5.541,
+          0.325,
+          2.374,
+          5.541,
+          0.325,
+          2.685,
+          5.541,
+          0.325,
+          2.685,
+          5.541
         ]
       },
       {
-        "node": "Typhoon-cabin-Typhoon-panel",
+        "node": "Typhoon-cabin-Typhoon-instrument-black",
         "points": [
-          -0.5,
-          1.67,
-          3.73,
-          -0.5,
-          1.67,
-          5.82,
-          -0.5,
-          2.676,
-          3.73,
-          -0.5,
-          2.676,
-          5.82,
-          0.5,
-          1.67,
-          3.73,
-          0.5,
-          1.67,
-          5.82,
-          0.5,
-          2.676,
-          3.73,
-          0.5,
-          2.676,
-          5.82
+          -0.3735,
+          2.181,
+          4.85,
+          -0.3735,
+          2.181,
+          5.541,
+          -0.3735,
+          2.839,
+          4.85,
+          -0.3735,
+          2.839,
+          5.541,
+          0.365,
+          2.181,
+          4.85,
+          0.365,
+          2.181,
+          5.541,
+          0.365,
+          2.839,
+          4.85,
+          0.365,
+          2.839,
+          5.541
         ]
       },
       {
@@ -4517,35 +4583,6 @@
           5.5216,
           -0.0077,
           2.4129,
-          5.5224
-        ]
-      },
-      {
-        "node": "Typhoon-vertical-speed-3-2-Typhoon-display",
-        "points": [
-          -0.0083,
-          2.4051,
-          5.5216,
-          -0.0083,
-          2.4051,
-          5.5224,
-          -0.0083,
-          2.4084,
-          5.5216,
-          -0.0083,
-          2.4084,
-          5.5224,
-          -0.0077,
-          2.4051,
-          5.5216,
-          -0.0077,
-          2.4051,
-          5.5224,
-          -0.0077,
-          2.4084,
-          5.5216,
-          -0.0077,
-          2.4084,
           5.5224
         ]
       }

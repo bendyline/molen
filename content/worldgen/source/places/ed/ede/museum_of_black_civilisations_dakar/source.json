@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_black_civilisations_dakar",
+  "kind": "static-structure",
+  "title": "Museum of Black Civilisations",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_black_civilisations_dakar",
+        "output": "assets/places/ed/ede/museum_of_black_civilisations_dakar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c45db1c1c9c70da98453bd4aca762ba58a93f485145e3c4d1aab5250dae887b7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/black-civilisations-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

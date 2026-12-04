@@ -1,0 +1,186 @@
+{
+  "id": "brandreth_gate_gujranwala",
+  "assetId": "molen.worldgen.structure.brandreth_gate_gujranwala",
+  "title": "Brandreth Gate",
+  "category": "historic city gate",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 74.1893596,
+    "latitude": 32.1584907
+  },
+  "visualBrief": "A broad russet arch over an active street runs between red-brown pilasters with pale springing trim, a level crenellated top, and slender corner finials.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The government site inventory maps Sialkoti Door. Local positive Z faces roughly toward Grand Trunk Road and Sialkot provisionally. Confirm gate piers and traffic clearances with authentic streets and adjoining buildings."
+  },
+  "sourceFacts": {
+    "localName": "Sialkoti Darwaza",
+    "typology": "Historic gateway rebuilt during the British Raj"
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://gujranwala.punjab.gov.pk/important-places",
+    "https://pitb.gov.pk/system/files?file=PQ-SC-GJW-03OCT23.pdf#page=32",
+    "https://urbanunit.gov.pk/Download/publications/Files/8/2021/Proposal%20for%20the%20Development%20of%20Pedestrian%20Facilities%20in%20Gujranwala%20City.pdf#page=44",
+    "https://ctrjournal.com/index.php/19/article/download/294/281/623#page=5",
+    "https://commons.wikimedia.org/wiki/File:Sialkoti_Gate_(_Brandreth_Gate_).jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      74.1893596,
+      32.1584907
+    ],
+    "heading": 1.45,
+    "groundModelY": 0,
+    "source": "https://pitb.gov.pk/system/files?file=PQ-SC-GJW-03OCT23.pdf#page=32",
+    "sourceDocument": "site-reference.json",
+    "note": "The government site inventory maps Sialkoti Door. Local positive Z faces roughly toward Grand Trunk Road and Sialkot provisionally. Confirm gate piers and traffic clearances with authentic streets and adjoining buildings. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tts/brandreth_gate_gujranwala/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "graph": "brick_longformat",
+        "slot": "wall",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "lime": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_limestone_weathered",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "lime": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone_weathered",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        20,
+        12,
+        27
+      ],
+      "lookAt": [
+        0,
+        5.8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -18,
+        14,
+        -25
+      ],
+      "lookAt": [
+        0,
+        5.8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        4.4,
+        5.3,
+        17
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        1.4
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    14.4399995803833,
+    12.649999618530273,
+    4.105999946594238
+  ],
+  "actualBounds": {
+    "min": [
+      -7.21999979019165,
+      0,
+      -2.052999973297119
+    ],
+    "max": [
+      7.21999979019165,
+      12.649999618530273,
+      2.052999973297119
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1524,
+    "vertices": 3008,
+    "materials": 3,
+    "bytes": 129012,
+    "sha256": "sha256:9b332925bedd3655e61fd30f925148c1c85777269439fd6e58860932610af06c"
+  }
+}

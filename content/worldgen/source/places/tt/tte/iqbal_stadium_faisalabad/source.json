@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iqbal_stadium_faisalabad",
+  "kind": "static-structure",
+  "title": "Iqbal Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iqbal_stadium_faisalabad",
+        "output": "assets/places/tt/tte/iqbal_stadium_faisalabad/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:896b8b132b79d9df02d7e94bdded03da7b04be33e63804eeb62622776ec0dc83"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/faisalabad-oval-and-pavilion.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

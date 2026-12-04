@@ -314,6 +314,55 @@ type MolenAircraftData = {
         multiplier: number;
         engine?: string;
       }[];
+      exhausts?: {
+        engine: string;
+        position: [number, number, number];
+        radius: number;
+        closedRadius?: number;
+        direction?: [number, number, number];
+        aspect?: number;
+      }[];
+      hud?: {
+        profile: 'us-gen4' | 'us-gen5' | 'euro' | 'soviet';
+        display?: 'combiner' | 'helmet';
+        combiner?: [number, number, number][];
+        field: [number, number];
+        round?: boolean;
+        center?: number;
+      };
+      lights?: {
+        id: string;
+        kind: 'navLeft' | 'navRight' | 'navTail' | 'beacon' | 'strobe' | 'landing' | 'taxi' | 'turnoff' | 'logo' | 'formation' | 'cockpit';
+        position: [number, number, number];
+        direction?: [number, number, number];
+        group?: 'nav' | 'beacon' | 'strobe' | 'landing' | 'taxi' | 'logo' | 'cabin';
+        color?: string;
+        intensity?: number;
+        radius?: number;
+        halfAngle?: number;
+        azimuth?: [number, number];
+        pattern?: {
+          period: number;
+          on: number;
+          flashes?: number;
+          gap?: number;
+          phase?: number;
+          sweep?: boolean;
+        } | false;
+        withGear?: boolean;
+        part?: string;
+        beam?: {
+          candela: number;
+          reach: number;
+          cone: number;
+          near?: number;
+        } | false;
+      }[];
+      cabinLights?: {
+        materials: string[];
+        color?: string;
+        occupancy?: number;
+      };
       gearNodes: string[];
       flaps: {
         node: string;
@@ -465,6 +514,7 @@ type MolenAircraftStateData = {
   wheels?: {
     spin: number[];
     load: number[];
+    travel?: number[];
   };
   thrustVectorPosition?: number;
   sideslip?: number;
@@ -501,7 +551,6 @@ type MolenAmbientAgentData = {
   lane: string;
   s: number;
   speed: number;
-  boosted?: boolean;
   cruise?: number;
   prev?: string;
   next?: string;
@@ -610,6 +659,7 @@ type MolenAudioEnvironmentData = {
       smoothS?: number;
     }[];
     fadeS?: number;
+    inside?: boolean;
   }[];
   music?: {
     playlist: string[];
@@ -644,6 +694,9 @@ type MolenAudioEnvironmentData = {
   };
   listenerEntity?: string;
   maxVoices?: number;
+  maxEmitters?: number;
+  doppler?: number;
+  masking?: number;
 };
 /** Sound emitter on an entity: a sound-bank id, loop/autoplay, gain and pitch driven by signals (vehicleState.speed, listener.distance…), and one-shot triggers. Positional when the entity has a transform. Render-side only; see guide/audio.md. */
 type MolenAudioSourceData = {
@@ -811,7 +864,7 @@ type MolenBoatStateData = {
   grounded: boolean;
   waitingForWater: boolean;
 };
-/** World-wide 4× travel assist for people and vehicles. Control response times stay normal. */
+/** 4× travel assist for one traveller (the player), on their own entity: their movement and any vehicle they drive. Everyone else keeps normal speed; control response times stay normal. */
 type MolenBoostModeData = {
   enabled: boolean;
 };
@@ -877,10 +930,108 @@ type MolenCollider3dData = {
   friction?: number;
   density?: number;
 };
+/** Bind declared commands (move { dir: [x, y] }, jump { held }) to this entity: kinematicBody.vel, platformIntent, or moveIntent. */
+type MolenControllerData = {
+  move?: string;
+  jump?: string;
+  speed?: number;
+  enabled?: boolean;
+};
 /** A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. */
 type MolenCoupledData = {
   leader: string;
   offset: number;
+  turned?: boolean;
+};
+/** Timed actions: at a tick (optionally repeating every loop ticks), run actions such as path, figure, set or emit. */
+type MolenCuesData = {
+  cues: {
+    id?: string;
+    tick: number;
+    do: ({
+      set: {
+        target?: string;
+        component: string;
+        path?: string;
+        value: unknown;
+      };
+    } | {
+      add: {
+        target?: string;
+        component: string;
+        path: string;
+        value?: number;
+        from?: string;
+      };
+    } | {
+      spawn: {
+        prefab: string;
+        at?: [number, number, number];
+        pick?: [number, number, number][];
+        awayFrom?: string;
+        minDistance?: number;
+      };
+    } | {
+      destroy: string;
+    } | {
+      emit: {
+        event: string;
+        payload?: unknown;
+      };
+    } | {
+      tween: {
+        target?: string;
+        id?: string;
+        component: string;
+        path: string;
+        from?: number | number[];
+        to: number | number[];
+        ticks: number;
+        delay?: number;
+        easing?: 'linear' | 'quadIn' | 'quadOut' | 'quadInOut' | 'cubicIn' | 'cubicOut' | 'cubicInOut';
+        loop?: 'none' | 'loop' | 'pingpong';
+        emitOnComplete?: string;
+      };
+    } | {
+      path: {
+        target?: string;
+        id?: string;
+        points: [number, number, number][];
+        speed?: number;
+        ticks?: number;
+        easing?: 'linear' | 'smooth';
+        delay?: number;
+        loop?: 'none' | 'loop' | 'pingpong';
+        face?: 'travel';
+        emitOnComplete?: string;
+      };
+    } | {
+      figure: {
+        target?: string;
+        mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom' | null;
+        lookAt?: string | [number, number, number] | null;
+      };
+    } | {
+      place: {
+        target?: string;
+        at: [number, number, number];
+      };
+    } | {
+      timer: {
+        target?: string;
+        ticks: number;
+        event: string;
+        payload?: unknown;
+      };
+    } | {
+      sound: {
+        sound: string;
+        at?: string;
+        gain?: number;
+      };
+    })[];
+  }[];
+  loop?: number;
 };
 /** Dungeon health, inventory and objective state. */
 type MolenDungeonGameData = {
@@ -896,6 +1047,7 @@ type MolenDungeonGameData = {
 };
 /** Singleton scene environment: optional Earth/custom sky, ambient/sun lighting, background, fog, tone mapping, shadow quality tier. */
 type MolenEnvironmentData = {
+  preset?: 'morning' | 'noon' | 'evening' | 'night' | 'overcast';
   sky?: {
     palette?: {
       dayZenith?: string;
@@ -1119,7 +1271,7 @@ type MolenFigureAttachmentData = {
 };
 /** Optional authored control of a figure: a forced mode, a look-at target, joint overrides, and IK goals. */
 type MolenFigureIntentData = {
-  mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'custom';
+  mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom';
   lookAt?: {
     pos: [number, number, number];
   } | {
@@ -1131,7 +1283,7 @@ type MolenFigureIntentData = {
 };
 /** Kernel-owned locomotion state of a figure (mode, quantized speed, tick-anchored gait phase). Read it; the figures systems write it. */
 type MolenFigureStateData = {
-  mode: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'custom';
+  mode: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom';
   gait?: 'walk' | 'trot' | 'gallop';
   speed: number;
   travel?: number;
@@ -1139,7 +1291,7 @@ type MolenFigureStateData = {
   phaseAt: number;
   phaseAtTick: number;
   modeAtTick: number;
-  prevMode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'custom';
+  prevMode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom';
   lookAtTick?: number;
 };
 /** Continuous force/torque applied every tick while present. */
@@ -1247,6 +1399,15 @@ type MolenLiveryData = {
       size: [number, number, number];
       rotation: [number, number, number];
     }>;
+  graphics?: Record<string, {
+      label?: string;
+      aspect?: number;
+      shapes: {
+        color: string;
+        points: [number, number][];
+        holes?: [number, number][][];
+      }[];
+    }>;
   variants: {
     id: string;
     label: string;
@@ -1266,18 +1427,47 @@ type MolenLiveryData = {
           colors: string[];
           scale: number;
           seed: number;
+          style?: 'blotch' | 'splinter' | 'digital';
         };
+        zones?: {
+          color: string;
+          roughness?: number;
+          metalness?: number;
+          planes: {
+            normal: [number, number, number];
+            offset: number;
+          }[];
+        }[];
       }>;
     markings?: {
       anchor: string;
       graphic: {
         label?: string;
+        aspect?: number;
         shapes: {
           color: string;
           points: [number, number][];
+          holes?: [number, number][][];
         }[];
-      };
+      } | string;
+      flip?: boolean;
     }[];
+  }[];
+  roles?: Record<string, {
+      anchors: string[];
+      avoid?: string[];
+    }[]>;
+  markings?: {
+    role: string;
+    graphic: {
+      label?: string;
+      aspect?: number;
+      shapes: {
+        color: string;
+        points: [number, number][];
+        holes?: [number, number][][];
+      }[];
+    };
   }[];
 };
 /** Parent-relative transform for entities carrying `parent`. */
@@ -1323,6 +1513,7 @@ type MolenMountableData = {
   entries?: [number, number, number][];
   exits: [number, number, number][];
   reach: number;
+  title?: string;
 };
 /** Rider-to-mount relationship. Occupied seats are exclusive; mounted characters bypass walking physics. */
 type MolenMountedData = {
@@ -1334,10 +1525,35 @@ type MolenMoveIntentData = {
   dir: [number, number];
   jump: boolean;
 };
+/** Steering in the XZ plane: chase or flee a target, or wander. Drives kinematicBody.vel when present (walls still stop it), otherwise the transform. */
+type MolenMoverData = {
+  mode: 'chase' | 'flee' | 'wander';
+  target?: string;
+  speed: number;
+  turnTicks?: number;
+  range?: number;
+  heading?: [number, number];
+  turnIn?: number;
+};
 /** Attach to a parent entity: transform becomes parent.transform × localTransform each tick. */
 type MolenParentData = {
   id: string;
   onParentDestroyed?: 'destroy' | 'detach';
+};
+/** Move along waypoints at a speed or over a number of ticks, from where the entity stands when the path starts. */
+type MolenPathData = {
+  id?: string;
+  points: [number, number, number][];
+  speed?: number;
+  ticks?: number;
+  easing?: 'linear' | 'smooth';
+  delay?: number;
+  loop?: 'none' | 'loop' | 'pingpong';
+  face?: 'travel';
+  emitOnComplete?: string;
+  origin?: [number, number, number];
+  elapsed?: number;
+  back?: boolean;
 };
 /** Deterministic XY platform controller: gravity, swept wall/floor/ceiling collision, jump buffering and coyote time. */
 type MolenPlatformBodyData = {
@@ -1367,7 +1583,7 @@ type MolenPlatformSolidData = {
 /** Client render contract: a primitive, a gltf asset (by project asset id) with optional sub-node, material override, shadows, and clip playback, or a capability-registered kind. */
 type MolenRenderableData = {
   kind: 'primitive' | 'gltf' | 'ambient-vehicle' | 'figure';
-  ref: string;
+  ref?: string;
   materialRef?: string;
   primitive?: {
     size?: [number, number, number];
@@ -1396,6 +1612,124 @@ type MolenRigidbodyData = {
   angularDamping?: number;
   ccd?: boolean;
   lockRot?: boolean;
+};
+/** Rules of play as data: when a trigger fires (event, touch, command, every, tick, becomes) and the conditions hold, run actions. A failing rule emits rule-error and is disabled; it never stops the world. */
+type MolenRulesData = {
+  rules: {
+    id?: string;
+    when: {
+      event: string;
+      from?: string;
+    } | {
+      touch: [string, string];
+    } | {
+      command: string;
+    } | {
+      every: number;
+      offset?: number;
+    } | {
+      tick: number;
+    } | {
+      becomes: {
+        select: string;
+        op: 'eq' | 'approx' | 'gt' | 'gte' | 'lt' | 'lte' | 'count' | 'count_lt' | 'count_lte' | 'count_gt' | 'count_gte' | 'exists' | 'all_eq' | 'all_approx' | 'all_gt' | 'all_gte' | 'all_lt' | 'all_lte' | 'any_eq' | 'any_approx' | 'any_gt' | 'any_gte' | 'any_lt' | 'any_lte';
+        value?: unknown;
+        tol?: number;
+      };
+    };
+    if?: {
+      select: string;
+      op: 'eq' | 'approx' | 'gt' | 'gte' | 'lt' | 'lte' | 'count' | 'count_lt' | 'count_lte' | 'count_gt' | 'count_gte' | 'exists' | 'all_eq' | 'all_approx' | 'all_gt' | 'all_gte' | 'all_lt' | 'all_lte' | 'any_eq' | 'any_approx' | 'any_gt' | 'any_gte' | 'any_lt' | 'any_lte';
+      value?: unknown;
+      tol?: number;
+    }[];
+    do: ({
+      set: {
+        target?: string;
+        component: string;
+        path?: string;
+        value: unknown;
+      };
+    } | {
+      add: {
+        target?: string;
+        component: string;
+        path: string;
+        value?: number;
+        from?: string;
+      };
+    } | {
+      spawn: {
+        prefab: string;
+        at?: [number, number, number];
+        pick?: [number, number, number][];
+        awayFrom?: string;
+        minDistance?: number;
+      };
+    } | {
+      destroy: string;
+    } | {
+      emit: {
+        event: string;
+        payload?: unknown;
+      };
+    } | {
+      tween: {
+        target?: string;
+        id?: string;
+        component: string;
+        path: string;
+        from?: number | number[];
+        to: number | number[];
+        ticks: number;
+        delay?: number;
+        easing?: 'linear' | 'quadIn' | 'quadOut' | 'quadInOut' | 'cubicIn' | 'cubicOut' | 'cubicInOut';
+        loop?: 'none' | 'loop' | 'pingpong';
+        emitOnComplete?: string;
+      };
+    } | {
+      path: {
+        target?: string;
+        id?: string;
+        points: [number, number, number][];
+        speed?: number;
+        ticks?: number;
+        easing?: 'linear' | 'smooth';
+        delay?: number;
+        loop?: 'none' | 'loop' | 'pingpong';
+        face?: 'travel';
+        emitOnComplete?: string;
+      };
+    } | {
+      figure: {
+        target?: string;
+        mode?: 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom' | null;
+        lookAt?: string | [number, number, number] | null;
+      };
+    } | {
+      place: {
+        target?: string;
+        at: [number, number, number];
+      };
+    } | {
+      timer: {
+        target?: string;
+        ticks: number;
+        event: string;
+        payload?: unknown;
+      };
+    } | {
+      sound: {
+        sound: string;
+        at?: string;
+        gain?: number;
+      };
+    })[];
+    once?: boolean;
+    fired?: boolean;
+    was?: boolean;
+    disabled?: string;
+  }[];
 };
 /** Enemy spawn and combat state. */
 type MolenSentinelData = {
@@ -1431,6 +1765,15 @@ type MolenTransformData = {
   scale?: [number, number, number];
   teleport?: boolean;
 };
+/** A touch zone, separate from any collider: each tick, overlapping zones whose layers interact emit touch { a, b }. */
+type MolenTriggerData = {
+  shape?: 'circle' | 'box';
+  radius?: number;
+  halfExtents?: [number, number];
+  plane?: 'xz' | 'xy';
+  layer?: number;
+  mask?: number;
+};
 /** Data-driven value animation over ticks: component + select-style path, lerp with easing. */
 type MolenTweenData = {
   tweens: {
@@ -1440,12 +1783,15 @@ type MolenTweenData = {
     from?: number | number[];
     to: number | number[];
     ticks: number;
+    delay?: number;
     elapsed?: number;
     easing?: 'linear' | 'quadIn' | 'quadOut' | 'quadInOut' | 'cubicIn' | 'cubicOut' | 'cubicInOut';
     loop?: 'none' | 'loop' | 'pingpong';
     emitOnComplete?: string;
   }[];
 };
+/** A flat record of named numbers, strings and booleans (score, lives, status). */
+type MolenVarsData = Record<string, number | string | boolean>;
 /** External wheeled-vehicle instance: stable id, paint, complete physics tuning, and GLB bindings. */
 type MolenVehicleData = {
   kind: string;
@@ -1679,6 +2025,10 @@ type MolenVehicleStateData = {
   bodyHeaveRate?: number;
   wheelSpin?: [number, number, number, number];
   wheelLoad?: [number, number, number, number];
+  wheelTravel?: [number, number, number, number];
+  wheelRoad?: [number, number, number, number];
+  wheelRoadRate?: [number, number, number, number];
+  wheelSpent?: [boolean, boolean, boolean, boolean];
   freeBody?: {
     velocity: [number, number, number];
     omega: [number, number, number];
@@ -1772,6 +2122,7 @@ type MolenWorldgenBuildingData = {
     signSize?: [number, number];
     accent: string;
     width?: number;
+    rank?: number;
     sign?: {
       text: string;
       plate: string;
@@ -1779,6 +2130,27 @@ type MolenWorldgenBuildingData = {
       stripe?: string;
       font?: string;
       letterSpacing?: number;
+      style?: 'plate' | 'framed' | 'cabinet' | 'pill' | 'letters';
+      trim?: string;
+      second?: {
+        text: string;
+        above?: boolean;
+        font?: string;
+        letterSpacing?: number;
+        ink?: string;
+        rules?: boolean;
+      };
+      icon?: {
+        name: string;
+        side?: 'left' | 'right' | 'both';
+        color?: string;
+      };
+      blade?: {
+        icon?: string;
+        text?: string;
+        color?: string;
+        form?: 'square' | 'vertical';
+      };
     };
   }[];
   outline: [number, number][];
@@ -1819,7 +2191,7 @@ interface MolenComponentData {
   'boatInput': MolenBoatInputData;
   /** Snapshot-safe hull motion, buoyancy and anchoring; owned by installBoats. */
   'boatState': MolenBoatStateData;
-  /** World-wide 4× travel assist for people and vehicles. Control response times stay normal. */
+  /** 4× travel assist for one traveller (the player), on their own entity: their movement and any vehicle they drive. Everyone else keeps normal speed; control response times stay normal. */
   'boostMode': MolenBoostModeData;
   /** Kinematic character controller state (speed/jump/gravity + kernel-owned vy/grounded). */
   'character': MolenCharacterData;
@@ -1827,8 +2199,12 @@ interface MolenComponentData {
   'collider': MolenColliderData;
   /** 3D collider (ball/cuboid/capsule/hull/trimesh/asset/heightfield) with layer/mask, sensor, and material params. Static without a rigidbody. */
   'collider3d': MolenCollider3dData;
+  /** Bind declared commands (move { dir: [x, y] }, jump { held }) to this entity: kinematicBody.vel, platformIntent, or moveIntent. */
+  'controller': MolenControllerData;
   /** A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. */
   'coupled': MolenCoupledData;
+  /** Timed actions: at a tick (optionally repeating every loop ticks), run actions such as path, figure, set or emit. */
+  'cues': MolenCuesData;
   /** Dungeon health, inventory and objective state. */
   'dungeonGame': MolenDungeonGameData;
   /** Singleton scene environment: optional Earth/custom sky, ambient/sun lighting, background, fog, tone mapping, shadow quality tier. */
@@ -1873,8 +2249,12 @@ interface MolenComponentData {
   'mounted': MolenMountedData;
   /** Desired planar move direction + jump flag, consumed by the character controller. */
   'moveIntent': MolenMoveIntentData;
+  /** Steering in the XZ plane: chase or flee a target, or wander. Drives kinematicBody.vel when present (walls still stop it), otherwise the transform. */
+  'mover': MolenMoverData;
   /** Attach to a parent entity: transform becomes parent.transform × localTransform each tick. */
   'parent': MolenParentData;
+  /** Move along waypoints at a speed or over a number of ticks, from where the entity stands when the path starts. */
+  'path': MolenPathData;
   /** Deterministic XY platform controller: gravity, swept wall/floor/ceiling collision, jump buffering and coyote time. */
   'platformBody': MolenPlatformBodyData;
   /** Input to a platformBody. Scripts translate declared commands to this component. */
@@ -1885,6 +2265,8 @@ interface MolenComponentData {
   'renderable': MolenRenderableData;
   /** 3D rigid-body dynamics: dynamic, fixed, or kinematicPosition (characters). */
   'rigidbody': MolenRigidbodyData;
+  /** Rules of play as data: when a trigger fires (event, touch, command, every, tick, becomes) and the conditions hold, run actions. A failing rule emits rule-error and is disabled; it never stops the world. */
+  'rules': MolenRulesData;
   /** Enemy spawn and combat state. */
   'sentinel': MolenSentinelData;
   /** One-shot velocity set; consumed the tick it is applied. */
@@ -1895,8 +2277,12 @@ interface MolenComponentData {
   'timer': MolenTimerData;
   /** World position + orientation. pos is required; rot defaults to identity. */
   'transform': MolenTransformData;
+  /** A touch zone, separate from any collider: each tick, overlapping zones whose layers interact emit touch { a, b }. */
+  'trigger': MolenTriggerData;
   /** Data-driven value animation over ticks: component + select-style path, lerp with easing. */
   'tween': MolenTweenData;
+  /** A flat record of named numbers, strings and booleans (score, lives, status). */
+  'vars': MolenVarsData;
   /** External wheeled-vehicle instance: stable id, paint, complete physics tuning, and GLB bindings. */
   'vehicle': MolenVehicleData;
   /** Driver intent: signed throttle (negative brakes then reverses), signed steering (positive right), service brake and optional handbrake. */

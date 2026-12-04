@@ -43,6 +43,7 @@ import {
   setQuat,
 } from './pose-buffer';
 import type { FigureJoint, FigureRig, FigureSocket } from './rig';
+import { swimPose, wadingPose } from './swim';
 
 export interface FigurePose {
   rig: FigureRig;
@@ -66,6 +67,15 @@ export interface PoseEvalOptions {
   ik?: Partial<Record<FigureIkEffector, Vec3>>;
   /** Re-anchor the root so this point sits at the figure origin (seats, saddles). */
   anchor?: FigureAnchor;
+  /**
+   * In water. `swim` (0..1) blends whatever the mode is toward swimming (see `swimPose`), which a
+   * host eases as its walker floats off or finds its feet; at 1 it is the `swim` mode. A swimmer's
+   * origin is on the surface, so a host moves the figure there as it blends. `depth` is how deep a
+   * standing figure's feet are under the surface, meters: an idle, walk or run leans into it and
+   * lifts its hands clear (see `wadingPose`). `phase` is the stroke's own phase while blending
+   * (default the state's).
+   */
+  water?: { swim?: number; depth?: number; phase?: number };
   /**
    * Seated, anchored bipeds: how far below the anchor the surface under the feet lies, meters (a
    * cockpit floor below a pilot's eye). Legs too long to hang above it rest on it, reaching forward.
@@ -141,9 +151,14 @@ function modePose(
   buf: PoseBuffer,
   /** Ground covered per gait cycle, meters (bipeds: what keeps the feet planted). */
   stride: number | undefined,
+  /** Speed over the ground (or through the water), m/s. */
+  speed: number,
 ): void {
   resetPose(buf);
   switch (mode) {
+    case 'swim':
+      swimPose(rig, buf, phase, tick / tickRate, seed, speed);
+      break;
     case 'idle':
       idlePose(rig, tick / tickRate, seed, buf);
       break;
@@ -356,13 +371,40 @@ export function evaluatePose(
     state !== undefined && state.strideRate > 0 && state.speed > 0
       ? state.speed / state.strideRate
       : undefined;
-  modePose(rig, mode, phase, state?.gait, tick, opts.tickRate, seed, cur, stride);
-  const blendTicks = opts.blendTicks ?? 12;
-  if (state?.prevMode !== undefined && blendTicks > 0) {
-    const w = dmath.smoothstep((tick - state.modeAtTick) / blendTicks);
-    if (w < 1) {
-      modePose(rig, state.prevMode, phase, state.gait, tick, opts.tickRate, seed, prev, stride);
-      blendPose(prev, cur, w, cur);
+  const speed = state?.speed ?? 0;
+  // Afloat (wholly, or blending toward it as the host's walker floats off or finds its feet).
+  const water = upright ? undefined : opts.water;
+  const swim = mode === 'swim' ? 1 : dmath.clamp(water?.swim ?? 0, 0, 1);
+  const swimPhase = water?.phase ?? phase;
+  if (swim >= 1)
+    modePose(rig, 'swim', swimPhase, state?.gait, tick, opts.tickRate, seed, cur, stride, speed);
+  else {
+    modePose(rig, mode, phase, state?.gait, tick, opts.tickRate, seed, cur, stride, speed);
+    const blendTicks = opts.blendTicks ?? 12;
+    if (state?.prevMode !== undefined && blendTicks > 0) {
+      const w = dmath.smoothstep((tick - state.modeAtTick) / blendTicks);
+      if (w < 1) {
+        modePose(
+          rig,
+          state.prevMode,
+          phase,
+          state.gait,
+          tick,
+          opts.tickRate,
+          seed,
+          prev,
+          stride,
+          speed,
+        );
+        blendPose(prev, cur, w, cur);
+      }
+    }
+    // Standing in deep water, an idle, walk or run leans into it and holds its hands up.
+    if (water?.depth !== undefined && (mode === 'idle' || mode === 'walk' || mode === 'run'))
+      wadingPose(rig, cur, water.depth, phase);
+    if (swim > 0) {
+      modePose(rig, 'swim', swimPhase, state?.gait, tick, opts.tickRate, seed, prev, stride, speed);
+      blendPose(cur, prev, swim, cur);
     }
   }
   if (opts.overrides !== undefined) {

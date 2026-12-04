@@ -329,6 +329,64 @@ describe('streamed walk collision', () => {
     ).toBe(false);
   });
 
+  it('leaves soft meshes out only for collision that ignores them', () => {
+    const root = new THREE.Group();
+    const bush = box(2, 2, 2, 5, 1, 0);
+    bush.userData.walkSoft = true;
+    root.add(bush);
+    const wall = box(1, 4, 4, 10, 2, 0);
+    root.add(wall);
+    root.updateMatrixWorld(true);
+    const along = new THREE.Ray(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+    // A walker stops at the bush.
+    const walker = new WalkCollision();
+    walker.update(root, 0, 0);
+    const blocked = walker.octree.rayIntersect(along.clone());
+    expect(blocked ? blocked.distance : undefined).toBeCloseTo(4);
+    // A vehicle passes through it and meets the wall behind.
+    const vehicle = new WalkCollision({ ignoreSoft: true });
+    vehicle.update(root, 0, 0);
+    const through = vehicle.octree.rayIntersect(along.clone());
+    expect(through ? through.distance : undefined).toBeCloseTo(9.5);
+  });
+
+  it('meets only a tree trunk for collision that ignores branches', () => {
+    // Two trees whose crowns sweep down to the ground, four meters across, each round a trunk
+    // 0.3 m in radius and three meters tall.
+    const crown = new THREE.BoxGeometry(4, 4, 4).translate(0, 2, 0);
+    const trunk = new THREE.CylinderGeometry(0.3, 0.3, 3, 16, 1, true).translate(0, 1.5, 0);
+    const trees = new THREE.InstancedMesh(crown, new THREE.MeshBasicMaterial(), 2);
+    trees.setMatrixAt(0, new THREE.Matrix4().makeTranslation(5, 0, 0));
+    trees.setMatrixAt(1, new THREE.Matrix4().makeTranslation(5, 0, 10));
+    trees.computeBoundingBox();
+    trees.computeBoundingSphere();
+    trees.userData.walkTrunk = trunk;
+    const root = new THREE.Group();
+    root.add(trees);
+    root.updateMatrixWorld(true);
+    // Beside each trunk's axis, so the ray meets a face rather than an edge.
+    const toward = (z: number): THREE.Ray =>
+      new THREE.Ray(new THREE.Vector3(0, 1, z + 0.05), new THREE.Vector3(1, 0, 0));
+    // A walker (and anything else) stops at the crown.
+    const walker = new WalkCollision();
+    walker.update(root, 0, 0);
+    const crowns = walker.octree.rayIntersect(toward(0));
+    expect(crowns ? crowns.distance : undefined).toBeCloseTo(3);
+    // A car goes under the branches to each tree's trunk.
+    const car = new WalkCollision({ ignoreBranches: true });
+    car.update(root, 0, 0);
+    for (const z of [0, 10]) {
+      const hit = car.octree.rayIntersect(toward(z));
+      expect(hit ? hit.distance : undefined, `tree at z ${z}`).toBeCloseTo(4.7, 1);
+    }
+    // Above the trunk there is nothing to strike.
+    expect(
+      car.octree.rayIntersect(
+        new THREE.Ray(new THREE.Vector3(0, 3.5, 0.05), new THREE.Vector3(1, 0, 0)),
+      ),
+    ).toBe(false);
+  });
+
   it('keeps meter-scale precision through floating-origin rebases', () => {
     const { root, walker, collision } = scene();
     const worldRoot = new THREE.Group();

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.luanda_multisports_pavilion",
+  "kind": "static-structure",
+  "title": "Luanda Multisports Pavilion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.luanda_multisports_pavilion",
+        "output": "assets/places/kq/kq3/luanda_multisports_pavilion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:49664640839f632e73ba9713e46ad2db0992a470834d6a911816092adf4acf2a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/pavilion.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "id": "taiyuan_red_lantern_stadium",
+  "assetId": "molen.worldgen.structure.taiyuan_red_lantern_stadium",
+  "title": "Red Lantern Stadium",
+  "wikidataId": "Q15614490",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.52981,
+    "latitude": 37.75732
+  },
+  "visualBrief": [
+    "Red drum with woven paper-cut-like outer steel skin",
+    "Broad silver-to-red saddle roof higher on the east and west",
+    "Open seating bowl framing red athletics track and central pitch"
+  ],
+  "sourceFacts": {
+    "heightMeters": 41.85,
+    "heightEstimated": true,
+    "roofNorthSouthMeters": 293,
+    "roofEastWestMeters": 275,
+    "roofWidthRangeMeters": [
+      49,
+      68
+    ],
+    "nominalSeats": 60000,
+    "runningTrackLengthMeters": 400,
+    "completionYear": 2011
+  },
+  "actualBounds": {
+    "min": [
+      -142,
+      0,
+      -151
+    ],
+    "max": [
+      142,
+      41.849998474121094,
+      151
+    ]
+  },
+  "size": [
+    284,
+    41.849998474121094,
+    302
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.archina.com/index.php?a=show&g=works&id=3278&m=index",
+    "https://app.xinhuanet.com/news/article.html?articleId=c3b43471f9008caa65c6773e4e3ab065",
+    "https://stadiumdb.com/stadiums/chn/shanxi_sports_center_stadium",
+    "https://mapcarta.com/W178207637",
+    "https://www.amap.com/place/B0K2D7EIZQ"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      112.52981,
+      37.75732
+    ],
+    "heading": -0.0407,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W178207637",
+    "note": "The architect documents the long roof axis north–south and higher flanks east–west. The quantified OSM center to the named South Platform Entrance, with its Amap GCJ-02 point converted approximately to WGS 84, suggests −0.0407 rad from south for local +Z."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/ww8/taiyuan_red_lantern_stadium/models/stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "skin": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "metallic": 0.29,
+        "roughness": 0.68
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.28,
+        "roughness": 0.65
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.19,
+        "roughness": 0.45
+      },
+      "track": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "seat": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.88
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.68
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.45
+          },
+          "track": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "seat": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.88
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.68
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.45
+          },
+          "track": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "seat": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.88
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.29,
+            "roughness": 0.68
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.28,
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.45
+          },
+          "track": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "seat": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.88
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Height and smaller elements use daylight view proportions. Main dimensions and saddle axis come from the architect.",
+    "The model covers the stadium itself. The adjoining grounds, connector bridges and other arenas are outside the authored scope.",
+    "Exact slab height, near-field perforations and south entrance alignment await native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "red-saddle-exterior",
+      "position": [
+        252,
+        102,
+        268
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "open-bowl-and-pitch",
+      "position": [
+        -144,
+        264,
+        -138
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "woven-east-screen",
+      "position": [
+        177,
+        15,
+        39
+      ],
+      "lookAt": [
+        122,
+        21,
+        10
+      ],
+      "fov": 59
+    },
+    {
+      "name": "field-and-seating",
+      "position": [
+        31,
+        12,
+        72
+      ],
+      "lookAt": [
+        -20,
+        13,
+        -32
+      ],
+      "fov": 67
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 19504,
+    "vertices": 38888,
+    "materials": 5,
+    "bytes": 1637136,
+    "sha256": "sha256:219cad35c3d2edb45b7a7722d498750ebb8aae28e1da58ed2575aacc849ef8c7"
+  }
+}

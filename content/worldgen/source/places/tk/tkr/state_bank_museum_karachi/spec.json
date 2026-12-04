@@ -1,0 +1,225 @@
+{
+  "id": "state_bank_museum_karachi",
+  "assetId": "molen.worldgen.structure.state_bank_museum_karachi",
+  "title": "State Bank of Pakistan Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 66.99940428687513,
+    "latitude": 24.848430983169127
+  },
+  "visualBrief": "Compact 1920s pink Jodhpuri sandstone bank with deep Tuscan portico, broad pediment and cornice, recessed bays and a low glazed roof skylight.",
+  "size": [
+    48.29999923706055,
+    17.32663917541504,
+    41.89999961853027
+  ],
+  "actualBounds": {
+    "min": [
+      -24.149999618530273,
+      -2.5,
+      -19.149999618530273
+    ],
+    "max": [
+      24.149999618530273,
+      14.826639175415039,
+      22.75
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "period": "1920s",
+    "reportedAreaSquareFeet": 21598.5,
+    "formerUse": "Imperial Bank of India"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://artsandculture.google.com/partner/state-bank-museum-art-gallery",
+    "https://artsandculture.google.com/asset/sbp-museum-building/RQH6dqQohlw8mg",
+    "https://archive.sbp.org.pk/Museum/cntus.htm",
+    "https://www.theigc.org/sites/default/files/2019/12/SBP-Map.pdf#page=1",
+    "https://whc.unesco.org/en/statesparties/pk/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      66.99940428687513,
+      24.848430983169127
+    ],
+    "heading": -3.0229233943059346,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/480194563",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Retained exact mapped museum outline, with metric placement derived from the mapped rear wall and institution photographs. The foundation extends below the topographical preview datum. A bounded site cap and original nearby terrain are under native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Body extents, roof geometry and trim dimensions are estimates from the museum sources.",
+    "The original architecture and entry stairs are modeled. Display galleries, lettering, flags and nearby bank buildings are outside the scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "sandstone-oblique",
+      "position": [
+        48,
+        33,
+        68
+      ],
+      "lookAt": [
+        0,
+        6.5,
+        2
+      ],
+      "fov": 43
+    },
+    {
+      "name": "tuscan-entrance",
+      "position": [
+        0,
+        6.4,
+        49
+      ],
+      "lookAt": [
+        0,
+        6.4,
+        9
+      ],
+      "fov": 47
+    },
+    {
+      "name": "skylight-rear",
+      "position": [
+        49,
+        49,
+        -52
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tk/tkr/state_bank_museum_karachi/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.89
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.58,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque period glazing",
+        "roughness": 0.43
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.89
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque period glazing",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.89
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque period glazing",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5272,
+    "vertices": 10192,
+    "materials": 4,
+    "bytes": 432956,
+    "sha256": "sha256:d343ea0878fce5c19c65e9ed89a3bf0d436eaad199067656adfa7e8c897cee1c"
+  }
+}

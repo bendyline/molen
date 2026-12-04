@@ -1,0 +1,195 @@
+{
+  "id": "ceilandia_water_tower",
+  "assetId": "molen.worldgen.structure.ceilandia_water_tower",
+  "title": "Reservatório Elevado de Ceilândia",
+  "category": "water tower",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -48.10525,
+    "latitude": -15.81709
+  },
+  "visualBrief": "A 27 m modernist concrete reservatório with a slender circular stem and sharply flared ribbed tank supporting a flat circular rim.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local Y is up. Local +Z faces the interpreted small stem entrance. The tower silhouette is radially symmetric.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Gerhard Leo Linzmeyer",
+    "architecturalHeightMeters": 27,
+    "officialDesignation": "DF Decree 34.845 of 18 November 2013"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.sinj.df.gov.br/sinj/Norma/75458/Decreto_34845_18_11_2013.html",
+    "https://agenciabrasilia.df.gov.br/w/caixa-dagua-de-ceilandia-ganha-projecao-especial-para-o-natal",
+    "https://commons.wikimedia.org/wiki/Category:Reservat%C3%B3rio_Elevado_de_Ceil%C3%A2ndia",
+    "https://mapcarta.com/pt/N1385503082",
+    "https://whc.unesco.org/en/list/445/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -48.10525,
+      -15.81709
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/1385503082",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap names the separate tower inside the legally described QNM 2 Conjunto A lot. The Wikimedia exact object coordinate differs by roughly one metre. Ground contact, access-side bearing and neighboring vegetation need native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6v/6vj/ceilandia_water_tower/models/ceilandia-reservoir.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "seams": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "shade": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model depicts the concrete envelope and first door only. Instrumentation, later equipment, fences and the service compound remain separate.",
+    "Tank diameter, rib count and entry position are visual estimates. Exact grade is unresolved."
+  ],
+  "qaCameras": [
+    {
+      "name": "full-height-tower",
+      "position": [
+        25,
+        14,
+        51
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "flared-tank-underside",
+      "position": [
+        -13,
+        5,
+        24
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 63
+    },
+    {
+      "name": "rim-and-shaft",
+      "position": [
+        37,
+        35,
+        24
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "opposite-side",
+      "position": [
+        -28,
+        17,
+        -43
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    14.619999885559082,
+    27,
+    14.619999885559082
+  ],
+  "actualBounds": {
+    "min": [
+      -7.309999942779541,
+      0,
+      -7.309999942779541
+    ],
+    "max": [
+      7.309999942779541,
+      27,
+      7.309999942779541
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2260,
+    "vertices": 4464,
+    "materials": 5,
+    "bytes": 191064,
+    "sha256": "sha256:f4450cd5e9f5773519cfda5a042faba134d8155afbdbfad4a085d3aece658515"
+  }
+}

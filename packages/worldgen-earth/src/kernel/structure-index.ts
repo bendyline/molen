@@ -12,6 +12,8 @@ import {
   isStructureViewingDateInRange,
   isStructureViewingDateRange,
 } from './structure-date';
+import { type StructureGuideway, structureGuidewayIssues } from './structure-guideways';
+import { type StructurePortal, structurePortalIssues } from './structure-portals';
 
 const alphabet = '0123456789bcdefghjkmnpqrstuvwxyz';
 
@@ -39,6 +41,17 @@ export interface StructureRoadReplacement {
   pavingAreaIds?: (number | string)[];
 }
 
+/** A scene that plays in a placed model's place near the viewer (`StructurePlacement.scene`). */
+export interface StructureScene {
+  /** The scene, by ref (`great-wheel`, or `<pack id>/<name>`): data only, so no SES is needed. */
+  ref: string;
+  /** Metres from the anchor within which it plays (default 350), and out to which it keeps playing. */
+  enterDistance?: number;
+  exitDistance?: number;
+  /** Handed to the scene (its `config` entity's vars). */
+  config?: Record<string, string | number | boolean>;
+}
+
 export interface StructurePlacement {
   id: string;
   title: string;
@@ -54,6 +67,13 @@ export interface StructurePlacement {
   elevation?: number;
   /** Ground at another known site point; modelHeight is that point's native model Y in metres. */
   terrainReference?: { anchor: [number, number]; modelHeight: number; basis?: string };
+  /**
+   * Stand on the ground under a footprint rather than at the anchor (terrain datum, without a
+   * `terrainReference`): nine samples over `[width, depth]` metres along the model's own X and Z,
+   * centred on the anchor and turned with `heading` (corners, edge centres, centre), and the
+   * highest, mean or lowest of them. Map overrides set it from `MapOverrideModel.ground`.
+   */
+  groundFit?: { footprint: [width: number, depth: number]; fit: 'max' | 'mean' | 'min' };
   /** WGS84 extent [west, south, east, north]. Ground-opening models stay whole; others clip per tile. */
   bounds?: [number, number, number, number];
   /** Suppress mapped bridge centerlines inside this model-local rectangle (meters). */
@@ -108,6 +128,22 @@ export interface StructurePlacement {
   hiddenDuring?: { validFrom: string; validUntil: string };
   /** Proposal placement ID that replaces this appearance when explicitly selected. */
   hiddenByProposal?: string;
+  /** Doors and lifts a walker can use to reach other parts of the structure. */
+  portals?: StructurePortal[];
+  /**
+   * A scene (a data-only diorama of the content packs, by ref) that plays in the model's place
+   * near the viewer, in the model's own frame (origin at the anchor and resolved elevation, turned
+   * by `heading`). While it is drawn the model is not, so the scene draws everything the model
+   * shows there: a wheel that turns, with its legs and deck. Farther away the model stands as
+   * usual. Its `mountable` entities are rides (an Earth view's `view.rides`).
+   */
+  scene?: StructureScene;
+  /**
+   * Monorail guideways the structure carries (a station): mapped monorail track inside each
+   * outline runs level at its native `top`. Needs the sea-level datum, so the height is known
+   * before the structure's ground has streamed in.
+   */
+  guideways?: StructureGuideway[];
   source: string;
   note?: string;
 }
@@ -454,6 +490,15 @@ export function createStructureIndex(doc: StructureCatalogDoc): StructureIndex {
         !/^[a-z0-9][a-z0-9.-]*$/.test(entry.hiddenByProposal))
     )
       throw new Error(`invalid proposal exclusion ${entry.id}`);
+    if (entry.portals !== undefined) {
+      const issues = structurePortalIssues(entry.portals);
+      if (issues.length) throw new Error(`invalid portals ${entry.id}: ${issues.join('; ')}`);
+    }
+    if (entry.guideways !== undefined) {
+      const issues = structureGuidewayIssues(entry.guideways);
+      if (entry.datum !== 'sea-level') issues.push('guideways need the sea-level datum');
+      if (issues.length) throw new Error(`invalid guideways ${entry.id}: ${issues.join('; ')}`);
+    }
     encodeStructureGeohash(...entry.anchor);
     if (entry.elevation !== undefined && !Number.isFinite(entry.elevation))
       throw new Error(`invalid structure elevation ${entry.id}`);

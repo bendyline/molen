@@ -1,0 +1,57 @@
+{
+  "format": "molen/controller@1",
+  "id": "honeycomb-alpha",
+  "name": "Honeycomb Alpha Flight Controls",
+  "maker": "Honeycomb",
+  "kind": "yoke",
+  "match": [
+    {
+      "vendor": "294b",
+      "product": "1900"
+    }
+  ],
+  "controls": [
+    {
+      "id": "yoke-turn",
+      "label": "Yoke turn",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "yoke-push-pull",
+      "label": "Yoke push / pull",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://linux-hardware.org/?id=usb:294b-1900",
+    "https://github.com/jcorbier/XHoneycombBravo/blob/HEAD/src/hid/macos.rs",
+    "https://github.com/AntiMicroX/antimicrox/issues/1359",
+    "https://github.com/SaeedGhazi/https-gitlab.com-ssqatc-fgdata/blob/HEAD/Input/Joysticks/HoneycombAeronautical/Honeycomb-Aeronautical-Alpha-Flight-Controls.xml",
+    "https://github.com/SaeedGhazi/https-gitlab.com-ssqatc-fgdata/blob/HEAD/Input/HID/HoneycombAeronautical/Honeycomb-Aeronautical-Alpha-Flight-Controls.xml",
+    "https://chromium.googlesource.com/chromium/src/+/main/device/gamepad/public/cpp/gamepad.h"
+  ],
+  "notes": "Id 294b:1900 'Alpha Flight Controls' agrees across linux-hardware.org, an X-Plane Bravo plugin's source comment, and the SDL GUID in an AntiMicroX log (2 axes, 35 buttons, 1 hat). X = roll, Y = pitch follows FlightGear's legacy Linux binding (axis 0 aileron, axis 1 elevator) and the usual joy.cpl reading, but FlightGear's newer HID-event file binds aileron to Y and elevator to X (0-1023); the same file family also disagrees with other sources on the Bravo and Charlie, so it looks unreliable for usages, but treat X/Y as not fully confirmed. Button mapping is from FlightGear only (one source). Chrome caps a gamepad at 32 buttons (Gamepad::kButtonsLengthCap = 32), so HID buttons 33-35 (magneto L, BOTH, START) are not visible in Chrome. The Alpha XPC (Xbox/PC) and Alpha LITE are separate products whose ids were not confirmed. Chromium reports at most 32 buttons; buttons 33-35 are not available in a browser."
+}

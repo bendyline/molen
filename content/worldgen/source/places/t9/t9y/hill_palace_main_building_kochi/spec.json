@@ -1,0 +1,249 @@
+{
+  "id": "hill_palace_main_building_kochi",
+  "assetId": "molen.worldgen.structure.hill_palace_main_building_kochi",
+  "title": "Hill Palace Main Museum, Kochi",
+  "category": "palace museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.3639139,
+    "latitude": 9.952743686325661
+  },
+  "visualBrief": "A hillside principal museum block with a west-facing pale classical portico, red formal stair landing, sloping clay roofs and a sequence of joined laterite and plaster wings.",
+  "size": [
+    131.52999877929688,
+    15.933900117874146,
+    52.34400177001953
+  ],
+  "actualBounds": {
+    "min": [
+      -42.099998474121094,
+      -3.5659000873565674,
+      -22.1200008392334
+    ],
+    "max": [
+      89.43000030517578,
+      12.368000030517578,
+      30.224000930786133
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z west along the public staircase. +X north along the principal museum wings.",
+    "origin": "Principal museum group near the west portico at the display datum"
+  },
+  "sourceFacts": [
+    "Kerala Tourism records traditional Kerala and Dutch influence, separate royal rooms and museum galleries.",
+    "The named compound has 49 structures. The University of Calicut documents a distinct northern and central museum group.",
+    "A geotagged front photograph looks along the mapped west staircase to the museum, uniquely associating the west-entry projection with the continuous principal building polygon.",
+    "White columns, cream masonry, timber openings and multiple sloping clay roofs follow reference photographs."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.keralatourism.org/kerala-article/2024/hillpalace-thrippunithura/1382",
+    "https://sde.uoc.ac.in/sites/default/files/sde_videos/Historical%20Tourism.pdf#page=161",
+    "https://commons.wikimedia.org/wiki/File:Hill_Palace_museum_-_front.jpg",
+    "https://www.inheritage.foundation/heritage/hill-palace",
+    "https://shop.museumsofindia.org/node/316",
+    "https://www.openstreetmap.org/way/232010668",
+    "https://www.openstreetmap.org/way/50905195",
+    "https://mapcarta.com/27598278"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      76.3639139,
+      9.952743686325661
+    ],
+    "heading": -1.5481757514315713,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/232010668",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The west portico faces the formal stair. The continuous retained principal museum outline is tied to the pictured stair-to-door axis. Separate palace grounds and outbuildings lie outside this model."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior placement follows the retained visitor approach and connected museum outline.",
+    "Wing roof pitches, height and opening counts are approximate. The ceremonial staircase below the immediate portico landing remains part of the mapped surroundings."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-portico",
+      "position": [
+        -42,
+        27,
+        120
+      ],
+      "lookAt": [
+        4,
+        4,
+        8
+      ],
+      "fov": 46
+    },
+    {
+      "name": "eastern-wings",
+      "position": [
+        91,
+        65,
+        -108
+      ],
+      "lookAt": [
+        19,
+        3,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t9/t9y/hill_palace_main_building_kochi/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.9
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "cornice": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "clay": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.84
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.76
+      },
+      "inset": {
+        "slot": "window",
+        "localRef": "palette:#56605a",
+        "roughness": 0.53
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "cornice": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.76
+          },
+          "inset": {
+            "slot": "window",
+            "localRef": "palette:#56605a",
+            "roughness": 0.53
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "cornice": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.76
+          },
+          "inset": {
+            "slot": "window",
+            "localRef": "palette:#56605a",
+            "roughness": 0.53
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3047,
+    "vertices": 6095,
+    "materials": 6,
+    "bytes": 259712,
+    "sha256": "sha256:674347e4a4a778aa722376d4f7efe0c4651e522dbf52fb330be2abfdb06e50ba"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "id": "cais_do_sertao_recife",
+  "assetId": "molen.worldgen.structure.cais_do_sertao_recife",
+  "title": "Cais do Sertão",
+  "category": "waterfront museum",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -34.87010121345521,
+    "latitude": -8.060775252491494
+  },
+  "visualBrief": "Long former port warehouse connected to an elevated ochre concrete addition. A pale abstract branching cobogó wraps the upper volume above a 65 m shaded public opening.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +X follows the long wharf approximately northward and local +Z faces the water. The selected federal registry point locates Armazém 10 by its street address. A second registry entry gives a different coordinate. Native vector review must establish the occupied ring, waterfront setbacks and exact yaw."
+  },
+  "sourceFacts": {
+    "publishedSpanMeters": 65,
+    "reportedWarehouseSquareMeters": 2500,
+    "reportedAdditionSquareMeters": 5000,
+    "screenModulesReported": 2100
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://brasilarquitetura.com/project/cais-do-sertao",
+    "https://vitruvius.com.br/revistas/read/projetos/18.216/7193",
+    "https://visit.recife.pe.gov.br/lugar/cais-do-sertao/",
+    "https://visite.museus.gov.br/instituicoes/centro-cultural-cais-do-sertao/",
+    "https://visite.museus.gov.br/instituicoes/centro-cultural-cais-do-sertao-2/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -34.87010121345521,
+      -8.060775252491494
+    ],
+    "heading": 1.55,
+    "groundModelY": 0,
+    "source": "https://visite.museus.gov.br/instituicoes/centro-cultural-cais-do-sertao/",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +X follows the long wharf approximately northward and local +Z faces the water. The selected federal registry point locates Armazém 10 by its street address. A second registry entry gives a different coordinate. Native vector review must establish the occupied ring, waterfront setbacks and exact yaw. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7n/7nx/cais_do_sertao_recife/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "ochre": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "screen": {
+        "graph": "concrete_panel",
+        "slot": "trim",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "warehouse": {
+        "graph": "tile_flat",
+        "slot": "roof",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "plinth": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "glazing": {
+        "localRef": "palette:#ffffff",
+        "name": "shadowed dockside glazing",
+        "slot": "window",
+        "roughness": 0.4,
+        "metallic": 0.15
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "ochre": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "screen": {
+            "graph": "concrete_panel",
+            "slot": "trim",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "warehouse": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "plinth": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "shadowed dockside glazing",
+            "slot": "window",
+            "roughness": 0.4,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        112,
+        65,
+        150
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -116,
+        71,
+        -134
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        21,
+        7.5,
+        43
+      ],
+      "lookAt": [
+        17,
+        10,
+        10
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    155.3499984741211,
+    17.020000457763672,
+    34.5
+  ],
+  "actualBounds": {
+    "min": [
+      -85.19999694824219,
+      0,
+      -17.200000762939453
+    ],
+    "max": [
+      70.1500015258789,
+      17.020000457763672,
+      17.299999237060547
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2558,
+    "vertices": 5118,
+    "materials": 5,
+    "bytes": 218176,
+    "sha256": "sha256:0a36ce47d2c121bcf52b040c9a57253b31701889c5378bd41c7a84c2a57982e5"
+  }
+}

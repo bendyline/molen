@@ -1,0 +1,197 @@
+{
+  "id": "birmingham_rotunda",
+  "assetId": "molen.worldgen.structure.birmingham_rotunda",
+  "title": "The Rotunda",
+  "category": "tower",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.895510405302048,
+    "latitude": 52.478296949359084
+  },
+  "visualBrief": "James Roberts’ circular Birmingham landmark after the residential recladding, with silver glass bands, a setback crown and the original wedge-shaped street podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Grade under the named tower’s retained circle centre",
+    "note": "Local +Z faces the northeast public arrival by High Street."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 81,
+    "heightBasis": "Retained named map feature",
+    "architect": "James Roberts",
+    "refurbishmentArchitect": "Glenn Howells Architects",
+    "completed": 1965,
+    "refurbishmentCompleted": 2008,
+    "glazedTowerBands": 20,
+    "entranceFoyerHeightMeters": 9
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://historicengland.org.uk/listing/the-list/list-entry/1381413",
+    "https://www.howells.uk/projects/rotunda",
+    "https://historicengland.org.uk/images-books/publications/conservation-bulletin-59/cb-59/#page=36",
+    "https://www.openstreetmap.org/way/72875377",
+    "https://www.openstreetmap.org/way/72875379",
+    "https://whc.unesco.org/en/list/371/maps"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.895510405302048,
+      52.478296949359084
+    ],
+    "heading": 1.8045395076669577,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/72875377",
+    "sourceDocument": "site-reference.json",
+    "note": "The north-east High Street entrance sets the fixed orientation. The graded existing approach and separate Atwood House and Bullring West are preserved."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/gc/gcq/birmingham_rotunda/models/birmingham-rotunda.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82
+          },
+          "mosaic": {
+            "slot": "wall",
+            "graph": "tile_mosaic",
+            "roughness": 0.79
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.79
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative post-refurbishment exterior. Glazing, the upper service ring, and shop interiors are selectively represented."
+  ],
+  "qaCameras": [
+    {
+      "name": "tower-and-new-street",
+      "position": [
+        94,
+        53,
+        131
+      ],
+      "lookAt": [
+        0,
+        35,
+        1
+      ],
+      "fov": 43
+    },
+    {
+      "name": "tower-and-bullring",
+      "position": [
+        -108,
+        61,
+        -130
+      ],
+      "lookAt": [
+        0,
+        39,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "high-street-entrance",
+      "position": [
+        17,
+        9,
+        52
+      ],
+      "lookAt": [
+        0,
+        5,
+        17
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    47.18599319458008,
+    86.55000019073486,
+    44.72023963928223
+  ],
+  "actualBounds": {
+    "min": [
+      -19.60430145263672,
+      -5.550000190734863,
+      -25.3569393157959
+    ],
+    "max": [
+      27.58169174194336,
+      81,
+      19.363300323486328
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_mosaic",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7457,
+    "vertices": 15059,
+    "materials": 6,
+    "bytes": 635320,
+    "sha256": "sha256:b6315ac23f69d8e5b099ef73b824f1822781f90e3a95b901311ac52950a5cdce"
+  }
+}

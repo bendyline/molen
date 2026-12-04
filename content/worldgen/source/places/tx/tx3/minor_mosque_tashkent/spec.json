@@ -1,0 +1,217 @@
+{
+  "id": "minor_mosque_tashkent",
+  "assetId": "molen.worldgen.structure.minor_mosque_tashkent",
+  "title": "Minor Mosque",
+  "category": "mosque",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 69.275,
+    "latitude": 41.3353
+  },
+  "visualBrief": "White marble mosque with a blue main dome, two 38 m white minarets, tall carved pointed entrance and low arcaded courtyard wings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The mapped mosque point sits on the Ankhor canal site. Local positive Z faces the public courtyard approximately east-northeast. Independent geotagged public exterior photographs locate the approach. The facade bearing and river-facing boundary remain draft."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 38,
+    "minarets": 2,
+    "opened": 2014
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://uzbekistan.travel/en/o/the-minor-mosque/",
+    "https://legacy.uz/en/mechet-minor/",
+    "https://www.safron.uz/places/minor-mosque",
+    "https://commons.wikimedia.org/wiki/File:Minor_masjidi_30.jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      69.275,
+      41.3353
+    ],
+    "heading": 2.09,
+    "groundModelY": 0,
+    "source": "https://www.safron.uz/places/minor-mosque",
+    "sourceDocument": "site-reference.json",
+    "note": "The mapped mosque point sits on the Ankhor canal site. Local positive Z faces the public courtyard approximately east-northeast. Independent geotagged public exterior photographs locate the approach. The facade bearing and river-facing boundary remain draft. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tx/tx3/minor_mosque_tashkent/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "marble": {
+        "graph": "stone_marble",
+        "slot": "wall",
+        "roughness": 0.67,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "glazed": {
+        "graph": "tile_glazed",
+        "slot": "roof",
+        "roughness": 0.53,
+        "metallic": 0.06
+      },
+      "edging": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "void": {
+        "localRef": "palette:#ffffff",
+        "name": "recessed bronze and dark entrance glass",
+        "slot": "window",
+        "roughness": 0.55,
+        "metallic": 0.11
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "marble": {
+            "graph": "stone_marble",
+            "slot": "wall",
+            "roughness": 0.67,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "glazed": {
+            "graph": "tile_glazed",
+            "slot": "roof",
+            "roughness": 0.53,
+            "metallic": 0.06
+          },
+          "edging": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "void": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed bronze and dark entrance glass",
+            "slot": "window",
+            "roughness": 0.55,
+            "metallic": 0.11
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        69,
+        43,
+        95
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -77,
+        49,
+        -84
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        16,
+        8,
+        54
+      ],
+      "lookAt": [
+        0,
+        11,
+        25
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    63.599998474121094,
+    38,
+    55.579999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -31.799999237060547,
+      0,
+      -28.639999389648438
+    ],
+    "max": [
+      31.799999237060547,
+      38,
+      26.940000534057617
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3038,
+    "vertices": 6178,
+    "materials": 5,
+    "bytes": 262100,
+    "sha256": "sha256:0913c70f4b381e935cfdc4bf63eecc149c0f268aa5b523aa864cbd1164c7505d"
+  }
+}

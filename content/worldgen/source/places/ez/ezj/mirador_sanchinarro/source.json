@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mirador_sanchinarro",
+  "kind": "static-structure",
+  "title": "Mirador Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json",
+      "models/native-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mirador_sanchinarro",
+        "output": "assets/places/ez/ezj/mirador_sanchinarro/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c92ac65300da00cd6ef514149561c96a99577ee83cd788af89a53bcfcaa3d0a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/mirador-building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

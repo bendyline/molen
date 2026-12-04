@@ -1,0 +1,115 @@
+{
+  "id": "signature_at_mgm_grand",
+  "assetId": "molen.worldgen.structure.signature_at_mgm_grand",
+  "title": "The Signature at MGM Grand",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1667,
+    "latitude": 36.1068
+  },
+  "visualBrief": "Three matching towers in a diagonal row · Bronze glazing and warm balcony bands · Setback rectangular penthouse crowns",
+  "size": [
+    216.9780044555664,
+    148.13100004196167,
+    75.43300247192383
+  ],
+  "actualBounds": {
+    "min": [
+      -107.05000305175781,
+      -3.13100004196167,
+      -41.69300079345703
+    ],
+    "max": [
+      109.9280014038086,
+      145,
+      33.7400016784668
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://en.wikipedia.org/wiki/The_Signature_at_MGM_Grand",
+    "https://assets.contentstack.io/v3/assets/bltc6ce635bc4868eb2/blt454b7f9c04ac5b04/signature-hotel-property-map.pdf",
+    "https://www.openstreetmap.org/way/95223224",
+    "https://www.openstreetmap.org/way/95223232",
+    "https://www.openstreetmap.org/way/95223231",
+    "https://www.skyscrapercenter.com/complex/580"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1667,
+      36.1068
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Three independently retained hotel towers W95223224, W95223232 and W95223231. Lobbies, bridges, pool areas and drives remain separate.",
+    "terrainElevation": 642,
+    "terrainBasis": "Standard World Explorer grade from retained original effective zoom-14 elevation.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/signature_at_mgm_grand/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Grouped glazing and crowns approximate the exterior. The separate low lobby and walkway outlines remain native."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        33.98569984436035,
+        3,
+        72.79604248046874
+      ],
+      "lookAt": [
+        1.4389991760253906,
+        22,
+        -3.976499557495117
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1508,
+    "vertices": 3064,
+    "materials": 4,
+    "bytes": 131168,
+    "sha256": "sha256:f38be75935e0928abc05235fc8d0b0dd7b79111765ac0c5bee19b302e9650c61"
+  }
+}

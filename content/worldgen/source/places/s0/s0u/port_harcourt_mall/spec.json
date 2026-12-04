@@ -1,0 +1,240 @@
+{
+  "id": "port_harcourt_mall",
+  "assetId": "molen.worldgen.structure.port_harcourt_mall",
+  "title": "Port Harcourt Mall",
+  "category": "shopping-center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.01338,
+    "latitude": 4.77534
+  },
+  "visualBrief": "Low white paneled retail mass with a marked central entrance, glazed atrium, roof band and broad side wings.",
+  "size": [
+    114.20000076293945,
+    16.6400004029274,
+    76.44000244140625
+  ],
+  "actualBounds": {
+    "min": [
+      -56.900001525878906,
+      -0.5400000214576721,
+      -38.720001220703125
+    ],
+    "max": [
+      57.29999923706055,
+      16.100000381469727,
+      37.720001220703125
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z addresses the nominal Azikiwe Road frontage",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The SPAR operator identifies the 1 Azikiwe Road mall and nearby Government House. The mapped way identifies the retail building.",
+    "An architectural field study documents a single prominent customer entrance, exterior photographs and two retail levels.",
+    "A published street photograph shows a pale panelized street elevation, dark central glazing and extensive low frontage."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://sparnigeria.com/store-locator/",
+    "https://ijaem.net/issue_dcp/Enhancing%20Customer%20Wayfinding%20Experience%20in%20a%20Shopping%20Facility%20to%20improve%20efficiency%20%20a%20case%20study%20of%20Port%20Harcourt%20Mall.pdf#page=2",
+    "https://www.pulse.ng/story/5-fun-places-to-go-in-port-harcourt-2024081819273007935",
+    "https://mapcarta.com/W755344367"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      7.01338,
+      4.77534
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W755344367",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named way 755344367 supplies the exact mall identity. The street-side documents support the model’s approach. Its drafted southerly heading, occupied grade and loading side remain approximate."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior cover, frontage depth, exact floor heights and individual panels are photo-scaled estimates. Brand signage, interiors, parking and neighboring buildings are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "azikiwe-frontage-and-atrium",
+      "position": [
+        99,
+        43,
+        120
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "entry-canopy-and-glazing",
+      "position": [
+        -28,
+        14,
+        68
+      ],
+      "lookAt": [
+        0,
+        7,
+        30
+      ],
+      "fov": 57
+    },
+    {
+      "name": "roof-parapets-and-loading-wings",
+      "position": [
+        -106,
+        66,
+        -116
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s0/s0u/port_harcourt_mall/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.77
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#526b6b",
+        "name": "Glazed shopping atrium",
+        "roughness": 0.36
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#526b6b",
+            "name": "Glazed shopping atrium",
+            "roughness": 0.36
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#526b6b",
+            "name": "Glazed shopping atrium",
+            "roughness": 0.36
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 892,
+    "vertices": 1712,
+    "materials": 5,
+    "bytes": 75576,
+    "sha256": "sha256:c4bdd6373dedc7db5f6c6a1ff94504d2e0a6e2074901b49bb302502dd797bfc5"
+  }
+}

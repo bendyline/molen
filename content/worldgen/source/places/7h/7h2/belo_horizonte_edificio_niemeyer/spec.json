@@ -1,0 +1,217 @@
+{
+  "id": "belo_horizonte_edificio_niemeyer",
+  "assetId": "molen.worldgen.structure.belo_horizonte_edificio_niemeyer",
+  "title": "Edifício Niemeyer",
+  "category": "residential-tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -43.93741,
+    "latitude": -19.93273
+  },
+  "visualBrief": "A freestanding free-form residential tower on pilotis, with continuous pale balcony ribbons and a low contrasting recessed glazing line.",
+  "size": [
+    34.2943754196167,
+    42.4099992364645,
+    32.217034339904785
+  ],
+  "actualBounds": {
+    "min": [
+      -15.685704231262207,
+      -0.10999999940395355,
+      -18.131141662597656
+    ],
+    "max": [
+      18.608671188354492,
+      42.29999923706055,
+      14.085892677307129
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the Praça da Liberdade side",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Belo Horizonte records a 1954 Oscar Niemeyer design, completed in 1960, with horizontal brises following the continuous curves.",
+    "UFMG documentation describes eleven typical residential levels over pilotis on a roughly triangular lot. Contemporary architecture reporting describes a twelve-storey overall envelope and the view through the open ground level.",
+    "Research describes the tower as over 40 metres. A 42.3 m top and footprint contour are representative estimates."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://portalbelohorizonte.com.br/o-que-fazer/arte-e-cultura/obras-de-arte/edificio-niemeyer",
+    "https://www.wikidata.org/wiki/Q10270249",
+    "https://pt.aroundus.com/p/4307751-edificio-niemeyer",
+    "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Niemeyer_-_inteiro.JPG",
+    "https://archeyes.com/niemeyer-building-by-oscar-niemeyer-sculpting-curves-in-concrete/",
+    "https://whc.unesco.org/en/list/1493/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -43.93741,
+      -19.93273
+    ],
+    "heading": -2.72286,
+    "groundModelY": 0,
+    "source": "https://pt.aroundus.com/p/4307751-edificio-niemeyer",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named residential building’s published GPS position is the draft anchor. A separately geotagged image taken from Praça da Liberdade signs the north-northwest approach."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Modern photographs guide the three-lobed shape and bands; exact balcony contours and tower grade are approximate. Adjacent palaces, square and streets are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "curving-balconies-and-pilotis",
+      "position": [
+        52,
+        45,
+        74
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "square-side-open-pilotis",
+      "position": [
+        23,
+        4,
+        41
+      ],
+      "lookAt": [
+        0,
+        10,
+        4
+      ],
+      "fov": 47
+    },
+    {
+      "name": "triangular-profile-from-above",
+      "position": [
+        -51,
+        76,
+        -57
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7h/7h2/belo_horizonte_edificio_niemeyer/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "white": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "deck": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#64787b",
+        "name": "Recessed residential glass",
+        "roughness": 0.46
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "white": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "deck": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#64787b",
+            "name": "Recessed residential glass",
+            "roughness": 0.46
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "white": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "deck": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#64787b",
+            "name": "Recessed residential glass",
+            "roughness": 0.46
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 19072,
+    "vertices": 37800,
+    "materials": 3,
+    "bytes": 1592020,
+    "sha256": "sha256:fc648b0b21aff45e4db26cb7fd4c568cb0d451b67aad1abbb7ae6896562ac97b"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.birmingham_rotunda",
+  "kind": "static-structure",
+  "title": "The Rotunda",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.birmingham_rotunda",
+        "output": "assets/places/gc/gcq/birmingham_rotunda/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b6315ac23f69d8e5b099ef73b824f1822781f90e3a95b901311ac52950a5cdce"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/birmingham-rotunda.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "site-geometry",
+        "path": "models/site-geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

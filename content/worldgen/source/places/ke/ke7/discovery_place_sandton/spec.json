@@ -1,0 +1,193 @@
+{
+  "id": "discovery_place_sandton",
+  "assetId": "molen.worldgen.structure.discovery_place_sandton",
+  "title": "1 Discovery Place",
+  "category": "office",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.0531444,
+    "latitude": -26.1124722
+  },
+  "visualBrief": "Three broad curved office wings with silver vertical fins, two glazed atria and horizontal office-floor edges.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X crosses the Katherine Street approach. +Z points from the mapped building center to the Katherine Street frontage.",
+    "origin": "World Explorer grade near the Katherine Street forecourt.",
+    "note": "Local +Z faces the Katherine Street approach roughly north."
+  },
+  "sourceFacts": {
+    "officeLevels": 9,
+    "wingCount": 3,
+    "atria": 2,
+    "completed": 2018
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.paragongroup.design/projects/1-discovery-place",
+    "https://www.saint-gobain-glass.com/discovery-south-africa",
+    "https://api.gbcsa.org.za/storage/uploads/5ed5e9efe0a51.pdf#page=1",
+    "https://pcma.org.za/wp-content/uploads/2018/01/Discovery_Health_Sandton-map.pdf#page=1",
+    "https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15515",
+    "https://whc.unesco.org/en/list/1676/maps/",
+    "https://www.openstreetmap.org/way/543529955"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      28.0531444,
+      -26.1124722
+    ],
+    "heading": 2.5052635529591307,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/543529955",
+    "sourceDocument": "site-reference.json",
+    "note": "The curved Discovery Place envelope follows the retained building, with two covered atria and a recessed public-facing approach on the Katherine Street side.",
+    "elevationMeters": 1638.326561,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f27247aa5469db74a5d3978bfc6360737a8886d699344a66f51e2f97a53b73b0"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ke/ke7/discovery_place_sandton/models/discovery-atria.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "fins": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.26,
+            "roughness": 0.6
+          },
+          "floorline": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.16,
+            "roughness": 0.64
+          },
+          "podium": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "solar-control curtain wall",
+            "slot": "window",
+            "metallic": 0.17,
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The glazed panels, fins, skylight profiles and entrance steps use representative proportions based on exterior references. The building model covers the visible exterior, with no basement or interior geometry."
+  ],
+  "qaCameras": [
+    {
+      "name": "curved-office-frontage",
+      "position": [
+        138,
+        40,
+        175
+      ],
+      "lookAt": [
+        0,
+        17,
+        6
+      ],
+      "fov": 48
+    },
+    {
+      "name": "street-fins",
+      "position": [
+        34,
+        6,
+        90
+      ],
+      "lookAt": [
+        0,
+        17,
+        18
+      ],
+      "fov": 59
+    },
+    {
+      "name": "paired-atria",
+      "position": [
+        -107,
+        132,
+        -128
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    192.54094696044922,
+    48.54523849487305,
+    158.8818588256836
+  ],
+  "actualBounds": {
+    "min": [
+      -119.83131408691406,
+      -11.05923843383789,
+      -86.58721923828125
+    ],
+    "max": [
+      72.70963287353516,
+      37.486000061035156,
+      72.29463958740234
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5181,
+    "vertices": 10555,
+    "materials": 5,
+    "bytes": 445416,
+    "sha256": "sha256:c956664f3a05f8b306c27ea42221735948ece0c59bc489da8c77688330de6d8d"
+  }
+}

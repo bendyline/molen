@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mamm_expansion_medellin",
+  "kind": "static-structure",
+  "title": "Museo de Arte Moderno de Medellín Expansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mamm_expansion_medellin",
+        "output": "assets/places/d3/d34/mamm_expansion_medellin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40bd4b7151b71e079b7e7b8f24fe752ec579eb422754788bec6a545e890a0688"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

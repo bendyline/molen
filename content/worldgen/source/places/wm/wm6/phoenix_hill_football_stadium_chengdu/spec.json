@@ -1,0 +1,276 @@
+{
+  "id": "phoenix_hill_football_stadium_chengdu",
+  "assetId": "molen.worldgen.structure.phoenix_hill_football_stadium_chengdu",
+  "wikidataId": "Q111376899",
+  "title": "Phoenix Hill Sports Park Football Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 104.07589,
+    "latitude": 30.76913
+  },
+  "visualBrief": "Asymmetric silver open-bowl football venue above a broad approach podium, with a curved ETFE roof ring, woven facade and yellow-blue seating.",
+  "size": [
+    285,
+    64.00035095214844,
+    322
+  ],
+  "actualBounds": {
+    "min": [
+      -142.5,
+      0,
+      -161
+    ],
+    "max": [
+      142.5,
+      64.00035095214844,
+      161
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the soccer pitch",
+    "front": "+Z approximately south-southeast along the pitch axis and park approach",
+    "origin": "Grade beneath the mapped center of the professional football pitch"
+  },
+  "sourceFacts": {
+    "stadiumRoofApproximateHeightMeters": 64,
+    "abovePlatformBodyPlanMeters": [
+      242,
+      202
+    ],
+    "structurePlanMeters": [
+      322,
+      285
+    ],
+    "platformElevationAboveGradeMeters": 7,
+    "designCapacity": 60000,
+    "architects": "HKS and CSWADI",
+    "openedYear": 2021
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.hksinc.com/what-we-do/projects/chengdu-phoenix-hill-sports-park/",
+    "https://www.istructe.org/structural-awards/projects/2023/chengdu-phoenix-mountain-football-stadium/",
+    "https://www.cnass.cn/upload/gjgfenhui/file/20230419/1681895946960163.pdf#page=3",
+    "https://www.istructe.org/IStructE/media/Public/TSE-Archive/2023/Structural-Awards-2023-Awards-special.pdf#page=23",
+    "https://www.cdrcfc.com.cn/Stadium_Introduction",
+    "https://mapcarta.com/W1077631197",
+    "https://en.wikipedia.org/wiki/Phoenix_Hill_Football_Stadium",
+    "https://whc.unesco.org/en/list/1001/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      104.07589,
+      30.76913
+    ],
+    "heading": 0.1,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1077631197",
+    "note": "Uses named OSM soccer pitch way 1077631197, inside the standalone football bowl and about 26 m from the general stadium point. +Z is approximately along the nominal south-southeast pitch axis. The selected rotation and platform contact await exact mapped verification. Terrain tile 15/25857/13438 is absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof structural height and two alternative footprint scopes are recorded in the cited engineering publications. Model uses approximately 242 by 202 m outer roof envelope and a larger partly rounded ground podium.",
+    "The bowl, open roof, brocade-like facade and project seating colors are modeled at medium-fi. Details of the roof cable network and angle remain approximate.",
+    "Adjacent indoor sports arena and connecting club are outside this football venue asset. Native platform slope remains pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "open-pitch-and-cable-roof",
+      "position": [
+        -30,
+        263,
+        81
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "raised-platform-and-weave",
+      "position": [
+        93,
+        9,
+        167
+      ],
+      "lookAt": [
+        6,
+        29,
+        59
+      ],
+      "fov": 62
+    },
+    {
+      "name": "low-bowl-and-roof-ring",
+      "position": [
+        -183,
+        97,
+        -166
+      ],
+      "lookAt": [
+        -8,
+        25,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wm/wm6/phoenix_hill_football_stadium_chengdu/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "podium": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "bowl": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "fascia": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.61,
+        "metallic": 0.19
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.58,
+        "metallic": 0.1
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#54707c",
+        "name": "under-bowl entrance glass",
+        "roughness": 0.33,
+        "metallic": 0.14
+      },
+      "turf": {
+        "slot": "foundation",
+        "localRef": "palette:#557a42",
+        "name": "striped football grass",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "seats": {
+        "slot": "wall",
+        "localRef": "palette:#809494",
+        "name": "blue and amber seat tiers",
+        "roughness": 0.79,
+        "metallic": 0
+      },
+      "marks": {
+        "slot": "trim",
+        "localRef": "palette:#eeeecc",
+        "name": "pitch markings",
+        "roughness": 0.93,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "podium": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "bowl": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "fascia": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.61,
+            "metallic": 0.19
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.58,
+            "metallic": 0.1
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#54707c",
+            "name": "under-bowl entrance glass",
+            "roughness": 0.33,
+            "metallic": 0.14
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#557a42",
+            "name": "striped football grass",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "seats": {
+            "slot": "wall",
+            "localRef": "palette:#809494",
+            "name": "blue and amber seat tiers",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "marks": {
+            "slot": "trim",
+            "localRef": "palette:#eeeecc",
+            "name": "pitch markings",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6428,
+    "vertices": 12688,
+    "materials": 8,
+    "bytes": 538220,
+    "sha256": "sha256:ea76b517bea095d527defca2fe19f4b77436de17cdcb37eb9a7762e938bc4d76"
+  }
+}

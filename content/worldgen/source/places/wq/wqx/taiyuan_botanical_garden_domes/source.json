@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taiyuan_botanical_garden_domes",
+  "kind": "static-structure",
+  "title": "Taiyuan Botanical Garden greenhouses",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taiyuan_botanical_garden_domes",
+        "output": "assets/places/wq/wqx/taiyuan_botanical_garden_domes/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d8f90afe9ee7c7a040f2437e8d1528281687fa717ff6676f5f26d5b464217b5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/domes.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

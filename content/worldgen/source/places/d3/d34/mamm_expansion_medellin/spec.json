@@ -1,0 +1,219 @@
+{
+  "id": "mamm_expansion_medellin",
+  "assetId": "molen.worldgen.structure.mamm_expansion_medellin",
+  "title": "Museo de Arte Moderno de Medellín Expansion",
+  "category": "museum",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.57358,
+    "latitude": 6.223608
+  },
+  "visualBrief": "Stacked and turned pale concrete museum volumes with patterned metal or fretwork panels, white-glass links, dark voids between masses, public steps and higher terraces. Model the 2015 expansion.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The +Z view faces east toward the plaza and the reversible theater's published east opening. The mapped attraction point needs registration to the 2015 expansion within the two-building museum parcel."
+  },
+  "sourceFacts": {
+    "opened": 2015,
+    "reportedFloorAreaSquareMeters": 7220,
+    "designedVolumes": 11,
+    "floors": 5,
+    "reportedAverageClearSpanMeters": 9
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.elmamm.org/en/our-history/expansion/",
+    "https://maps.me/maps/country-colombia/city-medellin-344799743/",
+    "https://cniingenieros.com/en/mamm-en/",
+    "https://www.mchap.co/mchap-2016-projects/modern-art-museum-of-medellin-(mamm)-expansion"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -75.57358,
+      6.223608
+    ],
+    "heading": 1.55,
+    "groundModelY": 0,
+    "source": "https://maps.me/maps/country-colombia/city-medellin-344799743/",
+    "sourceDocument": "site-reference.json",
+    "note": "The +Z view faces east toward the plaza and the reversible theater's published east opening. The mapped attraction point needs registration to the 2015 expansion within the two-building museum parcel. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d3/d34/mamm_expansion_medellin/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_panel",
+        "slot": "wall",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "boardform": {
+        "graph": "concrete_boardformed",
+        "slot": "wall",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "paving": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.76,
+        "metallic": 0.16
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.51,
+        "metallic": 0.1,
+        "name": "Tinted museum glazing"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "boardform": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.76,
+            "metallic": 0.16
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.51,
+            "metallic": 0.1,
+            "name": "Tinted museum glazing"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        61,
+        46,
+        82
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -71,
+        45,
+        -69
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        -15,
+        13,
+        40
+      ],
+      "lookAt": [
+        3,
+        12,
+        8
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    63.71275329589844,
+    27.700000762939453,
+    43.126914978027344
+  ],
+  "actualBounds": {
+    "min": [
+      -32.71275329589844,
+      0,
+      -24.626914978027344
+    ],
+    "max": [
+      31,
+      27.700000762939453,
+      18.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1554,
+    "vertices": 3108,
+    "materials": 5,
+    "bytes": 133788,
+    "sha256": "sha256:40bd4b7151b71e079b7e7b8f24fe752ec579eb422754788bec6a545e890a0688"
+  }
+}

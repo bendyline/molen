@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.quanzhou_grand_theatre",
+  "kind": "static-structure",
+  "title": "Quanzhou Grand Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.quanzhou_grand_theatre",
+        "output": "assets/places/ws/wsk/quanzhou_grand_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:330a1d5a05967dd73fb894d46332767bbaf4cb1a81eed6d532fa4369264c352e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/grand-theatre.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

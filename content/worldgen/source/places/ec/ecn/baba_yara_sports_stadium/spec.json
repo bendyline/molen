@@ -1,0 +1,226 @@
+{
+  "id": "baba_yara_sports_stadium",
+  "assetId": "molen.worldgen.structure.baba_yara_sports_stadium",
+  "title": "Baba Yara Sports Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.60522,
+    "latitude": 6.68232
+  },
+  "visualBrief": "An oval athletics track and colored seating surround the pitch. The roof of the larger western grandstand and four floodlight heads rise above the open bowl.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z extends westward toward the main covered grandstand. The pitch runs north–south along local X.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "capacityAccordingToVenueMap": 40528,
+    "latestSourceRenovationPhaseHandedOver": 2022,
+    "uses": [
+      "football",
+      "athletics"
+    ],
+    "features": [
+      "8-lane running track",
+      "covered grandstand",
+      "floodlight towers"
+    ],
+    "pitchStandardAuthoringApproxMeters": [
+      105,
+      68
+    ]
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://sportsauthority.gov.gh/2022/11/21/inspection-of-the-first-phase-of-the-renovation-at-baba-yara-sports-stadium-by-the-nsa-boss/",
+    "https://www.ghanafa.org/caf-withdraws-approval-for-baba-yara-stadium",
+    "https://ghanaguardian.com/baba-yara-stadium-receives-massive-face-lift-photos",
+    "https://citisportsonline.com/2024/06/baba-yara-accra-stadium-pitch-need-to-be-upgraded-augustine-arinful/",
+    "https://mapcarta.com/35529834",
+    "https://mapcarta.com/N11400155702",
+    "https://whc.unesco.org/en/list/35/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.60522,
+      6.68232
+    ],
+    "heading": -1.571,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/35529834",
+    "sourceDocument": "site-reference.json",
+    "note": "The named stadium outline W556150881 provides the draft field center. A distinct venue node near its northeast side names the same venue. The nearby stadium post office supplies a west-side access landmark. Use a provisional westward grandstand bearing from the project references. Establish the signed stadium axis, canopy, site grade and published capacities separately in native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ec/ecn/baba_yara_sports_stadium/models/kumasi-athletics-bowl.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "ground": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.68,
+            "metallic": 0.17
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.58,
+            "metallic": 0.16
+          },
+          "seats": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "field": {
+            "localRef": "palette:#ffffff",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "windows": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.09
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The original stadium exterior contains the open bowl, track and field markings, western grandstand and floodlights. Exact seating chart, commercial signage, interiors and illumination effects remain outside this model.",
+    "The scale follows the published competition context and photo proportions. Exact map outline alignment, pylon positions and Earth contact remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "open-bowl-and-grandstand",
+      "position": [
+        112,
+        105,
+        -146
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "covered-west-entrance",
+      "position": [
+        88,
+        8,
+        154
+      ],
+      "lookAt": [
+        1,
+        12,
+        62
+      ],
+      "fov": 58
+    },
+    {
+      "name": "athletics-oval-and-pitch",
+      "position": [
+        -18,
+        220,
+        56
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 59
+    },
+    {
+      "name": "trackside-seat-bands",
+      "position": [
+        -45,
+        9,
+        -9
+      ],
+      "lookAt": [
+        5,
+        9,
+        35
+      ],
+      "fov": 68
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    234,
+    36.599998474121094,
+    162.6500015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -117,
+      0,
+      -74.80000305175781
+    ],
+    "max": [
+      117,
+      36.599998474121094,
+      87.8499984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14768,
+    "vertices": 29482,
+    "materials": 7,
+    "bytes": 1242568,
+    "sha256": "sha256:877ba03e47190b0be23b38a428c863e97f7a9b51910292752c052f1626d0c054"
+  }
+}

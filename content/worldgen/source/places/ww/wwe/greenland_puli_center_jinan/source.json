@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.greenland_puli_center_jinan",
+  "kind": "static-structure",
+  "title": "Greenland Puli Center, Jinan",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.greenland_puli_center_jinan",
+        "output": "assets/places/ww/wwe/greenland_puli_center_jinan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3f7f17c2b7156aa49393e35c52a50c4143a9ebd9f7de20e069789c3f363fdab2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/puli-center.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

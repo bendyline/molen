@@ -1,0 +1,198 @@
+{
+  "id": "shah_shams_sabzwari_tomb_multan",
+  "assetId": "molen.worldgen.structure.shah_shams_sabzwari_tomb_multan",
+  "title": "Shah Shams Sabzwari Tomb",
+  "category": "Sufi mausoleum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 71.48428,
+    "latitude": 30.20068
+  },
+  "visualBrief": "A square brick structure rises through a chamfered upper story and round tiled drum to a green hemispherical dome. The western approach sees layered blue tilework, a compact porch and a traditional pointed entrance.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the west courtyard approach described by Archnet. Exact mausoleum bearing within the enclosure awaits native confirmation.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "approximateOverallHeightMeters": 24.38,
+    "heightSource": "Archnet reports 80 ft including the dome",
+    "upperPlan": [
+      "square",
+      "octagon",
+      "round"
+    ]
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://next.archnet.org/sites/2836",
+    "https://auqaf.punjab.gov.pk/shrine_shah_shams_sabzwari",
+    "https://walledcitylahore.gop.pk/shrine-of-hazrat-shah-shams-tabraiz/",
+    "https://www.orientalarchitecture.com/sid/1321/pakistan/multan/shah-shams-sabzwari-tomb",
+    "https://whc.unesco.org/en/statesparties/pk/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dpk",
+    "https://whc.unesco.org/en/tentativelists/1884",
+    "https://mapcarta.com/W900538787"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      71.48428,
+      30.20068
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/900538787",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W900538787 is the named shrine precinct rather than the tomb footprint. Its published point is a draft precinct control. Archnet identifies a western approach and southern prayer hall entrance. The precise tomb center, courtyard offsets and terrace grade await native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tt6/shah_shams_sabzwari_tomb_multan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.79
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.59
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Approximate overall height follows Archnet’s 80 ft description. The lower envelope and glazed ornament are medium-fi estimates. The separate prayer chamber and enclosure walls are outside the model.",
+    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        59,
+        38,
+        73
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -60,
+        41,
+        -66
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        6,
+        12,
+        37
+      ],
+      "lookAt": [
+        0,
+        6,
+        5
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    24.700000762939453,
+    24.63999915122986,
+    27.346428871154785
+  ],
+  "actualBounds": {
+    "min": [
+      -12.350000381469727,
+      -0.25999999046325684,
+      -11.850000381469727
+    ],
+    "max": [
+      12.350000381469727,
+      24.3799991607666,
+      15.496428489685059
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2714,
+    "vertices": 4854,
+    "materials": 5,
+    "bytes": 210652,
+    "sha256": "sha256:bc0e3b1935d798ff69889e24494aab31226c36b9dbee76da00414d91a9c12810"
+  }
+}

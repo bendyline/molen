@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palais_du_peuple_conakry",
+  "kind": "static-structure",
+  "title": "Palais du Peuple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palais_du_peuple_conakry",
+        "output": "assets/places/e9/e9w/palais_du_peuple_conakry/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2d618c977f53f82ce8f34c85b56fc3095e0bde059c937a5f90a689c4c74c163f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "id": "juan_jose_arreola_library_guadalajara",
+  "assetId": "molen.worldgen.structure.juan_jose_arreola_library_guadalajara",
+  "title": "Biblioteca Pública Juan José Arreola",
+  "category": "library",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -103.38106,
+    "latitude": 20.73807
+  },
+  "visualBrief": "Broad public library frontage · Tall layered institutional block · Campus forecourt and large window bands",
+  "size": [
+    121,
+    38.15000081062317,
+    73.29999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -60.20000076293945,
+      -2.950000047683716,
+      -33.29999923706055
+    ],
+    "max": [
+      60.79999923706055,
+      35.20000076293945,
+      40
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal toward the broad campus forecourt",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The Culture Ministry confirms a 44,000 m² facility with distinct historical and contemporary modules.",
+    "UdeG research identifies the design by Federico González Martínez and a reddish facade with a diagonal external metal structure."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://sic.gob.mx/ficha.php?disciplina=&table=otra_bib&table_id=8654",
+    "https://www.bpej.udg.mx/acerca/conoce-la-biblioteca",
+    "https://riudg.udg.mx/bitstream/20.500.12104/84363/1/LCUAAD10150.pdf#page=73",
+    "https://mapcarta.com/W184018437",
+    "https://whc.unesco.org/en/list/815/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -103.38106,
+      20.73807
+    ],
+    "heading": 0.24,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W184018437",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named plot identifies the main two-module facility. The adjacent campus theaters, expressway and paths remain outside the architectural asset."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Estimates cover overall height, diagonal count, frame spacing and slab sizes. The authored volumes represent the two principal exterior modules; no restoration lab interior, other campus buildings or pavement are reproduced."
+  ],
+  "qaCameras": [
+    {
+      "name": "library-diagonal-screen",
+      "position": [
+        123,
+        68,
+        127
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "two-block-entry",
+      "position": [
+        22,
+        13,
+        84
+      ],
+      "lookAt": [
+        2,
+        9,
+        25
+      ],
+      "fov": 47
+    },
+    {
+      "name": "historic-module-and-roofs",
+      "position": [
+        -128,
+        66,
+        -116
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9e/9ew/juan_jose_arreola_library_guadalajara/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.81
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.81
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.64
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#607772",
+        "name": "Glazed reading room bands",
+        "roughness": 0.4
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.81
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#607772",
+            "name": "Glazed reading room bands",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.81
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#607772",
+            "name": "Glazed reading room bands",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1696,
+    "vertices": 3384,
+    "materials": 5,
+    "bytes": 145408,
+    "sha256": "sha256:7f77fa82d94dff8cc9db89dcf2a318c38a3669ea647632f3a05a5970545f75df"
+  }
+}

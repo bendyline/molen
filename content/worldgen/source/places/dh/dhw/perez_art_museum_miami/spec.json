@@ -1,0 +1,214 @@
+{
+  "id": "perez_art_museum_miami",
+  "assetId": "molen.worldgen.structure.perez_art_museum_miami",
+  "title": "Pérez Art Museum Miami",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -80.18632,
+    "latitude": 25.78603
+  },
+  "visualBrief": "An open raised podium carries concrete gallery boxes between glazed levels beneath a wide timber-and-concrete canopy with hanging tropical garden columns.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the park and south stair. Local +X is the Bayside Stair and east Baywalk.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architects": "Herzog & de Meuron",
+    "opened": 2013,
+    "publishedLengthMeters": 117,
+    "publishedWidthMeters": 73,
+    "architecturalHeightMeters": 21,
+    "publicStoreysAboveGarage": 3,
+    "publishedFootprintAreaSquareMeters": 8598,
+    "publishedGardenCount": 67,
+    "plantingDesign": "Patrick Blanc in cooperation with Herzog & de Meuron"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.pamm.org/en/about-the-building/",
+    "https://www.pamm.org/wp-content/uploads/2025/12/web_map_2025.pdf#page=1",
+    "https://www.designboom.com/architecture/herzog-de-meuron-completes-perez-art-museum-miami-12-04-2013/",
+    "https://www.verticalgardenpatrickblanc.com/realisations/miami/perez-art-museum-miami",
+    "https://www.pamm.org/en/frequently-asked-questions/",
+    "https://mapcarta.com/W484587327",
+    "https://whc.unesco.org/en/list/76/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -80.18632,
+      25.78603
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W484587327",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W484587327 identifies the current Museum Park building. The museum’s own floor plan labels the bay stairs and Baywalk to the east and the public park and main ramp to the south. This defines a nominal south heading. The final bearing and floor contact need review against live waterfront geometry."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dh/dhw/perez_art_museum_miami/models/pamm-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wood": {
+            "graph": "wood_plain",
+            "slot": "roof",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.51,
+            "metallic": 0.17
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.12
+          },
+          "plant": {
+            "localRef": "palette:#f7fcf4",
+            "slot": "wall",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the museum enclosure, open lower floor, raised veranda, canopy, representative planted columns and two arrival stairs. Outdoor art, larger park and waterfront remain context.",
+    "The garden groups are original simplified geometry. Exact canopy openings, façade windows and sampled exterior level remain approximate."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-and-bay-walk",
+      "position": [
+        96,
+        41,
+        110
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "hanging-garden-veranda",
+      "position": [
+        37,
+        6.7,
+        45
+      ],
+      "lookAt": [
+        18,
+        13,
+        17
+      ],
+      "fov": 63
+    },
+    {
+      "name": "roof-canopy",
+      "position": [
+        -61,
+        106,
+        67
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "open-garage-and-stairs",
+      "position": [
+        76,
+        4.9,
+        16
+      ],
+      "lookAt": [
+        23,
+        9,
+        0
+      ],
+      "fov": 61
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    117,
+    21,
+    73.58000183105469
+  ],
+  "actualBounds": {
+    "min": [
+      -58.5,
+      0,
+      -36.790000915527344
+    ],
+    "max": [
+      58.5,
+      21,
+      36.790000915527344
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6916,
+    "vertices": 13832,
+    "materials": 6,
+    "bytes": 584528,
+    "sha256": "sha256:728917fa5412f23ca955084dfe568f4b8267fe737f3b43c46a0a430e5050fb26"
+  }
+}

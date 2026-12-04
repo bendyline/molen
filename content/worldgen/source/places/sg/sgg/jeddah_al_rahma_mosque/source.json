@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jeddah_al_rahma_mosque",
+  "kind": "static-structure",
+  "title": "Al-Rahma Floating Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jeddah_al_rahma_mosque",
+        "output": "assets/places/sg/sgg/jeddah_al_rahma_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4b9695037a983275e2fac48d333e6e7a3f6ca0df68554227500305eaf41747d2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/turquoise-dome-on-red-sea-piles.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

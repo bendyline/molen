@@ -44,6 +44,12 @@ export interface TerrainLandcoverFeature {
   landcoverPaletteAreas?: readonly TerrainLandcoverPaletteArea[];
   /** Optional normalized vegetation/decorator density multiplier. */
   density?: number;
+  /**
+   * `classified`: a classification of imagery (a global land-cover raster turned into polygons)
+   * rather than a mapped outline. Coarse, but complete where maps are empty; finer tiles carry
+   * it beneath their own land use (classified-cover.ts). Absent means mapped.
+   */
+  evidence?: 'classified';
   /** Optional observed cultivation tags. Absence is unknown, never inferred irrigation. */
   crop?: string;
   trees?: string;
@@ -86,6 +92,11 @@ export interface TerrainCultivation {
 export interface TerrainWaterFeature {
   id?: string | number;
   class?: string;
+  /**
+   * Finer source category when the schema carries one (Protomaps `kind_detail`: `lake`, `river`,
+   * `basin`), which says how deep a walker finds it.
+   */
+  subclass?: string;
   polygons?: TerrainSemanticPolygon[];
   lines?: TerrainSemanticLine[];
   /** Suggested rendered width for linear waterways, in world units. */
@@ -137,6 +148,12 @@ export interface TerrainTransportationFeature extends TerrainStructureIdentity {
   /** Use the absolute approach profile as a ceiling on the graded ground bench. */
   cutGroundToGrade?: boolean;
   tunnel?: boolean;
+  /**
+   * A stretch of a tunnel's approach that its bore builds: a trough down to the portal, walled
+   * and open to the sky, never roofed (see `withTerrainTunnelApproaches`). Set with `tunnel` on
+   * the piece of the approach a tile hands to the tunnel; the map itself never carries it.
+   */
+  tunnelOpen?: boolean;
   /** Surveyed tunnel road-floor height in absolute world Y units. Otherwise inferred from portals. */
   tunnelFloorElevation?: number;
   /** Interior floor-to-ceiling clearance in world units. Otherwise class-based. */
@@ -548,6 +565,7 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
         2,
       );
     }
+    if (feature.subclass !== undefined) assertClass(feature.subclass, `/water/${index}/subclass`);
     if (feature.width !== undefined) {
       assertFinite(feature.width, `/water/${index}/width`);
       if (feature.width <= 0) throw new Error(`/water/${index}/width must be positive`);

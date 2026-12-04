@@ -1,0 +1,229 @@
+{
+  "id": "central_bank_iraq_new_headquarters",
+  "assetId": "molen.worldgen.structure.central_bank_iraq_new_headquarters",
+  "title": "Central Bank of Iraq New Headquarters",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.38423,
+    "latitude": 33.28893
+  },
+  "visualBrief": "Glazed 170 m hourglass tower with gently turning branching white ribs and a broad connected podium.",
+  "size": [
+    102.13000106811523,
+    170.63390442728996,
+    79.5099983215332
+  ],
+  "actualBounds": {
+    "min": [
+      -50.22999954223633,
+      -0.46000000834465027,
+      -34.29999923706055
+    ],
+    "max": [
+      51.900001525878906,
+      170.1739044189453,
+      45.209999084472656
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the western Tigris-facing atrium and podium",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "ZHA and Newtecnic document the design-height 170 m, gradual widening and reduction, structural exoskeleton and podium.",
+    "A dated 2026 PLOS One photo shows the exposed exterior with rib and glazing configuration. The bank’s 2026 report distinguishes Al-Jadriya construction from the existing Rashid Street headquarters."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.zaha-hadid.com/architecture/central-bank-of-iraq/",
+    "https://newtecnic.com/central-bank-of-iraq-baghdad-iraq",
+    "https://cbi.iq/static/uploads/up/file-177935854666319.pdf#page=53",
+    "https://doi.org/10.1371/journal.pone.0355155.g020",
+    "https://www.geonames.org/12547052/central-bank-of-iraq-tower.html",
+    "https://mapcarta.com/W849301158",
+    "https://whc.unesco.org/en/statesparties/iq/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      44.38423,
+      33.28893
+    ],
+    "heading": -1.570796,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W849301158",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named Al-Jadriya tower way anchors the new headquarters. The east-bank setting and architect’s riverside atrium sign a provisional west-facing model axis. Exact slab and podium alignment remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model represents the exterior visible in 2026 images, with a simplified connected design podium. Exact finished podium conditions and operational handover remain unverified.",
+    "The old Rashid Street headquarters, adjacent blocks, wharf, river and the larger development site remain outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "swept-ribs-and-podium",
+      "position": [
+        178,
+        138,
+        255
+      ],
+      "lookAt": [
+        0,
+        74,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "podium-and-river-front",
+      "position": [
+        25,
+        12,
+        104
+      ],
+      "lookAt": [
+        0,
+        32,
+        17
+      ],
+      "fov": 47
+    },
+    {
+      "name": "upper-branching-ribs",
+      "position": [
+        -86,
+        174,
+        -112
+      ],
+      "lookAt": [
+        0,
+        129,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/svz/central_bank_iraq_new_headquarters/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.84
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.61,
+        "metallic": 0.19
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Blue-green high-rise curtain wall",
+        "roughness": 0.42,
+        "metallic": 0.25
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.19
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-green high-rise curtain wall",
+            "roughness": 0.42,
+            "metallic": 0.25
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.19
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-green high-rise curtain wall",
+            "roughness": 0.42,
+            "metallic": 0.25
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14256,
+    "vertices": 31272,
+    "materials": 4,
+    "bytes": 1299700,
+    "sha256": "sha256:9f8cef4e56ab681c6cd289aefec324285db887d3e65cf60d9e908a23745f3d37"
+  }
+}

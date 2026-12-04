@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arena_ciudad_de_mexico",
+  "kind": "static-structure",
+  "title": "Arena Ciudad de México",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arena_ciudad_de_mexico",
+        "output": "assets/places/9g/9g3/arena_ciudad_de_mexico/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6bd64880feb1170adf23088554a2dba9a33268b28692cebfa96ccd8e7aef5714"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/metal-arena.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

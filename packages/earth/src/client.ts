@@ -3,6 +3,13 @@
 // cars, flyable aircraft, sky and haze, performance tiers, credits) are exported for hosts that
 // compose their own.
 
+// A board's faces, as a host composes them (`MapOverrideBoard`), without the worldgen kernel.
+export type {
+  BoardFace,
+  BoardGraphic,
+  BoardMount,
+} from '@bendyline/molen-worldgen/kernel';
+export type { MapOverrideBoard } from '@bendyline/molen-worldgen-earth/kernel';
 // The map override declaration a view takes, and the frame its contents are laid out in. The
 // pieces a host composing its own view needs (`createMapOverrideSet`, `withMapOverrides`,
 // `withMapOverrideStructures`) are `@bendyline/molen-worldgen-earth`'s.
@@ -12,7 +19,11 @@ export {
   type MapOverrideBuilding,
   type MapOverrideClear,
   type MapOverrideFrame,
+  type MapOverrideGround,
   type MapOverrideModel,
+  type MapOverrideModelGround,
+  type MapOverridePath,
+  type MapOverridePathKind,
   type MapOverridePoint,
   type MapOverrideProp,
   type MapOverrideSurface,
@@ -32,6 +43,7 @@ export {
   EarthAircraft,
   type EarthAircraftOptions,
   type EarthAircraftPlacement,
+  type EarthAircraftStage,
   type EarthFlightStatus,
   type EarthInstrument,
   type EarthPilotControls,
@@ -93,7 +105,59 @@ export {
   type EarthAudioOptions,
 } from './client/audio';
 export { EarthAudioTerrain, type EarthAudioTerrainSample } from './client/audio-terrain';
-export { EarthAvatar, type EarthAvatarFrame, type EarthAvatarOptions } from './client/avatar';
+export {
+  EarthAvatar,
+  type EarthAvatarFrame,
+  type EarthAvatarOptions,
+  type FigureWater,
+} from './client/avatar';
+export {
+  type EarthBuildingSearchOptions,
+  type EarthBuildingSearchSource,
+  type EarthTileSource,
+  findEarthBuildings,
+} from './client/building-search';
+export {
+  BUILDINGS_LIMIT,
+  BUILDINGS_MAX_RADIUS,
+  BUILDINGS_RADIUS,
+  type EarthBuildingChange,
+  type EarthBuildingQuery,
+  type EarthWalkerBuilding,
+  WALKER_BUILDING_REACH,
+} from './client/buildings';
+export { type ClimateQuery, climateTemperatureC } from './client/climate';
+// Clips: the last seconds of a view, kept to replay and export (see clip.ts).
+export {
+  blendCamera,
+  EARTH_CLIP_FORMAT,
+  type EarthClip,
+  type EarthClipCamera,
+  type EarthClipEnvironment,
+  type EarthClipEvent,
+  type EarthClipFigure,
+  type EarthClipFrame,
+  type EarthClipWildlife,
+} from './client/clip';
+export {
+  createClipVideoSource,
+  type EarthClipVideoOptions,
+  type EarthClipVideoSource,
+} from './client/clip-export';
+export {
+  EARTH_PLAYBACK_CAMERAS,
+  type EarthPlayback,
+  type EarthPlaybackCamera,
+  type EarthPlaybackOptions,
+  earthClipStart,
+  type PlaybackReadiness,
+} from './client/clip-playback';
+export {
+  createEarthRecorder,
+  type EarthRecorder,
+  type EarthRecorderFrame,
+  type EarthRecorderOptions,
+} from './client/clip-recorder';
 export {
   EARTH_PACK_IDS,
   type EarthContent,
@@ -103,8 +167,20 @@ export {
   type OpenPacksFromIndexOptions,
   openPacksFromIndex,
 } from './client/content';
-export { afterPreparation } from './client/deferred';
 export {
+  CrashCam,
+  type CrashCamFrame,
+  type CrashCamPose,
+  type CrashCamSubject,
+  type CrashCamWorld,
+  crashCamSettings,
+  type EarthCrashCamOptions,
+} from './client/crash-cam';
+export { afterPreparation } from './client/deferred';
+export { earthDetailLevel, earthDetailPackage } from './client/detail-levels';
+export type { EarthDioramaSceneLoadOptions } from './client/diorama-scenes';
+export {
+  type EarthDioramaContent,
   EarthDioramaDirector,
   type EarthDioramaOptions,
   type EarthDioramaSpec,
@@ -122,7 +198,9 @@ export {
   type EarthMarker,
   type EarthModeOptions,
   type EarthOwnedVehicles,
+  type EarthRiding,
   type EarthTerrainSource,
+  type EarthVehicleDamage,
   type EarthVehiclePose,
   type EarthVehicleSpec,
   type EarthVehicleStatus,
@@ -130,6 +208,8 @@ export {
   type EarthViewEvents,
   type EarthViewMode,
   type EarthViewOptions,
+  type EarthViewReadiness,
+  type EarthViewRides,
   type EarthViewStats,
   type EarthViewStyle,
   type EarthWalker,
@@ -140,6 +220,23 @@ export {
 export type { EarthFleet, EarthFleetContent, EarthFleetOptions } from './client/fleet';
 export { createEarthFleet } from './client/fleet';
 export { composeEarthGroundGrading } from './client/ground-grading';
+export {
+  EARTH_GUIDEWAY_BEAM,
+  type EarthGuidewayStation,
+  EarthGuideways,
+  type EarthGuidewaysOptions,
+  earthGuidewayStations,
+  guidewayProfile,
+} from './client/guideway';
+export {
+  type EarthBerthState,
+  type EarthHarborBoatType,
+  type EarthHarborBudget,
+  type EarthHarborStats,
+  EarthHarbors,
+  type EarthHarborsOptions,
+  type EarthMooredBoat,
+} from './client/harbors';
 export {
   type EarthLandcoverPatches,
   withEarthLandcoverPatches,
@@ -172,16 +269,37 @@ export {
   withModelArchives,
 } from './client/model-archives';
 export {
+  EarthMapScreen,
+  EarthMovingMap,
+  type EarthMovingMapPose,
+  type EarthMovingMapView,
+  type EarthMovingMapViewOptions,
+} from './client/moving-map';
+export {
+  type EarthLampField,
   EarthNightLighting,
   type EarthNightLightingFrame,
   type EarthNightLightingOptions,
 } from './client/night-lighting';
 export {
+  type EarthOverridePreviewFrame,
+  type EarthOverridePreviewHost,
+  EarthOverridePreviews,
+  type EarthPreviewFootprint,
+} from './client/override-preview';
+export {
   bindMapOverrideEntities,
   bindMapOverrides,
+  EARTH_OVERRIDE_FEATURES,
+  type EarthBuildingDoor,
   type EarthBuildingHit,
+  type EarthBuildingInterior,
   type EarthOverride,
   type EarthOverrideActor,
+  type EarthOverrideFeatures,
+  type EarthOverridePreview,
+  type EarthOverridePreviewOptions,
+  type EarthOverridePreviewShape,
   type EarthOverrideScene,
   type EarthOverrides,
   type EarthOverrideVehicle,
@@ -190,14 +308,23 @@ export {
   type MapOverrideBindingChange,
   type MapOverrideEntities,
   type MapOverrideEntitySinks,
+  validateEarthOverride,
 } from './client/overrides';
 export {
+  type EarthEjectionSeat,
+  EarthParachute,
+  type EarthParachuteControls,
+  type EarthParachuteEnvironment,
+  type EarthParachutePhase,
+  type EarthParachuteStatus,
+} from './client/parachute';
+export {
   createEarthAdmissionGovernor,
+  createEarthMemoryGuard,
   EARTH_BACKLOG_MS,
   EARTH_CALIBRATION_QUALITY,
   EARTH_INDEPENDENT_LAYERS,
   EARTH_QUALITY_CALIBRATION_MS,
-  EARTH_STICKY_QUALITY,
   type EarthAdmissionLimits,
   type EarthDeviceMemory,
   type EarthFixedQuality,
@@ -217,6 +344,20 @@ export {
   earthWorldgenCacheBytes,
 } from './client/performance';
 export {
+  createPortalFloor,
+  type EarthPortalFrame,
+  type EarthPortalInfo,
+  type EarthPortalReach,
+  type EarthPortalScene,
+  type EarthPortalStopRef,
+  EarthPortals,
+  type EarthPortalsOptions,
+  type EarthPortalTransit,
+  portalModelToWorld,
+  portalPrompt,
+  portalWorldToModel,
+} from './client/portals';
+export {
   createEarthPrefetcher,
   createMotionEstimator,
   type EarthPrefetchArchives,
@@ -235,13 +376,27 @@ export {
 export { createEarthTilePreloader } from './client/preload';
 export {
   EARTH_RAIL_TOP,
+  type EarthRailGuidewayStation,
+  type EarthRailGuideways,
   EarthRailNetwork,
   type EarthRailStop,
   type EarthTrackTags,
   isLightRailTrack,
+  isMonorailTrack,
   isRunningTrack,
 } from './client/rail';
 export { createRegionalGroundColor } from './client/regional-ground';
+export {
+  type EarthRideEnd,
+  type EarthRideFrame,
+  type EarthRideScene,
+  type EarthRideSeat,
+  type EarthRideStatus,
+  EarthRides,
+  type EarthRidesOptions,
+  RIDE_EYE_HEIGHT,
+  rideSeatId,
+} from './client/rides';
 export {
   createEarthRoadAlignments,
   type EarthRoadAlignmentDocument,
@@ -253,11 +408,110 @@ export {
   type EarthRoadSigns,
 } from './client/road-signs';
 export {
+  earthPrevailingWind,
+  type SailPose,
+  type SailState,
+  SailTrimmer,
+  type SailTrimTarget,
+  sailTrimTarget,
+} from './client/sail-trim';
+export {
   createEarthSiteGrading,
   createEarthSiteGradingStages,
   type EarthSiteGrades,
 } from './client/site-grades';
+export {
+  EarthSiteSurvey,
+  type EarthSurveySources,
+  type SurveyedTiles,
+  type SurveyedWater,
+  type SurveyedWay,
+  surveyEarth,
+  surveyWayKind,
+  surveyWayWidth,
+} from './client/site-survey';
 export { createSnowPace } from './client/snow';
+export {
+  loadSoundscapeCatalog,
+  type SoundscapeContext,
+  type SoundscapeEntry,
+  selectSoundscape,
+  soundscapeLevel,
+} from './client/soundscape-catalog';
+export {
+  EarthStage,
+  type EarthStageEvent,
+  type EarthStageFrame,
+  type EarthStageHost,
+  type EarthStageOutcome,
+  type EarthStagePlayback,
+  type EarthStagePlayOptions,
+  type EarthStagePreloadPose,
+  type EarthStagePrepareOptions,
+  type EarthStageRunwayOptions,
+  type EarthStageRunwaySource,
+  type EarthStageScene,
+  type EarthStageState,
+  type EarthViewStage,
+  earthViewStage,
+  STAGE_AIRLINERS,
+  stageRunwayOptions,
+} from './client/stage';
+export {
+  StageActor,
+  type StageCastFrame,
+  type StageCastHost,
+} from './client/stage-cast';
+export {
+  createStagePath,
+  type MonotoneCurve,
+  monotoneCurve,
+  type StagePath,
+  type StagePathFrame,
+  type StagePose,
+} from './client/stage-path';
+export {
+  runwayArrivalSequence,
+  runwayDepartureSequence,
+  STAGE_AIRLINER,
+  type StageRunwayOptions,
+} from './client/stage-runway';
+export {
+  EARTH_SEQUENCE_FORMAT,
+  EARTH_SEQUENCE_PRIMER,
+  type EarthSequenceCast,
+  type EarthSequenceDatum,
+  type EarthSequenceDoc,
+  type EarthSequenceFixedShot,
+  type EarthSequenceFlybyShot,
+  type EarthSequenceFollowShot,
+  type EarthSequenceKey,
+  type EarthSequenceMarker,
+  type EarthSequencePlace,
+  type EarthSequenceShot,
+  type EarthSequenceSpectatorShot,
+  type EarthSequenceTrackKey,
+  type EarthSequenceTrackShot,
+  type EarthSequenceValidation,
+  earthSequenceLength,
+  earthSequenceSchema,
+  earthShotEnd,
+  lintEarthSequence,
+  validateEarthSequence,
+} from './client/stage-sequence';
+export {
+  resolveStagePlace,
+  type StageCameraPose,
+  StageShotCamera,
+  type StageShotScene,
+  type StageShotSubject,
+} from './client/stage-shots';
+export {
+  StreetLife,
+  type TrafficCulture,
+  trafficByHour,
+  trafficCulture,
+} from './client/street-life';
 export {
   type EarthTrain,
   type EarthTrainCar,
@@ -267,11 +521,19 @@ export {
   type EarthTrainsOptions,
 } from './client/trains';
 export {
+  type EarthMooringSource,
+  type EarthSailStatus,
   type EarthSpawnOptions,
+  type EarthTrafficOccupants,
   EarthVehicles,
   type EarthVehiclesOptions,
 } from './client/vehicles';
-export { EARTH_WATER_CONDITIONS, EarthWater } from './client/water';
+export {
+  type EarthViewInsets,
+  type EarthViewInsetsOptions,
+  viewInsetShift,
+} from './client/view-insets';
+export { EARTH_WATER_CONDITIONS, type EarthWalkerWater, EarthWater } from './client/water';
 export { type EarthWaterFeatures, earthWaterMeshOptions } from './client/water-features';
 export { EarthWildlife, type EarthWildlifeStats } from './client/wildlife';
 export {
@@ -282,3 +544,27 @@ export {
   generationWorkers,
   surfaceWorkers,
 } from './client/worldgen';
+// Site fitting, as `@bendyline/molen-earth/sites` (pure) offers it.
+export {
+  type EarthSurvey,
+  type EarthSurveyLandmark,
+  type EarthSurveyOverride,
+  type EarthSurveyQuery,
+  type EarthSurveyWater,
+  type EarthSurveyWay,
+  type EarthSurveyWayKind,
+  fitSite,
+  SITE_FIT_SETBACKS,
+  type SiteFit,
+  type SiteFitAbsorbed,
+  type SiteFitArea,
+  type SiteFitBlocker,
+  type SiteFitBlockerKind,
+  type SiteFitRelief,
+  type SiteFitRequest,
+  type SiteFitSeed,
+  type SiteFitSetback,
+  type SiteFitSize,
+  SURVEY_MAX_RADIUS,
+  SURVEY_RADIUS,
+} from './sites';

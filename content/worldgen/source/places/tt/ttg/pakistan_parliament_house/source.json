@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pakistan_parliament_house",
+  "kind": "static-structure",
+  "title": "Parliament House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pakistan_parliament_house",
+        "output": "assets/places/tt/ttg/pakistan_parliament_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3709485f77fc2cb8e47af01c4b98b42b2955086847542ac6108125a947a7b822"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/constitution-avenue-columned-parliament.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sabhyata_dwar_patna",
+  "kind": "static-structure",
+  "title": "Sabhyata Dwar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sabhyata_dwar_patna",
+        "output": "assets/places/tu/tus/sabhyata_dwar_patna/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:32171ca7afd60e3bcc703c97cbc7eedf8ecd2245cc8f9963c81185ae1770f73a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

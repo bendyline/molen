@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fosun_foundation_shanghai",
+  "kind": "static-structure",
+  "title": "Fosun Foundation Shanghai",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fosun_foundation_shanghai",
+        "output": "assets/places/wt/wtw/fosun_foundation_shanghai/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c6d731945b581cb6c4f6a7af6a7819f30309843c7d48a241913abc5e446585d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fosun-foundation",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/curtain-center.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json",
+      "draft-placement-evidence.json"
+    ]
+  }
+}

@@ -56,6 +56,25 @@ function placements(
         ...(model.scale !== undefined ? { scale: [...model.scale] } : {}),
         datum: 'terrain',
         ...(model.elevation !== 0 ? { elevation: model.elevation } : {}),
+        ...(model.ground !== undefined
+          ? {
+              groundFit: {
+                footprint: [model.ground.footprint[0], model.ground.footprint[1]],
+                fit: model.ground.fit,
+              },
+            }
+          : {}),
+        ...(model.groundCutout !== undefined && model.groundCutout.length > 0
+          ? {
+              groundCutout: {
+                outline: (model.groundCutout[0] ?? []).map(([x, z]) => [x, z] as [number, number]),
+                outlines: model.groundCutout.map((ring) =>
+                  ring.map(([x, z]) => [x, z] as [number, number]),
+                ),
+                basis: 'host map override',
+              },
+            }
+          : {}),
         minLevel:
           model.minLevel ??
           (catalog

@@ -1,0 +1,97 @@
+{
+  "format": "molen/controller@1",
+  "id": "saitek-x52",
+  "name": "Saitek X52 Flight Control System",
+  "maker": "Saitek",
+  "kind": "hotas",
+  "match": [
+    {
+      "vendor": "06a3",
+      "product": "075c"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "twist-rudder",
+      "label": "Twist rudder",
+      "type": "axis",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    },
+    {
+      "id": "throttle",
+      "label": "Throttle",
+      "type": "lever",
+      "usage": "z",
+      "role": "power"
+    },
+    {
+      "id": "rotary",
+      "label": "Rotary",
+      "type": "axis",
+      "usage": "rx"
+    },
+    {
+      "id": "rotary-2",
+      "label": "Rotary",
+      "type": "axis",
+      "usage": "ry"
+    },
+    {
+      "id": "slider",
+      "label": "Slider",
+      "type": "axis",
+      "usage": "slider"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/torvalds/linux/blob/master/drivers/hid/hid-ids.h",
+    "https://github.com/torvalds/linux/commit/7bc74853fd61432ec59f812a40425bf6d8c986a4",
+    "https://github.com/torvalds/linux/commit/77df710ba633dfb6c65c65cf99ea9e084a1c9933",
+    "https://github.com/nirenjan/libx52/blob/master/docs/specs/x52_hid_report.txt",
+    "https://github.com/nirenjan/libx52/blob/master/docs/specs/x52_controller_map.md",
+    "https://github.com/nirenjan/libx52/blob/master/kernel_module/hid-saitek-x52.c",
+    "https://github.com/ivaradi/jsprog/blob/master/data/devices/usbV06a3P075c/type.xml",
+    "https://bugs.launchpad.net/ubuntu/+source/linux/+bug/492056/comments/10",
+    "https://github.com/richardbuckle/EDRefCard/blob/dev/bindings/Defaults%203.3/DeviceMappings.xml",
+    "https://github.com/ankurkotwal/metarefcard/blob/main/resources-source/edrefcard/bindingsData.py",
+    "https://treexy.com/products/driver-fusion/database/human-interface-devices/saitek/x52-flight-controller/",
+    "https://chromium.googlesource.com/chromium/src/+/main/device/gamepad/public/cpp/gamepad.h",
+    "https://chromium.googlesource.com/chromium/src/+/main/device/gamepad/raw_input_gamepad_device_win.cc"
+  ],
+  "notes": "Stick and throttle are linked by a cable and enumerate as ONE USB HID device. Raw descriptor (libx52, 119 bytes; a 2010 lsusb of 06a3:075c shows a 0x77 = 119-byte report descriptor): Generic Desktop X, Y (11-bit), Rz (10-bit), Z, Rx, Ry, Slider (8-bit), Button 1-34, Hat switch (logical 1-8, null state), then Game Controls page Move Right/Left (0x24) and Move Up/Down (0x26) 4-bit for the mouse nub. Kernel commit 7bc74853 confirms the nub usages 0x50024/0x50026 and that Linux needs HID_QUIRK_INCREMENT_USAGE_ON_DUPLICATE to split them (ABS_MISC, ABS_MISC+1). jsprog's evdev map of 075c matches (ABS_X/Y 0-2047, RZ 0-1023, Z/RX/RY/THROTTLE 0-255). In Chrome on Windows the nub axes are non-Generic-Desktop, so they would move to the first unused slots (7 and 8) (Chromium's Windows reader fills free slots with value usages from pages up to 0x05 Game Controls, so they do appear there). One mode button is presumably always held (inferred). 0255 vs 075c: Elite Dangerous lists 075C as the main X52 id and 0255 as an alternative; Saitek's Nov-2005 driver package (5.5.0.82) carries only sai075c.inf while 2007+ packages add sai0255.inf, which suggests 075c is the earlier id and 0255 a later revision (unconfirmed). Both report 'Saitek X52 Flight Control System'. libx52 treats both identically (14-byte report, 34 buttons) but notes the button order was not verified on every revision. Rotaries: jsprog and EDRefCard agree Rx = lower/bottom rotary, Ry = upper/top rotary. Button numbering: libx52 map, cross-checked with jsprog and EDRefCard. Chrome caps a gamepad at 32 buttons (Gamepad::kButtonsLengthCap = 32), so HID buttons above 32 are not visible in Chrome. Chromium reports at most 32 buttons; buttons 33-34 are not available in a browser."
+}

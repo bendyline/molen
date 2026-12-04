@@ -1,0 +1,215 @@
+{
+  "id": "teatro_nacional_eduardo_brito",
+  "assetId": "molen.worldgen.structure.teatro_nacional_eduardo_brito",
+  "title": "Teatro Nacional Eduardo Brito",
+  "category": "theatre",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -69.91088,
+    "latitude": 18.47089
+  },
+  "visualBrief": "Cream marble Modernist theatre with a low rhythmic arcaded overhang on pale piers, recessed shaded glazing, wide forecourt steps and a taller faceted auditorium mass behind.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z is the principal patterned forecourt and repeated entrance arches. Building way is named. The facade's yaw relative to Plaza de la Cultura remains approximate."
+  },
+  "sourceFacts": {
+    "opened": 1973
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://teatronacional.gob.do/sobre-nosotros/historia/",
+    "https://dgcine.gob.do/locaciones/locacion/teatro-nacional/",
+    "https://cdn.bancentral.gov.do/documents/transparencia/plan-estrategico/documents/Memoria-2024.pdf?v=1767312000152#page=118",
+    "https://mapcarta.com/W80445143"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -69.91088,
+      18.47089
+    ],
+    "heading": -1.17,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W80445143",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z is the principal patterned forecourt and repeated entrance arches. Building way is named. The facade's yaw relative to Plaza de la Cultura remains approximate. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d7/d7q/teatro_nacional_eduardo_brito/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "marble": {
+        "graph": "stone_marble",
+        "slot": "wall",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "apron": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "recessed modernist glazing",
+        "slot": "window",
+        "roughness": 0.27,
+        "metallic": 0.2
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "marble": {
+            "graph": "stone_marble",
+            "slot": "wall",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "apron": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed modernist glazing",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.2
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        121,
+        48,
+        152
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -112,
+        62,
+        -141
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        39,
+        9,
+        74
+      ],
+      "lookAt": [
+        0,
+        10,
+        25
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    65.18400192260742,
+    31.59999990463257,
+    102.71599960327148
+  ],
+  "actualBounds": {
+    "min": [
+      -31.033000946044922,
+      -3.5999999046325684,
+      -45.51599884033203
+    ],
+    "max": [
+      34.1510009765625,
+      28,
+      57.20000076293945
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1436,
+    "vertices": 2914,
+    "materials": 5,
+    "bytes": 125388,
+    "sha256": "sha256:c4a85b8f85a541e3320e2e42e926bfe7af830e0156e7c5ea3747979739f511be"
+  }
+}

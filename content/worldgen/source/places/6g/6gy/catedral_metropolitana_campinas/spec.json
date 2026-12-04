@@ -1,0 +1,193 @@
+{
+  "id": "catedral_metropolitana_campinas",
+  "assetId": "molen.worldgen.structure.catedral_metropolitana_campinas",
+  "title": "Catedral Metropolitana de Campinas",
+  "category": "metropolitan cathedral",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -47.06037,
+    "latitude": -22.906
+  },
+  "sourceFacts": {
+    "constructionStarted": 1807,
+    "completed": 1883,
+    "osmWay": 151427298
+  },
+  "visualBrief": "Ochre neoclassical screen and triple entry portals. Tall narrow central clock tower and cupola. Deep light-plastered nave with darker roof.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The tentative positive Z axis faces toward the plaza and the principal triple doorway. Exact heading remains to be checked.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://portal-adm.campinas.sp.gov.br/sites/default/files/secretarias/arquivos-avulsos/139/2024/09/12-101549/PDTC%20publicado.pdf#page=143",
+    "https://plataforma.turismo.sp.gov.br/publico/include/download.php?file=1648#page=29",
+    "https://commons.wikimedia.org/wiki/File:Fachada_e_laterala_da_Catedral_Metropolitana_de_Campinas_-_Campinas_-_20260912123129.jpeg",
+    "https://whc.unesco.org/en/statesparties/br",
+    "https://mapcarta.com/W151427298",
+    "https://whc.unesco.org/en/statesparties/br"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The massing is proportioned from current photography. Forecourt stairs, tower height and nave perimeter need local data. The plaza statue is outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza and clock tower",
+      "position": [
+        78,
+        57,
+        92
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "nave and rear roof",
+      "position": [
+        -70,
+        58,
+        -78
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "front pilasters and portals",
+      "position": [
+        17,
+        10,
+        51
+      ],
+      "lookAt": [
+        0,
+        15,
+        16
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gy/catedral_metropolitana_campinas/models/campinas-cathedral.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "step": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.08
+          },
+          "wood": {
+            "graph": "wood_vertical",
+            "slot": "door",
+            "roughness": 0.74,
+            "metallic": 0
+          },
+          "dark": {
+            "localRef": "palette:#ffffff",
+            "name": "clock and recess glazing",
+            "slot": "window",
+            "roughness": 0.54,
+            "metallic": 0.05
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    45.20000076293945,
+    46.65999984741211,
+    70.8700008392334
+  ],
+  "actualBounds": {
+    "min": [
+      -22.600000381469727,
+      0,
+      -39.5
+    ],
+    "max": [
+      22.600000381469727,
+      46.65999984741211,
+      31.3700008392334
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1091,
+    "vertices": 2235,
+    "materials": 7,
+    "bytes": 97708,
+    "sha256": "sha256:aec7b4b1a3d48b457a319836e6eb73ae50da1530ac1404b60a887e0ef02c909f"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.berlin_hauptbahnhof",
+  "kind": "static-structure",
+  "title": "Berlin Hauptbahnhof",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.berlin_hauptbahnhof",
+        "output": "assets/places/u3/u33/berlin_hauptbahnhof/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:41278ac70feef03c1799cc6b8a546295a538806ae2ecaecc98d0bfffc17b1d09"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/hauptbahnhof.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

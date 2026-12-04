@@ -1,0 +1,194 @@
+{
+  "id": "changchun_film_studio_museum",
+  "assetId": "molen.worldgen.structure.changchun_film_studio_museum",
+  "title": "Changchun Film Studio Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 125.28599,
+    "latitude": 43.86124
+  },
+  "visualBrief": "Original film studio frontage with a raised center, brick masonry, broad roof, regularly spaced openings and period entrance frieze.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the public entrance. Survey the exact front building axis and secondary studio building clearances."
+  },
+  "sourceFacts": {
+    "designScope": "principal original studio front"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tg/art/2020/art_0b5d2011047246ccb08661443e65a077.html",
+    "https://you.ctrip.com/travels/changchun216/3991329.html",
+    "https://mapcarta.com/W1484011527",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      125.28599,
+      43.86124
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1484011527",
+    "sourceDocument": "site-reference.json",
+    "note": "The OSM named museum way locates the old urban studio. The film-themed park and modern cinema nearby are separate structures."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wz/wzc/changchun_film_studio_museum/models/changchun-film-studio.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.95
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "film-studio-front",
+      "position": [
+        72,
+        31,
+        105
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "studio-entry",
+      "position": [
+        26,
+        8,
+        54
+      ],
+      "lookAt": [
+        0,
+        11,
+        8
+      ],
+      "fov": 52
+    },
+    {
+      "name": "studio-roof-and-wings",
+      "position": [
+        -64,
+        71,
+        -98
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    90,
+    18.719999313354492,
+    41.27000045776367
+  ],
+  "actualBounds": {
+    "min": [
+      -45,
+      0,
+      -19.270000457763672
+    ],
+    "max": [
+      45,
+      18.719999313354492,
+      22
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6012,
+    "vertices": 12044,
+    "materials": 6,
+    "bytes": 509384,
+    "sha256": "sha256:4c7ff7e2256c1423340c052f6e1c18eb258d53d1fae959778f04d4d22d1f067b"
+  }
+}

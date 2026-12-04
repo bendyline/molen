@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_miniature_railway",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:4aeee012390dc58ea8118abf62c00b19a84a6445d759c3d711494720db9c309f",
+  "sourceHash": "sha256:aaa3311adea558c878aacdd522c836da27747230c2cc739897a24ba61dd41c44",
+  "runtimeHash": "sha256:ab794e2cf5dd10d09c26bf5269e703a2e1143e22cd065cdb1cdff7686778f157",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/platform.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/miniature-railway.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and platform. A 7¼-inch gauge loop on ballast (its centreline the oval molen's miniature-train diorama runs: 22 m straights at Z = ±8.5, 8.5 m end radius, rail tops 0.16 m), a cream-and-green country station with a canopied platform on the +Z straight, a tunnel through a grassy mound, a level crossing with white gates, a red engine shed on a siding and a water tower.",
+    "captureReportHash": "sha256:30d924955f2ccbf1a221a74e83d84b24ae6ab65544e7474d065a555e1bc42d66",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 996,
+      "drawCalls": 1,
+      "bytes": 32344,
+      "errorMeters": 0.43290248137838894
+    },
+    {
+      "name": "district",
+      "triangles": 4138,
+      "drawCalls": 5,
+      "bytes": 429476,
+      "errorMeters": 0.12679527606101645
+    },
+    {
+      "name": "street",
+      "triangles": 11798,
+      "drawCalls": 5,
+      "bytes": 1104832,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 11798,
+      "drawCalls": 5,
+      "bytes": 1104832,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_miniature_railway: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_miniature_railway --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "The train is molen's miniature-train scene, drawn in this model's frame.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

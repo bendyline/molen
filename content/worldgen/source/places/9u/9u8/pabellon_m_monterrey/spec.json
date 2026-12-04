@@ -1,0 +1,241 @@
+{
+  "id": "pabellon_m_monterrey",
+  "assetId": "molen.worldgen.structure.pabellon_m_monterrey",
+  "title": "Pabellón M",
+  "category": "mixed-use tower and auditorium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -100.31738,
+    "latitude": 25.66535
+  },
+  "visualBrief": "207.6 m glazed 47-floor tower · Connected retail base · Separate vaulted auditorium at the east end of the project",
+  "size": [
+    124.5,
+    211.10000610351562,
+    87.4354076385498
+  ],
+  "actualBounds": {
+    "min": [
+      -35,
+      -3.5,
+      -59.33540725708008
+    ],
+    "max": [
+      89.5,
+      207.60000610351562,
+      28.100000381469727
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal south toward Avenida Constitución",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "CTBUH reports architectural height 207.6 m and 47 storeys. Landa + Martínez identifies the glazed concrete tower, podium and vaulted auditorium project.",
+    "City lease docs distinguish glazed street-level public space on Benito Juárez. An adjacent mapped structure lies east-northeast of the main tower pin."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://landamartinez.com/proyectos/pabellon-m/",
+    "https://www.skyscrapercenter.com/building/pabellon-m/1520",
+    "https://mapcarta.com/W448523256",
+    "https://mapcarta.com/W448523255",
+    "https://whc.unesco.org/en/statesparties/MX/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -100.31738,
+      25.66535
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W448523255",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The tower and its connected auditorium use distinct map references. The signed transform is provisional pending exact native footprint and terrain review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The width, atrium and podium envelope, tower step heights and auditorium draped vault are medium-fidelity estimates. Scale is set by the reported architectural tower height.",
+    "Includes immediate adjoining venue shell and integrated commercial podium. General public realm and tenant fixtures stay separate."
+  ],
+  "qaCameras": [
+    {
+      "name": "tower-and-auditorium",
+      "position": [
+        256,
+        193,
+        261
+      ],
+      "lookAt": [
+        15,
+        96,
+        -3
+      ],
+      "fov": 47
+    },
+    {
+      "name": "auditorium-foyer",
+      "position": [
+        57,
+        18,
+        63
+      ],
+      "lookAt": [
+        61,
+        19,
+        -30
+      ],
+      "fov": 47
+    },
+    {
+      "name": "retail-podium-and-shaft",
+      "position": [
+        -223,
+        176,
+        -229
+      ],
+      "lookAt": [
+        11,
+        96,
+        -14
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9u/9u8/pabellon_m_monterrey/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "footing": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.8
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.58
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.64
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#506f83",
+        "name": "Tinted glazed office shaft and foyer",
+        "roughness": 0.37
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.8
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#506f83",
+            "name": "Tinted glazed office shaft and foyer",
+            "roughness": 0.37
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.8
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#506f83",
+            "name": "Tinted glazed office shaft and foyer",
+            "roughness": 0.37
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5164,
+    "vertices": 9884,
+    "materials": 5,
+    "bytes": 421028,
+    "sha256": "sha256:b367c488c6c326a7d4a266969a8f7f0f83635a67d47c89334e72a3e9ff88a34e"
+  }
+}

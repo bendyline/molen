@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.markthal_rotterdam",
+  "kind": "static-structure",
+  "title": "Markthal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.markthal_rotterdam",
+        "output": "assets/places/u1/u15/markthal_rotterdam/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8c08545d5aa0d709cf2986abc68f4f9cf8e7192cf90ade50418409dd486c513"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/markthal.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

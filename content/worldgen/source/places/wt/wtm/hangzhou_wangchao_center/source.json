@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hangzhou_wangchao_center",
+  "kind": "static-structure",
+  "title": "Hangzhou Wangchao Center (One Century)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hangzhou_wangchao_center",
+        "output": "assets/places/wt/wtm/hangzhou_wangchao_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c46a8b405178fa86a2a48a7e8f3eea2f71aab3757482a0c76d97b29f69619c13"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/river-columns.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

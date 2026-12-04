@@ -188,6 +188,57 @@ describe('bounded landmark LOD streaming', () => {
     streamer.dispose();
   });
 
+  it('holds a pinned landmark at its level past the draw budget and the skyline delay', async () => {
+    let now = 0;
+    const doc = manifest();
+    for (const [index, level] of doc.runtimeLods.levels.entries())
+      if (index > 0) level.drawCalls = 5;
+    // Eight draws (counted twice) fit two skylines and no detail at all.
+    const streamer = new StructureLodStreamer(
+      async () => doc,
+      async (_ref, level) => model(level.name),
+      { clock: () => now, budget: { maxDrawCalls: 8 } },
+    );
+    const near = streamer.instantiate(await streamer.acquire('near', { position: [0, 0, 0] }), {
+      position: [0, 0, 0],
+    });
+    const farHandle = await streamer.acquire('far', { position: [0, 0, 40] });
+    const far = streamer.instantiate(farHandle, { position: [0, 0, 40] });
+    const settle = async (passes = 6) => {
+      for (let i = 0; i < passes; i++) {
+        streamer.update(view);
+        await flush();
+        now += 100;
+      }
+    };
+    await settle(3);
+    expect(near.userData.landmarkLod).toBe('skyline');
+    expect(far.userData.landmarkLod).toBe('skyline');
+    // Someone stands on the far one's deck: it gets the street level now, within the skyline
+    // upgrade delay and over the draw budget, while the nearer one stays on its skyline.
+    const release = streamer.pin('far', 'street');
+    expect(streamer.levelOf('far')).toBe('skyline');
+    await settle(3);
+    expect(now).toBeLessThan(streamer.budget.upgradeDelayMs);
+    expect(far.userData.landmarkLod).toBe('street');
+    expect(streamer.levelOf('far')).toBe('street');
+    expect(near.userData.landmarkLod).toBe('skyline');
+    // Another tile placing it too does not knock it back to the skyline.
+    await streamer.acquire('far', { position: [0, 0, 40] });
+    const again = streamer.instantiate(farHandle, { position: [0, 0, 40] });
+    expect(again.userData.landmarkLod).toBe('street');
+    expect(far.userData.landmarkLod).toBe('street');
+    again.userData.disposeTerrainSurfaces();
+    streamer.release('far');
+    // Released (twice is harmless), it follows the budget again.
+    release();
+    release();
+    await settle();
+    expect(far.userData.landmarkLod).toBe('skyline');
+    expect(streamer.levelOf('nowhere')).toBeUndefined();
+    streamer.dispose();
+  });
+
   it('charges only drawn instances, not those hidden in the warm cache', async () => {
     let now = 0;
     const doc = manifest();

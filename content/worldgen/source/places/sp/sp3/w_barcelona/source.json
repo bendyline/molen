@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.w_barcelona",
+  "kind": "static-structure",
+  "title": "W Barcelona",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.w_barcelona",
+        "output": "assets/places/sp/sp3/w_barcelona/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:80efce77e280813c703b45b88acec1844bc33c4d5e42019d37d73d1ce883561c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/waterfront-sail.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

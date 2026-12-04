@@ -1,0 +1,234 @@
+{
+  "id": "fondazione_feltrinelli_milan",
+  "assetId": "molen.worldgen.structure.fondazione_feltrinelli_milan",
+  "title": "Fondazione Giangiacomo Feltrinelli",
+  "category": "cultural_center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.18435833,
+    "latitude": 45.48141667
+  },
+  "visualBrief": "Two narrow concrete and glass buildings run along Porta Volta with sharp gables and closely spaced diagonal ribs.",
+  "size": [
+    194,
+    32.157840728759766,
+    30.399999618530273
+  ],
+  "actualBounds": {
+    "min": [
+      -97,
+      0,
+      -15.899999618530273
+    ],
+    "max": [
+      97,
+      32.157840728759766,
+      14.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X east along Viale Pasubio",
+    "front": "+Z approximately south toward the street-side public corridor",
+    "origin": "Grade beneath the published Porta Volta ensemble point"
+  },
+  "sourceFacts": {
+    "address": "Viale Pasubio 5, Milan",
+    "designer": "Herzog & de Meuron",
+    "completionYear": 2016,
+    "foundationStories": 5,
+    "reportedComplexLengthMeters": 188,
+    "reportedHeightMeters": 32
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://fondazionefeltrinelli.it/la-fondazione/la-sede/",
+    "https://www.herzogdemeuron.com/projects/327-porta-volta-fondazione-feltrinelli/",
+    "https://www.agc-yourglass.com/en-EG/project-case-studies/feltrinelli-porta-volta-complex",
+    "https://www.inexhibit.com/case-studies/feltrinelli-porta-volta-milan-herzog-de-meuron/",
+    "https://it.wikipedia.org/wiki/Feltrinelli_Porta_Volta",
+    "https://mapcarta.com/W460008832",
+    "https://whc.unesco.org/en/list/0093/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      9.18435833,
+      45.48141667
+    ],
+    "heading": 0.12,
+    "groundModelY": 0,
+    "source": "https://it.wikipedia.org/wiki/Feltrinelli_Porta_Volta",
+    "note": "The published complex point identifies both buildings at Viale Pasubio 5. +X follows the approximate eastward street alignment along the adjacent mapped Boris Pasternak promenade, with +Z facing out toward Viale Pasubio. No exact retained polygon or Terrarium tile 17219/11725 was found."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior represents both commissioned gabled volumes and the small intervening gap. Interior program, roof equipment and surrounding offices are outside scope.",
+    "The two relative wing lengths, facade grid and path direction are based on public observations and reported enclosure dimensions.",
+    "Native grade, exact street bearing and plaza contact await review."
+  ],
+  "qaCameras": [
+    {
+      "name": "gable-and-street-entrance",
+      "position": [
+        108,
+        8,
+        48
+      ],
+      "lookAt": [
+        71,
+        13,
+        0
+      ],
+      "fov": 61
+    },
+    {
+      "name": "repeated-concrete-ribs",
+      "position": [
+        -78,
+        12,
+        39
+      ],
+      "lookAt": [
+        -24,
+        16,
+        4
+      ],
+      "fov": 67
+    },
+    {
+      "name": "two-buildings-and-gap",
+      "position": [
+        47,
+        134,
+        -117
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 59
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u0/u0n/fondazione_feltrinelli_milan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.16
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.62,
+        "metallic": 0.14
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6c8083",
+        "name": "Porta Volta curtain wall",
+        "roughness": 0.33,
+        "metallic": 0.14
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#525e59",
+        "name": "Viale Pasubio entries",
+        "roughness": 0.63,
+        "metallic": 0.12
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.16
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.62,
+            "metallic": 0.14
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6c8083",
+            "name": "Porta Volta curtain wall",
+            "roughness": 0.33,
+            "metallic": 0.14
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#525e59",
+            "name": "Viale Pasubio entries",
+            "roughness": 0.63,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3616,
+    "vertices": 9308,
+    "materials": 5,
+    "bytes": 381604,
+    "sha256": "sha256:383af136570c490eec431f129bfc586acf96f5da04bc482787502355e25f2ae7"
+  }
+}

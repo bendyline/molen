@@ -1,0 +1,184 @@
+{
+  "id": "memorial_pierre_savorgnan_de_brazza",
+  "assetId": "molen.worldgen.structure.memorial_pierre_savorgnan_de_brazza",
+  "title": "Mémorial Pierre Savorgnan de Brazza",
+  "category": "memorial",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.2793753,
+    "latitude": -4.2785509
+  },
+  "visualBrief": "The ivory rotunda and glazed arches sit on a raised central terrace, with a four-column classical pediment and descending front stairs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Front +Z points to the northern forecourt. Confirm anchor and yaw with the rotunda and actual portico line."
+  },
+  "sourceFacts": {
+    "estimatedRotundaDiameterMeters": 34,
+    "estimatedPedimentHeightMeters": 15,
+    "openedYear": 2006
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://yannmessimabiald.wixsite.com/memorial-de-brazza/homebrazza",
+    "https://obs.agenda21culture.net/sites/default/files/2022-03/Brazzaville_FR.pdf#page=1",
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/75443D7D802C552CD7F049FEDA7BF095#page=14",
+    "https://www.atlasobscura.com/places/de-brazza-s-mausoleum",
+    "https://commons.wikimedia.org/wiki/File:Memorial_pierre_Savorgnan_de_Brazza_31.jpg",
+    "https://cg.near-place.com/pierre-savorgnan-de-brazza-memorial-brazzaville/en",
+    "https://whc.unesco.org/en/statesparties/cg/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      15.2793753,
+      -4.2785509
+    ],
+    "heading": 3.142,
+    "groundModelY": 0,
+    "source": "https://cg.near-place.com/pierre-savorgnan-de-brazza-memorial-brazzaville/en",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the mapped memorial building point on the public plaza near city hall. Confirm the rotunda center and axis through the front steps and forecourt sculpture. Review the surrounding garden and foundation grade."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kr/kr4/memorial_pierre_savorgnan_de_brazza/models/memorial-pierre-savorgnan-de-brazza.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.72
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.78
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.21
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "neoclassical-entrance",
+      "position": [
+        32,
+        23,
+        57
+      ],
+      "lookAt": [
+        0,
+        7,
+        3
+      ],
+      "fov": 45
+    },
+    {
+      "name": "glazed-rotunda",
+      "position": [
+        -38,
+        28,
+        -56
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "front-steps",
+      "position": [
+        5,
+        5,
+        37
+      ],
+      "lookAt": [
+        0,
+        7,
+        12
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    37.400001525878906,
+    15.390000343322754,
+    56.26000213623047
+  ],
+  "actualBounds": {
+    "min": [
+      -18.700000762939453,
+      0,
+      -18.700000762939453
+    ],
+    "max": [
+      18.700000762939453,
+      15.390000343322754,
+      37.560001373291016
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2792,
+    "vertices": 5668,
+    "materials": 5,
+    "bytes": 240804,
+    "sha256": "sha256:f2ae2ac4b275c5f442168970e6289a6895f3535f2b850f7a8a65a4414453d80f"
+  }
+}

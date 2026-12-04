@@ -30,7 +30,7 @@ describe('scatter material', () => {
     // Crowns and props take the weather's lying snow, thinner than a roof does; the mark is part
     // of the key, so a WebGPU build is not shared with an unmarked material.
     expect(material.customProgramCacheKey()).toBe(
-      'worldgen-scatter@5|molen-snow-cover:0.8:-0.05,0.55',
+      'worldgen-scatter@6|molen-snow-cover:0.8:-0.05,0.55',
     );
     expect(snowCoverAmount(material)).toBe(0.8);
     material.dispose();
@@ -55,7 +55,7 @@ describe('scatter material', () => {
     material.dispose();
   });
 
-  it('shades a foliage mass as clumps of leaves, in its tone and in its normal', () => {
+  it('shades a foliage mass as leaves, in its tone and in its normal', () => {
     const material = createScatterMaterial();
     const shader = {
       uniforms: {},
@@ -63,7 +63,7 @@ describe('scatter material', () => {
       fragmentShader: THREE.ShaderLib.standard.fragmentShader,
     } as THREE.WebGLProgramParametersWithUniforms;
     material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
-    // Guards three upgrades: the normal must still be found where the clumps tilt it, after the
+    // Guards three upgrades: the normal must still be found where the leaves tilt it, after the
     // color (which is where their slope is worked out).
     const color = shader.fragmentShader.indexOf('diffuseColor.rgb *= scatterFactor(');
     const normal = shader.fragmentShader.indexOf(
@@ -71,15 +71,25 @@ describe('scatter material', () => {
     );
     expect(color).toBeGreaterThan(0);
     expect(normal).toBeGreaterThan(color);
-    // The search for a point's two nearest clumps keeps them by arithmetic. Written with
-    // branches, one more value set in a branch made a Direct3D shader compiler return other
-    // clumps than the nearest, and every crown was drawn as a square grid.
+    // Near the camera the pattern is a noise field of leaves, not the lattice of clumps each
+    // outlined by its gap that a crown takes over far off: up close that read as a brain or a
+    // cauliflower. Both are arithmetic only: in a branchy search of the clump lattice, one more
+    // value set in a branch made a Direct3D shader compiler return the wrong clumps, and every
+    // crown was drawn as a square grid.
+    const noise = shader.fragmentShader.slice(
+      shader.fragmentShader.indexOf('float scatterValue('),
+      shader.fragmentShader.indexOf('float scatterGrain('),
+    );
+    expect(noise).toContain('return a + x * u.x');
+    expect(noise).not.toMatch(/\bif\s*\(/);
     const search = shader.fragmentShader.slice(
       shader.fragmentShader.indexOf('vec2 scatterPuff('),
       shader.fragmentShader.indexOf('float scatterClumps('),
     );
     expect(search).toContain('float closest = step(d, nearest.x);');
     expect(search).not.toMatch(/\bif\s*\(/);
+    // The clumps grow in only as the leaves fade out with distance.
+    expect(shader.fragmentShader).toContain('foliage = mix(leafy, clumps, far);');
     // A mass is told from bark and props by where in the atlas's solid block it samples: the
     // same white texels, so neither needs a program of its own.
     expect(SCATTER_MASS_UV[0]).toBe(SCATTER_SOLID_UV[0]);

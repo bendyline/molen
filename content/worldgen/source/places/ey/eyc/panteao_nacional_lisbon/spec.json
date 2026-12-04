@@ -1,0 +1,187 @@
+{
+  "id": "panteao_nacional_lisbon",
+  "assetId": "molen.worldgen.structure.panteao_nacional_lisbon",
+  "title": "Panteão Nacional",
+  "category": "Baroque national pantheon",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -9.12468,
+    "latitude": 38.71498
+  },
+  "sourceFacts": {
+    "osmWay": 9253917,
+    "reportedDomeHeightMeters": 80,
+    "completed": 1966,
+    "retainedHeightTagsMeters": {
+      "centralDome": 55,
+      "lantern": 60
+    }
+  },
+  "visualBrief": "Pale Baroque Greek cross with gently curved elevations. Square corner turrets around a broad octagonal drum. Ribbed dome, ornamental lantern and stone entrance arches.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The local positive Z side represents the Campo de Santa Clara entry, west-southwest of the mapped chamber center.",
+    "origin": "Mapped chamber center projected to the normal rendered grade of the axial Campo de Santa Clara stair toe"
+  },
+  "referencePages": [
+    "https://panteaonacional.gov.pt/en/monumento",
+    "https://panteaonacional.gov.pt/en/visitar",
+    "https://commons.wikimedia.org/wiki/File:Portugal_080716_Pante%C3%A3o_Nacional_01.jpg",
+    "https://whc.unesco.org/en/list/263/maps/",
+    "https://whc.unesco.org/en/statesparties/pt",
+    "https://mapcarta.com/27903224",
+    "https://whc.unesco.org/en/list/263/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The operator’s published 80 m figure gives no reference datum. The medium-fi massing follows the retained 55 m dome and 60 m lantern height tags, and the exterior steps follow representative retained scene grade."
+  ],
+  "qaCameras": [
+    {
+      "name": "entry and dome",
+      "position": [
+        79,
+        66,
+        98
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "curved elevation and corner turrets",
+      "position": [
+        -76,
+        66,
+        -88
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "stone portal and upper drum",
+      "position": [
+        21,
+        15,
+        53
+      ],
+      "lookAt": [
+        0,
+        20,
+        13
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ey/eyc/panteao_nacional_lisbon/models/panteao.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "edges": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "plinth": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "slate": {
+            "graph": "stone_limestone",
+            "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.63,
+            "metallic": 0.1
+          },
+          "recess": {
+            "localRef": "palette:#ffffff",
+            "name": "shadowed portal and drum windows",
+            "slot": "window",
+            "roughness": 0.62,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    47.119998931884766,
+    64.85999822616577,
+    60.180002212524414
+  ],
+  "actualBounds": {
+    "min": [
+      -23.559999465942383,
+      -3.8499999046325684,
+      -27.030000686645508
+    ],
+    "max": [
+      23.559999465942383,
+      61.0099983215332,
+      33.150001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3043,
+    "vertices": 5985,
+    "materials": 6,
+    "bytes": 255712,
+    "sha256": "sha256:eb37c3aee9c341ff77cffab5b085202fd5eecda4554eb027bf63e4ff55af0fed"
+  }
+}

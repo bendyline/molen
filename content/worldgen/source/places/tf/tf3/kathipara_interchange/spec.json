@@ -1,0 +1,238 @@
+{
+  "id": "kathipara_interchange",
+  "assetId": "molen.worldgen.structure.kathipara_interchange",
+  "title": "Kathipara Interchange",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.20371,
+    "latitude": 13.00727
+  },
+  "visualBrief": "Four tight green cloverleaf islands sit between grade-separated Chennai road corridors. A higher, slender metro approach crosses the interchange diagonally.",
+  "size": [
+    690.8919067382812,
+    19.09000015258789,
+    603.1836547851562
+  ],
+  "actualBounds": {
+    "min": [
+      -348.4393615722656,
+      0,
+      -332.2680969238281
+    ],
+    "max": [
+      342.4525451660156,
+      19.09000015258789,
+      270.9155578613281
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X east-northeast toward Anna Salai and Guindy",
+    "front": "+Z toward the southern GST approach after its southwest bend",
+    "origin": "Ground below the published central junction point"
+  },
+  "sourceFacts": {
+    "openedYear": 2008,
+    "majorLoopCount": 4,
+    "throughCorridors": [
+      "Inner Ring Road–GST Road",
+      "Mount Poonamallee Road–Anna Salai"
+    ],
+    "existingMetroApproach": "Alandur–Guindy"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://chennaimetrorail.org/wp-content/uploads/2024/04/Updated-Environmental-Impact-Assessment-Report-for-CMRL-Phase-II-Balance-Corridor-5.pdf#page=40",
+    "https://universalcollegeofengineering.edu.in/wp-content/uploads/2021/07/Vol-3-January-Edition-7-2020.pdf#page=2",
+    "https://htllimited.com/uploadimages/HTL-Notice-of-EGM-1-2024.pdf#page=15",
+    "https://media.nrspp.org.au/wp-content/uploads/2017/07/06021433/06-Prof-P-K-Sikdar.pdf#page=18",
+    "https://themetromap.com/india/chennai/chennai-metro/stations/alandur",
+    "https://globalgbc.org/wp-content/uploads/2022/07/0315_Comprehensive-Detailed-Project-Report-for-Chennai-Metro.pdf#page=156",
+    "https://en.wikipedia.org/wiki/Kathipara_Junction",
+    "https://whc.unesco.org/en/list/0249/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.20371,
+      13.00727
+    ],
+    "heading": 0.34,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Kathipara_Junction",
+    "note": "Approximate central junction reference. Signed +X follows the Anna Salai arm toward Guindy. The upper Inner Ring–GST flyover, lower crossing, loop ramps and existing Alandur–Guindy metro approach are reconstructed using named road and station connections. Native centerlines, piers, lane-level merge endpoints and grade remain unverified."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "This is an original overview with approximate spans, loop radii, merge positions, elevations and lane marking. See road-network.json for documented relationships and schematic connectors.",
+    "Existing principal road arms and the existing Alandur–Guindy metro approach are shown. Service roads, irregular slip spurs, nearby station structures, secondary Green Line routing and planned Phase II are outside the geometry.",
+    "The standard-viewer tile 15/23684/15189 is absent from local cache. Earth terrain and generated-road replacement are pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "cloverleaf-plan",
+      "position": [
+        98,
+        695,
+        -143
+      ],
+      "lookAt": [
+        -20,
+        0,
+        3
+      ],
+      "fov": 55
+    },
+    {
+      "name": "road-metro-stack",
+      "position": [
+        137,
+        47,
+        162
+      ],
+      "lookAt": [
+        -13,
+        5,
+        -2
+      ],
+      "fov": 58
+    },
+    {
+      "name": "flyover-approach",
+      "position": [
+        -63,
+        13,
+        159
+      ],
+      "lookAt": [
+        8,
+        6,
+        1
+      ],
+      "fov": 64
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tf/tf3/kathipara_interchange/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "deck": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "pavement": {
+        "slot": "roof",
+        "localRef": "palette:#565c57",
+        "name": "slate road paving",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57,
+        "metallic": 0.12
+      },
+      "grass": {
+        "slot": "foundation",
+        "localRef": "palette:#71814f",
+        "name": "planted traffic islands",
+        "roughness": 0.99,
+        "metallic": 0
+      },
+      "marking": {
+        "slot": "trim",
+        "localRef": "palette:#e5dbb8",
+        "name": "lane markings",
+        "roughness": 0.91,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "pavement": {
+            "slot": "roof",
+            "localRef": "palette:#565c57",
+            "name": "slate road paving",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57,
+            "metallic": 0.12
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#71814f",
+            "name": "planted traffic islands",
+            "roughness": 0.99,
+            "metallic": 0
+          },
+          "marking": {
+            "slot": "trim",
+            "localRef": "palette:#e5dbb8",
+            "name": "lane markings",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5960,
+    "vertices": 11980,
+    "materials": 6,
+    "bytes": 506296,
+    "sha256": "sha256:ecff38427cdaf8158e4e11ca1cc45d1dabbe800359081905adde00fdbace79a5"
+  }
+}

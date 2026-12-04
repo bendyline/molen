@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stanley_bridge_alexandria",
+  "kind": "static-structure",
+  "title": "Stanley Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stanley_bridge_alexandria",
+        "output": "assets/places/st/stt/stanley_bridge_alexandria/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:168727d6ab3ca8c758b260faa44ecb6e797aa3b9dd0c16a7eec0f03468b9c4ad"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/stanley-bridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

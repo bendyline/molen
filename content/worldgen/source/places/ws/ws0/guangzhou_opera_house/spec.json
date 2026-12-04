@@ -1,0 +1,176 @@
+{
+  "id": "guangzhou_opera_house",
+  "assetId": "molen.worldgen.structure.guangzhou_opera_house",
+  "title": "Guangzhou Opera House",
+  "category": "performing-arts-center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.317,
+    "latitude": 23.1175
+  },
+  "visualBrief": "Unequal charcoal and pale granite shells with angular blue-grey glazing, separated by a narrow foot passage.",
+  "size": [
+    190,
+    40,
+    95
+  ],
+  "actualBounds": {
+    "min": [
+      -97,
+      0,
+      -43
+    ],
+    "max": [
+      93,
+      40,
+      52
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the river in the preview frame",
+    "origin": "Ground level at the center of the two-hall composition"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 40,
+    "approximateWidthMeters": 190,
+    "mainHallSeats": 1800,
+    "multipurposeHallSeats": 400,
+    "completed": 2010
+  },
+  "geometrySource": "Original deterministic geometry based on the architectural site plan and exterior photographs.",
+  "materialMethod": "Shared granite, concrete and painted metal with metric UVs. Blue-grey PBR glazing.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.zha.com/projects/architecture/guangzhou-opera-house",
+    "https://www.architecturalrecord.com/articles/6796-china-awards-2012-guangzhou-opera-house",
+    "https://www.armatura.hr/pdf/ACT_projekti_kamen.pdf#page=9",
+    "https://files01.core.ac.uk/download/pdf/53287902.pdf#page=185",
+    "https://www.architravel.com/project/guangzhou-opera-house/",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      113.317,
+      23.1175
+    ],
+    "groundModelY": 0,
+    "note": "Approximate district reference. Native heading, footprint and terrain fit await review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/ws0/guangzhou_opera_house/models/opera-house.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.7,
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.24
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.11
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 40 m main envelope and separate faceted shells guide the dimensions. Fold edges, smaller hall height, window layout and entrance slopes are visual approximations.",
+    "The model covers the exterior shells and two bounded entrance approaches. It omits the underground halls, plaza water and adjacent landscape."
+  ],
+  "qaCameras": [
+    {
+      "name": "riverfront-overview",
+      "position": [
+        -137,
+        87,
+        211
+      ],
+      "lookAt": [
+        -4,
+        11,
+        1
+      ],
+      "fov": 42
+    },
+    {
+      "name": "alley-approach",
+      "position": [
+        35,
+        6,
+        75
+      ],
+      "lookAt": [
+        24,
+        10,
+        7
+      ],
+      "fov": 53
+    },
+    {
+      "name": "roof-and-rear",
+      "position": [
+        149,
+        123,
+        -168
+      ],
+      "lookAt": [
+        -6,
+        13,
+        2
+      ],
+      "fov": 42
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10788,
+    "vertices": 32364,
+    "materials": 4,
+    "bytes": 1297292,
+    "sha256": "sha256:54b2dd3c70497ca977f0c72d0cf78270af9ff346e4f592448f96185ea0195463"
+  }
+}

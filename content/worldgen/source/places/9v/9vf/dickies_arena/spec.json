@@ -1,0 +1,189 @@
+{
+  "id": "dickies_arena",
+  "assetId": "molen.worldgen.structure.dickies_arena",
+  "title": "Dickies Arena",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -97.36849,
+    "latitude": 32.74106
+  },
+  "visualBrief": "Low vaulted arena roof over clay masonry, twin tall arched entries and stepped pale Art Deco pilasters.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the north entrance by Harley Avenue. The east-side plaza faces local −X."
+  },
+  "sourceFacts": {
+    "mainBuildingLengthMeters": 131.064,
+    "mainBuildingWidthMeters": 94.488,
+    "opened": 2019
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.fortworthtexas.gov/departments/public-events/dickies-arena",
+    "https://www.dmsas.com/media/update/dickies-arena-wins-icaa-texas-john-staub-award-for-civic-architecture/",
+    "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/fortworth/DICKIES_ARENA_TECHNICAL_GUIDE_V10_382fb7a0-dfcb-4cf9-b133-436bafeeb0c4.pdf#page=4",
+    "https://www.fortwortharchitecture.com/cd/dickiesarena.htm",
+    "https://mapcarta.com/W878763596",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -97.36849,
+      32.74106
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/878763596",
+    "sourceDocument": "site-reference.json",
+    "note": "The named Fort Worth arena polygon and 1911 Montgomery Street municipal address identify this 2019 venue. The north entry and east plaza are documented by the architectural photo survey. The adjacent Will Rogers Memorial Center is a distinct complex."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9v/9vf/dickies_arena/models/fort-worth-deco-vault.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_flemish",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.26,
+            "roughness": 0.64
+          },
+          "grade": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "arena bronze-frame entry glazing",
+            "slot": "window",
+            "metallic": 0.21,
+            "roughness": 0.27
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "vault-and-masonry",
+      "position": [
+        93,
+        65,
+        114
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "arched-north-entry",
+      "position": [
+        19,
+        7,
+        101
+      ],
+      "lookAt": [
+        0,
+        15,
+        45
+      ],
+      "fov": 55
+    },
+    {
+      "name": "east-plaza-and-roof",
+      "position": [
+        -81,
+        87,
+        -102
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    94.48799896240234,
+    39.2400016784668,
+    134.36399841308594
+  ],
+  "actualBounds": {
+    "min": [
+      -47.24399948120117,
+      0,
+      -68.44200134277344
+    ],
+    "max": [
+      47.24399948120117,
+      39.2400016784668,
+      65.9219970703125
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5424,
+    "vertices": 10848,
+    "materials": 5,
+    "bytes": 458872,
+    "sha256": "sha256:36596f8b0d2bf38db5aa0ed9c7c7fe77bfd9985e0ddf7e24f7f5069dcdaed4ef"
+  }
+}

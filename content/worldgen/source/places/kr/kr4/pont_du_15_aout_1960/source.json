@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pont_du_15_aout_1960",
+  "kind": "static-structure",
+  "title": "Pont du 15 Août 1960",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pont_du_15_aout_1960",
+        "output": "assets/places/kr/kr4/pont_du_15_aout_1960/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:df3c680fd64b21ea98010845805ccdcfb4bdfa00a80ec569060020c5f0396c55"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/pont-du-15-aout-1960.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

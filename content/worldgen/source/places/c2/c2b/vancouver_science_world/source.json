@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vancouver_science_world",
+  "kind": "static-structure",
+  "title": "Science World Vancouver",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vancouver_science_world",
+        "output": "assets/places/c2/c2b/vancouver_science_world/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9bf46d7a9a4856617b15572bef1494fe7ac83f267bb2b90bb6c612407822abc2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/vancouver-science-world.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

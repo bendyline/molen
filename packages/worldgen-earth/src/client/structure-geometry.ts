@@ -1121,21 +1121,79 @@ export function footprintCovers(
     context.origin[1] + minV * context.tileSize >= footprint.minZ + extent
   )
     return false;
-  return halfOccupied(polygon, ([u, v]) => {
-    const x = Math.floor(
-      (context.origin[0] + u * context.tileSize - footprint.minX) / footprint.cell,
+  return halfOccupied(polygon, (point) => footprintHolds(footprint, point, context));
+}
+
+/** Whether the tile-normalized `point` lies on `footprint`. */
+function footprintHolds(
+  footprint: StructureFootprint,
+  [u, v]: TerrainSemanticPoint,
+  context: Pick<TerrainPyramidTileLayerContext, 'origin' | 'tileSize'>,
+): boolean {
+  const x = Math.floor(
+    (context.origin[0] + u * context.tileSize - footprint.minX) / footprint.cell,
+  );
+  const z = Math.floor(
+    (context.origin[1] + v * context.tileSize - footprint.minZ) / footprint.cell,
+  );
+  return (
+    x >= 0 &&
+    z >= 0 &&
+    x < footprint.size &&
+    z < footprint.size &&
+    footprint.cells[z * footprint.size + x] === 1
+  );
+}
+
+/** Metres between the points that test a line against a footprint. */
+const LINE_SAMPLE_METERS = 1;
+
+/** Whether every point of `line`, sampled along each segment, lies on `footprint`. */
+function lineOnFootprint(
+  footprint: StructureFootprint,
+  line: TerrainSemanticLine,
+  context: Pick<TerrainPyramidTileLayerContext, 'origin' | 'tileSize'>,
+): boolean {
+  if (line.length === 0) return false;
+  for (let i = 0; i < line.length; i++) {
+    const a = line[i] as TerrainSemanticPoint;
+    const b = (line[i + 1] ?? a) as TerrainSemanticPoint;
+    const meters = Math.hypot(b[0] - a[0], b[1] - a[1]) * context.tileSize;
+    const steps = Math.max(1, Math.ceil(meters / LINE_SAMPLE_METERS));
+    for (let s = 0; s < steps; s++) {
+      const t = s / steps;
+      if (!footprintHolds(footprint, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], context))
+        return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Drop the mapped footbridges a loaded `replaceFootprint` landmark stands in for: path bridges
+ * whose line lies wholly on one landmark's footprint. An entry bridge or skybridge mapped inside
+ * a building's outline belongs to the model that replaces the building, which draws it at the
+ * floor it serves; the road painter, which knows only the ground, would grade it down from the
+ * street to the ground under the model. Bridges reaching past the model, and every other road or
+ * path, stay.
+ */
+export function withoutLandmarkFootbridges(
+  tile: TerrainSemanticTile,
+  context: Pick<TerrainPyramidTileLayerContext, 'origin' | 'tileSize'>,
+  footprints: readonly StructureFootprint[],
+): TerrainSemanticTile {
+  if (footprints.length === 0) return tile;
+  let changed = false;
+  const transportation = tile.transportation.flatMap((feature) => {
+    if (!feature.bridge || transportKind(feature) !== 'path') return [feature];
+    const lines = feature.lines.filter(
+      (line) => !footprints.some((footprint) => lineOnFootprint(footprint, line, context)),
     );
-    const z = Math.floor(
-      (context.origin[1] + v * context.tileSize - footprint.minZ) / footprint.cell,
-    );
-    return (
-      x >= 0 &&
-      z >= 0 &&
-      x < footprint.size &&
-      z < footprint.size &&
-      footprint.cells[z * footprint.size + x] === 1
-    );
+    if (lines.length === feature.lines.length) return [feature];
+    changed = true;
+    return lines.length > 0 ? [{ ...feature, lines }] : [];
   });
+  return changed ? { ...tile, transportation } : tile;
 }
 
 /**

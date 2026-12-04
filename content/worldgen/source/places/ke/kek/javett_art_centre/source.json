@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.javett_art_centre",
+  "kind": "static-structure",
+  "title": "Javett Art Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.javett_art_centre",
+        "output": "assets/places/ke/kek/javett_art_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3bdd3b4a8d0639bb4d9d3e3e5b09de50e3eecd6cfe071b26c5268b941d15ffbb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/javett-bridge.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

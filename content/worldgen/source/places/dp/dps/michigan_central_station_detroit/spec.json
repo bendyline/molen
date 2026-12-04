@@ -1,0 +1,183 @@
+{
+  "id": "michigan_central_station_detroit",
+  "assetId": "molen.worldgen.structure.michigan_central_station_detroit",
+  "title": "Michigan Central Station",
+  "category": "railway headhouse and tower",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -83.07778,
+    "latitude": 42.32872
+  },
+  "sourceFacts": {
+    "publishedTowerStories": 15,
+    "originalOpening": 1913,
+    "restoredOpening": 2024
+  },
+  "visualBrief": "Classical entry block with giant arches. Large rectangular office tower rising behind the headhouse. Restored stone front and wide public approach.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "North-facing waiting room and main entrance toward Michigan Avenue.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://michigancentral.com/a-century-later-same-indiana-quarry-again-provides-limestone-for-michigan-central-station/",
+    "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/michigan-central-station",
+    "https://corporate.ford.com/operations/locations/michigan-central/",
+    "https://mapcarta.com/W805151309",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Upper office bays and height of the restored tower, pediment, arcade profiles and entrance depths are exterior approximations.",
+    "Platforms, railroad service tracks and internal halls are beyond the main headhouse scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "restored north entrance",
+      "position": [
+        121,
+        47,
+        140
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "tower and rear headhouse",
+      "position": [
+        -121,
+        96,
+        -114
+      ],
+      "lookAt": [
+        0,
+        30,
+        -6
+      ],
+      "fov": 48
+    },
+    {
+      "name": "arched limestone waiting room frontage",
+      "position": [
+        8,
+        21,
+        73
+      ],
+      "lookAt": [
+        0,
+        20,
+        4
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dps/michigan_central_station_detroit/models/michigan-central.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "terracotta": {
+            "graph": "clay_fired",
+            "slot": "trim",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.53,
+            "metallic": 0.2
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "restored station glazing",
+            "slot": "window",
+            "doubleSided": true,
+            "roughness": 0.29,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    116.30000305175781,
+    71.1500015258789,
+    70.7599983215332
+  ],
+  "actualBounds": {
+    "min": [
+      -58.150001525878906,
+      0,
+      -31.5
+    ],
+    "max": [
+      58.150001525878906,
+      71.1500015258789,
+      39.2599983215332
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4284,
+    "vertices": 9802,
+    "materials": 6,
+    "bytes": 407972,
+    "sha256": "sha256:9486819ffc1603944d39c3c1f5f7b5f2fdefbbc83e9158afa274f9d7d796b077"
+  }
+}

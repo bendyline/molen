@@ -1,0 +1,188 @@
+{
+  "id": "javett_art_centre",
+  "assetId": "molen.worldgen.structure.javett_art_centre",
+  "title": "Javett Art Centre",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.2283444,
+    "latitude": -25.7562194
+  },
+  "visualBrief": "Angular concrete art galleries, a high faceted gallery vault and a skybridge with geometric perforated screens across Lynnwood Road.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z runs from the south gallery over Lynnwood Road toward the north campus."
+  },
+  "sourceFacts": {
+    "opened": 2019,
+    "documentedAreaSquareMeters": 12989
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://maaa.co.za/javett-art-centre-at-up/",
+    "https://www.up.ac.za/research-matters/news/javett-now-open-public-0",
+    "https://www.archdaily.com/933065/javett-art-centre-mathews-plus-associates-architects",
+    "https://maaa.co.za/wp-content/uploads/2019/09/Leading-Architecture-August-September-2019-Javett-Art-Centre-at-UP.pdf#page=2",
+    "https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15394",
+    "https://whc.unesco.org/en/list/1676/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.2283444,
+      -25.7562194
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15394",
+    "sourceDocument": "site-reference.json",
+    "note": "The Artefacts architectural inventory locates the building and publishes the site plan. Architect and venue identify the bridge crossing between the South and Hatfield campuses. The northward bridge extent, grade and lane clearance are unverified."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ke/kek/javett_art_centre/models/javett-bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "gallery": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "screen": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.79
+          },
+          "floor": {
+            "graph": "stone_travertine",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "gallery glass",
+            "slot": "window",
+            "metallic": 0.11,
+            "roughness": 0.24
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "bridge-and-galleries",
+      "position": [
+        87,
+        40,
+        104
+      ],
+      "lookAt": [
+        0,
+        9,
+        10
+      ],
+      "fov": 49
+    },
+    {
+      "name": "perforated-bridge-screen",
+      "position": [
+        33,
+        5,
+        37
+      ],
+      "lookAt": [
+        0,
+        9,
+        29
+      ],
+      "fov": 64
+    },
+    {
+      "name": "faceted-vault-and-roof",
+      "position": [
+        -52,
+        65,
+        -71
+      ],
+      "lookAt": [
+        0,
+        10,
+        9
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    75,
+    26.399999618530273,
+    108
+  ],
+  "actualBounds": {
+    "min": [
+      -36,
+      0,
+      -42
+    ],
+    "max": [
+      39,
+      26.399999618530273,
+      66
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4248,
+    "vertices": 11710,
+    "materials": 5,
+    "bytes": 475712,
+    "sha256": "sha256:3bdd3b4a8d0639bb4d9d3e3e5b09de50e3eecd6cfe071b26c5268b941d15ffbb"
+  }
+}

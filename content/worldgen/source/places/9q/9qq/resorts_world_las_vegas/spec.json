@@ -1,0 +1,119 @@
+{
+  "id": "resorts_world_las_vegas",
+  "assetId": "molen.worldgen.structure.resorts_world_las_vegas",
+  "title": "Resorts World Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.166008,
+    "latitude": 36.133353
+  },
+  "visualBrief": "Two swept bronze-glass slabs · Strong red end fins and roof lips · Red frame and west-wing display face",
+  "size": [
+    94.23487854003906,
+    207.1899938583374,
+    240.04609298706055
+  ],
+  "actualBounds": {
+    "min": [
+      93.91770935058594,
+      -1.7899999618530273,
+      -188.30931091308594
+    ],
+    "max": [
+      188.152587890625,
+      205.39999389648438,
+      51.73678207397461
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.rwlasvegas.com/press/gallery/",
+    "https://www.genting.com/wp-content/uploads/2026/04/GENTING-BERHAD_IAR2025.pdf#page=82",
+    "https://www.openstreetmap.org/way/316303708",
+    "https://www.rwlasvegas.com/map/",
+    "https://www.mjdeanconstruction.com/project/resorts-world-las-vegas/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.166008,
+      36.133353
+    ],
+    "heading": 1.2707963267948965,
+    "groundModelY": 0,
+    "mappedFootprint": "Retained W316303708 hotel part with the District corridor crossing below a recessed soffit.",
+    "terrainElevation": 631.23,
+    "terrainBasis": "Standard World Explorer grade supported by native effective zoom-13 relief.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/resorts_world_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Medium-fi hotel exteriors only. Façade proportions and display surface are approximate. The retained casino, theatre and approach network stay in the base map."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        50,
+        12,
+        230
+      ],
+      "lookAt": [
+        137,
+        75,
+        18
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1613,
+    "vertices": 3279,
+    "materials": 5,
+    "bytes": 140636,
+    "sha256": "sha256:cf324c1686cf59c08876834d76e53b3a194e90bf07cf60acd656ad07341e53ce"
+  }
+}

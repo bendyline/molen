@@ -1,0 +1,53 @@
+{
+  "format": "molen/controller@1",
+  "id": "logitech-pro-flight-quadrant",
+  "name": "Logitech G Saitek Pro Flight Throttle Quadrant",
+  "maker": "Logitech",
+  "kind": "throttle",
+  "match": [
+    {
+      "vendor": "06a3",
+      "product": "0c2d"
+    }
+  ],
+  "controls": [
+    {
+      "id": "left-throttle",
+      "label": "Left throttle",
+      "type": "lever",
+      "usage": "x",
+      "role": "power"
+    },
+    {
+      "id": "propeller-lever",
+      "label": "Propeller lever",
+      "type": "lever",
+      "usage": "y",
+      "role": "propeller"
+    },
+    {
+      "id": "mixture-lever",
+      "label": "Mixture lever",
+      "type": "lever",
+      "usage": "z",
+      "role": "mixture"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/ivaradi/jsprog/blob/master/data/devices/usbV06a3P0c2d/type.xml",
+    "https://github.com/ivaradi/jsprog/blob/master/misc/joysticks.txt",
+    "https://gitlab.com/flightgear/fgdata/-/blob/next/Input/Joysticks/Saitek/Pro-Flight-Quadrant.xml",
+    "https://linux-hardware.org/?id=usb:06a3-0c2d"
+  ],
+  "notes": "Linux evdev ABS_X / ABS_Y / ABS_Z, 0-255 each; buttons BTN_TRIGGER..BTN_BASE3 (jsprog). Manufacturer 'Saitek', product 'Saitek Pro Flight Quadrant', USB HID v1.00 (linux-hardware dmesg). FlightGear's file also lists the name 'Saitek Pro Flight Throttle Quadrant'. Several quadrants can be used at once and will share this vendor/product id. Which end of lever travel is the minimum is not confirmed."
+}

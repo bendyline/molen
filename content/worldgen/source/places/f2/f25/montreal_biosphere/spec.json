@@ -1,0 +1,166 @@
+{
+  "id": "montreal_biosphere",
+  "assetId": "molen.worldgen.structure.montreal_biosphere",
+  "title": "Montréal Biosphere",
+  "category": "environment museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.531389,
+    "latitude": 45.514092
+  },
+  "sourceFacts": {
+    "publishedDiameterMeters": 76.2,
+    "publishedHeightMeters": 62.8,
+    "completed": 1967
+  },
+  "visualBrief": "Buckminster Fuller geodesic shell. Open triangulated spherical lattice. Distinct museum levels within the sphere.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The largely radial shell surrounds museum platforms. A provisional heading aligns the nonradial visitor stair and museum entrance toward the approach from Chemin du Tour-de-l’Isle.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://ville.montreal.qc.ca/pls/portal/docs/page/cons_pat_mtl_fr/media/documents/etude_patrimoniale_sur_les_temoins_materiels_de_lexpo_67.PDF#page=45",
+    "https://www.parcjeandrapeau.com/en/biosphere-environment-museum-montreal/",
+    "https://architect-atlas.com/buildings/montreal-biosphere/",
+    "https://www.parcjeandrapeau.com/en/biosphere-environment-museum-montreal/",
+    "https://whc.unesco.org/en/statesparties/ca/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The geodesic steel lattice uses a deterministic triangulated approximation. Exact strut frequencies, interior exhibitions and historic acrylic panels are outside the present model.",
+    "The interior volumes and approach are reconstructed from exterior photographs. The park location is a draft anchor until shell base and ground heights are checked."
+  ],
+  "qaCameras": [
+    {
+      "name": "open geodesic shell and museum levels",
+      "position": [
+        95,
+        50,
+        118
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear lattice and asymmetrical platforms",
+      "position": [
+        -104,
+        93,
+        -93
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "approach and open steelwork",
+      "position": [
+        17,
+        13,
+        62
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/f2/f25/montreal_biosphere/models/biosphere.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.67,
+            "metallic": 0.32
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.83,
+            "metallic": 0.01
+          },
+          "walls": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "dark": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0.14
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "museum glazing",
+            "slot": "window",
+            "roughness": 0.3,
+            "metallic": 0.07
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    76.37287139892578,
+    62.89336395263672,
+    76.41331481933594
+  ],
+  "actualBounds": {
+    "min": [
+      -38.166114807128906,
+      0,
+      -38.20686721801758
+    ],
+    "max": [
+      38.206756591796875,
+      62.89336395263672,
+      38.20644760131836
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14032,
+    "vertices": 31446,
+    "materials": 4,
+    "bytes": 1303236,
+    "sha256": "sha256:fa82af72c5935db51502243eb5c3591e0ff67c94dad77c01c7164c3ab6f204ff"
+  }
+}

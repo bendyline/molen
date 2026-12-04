@@ -1,4 +1,5 @@
 import { getSchema, registerSchema } from '@bendyline/molen-schema';
+import { boardFaceSchema } from '@bendyline/molen-worldgen/kernel';
 import { z } from 'zod';
 import { MAP_OVERRIDE_LIMITS, type MapOverride, resolveMapOverride } from './map-overrides';
 
@@ -136,7 +137,112 @@ const model = z.strictObject({
   scale: scale.optional(),
   elevation: finite.min(-100).max(1000).describe('Meters above the ground at position.').optional(),
   minLevel: level.describe('Coarsest tile level it is drawn at.').optional(),
+  ground: z
+    .union([
+      z.literal('origin'),
+      z.strictObject({
+        footprint: z
+          .tuple([finite.min(0.1).max(2000), finite.min(0.1).max(2000)])
+          .describe("[width, depth] in meters along the model's own x and z, around its origin."),
+        fit: z
+          .enum(['max', 'mean', 'min'])
+          .describe('Stand on the highest, the mean or the lowest of nine ground samples.'),
+      }),
+    ])
+    .describe(
+      'What it stands on: "origin" (default), the ground at its position, or a footprint sampled at its corners, edge centers and center.',
+    )
+    .optional(),
 });
+
+const surface = z.enum(['ground', 'grass', 'paved', 'plaza', 'gravel', 'bare', 'sand', 'pitch']);
+
+const groundPatch = z.strictObject({
+  id,
+  surface: surface.describe('The patch ground.'),
+  outline: z
+    .array(point)
+    .min(3)
+    .max(MAP_OVERRIDE_LIMITS.outlinePoints)
+    .describe('Ring that does not cross itself. Give this or rect.')
+    .optional(),
+  rect: z
+    .strictObject({
+      center: point.optional(),
+      size: z
+        .tuple([finite.min(0.1).max(2000), finite.min(0.1).max(2000)])
+        .describe('[width, depth] in meters.'),
+      heading: heading.optional(),
+    })
+    .describe('A rectangle instead of outline.')
+    .optional(),
+});
+
+const path = z.strictObject({
+  id,
+  kind: z
+    .enum(['footway', 'path', 'cycleway', 'service'])
+    .describe('What it is, as map data names it; walkers use footways and paths.'),
+  points: z
+    .array(point)
+    .min(2)
+    .max(MAP_OVERRIDE_LIMITS.pathPoints)
+    .describe('Its center line; cut at the rectangle edge.'),
+  width: finite.gt(0).max(30).describe('Meters; default by kind.').optional(),
+});
+
+const distance = finite.min(0).max(100_000);
+const scene = z
+  .strictObject({
+    ref: z
+      .string()
+      .regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?:\/[A-Za-z0-9][A-Za-z0-9._-]{0,127})?$/)
+      .describe(
+        'A diorama scene of the open content packs: its directory name (ferris-wheel) or <pack id>/<name>.',
+      ),
+    config: z
+      .record(z.string(), z.json())
+      .describe("The host's settings, handed to the scene.")
+      .optional(),
+    position: point
+      .describe('Its origin in the override frame; default the area center.')
+      .optional(),
+    yaw: finite.describe('Radians about +Y in the override frame; default 0.').optional(),
+    groundFootprint: z
+      .tuple([finite.gt(0), finite.gt(0)])
+      .describe('Half-extents it stands on, meters; default half the rectangle.')
+      .optional(),
+    groundLift: finite
+      .min(0)
+      .max(10)
+      .describe(
+        'Meters its origin stands above the highest ground under groundFootprint; default 0.15.',
+      )
+      .optional(),
+    enterDistance: distance.describe('Meters within which it plays; default 350.').optional(),
+    exitDistance: distance
+      .describe('Meters beyond which a playing scene is released; default 1.2 times enter.')
+      .optional(),
+    holdDistance: distance
+      .describe(
+        'Meters within which, beyond where it plays, it stays loaded and drawn but paused; at least exit; default none.',
+      )
+      .optional(),
+  })
+  .refine(
+    (value) =>
+      value.exitDistance === undefined || value.exitDistance >= (value.enterDistance ?? 350),
+    'exitDistance must be at least enterDistance',
+  )
+  .refine(
+    (value) =>
+      value.holdDistance === undefined ||
+      value.holdDistance >= (value.exitDistance ?? (value.enterDistance ?? 350) * 1.2),
+    'holdDistance must be at least exitDistance',
+  )
+  .describe(
+    'Kept for the host view: a diorama standing on the rectangle (see the dioramas guide); not read by the map edit.',
+  );
 
 const prop = z.union([
   z.strictObject({
@@ -161,18 +267,56 @@ const prop = z.union([
   }),
 ]);
 
+const board = z
+  .strictObject({
+    id,
+    position: point,
+    heading: heading
+      .describe('Where the first face looks, added to the area heading, as a prop front faces.')
+      .optional(),
+    mount: z.enum(['stand', 'posts', 'pole', 'pylon']).describe('Default stand.').optional(),
+    size: z
+      .tuple([finite.min(0.2).max(12), finite.min(0.2).max(12)])
+      .describe("The panel's [width, height], meters."),
+    clearance: finite
+      .min(0)
+      .max(10)
+      .describe("The panel's lower edge above the ground, meters; default by mount.")
+      .optional(),
+    frame: color.describe("The structure's color; default a dark grey.").optional(),
+    faces: z
+      .union([z.tuple([boardFaceSchema]), z.tuple([boardFaceSchema, boardFaceSchema])])
+      .describe(
+        'The first face, and the one looking the other way (default the first): lettering, a pictogram, a foot strip, or a host picture (graphic).',
+      ),
+  })
+  .describe("A free-standing sign drawn like the map's roadside boards.");
+
 const override = z
   .strictObject({
     id: id.describe('Stable id; names the features the override generates.'),
     area,
     clear: clear.optional(),
-    surface: z
-      .enum(['ground', 'grass', 'paved', 'plaza', 'gravel', 'bare', 'sand'])
-      .describe('Ground of the cleared rectangle; default ground.')
-      .optional(),
+    surface: surface.describe('Ground of the cleared rectangle; default ground.').optional(),
     buildings: z.array(building).max(MAP_OVERRIDE_LIMITS.buildings).optional(),
     models: z.array(model).max(MAP_OVERRIDE_LIMITS.models).optional(),
     props: z.array(prop).max(MAP_OVERRIDE_LIMITS.props).optional(),
+    boards: z
+      .array(board)
+      .max(MAP_OVERRIDE_LIMITS.boards)
+      .describe('Free-standing signs; they need the view to have sign lettering.')
+      .optional(),
+    ground: z
+      .array(groundPatch)
+      .max(MAP_OVERRIDE_LIMITS.ground)
+      .describe('Patches of other ground inside the rectangle; a later one lies over an earlier.')
+      .optional(),
+    paths: z
+      .array(path)
+      .max(MAP_OVERRIDE_LIMITS.paths)
+      .describe('Footways, paths, cycleways and service roads laid in the rectangle.')
+      .optional(),
+    scene: scene.optional(),
     minLevel: level
       .describe(
         'Coarsest tile level the map is edited at; default 11. Landmarks hide at every level.',
@@ -202,6 +346,17 @@ const MAP_OVERRIDES_EXAMPLE = {
         { id: 'shed', rect: { size: [48, 30] }, height: 9, use: 'warehouse', wall: '#b9b4a8' },
       ],
       props: [{ id: 'lamp', kind: 'street_lamp', position: [28, 18] }],
+      ground: [{ id: 'yard', surface: 'gravel', rect: { center: [0, 22], size: [60, 12] } }],
+      paths: [
+        {
+          id: 'walk',
+          kind: 'footway',
+          points: [
+            [-40, 26],
+            [40, 26],
+          ],
+        },
+      ],
     },
   ],
 } satisfies MapOverridesDoc;

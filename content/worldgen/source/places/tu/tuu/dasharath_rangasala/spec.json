@@ -1,0 +1,189 @@
+{
+  "id": "dasharath_rangasala",
+  "assetId": "molen.worldgen.structure.dasharath_rangasala",
+  "title": "Dasharath Rangasala",
+  "category": "stadium",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 85.3149,
+    "latitude": 27.69501
+  },
+  "visualBrief": "Nepal’s public football stadium with a red running oval, white covered grandstand, multicolored tiered seating, and four floodlights.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z follows the provisional southerly end of the football field. The covered stand is on the west side of the model.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "use": "Football and athletics",
+    "venueForm": "Open running oval with covered main stand",
+    "grandstandRenovationYear": 2019
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.goalnepal.com/stadiums/1",
+    "https://www.osnepalnews.com/dasharath-stadium-shines",
+    "https://mapcarta.com/W16232252",
+    "https://whc.unesco.org/en/list/121/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      85.3149,
+      27.69501
+    ],
+    "heading": 0.14,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/16232252",
+    "sourceDocument": "site-reference.json",
+    "note": "The named stadium way and separate OSM stand footprint distinguish the open stadium and wider Tripureshwar compound. The sampled outline locates the open bowl. Track width, exact yaw, gate and venue grade need a local survey."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tuu/dasharath_rangasala/models/dasharath-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "shade": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.91
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The main stadium field, deck, canopy and floodlights are shown. Nearby indoor halls, administrative compound and traffic are separate.",
+    "Nominal track, field markings and roof geometry are medium-fi estimates. Georegistration and terrain contact await native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "tripureshwar-bowl",
+      "position": [
+        143,
+        136,
+        167
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "main-covered-stand",
+      "position": [
+        20,
+        12,
+        33
+      ],
+      "lookAt": [
+        -58,
+        11,
+        0
+      ],
+      "fov": 68
+    },
+    {
+      "name": "running-oval",
+      "position": [
+        -117,
+        78,
+        -120
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "multicolour-stands",
+      "position": [
+        -33,
+        17,
+        -16
+      ],
+      "lookAt": [
+        47,
+        8,
+        12
+      ],
+      "fov": 65
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    141.04000091552734,
+    31.459999084472656,
+    212.1999969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -75.16999816894531,
+      0,
+      -106.0999984741211
+    ],
+    "max": [
+      65.87000274658203,
+      31.459999084472656,
+      106.0999984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2642,
+    "vertices": 5298,
+    "materials": 5,
+    "bytes": 225572,
+    "sha256": "sha256:9d278d3f4419e2d396de3e389daca8fa5502653e7a3ae4c31007d8538bf7bcfa"
+  }
+}

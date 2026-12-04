@@ -1,0 +1,222 @@
+{
+  "id": "uganda_national_mosque_kampala",
+  "assetId": "molen.worldgen.structure.uganda_national_mosque_kampala",
+  "title": "Uganda National Mosque",
+  "category": "mosque",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.56856,
+    "latitude": 0.3156
+  },
+  "visualBrief": "Large golden ribbed dome on a raised central drum, four subordinate domes, a single long slender minaret and a pale concrete prayer hall reached by broad stairs. Model the hall and immediate elevated approach. Photograph-derived exterior dimensions remain approximate.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z faces the broad ceremonial stairs and open forecourt in the photographed prayer complex. The catalog's main attraction node anchors the geographic draft. Native review must register the minaret and hall footprint to the hilltop geometry."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 50.5,
+    "heightReference": "Reported minaret height used for the above-ground tower",
+    "completedYear": 2006,
+    "domes": 5,
+    "minarets": 1,
+    "reportedPrayersiteAreaHectares": 4.9
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://visitkampala.kcca.go.ug/business_details/gaddafi-national-mosque",
+    "https://www.openstreetmap.org/node/10876567705",
+    "https://mapcarta.com/N10876567705",
+    "https://mosqpedia.org/masajid/gaddafi-national-mosque/",
+    "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Gaddafi_mosque_in_Uganda.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gaddafi_mosque_kampala.jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.56856,
+      0.3156
+    ],
+    "heading": 1.45,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/10876567705",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z faces the broad ceremonial stairs and open forecourt in the photographed prayer complex. The catalog's main attraction node anchors the geographic draft. Native review must register the minaret and hall footprint to the hilltop geometry. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s8/s8p/uganda_national_mosque_kampala/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_sandstone",
+        "slot": "trim",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "dome": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.74,
+        "metallic": 0.23
+      },
+      "window": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.49,
+        "metallic": 0.1,
+        "name": "Recessed cool mosque glazing"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "dome": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.74,
+            "metallic": 0.23
+          },
+          "window": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.49,
+            "metallic": 0.1,
+            "name": "Recessed cool mosque glazing"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        126,
+        79,
+        140
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -105,
+        76,
+        -127
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        42,
+        23,
+        84
+      ],
+      "lookAt": [
+        0,
+        13,
+        25
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    90.04999923706055,
+    50.5,
+    78.4000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -47.5,
+      0,
+      -38.75
+    ],
+    "max": [
+      42.54999923706055,
+      50.5,
+      39.650001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4444,
+    "vertices": 8384,
+    "materials": 5,
+    "bytes": 358392,
+    "sha256": "sha256:1237c435842d2f26ddabddc24b86c806f099058fba05fc2ef3a0b18233080acf"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dasharath_rangasala",
+  "kind": "static-structure",
+  "title": "Dasharath Rangasala",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dasharath_rangasala",
+        "output": "assets/places/tu/tuu/dasharath_rangasala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d278d3f4419e2d396de3e389daca8fa5502653e7a3ae4c31007d8538bf7bcfa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/dasharath-stadium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

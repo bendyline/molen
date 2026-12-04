@@ -1,0 +1,218 @@
+{
+  "id": "parque_explora_medellin",
+  "assetId": "molen.worldgen.structure.parque_explora_medellin",
+  "title": "Parque Explora",
+  "category": "museum",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.56565,
+    "latitude": 6.270413
+  },
+  "visualBrief": "Four independent crimson metal box galleries turn slightly above the dark podium, long concrete stairs and open science plaza. Preserve their red roof silhouette and broad gaps. Model the core architectural site.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The +Z plaza approach is approximately south-southwest toward Universidad station, based on the museum and station map points. Confirm the four hall polygons and plaza cut before choosing a native anchor and heading."
+  },
+  "sourceFacts": {
+    "opened": 2007,
+    "reportedWholeFacilityFloorAreaSquareMeters": 17889,
+    "upperRedGalleryVolumes": 4
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.parqueexplora.org/aprende/la-arquitectura-de-explora",
+    "https://maps.me/maps/country-colombia/city-medellin-344799743/",
+    "https://catalogo.idpc.gov.co/opac-tmpl/cendoc/apariencia%20cendoc/site/images/publicaciones/premiors16weblj.pdf#page=180",
+    "https://www.medellin.travel/wp-content/uploads/2024/09/Parque-Explora.pdf",
+    "https://en.wikipedia.org/wiki/Universidad_station_(Medell%C3%ADn)"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -75.56565,
+      6.270413
+    ],
+    "heading": -0.18,
+    "groundModelY": 0,
+    "source": "https://maps.me/maps/country-colombia/city-medellin-344799743/",
+    "sourceDocument": "site-reference.json",
+    "note": "The +Z plaza approach is approximately south-southwest toward Universidad station, based on the museum and station map points. Confirm the four hall polygons and plaza cut before choosing a native anchor and heading. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d3/d34/parque_explora_medellin/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "cladding": {
+        "graph": "metal_painted",
+        "slot": "wall",
+        "roughness": 0.76,
+        "metallic": 0.12
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.8,
+        "metallic": 0.15
+      },
+      "concrete": {
+        "graph": "concrete_panel",
+        "slot": "foundation",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.78,
+        "metallic": 0.12
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.47,
+        "metallic": 0.12,
+        "name": "Steel-blue tinted glazing"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "cladding": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.76,
+            "metallic": 0.12
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0.15
+          },
+          "concrete": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0.12
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.47,
+            "metallic": 0.12,
+            "name": "Steel-blue tinted glazing"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        105,
+        83,
+        151
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -95,
+        56,
+        -135
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        27,
+        15,
+        66
+      ],
+      "lookAt": [
+        20,
+        9,
+        18
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    124,
+    21.229999542236328,
+    69
+  ],
+  "actualBounds": {
+    "min": [
+      -62,
+      0,
+      -35
+    ],
+    "max": [
+      62,
+      21.229999542236328,
+      34
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2068,
+    "vertices": 4136,
+    "materials": 5,
+    "bytes": 176908,
+    "sha256": "sha256:bdb9b86b1970ccc34314d32fdadcb52b5340640239c85e0850bd4fff911d4986"
+  }
+}

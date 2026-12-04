@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.flood_control_memorial_harbin",
+  "kind": "static-structure",
+  "title": "Harbin Flood Control Victory Memorial Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.flood_control_memorial_harbin",
+        "output": "assets/places/yb/yb4/flood_control_memorial_harbin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fcaa766e6dc39b28f0bd72f9257ab3d5daf3bba504a2acfcd9dd8577b9ee7d24"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/flood-memorial.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

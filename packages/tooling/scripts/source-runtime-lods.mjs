@@ -202,7 +202,8 @@ export async function buildModelLandmarkLods(sidecarPath, options = {}) {
     );
     if (current.every(Boolean)) return before.runtimeLods;
   }
-  await buildBase(sidecarPath, options);
+  // The source-local skyline below replaces level 0, so the base derives none.
+  await buildBase(sidecarPath, { ...options, skyline: false });
   const sidecar = JSON.parse(await readFile(sidecarPath));
   const builder = new MeshBufferBuilder();
   const authoring = data.definition.surfaces

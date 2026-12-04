@@ -33,7 +33,7 @@
         "min": 0.2,
         "max": 0.3
       },
-      "exposeOnSlope": true
+      "exposeOnSlope": false
     },
     "wings": {
       "split": "none",
@@ -57,6 +57,17 @@
     "complexFootprint": "wings",
     "choices": [
       {
+        "type": "hip",
+        "weight": 3.4,
+        "pitchDeg": {
+          "min": 24,
+          "max": 34
+        },
+        "when": {
+          "levelsMax": 3
+        }
+      },
+      {
         "type": "gable",
         "weight": 2.55,
         "pitchDeg": {
@@ -68,7 +79,7 @@
         }
       },
       {
-        "type": "hip",
+        "type": "gablet",
         "weight": 1.7,
         "pitchDeg": {
           "min": 24,
@@ -178,12 +189,12 @@
     "roof": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+          "ref": "matgraph:molen.worldgen.material.tile_pantile",
           "weight": 5,
-          "palette": "roof_tile_ceramic",
+          "palette": "roof_tile_pantile",
           "uvScale": [
             2.4,
-            2.4
+            2
           ]
         },
         {
@@ -384,10 +395,26 @@
         "lightness": 0.025
       }
     },
-    "roof_tile_ceramic": {
+    "roof_tile_pantile": {
       "entries": [
         {
-          "color": "#9d5d45",
+          "color": "#c06c48",
+          "weight": 1
+        },
+        {
+          "color": "#b9603f",
+          "weight": 1
+        },
+        {
+          "color": "#c9774f",
+          "weight": 1
+        },
+        {
+          "color": "#a85a3e",
+          "weight": 1
+        },
+        {
+          "color": "#b8755a",
           "weight": 1
         },
         {
@@ -395,15 +422,7 @@
           "weight": 1
         },
         {
-          "color": "#a3684f",
-          "weight": 1
-        },
-        {
           "color": "#7d5347",
-          "weight": 1
-        },
-        {
-          "color": "#6b5a52",
           "weight": 1
         }
       ],
@@ -453,24 +472,32 @@
     "regional_roof": {
       "entries": [
         {
-          "color": "#9d5d45",
-          "weight": 11.1
+          "color": "#c06c48",
+          "weight": 7.9
+        },
+        {
+          "color": "#b9603f",
+          "weight": 7.9
+        },
+        {
+          "color": "#c9774f",
+          "weight": 7.9
+        },
+        {
+          "color": "#a85a3e",
+          "weight": 7.9
+        },
+        {
+          "color": "#b8755a",
+          "weight": 7.9
         },
         {
           "color": "#955a48",
-          "weight": 11.1
-        },
-        {
-          "color": "#a3684f",
-          "weight": 11.1
+          "weight": 7.9
         },
         {
           "color": "#7d5347",
-          "weight": 11.1
-        },
-        {
-          "color": "#6b5a52",
-          "weight": 11.1
+          "weight": 7.9
         },
         {
           "color": "#7b8387",

@@ -1,0 +1,230 @@
+{
+  "id": "zhengzhou_grand_theater",
+  "assetId": "molen.worldgen.structure.zhengzhou_grand_theater",
+  "wikidataId": "Q106321661",
+  "title": "Zhengzhou Grand Theater",
+  "category": "theatre",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 113.54453,
+    "latitude": 34.74354
+  },
+  "visualBrief": "A low long theater in the shape of a folded silver vessel, with tilted sails opening around deep glazed slots over a broad stone entry.",
+  "size": [
+    207.2896957397461,
+    53.5,
+    165.40379333496094
+  ],
+  "actualBounds": {
+    "min": [
+      -102.5479965209961,
+      -3.5,
+      -81.45379638671875
+    ],
+    "max": [
+      104.74169921875,
+      50,
+      83.94999694824219
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X east along the long sculptural envelope",
+    "front": "+Z approximately south toward the primary ceremonial entrance",
+    "origin": "Grade beneath the mapped grand theater"
+  },
+  "sourceFacts": {
+    "address": "Xuesong South Road and Danshui Avenue, Zhongyuan",
+    "designArchitect": "Harbin Institute of Technology Architectural Design and Research Institute",
+    "reportedCompletionYear": 2020,
+    "structuralEnvelopeSpansMeters": [
+      200,
+      140
+    ],
+    "publishedHeightMeters": 50,
+    "concept": "sails and an art vessel on the Yellow River"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://architectureprize.com/winners/winner.php?id=5634",
+    "https://www.archina.com/index.php?a=show&g=works&id=7350&m=index",
+    "https://www.archcollege.com/50940.html",
+    "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202205/019657_20220531_CBV0.pdf#page=124",
+    "https://www.zhengzhou.gov.cn/view45/6668986.jhtml",
+    "https://mapcarta.com/W919204765",
+    "https://commons.wikimedia.org/wiki/File:Entrance_of_Zhengzhou_Grand_Theater.jpg",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      113.54453,
+      34.74354
+    ],
+    "heading": 0.1803209889732073,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W919204765",
+    "note": "Retained two-tile exact podium footprint and southward bearing from the geotagged main entrance photograph. Main stair is aligned to the retained normal viewer grade."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Published 200 by 140 m structural spans and 50 m height inform the model envelope. Silver roof plates, triangular slopes and glazing bars are medium-fi interpretations.",
+    "The four program chambers are expressed through outside volumes and glazing. Interior staging and the surrounding institutional plazas are outside this asset.",
+    "Exterior stair rise and stone finish are approximate at the reviewed local terrain. Public interiors and the wider civic grounds are separate."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-entrance-and-sails",
+      "position": [
+        -20,
+        8,
+        117
+      ],
+      "lookAt": [
+        0,
+        20,
+        43
+      ],
+      "fov": 63
+    },
+    {
+      "name": "long-ship-envelope",
+      "position": [
+        -162,
+        81,
+        126
+      ],
+      "lookAt": [
+        0,
+        18,
+        6
+      ],
+      "fov": 54
+    },
+    {
+      "name": "glazed-gaps-and-silver-roofs",
+      "position": [
+        113,
+        122,
+        -91
+      ],
+      "lookAt": [
+        1,
+        24,
+        1
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/ww0/zhengzhou_grand_theater/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.57,
+        "metallic": 0.18
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.12
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#506972",
+        "name": "deep glazed fissures",
+        "roughness": 0.28,
+        "metallic": 0.16
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.57,
+            "metallic": 0.18
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.12
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#506972",
+            "name": "deep glazed fissures",
+            "roughness": 0.28,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3667,
+    "vertices": 7409,
+    "materials": 5,
+    "bytes": 313992,
+    "sha256": "sha256:bec7dc32a989f61d6159ceea7a96135e516c5e4a6176dff3fafe66995b6fc6ff"
+  }
+}

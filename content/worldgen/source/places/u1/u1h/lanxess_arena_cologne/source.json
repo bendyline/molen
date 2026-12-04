@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lanxess_arena_cologne",
+  "kind": "static-structure",
+  "title": "LANXESS Arena",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lanxess_arena_cologne",
+        "output": "assets/places/u1/u1h/lanxess_arena_cologne/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:af48e6258e2d07ded76b432c09aa15e8a2ad512c5c527da12a9199a21e06a11a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "id": "padmanabhaswamy_temple_thiruvananthapuram",
+  "assetId": "molen.worldgen.structure.padmanabhaswamy_temple_thiruvananthapuram",
+  "title": "Sree Padmanabhaswamy Temple",
+  "category": "Hindu temple complex",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.94361,
+    "latitude": 8.482793
+  },
+  "visualBrief": "The seven tapering stories and vaulted crest of the east gopuram rise over a stone approach. Low Kerala tiled halls and precinct walls establish the exterior context behind it.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the documented east gopuram and public steps.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "reportedGopuramHeightMeters": 30.48,
+    "towerStories": 7,
+    "precinctDimensionsFeet": [
+      570,
+      510
+    ]
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://townplanning.kerala.gov.in/wp-content/uploads/2018/12/kth.pdf#page=1",
+    "https://www.keralatourism.org/temples/thiruvananthapuram/sree-padmanabhaswamy",
+    "https://www.sanskrit.nic.in/books_archive/025_Tantra_Literature_of_Kerala_of_Dr_NP_Unni.pdf#page=411",
+    "https://document.kerala.gov.in/documents/governmentorders/govtorder0611202311%3A47%3A36.pdf#page=43",
+    "https://commons.wikimedia.org/wiki/File:Eastern_Tower_Gopuram_-_Padmanabha_Swamy_Temple_Trivandrum_Kerala_India4.jpg",
+    "https://whc.unesco.org/en/statesparties/in/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26state%3Din",
+    "https://www.keralatourism.org/temples/thiruvananthapuram/sree-padmanabhaswamy"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      76.94361,
+      8.482793
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.keralatourism.org/temples/thiruvananthapuram/sree-padmanabhaswamy",
+    "sourceDocument": "site-reference.json",
+    "note": "Kerala Tourism publishes the temple reference point. The state heritage guide documents the eastern gopuram and compound dimensions. The separate gate location, precinct fit, neighboring pond and forecourt grade await native checks."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t9/t9w/padmanabhaswamy_temple_thiruvananthapuram/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "plinth": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "pale": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.88
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.61,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Published tower height and nominal compound dimensions set scale. Inner roofs, sculpture and gate-to-sanctum offsets are exterior estimates. The adjacent pond is outside this model.",
+    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        145,
+        60,
+        168
+      ],
+      "lookAt": [
+        0,
+        7,
+        23
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -145,
+        90,
+        -130
+      ],
+      "lookAt": [
+        0,
+        7,
+        23
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        33,
+        17,
+        134
+      ],
+      "lookAt": [
+        0,
+        6,
+        23
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    155.39999389648438,
+    30.79999953508377,
+    186.71499633789062
+  ],
+  "actualBounds": {
+    "min": [
+      -77.69999694824219,
+      -0.3199999928474426,
+      -86.875
+    ],
+    "max": [
+      77.69999694824219,
+      30.479999542236328,
+      99.83999633789062
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10064,
+    "vertices": 19360,
+    "materials": 6,
+    "bytes": 821568,
+    "sha256": "sha256:99b990a2aedd8ee92b53562a373c3f0a9734546dca466498ca2fb6851563e849"
+  }
+}

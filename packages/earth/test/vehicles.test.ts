@@ -1,11 +1,25 @@
-import { AmbientAgent, agentRotation, installAmbient } from '@bendyline/molen-ambient/kernel';
+import { readFileSync } from 'node:fs';
+import {
+  AmbientAgent,
+  agentRotation,
+  carOccupants,
+  fmix32,
+  installAmbient,
+} from '@bendyline/molen-ambient/kernel';
 import { createParkedVehicleBatch, isParkedVehicleHidden } from '@bendyline/molen-client/vehicles';
-import { VehicleInput, VehicleState } from '@bendyline/molen-kernel/vehicles';
-import { Transform } from '@bendyline/molen-kernel/world';
+import { createTypeLibrary } from '@bendyline/molen-kernel/content';
+import {
+  VehicleInput,
+  VehicleState,
+  type VehicleStateData,
+  vehicleRotation,
+} from '@bendyline/molen-kernel/vehicles';
+import { componentHandle, Transform } from '@bendyline/molen-kernel/world';
 import type { VehicleData, VehiclePlacement } from '@bendyline/molen-schema';
 import { tagTerrainObject } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
+import { ambientContentFromTypes, EarthAmbient } from '../src/client/ambient';
 import { EarthVehicles } from '../src/client/vehicles';
 import { ENTITY_TYPES } from './entity-types';
 
@@ -507,6 +521,195 @@ describe('earth vehicles', () => {
     expect(vehicles.trafficSolids()).toHaveLength(3);
     vehicles.dispose();
   });
+  describe('the people in a taken traffic car', () => {
+    const content = ambientContentFromTypes(ENTITY_TYPES, async () => undefined);
+    const seats = content.occupants?.[SEDAN] ?? [];
+    /** A traffic seed whose sedan carries `count` people. */
+    const seedFor = (count: number): number => {
+      for (let i = 1; i < 10_000; i++) {
+        const seed = fmix32(i);
+        if (carOccupants(seed, seats).length === count) return seed;
+      }
+      throw new Error(`No seed seats ${count}`);
+    };
+    /** Vehicles and ambient life sharing a world, with (or without) a street under the traffic car. */
+    const street = (
+      options: { sidewalks?: boolean; loadModel?: () => Promise<THREE.Object3D> } = {},
+    ) => {
+      const root = new THREE.Group();
+      let ambient: EarthAmbient | undefined;
+      const vehicles = new EarthVehicles({
+        root,
+        sampleHeight: () => 0,
+        loadModel: options.loadModel ?? (async () => new THREE.Group()),
+        types: ENTITY_TYPES,
+        occupants: () => ambient,
+      });
+      ambient = new EarthAmbient({
+        world: vehicles.world,
+        parent: root,
+        settings: { rail: false, aircraft: false, boats: false },
+        content,
+      });
+      if (options.sidewalks !== false)
+        ambient.handle.addDocument({
+          format: 'molen/transport-network@1',
+          sidewalks: true,
+          ways: [
+            {
+              class: 'road',
+              subclass: 'residential',
+              points: [
+                [900, 2020],
+                [1300, 2020],
+              ],
+            },
+          ],
+        });
+      vehicles.sync(0);
+      return { vehicles, ambient };
+    };
+    const Figure = componentHandle('figure');
+    const walkers = (vehicles: EarthVehicles) =>
+      [...vehicles.world.query(AmbientAgent, Transform)]
+        .filter(([, agent]) => agent.kind === 'pedestrian')
+        .map(([id, agent, t]) => ({ id, agent, pos: t.pos }));
+    const shown = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+    it('step out onto the pavement as its model shows, looking as they did inside', async () => {
+      const { vehicles, ambient } = street();
+      const seed = seedFor(3);
+      const walker = traffic(vehicles);
+      vehicles.world.patch(TRAFFIC, AmbientAgent, { seed });
+      const people = ambient.occupantsOf({ type: SEDAN, seed });
+      expect(people).toHaveLength(3);
+      expect(vehicles.openDoor(walker)).toBe(true);
+      // Still in the traffic car until its stand-in's model shows.
+      expect(walkers(vehicles)).toHaveLength(0);
+      await shown();
+      expect(vehicles.world.exists(TRAFFIC)).toBe(false);
+      const out = walkers(vehicles);
+      expect(out).toHaveLength(3);
+      const network = ambient.handle.network;
+      for (const [i, person] of people.entries()) {
+        const one = out.find(({ agent }) => agent.seed === person.seed);
+        expect(one, `occupant ${i}`).toBeDefined();
+        expect(one?.agent.type).toBe(person.type);
+        expect(vehicles.world.get(one?.id ?? '', Figure)).toMatchObject({ ...person.figure });
+        expect(network.lane(one?.agent.lane ?? '')?.class).toBe('walk');
+        // Beside the car, off the carriageway, on the side of the car their seat is on.
+        const [x, , z] = one?.pos ?? [0, 0, 0];
+        expect(Math.abs(x - 1000)).toBeLessThan(6);
+        expect(Math.abs(z - 2020)).toBeGreaterThan(2.5);
+        expect(Math.abs(z - 2020)).toBeLessThan(9);
+        // Facing +x, the car's left (+x in its own frame) is -z.
+        if (person.seat.position[0] !== 0)
+          expect(Math.sign(z - 2020)).toBe(-Math.sign(person.seat.position[0]));
+      }
+      // Nobody stands on anyone else.
+      for (const a of out)
+        for (const b of out)
+          if (a.id < b.id)
+            expect(Math.hypot(a.pos[0] - b.pos[0], a.pos[2] - b.pos[2])).toBeGreaterThan(1);
+      // The car is theirs no longer: one more press boards it.
+      expect(vehicles.enter(walker)).toBe(true);
+      expect(walkers(vehicles)).toHaveLength(3);
+      ambient.dispose();
+      vehicles.dispose();
+    });
+
+    it('step out when one press boards the car before its model shows', async () => {
+      const { vehicles, ambient } = street();
+      const seed = seedFor(2);
+      const walker = traffic(vehicles);
+      vehicles.world.patch(TRAFFIC, AmbientAgent, { seed });
+      expect(vehicles.enter(walker)).toBe(true);
+      expect(vehicles.mountedId).toBeDefined();
+      expect(walkers(vehicles)).toHaveLength(0);
+      await shown();
+      expect(vehicles.world.exists(TRAFFIC)).toBe(false);
+      expect(walkers(vehicles)).toHaveLength(2);
+      ambient.dispose();
+      vehicles.dispose();
+    });
+
+    it('stay in a car whose stand-in never shows', async () => {
+      const { vehicles, ambient } = street({
+        loadModel: async () => {
+          throw new Error('no model');
+        },
+      });
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+      try {
+        const walker = traffic(vehicles);
+        vehicles.world.patch(TRAFFIC, AmbientAgent, { seed: seedFor(3) });
+        expect(vehicles.openDoor(walker)).toBe(true);
+        await shown();
+        expect(vehicles.world.exists(TRAFFIC)).toBe(true);
+        expect(walkers(vehicles)).toHaveLength(0);
+      } finally {
+        error.mockRestore();
+        ambient.dispose();
+        vehicles.dispose();
+      }
+    });
+
+    it('are others when a car they left drives on, and the same where they could not get out', async () => {
+      // On a street: the people walked away, so the car that rejoins traffic carries others.
+      const first = street();
+      const seed = seedFor(2);
+      let walker = traffic(first.vehicles);
+      first.vehicles.world.patch(TRAFFIC, AmbientAgent, { seed });
+      expect(first.vehicles.openDoor(walker)).toBe(true);
+      await shown();
+      expect(walkers(first.vehicles)).toHaveLength(2);
+      first.vehicles.sync(performance.now() + 1000, [1000, 1.7, 2200]);
+      const back = first.vehicles.world.get(TRAFFIC, AmbientAgent);
+      expect(back).toMatchObject({ type: SEDAN, color: '#8c1f1f', state: 'wait' });
+      expect(back?.seed).not.toBe(seed);
+      first.ambient.dispose();
+      first.vehicles.dispose();
+      // No footway within reach: nobody appears, and the car keeps its people.
+      const second = street({ sidewalks: false });
+      walker = traffic(second.vehicles);
+      second.vehicles.world.patch(TRAFFIC, AmbientAgent, { seed });
+      expect(second.vehicles.openDoor(walker)).toBe(true);
+      await shown();
+      expect(second.vehicles.world.exists(TRAFFIC)).toBe(false);
+      expect(walkers(second.vehicles)).toHaveLength(0);
+      second.vehicles.sync(performance.now() + 1000, [1000, 1.7, 2200]);
+      expect(second.vehicles.world.get(TRAFFIC, AmbientAgent)?.seed).toBe(seed);
+      second.ambient.dispose();
+      second.vehicles.dispose();
+    });
+
+    it('stay unseen with people in cars turned off', async () => {
+      const root = new THREE.Group();
+      let ambient: EarthAmbient | undefined;
+      const vehicles = new EarthVehicles({
+        root,
+        sampleHeight: () => 0,
+        loadModel: async () => new THREE.Group(),
+        types: ENTITY_TYPES,
+        occupants: () => ambient,
+      });
+      ambient = new EarthAmbient({
+        world: vehicles.world,
+        parent: root,
+        settings: { rail: false, aircraft: false, boats: false, occupants: false },
+        content,
+      });
+      const seed = seedFor(3);
+      expect(ambient.occupantsOf({ type: SEDAN, seed })).toEqual([]);
+      const walker = traffic(vehicles);
+      vehicles.world.patch(TRAFFIC, AmbientAgent, { seed });
+      expect(vehicles.openDoor(walker)).toBe(true);
+      await shown();
+      expect(walkers(vehicles)).toHaveLength(0);
+      ambient.dispose();
+      vehicles.dispose();
+    });
+  });
   it('keeps the queue behind a taken traffic car clear of it, and lets it go once driven away', async () => {
     const { vehicles } = setup();
     const ambient = installAmbient(vehicles.world, { classes: ['car'] });
@@ -739,5 +942,290 @@ it('keeps parked cars asleep where they were parked, on a deck the car collision
     });
   } finally {
     vehicles.dispose();
+  }
+});
+
+it('adds the rider lean to the steering of a cycle and leaves a car alone', () => {
+  const types = createTypeLibrary(
+    ['entities.types.json', 'vehicle.types.json', 'cycle.types.json'].map((name) =>
+      JSON.parse(
+        readFileSync(new URL(`../../../content/entities/types/${name}`, import.meta.url), 'utf8'),
+      ),
+    ),
+  );
+  const cycle = types
+    .idsWith('vehicle')
+    .find((id) => types.component<VehicleData>(id, 'vehicle').spec.cycle !== undefined);
+  if (cycle === undefined) throw new Error('No cycle type in the entities content');
+  const vehicles = new EarthVehicles({
+    root: new THREE.Group(),
+    sampleHeight: () => 0,
+    loadModel: async () => new THREE.Group(),
+    types,
+  });
+  try {
+    const steering = (id: string, steer: number, lean: number): number | undefined => {
+      vehicles.update(1 / 60, { throttle: 0, steering: steer, brake: true }, lean);
+      return vehicles.world.get(id, VehicleInput)?.steering;
+    };
+    const bike = vehicles.spawn(cycle, [0, 0, 0], 0) as string;
+    expect(vehicles.board(bike)).toBe(true);
+    // A ridden machine's steering asks for a lean, so the rider's own adds to it, within a full one.
+    expect(steering(bike, 0, 0)).toBe(0);
+    expect(steering(bike, 0, -1)).toBe(-1);
+    expect(steering(bike, 0.25, 0.5)).toBeCloseTo(0.75);
+    expect(steering(bike, 0.8, 0.5)).toBe(1);
+    expect(vehicles.exit()).toBeDefined();
+    const car = vehicles.spawn(SEDAN, [20, 0, 0], 0) as string;
+    expect(vehicles.board(car)).toBe(true);
+    expect(steering(car, 0.25, 0.5)).toBe(0.25);
+    expect(steering(car, 0, 1)).toBe(0);
+  } finally {
+    vehicles.dispose();
+  }
+});
+
+describe('getting out of a crashed car', () => {
+  /** Flat ground, and a tree at x 0, z 60: a trunk and a cone crown from `crownBase` up. */
+  function grove(crownBase = 3): THREE.Group {
+    const root = new THREE.Group();
+    const material = new THREE.MeshBasicMaterial();
+    root.add(new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), material));
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.35, 6, 8), material);
+    trunk.position.set(0, 3, 60);
+    const crown = new THREE.Mesh(new THREE.ConeGeometry(3, 7, 8), material);
+    crown.position.set(0, crownBase + 3.5, 60);
+    root.add(trunk, crown);
+    root.updateMatrixWorld(true);
+    return root;
+  }
+  /** A driven sedan, put where a crash left it: off its wheels at `pos`, pitched and rolled. */
+  function wreck(
+    root: THREE.Group,
+    pos: [number, number, number],
+    pitch: number,
+    roll = 0,
+  ): { vehicles: EarthVehicles; id: string } {
+    const vehicles = new EarthVehicles({
+      root,
+      sampleHeight: () => 0,
+      loadModel: async () => new THREE.Group(),
+      types: ENTITY_TYPES,
+    });
+    const id = vehicles.spawn(SEDAN, [0, 0, 0], 0) as string;
+    expect(vehicles.board(id)).toBe(true);
+    vehicles.world.patch(id, Transform, { pos, rot: vehicleRotation(0, pitch, roll) });
+    vehicles.world.set(id, VehicleState, {
+      ...(vehicles.world.get(id, VehicleState) as VehicleStateData),
+      pitch,
+      roll,
+      freeBody: { velocity: [0, 0, 0], omega: [0, 0, 0] },
+    });
+    return { vehicles, id };
+  }
+  const braking = (vehicles: EarthVehicles, frames: number): void => {
+    for (let i = 0; i < frames; i++)
+      vehicles.update(1 / 60, { throttle: 0, steering: 0, brake: true });
+  };
+
+  it.each([
+    // Caught in the crown, four meters up: it hangs there, and once said it was speeding up.
+    ['caught in the crown', 2, [0, 4, 60], -0.3, 0.2],
+    // Nose up against the trunk under a crown low enough to cover both doors.
+    ['nose up under a low crown', 1.5, [0, 2, 58.7], -1.1, 0],
+  ] as const)('lets the driver out of a sedan %s, onto the ground beside it', (_, base, pos, pitch, roll) => {
+    const { vehicles, id } = wreck(grove(base), [...pos], pitch, roll);
+    try {
+      braking(vehicles, 120);
+      const lying = vehicles.world.get(id, Transform)?.pos ?? [0, 0, 0];
+      const feet = vehicles.exit();
+      expect(vehicles.message).toBe('');
+      expect(feet).toBeDefined();
+      expect(vehicles.mountedId).toBeUndefined();
+      const [x, y, z] = feet as [number, number, number];
+      expect(y).toBeCloseTo(0.02, 6);
+      expect(Math.hypot(x - lying[0], z - lying[2])).toBeGreaterThan(1);
+      // Not inside the trunk.
+      expect(Math.hypot(x, z - 60)).toBeGreaterThan(0.7);
+    } finally {
+      vehicles.dispose();
+    }
+  });
+
+  it('lets the driver out of a car that reports speed it is not moving at', () => {
+    const { vehicles, id } = wreck(grove(), [0, 1.5, 55], 0, Math.PI);
+    try {
+      const jam = (): void => {
+        braking(vehicles, 1);
+        vehicles.world.patch(id, VehicleState, { speed: 5 });
+      };
+      jam();
+      // Not yet seen to hold still: it might be moving.
+      expect(vehicles.exit()).toBeUndefined();
+      expect(vehicles.message).toBe('Wait for it to come to rest');
+      for (let i = 0; i < 60; i++) jam();
+      expect(vehicles.exit()).toBeDefined();
+      expect(vehicles.mountedId).toBeUndefined();
+    } finally {
+      vehicles.dispose();
+    }
+  });
+
+  it('climbs out of a stopped car boxed in on its wheels when asked again', () => {
+    // A low roof over everything within 15 m: no door, and no ground around, has room to stand.
+    const root = grove();
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(30, 0.4, 30), new THREE.MeshBasicMaterial());
+    roof.position.set(0, 1.8, 0);
+    root.add(roof);
+    root.updateMatrixWorld(true);
+    const vehicles = new EarthVehicles({
+      root,
+      sampleHeight: () => 0,
+      loadModel: async () => new THREE.Group(),
+      types: ENTITY_TYPES,
+    });
+    try {
+      const id = vehicles.spawn(SEDAN, [0, 0, 0], 0) as string;
+      expect(vehicles.board(id)).toBe(true);
+      // Just stopped: drive out of it.
+      expect(vehicles.exit()).toBeUndefined();
+      expect(vehicles.message).toBe('Exit blocked — move to an open space');
+      braking(vehicles, 60);
+      // Asked again while it stands still: out, onto the ground beside it.
+      const feet = vehicles.exit();
+      expect(feet).toBeDefined();
+      expect(feet?.[1]).toBeCloseTo(0.02, 6);
+      expect(Math.abs(feet?.[0] ?? 0)).toBeGreaterThan(0.91);
+
+      // Stopped a while before the first try, it says the next one climbs out.
+      expect(vehicles.board(id)).toBe(true);
+      braking(vehicles, 60);
+      expect(vehicles.exit()).toBeUndefined();
+      expect(vehicles.message).toBe('Doors blocked — try again to climb out');
+      expect(vehicles.exit()).toBeDefined();
+    } finally {
+      vehicles.dispose();
+    }
+  });
+});
+
+it('reports what is wrong with a car nobody is in, and repairs it where it lies', () => {
+  const vehicles = new EarthVehicles({
+    root: new THREE.Group(),
+    sampleHeight: () => 0,
+    loadModel: async () => new THREE.Group(),
+    types: ENTITY_TYPES,
+  });
+  try {
+    const id = vehicles.spawn(SEDAN, [0, 0, 0], 0) as string;
+    expect(vehicles.damage(id)).toEqual({ broken: 0, overturned: false });
+    // Whole: nothing to repair.
+    expect(vehicles.repair(id)).toBe(false);
+    // A wheel off and the car at rest on its roof, nobody aboard.
+    vehicles.world.patch(id, Transform, {
+      pos: [3, 1.4, 4],
+      rot: vehicleRotation(0.5, 0, Math.PI),
+    });
+    vehicles.world.set(id, VehicleState, {
+      ...(vehicles.world.get(id, VehicleState) as VehicleStateData),
+      yaw: 0.5,
+      roll: Math.PI,
+      damage: { 'wheel-front-right': { integrity: 0, detached: true } },
+      freeBody: { velocity: [0, 0, 0], omega: [0, 0, 0] },
+    });
+    expect(vehicles.damage(id)).toEqual({ broken: 1, overturned: true });
+    // Still sliding: not yet.
+    vehicles.world.set(id, VehicleState, {
+      ...(vehicles.world.get(id, VehicleState) as VehicleStateData),
+      freeBody: { velocity: [4, 0, 0], omega: [0, 0, 0] },
+    });
+    expect(vehicles.repair(id)).toBe(false);
+    vehicles.world.set(id, VehicleState, {
+      ...(vehicles.world.get(id, VehicleState) as VehicleStateData),
+      freeBody: { velocity: [0, 0, 0], omega: [0, 0, 0] },
+    });
+    expect(vehicles.repair(id)).toBe(true);
+    expect(vehicles.damage(id)).toEqual({ broken: 0, overturned: false });
+    const t = vehicles.world.get(id, Transform);
+    expect(t?.pos[1]).toBeCloseTo(0, 6);
+    expect(vehicles.world.get(id, VehicleState)?.yaw).toBeCloseTo(0.5, 6);
+    expect(vehicles.damage('no-such-car')).toBeUndefined();
+    expect(vehicles.repair('no-such-car')).toBe(false);
+    // The recover key does the same for the car being driven.
+    expect(vehicles.recover()).toBe(false);
+  } finally {
+    vehicles.dispose();
+  }
+});
+
+it('lays a live cluster on the driven car: a numbered speedometer left, the tachometer right', async () => {
+  // A 2D canvas that takes any drawing.
+  class Canvas {
+    constructor(
+      public width: number,
+      public height: number,
+    ) {}
+    getContext(): unknown {
+      return new Proxy(
+        { canvas: this, measureText: (text: string) => ({ width: text.length * 10 }) },
+        {
+          get: (target, key) => (key in target ? target[key as keyof typeof target] : () => {}),
+          set: () => true,
+        },
+      );
+    }
+  }
+  vi.stubGlobal('OffscreenCanvas', Canvas);
+  const eye = ENTITY_TYPES.component<VehicleData>(SEDAN, 'vehicle').spec.driverEye;
+  // Two 53 mm dials ahead of the driver, the live needle on the right one (model -X).
+  const face = new THREE.MeshStandardMaterial({ name: 'cabin-dial' });
+  const [x, y, z] = [eye[0], eye[1] - 0.21, eye[2] + 0.376];
+  const cabin = new THREE.Group().add(
+    new THREE.Mesh(
+      new THREE.CircleGeometry(0.053, 32).rotateY(Math.PI).translate(x - 0.0625, y, z),
+      face,
+    ),
+    new THREE.Mesh(
+      new THREE.CircleGeometry(0.053, 32).rotateY(Math.PI).translate(x + 0.0625, y, z),
+      face,
+    ),
+  );
+  const needle = new THREE.Group();
+  needle.name = 'speed-needle';
+  needle.position.set(x - 0.0625, y, z - 0.011);
+  needle.add(new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.002, 0.002), face));
+  cabin.add(needle);
+  const vehicles = new EarthVehicles({
+    root: new THREE.Group(),
+    sampleHeight: () => 0,
+    loadModel: async () => new THREE.Group().add(cabin),
+    types: ENTITY_TYPES,
+  });
+  try {
+    const id = vehicles.spawn(SEDAN, [0, 0.3, 0], 0, { retain: true }) as string;
+    for (let i = 0; i < 4; i++) await Promise.resolve();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    vehicles.render();
+    expect(cabin.getObjectByName('vehicle-cluster-speedometer')).toBeUndefined();
+    expect(vehicles.board(id)).toBe(true);
+    for (let i = 0; i < 120; i++)
+      vehicles.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+    vehicles.render();
+    const speedometer = cabin.getObjectByName('vehicle-cluster-speedometer');
+    expect(speedometer?.getWorldPosition(new THREE.Vector3()).x).toBeCloseTo(x + 0.0625, 3);
+    expect(cabin.getObjectByName('vehicle-cluster-tachometer')).toBeDefined();
+    expect(needle.visible).toBe(false);
+    // Under way, both needles stand off zero.
+    for (const name of ['vehicle-cluster-speedometer', 'vehicle-cluster-tachometer'])
+      expect(
+        cabin.getObjectByName(name)?.getObjectByName('vehicle-cluster-needle')?.rotation.z,
+      ).toBeLessThan(Math.PI * 0.75 - 0.05);
+    vehicles.release();
+    vehicles.render();
+    expect(cabin.getObjectByName('vehicle-cluster-speedometer')).toBeUndefined();
+    expect(needle.visible).toBe(true);
+  } finally {
+    vehicles.dispose();
+    vi.unstubAllGlobals();
   }
 });

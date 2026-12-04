@@ -1,0 +1,195 @@
+{
+  "id": "jk_temple_kanpur",
+  "assetId": "molen.worldgen.structure.jk_temple_kanpur",
+  "title": "JK Temple",
+  "category": "temple",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.30611,
+    "latitude": 26.47346
+  },
+  "visualBrief": "The white tiered temple presents a main 175-foot shikhara with four smaller shrines, low mandapa roofs and a broad entrance stair.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the provisional east forecourt. Local Y 0 is the first stair.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 53.34,
+    "componentShrines": 5,
+    "heightBasis": "Temple operator gives 175 ft for the central steeple."
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://jktemple.com/architecture",
+    "https://kanpurnagar.nic.in/tourist-place/jk-temple/",
+    "https://commons.wikimedia.org/wiki/File:JK_Temple(Juggilal_Kamlapati_temple)_is_a_temple_in_the_Indian_city_of_Kanpur.It_is_considered_to_be_a_unique_blend_of_ancient_and_modern_architecture.jpg",
+    "https://mapcarta.com/W115974307",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.30611,
+      26.47346
+    ],
+    "heading": 1.57,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/115974307",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W115974307 names and encloses the full triangular temple grounds. Its representative point is provisional for the main building. The east-west grounds, surrounding pools and main stair inform the approximate arrival axis. A separate structural outline, forecourt bearing and stair grade need native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tu9/jk_temple_kanpur/models/radhakrishna-temple.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "ornament": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "tower": {
+            "slot": "roof",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "shadow": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The asset represents the main temple and its stair. The grounds and three reflecting pools are separate.",
+    "The owner provides overall central height and shrine roles. Temple width, subsidiary roof sizes and approach placement use visual estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "temple-entrance",
+      "position": [
+        33,
+        26,
+        113
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "raised-stair",
+      "position": [
+        -18,
+        7,
+        48
+      ],
+      "lookAt": [
+        0,
+        18,
+        15
+      ],
+      "fov": 69
+    },
+    {
+      "name": "five-roof-towers",
+      "position": [
+        102,
+        88,
+        71
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "rear-temple-range",
+      "position": [
+        -52,
+        44,
+        -92
+      ],
+      "lookAt": [
+        0,
+        19,
+        -3
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    89,
+    53.34000015258789,
+    53.45000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -44.5,
+      0,
+      -22.100000381469727
+    ],
+    "max": [
+      44.5,
+      53.34000015258789,
+      31.350000381469727
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8090,
+    "vertices": 15136,
+    "materials": 5,
+    "bytes": 645188,
+    "sha256": "sha256:ae3a7e6207d291ebc3558a8b9d47df290278becd9402f39b05021b8bf82f9136"
+  }
+}

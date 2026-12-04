@@ -1,0 +1,97 @@
+{
+  "format": "molen/matgraph@1",
+  "size": [256, 256],
+  "seed": 203,
+  "nodes": [
+    { "id": "rib-axis", "type": "gradient", "params": { "kind": "linear", "angleDeg": 0 } },
+    {
+      "id": "rib",
+      "type": "ramp",
+      "input": "rib-axis",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#a8a49c" },
+          { "t": 0.013000000000000001, "color": "#cdc9c1" },
+          { "t": 0.05, "color": "#ffffff" },
+          { "t": 0.087, "color": "#d8d4cc" },
+          { "t": 0.1, "color": "#a8a49c" },
+          { "t": 0.11299999999999999, "color": "#cdc9c1" },
+          { "t": 0.15, "color": "#ffffff" },
+          { "t": 0.187, "color": "#d8d4cc" },
+          { "t": 0.2, "color": "#a8a49c" },
+          { "t": 0.213, "color": "#cdc9c1" },
+          { "t": 0.25, "color": "#ffffff" },
+          { "t": 0.28700000000000003, "color": "#d8d4cc" },
+          { "t": 0.3, "color": "#a8a49c" },
+          { "t": 0.313, "color": "#cdc9c1" },
+          { "t": 0.35, "color": "#ffffff" },
+          { "t": 0.387, "color": "#d8d4cc" },
+          { "t": 0.4, "color": "#a8a49c" },
+          { "t": 0.413, "color": "#cdc9c1" },
+          { "t": 0.45, "color": "#ffffff" },
+          { "t": 0.487, "color": "#d8d4cc" },
+          { "t": 0.5, "color": "#a8a49c" },
+          { "t": 0.513, "color": "#cdc9c1" },
+          { "t": 0.55, "color": "#ffffff" },
+          { "t": 0.587, "color": "#d8d4cc" },
+          { "t": 0.6, "color": "#a8a49c" },
+          { "t": 0.613, "color": "#cdc9c1" },
+          { "t": 0.65, "color": "#ffffff" },
+          { "t": 0.687, "color": "#d8d4cc" },
+          { "t": 0.7, "color": "#a8a49c" },
+          { "t": 0.713, "color": "#cdc9c1" },
+          { "t": 0.75, "color": "#ffffff" },
+          { "t": 0.787, "color": "#d8d4cc" },
+          { "t": 0.8, "color": "#a8a49c" },
+          { "t": 0.8130000000000001, "color": "#cdc9c1" },
+          { "t": 0.85, "color": "#ffffff" },
+          { "t": 0.8869999999999999, "color": "#d8d4cc" },
+          { "t": 0.9, "color": "#a8a49c" },
+          { "t": 0.913, "color": "#cdc9c1" },
+          { "t": 0.95, "color": "#ffffff" },
+          { "t": 0.9869999999999999, "color": "#d8d4cc" },
+          { "t": 1, "color": "#a8a49c" }
+        ]
+      }
+    },
+    {
+      "id": "course",
+      "type": "bricks",
+      "params": { "rows": 6, "cols": 1, "mortarWidth": 0, "offset": 0, "output": "row" }
+    },
+    {
+      "id": "lap",
+      "type": "ramp",
+      "input": "course",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#b0aca4" },
+          { "t": 0.09, "color": "#f3f0ea" },
+          { "t": 0.9, "color": "#ffffff" },
+          { "t": 1, "color": "#ffffff" }
+        ]
+      }
+    },
+    {
+      "id": "each",
+      "type": "bricks",
+      "params": { "rows": 6, "cols": 10, "mortarWidth": 0, "offset": 0, "output": "random" }
+    },
+    { "id": "tone", "type": "levels", "input": "each", "params": { "outMin": 0.84, "outMax": 1 } },
+    {
+      "id": "ribbed",
+      "type": "blend",
+      "inputs": { "a": "rib", "b": "lap" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "out",
+      "type": "blend",
+      "inputs": { "a": "ribbed", "b": "tone" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    { "id": "rough", "type": "const", "params": { "value": 0.86 } },
+    { "id": "normal", "type": "height-to-normal", "input": "rib", "params": { "strength": 0.009 } }
+  ],
+  "outputs": { "baseColor": "out", "roughness": "rough", "normal": "normal" }
+}

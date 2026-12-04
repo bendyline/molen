@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_crystal_london_city_hall",
+  "kind": "static-structure",
+  "title": "City Hall at The Crystal",
+  "files": {
+    "definitions": [
+      "scene.json",
+      "spec.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_crystal_london_city_hall",
+        "output": "assets/places/u1/u10/the_crystal_london_city_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:451cd1e30387e886d0a4df759dda126d78904cd68d82c7afc6c84ef06c06d2e4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/dock-crystals.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "site-reference.json",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json"
+    ]
+  }
+}

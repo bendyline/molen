@@ -1,0 +1,210 @@
+{
+  "id": "tabiat_bridge",
+  "assetId": "molen.worldgen.structure.tabiat_bridge",
+  "title": "Tabiat Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 51.4205,
+    "latitude": 35.75442
+  },
+  "visualBrief": "Two curved pedestrian decks above a three-dimensional red-brown steel truss. Three branching piers support short upper overlooks and wide platforms.",
+  "size": [
+    281.9077453613281,
+    28.431915283203125,
+    36.50152015686035
+  ],
+  "actualBounds": {
+    "min": [
+      -148.77667236328125,
+      -6,
+      -15.992692947387695
+    ],
+    "max": [
+      133.13107299804688,
+      22.431915283203125,
+      20.508827209472656
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X east toward Taleghani Park; +Z south on the outer truss face",
+    "origin": "Published landmark point at the crossing, referenced to provisional terrain"
+  },
+  "sourceFacts": {
+    "documentedLengthMeters": 270,
+    "continuousDecks": 2,
+    "branchingColumns": 3,
+    "opened": 2014
+  },
+  "referencePages": [
+    "https://the.akdn/en/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/tabiat-pedestrian-bridge",
+    "https://www.archdaily.com/783702/tabiat-pedestrian-bridge-diba-tensile-architecture",
+    "https://en.wikipedia.org/wiki/Tabiat_Bridge"
+  ],
+  "materialMethod": "Metric shared concrete and metal surfaces with vertex tints. The observation glazing is local color.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      51.4205,
+      35.75442
+    ],
+    "heading": 0,
+    "elevationMeters": 0,
+    "source": "https://en.wikipedia.org/wiki/Tabiat_Bridge",
+    "note": "Published crossing point and the location of the east and west parks provide the draft frame. The measured deck centerline, land connections, terrain and expressway clearance need native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The section is reconstructed from the architect’s published project and award photographs. Exact level transitions, restaurant volumes, planting and helical stairs are simplified or outside scope.",
+    "Native roadway range, grade at the three piers and transitions into both parks require in-world comparison."
+  ],
+  "qaCameras": [
+    {
+      "name": "modarres-crossing",
+      "position": [
+        -64,
+        58,
+        235
+      ],
+      "lookAt": [
+        -5,
+        9,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "branching-column",
+      "position": [
+        -44,
+        37,
+        112
+      ],
+      "lookAt": [
+        -6,
+        11,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "curved-decks",
+      "position": [
+        -119,
+        28,
+        61
+      ],
+      "lookAt": [
+        20,
+        14,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "park-forks",
+      "position": [
+        -198,
+        84,
+        -74
+      ],
+      "lookAt": [
+        -53,
+        12,
+        1
+      ],
+      "fov": 56
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tn/tnk/tabiat_bridge/models/bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 7.5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "tower": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.2
+          },
+          "stays": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.65,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.08
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 2.8
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5600,
+    "vertices": 13168,
+    "materials": 4,
+    "bytes": 544156,
+    "sha256": "sha256:22413892506ea5002b9e3b2dca9ad31df7e18d3790fa9f004e6b59d1d83a2929"
+  }
+}

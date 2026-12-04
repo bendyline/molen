@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taman_ismail_marzuki_library",
+  "kind": "static-structure",
+  "title": "Jakarta Library at Taman Ismail Marzuki",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taman_ismail_marzuki_library",
+        "output": "assets/places/qq/qqg/taman_ismail_marzuki_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b1812daa711a41ef3c833ede171da890f42266a34297b54a1b8c579e26a65b34"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/library.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

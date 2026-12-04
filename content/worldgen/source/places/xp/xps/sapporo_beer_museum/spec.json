@@ -1,0 +1,236 @@
+{
+  "id": "sapporo_beer_museum",
+  "assetId": "molen.worldgen.structure.sapporo_beer_museum",
+  "title": "Sapporo Beer Museum",
+  "category": "industrial history museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 141.36900723,
+    "latitude": 43.07140169
+  },
+  "visualBrief": "Long Meiji red-brick malt house with stepped gable roofs, oxidized green metal, arched sash windows and a single tall tapering chimney. Two separate west-facing historic entrances and upper red star gables.",
+  "size": [
+    70.56345748901367,
+    50.87119746208191,
+    88.94515800476074
+  ],
+  "actualBounds": {
+    "min": [
+      -22.456581115722656,
+      -2.299999952316284,
+      -59.26642608642578
+    ],
+    "max": [
+      48.106876373291016,
+      48.571197509765625,
+      29.67873191833496
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "−X faces the historical courtyard entrances. +Z follows the long malt-house ridge towards the Kaitakushi end.",
+    "origin": "Retained terrain sea level 18 m at the museum label."
+  },
+  "sourceFacts": {
+    "originalFactoryYear": 1890,
+    "historicMainWingLengthMetres": 84,
+    "historicMainWingDepthMetres": 17,
+    "publishedChimneyHeightMetres": 48.5,
+    "historicFloors": 5
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.city.sapporo.jp/keikaku/keikan/singikai/kaisai/documents/r3_02_houkoku2.pdf#page=1",
+    "https://www.city.sapporo.jp/shimin/bunkazai/shingi/documents/r4_2nd_hogosinsiryou1.pdf#page=7",
+    "https://visit.sapporo.travel/discover/cuisine/sapporo-beer-garden/",
+    "https://sapporo-bier-garten.jp/other/photogenic-spot/",
+    "https://www.sapporobeer.jp/english/brewery/s_museum/",
+    "https://www.canada-society.com/upload/news/103_pdf.pdf#page=5",
+    "https://commons.wikimedia.org/wiki/File:Sapporo_Beer_Museum.jpg",
+    "https://www.openstreetmap.org/way/219728956"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      141.36900723,
+      43.07140169
+    ],
+    "heading": 0.6842947916737988,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/219728956",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Exact retained named building footprint. Chimney centre uses a representative position in the adjacent court based on operator site relationships and the west approach image. The final object and two thresholds use the settled viewer heights."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Representative 1890 malt-house exterior as preserved today. Window repeats, roof details, threshold geometry and chimney site position are approximations. The museum and Kaitakushi restaurant occupy distinct parts of the shared historic envelope. Independent park buildings and business points remain separately mapped.",
+  "qaCameras": [
+    {
+      "name": "front",
+      "position": [
+        -100,
+        45,
+        -78
+      ],
+      "lookAt": [
+        5,
+        18,
+        -13
+      ],
+      "fov": 44
+    },
+    {
+      "name": "rear",
+      "position": [
+        100,
+        44,
+        77
+      ],
+      "lookAt": [
+        5,
+        20,
+        -12
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xp/xps/sapporo_beer_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.73,
+        "metallic": 0.08
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.81,
+        "metallic": 0.03
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.38,
+        "metallic": 0.11
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.73,
+            "metallic": 0.08
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81,
+            "metallic": 0.03
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.73,
+            "metallic": 0.08
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81,
+            "metallic": 0.03
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38,
+            "metallic": 0.11
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 12051,
+    "vertices": 25989,
+    "materials": 5,
+    "bytes": 1083512,
+    "sha256": "sha256:1ff8a26b9c7b81d83c39ad053b67c9be2a2adcd3efc21127897841e68e0eaf67"
+  }
+}

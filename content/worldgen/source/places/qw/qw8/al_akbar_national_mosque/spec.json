@@ -1,0 +1,192 @@
+{
+  "id": "al_akbar_national_mosque",
+  "assetId": "molen.worldgen.structure.al_akbar_national_mosque",
+  "title": "Al-Akbar National Mosque",
+  "category": "mosque",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.715282,
+    "latitude": -7.336346
+  },
+  "visualBrief": "Cream arcaded mosque with central blue-green egg dome, four pyramidal domes and a tall detached north minaret.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces approximately east-southeast toward the entry street. The rear face follows the measured qibla direction."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 99,
+    "domeRiseMeters": 27,
+    "domeSupportSpanMeters": 54,
+    "domeCount": 5,
+    "documentedCompletedMinarets": 1,
+    "opened": 2000
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.masjidalakbar.or.id/profil/",
+    "https://www.masjidalakbar.or.id/menara/",
+    "https://e-jurnal.pnl.ac.id/JAISE/article/viewFile/6699/4912#page=4",
+    "https://ejournal.uinsatu.ac.id/index.php/taalum/article/download/609/pdf#page=10",
+    "https://simas.kemenag.go.id/profil/masjid/01.1.16.37.23.000001",
+    "https://whc.unesco.org/en/statesparties/id/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      112.715282,
+      -7.336346
+    ],
+    "heading": 1.183,
+    "groundModelY": 0,
+    "source": "https://simas.kemenag.go.id/profil/masjid/01.1.16.37.23.000001",
+    "sourceDocument": "site-reference.json",
+    "note": "The Ministry of Religious Affairs gives the mosque coordinate and Al-Akbar Timur street address. An independent site study gives a point roughly 10 m away, and measured mosque direction supports approximate orientation. The operator places the single detached minaret north of the building. Exact site outline and grade remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qw/qw8/al_akbar_national_mosque/models/five-turquoise-domes.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "dome": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.33,
+            "roughness": 0.58
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.27,
+            "roughness": 0.6
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "mosque shaded window and gate glass",
+            "slot": "window",
+            "metallic": 0.17,
+            "roughness": 0.28
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "five-turquoise-roofs",
+      "position": [
+        132,
+        69,
+        157
+      ],
+      "lookAt": [
+        9,
+        43,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "prayer-hall-arcade",
+      "position": [
+        41,
+        7,
+        80
+      ],
+      "lookAt": [
+        0,
+        16,
+        25
+      ],
+      "fov": 59
+    },
+    {
+      "name": "dome-and-detached-minaret",
+      "position": [
+        -103,
+        107,
+        -112
+      ],
+      "lookAt": [
+        0,
+        39,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    109.54999923706055,
+    99,
+    93.79999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -48.25,
+      0,
+      -44
+    ],
+    "max": [
+      61.29999923706055,
+      99,
+      49.79999923706055
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5902,
+    "vertices": 11966,
+    "materials": 5,
+    "bytes": 504832,
+    "sha256": "sha256:855857c018ef9b593c6571f4fcd1cab398c7556b33e281b2508227b3c2164283"
+  }
+}

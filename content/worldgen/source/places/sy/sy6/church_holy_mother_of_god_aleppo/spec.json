@@ -1,0 +1,181 @@
+{
+  "id": "church_holy_mother_of_god_aleppo",
+  "assetId": "molen.worldgen.structure.church_holy_mother_of_god_aleppo",
+  "title": "Church of the Holy Mother of God",
+  "category": "Armenian Apostolic church",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.1587,
+    "latitude": 36.2198
+  },
+  "sourceFacts": {
+    "consecrated": 1983,
+    "groundbreaking": 1972
+  },
+  "visualBrief": "Cream stone Armenian church with a broad entry stair. Octagonal windowed drum and pointed stone crown. Gabled side masses and a narrow separate bell tower at the frontage.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The positive local Z front follows the provisional south-facing street approach. Identify the exact entrance axis in native imagery.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://en.wikipedia.org/wiki/Church_of_the_Holy_Mother_of_God_(Aleppo)",
+    "https://commons.wikimedia.org/wiki/File:Armenian_Church_of_the_Holy_Mother_of_God,_Aleppo,_2009_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Armenian_Church_of_the_Holy_Mother_of_God,_Aleppo,_2010_(1).jpg",
+    "https://whc.unesco.org/document/119296",
+    "https://commons.wikimedia.org/wiki/Category:Church_of_the_Holy_Mother_of_God,_Aleppo",
+    "https://whc.unesco.org/document/119296"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The church exterior follows the 2009–2010 photographs. Model dimensions, street geometry and church grade are approximate pending georeferenced façade and ground controls."
+  ],
+  "qaCameras": [
+    {
+      "name": "public stairs and central drum",
+      "position": [
+        58,
+        44,
+        72
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "gable and rear facade",
+      "position": [
+        -56,
+        39,
+        -57
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "entrance and bell tower",
+      "position": [
+        21,
+        11,
+        44
+      ],
+      "lookAt": [
+        0,
+        12,
+        6
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sy/sy6/church_holy_mother_of_god_aleppo/models/holy-mother-church.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "masonry": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "wood": {
+            "graph": "wood_vertical",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "window": {
+            "localRef": "palette:#ffffff",
+            "name": "dark interior glazing",
+            "slot": "window",
+            "roughness": 0.56,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    33.80000114440918,
+    40.349998474121094,
+    40.959999084472656
+  ],
+  "actualBounds": {
+    "min": [
+      -16.600000381469727,
+      0,
+      -20
+    ],
+    "max": [
+      17.200000762939453,
+      40.349998474121094,
+      20.959999084472656
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 749,
+    "vertices": 1499,
+    "materials": 6,
+    "bytes": 66640,
+    "sha256": "sha256:6120a6f00503b70f9b5920520f90b02afc7535c9da43e5e4aadfd8d1f1c1fc46"
+  }
+}

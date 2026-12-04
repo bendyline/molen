@@ -1,0 +1,59 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-warthog-stick",
+  "name": "Thrustmaster HOTAS Warthog Joystick",
+  "maker": "Thrustmaster",
+  "kind": "stick",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "0402"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/OpenCloudGaming/OpenNOW/blob/main/native/opennow-streamer/crates/opennow-streamer-hid/src/descriptor.rs",
+    "https://forums.x-plane.org/forums/topic/299033-xp12-linux-winwing-orion-2-throttle-has-too-many-buttons/",
+    "https://github.com/aboutflash/StarCitizen-WarthogScript/blob/master/script/tm/defines.tmh",
+    "https://github.com/aboutflash/StarCitizen-WarthogScript/blob/master/script/tm/hid.tmh",
+    "https://forum.falcon-bms.com/post/9840",
+    "https://gitlab.com/flightgear/fgdata/-/blob/next/Input/Joysticks/ThrustMaster/Warthog/Warthog-Stick.xml",
+    "https://github.com/richardbuckle/EDRefCard/blob/dev/www/scripts/bindingsData.py",
+    "https://github.com/libsdl-org/SDL/blob/main/src/joystick/SDL_joystick.c"
+  ],
+  "notes": "The report descriptor, a Linux sysfs capture reproduced as a test fixture in OpenNOW, has a Joystick collection with report ID 1, 19 buttons, one 4-bit hat with a null state, X and Y at 16 bits (0-65535), then two vendor-defined (page 0xFF00) 16-bit inputs and an output report. Whether a browser exposes those vendor fields as extra axes was not checked. TARGET: JOYX/JOYY = X/Y, POV = hat, buttons TG1..H4P = 0-18. TARGET logs show the Windows name 'Joystick - HOTAS Warthog' for USB 044F/0402 REV_0100. SDL classes it as a flight stick. The F/A-18C grip on a Warthog base is aliased in TARGET as 044f:0403 (not otherwise verified). A Warthog firmware-update ('bulk') mode is listed by a driver database as 044f:0401."
+}

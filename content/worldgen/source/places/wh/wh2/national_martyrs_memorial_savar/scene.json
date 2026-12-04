@@ -1,0 +1,263 @@
+{
+  "format": "molen/scene@3",
+  "name": "National Martyrs’ Memorial exterior preview",
+  "seed": "national_martyrs_memorial_savar",
+  "tickRate": 30,
+  "entities": [
+    {
+      "id": "memorial",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.national_martyrs_memorial_savar",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.22,
+            32
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            210,
+            0.4,
+            260
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#849760",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "pool",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0.016,
+            54
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            26,
+            0.032,
+            55
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#536f70",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "pool-west-walk",
+      "components": {
+        "transform": {
+          "pos": [
+            -14.9,
+            0.07,
+            54
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            3.8,
+            0.14,
+            55.6
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#aa6b54",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "pool-east-walk",
+      "components": {
+        "transform": {
+          "pos": [
+            14.9,
+            0.07,
+            54
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            3.8,
+            0.14,
+            55.6
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#aa6b54",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "near-landing",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0.07,
+            23.55
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            33.6,
+            0.14,
+            5.9
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#aa6b54",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "approach-landing",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0.07,
+            86.3
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            33.6,
+            0.14,
+            9.6
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#aa6b54",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#c6ddea",
+            "ground": "#8e8266",
+            "intensity": 1.4
+          },
+          "sun": {
+            "direction": [
+              -8,
+              12,
+              7
+            ],
+            "color": "#fff6e7",
+            "intensity": 3,
+            "castShadow": true
+          },
+          "background": "#bfd8e7",
+          "toneMapping": "neutral",
+          "exposure": 1.03,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      86,
+      65,
+      155
+    ],
+    "lookAt": [
+      0,
+      13,
+      25
+    ],
+    "fov": 40
+  },
+  "physics": {
+    "engine": "none"
+  }
+}

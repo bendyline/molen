@@ -1,0 +1,309 @@
+{
+  "id": "allahabad_museum",
+  "assetId": "molen.worldgen.structure.allahabad_museum",
+  "title": "Allahabad Museum",
+  "category": "museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 81.84915,
+    "latitude": 25.45679
+  },
+  "visualBrief": "The purpose-built national museum in Prayagraj's Company Bagh. Use the photographed warm red brick, cream bands and sunshades, two-storey wings, round-arched west doorway, raised blue nameplate and open pale-lined courtyard.",
+  "size": [
+    92.49696350097656,
+    20.300000190734863,
+    62.90899848937988
+  ],
+  "actualBounds": {
+    "min": [
+      -49.150882720947266,
+      -6,
+      -30.108999252319336
+    ],
+    "max": [
+      43.3460807800293,
+      14.300000190734863,
+      32.79999923706055
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Retained museum identity point at 98 m sea level"
+  },
+  "sourceFacts": [
+    "The foundation stone of the present building was laid in December 1947 and it opened in 1954 in Chandrashekhar Azad Park.",
+    "The museum and the Ministry of Culture publish exterior views of the red brick and cream approach façade and central arch.",
+    "The museum's courtyard photo shows open sky above pale surrounding walls and shaded displays. The retained building ring confirms a specific open courtyard.",
+    "The museum is the separately mapped building inside the city park, distinct from the public library, historic memorial and grounds circulation."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://theallahabadmuseum.com/about/",
+    "https://theallahabadmuseum.com/pdf/FinalCatalogue.pdf#page=50",
+    "https://culture.gov.in/files/inline-documents/Museum_Cards_07062023.pdf#page=47",
+    "https://shop.museumsofindia.org/node/507",
+    "https://www.nma.gov.in/showfile.php?lang=1&level=2&lid=1639&ls_id=1389&nma_type=0#page=42",
+    "https://www.openstreetmap.org/relation/12425691",
+    "https://www.openstreetmap.org/way/28791785"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      81.84915,
+      25.45679
+    ],
+    "heading": -1.6750198132248355,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/12425691",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The west-facing central entrance fronts the west arrival loop in the mapped park. The red brick and cream trim follow the current museum exterior documentation. The single mapped courtyard is open and the independent park buildings and approach routes are retained."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Upper heights, fenestration, sign panel, and shallow pavilion roofs use representative exterior proportions.",
+    "The mapped square-ended court remains open to native terrain. Exhibit furniture, outdoor collections, national flag and lettering in Hindi are outside the exterior scope.",
+    "Retained ground uses available level 13 elevation interpolated in the level 15 viewer."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-garden",
+      "position": [
+        -28,
+        31,
+        91
+      ],
+      "lookAt": [
+        -3,
+        6,
+        7
+      ],
+      "fov": 47
+    },
+    {
+      "name": "through-court",
+      "position": [
+        38,
+        38,
+        -71
+      ],
+      "lookAt": [
+        -9,
+        7,
+        3
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tud/allahabad_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "graph": "brick_flemish",
+        "slot": "wall",
+        "roughness": 0.91
+      },
+      "cream": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.85
+      },
+      "footing": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.93
+      },
+      "roof": {
+        "graph": "tile_flat",
+        "slot": "roof",
+        "roughness": 0.86
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.64,
+        "metallic": 0.1
+      },
+      "pane": {
+        "localRef": "palette:#485650",
+        "slot": "window",
+        "name": "recessed dark green shutters",
+        "roughness": 0.68,
+        "baseColorFactor": [
+          0.3,
+          0.35,
+          0.32,
+          1
+        ]
+      },
+      "sign": {
+        "localRef": "palette:#2d455f",
+        "slot": "trim",
+        "name": "navy entrance sign",
+        "roughness": 0.52,
+        "baseColorFactor": [
+          0.2,
+          0.31,
+          0.44,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "graph": "brick_flemish",
+            "slot": "wall",
+            "roughness": 0.91
+          },
+          "cream": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.85
+          },
+          "footing": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.93
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.86
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.64,
+            "metallic": 0.1
+          },
+          "pane": {
+            "localRef": "palette:#485650",
+            "slot": "window",
+            "name": "recessed dark green shutters",
+            "roughness": 0.68,
+            "baseColorFactor": [
+              0.3,
+              0.35,
+              0.32,
+              1
+            ]
+          },
+          "sign": {
+            "localRef": "palette:#2d455f",
+            "slot": "trim",
+            "name": "navy entrance sign",
+            "roughness": 0.52,
+            "baseColorFactor": [
+              0.2,
+              0.31,
+              0.44,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "graph": "brick_flemish",
+            "slot": "wall",
+            "roughness": 0.91
+          },
+          "cream": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.85
+          },
+          "footing": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.93
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.86
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.64,
+            "metallic": 0.1
+          },
+          "pane": {
+            "localRef": "palette:#485650",
+            "slot": "window",
+            "name": "recessed dark green shutters",
+            "roughness": 0.68,
+            "baseColorFactor": [
+              0.3,
+              0.35,
+              0.32,
+              1
+            ]
+          },
+          "sign": {
+            "localRef": "palette:#2d455f",
+            "slot": "trim",
+            "name": "navy entrance sign",
+            "roughness": 0.52,
+            "baseColorFactor": [
+              0.2,
+              0.31,
+              0.44,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6850,
+    "vertices": 13750,
+    "materials": 7,
+    "bytes": 581268,
+    "sha256": "sha256:ac4b6f03360d8143dfd30a461c741af064295ee13f6d79b8f7ff2908bf41c396"
+  }
+}

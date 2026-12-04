@@ -1,0 +1,216 @@
+{
+  "id": "phoenix_financial_center",
+  "assetId": "molen.worldgen.structure.phoenix_financial_center",
+  "title": "Phoenix Financial Center",
+  "category": "office tower and bank pavilions",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -112.07226,
+    "latitude": 33.48813
+  },
+  "visualBrief": "A crescent office tower rises behind paired circular bank pavilions. The south wall has staggered deep slots and the north crescent has full glass between pale gold fins.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is the south slot-window facade overlooking East Osborn Road, local -Z is the glazed north facade, local -X points to North Central Avenue and the paired rotundas.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 69.4944,
+    "officeFloors": 18,
+    "typicalRentableFootprintSquareFeet": 13200,
+    "originalTowerStories": 10,
+    "rotundas": 2,
+    "constructionPhases": [
+      1964,
+      1971
+    ],
+    "architect": "Wenceslao Alfonso Sarmiento"
+  },
+  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "referencePages": [
+    "https://sah-archipedia.org/buildings/AZ-01-013-0064",
+    "https://modernphoenix.net/sarmiento/phoenixfinancial.htm",
+    "https://www.midcenturybanks.com/phoenix-financial-center-1",
+    "https://skyscraperpage.com/b5074/phoenix/financial-center",
+    "https://anyflip.com/bfbux/wfrw/basic",
+    "https://mapcarta.com/W1562093305",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -112.07226,
+      33.48813
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        -112.0725,
+        33.48788
+      ],
+      "modelHeight": 0,
+      "basis": "Proposed forecourt sample north of the south tower, estimated from the named commercial parcel and intersection. Native terrain contact and roof outlines remain pending."
+    },
+    "source": "https://mapcarta.com/W1562093305",
+    "sourceDocument": "site-reference.json",
+    "note": "Named commercial campus way W1562093305 on the northeast corner of Central and Osborn. Placement needs individual tower and rotunda footprints. The published property center supersedes an earlier third-party point south-east of the site."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9t/9tb/phoenix_financial_center/models/punched-crescent-and-rotundas.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "coping": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "gold": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.56,
+            "metallic": 0.29
+          },
+          "threshold": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Exterior includes the single built south tower and both rotundas. Tower height and phase break follow documentary controls. Rotation is cardinal and overall combined footprints and rotunda spacing remain estimates pending native footprint fit. The unbuilt north tower and interior spaces are outside this model."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        -124,
+        83,
+        138
+      ],
+      "lookAt": [
+        -37,
+        27,
+        5
+      ],
+      "fov": 49
+    },
+    {
+      "name": "street-front",
+      "position": [
+        8,
+        19,
+        150
+      ],
+      "lookAt": [
+        -37,
+        27,
+        5
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -130,
+        78,
+        -124
+      ],
+      "lookAt": [
+        -37,
+        27,
+        5
+      ],
+      "fov": 49
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        -32,
+        155,
+        62
+      ],
+      "lookAt": [
+        -37,
+        27,
+        5
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    85.71999669075012,
+    69.49440002441406,
+    89.93999862670898
+  ],
+  "actualBounds": {
+    "min": [
+      -82.5199966430664,
+      0,
+      -50.119998931884766
+    ],
+    "max": [
+      3.200000047683716,
+      69.49440002441406,
+      39.81999969482422
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7162,
+    "vertices": 13940,
+    "materials": 5,
+    "bytes": 591052,
+    "sha256": "sha256:1e75f5e25cfc7f9a9126bb25533f187711dc3376ae2dff08a616799f3341e4e4"
+  }
+}

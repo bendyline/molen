@@ -6,9 +6,11 @@ import { fileURLToPath } from 'node:url';
 import { bakeMatGraph } from '@bendyline/molen-materials';
 import { validateByKind } from '@bendyline/molen-schema';
 import { MATERIAL_PREVIEW_TINTS } from './architectural-material-catalog.mjs';
+import { BUILDING_MATERIAL_REPEAT_METERS } from './building-materials.mjs';
 import { formatJson } from './format-json.mjs';
-import { MATERIAL_REPEAT_METERS } from './standard-materials.mjs';
+import { MATERIAL_REPEAT_METERS as SHARED_REPEAT_METERS } from './standard-materials.mjs';
 
+const MATERIAL_REPEAT_METERS = { ...SHARED_REPEAT_METERS, ...BUILDING_MATERIAL_REPEAT_METERS };
 const here = dirname(fileURLToPath(import.meta.url));
 const packDir = resolve(here, '../../../content/worldgen/materials');
 const require = createRequire(resolve(here, '../../tooling/package.json'));

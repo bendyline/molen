@@ -1,0 +1,280 @@
+{
+  "id": "rajwada_palace_indore",
+  "assetId": "molen.worldgen.structure.rajwada_palace_indore",
+  "title": "Rajwada Palace",
+  "category": "palace",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.85476,
+    "latitude": 22.71802
+  },
+  "visualBrief": "Tall Holkar gateway with three stone floors, four timber gallery levels, rounded corner bastions and a restored open court.",
+  "size": [
+    44.85622787475586,
+    27.800000369548798,
+    49.427589416503906
+  ],
+  "actualBounds": {
+    "min": [
+      -22.407413482666016,
+      -0.44999998807907104,
+      -23.29258918762207
+    ],
+    "max": [
+      22.448814392089844,
+      27.350000381469727,
+      26.135000228881836
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces toward the named Ahilyabai garden and open square",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Indore District documents seven storeys, a large timber entrance, the first three stone floors, four wooden upper floors and cylindrical corner bastions.",
+    "The district source says the entrance faces the Ahilyabai garden. Published photographs following restoration show pale carved masonry, reddish timber galleries, frequent brackets and overlapping dark eaves.",
+    "The conservation team’s documented restoration work and photos establish the interior court elevations and principal staircase."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://indore.nic.in/en/tourist-place/rajwada/",
+    "https://www.naidunia.com/madhya-pradesh/indore-rajwada-indore-rajwada-opened-for-the-first-time-after-renovation-foreign-tourists-also-arrived-to-see-8023143",
+    "https://phdccitourismhospitality.in/wp-content/uploads/2025/05/Event-Souvenir.pdf#page=61",
+    "https://mapcarta.com/W191830230"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      75.85476,
+      22.71802
+    ],
+    "heading": 1.77,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W191830230",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named Rajwada way establishes the palace anchor. District sources relate the principal front to the Ahilyabai garden. The surveyed frontage azimuth, complete palace shell and forecourt contact remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior height, frontage width, balcony depths and courtyard modules are measured from the visual proportions. The independent garden, statue, adjoining buildings and interior rooms are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "seven-storey-holkar-frontage",
+      "position": [
+        -42,
+        31,
+        77
+      ],
+      "lookAt": [
+        0,
+        12,
+        9
+      ],
+      "fov": 48
+    },
+    {
+      "name": "arched-entrance-and-wood-balconies",
+      "position": [
+        15,
+        13,
+        51
+      ],
+      "lookAt": [
+        0,
+        12,
+        23
+      ],
+      "fov": 55
+    },
+    {
+      "name": "restored-courtyard-and-corner-bastions",
+      "position": [
+        40,
+        63,
+        -61
+      ],
+      "lookAt": [
+        0,
+        10,
+        -4
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsj/rajwada_palace_indore/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "footing": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.9
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.89
+      },
+      "pale": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.86
+      },
+      "timber": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.86
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#4e4941",
+        "name": "Inset palace shutters",
+        "roughness": 0.64
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.89
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.86
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4e4941",
+            "name": "Inset palace shutters",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.89
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.86
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.86
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4e4941",
+            "name": "Inset palace shutters",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 13982,
+    "vertices": 32606,
+    "materials": 7,
+    "bytes": 1345776,
+    "sha256": "sha256:a25d5b7f1d0ad1ac714a83f7a3fa042a75d1a263a36a1e4a1d753e7c1cc4f29b"
+  }
+}

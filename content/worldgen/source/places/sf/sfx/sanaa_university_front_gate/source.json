@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sanaa_university_front_gate",
+  "kind": "static-structure",
+  "title": "Sana’a University New Campus Front Gate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sanaa_university_front_gate",
+        "output": "assets/places/sf/sfx/sanaa_university_front_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c5c401f65b2ea8975dca1a3cb4e73dd96bbb2347cc24228f8c734b6b017a9229"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

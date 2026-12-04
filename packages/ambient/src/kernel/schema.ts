@@ -39,7 +39,6 @@ const ambientAgentSchema = z.strictObject({
   lane: z.string().describe('Lane id the agent is on ("" for aircraft).'),
   s: num.describe('Metres along the lane; negative while on the connector into it.'),
   speed: num.nonnegative().describe('Speed along the lane in m/s.'),
-  boosted: z.boolean().optional().describe('Lane speed includes the 4× travel boost.'),
   cruise: num.positive().describe('Vessel cruise limit in m/s.').optional(),
   prev: z.string().describe('Previous lane (its connector leads onto `lane`).').optional(),
   next: z.string().describe('Chosen next lane.').optional(),
@@ -51,7 +50,10 @@ const ambientAgentSchema = z.strictObject({
     .describe('Moving, waiting (queue, signal, crossing), dwelling at a stop, or idling.'),
   since: z.int().nonnegative().describe('Tick the current state began.'),
   hops: z.int().nonnegative().describe('Lane transitions so far (routing draw stream).'),
-  hidden: z.boolean().describe('Inside a tunnel: simulated but not drawn.').optional(),
+  hidden: z
+    .boolean()
+    .describe('Inside a tunnel the host draws no bore for: simulated but not drawn.')
+    .optional(),
   consist: z.string().describe('Train cars: the lead agent of the consist.').optional(),
   carIndex: z
     .int()
@@ -64,7 +66,7 @@ const ambientAgentSchema = z.strictObject({
     .optional(),
   trail: z
     .array(z.string())
-    .describe('Train leads: the lanes behind the lead, most recent first.')
+    .describe('Train leads and road vehicles: the lanes behind the agent, most recent first.')
     .optional(),
   served: z.string().describe('The last stop served (not stopped at again).').optional(),
   air: z

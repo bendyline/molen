@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fujian_provincial_museum",
+  "kind": "static-structure",
+  "title": "Fujian Provincial Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fujian_provincial_museum",
+        "output": "assets/places/ws/wss/fujian_provincial_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f5da771135750a0fcfe8f214535cb388b90269dfa5d79ef25f2a47bc34a7434d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/fujian-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

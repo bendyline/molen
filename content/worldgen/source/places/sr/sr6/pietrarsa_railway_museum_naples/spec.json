@@ -1,0 +1,195 @@
+{
+  "id": "pietrarsa_railway_museum_naples",
+  "assetId": "molen.worldgen.structure.pietrarsa_railway_museum_naples",
+  "title": "Museo nazionale ferroviario di Pietrarsa",
+  "category": "railway museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.3205,
+    "latitude": 40.8217
+  },
+  "sourceFacts": {
+    "siteAreaSquareMeters": 36000,
+    "publishedCoveredAreaSquareMeters": 14000,
+    "pavilions": 7,
+    "museumOpened": 1989
+  },
+  "visualBrief": "Long yellow former locomotive workshops with terracotta gables. Distinct historic exhibition pavilions around a yard. Stone seawall along the former industrial waterfront.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z is toward the Bay of Naples and local +X follows the southeast waterfront. Confirm axis and individual hall limits against the mapped seawall and tracks.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.fondazionefs.it/it/notizie-aggiornamenti/2023/3/24/viaggio-istituzionale-a-napoli-alla-scoperta-di-due-eccellenze-d.html",
+    "https://www.fsitaliane.it/content/dam/fsitaliane/Documents/old-media-ed-eventi/comunicati-stampa-e-news/archivio-2/Guida_Museo_Pietrarsa_24mar2017.pdf#page=42",
+    "https://cultura.gov.it/evento/gep-2021-pietrarsa-un-museo-per-tutti",
+    "https://it.wikipedia.org/wiki/Museo_nazionale_ferroviario_di_Pietrarsa",
+    "https://it.wikipedia.org/wiki/Museo_nazionale_ferroviario_di_Pietrarsa",
+    "https://whc.unesco.org/en/list/829/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The yard, retaining edge and workshop footprints follow the owner’s schematic plan and elevation photography. Sizes and precise entrance offsets await georeferenced plans.",
+    "The asset depicts the museum workshop campus exterior. Moving trains, active rail track and surrounding waterfront are site context."
+  ],
+  "qaCameras": [
+    {
+      "name": "terracotta workshops from the bay",
+      "position": [
+        146,
+        99,
+        158
+      ],
+      "lookAt": [
+        4,
+        7,
+        1
+      ],
+      "fov": 50
+    },
+    {
+      "name": "yard and railway-side pavilions",
+      "position": [
+        -145,
+        127,
+        -155
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "workshop arched doors and sea wall",
+      "position": [
+        26,
+        16,
+        83
+      ],
+      "lookAt": [
+        0,
+        5,
+        10
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sr/sr6/pietrarsa_railway_museum_naples/models/pietrarsa-railway-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "ochre": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "seawall": {
+            "graph": "stone_basalt",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "tile": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "timber": {
+            "graph": "wood_painted_lap",
+            "slot": "door",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "historic industrial glazing",
+            "slot": "window",
+            "roughness": 0.4,
+            "metallic": 0.04
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    238,
+    16.049999237060547,
+    121
+  ],
+  "actualBounds": {
+    "min": [
+      -115,
+      0,
+      -57
+    ],
+    "max": [
+      123,
+      16.049999237060547,
+      64
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2238,
+    "vertices": 5698,
+    "materials": 7,
+    "bytes": 236116,
+    "sha256": "sha256:f287d98ec2574478dc67bb6cc4d725a88736f35a1579fd77e260747725da5aba"
+  }
+}

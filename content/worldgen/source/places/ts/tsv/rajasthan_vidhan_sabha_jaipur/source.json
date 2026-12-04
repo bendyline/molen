@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rajasthan_vidhan_sabha_jaipur",
+  "kind": "static-structure",
+  "title": "Rajasthan Vidhan Sabha",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rajasthan_vidhan_sabha_jaipur",
+        "output": "assets/places/ts/tsv/rajasthan_vidhan_sabha_jaipur/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:01a4a111e27ea8c54475cbbe22dc4986bf346e267d98b2e5fd995b38b2648c1e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/vidhan-sabha.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

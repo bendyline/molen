@@ -8,6 +8,7 @@ import {
 import {
   createEmptyTerrainSemanticTile,
   Heightfield,
+  type TerrainSemanticTile,
   worldToWgs84,
 } from '@bendyline/molen-terrain/kernel';
 import {
@@ -1252,6 +1253,83 @@ describe('worldgen human-feature tile orchestration', () => {
     }
   });
 
+  // McMahon Hall, UW: OSM maps its two covered entry bridges inside the building's outline. The
+  // painter graded them from the street down to the ground under the model, beneath its decks.
+  it.each([
+    { loads: true, kept: ['footway:reaches past', 'highway:road deck', 'footway:on the ground'] },
+    {
+      loads: false,
+      kept: [
+        'footway:inside',
+        'footway:reaches past',
+        'highway:road deck',
+        'footway:on the ground',
+      ],
+    },
+  ])('lets a loaded landmark replace the footbridges mapped inside it (loads: $loads)', async ({
+    loads,
+    kept,
+  }) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    // A 40 m square landmark anchored at world (50, 60) on a 200 m tile at the origin.
+    const source = new THREE.Group().add(
+      new THREE.Mesh(new THREE.BoxGeometry(40, 30, 40), new THREE.MeshStandardMaterial()),
+    );
+    const objects = new StructureModelLibrary(async () => {
+      if (!loads) throw new Error('missing model');
+      return source;
+    });
+    const roadGenerate = vi.fn(async () => new THREE.Group());
+    const surfaces = createTerrainSurfaceRenderer({}, { generate: roadGenerate, dispose() {} });
+    const renderers = createWorldgenSemanticRenderers(pack, {
+      structures: createStructureIndex({
+        format: 'molen/structure-placements@1',
+        title: 'Hall',
+        entries: [
+          {
+            id: 'hall',
+            title: 'Hall',
+            asset: 'hall-model',
+            anchor: worldToWgs84(1, 50, 60),
+            replaceFootprint: true,
+            minLevel: 0,
+            status: 'preview',
+            source: 'test',
+          },
+        ],
+      }),
+      structureObjects: objects,
+      roads: { surfaceRenderer: surfaces },
+      generator: { generate: async () => output(), dispose() {} },
+    });
+    try {
+      const tile = createEmptyTerrainSemanticTile();
+      const line = (x0: number, x1: number): Array<[number, number]> => [
+        [x0 / 200, 64 / 200],
+        [x1 / 200, 64 / 200],
+      ];
+      tile.transportation.push(
+        { class: 'footway', subclass: 'inside', bridge: true, lines: [line(34, 66)] },
+        { class: 'footway', subclass: 'reaches past', bridge: true, lines: [line(34, 120)] },
+        { class: 'highway', subclass: 'road deck', bridge: true, lines: [line(34, 66)] },
+        { class: 'footway', subclass: 'on the ground', lines: [line(34, 66)] },
+      );
+      const root = await renderers.humanFeatures.createTile(
+        tile,
+        context(new AbortController().signal),
+      );
+      expect(Boolean(root?.getObjectByName('structure:hall'))).toBe(loads);
+      const painted = (roadGenerate.mock.calls[0] as unknown as [TerrainSemanticTile])[0];
+      expect(painted.transportation.map((f) => `${f.class}:${f.subclass}`)).toEqual(kept);
+      if (root) renderers.humanFeatures.disposeTile?.(root);
+    } finally {
+      renderers.dispose();
+      objects.dispose();
+      surfaces.dispose();
+      warn.mockRestore();
+    }
+  });
+
   it('retains resident architecture until replacement resource preparation finishes', async () => {
     const prepared = deferred<void>();
     const prepare = vi.fn(() => prepared.promise);
@@ -1331,6 +1409,116 @@ describe('worldgen human-feature tile orchestration', () => {
     models.dispose();
   });
 
+  it("queues a tile's prop sets for the frame together, not each after the last has had its turn", async () => {
+    const sets = 6;
+    const models = new ModelLibrary(async () =>
+      new THREE.Group().add(
+        new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()),
+      ),
+    );
+    const renderers = createWorldgenSemanticRenderers(pack, {
+      models,
+      roads: { renderTransportation: false },
+      generator: {
+        generate: async () => ({
+          ...output(),
+          placements: Array.from({ length: sets }, (_, index) => ({
+            setId: `set-${index}`,
+            modelRef: 'test:cube',
+            count: 1,
+            data: new Float32Array([10 + index, 0, 10, 0, 1, 1, 1, 1, 1, 1]),
+          })),
+        }),
+        dispose() {},
+      },
+    });
+    // A frame queue that holds prop jobs until told to run them: what stands queued then is what
+    // one frame could take. Queued one at a time, a town tile's thirty sets took thirty turns.
+    const held: Array<() => void> = [];
+    const admission = {
+      run<T>(task: () => T, options?: { label?: string }): Promise<T> {
+        return new Promise<T>((resolve, reject) => {
+          const go = (): void => {
+            try {
+              resolve(task());
+            } catch (error) {
+              reject(error);
+            }
+          };
+          if (options?.label === 'prop-assembly') held.push(go);
+          else go();
+        });
+      },
+    };
+    const ctx = { ...context(new AbortController().signal), admission };
+    const tile = renderers.humanFeatures.createTile(createEmptyTerrainSemanticTile(), ctx);
+    await vi.waitFor(() => expect(held).toHaveLength(sets));
+    for (const go of held) go();
+    const root = await tile;
+    if (!root) throw new Error('Missing prop tile');
+    // Each set drawn, in the order the tile lists them.
+    const names: string[] = [];
+    root.traverse((object) => {
+      const match = /:(set-\d+)$/.exec(object.name);
+      if (match?.[1] !== undefined && !names.includes(match[1])) names.push(match[1]);
+    });
+    expect(names).toEqual(Array.from({ length: sets }, (_, index) => `set-${index}`));
+    renderers.humanFeatures.disposeTile?.(root);
+    renderers.dispose();
+    models.dispose();
+  });
+
+  it("returns what a tile's prop sets built when the tile is given up while they wait", async () => {
+    const models = new ModelLibrary(async () =>
+      new THREE.Group().add(
+        new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()),
+      ),
+    );
+    const renderers = createWorldgenSemanticRenderers(pack, {
+      models,
+      roads: { renderTransportation: false },
+      generator: {
+        generate: async () => ({
+          ...output(),
+          placements: Array.from({ length: 3 }, (_, index) => ({
+            setId: `set-${index}`,
+            modelRef: 'test:cube',
+            count: 1,
+            data: new Float32Array([10 + index, 0, 10, 0, 1, 1, 1, 1, 1, 1]),
+          })),
+        }),
+        dispose() {},
+      },
+    });
+    const controller = new AbortController();
+    // As the frame queue does: a job whose tile is given up while it waits is refused.
+    const held: Array<{ go: () => void; refuse: () => void }> = [];
+    const admission = {
+      run<T>(task: () => T, options?: { label?: string }): Promise<T> {
+        return new Promise<T>((resolve, reject) => {
+          const go = (): void => resolve(task());
+          if (options?.label !== 'prop-assembly') return go();
+          held.push({ go, refuse: () => reject(new DOMException('cancelled', 'AbortError')) });
+        });
+      },
+    };
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const tile = renderers.humanFeatures.createTile(createEmptyTerrainSemanticTile(), {
+      ...context(controller.signal),
+      admission,
+    });
+    await vi.waitFor(() => expect(held).toHaveLength(3));
+    held[0]?.go();
+    controller.abort();
+    for (const job of held.slice(1)) job.refuse();
+    // Given up: nothing to show, nothing said about the sets that were refused, nothing left over.
+    await expect(tile).resolves.toBeUndefined();
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+    renderers.dispose();
+    models.dispose();
+  });
+
   it('upgrades resident buildings in place without replacing roads, and cancels superseded work', async () => {
     const f = fixture();
     f.roads.resolve(f.group);
@@ -1388,6 +1576,41 @@ describe('worldgen human-feature tile orchestration', () => {
       f.renderers.updateInteriors([102, 1.7, 100]);
       await vi.waitFor(() => expect(f.buildingGenerate).toHaveBeenCalledTimes(2));
       expect(f.buildingGenerate.mock.calls[1]?.[0]).toMatchObject({ focus: [102, 100] });
+    } finally {
+      clock.mockRestore();
+      f.dispose();
+    }
+  });
+
+  it('chooses a driver’s buildings ahead of the car, every few seconds of travel, and not at motorway speed', async () => {
+    const f = fixture();
+    f.roads.resolve(f.group);
+    f.buildings.resolve(output());
+    await f.start();
+    expect(f.buildingGenerate).toHaveBeenCalledTimes(1);
+    let time = 1000;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => time);
+    const drive = (x: number): void => {
+      time += 1000;
+      f.renderers.focusViewer([x, 1, 100]);
+    };
+    try {
+      // 15 m/s along the street: the buildings are chosen round a point four seconds ahead.
+      f.renderers.focusViewer([20, 1, 100]);
+      drive(35);
+      await vi.waitFor(() => expect(f.buildingGenerate).toHaveBeenCalledTimes(2));
+      expect(f.buildingGenerate.mock.calls[1]?.[0]).toMatchObject({ focus: [95, 100] });
+      // Not again until six seconds of travel have gone by: 90 m, where a walker's step is 36.
+      for (const x of [50, 65, 80, 95, 110]) drive(x);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(f.buildingGenerate).toHaveBeenCalledTimes(2);
+      drive(125);
+      await vi.waitFor(() => expect(f.buildingGenerate).toHaveBeenCalledTimes(3));
+      expect(f.buildingGenerate.mock.calls[2]?.[0]).toMatchObject({ focus: [185, 100] });
+      // At 40 m/s the car is passing through: nothing is chosen for it.
+      for (const x of [165, 199]) drive(x);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(f.buildingGenerate).toHaveBeenCalledTimes(3);
     } finally {
       clock.mockRestore();
       f.dispose();
@@ -1866,6 +2089,7 @@ describe('map overrides in the worldgen renderers', () => {
       height: 12,
       levels: 3,
       distance: 2,
+      area: 400,
     });
     expect(near[1]?.distance).toBeCloseTo(8, 6);
     // The default radius is 30.
@@ -1939,5 +2163,178 @@ describe('map overrides in the worldgen renderers', () => {
     t.renderers.humanFeatures.disposeTile?.(replacement);
     expect(t.renderers.buildingsNear(100, 100, 5).map((hit) => hit.id)).toEqual(['a']);
     t.dispose();
+  });
+
+  /** A tile of a station hall, a shed and a courtyard block, with the hall argued a station. */
+  async function station() {
+    const record = {
+      identity: 'f:hall',
+      styleId: 'test',
+      footprintKind: 'rect',
+      roof: 'flat',
+      base: 0,
+      height: 10,
+      area: 1200,
+      centroid: [40, 35] as [number, number],
+      bounds: [20, 20, 60, 50] as [number, number, number, number],
+      tier: 0,
+      // A use the adapter argued, ahead of a business inside it.
+      interiorLabels: ['station', 'cafe'],
+      context: 'railway',
+    };
+    // The shed: no use and no rooms, only the land it stands on.
+    const { interiorLabels: _labels, ...plain } = record;
+    const shedRecord = {
+      ...plain,
+      identity: 'f:shed',
+      area: 100,
+      centroid: [75, 25] as [number, number],
+      bounds: [70, 20, 80, 30] as [number, number, number, number],
+      context: 'aerodrome',
+    };
+    const renderers = createWorldgenSemanticRenderers(pack, {
+      roads: { renderTransportation: false },
+      generator: {
+        generate: async () => ({ ...output(), records: [record, shedRecord] }),
+        dispose() {},
+      },
+    });
+    const tile = {
+      ...createEmptyTerrainSemanticTile(),
+      buildings: [
+        {
+          id: 'hall',
+          class: 'building',
+          name: 'Central',
+          polygons: [box(20, 20, 60, 50)],
+          tags: { building: 'train_station', 'molen:inferred': 'remainder' },
+        },
+        { id: 'shed', class: 'building', subclass: 'shed', polygons: [box(70, 20, 80, 30)] },
+        {
+          id: 'block',
+          polygons: [
+            { outer: box(100, 100, 150, 140).outer, holes: [box(110, 110, 130, 130).outer] },
+          ],
+        },
+      ],
+    } as TerrainSemanticTile;
+    const root = await renderers.humanFeatures.createTile(
+      tile,
+      context(new AbortController().signal),
+    );
+    if (!root) throw new Error('Missing tile');
+    return {
+      renderers,
+      tile,
+      dispose: () => {
+        renderers.humanFeatures.disposeTile?.(root);
+        renderers.dispose();
+      },
+    };
+  }
+
+  it('reports what a building is for, its area and its public tags', async () => {
+    const t = await station();
+    const [hall] = t.renderers.buildingsNear(40, 35, 5);
+    expect(hall).toMatchObject({
+      id: 'hall',
+      name: 'Central',
+      use: 'station',
+      land: 'railway',
+      distance: 0,
+    });
+    expect(hall?.area).toBeCloseTo(1200, 6);
+    // molen's own tags stay inside.
+    expect(hall?.tags).toEqual({ building: 'train_station' });
+    // A courtyard is not floor.
+    expect(t.renderers.buildingsNear(105, 105, 1)[0]?.area).toBeCloseTo(1600, 6);
+    // Nothing argued a use for the shed; without an interior streamer nothing is enterable.
+    const [shed] = t.renderers.buildingsNear(75, 25, 1);
+    expect(shed?.use).toBeUndefined();
+    expect(shed?.interior).toBeUndefined();
+    // Its land is reported all the same: a host can tell an airside shed from one in town.
+    expect(shed?.land).toBe('aerodrome');
+    // The block was not generated here: nothing says what land it is on.
+    expect(t.renderers.buildingsNear(105, 105, 1)[0]?.land).toBeUndefined();
+    // Inside the courtyard is beside the block, not in it.
+    expect(t.renderers.buildingsNear(120, 120, 15)[0]?.distance).toBeCloseTo(10, 6);
+    expect(t.renderers.interiorAt([40, 1, 35])).toBeUndefined();
+    t.dispose();
+  });
+
+  it('filters by class, use, tag and area, orders by size and limits the answer', async () => {
+    const t = await station();
+    const ids = (query: Parameters<typeof t.renderers.buildingsNear>[3]): string[] =>
+      t.renderers.buildingsNear(70, 70, 120, query).map((hit) => hit.id);
+    expect(ids({})).toEqual(['hall', 'shed', 'block']);
+    expect(ids({ match: ['STATION'] })).toEqual(['hall']);
+    expect(ids({ match: ['shed'] })).toEqual(['shed']);
+    expect(ids({ match: ['train_station'] })).toEqual(['hall']);
+    expect(ids({ match: ['building=train_station'] })).toEqual(['hall']);
+    expect(ids({ match: ['remainder'] })).toEqual([]);
+    expect(ids({ minArea: 500 })).toEqual(['hall', 'block']);
+    expect(ids({ sort: 'area', limit: 2 })).toEqual(['block', 'hall']);
+    expect(ids({ enterable: true })).toEqual([]);
+    expect(ids({ enterable: false })).toHaveLength(3);
+    expect(ids({ limit: 0 })).toEqual([]);
+    t.dispose();
+  });
+
+  it('indexes a tile on the first query and answers from the index after that', async () => {
+    const t = await station();
+    expect(t.renderers.buildingsNear(40, 35, 5).map((hit) => hit.id)).toEqual(['hall']);
+    // The decoded tile is no longer read: emptying it changes nothing until the tile goes.
+    t.tile.buildings.length = 0;
+    expect(t.renderers.buildingsNear(40, 35, 5).map((hit) => hit.id)).toEqual(['hall']);
+    t.dispose();
+    expect(t.renderers.buildingsNear(40, 35, 5)).toEqual([]);
+  });
+
+  it('says which tiles it holds, keeps to the finer ones, and names a parted building by its parts', async () => {
+    // The adapter argues the use of a parted building's part; the outline is a remainder.
+    const piece = (identity: string, interiorLabels?: string[]) => ({
+      identity,
+      styleId: 'test',
+      footprintKind: 'rect',
+      roof: 'flat',
+      base: 0,
+      height: 10,
+      area: 100,
+      centroid: [0, 0] as [number, number],
+      bounds: [0, 0, 0, 0] as [number, number, number, number],
+      tier: 0,
+      ...(interiorLabels !== undefined ? { interiorLabels } : {}),
+    });
+    const renderers = createWorldgenSemanticRenderers(pack, {
+      roads: { renderTransportation: false },
+      generator: {
+        generate: async () => ({
+          ...output(),
+          records: [piece('f:pier', ['terminal']), piece('f:hall|remainder:0')],
+        }),
+        dispose() {},
+      },
+    });
+    const tile = {
+      ...createEmptyTerrainSemanticTile(),
+      buildings: [
+        { id: 'hall', class: 'building', polygons: [box(20, 20, 60, 50)] },
+        { id: 'pier', class: 'building_part', polygons: [box(30, 25, 40, 35)] },
+      ],
+    } as TerrainSemanticTile;
+    const root = await renderers.humanFeatures.createTile(
+      tile,
+      context(new AbortController().signal),
+    );
+    if (!root) throw new Error('Missing tile');
+    expect(renderers.buildingsNear(50, 45, 5)).toMatchObject([{ id: 'hall', use: 'terminal' }]);
+    expect(renderers.hasBuildingTile({ level: 3, x: 0, z: 0 })).toBe(true);
+    expect(renderers.hasBuildingTile({ level: 3, x: 1, z: 0 })).toBe(false);
+    // Only tiles at a level or finer: this one is level 3.
+    expect(renderers.buildingsNear(50, 45, 5, { minLevel: 4 })).toEqual([]);
+    expect(renderers.buildingsNear(50, 45, 5, { minLevel: 3 })).toHaveLength(1);
+    renderers.humanFeatures.disposeTile?.(root);
+    expect(renderers.hasBuildingTile({ level: 3, x: 0, z: 0 })).toBe(false);
+    renderers.dispose();
   });
 });

@@ -1,0 +1,203 @@
+{
+  "id": "former_taichung_railway_station",
+  "assetId": "molen.worldgen.structure.former_taichung_railway_station",
+  "title": "Former Taichung railway station",
+  "category": "rail-station",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.6852784753,
+    "latitude": 24.1369215387
+  },
+  "visualBrief": "The 1917 Taichung station house, with a copper-roofed clock tower, banded red brick, an arched entrance portico, and the 1949 right wing.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate grade under the clock pavilion",
+    "note": "Local +Z faces the historic Jianguo Road forecourt."
+  },
+  "sourceFacts": {
+    "opened": 1917,
+    "expanded": 1949,
+    "mappedHeightMeters": 8,
+    "visualHeightMetres": 14.09,
+    "heightBasis": "OSM tags the station house at 8 m. Crown and portico rises are proportioned from public exterior references.",
+    "mappedFootprintMetres": [
+      57.96,
+      14.88
+    ],
+    "construction": "Banded red brick, white washed-stone accents and a copper sheet roof."
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.tchac.taichung.gov.tw/building?pid=1&uid=33",
+    "https://travel.taichung.gov.tw/en/Attractions/Intro/1568",
+    "https://tcmb.culture.tw/zh-tw/detail?id=662698&indexCode=Culture_Object",
+    "https://themefile.culture.tw/file/2022-02-17/5597c529-6693-46dc-9f72-9b5bfadca8ec/%E9%99%84%E4%BB%B61%E5%9C%8B%E5%AE%9A%E5%8F%A4%E8%B9%9F%E8%87%BA%E4%B8%AD%E7%81%AB%E8%BB%8A%E7%AB%99%E4%BF%9D%E5%AD%98%E8%A8%88%E7%95%AB%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=16",
+    "https://www.openstreetmap.org/way/223056023"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.6852784753,
+      24.1369215387
+    ],
+    "heading": -2.730528106200495,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/223056023",
+    "sourceDocument": "site-reference.json",
+    "note": "The red-brick street elevation and clock face turn toward the historic Jianguo Road forecourt. The old platform and independently mapped station buildings and rail lines remain. The sea-level height and four shallow treads fit the sampled, settled World Explorer terrain at the entrance."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsm/former_taichung_railway_station/models/former-taichung-station.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.87
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.88
+          },
+          "pale": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.83
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.79
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          },
+          "dial": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.82
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative exterior. The clock face, pale trim and 1949 wing are simplified. Separately mapped historic platforms and the modern station remain in the base map."
+  ],
+  "qaCameras": [
+    {
+      "name": "historic-forecourt",
+      "position": [
+        43,
+        21,
+        72
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "rail-side-and-roof",
+      "position": [
+        -42,
+        24,
+        -65
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "clock-and-portico",
+      "position": [
+        -4,
+        3.4,
+        20
+      ],
+      "lookAt": [
+        0,
+        4.6,
+        4
+      ],
+      "fov": 56
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    58.5,
+    16.890000104904175,
+    16.588000297546387
+  ],
+  "actualBounds": {
+    "min": [
+      -27.850000381469727,
+      -2.799999952316284,
+      -7.840000152587891
+    ],
+    "max": [
+      30.649999618530273,
+      14.09000015258789,
+      8.748000144958496
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4098,
+    "vertices": 8080,
+    "materials": 7,
+    "bytes": 344152,
+    "sha256": "sha256:85debeefbb5184085fdbb7f4228d85ffe00479162c4e88635bb8f3de8649d8db"
+  }
+}

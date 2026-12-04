@@ -1,0 +1,201 @@
+{
+  "id": "wangjing_soho",
+  "assetId": "molen.worldgen.structure.wangjing_soho",
+  "title": "Wangjing SOHO",
+  "category": "office complex",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.47475,
+    "latitude": 39.99544
+  },
+  "visualBrief": "Three unequal office peaks face an open plaza. Continuous pale spandrel bands follow their curved glazing and rounded crowns.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X points east and +Z points south. Tower 1 sits east, Tower 2 northwest, and the tallest tower lies south.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 200,
+    "towerHeightsMeters": [
+      118,
+      127,
+      200
+    ],
+    "towerFloorCounts": [
+      25,
+      26,
+      44
+    ],
+    "opened": 2014
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.zha.com/projects/architecture/wangjing-soho?disclaimer=true",
+    "https://img.sohochinaoffice.com/dev/2020/07/tahrhs56svg4.pdf#page=18",
+    "https://www.skyscrapercenter.com/complex/280",
+    "https://mapcarta.com/W1145074158",
+    "https://mapcarta.com/W327007845",
+    "https://mapcarta.com/W327007846",
+    "https://mapcarta.com/W327007847",
+    "https://whc.unesco.org/en/list/1714/maps"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      116.47475,
+      39.99544
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1145074158",
+    "sourceDocument": "site-reference.json",
+    "note": "The draft anchor lies between the three named OpenStreetMap building centers. The relative center positions use the three published points and the official site plan places the 200 m tower south of the other two. Terrain and individual facade footprints remain to be fitted."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wx/wx4/wangjing_soho/models/three-peaks.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.29,
+            "metallic": 0.17
+          },
+          "ribbon": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.51,
+            "metallic": 0.14
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model uses approximate orientations and tower facade footprints drawn from the developer’s plans and photographs. The ground-level parks, independent low retail pavilions and interior circulation are outside the model.",
+    "The bands represent the principal horizontal facade divisions. Glazing assemblies and mechanical floors are simplified."
+  ],
+  "qaCameras": [
+    {
+      "name": "three-peaks-overview",
+      "position": [
+        -8,
+        152,
+        -357
+      ],
+      "lookAt": [
+        0,
+        80,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "tower-arrangement",
+      "position": [
+        141,
+        410,
+        -93
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "west-public-walk",
+      "position": [
+        -246,
+        14,
+        32
+      ],
+      "lookAt": [
+        -9,
+        88,
+        0
+      ],
+      "fov": 67
+    },
+    {
+      "name": "south-edge",
+      "position": [
+        270,
+        145,
+        322
+      ],
+      "lookAt": [
+        0,
+        84,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    250.85299682617188,
+    200,
+    228.27186584472656
+  ],
+  "actualBounds": {
+    "min": [
+      -126.44038391113281,
+      0,
+      -125.3409194946289
+    ],
+    "max": [
+      124.41261291503906,
+      200,
+      102.93094635009766
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14004,
+    "vertices": 28116,
+    "materials": 4,
+    "bytes": 1183000,
+    "sha256": "sha256:57fc806d3d03ddd06ed3beeaeeb93adf00473be7207b9c1265b4147e38cfe66d"
+  }
+}

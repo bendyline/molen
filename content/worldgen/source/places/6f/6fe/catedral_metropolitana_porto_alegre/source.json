@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.catedral_metropolitana_porto_alegre",
+  "kind": "static-structure",
+  "title": "Catedral Metropolitana de Porto Alegre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "models/site-grade.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.catedral_metropolitana_porto_alegre",
+        "output": "assets/places/6f/6fe/catedral_metropolitana_porto_alegre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a225e90ed0067bf7c12db88ec63a53d706c3885f8ec0d98722d6c80f51d90bd1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/catedral-metropolitana.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-diagnostic.json",
+      "native-placement-review.json"
+    ]
+  }
+}

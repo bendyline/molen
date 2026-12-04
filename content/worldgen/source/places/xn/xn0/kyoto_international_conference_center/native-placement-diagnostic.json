@@ -1,0 +1,200 @@
+{
+  "reviewedOn": "2026-12-01",
+  "app": "World Explorer native WebGL Human mode",
+  "status": "draft-review",
+  "asset": "molen.worldgen.structure.kyoto_international_conference_center",
+  "sourceHash": "sha256:7c5af7f5870bdb1159f5ebd232326cbc411a1ccc97a5e36c2fc39147a0acc267",
+  "runtimeHash": "sha256:d099236b7f33639a8e7db7f4d68a83c4069bdb2444bca350b7491a31a827c639",
+  "frameHash": "sha256:21c3f7ed3bae05c7fb58213c5bebfacb5aa19494c4cf225f7c77a99114509a49",
+  "terrainMap": "kyoto",
+  "terrainData": "Retained Kyoto terrain package, with its Protomaps footprint and Mapzen/USGS height archives.",
+  "trialPlacement": {
+    "id": "kyoto.international.conference.center",
+    "title": "Kyoto International Conference Center",
+    "asset": "molen.worldgen.structure.kyoto_international_conference_center",
+    "anchor": [
+      135.7831460237503,
+      35.061083915733846
+    ],
+    "heading": -0.8625,
+    "datum": "sea-level",
+    "elevation": 112.2,
+    "orientation": "fixed",
+    "mapIdentity": {
+      "names": [
+        "Kyoto International Conference Center",
+        "国立京都国際会館"
+      ]
+    },
+    "replaceFootprint": true,
+    "status": "preview",
+    "source": "https://www.icckyoto.or.jp/en/facility-overview-2/hall_and_room/",
+    "minLevel": 13
+  },
+  "nativeFrame": {
+    "modelOrigin": [
+      12372487.610767303,
+      112.2,
+      -3415100.8946637893
+    ],
+    "lod": "street",
+    "drawn": true
+  },
+  "sampledContacts": [
+    {
+      "model": [
+        0,
+        0,
+        0
+      ],
+      "sample": [
+        12372487.610767303,
+        112.2,
+        -3415100.8946637893
+      ],
+      "ground": 112.45898967897962,
+      "clearance": -0.2589896789796171
+    },
+    {
+      "model": [
+        -45,
+        0,
+        -30
+      ],
+      "sample": [
+        12372481.120568782,
+        112.2,
+        -3415154.5870964327
+      ],
+      "ground": 100.80857382256906,
+      "clearance": 11.391426177430944
+    },
+    {
+      "model": [
+        43,
+        0,
+        -30
+      ],
+      "sample": [
+        12372538.36816137,
+        112.2,
+        -3415087.7536232113
+      ],
+      "ground": 101.37513312342813,
+      "clearance": 10.824866876571875
+    },
+    {
+      "model": [
+        -43,
+        0,
+        40
+      ],
+      "sample": [
+        12372429.25866037,
+        112.2,
+        -3415107.530296119
+      ],
+      "ground": 108.52706928043901,
+      "clearance": 3.672930719560995
+    },
+    {
+      "model": [
+        38,
+        0,
+        40
+      ],
+      "sample": [
+        12372481.952467185,
+        112.2,
+        -3415046.0131219034
+      ],
+      "ground": 105.26631434235186,
+      "clearance": 6.933685657648141
+    },
+    {
+      "model": [
+        -120,
+        0,
+        12
+      ],
+      "sample": [
+        12372400.43221288,
+        112.2,
+        -3415184.224728284
+      ],
+      "ground": 95.30118019138537,
+      "clearance": 16.898819808614633
+    }
+  ],
+  "findings": [
+    "The browser loaded the street model and returned a native frame. The captured lake-side view lacks a clear visible facade and is insufficient for activation.",
+    "Surface probes span a wide range across the sloping site. The next native comparison needs an unobstructed angle and the actual authored foundation underside coordinates."
+  ],
+  "followUp": {
+    "reviewedOn": "2026-12-01",
+    "reportHash": "sha256:8580054c5e54e966c4e4808b51024c04abfb3396d3c1ae990ea4111759e676d4",
+    "trialSourceHash": "sha256:69a4da53f9afb294ac3ef5f30857c5f165bd5980db9976786a2f7a67879c1858",
+    "trialRuntimeHash": "sha256:91db55100380c18940b784dfcd06a6bc72a78d532329f7302d5e07c0449e5d7c",
+    "findings": [
+      "Three fixed camera native views render the corrected geometry with zero tile or layer failures. Road grading exposes up to 4.707 m of model underside in the arrival context.",
+      "The mapped service bridge deck renders 4.841 m below the adjacent modeled terrace. Review the service threshold and upper terrace connections before approval."
+    ]
+  },
+  "serviceApproachFollowUp": {
+    "date": "2026-12-01",
+    "verificationHash": "sha256:f1817fa2a163c66fb6af7a5cae6e8ac84c14e421701c967f8f2e7ed3e0d31f71",
+    "renderedDeckMeters": 109.459,
+    "modeledTerraceMeters": 114.3,
+    "measuredVerticalSeparationMeters": 4.841,
+    "originalTerrainGridMeters": 7.82,
+    "exposedFootingControlsWithStreetGrading": 15,
+    "footingControls": 52,
+    "maximumExposedFootingMeters": 4.707,
+    "sources": [
+      {
+        "url": "https://www.icckyoto.or.jp/wp-content/uploads/2026/04/ManualsforLoadingandUnloading_en_202604.pdf#page=2",
+        "finding": "The operator describes three distinct loading entrances served by the bridge. The east service door reaches lower elevator access."
+      },
+      {
+        "url": "https://www.icckyoto.or.jp/en/facility-overview-2/hall_and_room/room_e/",
+        "finding": "Room E has its own outdoor loading entrance serving its level under Room D."
+      },
+      {
+        "url": "https://www.mlit.go.jp/common/001026192.pdf#page=4",
+        "finding": "The ministry overview records one level below grade."
+      }
+    ],
+    "finding": "The bridge approaches the main hall ring within the retained vector grid spacing. The current model presents a solid wall. Published plans do not establish which specific door sits at the mapped terminus, its surveyed threshold height, or the under-wing supports."
+  },
+  "serviceDoorAndSupportTrial": {
+    "reviewedOn": "2026-12-01",
+    "status": "scratch-trial",
+    "evidence": ".artifacts/top-100-landmarks/kyoto-conference-canonical-rebase-pacific/canonical-rebase-review.json",
+    "evidenceSha256": "sha256:e08a45f904d434b58b14a0056cb5b47aeb35b27dfafcaeb46fba382a5e9d2c3a",
+    "candidateSourceHash": "sha256:05f71fd16ba19dc6d8fcb33cdc05e18f60f44b17edd761f7f370e83696583b07",
+    "candidateRuntimeHash": "sha256:b208ae8e2538d293c7e40c80a0115bee752060eff1a3e96a05623953406d5d44",
+    "modelTrial": "A recessed opening using the published Room E door size and two pairs of raked supports. Actual doorway and support locations require survey.",
+    "frameHashes": [
+      "sha256:7d4f7a62ac062b29ea85044ee5e5fbef62bd9632efc96625fa4f92ea3a9530ad",
+      "sha256:68510019bdb72299764de8994c295ba92acc653a84bfb459d1ab6709c3768667"
+    ],
+    "openingRayHitCounts": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    ],
+    "footingMaxExposureMeters": 5.8273926140895895,
+    "remaining": "The earlier native terrace and roadway controls support the modeled recess experiment. Surveyed site entrance identity, support bay geometry, sill grade and the exposed footing remain prerequisites for activation."
+  }
+}

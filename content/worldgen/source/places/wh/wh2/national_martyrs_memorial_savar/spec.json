@@ -1,0 +1,168 @@
+{
+  "id": "national_martyrs_memorial_savar",
+  "assetId": "molen.worldgen.structure.national_martyrs_memorial_savar",
+  "title": "National Martyrs’ Memorial",
+  "category": "memorial",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 90.25469,
+    "latitude": 23.91131
+  },
+  "visualBrief": "Seven pairs of folded concrete triangles, a single high crest, a stepped red-brick plinth and an axial pool in the preview.",
+  "size": [
+    54.599998474121094,
+    45.720001220703125,
+    38.80000114440918
+  ],
+  "actualBounds": {
+    "min": [
+      -27.299999237060547,
+      0,
+      -18.200000762939453
+    ],
+    "max": [
+      27.299999237060547,
+      45.720001220703125,
+      20.600000381469727
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the ceremonial and pool approach",
+    "origin": "Ground directly below the center of the wall sequence"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 45.72,
+    "foldedWallPairs": 7,
+    "inaugurated": 1982
+  },
+  "geometrySource": "Original deterministic geometry from published overall height and exterior photographs.",
+  "materialMethod": "Shared exposed concrete and brick graphs with metric UVs and portable vertex tints.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://beautifulbangladesh.gov.bd/cat/landmarks/93",
+    "https://bhz.touristpolice.gov.bd/sites/default/files/files/bhz.touristpolice.gov.bd/download/d0e0181d_142d_4a98_a5dc_8b36dec262dd/2024-07-17-05-31-9dbc0d5f233f1e2bd2c9e03caa17a61f.pdf#page=7",
+    "https://en.banglapedia.org/index.php?title=National_Martyrs%E2%80%99_Memorial",
+    "https://commons.wikimedia.org/wiki/File:Aerial_photographs_of_Jatiyo_Smriti_Soudho_DJI_0104-2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Side_view_of_smrity_shoudho.jpg",
+    "https://www.wikidata.org/wiki/Q3351595",
+    "https://whc.unesco.org/en/statesparties/bd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      90.25469,
+      23.91131
+    ],
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q3351595",
+    "note": "WGS84 reference point for geographic organization. It does not establish a fitted footprint or surveyed heading."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wh/wh2/national_martyrs_memorial_savar/models/savar-memorial.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 0
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The published 150 ft (45.72 m) overall height is the scale control. Wall spans, folds, crest positions and plinth dimensions are inferred from photos.",
+    "The geographic position is an approximate site point. Footprint, facing and native terrain contact still need Earth review.",
+    "The model is the folded monument and immediate brick plinth. The preview represents the pool and lawn separately at approximate dimensions."
+  ],
+  "qaCameras": [
+    {
+      "name": "axial-approach",
+      "position": [
+        0,
+        7.5,
+        126
+      ],
+      "lookAt": [
+        0,
+        16,
+        13
+      ],
+      "fov": 36
+    },
+    {
+      "name": "lateral-folds",
+      "position": [
+        94,
+        22,
+        4
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 39
+    },
+    {
+      "name": "three-quarter-folds",
+      "position": [
+        77,
+        41,
+        56
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 39
+    },
+    {
+      "name": "rear-terrace",
+      "position": [
+        -67,
+        32,
+        -83
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "fold-footprint",
+      "position": [
+        50,
+        107,
+        52
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 39
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 252,
+    "vertices": 484,
+    "materials": 2,
+    "bytes": 22392,
+    "sha256": "sha256:2cbc084f1f1476c1f949b33d20ee49e84b782fb0fd1ddd71b59fd1e0f5fd3635"
+  }
+}

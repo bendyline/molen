@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_art_center_tokyo",
+  "kind": "static-structure",
+  "title": "The National Art Center, Tokyo",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_art_center_tokyo",
+        "output": "assets/places/xn/xn7/national_art_center_tokyo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1b72483ed9172414ff7879f1c413d943d25a5293895ac0989aba7fd033086ff0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

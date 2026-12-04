@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tokyo_international_forum",
+  "kind": "static-structure",
+  "title": "Tokyo International Forum Glass Hall",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tokyo_international_forum",
+        "output": "assets/places/xn/xn7/tokyo_international_forum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10ea28a9d04a52ca7d3d79509a0cc0c6b67595b8b6333a6fd8e6c49c538ad2b8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "terrain-samples.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

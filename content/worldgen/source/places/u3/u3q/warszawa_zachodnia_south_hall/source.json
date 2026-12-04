@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.warszawa_zachodnia_south_hall",
+  "kind": "static-structure",
+  "title": "Warszawa Zachodnia South Station Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.warszawa_zachodnia_south_hall",
+        "output": "assets/places/u3/u3q/warszawa_zachodnia_south_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e77c9181fc19e109199461c65e7511f13b38399d1a4a81e5ca9650b131997e74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

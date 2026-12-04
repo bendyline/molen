@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.estacao_cultura_campinas",
+  "kind": "static-structure",
+  "title": "Estação Cultura",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.estacao_cultura_campinas",
+        "output": "assets/places/6g/6gy/estacao_cultura_campinas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e243ba0b7145b09cfcb4685ff35f5813523065e8f7b592e742e501e27514fcf9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/estacao-cultura.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

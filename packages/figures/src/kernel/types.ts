@@ -8,7 +8,7 @@ import type { JsonObject } from '@bendyline/molen-schema';
 
 export type FigureArchetype = 'biped' | 'quadruped';
 
-export type FigureMode = 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'custom';
+export type FigureMode = 'idle' | 'walk' | 'run' | 'jump' | 'fall' | 'sit' | 'swim' | 'custom';
 export type FigureGait = 'walk' | 'trot' | 'gallop';
 export type FigureIkEffector = 'hand.l' | 'hand.r' | 'foot.l' | 'foot.r';
 export type FigureAnchor = 'origin' | 'pelvis' | 'eye';

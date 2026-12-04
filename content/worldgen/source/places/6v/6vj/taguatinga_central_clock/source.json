@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.taguatinga_central_clock",
+  "kind": "static-structure",
+  "title": "Relógio Central de Taguatinga",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.taguatinga_central_clock",
+        "output": "assets/places/6v/6vj/taguatinga_central_clock/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1620500c34ba98118ff3e230befbcbbe466dd493dc19d2ee1a42d42dd60eadf1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/taguatinga-clock.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -92,5 +92,5 @@ describe('stable named structure identities', () => {
         .map((e) => e.key)
         .sort(),
     ).toEqual(['aon_center_chicago', 'aon_center_los_angeles']);
-  });
+  }, 60_000); // Reads all 7,834 placement sources one at a time: 4.5 s alone on Windows.
 });

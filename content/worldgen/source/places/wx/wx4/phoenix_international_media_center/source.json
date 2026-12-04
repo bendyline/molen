@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.phoenix_international_media_center",
+  "kind": "static-structure",
+  "title": "Phoenix International Media Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.phoenix_international_media_center",
+        "output": "assets/places/wx/wx4/phoenix_international_media_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:18896a67c8fad36b2379406dd15c91834687ffbce44e1c97523ca1dc9895de42"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/phoenix-shell.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

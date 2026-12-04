@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.london_sumatra_building_medan",
+  "kind": "static-structure",
+  "title": "London Sumatra Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.london_sumatra_building_medan",
+        "output": "assets/places/w0/w0w/london_sumatra_building_medan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:43d442a234e1c124316af9a3556fe683643b6b3ecfe5e1d8058dd5580e28ca8c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

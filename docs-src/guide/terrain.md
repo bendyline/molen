@@ -138,11 +138,30 @@ platform chooses: floating point on some (SwiftShader), 24-bit fixed point on ot
 OpenGL and Vulkan on desktop GPUs), with `DEPTH_BITS` reading 24 on both. Reversing fixed point
 gains nothing. A depth step there is about z² / near × 2⁻²⁴, 58 cm at 700 m behind a 5 cm near
 plane, so roads and their paint fought the ground in stripes. Molen therefore probes the canvas
-when it creates the renderer. It keeps reversed depth on a floating-point buffer and switches to
-logarithmic depth on a fixed-point one, which gives about a millimeter at a kilometer whatever
-the near plane. Logarithmic depth writes each fragment's depth, which gives up early depth
-rejection (hidden-surface removal on tile-based GPUs) and polygon offset. Overlays drawn on their
-surface's own triangles still pass the default less-or-equal test.
+when it creates the renderer. It keeps reversed depth on a floating-point canvas buffer. On a
+fixed-point one it still draws with reversed depth, into a frame target of its own that has a
+32-bit float depth buffer and the multisampling the canvas was asked for, and copies the finished
+frame to the canvas. Materials tone-map and encode into that target exactly as they do into the
+canvas, and nothing else about the viewer changes; `renderer.three.getRenderTarget()` is that
+target while a frame is being drawn. The frame's buffers exist twice there (the canvas keeps its
+own), about 45 MB more at 1440 × 900 with four samples.
+
+Only a context that can build neither (no `EXT_clip_control`, or no such target) draws with
+logarithmic depth, which gives about a millimeter at a kilometer whatever the near plane.
+`logarithmicDepthBuffer: true` asks for it outright (`?depth=log` in World Explorer, for
+comparison). It is the last resort because it writes each fragment's depth, which gives up early
+depth rejection (hidden-surface removal on tile-based GPUs) and polygon offset: low over downtown
+Bellevue at High a frame took 9.4 to 10 ms of GPU time with it and 6.1 to 7.5 ms drawn into the
+float target, on a laptop NVIDIA GPU. Overlays drawn on their
+surface's own triangles still pass the default less-or-equal test. A multisampled edge pixel takes
+its depth at the pixel center, even when the center lies outside the triangle. On a surface seen
+edge-on near eye height, that extrapolated depth can lie past the horizon, where it turns
+negative, or far nearer than the triangle. The fragment then won the depth test, and a faint line
+crossed everything on the horizon. Molen gives such a fragment the depth at the centroid of its
+covered samples instead: when the center depth is invalid, or more than 5% off the centroid's.
+Every other fragment keeps the depth at the pixel center, where surfaces millimeters apart, such
+as livery markings on a skin, are compared at the same point. Taken at the centroid everywhere,
+those depths came from points up to half a pixel apart, and the skin speckled through.
 
 The source interface returns decoded height tiles, so archive readers, procedural worlds, and tests
 do not change residency behavior. HTTP 404 is a stable missing tile; call `retryFailed()` only after
@@ -231,8 +250,9 @@ Walk mode uses gravity and a 1.8-meter capsule against a bounded neighborhood of
 roads, buildings, and props, including instanced geometry. Collision follows tile residency and
 layer visibility and remains stable across floating-origin changes. Missing terrain pauses movement
 until coverage arrives. Ground placement waits for streaming and searches up to 16 meters for an
-open spot; if none is available, use Fly to choose another location. Water is not a solid floor;
-swimming and building interiors are not modeled.
+open spot; if none is available, use Fly to choose another location. Water is not a solid floor:
+the walker wades in, on a bed made up from the distance to the shore, and swims where it is deep
+(see [navigation](navigation.md) and the water section below). Building interiors are not modeled.
 
 ## 5. Installable tiled-world packages
 
@@ -476,6 +496,23 @@ polygon holes, waterways, bridge/tunnel flags, and building height/level fallbac
 are never guessed. `createTerrainMvtSemanticDecoder` exposes source-layer/property mappings and
 per-tile feature/point limits for other MVT producers.
 
+Land cover comes in two kinds. Mapped land use (OpenStreetMap outlines) is precise but only as
+complete as its mappers; a classification of imagery is coarse but covers all land. Protomaps keeps
+its classification, the `landcover` layer, only to zoom 7
+(`PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL`), so a finer tile of a thinly mapped place has no land
+polygon at all, though its zoom-7 ancestor says scrub or forest. The decoder marks the layers named
+in `classifiedLandcoverLayers` (the Protomaps preset: `landcover`) with `evidence: 'classified'`,
+and `createTerrainPackageSemanticLayers` gives every finer land-classification tile its classified
+ancestor's natural cover (forest, wood, scrub, grassland, barren, glacier) clipped beneath its own
+land use (`createClassifiedCoverTileEnricher`, on by default for `protomaps-basemap@1` land cover;
+`classifiedCover: false` turns it off, `{ level, classes }` sets another sidecar's level or the
+classes). Mapped outlines and retrieved agriculture cells win wherever they lie: the painter's
+`orderLandcover` puts classified cover beneath every mapped class, scatter places by list order,
+and wildlife reads it only where nothing mapped names the ground. Classified farmland and urban
+areas stay at the coarse levels (fields would be ruled across villages from a kilometre-scale
+raster), and human-feature tiles never get the cover: building infill keeps clear of non-open land,
+and a kilometre-scale polygon over a village would stop its houses being invented.
+
 A package whose features include `poi` also gets the map's place labels, in the tile's `places`
 (`TerrainPlaceFeature`): settlements (cities, towns, villages, hamlets) and their districts
 (suburbs, quarters, neighbourhoods), each a named point with its kind and, when the map knows it,
@@ -510,15 +547,41 @@ the tile while it lives, else decodes it again from its packet, so the decoded p
 stay on the heap meanwhile.
 
 Mapped lake polygons also clear coarse elevation and landcover beneath their water surface,
-preserving polygon holes as islands. Small bank faces close the difference between the rendered
-ground triangles and the water level over the tile's own ground: clipped tile edges, and the
-buffer that decoded and overzoomed areas carry past them, do not become artificial banks. These
+preserving polygon holes as islands. Water meets its shore whichever is higher. Where the ground
+at the shore is higher than the water, a bank closes the difference between the rendered ground
+triangles and the water level; on a beach (sand or beach land cover on the dry side) the bank is
+a sloped face of sand that runs into the water rather than a wall. Where the ground is lower (the
+sea is drawn 1.5 m above its datum, so a beach a metre above it is lower), the surface is laid on
+a grid near the shore and drops to meet the ground, up to 6 m, with a short bank closing the rest.
+The surface stays level everywhere else and never follows the terrain beneath it. Clipped tile
+edges, and the buffer that decoded and overzoomed areas carry past them, are not shores. These
 openings follow hydrology tile residency, independently of landmark loading, and restore the
 original ground on hide/unload. Roads and bridge surfaces retain their geometry. Source height
 samples remain available for anchoring and physics. Ground clipping keeps shared grid vertices
 indexed instead of duplicating every triangle's attributes.
 `shorelineGroundOffset` defaults to the landcover lift of 0.18m, including when hydrology and
 classification render in separate layers; set it to `0` for a bare elevation surface.
+
+Every water vertex carries a `waterShore` attribute: its distance from the waterline, how exposed
+that shore is (a sea beach most, a lake's quay least) and which way the shore lies. The water
+materials draw lighter shallows near the shore, foam at the water's edge that swells as each wave
+arrives, and on exposed shores lines of breaking surf that roll in parallel to the shore, all
+within 40 m of it. Geometry without the attribute reads as open water. Beaches also get a band of
+wet sand above the waterline.
+
+Map water has no bed (the ground under it is cut away, and the elevation there is the water's
+surface, not its bottom), so each tile's water mesh keeps its shores for how deep a walker finds
+it: `terrainWaterShores(mesh)` returns them, `terrainWaterShoreDepth(shores, x, z)` the depth at a
+point in the tile's metres. The bed shelves from 5 cm at the waterline (or the foot of a beach's
+face), `TERRAIN_WATER_BED` a tenth of a metre deeper per metre out from a beach and about a sixth
+off any other bank, so narrow water is waded and wide water swum. `TERRAIN_WATER_BEDS` gives some
+kinds their own beds, looked up by the feature's finer class first (Protomaps' `kind_detail`,
+kept as `TerrainWaterFeature.subclass`): fountains, reflecting and paddling pools stay shallow,
+basins, ditches and drains about knee deep, swimming pools deep from the wall, canals and docks a
+stride from the quay. A shore whose land side lies inside another of the tile's waters (a river's
+mouth drawn over the sea) is no shore. Ground wholly under a water body's lowest surface is left
+uncut only when it is more than 2 m down, deeper than anyone stands. Streams drawn as ribbons are
+tagged `waterway`, not `water`: waded on the ground beneath them, and never sailed.
 
 For the standard path, `createTerrainPackageSemanticLayers` opens every optional sidecar and returns
 classification, hydrology, and human-feature layers ready for
@@ -584,7 +647,11 @@ every clipped copy of a chosen footprint; `Infinity` keeps all) and carries the 
 of them as `buildingCoverage`, which `terrainBuildingCoverage` answers with, so its ground still
 paves over where the city is dense. Central Bogotá's 5 km tile went from 134,000 footprints to
 3,900 and from 10.6 s of generation to 0.8 s, with no visible change. One level coarser keeps
-every footprint. A composed tile of 4,000 footprints or more is packed once
+every footprint. Composing runs where the tile is asked for, on a page its main thread, so the
+source composes in steps (`composeTerrainBuildingDetailSteps`, a few hundred footprints each) and
+lets a frame through after every 4 ms of them: in one piece, a flight past Belém's dense housing
+held single frames for 100 to 390 ms each time a coarser tile of the city streamed in, and the
+longest frame of the flight went from 590-930 ms to about 270 ms. A composed tile of 4,000 footprints or more is packed once
 (`packTerrainSemanticTile`), so it crosses to workers and is kept by layers as a packet: cloning
 a 36,700-footprint tile whole took 200 ms of the page's thread for each worker it went to. Only the `building` and
 `poi` layers of detail tiles are decoded for building detail. When the features declare

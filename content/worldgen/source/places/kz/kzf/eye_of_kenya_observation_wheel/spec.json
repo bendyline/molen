@@ -1,0 +1,182 @@
+{
+  "id": "eye_of_kenya_observation_wheel",
+  "assetId": "molen.worldgen.structure.eye_of_kenya_observation_wheel",
+  "title": "Eye of Kenya Observation Wheel",
+  "category": "landmark",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 36.79662,
+    "latitude": -1.20833
+  },
+  "visualBrief": "White circular wheel with open radial spokes, red braces and enclosed gondolas around the edge.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "The wheel lies in the local X–Y plane. Local +Z is its modeled boarding side. The signed wheel plane remains open."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 60,
+    "enclosedGondolas": 40,
+    "opened": 2019
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://funscapesgroup.com/eye-of-kenya/",
+    "https://www.constructionkenya.com/6864/two-rivers-mall-ferris-wheel/",
+    "https://yapptotos.com/listings/two-rivers-mall-nairobi-kenya-two-rivers-mall/",
+    "https://mapcarta.com/W963928422",
+    "https://whc.unesco.org/en/statesparties/ke/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      36.79662,
+      -1.20833
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/963928422",
+    "sourceDocument": "site-reference.json",
+    "note": "The individual mapped wheel beside the carousel and Two Rivers Lake is approximately 340 m northeast of the mall. The operator confirms this is the Eye of Kenya at Two Rivers Theme Park. The actual axle orientation and foundation grade remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kz/kzf/eye_of_kenya_observation_wheel/models/two-rivers-wheel.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "rim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.31,
+            "roughness": 0.55
+          },
+          "brace": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.29,
+            "roughness": 0.63
+          },
+          "cabin": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.22,
+            "roughness": 0.54
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "observation cabin glazing",
+            "slot": "window",
+            "metallic": 0.2,
+            "roughness": 0.26
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "wheel-and-cabins",
+      "position": [
+        67,
+        32,
+        96
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "gondolas-and-supports",
+      "position": [
+        23,
+        9,
+        61
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "radial-rim",
+      "position": [
+        -48,
+        50,
+        -76
+      ],
+      "lookAt": [
+        0,
+        29,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    59.365089416503906,
+    60,
+    22.800000190734863
+  ],
+  "actualBounds": {
+    "min": [
+      -29.682544708251953,
+      0,
+      -11.300000190734863
+    ],
+    "max": [
+      29.682544708251953,
+      60,
+      11.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8620,
+    "vertices": 20838,
+    "materials": 4,
+    "bytes": 856392,
+    "sha256": "sha256:4583051d2803344b6c20ca82b14de4c097783e021456763699113f794921bb31"
+  }
+}

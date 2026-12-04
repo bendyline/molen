@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nabemba_tower",
+  "kind": "static-structure",
+  "title": "Nabemba Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nabemba_tower",
+        "output": "assets/places/kr/kr4/nabemba_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f5d06d03649e2b8c9483c8642b96a20554a8927bdf8441cb6269dee4e76cf6e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/nabemba-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

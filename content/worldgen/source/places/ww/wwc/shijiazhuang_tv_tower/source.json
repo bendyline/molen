@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shijiazhuang_tv_tower",
+  "kind": "static-structure",
+  "title": "Shijiazhuang TV Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shijiazhuang_tv_tower",
+        "output": "assets/places/ww/wwc/shijiazhuang_tv_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:da8f2d8fcdbc05acc219301ce7ca5e720a130a04a9576e147fdf4d647e0e6a5e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/shijiazhuang-tv-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

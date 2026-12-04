@@ -45,6 +45,8 @@ export function createWeatherControls(
   update(seconds: number): void;
   /** Snow lying on the ground now, for the ground materials. */
   snowCover(): SnowCoverData | undefined;
+  /** The weather clock the last update drew clouds and precipitation at, seconds. */
+  seconds(): number;
 } {
   const root = document.getElementById('weather-controls') as HTMLFieldSetElement;
   const profile = document.getElementById('weather-profile') as HTMLSelectElement;
@@ -69,7 +71,7 @@ export function createWeatherControls(
     // The weather-free daylight path keeps its bare ground unless snow is asked for by name.
     const cover = snowCoverChoice(params.get('snow') ?? '');
     if (cover !== undefined) publish({ snowCover: cover });
-    return { update() {}, snowCover: () => cover };
+    return { update() {}, snowCover: () => cover, seconds: () => 0 };
   }
   // `?snow=1200` may name a line the list does not offer.
   const requested = params.get('snow') ?? String(options.snowLevel ?? 'off');
@@ -158,11 +160,14 @@ export function createWeatherControls(
     history.replaceState(null, '', url);
   };
   root.querySelector('details')?.addEventListener('change', customize);
+  let weatherSeconds = 0;
   return {
     update(seconds) {
-      renderer.setWeatherTimeOverride(params.has('freeze') ? 0 : seconds);
+      weatherSeconds = params.has('freeze') ? 0 : seconds;
+      renderer.setWeatherTimeOverride(weatherSeconds);
       status.dataset.effects = JSON.stringify(renderer.weather?.stats);
     },
     snowCover: () => data.snowCover,
+    seconds: () => weatherSeconds,
   };
 }

@@ -1,0 +1,220 @@
+{
+  "id": "brisbane_powerhouse",
+  "assetId": "molen.worldgen.structure.brisbane_powerhouse",
+  "title": "Brisbane Powerhouse",
+  "category": "powerhouse",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 153.0543748309,
+    "latitude": -27.4690962798
+  },
+  "visualBrief": "Broad riverfront red face-brick former tramway powerhouse converted to an arts venue. Long gables, raised turbine hall, sandstone rendered basement and attached glass arts entry.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Brisbane River, perpendicular to the measured long switchhouse façade.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "osmWay": 819655569,
+    "mappedWidthMeters": 80.28,
+    "mappedDepthMeters": 55.46,
+    "architect": "Roy Rusden Ogg",
+    "boilerHouseDemolitionYear": 1984
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://heritage.brisbane.qld.gov.au/heritage-places/1163",
+    "https://www.openstreetmap.org/way/819655569",
+    "https://whc.unesco.org/en/statesparties/AU/",
+    "https://www.heritage.brisbane.qld.gov.au/sites/default/files/citation/new-farm-powerhouse_1163.pdf#page=3",
+    "https://brisbanepowerhouse.org/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      153.0543748309,
+      -27.4690962798
+    ],
+    "heading": 0.7029415931442584,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/way/819655569",
+    "terrainReference": {
+      "anchor": [
+        153.0543748309,
+        -27.4690962798
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "W819655569 provides the 30 unique ordered corners of the present power station shell. +Z faces the river from the mapped long facade. Original boiler house walls and the current arts volume are distinguishable in the city’s heritage description."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/r7/r7h/brisbane_powerhouse/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "basement": {
+            "graph": "plaster_lime",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_sandstone",
+            "slot": "trim",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.79,
+            "metallic": 0.2
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.24
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.42,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Exterior of the existing brick halls and attached current public entrance. Large historical boiler volume, removable graffiti, theatre interiors and riverbank furniture are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        66,
+        36,
+        85
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        15,
+        110
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -71,
+        33,
+        -83
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        14,
+        140,
+        22
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    76.38999938964844,
+    29.049999237060547,
+    54.52000045776367
+  ],
+  "actualBounds": {
+    "min": [
+      -40.0099983215332,
+      0,
+      -26.899999618530273
+    ],
+    "max": [
+      36.380001068115234,
+      29.049999237060547,
+      27.6200008392334
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3916,
+    "vertices": 7824,
+    "materials": 6,
+    "bytes": 332352,
+    "sha256": "sha256:15d8a1e6314c8be91fbc1fd5468bbf00f13b868ea42857ec4cc2d2c2bc4f7609"
+  }
+}

@@ -41,6 +41,43 @@ function edgeDistance(p: Point, a: Point, b: Point): number {
 function ringDistance(p: Point, ring: Point[]): number {
   return Math.min(...ring.map((a, i) => edgeDistance(p, a, ring[(i + 1) % ring.length] as Point)));
 }
+/** Distance from `p` to the box of half extents `hu`×`hv` centred on the origin; 0 inside. */
+function boxPointDistance(p: Point, hu: number, hv: number): number {
+  return Math.hypot(Math.max(0, Math.abs(p[0]) - hu), Math.max(0, Math.abs(p[1]) - hv));
+}
+/** Distance from segment `a`–`b` to the origin-centred box of half extents `hu`×`hv`; 0 on contact. */
+function boxSegmentDistance(a: Point, b: Point, hu: number, hv: number): number {
+  // Liang–Barsky: does any part of the segment lie inside the box?
+  let t0 = 0,
+    t1 = 1;
+  const d = [b[0] - a[0], b[1] - a[1]] as const;
+  const clip = (p: number, q: number): boolean => {
+    if (p === 0) return q >= 0;
+    const t = q / p;
+    if (p < 0) t0 = Math.max(t0, t);
+    else t1 = Math.min(t1, t);
+    return t0 <= t1;
+  };
+  if (
+    clip(-d[0], a[0] + hu) &&
+    clip(d[0], hu - a[0]) &&
+    clip(-d[1], a[1] + hv) &&
+    clip(d[1], hv - a[1])
+  )
+    return 0;
+  // Apart, a convex box and a segment are nearest at an endpoint of one or a corner of the other.
+  const corners: Point[] = [
+    [hu, hv],
+    [-hu, hv],
+    [-hu, -hv],
+    [hu, -hv],
+  ];
+  return Math.min(
+    boxPointDistance(a, hu, hv),
+    boxPointDistance(b, hu, hv),
+    ...corners.map((c) => edgeDistance(c, a, b)),
+  );
+}
 
 /** Uses mapped apron polygons only. No guessed stands beside a runway or on unknown ground. */
 export function planAirportApron(
@@ -81,7 +118,13 @@ export function planAirportApron(
     const { spec } = types.component<AircraftData>(type, 'aircraft');
     // Fleet category alone does not guarantee a usable runway.
     if (length < Math.max(450, spec.length * 45)) return [];
-    return [{ type, radius: Math.hypot(spec.span, spec.length) / 2 + 3 }];
+    return [
+      {
+        type,
+        radius: Math.hypot(spec.span, spec.length) / 2 + 3,
+        half: [spec.length / 2, spec.span / 2] as Point,
+      },
+    ];
   });
   if (!choices.length) return [];
   const heading = compassBearing(
@@ -92,78 +135,183 @@ export function planAirportApron(
     outer: p.outer.map(local),
     holes: p.holes?.map((h) => h.map(local)),
   });
-  const buildings = layout.tile.buildings.flatMap((b) => b.polygons.map(polygon));
-  const taxiways = layout.tile.transportation
-    .filter((t) => /^(taxiway|taxilane)$/.test(t.subclass ?? t.class))
-    .flatMap((t) => t.lines.map((line) => ({ line: line.map(local), width: t.width ?? 18 })));
+  const box = (points: Point[], pad: number): [number, number, number, number] => [
+    Math.min(...points.map((v) => v[0])) - pad,
+    Math.min(...points.map((v) => v[1])) - pad,
+    Math.max(...points.map((v) => v[0])) + pad,
+    Math.max(...points.map((v) => v[1])) + pad,
+  ];
+  const near = (b: [number, number, number, number], p: Point, d: number): boolean =>
+    p[0] >= b[0] - d && p[0] <= b[2] + d && p[1] >= b[1] - d && p[1] <= b[3] + d;
+  const buildings = [
+    ...layout.tile.buildings.flatMap((b) => b.polygons.map(polygon)),
+    ...(layout.clearance?.buildings ?? []).map(polygon),
+  ].map((b) => ({ ...b, box: box(b.outer, 0) }));
+  const taxiways = [
+    ...layout.tile.transportation
+      .filter((t) => /^(taxiway|taxilane)$/.test(t.subclass ?? t.class))
+      .flatMap((t) => t.lines.map((line) => ({ line: line.map(local), width: t.width ?? 18 }))),
+    ...(layout.clearance?.taxiways ?? []).map((t) => ({
+      line: t.line.map(local),
+      width: t.width ?? 18,
+    })),
+  ].map((t) => ({ ...t, box: box(t.line, t.width / 2 + 4) }));
   const stands: EarthAirportStand[] = [];
-  const occupied: { p: Point; radius: number }[] = [];
-  for (const apron of [...layout.tile.landcover]
+  const occupied: { p: Point; radius: number; half: Point }[] = [];
+  /** Whether an airframe of clearance `radius` parks at `center` on apron polygon `p`. */
+  const fits = (
+    center: Point,
+    radius: number,
+    p: { outer: Point[]; holes?: Point[][] },
+  ): boolean => {
+    const [x, z] = center;
+    if (
+      layout.activityZones?.some((zone) => {
+        const c = local(zone.center);
+        return Math.hypot(x - c[0], z - c[1]) < radius + zone.radius + 3;
+      })
+    )
+      return false;
+    if (
+      ringDistance(center, p.outer) < radius ||
+      p.holes?.some((h) => ringDistance(center, h) < radius)
+    )
+      return false;
+    if (
+      buildings.some(
+        (b) =>
+          near(b.box, center, radius) &&
+          (pointInPolygon(center, b) || ringDistance(center, b.outer) < radius),
+      )
+    )
+      return false;
+    if (runways.some((r) => edgeDistance(center, r.ends[0], r.ends[1]) < radius + r.width / 2 + 20))
+      return false;
+    if (
+      taxiways.some(
+        (t) =>
+          near(t.box, center, radius) &&
+          t.line
+            .slice(1)
+            .some((b, i) => edgeDistance(center, t.line[i] as Point, b) < radius + t.width / 2 + 4),
+      )
+    )
+      return false;
+    return !occupied.some((s) => Math.hypot(x - s.p[0], z - s.p[1]) < radius + s.radius + 5);
+  };
+  // Every airframe here parks on one heading, so its real footprint (length along the nose, span
+  // across) is a box in a frame shared by all stands. Same clearances as the circles above, which
+  // overstate an airframe across its diagonal: a terminal apron between a building line and a
+  // taxilane is rarely deep enough for the circle of a 737.
+  const [fu, fv] = [Math.sin(heading), Math.cos(heading)];
+  /** `q` in the frame of an airframe parked at `center`: along its nose, then across its wings. */
+  const frame = (q: Point, center: Point): Point => {
+    const dx = q[0] - center[0],
+      dz = q[1] - center[1];
+    return [dx * fu + dz * fv, dx * fv - dz * fu];
+  };
+  /** Whether the footprint `half` at `center` keeps `gap` from every edge of `line`. */
+  const clearOf = (line: Point[], center: Point, half: Point, gap: number, ring: boolean) => {
+    // Beyond the footprint's corners an edge is clear; most are, and cheaper to rule out.
+    const corner = Math.hypot(half[0], half[1]) + gap;
+    for (let i = 0; i < line.length - (ring ? 0 : 1); i++) {
+      const a = line[i] as Point;
+      const b = line[(i + 1) % line.length] as Point;
+      if (edgeDistance(center, a, b) >= corner) continue;
+      if (boxSegmentDistance(frame(a, center), frame(b, center), half[0], half[1]) < gap)
+        return false;
+    }
+    return true;
+  };
+  const fitsFootprint = (
+    center: Point,
+    half: Point,
+    p: { outer: Point[]; holes?: Point[][] },
+  ): boolean => {
+    const reach = Math.hypot(half[0], half[1]) + 3;
+    if (
+      occupied.some((s) => {
+        const [du, dv] = frame(s.p, center);
+        return Math.abs(du) < half[0] + s.half[0] + 11 && Math.abs(dv) < half[1] + s.half[1] + 11;
+      })
+    )
+      return false;
+    if (
+      layout.activityZones?.some(
+        (zone) =>
+          boxPointDistance(frame(local(zone.center), center), half[0], half[1]) < zone.radius + 6,
+      )
+    )
+      return false;
+    if (!clearOf(p.outer, center, half, 3, true)) return false;
+    if (p.holes?.some((h) => !clearOf(h, center, half, 3, true))) return false;
+    if (
+      buildings.some(
+        (b) =>
+          near(b.box, center, reach) &&
+          (pointInPolygon(center, b) || !clearOf(b.outer, center, half, 3, true)),
+      )
+    )
+      return false;
+    if (runways.some((r) => !clearOf(r.ends, center, half, r.width / 2 + 23, false))) return false;
+    return !taxiways.some(
+      (t) => near(t.box, center, reach) && !clearOf(t.line, center, half, t.width / 2 + 7, false),
+    );
+  };
+  const aprons = [...layout.tile.landcover]
     .filter((f) => f.class === 'apron')
-    .sort((a, b) => String(a.id).localeCompare(String(b.id), 'en'))) {
-    let count = 0;
-    for (const [part, source] of apron.polygons.entries()) {
-      const p = polygon(source);
-      const minX = Math.min(...p.outer.map((v) => v[0])),
-        maxX = Math.max(...p.outer.map((v) => v[0]));
-      const minZ = Math.min(...p.outer.map((v) => v[1])),
-        maxZ = Math.max(...p.outer.map((v) => v[1]));
-      // Stable geographic grid, independent of tile cuts, camera, and residency order.
-      for (let z = Math.ceil(minZ / 24) * 24; z < maxZ && count < 8; z += 24) {
-        for (let x = Math.ceil(minX / 24) * 24; x < maxX && count < 8; x += 24) {
-          const center: Point = [x, z];
-          const choice = choices[(stands.length + Number(part)) % choices.length];
-          if (!choice) continue;
-          const radius = choice.radius;
-          if (
-            layout.activityZones?.some((zone) => {
-              const c = local(zone.center);
-              return Math.hypot(x - c[0], z - c[1]) < radius + zone.radius + 3;
-            })
-          )
-            continue;
-          if (
-            !pointInPolygon(center, p) ||
-            ringDistance(center, p.outer) < radius ||
-            p.holes?.some((h) => ringDistance(center, h) < radius)
-          )
-            continue;
-          if (
-            buildings.some(
-              (b) => pointInPolygon(center, b) || ringDistance(center, b.outer) < radius,
-            )
-          )
-            continue;
-          if (
-            runways.some(
-              (r) => edgeDistance(center, r.ends[0], r.ends[1]) < radius + r.width / 2 + 20,
-            )
-          )
-            continue;
-          if (
-            taxiways.some((t) =>
-              t.line
-                .slice(1)
-                .some(
-                  (b, i) => edgeDistance(center, t.line[i] as Point, b) < radius + t.width / 2 + 4,
-                ),
-            )
-          )
-            continue;
-          if (occupied.some((s) => Math.hypot(x - s.p[0], z - s.p[1]) < radius + s.radius + 5))
-            continue;
-          stands.push({
-            id: `apron:${airport.id}:${apron.id}:${part}:${x}:${z}`,
-            airport: airport.id,
-            type: choice.type,
-            ...geo(center),
-            heading,
-            radius,
-          });
-          occupied.push({ p: center, radius });
-          count++;
+    .sort((a, b) => String(a.id).localeCompare(String(b.id), 'en'))
+    .map((apron) => ({ id: apron.id, polygons: apron.polygons.map(polygon) }));
+  const counts = new Map<(typeof aprons)[number], number>();
+  const largestFirst = [...choices].sort((a, b) => b.radius - a.radius);
+  // Inside every footprint: where it does not fit, none does (most grid points).
+  const smallest: Point = [
+    Math.min(...choices.map((c) => c.half[0])),
+    Math.min(...choices.map((c) => c.half[1])),
+  ];
+  // First the fleet in turn, each grid point trying only its own airframe; then the space left
+  // (a small apron at a big airport) filled with the largest airframe that fits it; then the
+  // largest that fits by its real footprint rather than its circle.
+  for (const pass of ['rotation', 'fill', 'footprint'] as const) {
+    for (const apron of aprons) {
+      let count = counts.get(apron) ?? 0;
+      for (const [part, p] of apron.polygons.entries()) {
+        const minX = Math.min(...p.outer.map((v) => v[0])),
+          maxX = Math.max(...p.outer.map((v) => v[0]));
+        const minZ = Math.min(...p.outer.map((v) => v[1])),
+          maxZ = Math.max(...p.outer.map((v) => v[1]));
+        // Stable geographic grid, independent of tile cuts, camera, and residency order.
+        for (let z = Math.ceil(minZ / 24) * 24; z < maxZ && count < 8; z += 24) {
+          for (let x = Math.ceil(minX / 24) * 24; x < maxX && count < 8; x += 24) {
+            const center: Point = [x, z];
+            if (!pointInPolygon(center, p)) continue;
+            const turn = choices[(stands.length + Number(part)) % choices.length];
+            const choice =
+              pass === 'rotation'
+                ? turn && fits(center, turn.radius, p)
+                  ? turn
+                  : undefined
+                : pass === 'fill'
+                  ? largestFirst.find((c) => fits(center, c.radius, p))
+                  : fitsFootprint(center, smallest, p)
+                    ? largestFirst.find((c) => fitsFootprint(center, c.half, p))
+                    : undefined;
+            if (!choice) continue;
+            const radius = choice.radius;
+            stands.push({
+              id: `apron:${airport.id}:${apron.id}:${part}:${x}:${z}`,
+              airport: airport.id,
+              type: choice.type,
+              ...geo(center),
+              heading,
+              radius,
+            });
+            occupied.push({ p: center, radius, half: choice.half });
+            count++;
+          }
         }
       }
+      counts.set(apron, count);
     }
   }
   return stands;
@@ -210,35 +358,28 @@ export class EarthAirportPopulation {
       }
     }
     const generation = ++this.generation;
-    const nearby = this.airports.layouts.filter(
-      (l) =>
-        haversineDistance(observer, {
-          longitude: (l.bounds[0] + l.bounds[2]) / 2,
-          latitude: (l.bounds[1] + l.bounds[3]) / 2,
-        }) < 8000,
-    );
-    void Promise.all(
-      nearby.map((layout) => {
-        let plan = this.plans.get(layout.id);
-        if (!plan) {
-          plan = this.airports
-            .at(
-              (layout.bounds[1] + layout.bounds[3]) / 2,
-              (layout.bounds[0] + layout.bounds[2]) / 2,
+    const reach = 8000 / 111_195;
+    const across = reach / Math.max(0.05, Math.cos((observer.latitude * Math.PI) / 180));
+    void this.airports
+      .layoutsIn([
+        observer.longitude - across,
+        observer.latitude - reach,
+        observer.longitude + across,
+        observer.latitude + reach,
+      ])
+      .then((layouts) =>
+        Promise.all(
+          layouts
+            .filter(
+              (l) =>
+                haversineDistance(observer, {
+                  longitude: (l.bounds[0] + l.bounds[2]) / 2,
+                  latitude: (l.bounds[1] + l.bounds[3]) / 2,
+                }) < 8000,
             )
-            .then((records) => {
-              const airport = records.find((a) => a.id === layout.id);
-              return airport ? planAirportApron(airport, layout, this.types) : [];
-            })
-            .catch((error: unknown) => {
-              this.plans.delete(layout.id);
-              throw error;
-            });
-          this.plans.set(layout.id, plan);
-        }
-        return plan;
-      }),
-    )
+            .map((layout) => this.plan(layout)),
+        ),
+      )
       .then((plans) => {
         if (this.disposed || generation !== this.generation) return;
         const desired = plans
@@ -282,6 +423,26 @@ export class EarthAirportPopulation {
           .finally(() => this.loading.delete(stand.id));
       })
       .catch(this.onError);
+  }
+
+  /** One plan per layout for the session: a layout read again after eviction plans the same. */
+  private plan(layout: EarthAirportLayout): Promise<EarthAirportStand[]> {
+    const key = `${layout.id}:${layout.bounds.join(',')}`;
+    let plan = this.plans.get(key);
+    if (!plan) {
+      plan = this.airports
+        .inBounds(layout.bounds)
+        .then((records) => {
+          const airport = records.find((a) => a.id === layout.id);
+          return airport ? planAirportApron(airport, layout, this.types) : [];
+        })
+        .catch((error: unknown) => {
+          this.plans.delete(key);
+          throw error;
+        });
+      this.plans.set(key, plan);
+    }
+    return plan;
   }
 
   dispose(): void {

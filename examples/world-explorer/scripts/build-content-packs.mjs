@@ -1,14 +1,16 @@
 import { buildPlacementCatalogs } from '../../../packages/worldgen-earth/scripts/build-placement-catalogs.mjs';
 import { readStructurePlacements } from '../../../packages/worldgen-earth/scripts/placement-sources.mjs';
 // Build the content packs the explorer loads (entities, the default style pack, the earth atlas
-// and business catalog, the star catalog, the sound bank) from the repository's content/ sources into
-// public/packs, with an index.json. public/packs is gitignored; content/ is the source of truth.
+// and business catalog, the star catalog, the sound bank, the diorama scenes) from the
+// repository's content/ sources into public/packs, with an index.json. public/packs is
+// gitignored; content/ is the source of truth.
 
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildPack } from '@bendyline/molen-pack/node';
 import { buildEntityPack } from './build-entity-pack.mjs';
 import { buildRegionalPacks } from './build-regional-packs.mjs';
+import { CONTENT_PACKS, prebuildContent } from './refresh-content-packs.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const content = resolve(root, '../../content');
@@ -18,7 +20,9 @@ const outDir = resolve(root, 'public/packs');
 const compression = process.env.MOLEN_PACK_COMPRESSION === 'store' ? 'store' : undefined;
 
 await buildPlacementCatalogs();
-for (const name of ['entities', 'earth', 'ecology', 'wildlife', 'sky', 'sounds', 'glyphs-kyoto']) {
+for (const name of CONTENT_PACKS) {
+  // content/dioramas generates its pack's dist/ (scripts with their types erased) first.
+  prebuildContent(resolve(content, name));
   const build = name === 'entities' ? buildEntityPack : buildPack;
   const built = await build(resolve(content, name), { outDir, compression });
   console.log(`${built.manifest.id}: ${built.file} (${Math.round(built.size / 1024)} KB)`);

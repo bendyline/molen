@@ -71,7 +71,9 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   `authoring-index.json` feed `modelInputHash`, which capture and placement reports pin. A
   lint-only edit to one of them stales its captures and reviews. Biome therefore does not report
   unused bindings, `let`-for-`const`, string concatenation or `flatMap`/`continue`/`Math.pow`
-  nits there. Clean those up while the model is being authored, before it is captured. A recipe
+  nits there, and does not format place scripts, sort their imports or flag a `forEach` arrow that
+  returns a value (330 place scripts arrived unformatted on 2026-12-02; reformatting them would
+  have rerun some 500 asset jobs and re-pinned about 200 places). Clean those up while the model is being authored, before it is captured. A recipe
   whose old warnings were waived is listed by name in `biome.json`. Generator entry scripts
   (`packages/worldgen/scripts/generate-*.mjs`) skip the string-concatenation rule as a family:
   most are recipes, and every one is an asset-build job whose edit reruns it and moves the bundle
@@ -115,6 +117,16 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   simulation- and bake-heavy tests (ambient, worldgen materials, client navigation) crossed their
   timeouts at random, failing a second run of a commit whose first run passed. Serial is slower
   and honest.
+  The root scripts run every recursive `pnpm -r <script>` through `scripts/workspace-run.mjs`
+  (same flags after the script name). pnpm's interactive reporter drops a failing package's output
+  when it bails, and under `--no-bail` later packages scroll it away. The wrapper prefixes every
+  line with its package and, when the run fails, prints each failed package's output again at the
+  very end with a one-line summary, so a copied tail of the terminal holds the error. Each failed
+  package's whole output goes to `.artifacts/logs/<script>--<package>.log`. Even under
+  `--no-bail`, pnpm silently skips every package that depends on a failed one, so the summary
+  ends with the `--filter "...{./<package>}"` rerun that covers them after a fix. `pnpm lint`
+  reprints its failed steps the same way. Children of the wrapper write to a pipe, so vitest
+  prints its plain, non-interactive report.
   Golden tests also print a timestamp when each file/test starts and finishes. CI wraps the full
   build/test command with `scripts/run-golden-diagnostics.mjs`: memory, CPU/I/O pressure, disk,
   largest processes and cgroup OOM counters print every 15 seconds. Logs upload as
@@ -174,7 +186,7 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
 - `@bendyline/molen-client` depends on schema + materials (+ three.js); never imports kernel
   internals. (materials is pure CPU — the client's MaterialResolver bakes doc-backed
   materialRefs at load time.) Subpaths: `/camera-track`, `/vite`, `/vehicles`, `/aircraft`,
-  `/navigation`, `/markers`, `/audio`, `/snow`, `/console`. The main barrel is the rendering surface only: finished game
+  `/navigation`, `/markers`, `/audio`, `/snow`, `/console`, `/video`. The main barrel is the rendering surface only: finished game
   content sits behind a subpath that mirrors the kernel's, so `/vehicles` and `/aircraft` are
   the render halves of the kernel subpaths of the same name. Put the next `createXVisual`
   there, not in `index.ts`. `/navigation` (camera controllers and input), `/markers` (world
@@ -183,7 +195,9 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   holds what a material needs to take the weather's lying snow (`enableSnowCover`, and the shared
   snow-line shader code the terrain's ground materials build on). `/console` is the vehicle
   console: touch controls drawn as the vehicle's own, lifted from its model (a host-side aid like
-  `/navigation`, whose touch zones it builds on).
+  `/navigation`, whose touch zones it builds on). `/video` encodes frames drawn on request into an
+  MP4 (WebCodecs H.264 and AAC, `mp4-muxer`), adapted from squisq's exporter (see the client's
+  NOTICE.md); three-free, like `/audio`.
 - `@bendyline/molen-terrain` is a capability package split into `/kernel` and `/client` — it has
   **no `.` export**. New capability packages follow this kernel/client-halves pattern.
 - `@bendyline/molen-ambient` (ambient life: transport networks and NPC traffic, walkers, trains

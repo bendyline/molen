@@ -25,6 +25,10 @@ export function stubCreateViewer(actual: typeof Client) {
         camera.near = near;
         camera.far = far;
       },
+      setFov: (fov: number) => {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      },
       setPixelRatio: () => {},
       setSize: (width: number, height: number) => {
         size = [width, height];
@@ -33,6 +37,7 @@ export function stubCreateViewer(actual: typeof Client) {
       },
       getWorldOrigin: () => [0, 0, 0],
       getViewportSize: () => size,
+      setLensShift: () => {},
       stats: () => ({ drawCalls: 0, triangles: 0 }),
       setStarCatalog: () => {},
       setShadowQuality: () => {},

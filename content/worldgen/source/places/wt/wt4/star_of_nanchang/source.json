@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.star_of_nanchang",
+  "kind": "static-structure",
+  "title": "Star of Nanchang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.star_of_nanchang",
+        "output": "assets/places/wt/wt4/star_of_nanchang/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9bd7b452c4502de66478e22061b86d385d4dcea152b8a62652079385b16945f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/star-of-nanchang.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -96,6 +96,36 @@ describe('worldgen formats', () => {
     );
   });
 
+  it("carries a scatter request's turf and checks what it names", () => {
+    // A dumped batch keeps the request's turf, so the file regenerates the same cover.
+    const square = [
+      [0, 0],
+      [10, 0],
+      [10, 10],
+      [0, 10],
+    ];
+    const doc = {
+      ...structuredClone(WORLDGEN_BATCH_EXAMPLE),
+      scatter: {
+        polygons: [],
+        emitBounds: [0, 0, 10, 10],
+        frame: {},
+        turf: {
+          swards: [{ label: 'lawn', height: 0.08, density: 1.5 }],
+          ground: [{ ring: square, sward: 0 }],
+          clear: [{ polyline: [square[0], square[1]], width: 4, radius: 0, kind: 'roads' }],
+        },
+      },
+    };
+    expect(validate('worldgen-batch', doc).ok).toBe(true);
+    doc.scatter.turf.ground[0] = { ring: square, sward: 1 };
+    doc.scatter.turf.clear[0] = { radius: 1 } as (typeof doc.scatter.turf.clear)[0];
+    expect(issuesOf('worldgen-batch', doc).map((issue) => [issue.path, issue.code])).toEqual([
+      ['/scatter/turf/clear/0', 'exclusion_shape'],
+      ['/scatter/turf/ground/0/sward', 'sward_range'],
+    ]);
+  });
+
   it('evaluates rules with word matching and bounds', () => {
     const metrics = {
       labels: ['semidetached_house', 'building'],

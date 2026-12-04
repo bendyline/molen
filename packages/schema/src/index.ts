@@ -1,8 +1,11 @@
 import './pack';
 import './source-bundle';
+import './controllers';
 
 export * from './actuators';
 export * from './aircraft';
+export * from './aircraft-gear';
+export * from './aircraft-lights';
 export type {
   AssetBounds,
   AssetCollision,
@@ -30,6 +33,12 @@ export type {
   AudioZoneData,
   SoundbankDoc,
   SoundEntry,
+  SoundProfile,
+  SoundProfileCabin,
+  SoundProfileLayer,
+  SoundProfileMatch,
+  SoundProfilePerspective,
+  SoundProfilesDoc,
   SoundSource,
   SoundSpatial,
 } from './audio';
@@ -47,10 +56,14 @@ export {
   audioSourceSchema,
   audioWhenSchema,
   audioZoneSchema,
+  resolveSoundProfile,
   SOUND_ID_PATTERN,
+  SOUND_PROFILES_EXAMPLE,
   SOUNDBANK_EXAMPLE,
   soundbankSchema,
+  soundProfilesSchema,
   validateSoundbank,
+  validateSoundProfiles,
 } from './audio';
 export type {
   BoatData,
@@ -62,6 +75,8 @@ export type {
 } from './boats';
 export { waterSettingsSchema } from './boats';
 export { BOOST_SPEED_MULTIPLIER, boostSpeedMultiplier } from './boost';
+export type { CameraTrackDoc, CameraTrackKeyframe, SceneCameraTrack } from './camera-track';
+export { cameraTrackSchema, sceneCameraTrackSchema } from './camera-track';
 export type { PayloadCheck } from './commands';
 export { commandPayloadValidator, compileCommandPayload } from './commands';
 export type {
@@ -87,6 +102,37 @@ export {
   registerRenderableKind,
   unregisterComponent,
 } from './components';
+export type {
+  ControllerControl,
+  ControllerControlType,
+  ControllerDescriptor,
+  ControllerHidUsage,
+  ControllerKind,
+  ControllerLayout,
+  ControllerMatch,
+  ControllerRole,
+  InputControlBinding,
+  InputControlCalibration,
+  InputDeviceSettings,
+  InputModeSettings,
+  InputSettings,
+} from './controllers';
+export {
+  CONTROLLER_ROLES,
+  controllerControlReadsAxis,
+  controllerControlSchema,
+  controllerDescriptorIssues,
+  controllerDescriptorSchema,
+  controllerLayoutSchema,
+  inputSettingsIssues,
+  inputSettingsSchema,
+} from './controllers';
+export type { EnvironmentPresetName, EnvironmentPresetValues } from './environment-presets';
+export {
+  ENVIRONMENT_PRESET_NAMES,
+  ENVIRONMENT_PRESETS,
+  resolveEnvironmentPreset,
+} from './environment-presets';
 export type { SchemaKind, SchemaKindMap, ValidateOptions } from './formats';
 export { detectKind, validate, validateByKind } from './formats';
 export type {
@@ -100,7 +146,13 @@ export type {
   GlassSurfaceState,
 } from './glass';
 export { glassImpactSchema, glassSchema, glassStateSchema, glassSurfaceSchema } from './glass';
-export type { GamepadAxisBinding, GamepadButtonBinding, InputDevice, InputProfile } from './input';
+export type {
+  GamepadAxisBinding,
+  GamepadButtonBinding,
+  InputDevice,
+  InputHatDirection,
+  InputProfile,
+} from './input';
 export { inputProfileIssues, inputProfileSchema } from './input';
 export type {
   ValidationFailure,
@@ -129,6 +181,42 @@ export type {
   PackSourceConfig,
 } from './pack';
 export { PACK_MANIFEST_ENTRY, PACK_RESERVED_PREFIX } from './pack';
+export type {
+  ControllerData,
+  CueEntry,
+  CuesData,
+  HudCaption,
+  HudData,
+  HudItem,
+  HudMessage,
+  MoverData,
+  PathData,
+  PathStart,
+  PlayAction,
+  PlayCondition,
+  PlayTrigger,
+  PlayVec3,
+  RuleEntry,
+  RulesData,
+  TriggerData,
+  TweenStart,
+  VarsData,
+} from './play';
+export {
+  controllerSchema,
+  cuesSchema,
+  hudSchema,
+  moverSchema,
+  parseValueRef,
+  pathSchema,
+  playActionSchema,
+  playTriggerSchema,
+  rulesSchema,
+  SELECT_OPS,
+  selectConditionSchema,
+  triggerSchema,
+  varsSchema,
+} from './play';
 export type {
   CommandMessage,
   ControlAction,

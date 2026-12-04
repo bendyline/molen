@@ -1,0 +1,228 @@
+{
+  "id": "bahria_icon_tower",
+  "assetId": "molen.worldgen.structure.bahria_icon_tower",
+  "title": "Bahria Icon Tower",
+  "category": "mixed-use-tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 67.02878,
+    "latitude": 24.81181
+  },
+  "visualBrief": "Tall charcoal and blue-glass Clifton shaft, slim ivory vertical bands, three sloping crown planes and a lower shared podium with folded pavilion.",
+  "size": [
+    86,
+    273.80000001192093,
+    79.89656829833984
+  ],
+  "actualBounds": {
+    "min": [
+      -43,
+      -0.800000011920929,
+      -36
+    ],
+    "max": [
+      43,
+      273,
+      43.896568298339844
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "architect": "Arshad Shahid Abdulla",
+    "architecturalHeightMeters": 273,
+    "primaryTowerAboveGroundLevels": 62
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/bahria-icon-tower/11163",
+    "https://aaapartnership.com/project/bahria-town-icon-karachi/",
+    "https://hsfacade.com/projects/commercial/bahria-icon-karachi/",
+    "https://commons.wikimedia.org/wiki/File:BahriaIconTower.jpg",
+    "https://whc.unesco.org/en/statesparties/pk/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      67.02878,
+      24.81181
+    ],
+    "heading": -2.594037,
+    "groundModelY": 0,
+    "source": "https://commons.wikimedia.org/wiki/File:BahriaIconTower.jpg",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The published camera and object locations support an approximate northwest orientation. Original Terrarium samples show that the current flat podium can sit up to about 3.6 m above the sampled ground. The true podium outline, adjoining tower, entry grade and live fit remain open."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model depicts the taller main tower and part of its podium. The adjoining shorter tower and undocumented interior construction are outside the asset.",
+    "The height follows the Skyscraper Center. Glass, floor modulation and podium dimensions are reconstructed."
+  ],
+  "qaCameras": [
+    {
+      "name": "clifton-oblique",
+      "position": [
+        143,
+        160,
+        346
+      ],
+      "lookAt": [
+        0,
+        134,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "podium-arrival",
+      "position": [
+        31,
+        22,
+        115
+      ],
+      "lookAt": [
+        0,
+        47,
+        10
+      ],
+      "fov": 61
+    },
+    {
+      "name": "crown-facets",
+      "position": [
+        75,
+        287,
+        104
+      ],
+      "lookAt": [
+        0,
+        253,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tk/tkr/bahria_icon_tower/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.73
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.35
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.78
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque dark curtain-wall glazing",
+        "metallic": 0.28,
+        "roughness": 0.3
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.73
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.35
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque dark curtain-wall glazing",
+            "metallic": 0.28,
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.73
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.35
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque dark curtain-wall glazing",
+            "metallic": 0.28,
+            "roughness": 0.3
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5210,
+    "vertices": 12342,
+    "materials": 4,
+    "bytes": 509572,
+    "sha256": "sha256:46de8d7a88b0d10e7f39d3690f5af2b9ef35b60e960d2d7184af90519099bafb"
+  }
+}

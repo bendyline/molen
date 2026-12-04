@@ -1,0 +1,200 @@
+{
+  "id": "dr_chau_chak_wing_building",
+  "assetId": "molen.worldgen.structure.dr_chau_chak_wing_building",
+  "title": "Dr Chau Chak Wing Building",
+  "category": "education",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 151.20129,
+    "latitude": -33.88089
+  },
+  "visualBrief": "Gehry’s folded buff-brick east elevation meets angled grey-blue glass on the west side. Narrow punched openings and reverse curves make up the Goods Line elevation.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X faces the Goods Line east elevation. Local +Z is south toward Ultimo Road.",
+    "origin": "Architect section ground level is +5.000 m. The entry from the Goods Line is on Level 3 (+9.600 m)."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 54.3,
+    "brickParapetAbsoluteMetres": 56.68,
+    "approvedRoofAbsoluteMetres": 55.4,
+    "groundAbsoluteMetres": 5,
+    "goodsLineLevelAbsoluteMetres": 9.6,
+    "cappedPlantAbsoluteMetres": 59.3,
+    "floorsAboveGround": 12
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.uts.edu.au/about/faculties/business/about/our-people-and-place/our-building",
+    "https://www.uts.edu.au/globalassets/sites/default/files/dr-chau-chak-wing-building-cross-section_credit-gehry-partners-llp.pdf#page=1",
+    "https://www.uts.edu.au/globalassets/sites/default/files/article/downloads/141111-utsdccwb-fact-sheet-v1.0.pdf",
+    "https://www.openstreetmap.org/way/337700228",
+    "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/protected-areas/world-heritage-listed-areas"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      151.20129,
+      -33.88089
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/337700228",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact site polygon way 337700228 in the retained Sydney Protomaps archive. Local Y 0 is the +5.000 m ground level in Gehry Partners section. The nearby Goods Line entrance is Level 3 at +9.600 m and public street entrances are separate. The retained terrain blends raised street and path elevations. Keep draft pending exact entrance and underside contact checks."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/r3/r3g/dr_chau_chak_wing_building/models/chak-wing.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "glazing": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29,
+            "metallic": 0.15
+          },
+          "glazingFrame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "This scope includes the standalone UTS Building 8 only. The adjacent Goods Line and named streets remain retained world features.",
+    "Wall curvature, twinned glazing panels, their openings and the secondary roof mass are modeled from observable geometry and interpreted where measurements are absent. Close approach and vertical datum need native verification."
+  ],
+  "qaCameras": [
+    {
+      "name": "goods-line-brick-front",
+      "position": [
+        96,
+        37,
+        53
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "omnibus-lane-glazing",
+      "position": [
+        -90,
+        32,
+        -45
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "raised-path-approach",
+      "position": [
+        51,
+        8,
+        -22
+      ],
+      "lookAt": [
+        0,
+        13,
+        -1
+      ],
+      "fov": 62
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        66,
+        105,
+        -84
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    63.05906867980957,
+    55.339999198913574,
+    71.93744659423828
+  ],
+  "actualBounds": {
+    "min": [
+      -26.851106643676758,
+      -1.0399999618530273,
+      -35.8430290222168
+    ],
+    "max": [
+      36.20796203613281,
+      54.29999923706055,
+      36.094417572021484
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4720,
+    "vertices": 9486,
+    "materials": 5,
+    "bytes": 401408,
+    "sha256": "sha256:b04a2c81e0e31b55ad2911cbbd4f7e848361b1c5afdded177028b12f684eebf3"
+  }
+}

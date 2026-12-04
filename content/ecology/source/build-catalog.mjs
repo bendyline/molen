@@ -362,6 +362,121 @@ const plants = [
   }),
   plant('agave', 'American agave rosette form', 'succulent', 'round', 1.2, 2, '#a1b2a0'),
   plant('aloe', 'African aloe rosette form', 'succulent', 'round', 1.1, 1.6, '#99aa89'),
+  // Old World dryland silhouettes no other form drew: bottle trunks (`bottle`), candelabra
+  // euphorbias and the column clumps of Madagascar's Didiereaceae. `taxa` lets a mapped baobab,
+  // boab or tree euphorbia anywhere take its form.
+  plant('baobab', 'African baobab bottle-trunk form', 'broadleaf', 'bottle', 16, 18, '#748b52', {
+    crownBase: 0.55,
+    stemRadius: 2.2,
+    lean: 0,
+    bark: '#9b8f80',
+    taxa: ['adansonia digitata', 'adansonia kilima', 'adansonia'],
+  }),
+  plant(
+    'bottle_baobab',
+    'Madagascar and Australian bottle baobab form',
+    'broadleaf',
+    'bottle',
+    12,
+    11,
+    '#6f8a4f',
+    {
+      crownBase: 0.62,
+      stemRadius: 1.5,
+      lean: 0,
+      bark: '#a08b77',
+      taxa: [
+        'adansonia za',
+        'adansonia rubrostipa',
+        'adansonia madagascariensis',
+        'adansonia perrieri',
+        'adansonia gregorii',
+        'brachychiton rupestris',
+      ],
+    },
+  ),
+  plant(
+    'grandidier_baobab',
+    'Madagascar giant baobab: tall smooth column under a flat crown',
+    'broadleaf',
+    'bottle',
+    25,
+    13,
+    '#6a8450',
+    {
+      crownBase: 0.8,
+      stemRadius: 1.4,
+      lean: 0,
+      bark: '#a5866c',
+      taxa: ['adansonia grandidieri', 'adansonia suarezensis'],
+    },
+  ),
+  plant(
+    'pachypodium',
+    'Madagascar bottle-stem succulent tree with a leaf tuft',
+    'broadleaf',
+    'bottle',
+    4.5,
+    2.4,
+    '#5e7d44',
+    {
+      crownBase: 0.78,
+      stemRadius: 0.32,
+      lean: 0.02,
+      bark: '#a9a491',
+      taxa: ['pachypodium lamerei', 'pachypodium geayi', 'pachypodium'],
+    },
+  ),
+  plant(
+    'octopus_tree',
+    'Didiereaceae spiny column clump (octopus tree)',
+    'cactus',
+    'clump',
+    7,
+    4.2,
+    '#7f8d63',
+    {
+      stemRadius: 0.16,
+      lean: 0,
+      taxa: [
+        'alluaudia procera',
+        'alluaudia ascendens',
+        'alluaudia',
+        'didierea',
+        'didierea madagascariensis',
+      ],
+    },
+  ),
+  plant(
+    'tree_euphorbia',
+    'Candelabra tree euphorbia: woody trunk under upright candles',
+    'cactus',
+    'candelabra',
+    8,
+    6.5,
+    '#6d8a57',
+    {
+      stemRadius: 0.36,
+      lean: 0,
+      bark: '#7e7563',
+      taxa: [
+        'euphorbia candelabrum',
+        'euphorbia ingens',
+        'euphorbia cooperi',
+        'euphorbia abyssinica',
+      ],
+    },
+  ),
+  plant(
+    'silver_thicket',
+    'Silver-grey spiny thicket shrub',
+    'thicket',
+    'branching',
+    2.8,
+    3.6,
+    '#8e9a78',
+    { stemRadius: 0.035, taxa: ['euphorbia stenoclada'] },
+  ),
   plant('bamboo', 'Clumping Asian bamboo form', 'bamboo', 'columnar', 8, 4.8, '#839b51', {
     bark: '#9ba76c',
     stemRadius: 0.065,
@@ -457,8 +572,9 @@ const population = (name, weight = 1) => {
     weight,
     scale: { min: 0.75, max: 1.2 },
     widthScale: { min: 0.85, max: 1.15 },
+    // `align` is left at its default, upright: written out on every population it cost 36 KB of
+    // the download. `yaw` stays, as the sampler turns a population without one to face north.
     yaw: 'random',
-    align: 'up',
     // Enough per-plant drift that a stand is not one swatch: autumn crowns range yellow to
     // russet, conifers yellow- to blue-green, and some trees stand in deeper shade.
     tint: { hue: 0.025, saturation: 0.07, lightness: 0.08 },
@@ -549,6 +665,9 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     treeRoadClearance = 5,
     openTrees = surface === desert || surface === dry || surface === cold ? 0 : 14,
     groundDensity = surface === desert ? 110 : surface === dry ? 2200 : 4200,
+    // The shrubs on the ground's painted crowns (`ground_crowns`); deserts default to the
+    // creosote, dryland shrub and thorn tangle of the American and Saharan deserts.
+    crownShrubs,
   } = settings;
   const brush = brushComposition(
     name,
@@ -877,10 +996,11 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
   // Kept lean, as the catalog's download budget is nearly spent: the ground paints crowns on all
   // but cultivated fields, and a fitted plant needs no width range, yaw or alignment (defaults).
   const detail = surfacePalette.detail;
-  const crownShrubs =
-    surface === desert ? [['resin_bush', 3], ['dry_scrub', 2], 'thorn_thicket'] : wildShrubs;
+  const crowned =
+    crownShrubs ??
+    (surface === desert ? [['resin_bush', 3], ['dry_scrub', 2], 'thorn_thicket'] : wildShrubs);
   if (detail !== undefined)
-    add('ground_crowns', Object.keys(detail), crownShrubs, 1, 'understory', {
+    add('ground_crowns', Object.keys(detail), crowned, 1, 'understory', {
       crowns: Object.fromEntries(Object.entries(detail).map(([label, [brush]]) => [label, brush])),
       notClasses: ['agricultural_field'],
       minSpacing: undefined,
@@ -888,12 +1008,10 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
       avoid: { roads: 1, buildings: 1.5, water: 0.6 },
       clustering: undefined,
       lod: { keepByTier: [1, 0] },
-      populations: populations(crownShrubs).map(
-        ({ widthScale: _width, yaw: _yaw, align: _align, ...entry }) => ({
-          ...entry,
-          width: plantWidths.get(entry.model),
-        }),
-      ),
+      populations: populations(crowned).map(({ widthScale: _width, yaw: _yaw, ...entry }) => ({
+        ...entry,
+        width: plantWidths.get(entry.model),
+      })),
     });
   scatters.push({
     format: 'molen/scatter@1',
@@ -1169,7 +1287,9 @@ habitat(
   'african_savanna',
   'African savanna and open woodland',
   { biomes: [7], realms: ['Afrotropic'] },
-  [['acacia', 3], 'miombo'],
+  // Baobabs stand over the Sahel's and East Africa's savannas and in their villages; candelabra
+  // euphorbias on its rocky ground.
+  [['acacia', 3], 'miombo', ['baobab', 0.5], ['tree_euphorbia', 0.3]],
   ['dry_scrub'],
   ['savanna_grass'],
   { priority: 20, surface: dry, forestDensity: 65, openDensity: 0.55, grasslandTrees: 6 },
@@ -1179,7 +1299,8 @@ habitat(
   'African arid shrubland',
   { biomes: [13], realms: ['Afrotropic'] },
   ['acacia'],
-  [['dry_scrub', 6], 'aloe'],
+  // Tree euphorbias in the Horn's and the Karoo's succulent scrub.
+  [['dry_scrub', 6], 'aloe', ['tree_euphorbia', 0.6]],
   ['dry_grass'],
   {
     priority: 20,
@@ -1187,6 +1308,56 @@ habitat(
     forestDensity: 30,
     scrubDensity: 20,
     openDensity: 0.5,
+    orchard: [],
+  },
+);
+// Madagascar's south-west, spiny thicket (ecoregion 99) and succulent woodland (100) on red sand
+// and limestone: Didiereaceae columns, candelabra euphorbias and silver-grey thicket under
+// scattered baobabs and Pachypodium, river banks lined with tamarind-like broadleaf. Its ground is
+// the desert's in every rule, on redder soil. The region's own forms, not a species survey.
+const spiny = colors('#8b7359', '#55603f', '#8d8461');
+Object.assign(spiny.colors, {
+  // Thicket a step greyer and greener than the bare sand round it: from the air (where its
+  // plants are long gone) the region is grey-olive brush on red ground, not red ground alone.
+  scrub: '#7a7558',
+  heath: '#7a7558',
+  park: desert.colors.park,
+  garden: desert.colors.garden,
+  cemetery: desert.colors.cemetery,
+  grass: desert.colors.grass,
+});
+spiny.detail = desert.detail;
+habitat(
+  'madagascar_spiny',
+  'Madagascar spiny thicket and succulent woodland',
+  { ecoregions: [99, 100] },
+  [
+    ['octopus_tree', 3],
+    ['tree_euphorbia', 2],
+    ['bottle_baobab', 2],
+    'grandidier_baobab',
+    'pachypodium',
+  ],
+  [
+    ['silver_thicket', 4],
+    ['octopus_tree', 3],
+    ['tree_euphorbia', 2],
+    'pachypodium',
+    ['bottle_baobab', 0.5],
+  ],
+  ['dry_grass'],
+  {
+    priority: 40,
+    surface: desert,
+    surfacePalette: spiny,
+    forestDensity: 70,
+    scrubDensity: 45,
+    openDensity: 0.8,
+    grasslandTrees: 1.5,
+    parkTrees: [['dry_tropical', 3], 'bottle_baobab', 'tree_euphorbia'],
+    homeTrees: [['dry_tropical', 3], 'fruit_tree', 'coconut'],
+    riparian: ['dry_tropical'],
+    crownShrubs: [['silver_thicket', 3], ['thorn_thicket', 2], 'dry_scrub'],
     orchard: [],
   },
 );
@@ -1482,6 +1653,66 @@ habitat(
   ['fern', 'grass'],
   { priority: 40, forestDensity: 145, parkTrees: ['maple', 'oak'] },
 );
+
+// What washes up and grows on beaches, on top of each habitat's own plants (the `shore` channel):
+// much the same along most of the world's coasts, so kept once rather than in every habitat. A
+// wrack line of seaweed, shells and cobbles a few metres above the water, driftwood above it, and
+// dune grass (or, in the tropics, creeping beach vines) at the back of the beach.
+function shore(name, title, match, priority, { wrack, driftwood, back }) {
+  const id = `molen.ecology.scatter.shore_${name}`;
+  const rule = (ruleId, names, density, layer, extra) => ({
+    id: ruleId,
+    classes: ['beach', 'sand'],
+    densityPerHectare: density,
+    minSpacing: layer === 'groundcover' ? 0.6 : 4,
+    slopeMax: 0.5,
+    populations: populations(names),
+    layer,
+    ...extra,
+  });
+  scatters.push({
+    format: 'molen/scatter@1',
+    id,
+    version: 1,
+    title,
+    // Never the ground's: a composed scatter takes its surface from a habitat.
+    surface: { default: '#929f73', colors: {} },
+    defaults: {
+      avoid: { roads: 1.5, buildings: 2, water: 2 },
+      slopeMax: 0.5,
+      lod: { keepByTier: [1, 0.45, 0.18, 0.06], maxInstancesPerBatch: 9000 },
+    },
+    rules: [
+      // Urban beaches are often a strip 10-30 m wide between the water and a promenade.
+      rule('wrack', wrack, 1400, 'groundcover', {
+        nearWater: { maxDistance: 12 },
+        clustering: { scale: 25, threshold: 0.15, contrast: 1.8, seedOffset: 61, detailScale: 4 },
+      }),
+      rule('driftwood', driftwood, name === 'tropical' ? 6 : 30, 'understory', {
+        minSpacing: 3,
+        nearWater: { maxDistance: 25 },
+        avoid: { roads: 2, buildings: 2, water: 2.5 },
+        clustering: { scale: 60, threshold: 0.1, contrast: 1.5, seedOffset: 62 },
+      }),
+      rule('back_beach', back, 700, 'groundcover', {
+        nearWater: { maxDistance: 200 },
+        avoid: { roads: 1, buildings: 1, water: 9 },
+        clustering: { scale: 30, threshold: 0.3, contrast: 2, seedOffset: 63, detailScale: 5 },
+      }),
+    ],
+  });
+  profiles.push({ id: `molen.ecology.shore.${name}`, title, priority, match, shore: id });
+}
+shore('temperate', 'Temperate and cold shores', {}, 0, {
+  wrack: [['beach_wrack', 4], 'shell_litter'],
+  driftwood: [['driftwood', 3], 'beach_stones'],
+  back: ['dune_grass'],
+});
+shore('tropical', 'Tropical shores', { biomes: [1, 2, 3, 7, 14] }, 1, {
+  wrack: [['shell_litter', 3], 'beach_wrack', 'beach_stones'],
+  driftwood: ['driftwood'],
+  back: ['beach_vine'],
+});
 
 // Tall Scots pines are part of the Woodland Cemetery's inscribed landscape. Apply them only to
 // mapped forest, with the surrounding temperate palette still used for lawns and gardens.

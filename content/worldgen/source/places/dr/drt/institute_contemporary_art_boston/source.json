@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.institute_contemporary_art_boston",
+  "kind": "static-structure",
+  "title": "Institute of Contemporary Art, Boston",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.institute_contemporary_art_boston",
+        "output": "assets/places/dr/drt/institute_contemporary_art_boston/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b3eb88c15b7f3f578ea732fc855a7ccb9ba4926edde3c666430a1482fa4cfe39"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/ica.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

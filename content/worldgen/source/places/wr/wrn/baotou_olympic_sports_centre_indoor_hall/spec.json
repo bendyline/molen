@@ -1,0 +1,252 @@
+{
+  "id": "baotou_olympic_sports_centre_indoor_hall",
+  "assetId": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
+  "title": "Baotou Olympic Sports Centre Indoor Hall",
+  "category": "indoor sports arena",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 109.91107553243637,
+    "latitude": 40.62995630000108
+  },
+  "visualBrief": "The circular arena has a low silver radial roof inspired by a yurt, a broad tapered eave, a recessed blue-gray glazed lower ring and a modest west entrance terrace.",
+  "size": [
+    109.9505615234375,
+    26.549999713897705,
+    113.53920364379883
+  ],
+  "actualBounds": {
+    "min": [
+      -51.23627853393555,
+      -4.150000095367432,
+      -55.089202880859375
+    ],
+    "max": [
+      58.71428298950195,
+      22.399999618530273,
+      58.45000076293945
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X south and +Z west toward the documented west gate and retained path.",
+    "origin": "Named indoor hall map point at the approximate west entrance datum."
+  },
+  "sourceFacts": [
+    "Contractor identifies the separate circular indoor hall to the west of the athletics stadium.",
+    "The 2023 aerial reference documents the radial roof pattern, and local press independently identifies the west gate.",
+    "Exact W479470070 is retained as an independent 19-point plan. The open stadium lies southeast across native grounds."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.nfty.com.cn/index.php?a=index&aid=712&c=View&m=home",
+    "https://www.sport.gov.cn/n14471/n14476/n14513/c682660/content.html",
+    "https://www.nmgesports.com/venue/491/0/1/order.shtml",
+    "https://mousoukai-shenzhen.hatenablog.com/entry/2023/06/24/191108",
+    "https://www.baotounews.com.cn/445807/445798/2026/09/45119133.html",
+    "https://www.openstreetmap.org/way/479470070",
+    "https://www.openstreetmap.org/relation/9090858"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      109.91107553243637,
+      40.62995630000108
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/479470070",
+    "orientationPolicy": "approximate-visualization",
+    "note": "West identified by the independent event report and aligned with the west footpath. Radial architectural outlines follow the retained geographic envelope. The neighboring outdoor stadium remains independent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The height, radial seams, exterior glass details and shallow west stair are approximate medium-fi interpretations.",
+    "The retained z15 map describes the ordinary surrounding grounds. Elevation uses an interpolated z13 source."
+  ],
+  "qaCameras": [
+    {
+      "name": "west terrace",
+      "position": [
+        -37,
+        24,
+        111
+      ],
+      "lookAt": [
+        0,
+        8,
+        6
+      ],
+      "fov": 42
+    },
+    {
+      "name": "silver roof and east ring",
+      "position": [
+        87,
+        43,
+        -112
+      ],
+      "lookAt": [
+        3,
+        9,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wr/wrn/baotou_olympic_sports_centre_indoor_hall/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.83
+      },
+      "seam": {
+        "slot": "trim",
+        "graph": "metal_standing_seam",
+        "roughness": 0.82
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.97
+      },
+      "aluminum": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.91
+      },
+      "window": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.63
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_copper",
+        "roughness": 0.85
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          },
+          "seam": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "aluminum": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.63
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          },
+          "seam": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.97
+          },
+          "aluminum": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.63
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5350,
+    "vertices": 10814,
+    "materials": 6,
+    "bytes": 457372,
+    "sha256": "sha256:36e678624da9083e2043769a0f0e7d2bf29ffcab79396a644698294cb59c7415"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "id": "musa_museum_guadalajara",
+  "assetId": "molen.worldgen.structure.musa_museum_guadalajara",
+  "title": "Museo de las Artes de la Universidad de Guadalajara",
+  "category": "art museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -103.359,
+    "latitude": 20.67436
+  },
+  "visualBrief": "Former university administrative building · Historical masonry frontage with central entrance · Central auditorium volume within the historic envelope",
+  "size": [
+    72,
+    23.149999141693115,
+    51.10000038146973
+  ],
+  "actualBounds": {
+    "min": [
+      -36,
+      -3.3499999046325684,
+      -20.700000762939453
+    ],
+    "max": [
+      36,
+      19.799999237060547,
+      30.399999618530273
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z north toward the Avenida Juárez main facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Secretaría de Cultura documents construction started in 1914 and the completed university seat opened in 1937, and the later museum use.",
+    "UdeG identifies the north neoclassical columned front and Paraninfo sharing the same structure. Visitor documentation shows steps and a visible cupola."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://sic.cultura.gob.mx/ficha.php?disciplina=&table=museo&table_id=444",
+    "https://www.patrimonio.udg.mx/sites/default/files/adjuntos/patrimonio-de-la-universidad-de-guadalajara.pdf#page=53",
+    "https://www.planomato.com/es/guadalajara-jalisco/v/museo-artes-universidad-musa-154",
+    "https://mapcarta.com/W158453867",
+    "https://whc.unesco.org/en/list/815/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -103.359,
+      20.67436
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W158453867",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The draft uses the named MUSA building way. The formal entrance and stairs face north. Exact occupied envelope and nearby Explanada ground need native verification."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Overall building dimensions, roof terrace profiles, exact pane counts and dome height are visual estimates. Sculptures, Orozco murals and the separate Templo Expiatorio are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "north-portico-and-cupola",
+      "position": [
+        69,
+        41,
+        83
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "classical-entry",
+      "position": [
+        8,
+        9,
+        54
+      ],
+      "lookAt": [
+        0,
+        7,
+        17
+      ],
+      "fov": 47
+    },
+    {
+      "name": "roof-and-side-wings",
+      "position": [
+        -59,
+        51,
+        -67
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9e/9ew/musa_museum_guadalajara/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "facade": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.78
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.78
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#5f706d",
+        "name": "Recessed charcoal openings",
+        "roughness": 0.46
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "facade": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.78
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#5f706d",
+            "name": "Recessed charcoal openings",
+            "roughness": 0.46
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "facade": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.78
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#5f706d",
+            "name": "Recessed charcoal openings",
+            "roughness": 0.46
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3033,
+    "vertices": 5823,
+    "materials": 5,
+    "bytes": 249264,
+    "sha256": "sha256:2ad7e0effcb4a61b414f29eb586d64123ba74c743111cc35cbc25c04468871ea"
+  }
+}

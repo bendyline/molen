@@ -1,0 +1,254 @@
+{
+  "id": "arena_cultural_fernando_torres",
+  "assetId": "molen.worldgen.structure.arena_cultural_fernando_torres",
+  "title": "Arena Cultural Fernando Torres",
+  "category": "theater",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -43.34707,
+    "latitude": -22.86157
+  },
+  "visualBrief": "A curved pale canopy covers the flexible performance hall; blue entrance panels, low annexes and a shallow tiered park approach define its public edge.",
+  "size": [
+    63.79999923706055,
+    14.122520446777344,
+    54.29999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -31.899999618530273,
+      0,
+      -22.899999618530273
+    ],
+    "max": [
+      31.899999618530273,
+      14.122520446777344,
+      31.399999618530273
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the arena front and away from the south approach",
+    "front": "+Z approximately southeast toward the photographed gate approach",
+    "origin": "Ground at the mapped main arena midpoint"
+  },
+  "sourceFacts": {
+    "openedYear": 2012,
+    "renovatedYear": 2024,
+    "publishedDevelopmentAreaSquareMeters": 2168.15,
+    "cityTheaterSeatCountApprox": 400,
+    "annexCount": 2
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://cultura.prefeitura.rio/espacos-culturais/arenas-e-areninhas/arena-fernando-torres/",
+    "https://www.riofilmcommission.com/en/locations/arena-fernando-torres/",
+    "https://odia.ig.com.br/rio-de-janeiro/2024/07/6876905-arena-fernando-torres-em-madureira-e-reinaugurada-depois-de-passar-por-reforma.html",
+    "https://commons.wikimedia.org/wiki/File:Arena_Fernando_Torres_-_Entrada.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arena_Fernando_Torres.jpg",
+    "https://mail.camara.rj.gov.br/APL/Legislativos/scpro.nsf/ab87ae0e15e7dddd0325863200569395/03258c16006f052783257d940073d029/%24FILE/loa2015_emendas_transposicao_protocoladas_com%20anexo.pdf#page=55",
+    "https://mapcarta.com/W335753421",
+    "https://whc.unesco.org/en/list/1100/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -43.34707,
+      -22.86157
+    ],
+    "heading": 0.87,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W335753421",
+    "featureId": "way/335753421",
+    "note": "The OSM-derived arena center is supported by two geotagged entrance photographs taken from the southeast. Their camera headings toward the building are 311.7° and 306.2°. The reciprocal bearings support the signed draft, while the surveyed facade and adjacent ground remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Precise roof, annex dimensions and plaza shape are visual interpretations. The venue includes a flexible enclosed hall with openings that can connect it to the park.",
+    "Original architectural exterior only. Portraits, venue signage, unrelated Parque Madureira stages and detachable event elements are outside the reconstruction.",
+    "The standard-viewer tile 15/12438/18522 is absent from the local cache. Exact entrance line and grade remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-entry",
+      "position": [
+        9,
+        3.7,
+        53
+      ],
+      "lookAt": [
+        0,
+        5,
+        13
+      ],
+      "fov": 53
+    },
+    {
+      "name": "shell-and-annexes",
+      "position": [
+        -66,
+        65,
+        -49
+      ],
+      "lookAt": [
+        0,
+        5,
+        -3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "tiered-approach",
+      "position": [
+        -39,
+        16,
+        44
+      ],
+      "lookAt": [
+        0,
+        4,
+        18
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/75/75c/arena_cultural_fernando_torres/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.58,
+        "metallic": 0.14
+      },
+      "blue": {
+        "slot": "wall",
+        "localRef": "palette:#4c779b",
+        "name": "blue entrance panels",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "shade": {
+        "slot": "window",
+        "localRef": "palette:#536468",
+        "name": "shadowed open stage and foyer",
+        "roughness": 0.68,
+        "metallic": 0
+      },
+      "planted": {
+        "slot": "foundation",
+        "localRef": "palette:#698357",
+        "name": "terrace planters",
+        "roughness": 0.95,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.14
+          },
+          "blue": {
+            "slot": "wall",
+            "localRef": "palette:#4c779b",
+            "name": "blue entrance panels",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#536468",
+            "name": "shadowed open stage and foyer",
+            "roughness": 0.68,
+            "metallic": 0
+          },
+          "planted": {
+            "slot": "foundation",
+            "localRef": "palette:#698357",
+            "name": "terrace planters",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1772,
+    "vertices": 4224,
+    "materials": 7,
+    "bytes": 177284,
+    "sha256": "sha256:bfdf500d93845f3e7103901de0eb0a9a54762e996bc9c48e089526b23c4ad0b9"
+  }
+}

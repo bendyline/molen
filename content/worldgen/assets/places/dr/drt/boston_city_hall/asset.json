@@ -1,0 +1,189 @@
+{
+  "format": "molen/asset@1",
+  "id": "molen.worldgen.structure.boston_city_hall",
+  "kind": "model",
+  "files": {
+    "main": "model.glb",
+    "variants": {
+      "district": "model.district.glb",
+      "street": "model.street.glb",
+      "closeup": "model.closeup.glb",
+      "skyline": "model.skyline.glb"
+    }
+  },
+  "hash": "sha256:345b11e7cae90358ca14e5e2ec56fee88ad4ab6fad72de89feb455600d3ce0c8",
+  "sourceHash": "sha256:d7d18090308f299ecf052dc410f02c8cbf1792975b38bd2e35939796077b6cc0",
+  "bounds": {
+    "aabb": {
+      "min": [
+        -60.7299,
+        -0.6031,
+        -40.0026
+      ],
+      "max": [
+        62.4011,
+        32.0031,
+        53.502
+      ]
+    },
+    "sphere": {
+      "center": [
+        0.8356,
+        15.7,
+        6.7497
+      ],
+      "radius": 76.7442
+    }
+  },
+  "stats": {
+    "triangles": 8780,
+    "vertices": 17390,
+    "meshes": 1,
+    "primitives": 5,
+    "materials": 5,
+    "textures": 0,
+    "animations": 0,
+    "sizeBytes": 485300
+  },
+  "nodes": [
+    {
+      "name": "worldgen",
+      "triangles": 8780
+    }
+  ],
+  "nodesTruncated": false,
+  "animations": [],
+  "materials": [
+    {
+      "name": "concrete_boardformed",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "membrane",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "concrete_plain",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "brick",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "bronze-framed civic glazing",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
+      "alphaMode": "OPAQUE"
+    }
+  ],
+  "collision": {
+    "hulls": [
+      {
+        "node": "worldgen",
+        "points": [
+          -60.7299,
+          -0.6031,
+          -40.0026,
+          -60.7299,
+          -0.6031,
+          53.502,
+          -60.7299,
+          32.0031,
+          -40.0026,
+          -60.7299,
+          32.0031,
+          53.502,
+          62.4011,
+          -0.6031,
+          -40.0026,
+          62.4011,
+          -0.6031,
+          53.502,
+          62.4011,
+          32.0031,
+          -40.0026,
+          62.4011,
+          32.0031,
+          53.502
+        ]
+      }
+    ]
+  },
+  "extensionsUsed": [
+    "KHR_mesh_quantization"
+  ],
+  "runtimeLods": {
+    "recipe": 1,
+    "recipeHash": "sha256:bba9ebd6587763c2355046b8f3909224d201a13d7137b9474833498cecf33af5",
+    "masterHash": "sha256:345b11e7cae90358ca14e5e2ec56fee88ad4ab6fad72de89feb455600d3ce0c8",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:d2a954f8f296456e273d2d61f184ed490586a7dc5469e4a00da79a065f48a4f5",
+        "bytes": 73308,
+        "gzipBytes": 11093,
+        "triangles": 920,
+        "cpuBytes": 71904,
+        "gpuBytes": 71904,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:75b82ddc029717f82a8e924ee33d09ff27a97cb6f7eb4dde3a9a46b26f7091d1",
+        "bytes": 301124,
+        "gzipBytes": 42061,
+        "triangles": 3860,
+        "cpuBytes": 294960,
+        "gpuBytes": 294960,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:9ba7882ea443c8006b5637b8868584a4f0982dc3e14b39d15d7a1c8b2bd8a627",
+        "bytes": 486428,
+        "gzipBytes": 70345,
+        "triangles": 8780,
+        "cpuBytes": 480368,
+        "gpuBytes": 480368,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:9ba7882ea443c8006b5637b8868584a4f0982dc3e14b39d15d7a1c8b2bd8a627",
+        "bytes": 486428,
+        "gzipBytes": 70345,
+        "triangles": 8780,
+        "cpuBytes": 480368,
+        "gpuBytes": 480368,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  }
+}

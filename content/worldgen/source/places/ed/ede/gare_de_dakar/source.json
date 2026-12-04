@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gare_de_dakar",
+  "kind": "static-structure",
+  "title": "Historic Gare de Dakar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gare_de_dakar",
+        "output": "assets/places/ed/ede/gare_de_dakar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6c1e21b4d6de6d36cf4567fb423f51056a8779c55147ebd6a1b10586b9967c6e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/gare-de-dakar.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

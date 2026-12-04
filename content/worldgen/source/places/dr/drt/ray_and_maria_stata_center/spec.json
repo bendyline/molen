@@ -1,0 +1,372 @@
+{
+  "id": "ray_and_maria_stata_center",
+  "assetId": "molen.worldgen.structure.ray_and_maria_stata_center",
+  "title": "Ray and Maria Stata Center",
+  "category": "landmark",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.09066,
+    "latitude": 42.36154
+  },
+  "visualBrief": [
+    "Leaning and stepped stainless facades with folded roof edges",
+    "Adjacent clustered red-brick shafts and staggered windows",
+    "Gates and Dreyfoos ends with bright cylindrical accent and a glazed passerby base"
+  ],
+  "sourceFacts": {
+    "heightMeters": 43,
+    "heightSource": "Mapped exterior height approximation",
+    "mappedAboveGroundLevels": 9,
+    "siteAcreage": 2.8,
+    "architect": "Gehry Partners",
+    "completed": 2004
+  },
+  "actualBounds": {
+    "min": [
+      -57.29999923706055,
+      -1.649999976158142,
+      -36.20000076293945
+    ],
+    "max": [
+      54.21748733520508,
+      43,
+      41.70000076293945
+    ]
+  },
+  "size": [
+    111.51748657226562,
+    44.64999997615814,
+    77.9000015258789
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.csail.mit.edu/about/stata-center",
+    "https://web.mit.edu/facilities/construction/completed/stata.html",
+    "https://cap.csail.mit.edu/about-us/visit-csail",
+    "https://whereis.mit.edu/?mapterms=32-124",
+    "https://people.csail.mit.edu/psz/web/stata/index.html",
+    "https://mapcarta.com/24994630",
+    "https://web.mit.edu/facilities/construction/docs/32facadeinfosession.pdf#page=10"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -71.09066,
+      42.36154
+    ],
+    "heading": -2.67,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/27078002",
+    "note": "The MIT campus and logistics plans identify Vassar Street at the north side, Gates toward Main Street to the east and Dreyfoos west toward Building 36. The Draft +Z north-northwest adopts the approximate normal of the Vassar frontage."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/drt/ray_and_maria_stata_center/models/stata.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "zinc": {
+        "slot": "wall",
+        "graph": "metal_stainless",
+        "metallic": 0.41,
+        "roughness": 0.51
+      },
+      "paint": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "metallic": 0.16,
+        "roughness": 0.63
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.27,
+        "roughness": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.18,
+        "roughness": 0.34
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.84
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "wall",
+            "graph": "metal_stainless",
+            "metallic": 0.41,
+            "roughness": 0.51
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.16,
+            "roughness": 0.63
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.34
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "wall",
+            "graph": "metal_stainless",
+            "metallic": 0.41,
+            "roughness": 0.51
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.16,
+            "roughness": 0.63
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.34
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "zinc": {
+            "slot": "wall",
+            "graph": "metal_stainless",
+            "metallic": 0.41,
+            "roughness": 0.51
+          },
+          "paint": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.16,
+            "roughness": 0.63
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.34
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The clustered plan, peak shape, window positions and clad surface transitions are a medium-fi synthesis from credited exterior and model photographs.",
+    "The historic MIT Building 20, the Schwarzman College and nearby garages are outside this model.",
+    "Ground envelope and representative Vassar entries use retained viewer map and grade."
+  ],
+  "qaCameras": [
+    {
+      "name": "vassar-street",
+      "position": [
+        94,
+        52,
+        123
+      ],
+      "lookAt": [
+        0,
+        18,
+        3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "campus-and-roofs",
+      "position": [
+        -119,
+        108,
+        -132
+      ],
+      "lookAt": [
+        -3,
+        17,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "gates-corner",
+      "position": [
+        -71,
+        12,
+        68
+      ],
+      "lookAt": [
+        -31,
+        17,
+        21
+      ],
+      "fov": 54
+    },
+    {
+      "name": "folded-stainless",
+      "position": [
+        59,
+        36,
+        62
+      ],
+      "lookAt": [
+        34,
+        25,
+        17
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6114,
+    "vertices": 16594,
+    "materials": 7,
+    "bytes": 674940,
+    "sha256": "sha256:d1988e26f9fffdaae1a9142b05a14cb18aff369a809d94aa290191d2880a06b5"
+  }
+}

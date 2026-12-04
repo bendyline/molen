@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.magic_city_castle_tashkent",
+  "kind": "static-structure",
+  "title": "Magic City Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.magic_city_castle_tashkent",
+        "output": "assets/places/tx/tx3/magic_city_castle_tashkent/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:53d044f07912651ea489a2ff65bb02d4bfa592cecf3a425005a6ab6cc9fb9904"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

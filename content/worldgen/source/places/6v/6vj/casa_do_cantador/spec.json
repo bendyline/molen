@@ -1,0 +1,196 @@
+{
+  "id": "casa_do_cantador",
+  "assetId": "molen.worldgen.structure.casa_do_cantador",
+  "title": "Casa do Cantador",
+  "category": "arts centre",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -48.10857,
+    "latitude": -15.83992
+  },
+  "visualBrief": "A low glazed volume on pilotis with three exposed white concrete shells. The largest shelters the sunken performance area, and the smaller shells cover circulation.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the provisional north audience area. The local origin follows the forecourt above the sunken stage.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Oscar Niemeyer",
+    "openedYear": 1986,
+    "concreteShells": 3,
+    "occupiedLevels": 2
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.oscarniemeyer.org.br/obra/pro277",
+    "https://projedata.grupoprojetar.ct.ufrn.br/dspace/bitstream/handle/123456789/1245/_ProjetarCuritiba2019_MedeirosFerreiraLira_CasadoCantador_Final.pdf?sequence=1#page=6",
+    "https://www.thomaskellner.com/info/architectures/brazil-brasilia-house-of-cantador.html",
+    "https://mapcarta.com/pt/W696681410",
+    "https://whc.unesco.org/en/list/445/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -48.10857,
+      -15.83992
+    ],
+    "heading": 3.06,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/696681410",
+    "sourceDocument": "site-reference.json",
+    "note": "The named arts venue way and the government QNN 32 Área Especial G address identify the center. The surveyed description confirms a below-grade main auditorium and three exposed concrete shells. The north-facing stage orientation and model envelope are approximate. Retained forecourt elevation, step levels and the venue outline are required for native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6v/6vj/casa_do_cantador/models/cantador.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "pavement": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.42
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The asset visualizes the public external form, low halls and the modeled depression below the big shell. Site fencing, sculpture and grounds remain separate.",
+    "The campus envelope and orientation are provisional. The stage depression is nominal and requires as-built height verification."
+  ],
+  "qaCameras": [
+    {
+      "name": "campus-shells",
+      "position": [
+        28,
+        19,
+        66
+      ],
+      "lookAt": [
+        4,
+        4,
+        5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "three-pavilions",
+      "position": [
+        -35,
+        41,
+        43
+      ],
+      "lookAt": [
+        3,
+        5,
+        7
+      ],
+      "fov": 51
+    },
+    {
+      "name": "sunken-auditorium",
+      "position": [
+        15,
+        5.2,
+        30
+      ],
+      "lookAt": [
+        15,
+        2,
+        11
+      ],
+      "fov": 68
+    },
+    {
+      "name": "glazed-rear-block",
+      "position": [
+        -50,
+        25,
+        -34
+      ],
+      "lookAt": [
+        0,
+        4,
+        2
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    51.14999961853027,
+    10.870000004768372,
+    30.15000057220459
+  ],
+  "actualBounds": {
+    "min": [
+      -22.600000381469727,
+      -1.3300000429153442,
+      -9.699999809265137
+    ],
+    "max": [
+      28.549999237060547,
+      9.539999961853027,
+      20.450000762939453
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4392,
+    "vertices": 8784,
+    "materials": 5,
+    "bytes": 372188,
+    "sha256": "sha256:9d375ebd49f105aea1f166c4aee805d9cd6066cefaea0ca0995c07220537f56c"
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "id": "jinjiang_second_sports_center_arena",
+  "assetId": "molen.worldgen.structure.jinjiang_second_sports_center_arena",
+  "title": "Jinjiang Second Sports Center Arena",
+  "category": "arena",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.6335,
+    "latitude": 24.835333
+  },
+  "visualBrief": [
+    "Broad elliptical silver-white roof and crown",
+    "Layered metal bands and louvered glass ring",
+    "Raised platforms and broad pedestrian stair runs"
+  ],
+  "sourceFacts": {
+    "heightMeters": 41.22,
+    "heightEstimated": false,
+    "ellipseLongAxisMeters": 195,
+    "ellipseShortAxisMeters": 150,
+    "grossAreaSquareMeters": 64300,
+    "mainArenaSeats": 15107
+  },
+  "actualBounds": {
+    "min": [
+      -101.0999984741211,
+      0,
+      -79.0999984741211
+    ],
+    "max": [
+      107.0999984741211,
+      41.220001220703125,
+      91.19999694824219
+    ]
+  },
+  "size": [
+    208.1999969482422,
+    41.220001220703125,
+    170.29999542236328
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://zjt.fujian.gov.cn/ztzl/fjsjzygzlfzzl/dbxmzs/202410/P020241008401664505304.pdf#page=1",
+    "https://scdc.cscec.com/xwzx68/gskx68/201903/2917113.html",
+    "https://bp.bjkcsj.com/html/2024-03/1661.html",
+    "https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/xsqdt/201809/t20180918_735389.htm",
+    "https://zh.wikipedia.org/wiki/%E6%99%8B%E6%B1%9F%E5%B8%82%E7%AC%AC%E4%BA%8C%E4%BD%93%E8%82%B2%E4%B8%AD%E5%BF%83",
+    "https://www.amap.com/place/B0FFJ1863R"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.6335,
+      24.835333
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://zh.wikipedia.org/wiki/%E6%99%8B%E6%B1%9F%E5%B8%82%E7%AC%AC%E4%BA%8C%E4%BD%93%E8%82%B2%E4%B8%AD%E5%BF%83",
+    "note": "The project design identifies a south elevation and a concourse connected to the audience entry level. Local +Z signs the provisional south approach. Local +X is east toward the lakeside."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsk/jinjiang_second_sports_center_arena/models/jinjiang-arena.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "metallic": 0.2,
+        "roughness": 0.68
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.27,
+        "roughness": 0.64
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.76
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.17,
+        "roughness": 0.38
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.85
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.2,
+            "roughness": 0.68
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.76
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.38
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.2,
+            "roughness": 0.68
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.76
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.38
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.2,
+            "roughness": 0.68
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.64
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.76
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.38
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Main indoor arena only. The separate swimming, outdoor stadium, training and accommodation facilities are outside scope.",
+    "The published complex location approximates the main arena seat. Confirm the individual arena footprint and bearing in the native scene.",
+    "Roof seams and spectator concourse footprint are derived from design and photographs."
+  ],
+  "qaCameras": [
+    {
+      "name": "raised-south-concourse",
+      "position": [
+        186,
+        114,
+        207
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "oval-roof",
+      "position": [
+        -135,
+        181,
+        -175
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "audience-steps",
+      "position": [
+        2,
+        10,
+        121
+      ],
+      "lookAt": [
+        -9,
+        13,
+        66
+      ],
+      "fov": 57
+    },
+    {
+      "name": "horizontal-envelope",
+      "position": [
+        111,
+        28,
+        68
+      ],
+      "lookAt": [
+        77,
+        18,
+        20
+      ],
+      "fov": 59
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 11072,
+    "vertices": 21464,
+    "materials": 5,
+    "bytes": 908840,
+    "sha256": "sha256:871e5eab807151f47aa2337ff1b14c7cb2846b76955fce4ae43d2a52e821c60e"
+  }
+}

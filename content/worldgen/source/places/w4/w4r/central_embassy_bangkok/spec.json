@@ -1,0 +1,336 @@
+{
+  "id": "central_embassy_bangkok",
+  "assetId": "molen.worldgen.structure.central_embassy_bangkok",
+  "title": "Central Embassy and Park Hyatt Bangkok",
+  "wikidataId": "Q13024979",
+  "category": "retail and hotel complex",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 100.54669,
+    "latitude": 13.74402
+  },
+  "visualBrief": "A shingled silver loop lifts from the long asymmetrical retail podium into the tapering hotel, turning around two inset glazed light wells and stepped roof terraces.",
+  "sourceFacts": {
+    "heightMeters": 179,
+    "mappedBuildingPartHeightMeters": 179,
+    "architectRetailStoreys": 7,
+    "architectHotelStoreys": 27,
+    "architectProjectAreaSquareMeters": 145000,
+    "approximateMappedPodiumLengthMeters": 190
+  },
+  "actualBounds": {
+    "min": [
+      -96.05000305175781,
+      -5.25,
+      -20.784521102905273
+    ],
+    "max": [
+      85.3643798828125,
+      179,
+      30.83799934387207
+    ]
+  },
+  "size": [
+    181.4143829345703,
+    184.25,
+    51.622520446777344
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on OSM footprint evidence, the architect’s brief and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for shingled silver metal and hotel glazing.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.ala.uk.com/selected-projects/central-embassy/",
+    "https://www.ala.uk.com/2014/10/central-embassy-shingles/",
+    "https://architecturetoday.co.uk/diplomatic-circuit/",
+    "https://www.hyatt.com/content/dam/hotel/propertysites/assets/park/bkkph/documents/en_us/home/BKKPHFloorPlan.pdf#page=2",
+    "https://www.openstreetmap.org/way/244115004",
+    "https://www.openstreetmap.org/way/536840064",
+    "https://mapcarta.com/32700038",
+    "https://whc.unesco.org/en/statesparties/TH/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      100.54669,
+      13.74402
+    ],
+    "heading": -0.20019628997743688,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/244115004",
+    "note": "The architect identifies Phloen Chit Road as the public podium frontage. The projected eastbound segment between OSM nodes 2514652198 and 2514652197 fixes the podium axis. Its outward normal faces approximately 191.5 degrees compass. The Park Hyatt tower rises at the side nearest Wireless Road, on the east end of the podium."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w4/w4r/central_embassy_bangkok/models/central-embassy.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "silver": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.64,
+        "metallic": 0.12
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.18
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.22,
+        "metallic": 0.18
+      },
+      "lawn": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.97,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "silver": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.12
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.18
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.18
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "silver": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.12
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.18
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.18
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "silver": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.12
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.18
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.18
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Height follows the OSM 179 m tower-part tag. The twists, light wells, roof landscaping and upper terraces are approximate exterior geometry based on published views.",
+    "The original form is fitted to separate retained podium and tower outlines. Central Chidlom, linked public skywalks, the surrounding access and the later extension remain independent.",
+    "Effective elevation resolution is zoom 13. The ordinary rendered ground rises substantially toward the tower and its adjacent service approaches."
+  ],
+  "qaCameras": [
+    {
+      "name": "phloen-chit-and-loop",
+      "position": [
+        -149,
+        84,
+        223
+      ],
+      "lookAt": [
+        14,
+        75,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "upper-light-wells",
+      "position": [
+        158,
+        265,
+        136
+      ],
+      "lookAt": [
+        32,
+        104,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "park-side",
+      "position": [
+        123,
+        124,
+        -236
+      ],
+      "lookAt": [
+        18,
+        86,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "shopping-entrance",
+      "position": [
+        -30,
+        9,
+        93
+      ],
+      "lookAt": [
+        -20,
+        24,
+        23
+      ],
+      "fov": 66
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14974,
+    "vertices": 44850,
+    "materials": 6,
+    "bytes": 1797932,
+    "sha256": "sha256:e068efa115102aa84d93871079a590a189cb4b105264adfdadb38bcf9ede0b4c"
+  }
+}

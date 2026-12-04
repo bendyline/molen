@@ -1,0 +1,229 @@
+{
+  "id": "chaktomuk_conference_hall_phnom_penh",
+  "assetId": "molen.worldgen.structure.chaktomuk_conference_hall_phnom_penh",
+  "title": "Chaktomuk Conference Hall",
+  "category": "conference hall and theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 104.93489116430283,
+    "latitude": 11.562677752238045
+  },
+  "sourceFacts": {
+    "architect": "Vann Molyvann",
+    "publicUseSince": 1961,
+    "lastDocumentedRenovation": 2000,
+    "radialGables": 8,
+    "modelTopMeters": 28.293,
+    "baseMinMeters": -8.281,
+    "sectionRelativeLevelsMeters": [
+      2.68,
+      10.37,
+      29.273
+    ],
+    "approximateModelGroundFloorY": -0.98
+  },
+  "visualBrief": "Eight ochre radial gables above a broad raised veranda, pale concrete trusses and a tiered Khmer spire at the river apex.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z follows the radial fan axis out to Preah Sisowath Quay.",
+    "origin": "Named hall feature at retained regional grade."
+  },
+  "geometrySource": "Original metre-scale exterior matching the retained OpenStreetMap W172367624 rim, documented plan arrangement, section levels and exterior reference views.",
+  "referencePages": [
+    "https://www.vannmolyvannproject.org/new-page-1",
+    "https://static1.squarespace.com/static/5550c709e4b0e8669eece9f0/t/55bc57efe4b0c4bdc34f3963/1438406639788/Chaktomuk%2BConference%2BHall.pdf#page=5",
+    "https://static1.squarespace.com/static/5550c709e4b0e8669eece9f0/t/55bc57efe4b0c4bdc34f3963/1438406639788/Chaktomuk%2BConference%2BHall.pdf#page=10",
+    "https://dom-publishers.com/blogs/dom-blog/vann-molyvann-the-architect-who-shaped-the-cambodian-capital",
+    "https://www.tourismcambodia.com/travelguides/provinces/phnom-penh/what-to-see/327_chaktomuk-conference-hall.htm",
+    "https://www.openstreetmap.org/way/172367624",
+    "https://whc.unesco.org/en/list/1748/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      104.93489116430283,
+      11.562677752238045
+    ],
+    "heading": -0.9792602131879878,
+    "elevation": 24.62991327047348,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/172367624",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w6/w64/chaktomuk_conference_hall_phnom_penh/models/chaktomuk-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.05,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.15,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.83
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.88
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "brass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.34,
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.21,
+            "roughness": 0.43
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "clay_fired",
+            "roughness": 0.83
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stucco",
+            "roughness": 0.88
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "brass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.34,
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.21,
+            "roughness": 0.43
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Approximate medium-fi public exterior. Curved veranda, eight Khmer gables and rear spire follow the documented architecture. The river façade framing, outside steps and retaining skirt are simplified.",
+    "Ground control comes from exact retained vector map data and coarse regional elevation. The riverbank, neighboring independent structures, fences, landscape and Royal Palace remain ordinary site surfaces."
+  ],
+  "qaCameras": [
+    {
+      "name": "quay-veranda",
+      "position": [
+        -24,
+        7.5,
+        72
+      ],
+      "lookAt": [
+        4,
+        7.1,
+        6
+      ],
+      "fov": 49
+    },
+    {
+      "name": "river-spire",
+      "position": [
+        58,
+        35,
+        -58
+      ],
+      "lookAt": [
+        3,
+        9,
+        -4
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    63.44500160217285,
+    36.57399940490723,
+    42.229000091552734
+  ],
+  "actualBounds": {
+    "min": [
+      -28.16900062561035,
+      -8.281000137329102,
+      -21.569000244140625
+    ],
+    "max": [
+      35.2760009765625,
+      28.292999267578125,
+      20.65999984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6123,
+    "vertices": 12445,
+    "materials": 6,
+    "bytes": 525216,
+    "sha256": "sha256:5577037c55986c1017c1a81687b7452c5359b78a6bbb63e1df5e939eccc1a981"
+  }
+}

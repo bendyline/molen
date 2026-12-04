@@ -1,0 +1,224 @@
+{
+  "id": "auditorio_metropolitano_puebla",
+  "assetId": "molen.worldgen.structure.auditorio_metropolitano_puebla",
+  "title": "Auditorio Metropolitano Puebla",
+  "category": "performance auditorium",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -98.23721408843994,
+    "latitude": 19.035359961365714
+  },
+  "sourceFacts": {
+    "modelTopMeters": 14,
+    "baseMinMeters": -1.6139999999999999,
+    "formerVenueOpened": 2005,
+    "renovated": 2015,
+    "mapHeightMeters": 14
+  },
+  "visualBrief": "Black fritted curved foyer suspended on slender pillars, with pale plaster service wings and a low rust-red roof over the stage.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the curved public foyer and Sirio approach.",
+    "origin": "Retained auditorium POI at the local viewer ground."
+  },
+  "geometrySource": "Original exterior based on the retained theatre and current architect’s views.",
+  "referencePages": [
+    "https://www.bautistaarquitectos.com/proyectos/auditorio-metropolitano",
+    "https://sic.cultura.gob.mx/ficha.php?disciplina=&table=auditorio&table_id=843",
+    "https://www.asf.gob.mx/Trans/Informes/IR2014i/Documentos/Auditorias/2014_0970_a.pdf#page=2",
+    "https://periodicooficial.puebla.gob.mx/media/k2/attachments/T_7_11042025_C.pdf#page=48",
+    "https://www.vertigopolitico.com/cultura/cultura/notas/festival-de-las-ideas-innovacion-y-conocimiento-en-puebla",
+    "https://www.openstreetmap.org/way/529054200",
+    "https://whc.unesco.org/en/list/0416/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -98.23721408843994,
+      19.035359961365714
+    ],
+    "heading": 0.6351,
+    "elevation": 2116.693377494812,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/529054200"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9g/9g6/auditorio_metropolitano_puebla/models/metropolitano-exterior.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.33,
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.24,
+            "roughness": 0.61
+          },
+          "darkMetal": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "metallic": 0.23,
+            "roughness": 0.68
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          },
+          "frit": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.39
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.87
+          },
+          "mullion": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.24,
+            "roughness": 0.61
+          },
+          "darkMetal": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "metallic": 0.23,
+            "roughness": 0.68
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          },
+          "frit": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.39
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The source represents the 2015 architecture at ordinary exterior scale. Contemporary glass, exterior door pattern and soffit heights are medium-fi interpretations.",
+    "The modeled theatre body replaces W529054200 only. Zona Gourmet, its deck, independent fountains and exterior paths retain their map scope.",
+    "Retained viewer terrain establishes approximate public terrace and support grades."
+  ],
+  "qaCameras": [
+    {
+      "name": "forecourt",
+      "position": [
+        31,
+        42,
+        184
+      ],
+      "lookAt": [
+        0,
+        8,
+        29
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-service",
+      "position": [
+        123,
+        41,
+        -126
+      ],
+      "lookAt": [
+        0,
+        9,
+        2
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    155.0752182006836,
+    15.613999962806702,
+    115.06064224243164
+  ],
+  "actualBounds": {
+    "min": [
+      -82.18709564208984,
+      -1.6139999628067017,
+      -43.69356918334961
+    ],
+    "max": [
+      72.88812255859375,
+      14,
+      71.36707305908203
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6728,
+    "vertices": 15600,
+    "materials": 6,
+    "bytes": 646072,
+    "sha256": "sha256:b2a03529f61233e54c6f2773adafcfe7b7746934ae4875b34f383ea2a5a0b7e5"
+  }
+}

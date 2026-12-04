@@ -1,0 +1,377 @@
+{
+  "id": "taiyuan_botanical_garden_domes",
+  "assetId": "molen.worldgen.structure.taiyuan_botanical_garden_domes",
+  "title": "Taiyuan Botanical Garden greenhouses",
+  "category": "botanical garden structures",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.4629586,
+    "latitude": 37.7464932
+  },
+  "visualBrief": [
+    "Three broad tapered gridshells of different sizes beside the Haowen Lake shore",
+    "Pale blue-gray panels with a timber lattice and denser north-side paneling",
+    "Linked waterside approaches and small aquatic dome on a lakeside foundation"
+  ],
+  "sourceFacts": {
+    "heightMeters": 30,
+    "heightEstimated": false,
+    "outsideDiametersMeters": [
+      95,
+      60,
+      43
+    ],
+    "domeHeightsMeters": [
+      30,
+      21,
+      12
+    ],
+    "completionYear": 2021
+  },
+  "actualBounds": {
+    "min": [
+      -142.27999877929688,
+      0,
+      -46.029998779296875
+    ],
+    "max": [
+      50.779998779296875,
+      30.198532104492188,
+      123.4000015258789
+    ]
+  },
+  "size": [
+    193.05999755859375,
+    30.198532104492188,
+    169.43000030517578
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.dmaa.at/work/taiyuan-botanical-garden-greenhouse/",
+    "https://and.dmaa.at/long-span-timber-gridshells",
+    "https://www.bollinger-grohmann.com/en.projects.taiyuan-botanical-garden-domes.html",
+    "https://www.goshanxi.com.cn/taiyuan/2022-09/21/c_815852.htm",
+    "https://www.amap.com/place/B0HGB5QPND",
+    "https://mapcarta.com/N13006858155",
+    "https://mapcarta.com/W415271012"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      112.4629586,
+      37.7464932
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.amap.com/place/B0HGB5QPND",
+    "note": "The architect documents the highly glazed south-facing shell. Amap's numbered hall feature gives the largest rainforest pavilion control following approximate inverse GCJ-02 conversion. The park opening and garden centroid are separate features. Mid dome placement is estimated against Mapcarta's named desert greenhouse distance. The smallest dome is placed relative to the architect's layout and remains provisional."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wq/wqx/taiyuan_botanical_garden_domes/models/domes.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "metallic": 0,
+        "roughness": 0.74
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.91
+      },
+      "deck": {
+        "slot": "foundation",
+        "graph": "wood_plain",
+        "metallic": 0,
+        "roughness": 0.89
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.15,
+        "roughness": 0.39,
+        "doubleSided": true,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.71
+        ]
+      },
+      "insulated": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.09,
+        "roughness": 0.74
+      },
+      "water": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.17,
+        "roughness": 0.37
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.74
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.39,
+            "doubleSided": true,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.71
+            ]
+          },
+          "insulated": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.09,
+            "roughness": 0.74
+          },
+          "water": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.37
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.74
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.39,
+            "doubleSided": true,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.71
+            ]
+          },
+          "insulated": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.09,
+            "roughness": 0.74
+          },
+          "water": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.37
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.74
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.39,
+            "doubleSided": true,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.71
+            ]
+          },
+          "insulated": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.09,
+            "roughness": 0.74
+          },
+          "water": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.37
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The authoring scale follows DMAA outer diameters; engineering publications give other values for clear span.",
+    "A placement draft uses the transformed numbered hall pin as the large dome origin, with middle and small centers estimated. Satellite fit and the exact smallest dome center remain pending.",
+    "The included water patch represents only the immediate aquatic pavilion setting. Distant landscape and full lake are outside the scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "three-lakeside-gridshells",
+      "position": [
+        91,
+        94,
+        221
+      ],
+      "lookAt": [
+        -50,
+        10,
+        39
+      ],
+      "fov": 55
+    },
+    {
+      "name": "varying-shell-profiles",
+      "position": [
+        -198,
+        99,
+        -93
+      ],
+      "lookAt": [
+        -44,
+        12,
+        38
+      ],
+      "fov": 55
+    },
+    {
+      "name": "large-dome-timber-lattice",
+      "position": [
+        34,
+        13,
+        61
+      ],
+      "lookAt": [
+        0,
+        10,
+        22
+      ],
+      "fov": 58
+    },
+    {
+      "name": "aquatic-dome-and-boardwalk",
+      "position": [
+        -5,
+        20,
+        124
+      ],
+      "lookAt": [
+        -64,
+        6,
+        84
+      ],
+      "fov": 58
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 45930,
+    "vertices": 95144,
+    "materials": 6,
+    "bytes": 3980000,
+    "sha256": "sha256:4d8f90afe9ee7c7a040f2437e8d1528281687fa717ff6676f5f26d5b464217b5"
+  }
+}

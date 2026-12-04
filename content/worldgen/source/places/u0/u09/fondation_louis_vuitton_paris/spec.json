@@ -1,0 +1,273 @@
+{
+  "id": "fondation_louis_vuitton_paris",
+  "assetId": "molen.worldgen.structure.fondation_louis_vuitton_paris",
+  "title": "Fondation Louis Vuitton",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.26333,
+    "latitude": 48.87666
+  },
+  "visualBrief": "Overlapping translucent blue and silver sails with warm timber ribs, wrapping irregular white gallery blocks and a shadowed south entry.",
+  "size": [
+    130,
+    46.334357142448425,
+    86.0999984741211
+  ],
+  "actualBounds": {
+    "min": [
+      -64.69999694824219,
+      -0.3799999952316284,
+      -39
+    ],
+    "max": [
+      65.30000305175781,
+      45.9543571472168,
+      47.099998474121094
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the documented south entrance on Avenue du Mahatma Gandhi",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The Fondation reports 12 curved glass sails with an enveloped white gallery mass. Setec documents a 46 m sail crest and inclined support columns."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.fondationlouisvuitton.fr/en/fondation/the-building",
+    "https://www.setec.fr/en/blog/projets/louis-vuitton-foundation-paris/",
+    "https://www.tess.fr/en/projet/fondation-louis-vuitton",
+    "https://www.fondationlouisvuitton.fr/en/visiter",
+    "https://accessible.net/usr/l/m/plan_acces_flv.pdf",
+    "https://www.lemoniteur.fr/article/frank-gehry-fondation-vuitton-paris-xvie.1475859",
+    "https://mapcarta.com/fr/W309626332"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      2.26333,
+      48.87666
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W309626332",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Mapped museum way 309626332 supplies a draft center and the public access plan signs the south-facing entrance. The curved outline, terrace datum and grade contact remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The twelve sail curves, ribs, glass hue and gallery blocks are original visual approximations.",
+    "No interior gallery, artwork, pond geometry or adjacent Jardin d’Acclimatation buildings are included."
+  ],
+  "qaCameras": [
+    {
+      "name": "sails-and-galleries",
+      "position": [
+        101,
+        75,
+        111
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "mahatma-gandhi-entry",
+      "position": [
+        0,
+        7,
+        102
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "garden-terraces",
+      "position": [
+        -132,
+        75,
+        -106
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u0/u09/fondation_louis_vuitton_paris/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.45,
+        "roughness": 0.41
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.74
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#adc8d5",
+        "name": "Curved blue-silver glazing",
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          0.86,
+          0.97,
+          1,
+          0.84
+        ],
+        "roughness": 0.32,
+        "metallic": 0.22,
+        "doubleSided": true
+      },
+      "window": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Recessed gallery entry glazing",
+        "roughness": 0.45,
+        "metallic": 0.2
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.45,
+            "roughness": 0.41
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.74
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#adc8d5",
+            "name": "Curved blue-silver glazing",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.86,
+              0.97,
+              1,
+              0.84
+            ],
+            "roughness": 0.32,
+            "metallic": 0.22,
+            "doubleSided": true
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed gallery entry glazing",
+            "roughness": 0.45,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.45,
+            "roughness": 0.41
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.74
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#adc8d5",
+            "name": "Curved blue-silver glazing",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.86,
+              0.97,
+              1,
+              0.84
+            ],
+            "roughness": 0.32,
+            "metallic": 0.22,
+            "doubleSided": true
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed gallery entry glazing",
+            "roughness": 0.45,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 23106,
+    "vertices": 50382,
+    "materials": 5,
+    "bytes": 2094200,
+    "sha256": "sha256:a262bb1911acdddd4b3a122040be1abf09b57671603978194ce71c623d62ed47"
+  }
+}

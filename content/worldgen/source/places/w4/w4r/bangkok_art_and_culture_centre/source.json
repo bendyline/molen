@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bangkok_art_and_culture_centre",
+  "kind": "static-structure",
+  "title": "Bangkok Art and Culture Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bangkok_art_and_culture_centre",
+        "output": "assets/places/w4/w4r/bangkok_art_and_culture_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:391c6c856bbedf19f1f079a9c2919a668e0f36dc82abdfb41d32bbe3cd6657d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/bacc.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

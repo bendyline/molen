@@ -1,0 +1,239 @@
+{
+  "id": "portside_tower_cape_town",
+  "assetId": "molen.worldgen.structure.portside_tower_cape_town",
+  "title": "Portside Tower",
+  "category": "office tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.42209,
+    "latitude": -33.91681
+  },
+  "visualBrief": "139 m crystalline glazed tower · Glazed shaft above a distinct service podium · Opposed Bree Street and Buitengracht Street plazas and entrances",
+  "size": [
+    64,
+    142.20000004768372,
+    47.5
+  ],
+  "actualBounds": {
+    "min": [
+      -32,
+      -3.200000047683716,
+      -24
+    ],
+    "max": [
+      32,
+      139,
+      23.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal southwest toward the Buitengracht Street entrance",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "139 m is the published scale and 32 storeys are reported. dhk records a blue double-glazed crystalline shaft and opposite corporate plazas. Service access is off Mechau Street."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.dhk.co.za/projects/portside",
+    "https://en.wikipedia.org/wiki/Portside_Tower",
+    "https://mapcarta.com/W374741989",
+    "https://whc.unesco.org/en/list/916/maps/",
+    "https://whc.unesco.org/en/list/1007/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      18.42209,
+      -33.91681
+    ],
+    "heading": -0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W374741989",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named Portside commercial way fixes the block. The signed street-facing frame is a geographic draft. Native tower perimeter, entrance grades and streets still need checking."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The tower setback, podium profile and facade module sizes are approximate. The model includes exterior podium plazas and lobby recesses. Subsurface parking and building interiors are outside scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "buitengracht-and-crystalline-shaft",
+      "position": [
+        139,
+        115,
+        151
+      ],
+      "lookAt": [
+        0,
+        59,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entry-podium-and-glazing",
+      "position": [
+        45,
+        14,
+        75
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "bree-and-roof",
+      "position": [
+        -130,
+        130,
+        -170
+      ],
+      "lookAt": [
+        0,
+        61,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/k3/k3v/portside_tower_cape_town/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.78
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.84
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.57
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#577788",
+        "name": "Blue and slate curtain wall",
+        "roughness": 0.34
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#577788",
+            "name": "Blue and slate curtain wall",
+            "roughness": 0.34
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.57
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#577788",
+            "name": "Blue and slate curtain wall",
+            "roughness": 0.34
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3780,
+    "vertices": 7224,
+    "materials": 5,
+    "bytes": 308596,
+    "sha256": "sha256:e5d96107db7608a783e40af6cc28e37c932daa70dc66223d49d7676914f2c033"
+  }
+}

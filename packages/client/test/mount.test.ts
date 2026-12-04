@@ -57,6 +57,7 @@ function fakeDriver() {
     render: vi.fn(),
     dispose: vi.fn(),
     shadowMap: { enabled: false, type: 0 },
+    info: { reset: vi.fn(), autoReset: true, render: { calls: 0, triangles: 0, frame: 0 } },
   };
 }
 

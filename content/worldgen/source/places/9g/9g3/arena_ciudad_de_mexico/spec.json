@@ -1,0 +1,199 @@
+{
+  "id": "arena_ciudad_de_mexico",
+  "assetId": "molen.worldgen.structure.arena_ciudad_de_mexico",
+  "title": "Arena Ciudad de México",
+  "category": "arena",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -99.1752,
+    "latitude": 19.49765
+  },
+  "visualBrief": "Broad enclosed arena with a sloping pale roof, swept metal bands, a dark wraparound LED face and a glazed public entry apron.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z points to the glazed plaza entrance. Signed bearing is awaiting mapped entrance evidence."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 45,
+    "opened": 2012,
+    "capacity": 22300,
+    "outdoorLedSquareMeters": 6500
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://mexicocity.cdmx.gob.mx/venues/mexico-city-arena/?lang=en",
+    "https://www.kmdarchitects.com/mexico-city-arena/",
+    "https://www.adhocmexico.adhocmexico.com/revistas/ProyectosUrbanos-110px-108ps.pdf#page=23",
+    "https://zaloamati.azc.uam.mx/bitstreams/b3073dda-520f-4b8c-b5a7-fc64a91c4840/download#page=17",
+    "https://sic.cultura.gob.mx/ficha.php?table=auditorio&table_id=1275",
+    "https://commons.wikimedia.org/wiki/File:ACMX18.JPG",
+    "https://obras.expansion.mx/arquitectura/2020/02/25/arena-ciudad-de-mexico-cumple-como-fue-su-construccion",
+    "https://mapcarta.com/es/W284698840",
+    "https://whc.unesco.org/en/statesparties/mx/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -99.1752,
+      19.49765
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/284698840",
+    "sourceDocument": "site-reference.json",
+    "note": "The named Azcapotzalco stadium way anchors the venue draft. The contemporary venue diagram locates the main public access on Avenida de las Granjas and rear access on Calle El Rosario. The signed screen and plaza bearing remain open until the approaches can be tied to the mapped building outline."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9g/9g3/arena_ciudad_de_mexico/models/metal-arena.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "apron": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "sheets": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.3,
+            "roughness": 0.55
+          },
+          "fins": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.29,
+            "roughness": 0.65
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "plaza glazing",
+            "slot": "window",
+            "metallic": 0.18,
+            "roughness": 0.26
+          },
+          "led": {
+            "localRef": "palette:#ffffff",
+            "name": "unlit exterior LED surface",
+            "slot": "wall",
+            "metallic": 0.19,
+            "roughness": 0.57
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "arena-and-plaza",
+      "position": [
+        160,
+        53,
+        185
+      ],
+      "lookAt": [
+        0,
+        19,
+        4
+      ],
+      "fov": 46
+    },
+    {
+      "name": "glazed-entry",
+      "position": [
+        11,
+        6,
+        120
+      ],
+      "lookAt": [
+        0,
+        20,
+        24
+      ],
+      "fov": 58
+    },
+    {
+      "name": "roof-and-flanks",
+      "position": [
+        -139,
+        129,
+        -144
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    195.6500015258789,
+    45,
+    187.0749969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -99.9749984741211,
+      0,
+      -87.07499694824219
+    ],
+    "max": [
+      95.67500305175781,
+      45,
+      100
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2476,
+    "vertices": 5064,
+    "materials": 6,
+    "bytes": 215584,
+    "sha256": "sha256:6bd64880feb1170adf23088554a2dba9a33268b28692cebfa96ccd8e7aef5714"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre",
+  "kind": "static-structure",
+  "title": "Shaoxing Baseball & Softball Sports Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre",
+        "output": "assets/places/wt/wtm/shaoxing_baseball_softball_sports_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9e417b438bb0998014912b5fbd854f4d1a035d14d9ff9596ce78d10bf537ce28"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/cloud-diamonds.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

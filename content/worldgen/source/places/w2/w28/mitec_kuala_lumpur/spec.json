@@ -1,0 +1,230 @@
+{
+  "id": "mitec_kuala_lumpur",
+  "assetId": "molen.worldgen.structure.mitec_kuala_lumpur",
+  "title": "Malaysia International Trade and Exhibition Centre",
+  "category": "exhibition-center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 101.66783,
+    "latitude": 3.17899
+  },
+  "visualBrief": "Long tapering hall with a curved metallic seed shell, layered vertical ribs and recessed glass arrival lobby.",
+  "size": [
+    161.2154541015625,
+    43.594995737075806,
+    328.7799987792969
+  ],
+  "actualBounds": {
+    "min": [
+      -80.60772705078125,
+      -0.49000000953674316,
+      -164.35000610351562
+    ],
+    "max": [
+      80.60772705078125,
+      43.10499572753906,
+      164.42999267578125
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the explicitly identified South Entrance and drop-off",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "RSP identifies the elliptical rubber-seed profile. MITEC reports 52,000 m² of exhibition area and 11 halls; three floor levels are documented.",
+    "Public traffic plan confirms north and south entries."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://rsp.design/project/malaysia-international-trade-and-exhibition-centre-mitec/",
+    "https://www.cidb.gov.my/eng/malaysia-international-trade-exhibition-centre-mitec/",
+    "https://mitec.com.my/",
+    "https://www.dsaexhibition.com/data/editor/2024/DSA-NATSEC-Asia-2024-Visitor-Traffic-Plan.pdf",
+    "https://miff.com.my/plan-your-visit/venues-navigation/",
+    "https://mapcarta.com/W498363051",
+    "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N03/N03E101.hgt.gz",
+    "https://whc.unesco.org/en/statesparties/my/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      101.66783,
+      3.17899
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W498363051",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Mapped exhibition center way and a published traffic plan establish the site center and South Entrance. Exact roof alignment, long-edge grade and native scene remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Envelope height and footprint estimates are visual. Published exhibition floor area and hall clear heights are not surveyed exterior dimensions.",
+    "The model covers the main venue shell and doors. Service roads, landscaping and the neighboring MATRADE buildings are outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "seed-roof",
+      "position": [
+        169,
+        116,
+        223
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "south-drop-off",
+      "position": [
+        18,
+        12,
+        208
+      ],
+      "lookAt": [
+        0,
+        14,
+        70
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-glazing",
+      "position": [
+        -165,
+        87,
+        -201
+      ],
+      "lookAt": [
+        0,
+        19,
+        -8
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w2/w28/mitec_kuala_lumpur/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.77
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.47,
+        "metallic": 0.28
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Recessed cool arrival glazing",
+        "roughness": 0.35,
+        "metallic": 0.28
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.77
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.47,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed cool arrival glazing",
+            "roughness": 0.35,
+            "metallic": 0.28
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.77
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.47,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed cool arrival glazing",
+            "roughness": 0.35,
+            "metallic": 0.28
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14664,
+    "vertices": 34752,
+    "materials": 4,
+    "bytes": 1429884,
+    "sha256": "sha256:e702bc6d6ee5364182be25d9f853189714d11c37fdd5f588eb0c81da4991f0a4"
+  }
+}

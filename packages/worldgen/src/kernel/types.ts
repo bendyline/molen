@@ -111,6 +111,59 @@ export interface NearPlacements {
   start: Uint32Array;
 }
 
+/** A sward: the low grass a host stands as tufts on one kind of ground (see `TurfCover`). */
+export interface TurfSward {
+  /** Opaque ground label a host colors the tufts by: the appearance of the ground they stand on. */
+  label: string;
+  /** Typical height of a tuft, meters. */
+  height: number;
+  /** Tufts per square meter where every one stands. */
+  density: number;
+}
+
+/**
+ * Where grass grows over a batch, for a host to stand tufts on around its camera only
+ * (`createTurf` in the client half). A lawn or a meadow holds a tuft or two a square meter, a
+ * few hundred thousand a batch, so the batch keeps no placements for them: it keeps this mask of
+ * the ground they grow on, clear of roads, buildings and water, and the host places the tufts
+ * within reach of the camera from it. Rows run along x from `originZ`; each is stored as runs of
+ * one sward.
+ */
+export interface TurfCover {
+  swards: TurfSward[];
+  /** Cell edge, local meters. */
+  cell: number;
+  /** Local corner of cell (0, 0), and the cells across and down from it. */
+  originX: number;
+  originZ: number;
+  columns: number;
+  rows: number;
+  /** Row `r`'s runs are `[rowStart[r], rowStart[r + 1])`: `rows + 1` offsets. */
+  rowStart: Uint32Array;
+  /** Each run's sward: 0 for none, else 1 + its index in `swards`. */
+  runSward: Uint8Array;
+  /** The column each run ends before; a row's last run ends at `columns`. */
+  runEnd: Uint16Array;
+}
+
+/** What a batch's turf cover is drawn from (see `ScatterRequest.turf`). */
+export interface TurfRequest {
+  swards: TurfSward[];
+  /**
+   * The ground's own polygons in the order it paints them, later over earlier, each with the
+   * sward it grows (an index into `swards`) or none. Apart from `ScatterRequest.polygons`: those
+   * are what scatter rules match, in their own order and with polygons the ground never draws.
+   */
+  ground: Array<{ ring: Vec2[]; holes?: Vec2[][]; sward?: number }>;
+  /**
+   * What no grass grows on, whatever the ground under it: paving, buildings, water. Each is
+   * cleared with its own `radius` round it (`kind` is not read). Apart from the request's
+   * `exclusions`, whose clearances are the scatter rules': a tree keeps meters from a road, and
+   * grass grows to the edge of its paving.
+   */
+  clear: ScatterExclusion[];
+}
+
 export interface BuildingAppearance {
   wall?: string;
   trim?: string;
@@ -121,17 +174,61 @@ export interface BuildingAppearance {
  * character; otherwise the storefront shows `signModel` as before.
  */
 export interface StorefrontSign {
-  /** The name as shown; the layout may break it over two lines. */
+  /** The name as shown; without a `second` line the layout may break it over two lines. */
   text: string;
   /** Plate and letter colors, `#rrggbb`. */
   plate: string;
   ink: string;
-  /** Accent band along the plate's lower edge. */
+  /** Accent band along the lower edge of a `plate` or `cabinet`. */
   stripe?: string;
   /** Glyph atlas role or face id; default the set's default face. */
   font?: string;
   /** Extra advance between letters, em. */
   letterSpacing?: number;
+  /** How the sign is built; default `plate`. */
+  style?: StorefrontSignStyle;
+  /**
+   * The line of a `framed` board, the case of a `cabinet`, the shadow behind mounted `letters`
+   * and the edges of a projecting sign. Default the letter color for a frame, otherwise a dark
+   * shade of the plate.
+   */
+  trim?: string;
+  /** A second, smaller line: a word set apart from the name (KITCHEN under Lee's). */
+  second?: StorefrontSignLine;
+  /** A pictogram beside the name, from the glyph atlas set's icons; one it lacks is left out. */
+  icon?: {
+    name: string;
+    /** Default `left`. */
+    side?: 'left' | 'right' | 'both';
+    /** Default the letter color. */
+    color?: string;
+  };
+  /**
+   * A projecting sign at the end of the bay, edge-on to the wall, where the frontage has room for
+   * one: an icon on both faces, or `text` (default the name), in `color` (default the letter
+   * color). A `vertical` one is a tall narrow board running up the wall above the fascia, its
+   * name set one letter under another (or turned, for a long name in Latin letters), where the
+   * wall has a floor above the shop for it; elsewhere it falls back to the square one.
+   */
+  blade?: { icon?: string; text?: string; color?: string; form?: 'square' | 'vertical' };
+}
+/**
+ * How a storefront sign is built. `plate` is a flat board; `framed` a board with a painted line
+ * inside its edge; `cabinet` a deeper box with a dark case round its face; `pill` a board with
+ * round ends; `letters` no board at all: the letters stand on the fascia over their own shadow.
+ */
+export type StorefrontSignStyle = 'plate' | 'framed' | 'cabinet' | 'pill' | 'letters';
+export interface StorefrontSignLine {
+  text: string;
+  /** Above the name rather than under it. */
+  above?: boolean;
+  /** Glyph atlas role or face id; default the set's default face. */
+  font?: string;
+  letterSpacing?: number;
+  /** Default the sign's letter color. */
+  ink?: string;
+  /** Thin rules either side of the line, out to the name's width. */
+  rules?: boolean;
 }
 export interface StorefrontRequest {
   identity: string;
@@ -143,6 +240,97 @@ export interface StorefrontRequest {
   accent: string;
   width?: number;
   sign?: StorefrontSign;
+  /**
+   * Order among the building's storefronts when an edge has more than `signage.baysPerEdge`: the
+   * lowest ranks take the bays and the rest stack up the wall (default 0, then by identity).
+   */
+  rank?: number;
+}
+/**
+ * How a building carries the signs of its storefronts beyond one bay each, where the place it
+ * stands in does so. Without it every storefront takes a bay of its edge, as before.
+ */
+export interface BuildingSignage {
+  /**
+   * Bays a crowded edge holds: where an edge is too short for every storefront to have a bay a
+   * sign fits (3.6 m), the best-ranked take up to this many and the rest (by `rank`) none of
+   * their own. Without it every storefront shares the edge, and bays too narrow for a sign show
+   * none.
+   */
+  baysPerEdge?: number;
+  /**
+   * Storefronts past the bays hang their names in a column of projecting boards, one a floor,
+   * up the wall at the start of their edge: the tenants of the floors above.
+   */
+  stack?: boolean;
+  /**
+   * An outline edge (an index into `outline`) whose wall carries a large sign naming the first
+   * storefront, high on the wall. The wall takes no windows at any detail tier.
+   */
+  wallEdge?: number;
+  /** A sign on posts on the flat roof, naming the first storefront, over its frontage. */
+  roof?: boolean;
+}
+/**
+ * How a free-standing sign stands: high on one mast (`pole`), on two legs (`posts`), as a tall
+ * slab on a plinth listing the stores behind it (`pylon`), or low in a frame on two short feet
+ * (`stand`).
+ */
+export type BoardMount = 'pole' | 'posts' | 'pylon' | 'stand';
+/**
+ * A host's picture for a board face: filled polygons in a unit box (x and y 0..1, y up) whose
+ * width over height is `aspect`, painted in order, each even-odd with its holes. The same shape as
+ * a livery graphic (`LiveryGraphic` in molen-schema), so one logo serves a sign and a vehicle.
+ */
+export interface BoardGraphic {
+  /** Width over height of the box the points fill; the picture is fitted, never stretched. */
+  aspect: number;
+  shapes: { color: string; points: Vec2[]; holes?: Vec2[][] }[];
+}
+/** What one face of a free-standing sign shows. */
+export interface BoardFace {
+  /** Panel and letter colors, `#rrggbb`. */
+  plate: string;
+  ink: string;
+  /** The headline; absent on a blank panel or one with a picture only. */
+  text?: string;
+  /** Glyph atlas role or face id; default the set's default face. */
+  font?: string;
+  letterSpacing?: number;
+  /** A smaller line above or under the headline. */
+  second?: StorefrontSignLine;
+  /** A pictogram beside the headline. */
+  icon?: { name: string; side?: 'left' | 'right' | 'both'; color?: string };
+  /** A strip across the panel's foot in its own colors: directions, or a telephone number. */
+  foot?: { text: string; plate: string; ink: string; font?: string };
+  /** A band across the panel's top in this color. */
+  accent?: string;
+  /** A picture-only panel: one large pictogram, in the letter color. */
+  art?: string;
+  /**
+   * A host's picture filling the panel between its accent band and its foot strip, in place of
+   * the headline and pictogram: drawn as colored triangles in the sign mesh, sharp up close.
+   */
+  graphic?: BoardGraphic;
+}
+/** A free-standing sign: a structure on the ground holding one panel with a face each way. */
+export interface BoardRequest {
+  /** Caller-owned stable identity; boards are built in identity order. */
+  identity: string;
+  /** Where the structure stands, local meters, and the way the first face looks (+Z at 0). */
+  at: Vec2;
+  yaw: number;
+  mount: BoardMount;
+  /** The panel's width and height, meters, and its lower edge's height above the ground. */
+  width: number;
+  height: number;
+  clearance: number;
+  /** The structure's color, `#rrggbb`. */
+  frame: string;
+  /** The first face, and the second (the other way; default the first). */
+  faces: [BoardFace] | [BoardFace, BoardFace];
+  /** A pylon's tenant panels under the first face's, top to bottom, the same both ways. */
+  rows?: BoardFace[];
 }
 export interface ModelPlacementRequest {
   identity: string;
@@ -213,6 +401,13 @@ export interface BuildingRequest {
   levels?: number;
   /** Height of the lowest floor above the base (skyways, cantilevers). */
   minHeight?: number;
+  /**
+   * The building floats (a floating home, a houseboat): the height of the water surface it rides
+   * on. The ground under its outline is not read. It stands on a float in the style's foundation
+   * material whose deck is the style's foundation height above the water and reaches a little
+   * past its walls, and what it carries (access, yard, props, interior) stands on that deck.
+   */
+  waterline?: number;
   /** The outline is a cut piece of a larger shape: flat roof, seam walls, no ownership choices. */
   clipped?: boolean;
   /** Outline edge indices that lie on a cut boundary. */
@@ -235,6 +430,8 @@ export interface BuildingRequest {
   /** Optional identity palette; explicit structural measurements still win. */
   appearance?: BuildingAppearance;
   storefronts?: StorefrontRequest[];
+  /** How the storefronts' signs go beyond one bay each (see `BuildingSignage`). */
+  signage?: BuildingSignage;
   /** Confirmed ground-floor use, independent of the exterior building classification. */
   interiorLabels?: string[];
   /** Model decks, ramps and bays instead of rooms. */
@@ -291,6 +488,11 @@ export interface ScatterRequest {
   frame: ScatterFrame;
   /** Detail keep fraction in (0, 1]; smaller values yield nested subsets. */
   keep: number;
+  /**
+   * The grass the ground grows, for `WorldgenBatchOutput.turf`. Omitted, or with a batch whose
+   * `maxTurfCells` is zero, no turf cover is made.
+   */
+  turf?: TurfRequest;
 }
 
 export interface WorldgenBudgets {
@@ -314,6 +516,11 @@ export interface WorldgenBudgets {
    * against `maxInstances` first, as sign models do.
    */
   maxSigns?: number;
+  /**
+   * Free-standing signs per batch (`WorldgenBatchInput.boards`); default 64. They count against
+   * `maxInstances` after the storefront signs.
+   */
+  maxBoards?: number;
   /** Model varieties admitted by procedural scatter (authored identity models are separate). */
   maxPropModels: number;
   /**
@@ -337,6 +544,11 @@ export interface WorldgenBudgets {
    * hold; past it, a uniform subset by acceptance draw stays.
    */
   maxNearInstances?: number;
+  /**
+   * Cells the batch's turf cover (`WorldgenBatchOutput.turf`) may hold: its cells are a meter
+   * across, or wider where the batch is too large to fit. Omitted or zero, no cover is made.
+   */
+  maxTurfCells?: number;
   maxMaterialGroups: number;
 }
 
@@ -353,6 +565,16 @@ export interface BuildingRecord {
   tier: number;
   /** Structural access metadata only; plans and furnishings are generated on demand. */
   interior?: InteriorSite;
+  /**
+   * The request's confirmed uses, most specific first (`BuildingRequest.interiorLabels`): what
+   * the building is for, as the adapter argued it, for a host that asks what stands where.
+   */
+  interiorLabels?: string[];
+  /**
+   * The request's surrounding label (`BuildingRequest.context`): the land the building stands
+   * on, for a host that asks what stands where.
+   */
+  context?: string;
 }
 
 export interface WorldgenStats {
@@ -369,11 +591,17 @@ export interface WorldgenStats {
   placementsByModel: Record<string, number>;
   /** Plants in `WorldgenBatchOutput.near`, which `placementsByModel` does not count. */
   nearPlacements: number;
+  /** Square meters of `WorldgenBatchOutput.turf` that grow grass; 0 without a cover. */
+  turfArea: number;
   styles: Record<string, number>;
   footprintKinds: Record<string, number>;
   roofs: Record<string, number>;
   capFailures: number;
-  /** Buildings using vertex colors to satisfy geometry or material budgets. */
+  /**
+   * Buildings with a textured surface drawn in its vertex color instead, to satisfy geometry or
+   * material budgets: all of them at a small `maxMaterialGroups`, otherwise only the surfaces
+   * whose material group the batch has no room for.
+   */
   materialsCollapsed: number;
 }
 
@@ -395,6 +623,7 @@ export function emptyWorldgenStats(): WorldgenStats {
     instanceBytes: 0,
     placementsByModel: {},
     nearPlacements: 0,
+    turfArea: 0,
     styles: {},
     footprintKinds: {},
     roofs: {},

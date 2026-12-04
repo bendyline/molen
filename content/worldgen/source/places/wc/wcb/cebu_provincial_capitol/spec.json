@@ -1,0 +1,295 @@
+{
+  "id": "cebu_provincial_capitol",
+  "assetId": "molen.worldgen.structure.cebu_provincial_capitol",
+  "title": "Cebu Provincial Capitol",
+  "category": "civic",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 123.89064,
+    "latitude": 10.31688
+  },
+  "visualBrief": "Juan Arellano’s white provincial capitol with a concave central pavilion, triple green entrance, pale octagonal drum and dome, two flanking gold ornaments, and a stepped H-plan framing the approach from Osmeña Boulevard.",
+  "size": [
+    124.9332275390625,
+    31.93000030517578,
+    72.73600006103516
+  ],
+  "actualBounds": {
+    "min": [
+      -60.249000549316406,
+      -10,
+      -29.889999389648438
+    ],
+    "max": [
+      64.6842269897461,
+      21.93000030517578,
+      42.84600067138672
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Retained central building anchor at 38.4 m sea level"
+  },
+  "sourceFacts": [
+    "The Philippine historical registry records Juan Arellano as architect and the inauguration on 14 June 1938.",
+    "Current provincial photographs and the historic postcard show the signed central pavilion on the Osmeña Boulevard vista.",
+    "The retained parent outline and mapped building parts distinguish the historic main mass and both side ranges from neighboring buildings.",
+    "The exact retained courtyard footway traces are preserved through open ground-level ranges."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://philhistoricsites.nhcp.gov.ph/registry_database/kapitolyo-ng-cebu/",
+    "https://www.cebu.gov.ph/10584/cebu-provincial-capitol-shines-in-golden-glow-along-osmena-blvd/",
+    "https://commons.wikimedia.org/wiki/File:Cebu_Provincial_Capitol_facade,_Cebu_City.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cebu_Provincial_Capitol,_N._Escario_drone_(Cebu_City;_01-20-2026).jpg",
+    "https://rmrj.usjr.edu.ph/rmrj/index.php/RMRJ/article/download/59/67/4891#page=7",
+    "https://scene.ph/archive/city-cebu-city-26",
+    "https://www.openstreetmap.org/way/1229889605",
+    "https://www.openstreetmap.org/way/230289110",
+    "https://www.openstreetmap.org/way/98430283"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      123.89064,
+      10.31688
+    ],
+    "heading": 0.3366748193678977,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/230289110",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The principal historic entrance faces the retained Osmeña Boulevard axis. The original connected side ranges follow the exact retained outer shell and six building-level records. The mapped courtyard paths and surrounding independent buildings stay in place."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Façade depths and small gold figures are representative exterior interpretations.",
+    "Staff areas, interior furnishings and movable ceremony details fall outside the exterior model.",
+    "Side walk openings reconcile the retained public footways and representative building geometry. The level 15 scene interpolates retained level 13 elevation."
+  ],
+  "qaCameras": [
+    {
+      "name": "southeast-courtyard",
+      "position": [
+        -36,
+        37,
+        105
+      ],
+      "lookAt": [
+        2.2,
+        9,
+        14
+      ],
+      "fov": 47
+    },
+    {
+      "name": "northwest-rear",
+      "position": [
+        55,
+        38,
+        -80
+      ],
+      "lookAt": [
+        0,
+        7,
+        4
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wc/wcb/cebu_provincial_capitol/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.86
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.81
+      },
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "roof": {
+        "graph": "stone_limestone_raw",
+        "slot": "roof",
+        "roughness": 0.9
+      },
+      "bronze": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.53,
+        "metallic": 0.32
+      },
+      "green": {
+        "graph": "stone_marble",
+        "slot": "trim",
+        "roughness": 0.75
+      },
+      "pane": {
+        "localRef": "palette:#49544f",
+        "name": "dark louver and glazing",
+        "slot": "window",
+        "roughness": 0.54,
+        "baseColorFactor": [
+          0.28,
+          0.32,
+          0.3,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.86
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.81
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "roof": {
+            "graph": "stone_limestone_raw",
+            "slot": "roof",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.53,
+            "metallic": 0.32
+          },
+          "green": {
+            "graph": "stone_marble",
+            "slot": "trim",
+            "roughness": 0.75
+          },
+          "pane": {
+            "localRef": "palette:#49544f",
+            "name": "dark louver and glazing",
+            "slot": "window",
+            "roughness": 0.54,
+            "baseColorFactor": [
+              0.28,
+              0.32,
+              0.3,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.86
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.81
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "roof": {
+            "graph": "stone_limestone_raw",
+            "slot": "roof",
+            "roughness": 0.9
+          },
+          "bronze": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.53,
+            "metallic": 0.32
+          },
+          "green": {
+            "graph": "stone_marble",
+            "slot": "trim",
+            "roughness": 0.75
+          },
+          "pane": {
+            "localRef": "palette:#49544f",
+            "name": "dark louver and glazing",
+            "slot": "window",
+            "roughness": 0.54,
+            "baseColorFactor": [
+              0.28,
+              0.32,
+              0.3,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9307,
+    "vertices": 18717,
+    "materials": 7,
+    "bytes": 789692,
+    "sha256": "sha256:c51651551424004a4f572839866166a7a9ddbc0c587661bee174d955cc1aa98a"
+  }
+}

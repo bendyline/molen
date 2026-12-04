@@ -1,0 +1,189 @@
+{
+  "id": "palace_ukraina_kyiv",
+  "assetId": "molen.worldgen.structure.palace_ukraina_kyiv",
+  "title": "National Palace of Arts Ukraina",
+  "category": "concert palace",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.521306,
+    "latitude": 50.4223083
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 28,
+    "opened": 1970
+  },
+  "visualBrief": "Broad low trapezoidal concert hall. Tall glazed foyer behind closely spaced stone fins. Wide horizontal cornice and shallow granite steps.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Draft arrival faces Velyka Vasylkivska Street approximately southwest.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://architect-atlas.com/buildings/palace-ukraina-kyiv/",
+    "https://elib.uacu.edu.ua/xmlui/bitstream/handle/123456789/141/BQW-%20Shuldyk.pdf?sequence=1#page=28",
+    "https://palac.ua/en/",
+    "https://palac.ua/en/changes/the-ukraine-palace-has-been-restored-following-an-enemy-attack/",
+    "https://whc.unesco.org/en/list/527/maps/",
+    "https://whc.unesco.org/en/decisions/7977",
+    "https://en.wikipedia.org/wiki/Palace_%22Ukraine%22",
+    "https://whc.unesco.org/en/list/527/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The exterior follows the documented architecture and venue photos. The present plaza outline, stair profiles and current glazing details remain provisional."
+  ],
+  "qaCameras": [
+    {
+      "name": "glazed plaza face",
+      "position": [
+        92,
+        70,
+        125
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "tapered archive side",
+      "position": [
+        -88,
+        68,
+        -127
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "foyer and stone fins",
+      "position": [
+        20,
+        10,
+        80
+      ],
+      "lookAt": [
+        0,
+        12,
+        16
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u8/u8v/palace_ukraina_kyiv/models/palace-ukraina.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "plinth": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.11
+          },
+          "glass": {
+            "localRef": "palette:#becbd0",
+            "name": "concert foyers and facade glazing",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.13,
+            "baseColorFactor": [
+              0.57,
+              0.69,
+              0.74,
+              1
+            ]
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    87.19999694824219,
+    28,
+    104.58000183105469
+  ],
+  "actualBounds": {
+    "min": [
+      -43.599998474121094,
+      0,
+      -59
+    ],
+    "max": [
+      43.599998474121094,
+      28,
+      45.58000183105469
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 898,
+    "vertices": 1796,
+    "materials": 6,
+    "bytes": 79128,
+    "sha256": "sha256:28e3792396529446fe93b820a0ca0bf366a14d18efa5133506405dab8bb53c78"
+  }
+}

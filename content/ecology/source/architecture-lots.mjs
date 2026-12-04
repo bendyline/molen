@@ -1,6 +1,14 @@
 // Relative frequencies of reusable plans, independent of materials and facade variants.
 // These are construction priors for invented lots, never changes to mapped footprints.
-const garages = ['north_american', 'northeastern', 'australian', 'oceanian', 'south_african'];
+const garages = [
+  'north_american',
+  'northeastern',
+  'australian',
+  'oceanian',
+  'south_african',
+  'sunbelt',
+  'hawaiian',
+];
 const courtyards = [
   'arid',
   'levantine',
@@ -8,14 +16,26 @@ const courtyards = [
   'rif',
   'sahelian',
   'tuscan',
+  'sienese',
+  'portuguese',
   'mediterranean',
   'south_asian',
+  'malabar',
+  'balinese',
   'latin',
   'andean',
   'brazilian',
   'southern_cone',
 ];
-const compact = ['east_asian', 'sinic', 'southeast_asian', 'lowland', 'atlantic', 'cotswold'];
+const compact = [
+  'east_asian',
+  'sinic',
+  'southeast_asian',
+  'lowland',
+  'atlantic',
+  'cotswold',
+  'german',
+];
 const masonryYards = ['southwestern', 'east_asian', ...courtyards, 'sinic'];
 const timberYards = [
   'north_american',
@@ -26,6 +46,9 @@ const timberYards = [
   'tropical_timber',
   'east_slavic',
   'alpine',
+  'german',
+  'sunbelt',
+  'hawaiian',
 ];
 
 export function architectureLotPlans(family, type) {
@@ -66,11 +89,14 @@ const patterns = {
   lowland: row(0.85, [2, 3], [0, 1.5], [9, 12], [2, 4]),
   french: row(0.55, [2, 2], [0, 2], [9, 12], [2, 3]),
   continental: row(0.45, [1, 2], [0, 3], [10, 13], [2, 3]),
+  german: row(0.45, [1, 2], [0, 3], [10, 13], [2, 3]),
   alpine: row(0.2, [1, 2], [1, 3], [10, 13], [2, 3]),
   northern: row(0.2, [1, 2], [1, 3], [9, 12], [2, 3]),
   northeastern: row(0.35, [2, 3], [1, 3], [10, 14], [2, 3]),
   mediterranean: row(0.7, [2, 3], [0, 0.8], [8, 12], [2, 3]),
   tuscan: row(0.8, [2, 3], [0, 0.5], [8, 12], [2, 4]),
+  sienese: row(0.8, [2, 3], [0, 0.5], [8, 12], [2, 4]),
+  portuguese: row(0.7, [2, 3], [0, 0.8], [8, 12], [2, 3]),
   aegean: row(0.8, [2, 3], [0, 0.6], [6, 9], [1, 2], 0.12),
   rif: row(0.85, [2, 3], [0, 0.4], [7, 10], [2, 3]),
   arid: row(0.85, [2, 2], [0, 0.5], [9, 13], [1, 3], 0.1),
@@ -79,6 +105,9 @@ const patterns = {
   south_asian: row(0.85, [2, 3], [0, 0.8], [9, 14], [2, 4]),
   // Tube houses: a third of a frontage wide and three times as deep.
   southeast_asian: row(0.8, [3, 3], [0, 1.2], [13, 18], [2, 4]),
+  // Shop rows along the main street, compounds behind their walls elsewhere.
+  balinese: row(0.45, [2, 3], [0, 1.5], [10, 14], [1, 2]),
+  malabar: row(0.4, [2, 2], [0, 2], [9, 13], [1, 2]),
   sinic: row(0.65, [2, 3], [0, 1.5], [9, 13], [2, 4]),
   latin: row(0.75, [2, 2], [0, 0.4], [9, 13], [1, 2]),
   andean: row(0.7, [2, 2], [0, 0.5], [8, 12], [1, 2]),

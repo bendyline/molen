@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tovrea_castle_phoenix",
+  "kind": "static-structure",
+  "title": "Tovrea Castle at Carraro Heights",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tovrea_castle_phoenix",
+        "output": "assets/places/9t/9tb/tovrea_castle_phoenix/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d036c610c20f46426624c9b190a2b95f043f35dc386ed268afc5171b1447e179"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/terraced-octagons.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

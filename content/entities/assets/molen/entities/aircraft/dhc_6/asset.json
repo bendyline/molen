@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:f85492ca81fd7092ae4965e42db286f792c5d9f070f1f303fc0f19dd322ed6c3",
-  "sourceHash": "sha256:c5250a402c01b448125d2521f3ca24bdb63fcaec66d944c5c721dcdfde1e304a",
+  "hash": "sha256:4738e6e1b543c497dfb7be0f98bb290f3ff213e5fc5a1234327897c854780573",
+  "sourceHash": "sha256:ec910a591197873497ed7effda00f36277070748bdf7b26c9c394209dfe079f0",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,19 +31,19 @@
     }
   },
   "stats": {
-    "triangles": 46140,
-    "vertices": 44850,
+    "triangles": 41023,
+    "vertices": 41636,
     "meshes": 120,
     "primitives": 120,
-    "materials": 31,
+    "materials": 33,
     "textures": 11,
     "animations": 0,
-    "sizeBytes": 1808060
+    "sizeBytes": 1735584
   },
   "nodes": [
     {
       "name": "TwinOtter-shell-TwinOtter-ivory",
-      "triangles": 1088
+      "triangles": 1232
     },
     {
       "name": "TwinOtter-shell-TwinOtter-glazing",
@@ -51,7 +51,7 @@
     },
     {
       "name": "TwinOtter-shell-TwinOtter-trim",
-      "triangles": 2056
+      "triangles": 3208
     },
     {
       "name": "TwinOtter-shell-TwinOtter-cabin-glass",
@@ -59,11 +59,11 @@
     },
     {
       "name": "TwinOtter-shell-TwinOtter-alloy",
-      "triangles": 8456
+      "triangles": 4112
     },
     {
       "name": "TwinOtter-shell-TwinOtter-red",
-      "triangles": 40
+      "triangles": 164
     },
     {
       "name": "TwinOtter-shell-detail-green",
@@ -74,12 +74,8 @@
       "triangles": 220
     },
     {
-      "name": "TwinOtter-label--1-TwinOtter-red",
-      "triangles": 864
-    },
-    {
-      "name": "TwinOtter-label-1-TwinOtter-red",
-      "triangles": 864
+      "name": "TwinOtter-shell-TwinOtter-ivory-lining",
+      "triangles": 130
     },
     {
       "name": "TwinOtter-flap--1-TwinOtter-ivory",
@@ -247,7 +243,7 @@
     },
     {
       "name": "TwinOtter-cabin-TwinOtter-panel",
-      "triangles": 69
+      "triangles": 86
     },
     {
       "name": "TwinOtter-cabin-TwinOtter-instrument-black",
@@ -255,7 +251,7 @@
     },
     {
       "name": "TwinOtter-cabin-TwinOtter-trim",
-      "triangles": 928
+      "triangles": 1004
     },
     {
       "name": "TwinOtter-cabin-detail-alloy",
@@ -275,15 +271,19 @@
     },
     {
       "name": "TwinOtter-cabin-TwinOtter-alloy",
-      "triangles": 1740
-    },
-    {
-      "name": "TwinOtter-cabin-TwinOtter-liner",
-      "triangles": 528
+      "triangles": 1804
     },
     {
       "name": "TwinOtter-cabin-TwinOtter-seat",
       "triangles": 1764
+    },
+    {
+      "name": "TwinOtter-cabin-TwinOtter-liner",
+      "triangles": 504
+    },
+    {
+      "name": "TwinOtter-cabin-TwinOtter-sidewall",
+      "triangles": 38
     },
     {
       "name": "TwinOtter-cabin-TwinOtter-instrument-ink",
@@ -295,7 +295,7 @@
     },
     {
       "name": "TwinOtter-cabin-TwinOtter-instrument-ink-panel-print",
-      "triangles": 270
+      "triangles": 344
     },
     {
       "name": "TwinOtter-PFD-0-attitude-fixed-TwinOtter-instrument-black",
@@ -622,6 +622,14 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "cockpit-frame-lining",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "TwinOtter-tyres",
       "slots": [
         "baseColor"
@@ -698,6 +706,14 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "TwinOtter-seat",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "TwinOtter-liner",
       "slots": [
         "baseColor"
@@ -706,7 +722,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "TwinOtter-seat",
+      "name": "TwinOtter-sidewall",
       "slots": [
         "baseColor"
       ],
@@ -764,6 +780,30 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "flight-control-master",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-tread",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-black",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "TwinOtter-instrument-black-technical-font",
       "slots": [
         "baseColor",
@@ -773,12 +813,17 @@
       "alphaMode": "BLEND"
     },
     {
-      "name": "flight-control-panel-panel",
+      "name": "flight-control-propeller",
       "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-knob",
+      "slots": [
+        "baseColor"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
@@ -790,42 +835,6 @@
         "roughness",
         "metalness",
         "normal"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "flight-control-grip-rubber",
-      "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "flight-control-legend-technical-font",
-      "slots": [
-        "baseColor",
-        "emissive"
-      ],
-      "doubleSided": false,
-      "alphaMode": "BLEND"
-    },
-    {
-      "name": "flight-control-legend",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "flight-control-master",
-      "slots": [
-        "baseColor"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
@@ -901,10 +910,10 @@
           0.6696,
           7.3093,
           -9.5,
-          5.7729,
+          5.7728,
           -6.3717,
           -9.5,
-          5.7729,
+          5.7728,
           7.3093,
           9.5,
           0.6696,
@@ -913,10 +922,10 @@
           0.6696,
           7.3093,
           9.5,
-          5.7729,
+          5.7728,
           -6.3717,
           9.5,
-          5.7729,
+          5.7728,
           7.3093
         ]
       },
@@ -952,30 +961,30 @@
       {
         "node": "TwinOtter-shell-TwinOtter-alloy",
         "points": [
-          -9.3526,
-          0.6983,
-          -4.7013,
-          -9.3526,
-          0.6983,
-          4.8511,
-          -9.3526,
-          3.4155,
-          -4.7013,
-          -9.3526,
-          3.4155,
-          4.8511,
-          9.3521,
-          0.6983,
-          -4.7013,
-          9.3521,
-          0.6983,
-          4.8511,
-          9.3521,
-          3.4155,
-          -4.7013,
-          9.3521,
-          3.4155,
-          4.8511
+          -9.353,
+          0.6937,
+          -4.7016,
+          -9.353,
+          0.6937,
+          4.8514,
+          -9.353,
+          3.4156,
+          -4.7016,
+          -9.353,
+          3.4156,
+          4.8514,
+          9.353,
+          0.6937,
+          -4.7016,
+          9.353,
+          0.6937,
+          4.8514,
+          9.353,
+          3.4156,
+          -4.7016,
+          9.353,
+          3.4156,
+          4.8514
         ]
       },
       {
@@ -1066,89 +1075,60 @@
         ]
       },
       {
-        "node": "TwinOtter-label--1-TwinOtter-red",
+        "node": "TwinOtter-shell-TwinOtter-ivory-lining",
         "points": [
-          -0.9215,
-          1.5177,
-          -1.0943,
-          -0.9215,
-          1.5177,
-          -0.3276,
-          -0.9215,
-          1.6243,
-          -1.0943,
-          -0.9215,
-          1.6243,
-          -0.3276,
-          -0.9205,
-          1.5177,
-          -1.0943,
-          -0.9205,
-          1.5177,
-          -0.3276,
-          -0.9205,
-          1.6243,
-          -1.0943,
-          -0.9205,
-          1.6243,
-          -0.3276
-        ]
-      },
-      {
-        "node": "TwinOtter-label-1-TwinOtter-red",
-        "points": [
-          0.9205,
-          1.5177,
-          -1.0724,
-          0.9205,
-          1.5177,
-          -0.3057,
-          0.9205,
-          1.6243,
-          -1.0724,
-          0.9205,
-          1.6243,
-          -0.3057,
-          0.9215,
-          1.5177,
-          -1.0724,
-          0.9215,
-          1.5177,
-          -0.3057,
-          0.9215,
-          1.6243,
-          -1.0724,
-          0.9215,
-          1.6243,
-          -0.3057
+          -0.9139,
+          1.1351,
+          0.5447,
+          -0.9139,
+          1.1351,
+          5.8422,
+          -0.9139,
+          3.0074,
+          0.5447,
+          -0.9139,
+          3.0074,
+          5.8422,
+          0.9139,
+          1.1351,
+          0.5447,
+          0.9139,
+          1.1351,
+          5.8422,
+          0.9139,
+          3.0074,
+          0.5447,
+          0.9139,
+          3.0074,
+          5.8422
         ]
       },
       {
         "node": "TwinOtter-flap--1-TwinOtter-ivory",
         "points": [
-          -6.27,
-          2.8008,
+          -6.31,
+          2.8006,
           0.6301,
-          -6.27,
-          2.8008,
+          -6.31,
+          2.8006,
           1.1499,
-          -6.27,
-          3.1315,
+          -6.31,
+          3.1338,
           0.6301,
-          -6.27,
-          3.1315,
-          1.1499,
-          -0.98,
-          2.8008,
-          0.6301,
-          -0.98,
-          2.8008,
+          -6.31,
+          3.1338,
           1.1499,
           -0.98,
-          3.1315,
+          2.8006,
           0.6301,
           -0.98,
-          3.1315,
+          2.8006,
+          1.1499,
+          -0.98,
+          3.1338,
+          0.6301,
+          -0.98,
+          3.1338,
           1.1499
         ]
       },
@@ -1156,57 +1136,57 @@
         "node": "TwinOtter-flap--1-TwinOtter-alloy",
         "points": [
           -5.6173,
-          2.6445,
-          0.7634,
+          2.6611,
+          0.7613,
           -5.6173,
-          2.6445,
-          1.0866,
+          2.6611,
+          1.0887,
           -5.6173,
-          2.7923,
-          0.7634,
+          3.0736,
+          0.7613,
           -5.6173,
-          2.7923,
-          1.0866,
+          3.0736,
+          1.0887,
           -1.2627,
-          2.6445,
-          0.7634,
+          2.6611,
+          0.7613,
           -1.2627,
-          2.6445,
-          1.0866,
+          2.6611,
+          1.0887,
           -1.2627,
-          2.7923,
-          0.7634,
+          3.0736,
+          0.7613,
           -1.2627,
-          2.7923,
-          1.0866
+          3.0736,
+          1.0887
         ]
       },
       {
         "node": "TwinOtter-flap--1-TwinOtter-trim",
         "points": [
           -5.6217,
-          2.643,
+          2.6587,
           0.6555,
           -5.6217,
-          2.643,
+          2.6587,
           0.7845,
           -5.6217,
-          2.7538,
+          2.9959,
           0.6555,
           -5.6217,
-          2.7538,
+          2.9959,
           0.7845,
           -1.2583,
-          2.643,
+          2.6587,
           0.6555,
           -1.2583,
-          2.643,
+          2.6587,
           0.7845,
           -1.2583,
-          2.7538,
+          2.9959,
           0.6555,
           -1.2583,
-          2.7538,
+          2.9959,
           0.7845
         ]
       },
@@ -1272,28 +1252,28 @@
         "node": "TwinOtter-flap-1-TwinOtter-ivory",
         "points": [
           0.98,
-          2.8008,
+          2.8006,
           0.6301,
           0.98,
-          2.8008,
+          2.8006,
           1.1499,
           0.98,
-          3.1315,
+          3.1338,
           0.6301,
           0.98,
-          3.1315,
+          3.1338,
           1.1499,
-          6.27,
-          2.8008,
+          6.31,
+          2.8006,
           0.6301,
-          6.27,
-          2.8008,
+          6.31,
+          2.8006,
           1.1499,
-          6.27,
-          3.1315,
+          6.31,
+          3.1338,
           0.6301,
-          6.27,
-          3.1315,
+          6.31,
+          3.1338,
           1.1499
         ]
       },
@@ -1301,57 +1281,57 @@
         "node": "TwinOtter-flap-1-TwinOtter-alloy",
         "points": [
           1.2627,
-          2.6445,
-          0.7634,
+          2.6611,
+          0.7613,
           1.2627,
-          2.6445,
-          1.0866,
+          2.6611,
+          1.0887,
           1.2627,
-          2.7923,
-          0.7634,
+          3.0736,
+          0.7613,
           1.2627,
-          2.7923,
-          1.0866,
+          3.0736,
+          1.0887,
           5.6173,
-          2.6445,
-          0.7634,
+          2.6611,
+          0.7613,
           5.6173,
-          2.6445,
-          1.0866,
+          2.6611,
+          1.0887,
           5.6173,
-          2.7923,
-          0.7634,
+          3.0736,
+          0.7613,
           5.6173,
-          2.7923,
-          1.0866
+          3.0736,
+          1.0887
         ]
       },
       {
         "node": "TwinOtter-flap-1-TwinOtter-trim",
         "points": [
           1.2583,
-          2.643,
+          2.6587,
           0.6555,
           1.2583,
-          2.643,
+          2.6587,
           0.7845,
           1.2583,
-          2.7538,
+          2.9959,
           0.6555,
           1.2583,
-          2.7538,
+          2.9959,
           0.7845,
           5.6217,
-          2.643,
+          2.6587,
           0.6555,
           5.6217,
-          2.643,
+          2.6587,
           0.7845,
           5.6217,
-          2.7538,
+          2.9959,
           0.6555,
           5.6217,
-          2.7538,
+          2.9959,
           0.7845
         ]
       },
@@ -2315,30 +2295,30 @@
       {
         "node": "TwinOtter-cabin-TwinOtter-panel",
         "points": [
-          -0.7711,
-          1.74,
+          -0.8727,
+          1.06,
           5.261,
-          -0.7711,
-          1.74,
-          5.287,
-          -0.7711,
-          2.2762,
+          -0.8727,
+          1.06,
+          5.3,
+          -0.8727,
+          2.2763,
           5.261,
-          -0.7711,
-          2.2762,
-          5.287,
-          0.735,
-          1.74,
+          -0.8727,
+          2.2763,
+          5.3,
+          0.8727,
+          1.06,
           5.261,
-          0.735,
-          1.74,
-          5.287,
-          0.735,
-          2.2762,
+          0.8727,
+          1.06,
+          5.3,
+          0.8727,
+          2.2763,
           5.261,
-          0.735,
-          2.2762,
-          5.287
+          0.8727,
+          2.2763,
+          5.3
         ]
       },
       {
@@ -2373,29 +2353,29 @@
       {
         "node": "TwinOtter-cabin-TwinOtter-trim",
         "points": [
-          -0.8564,
-          1.055,
+          -0.9092,
+          1.0551,
           -1.415,
-          -0.8564,
-          1.055,
+          -0.9092,
+          1.0551,
           5.84,
-          -0.8564,
-          2.456,
+          -0.9092,
+          2.6483,
           -1.415,
-          -0.8564,
-          2.456,
+          -0.9092,
+          2.6483,
           5.84,
-          0.8564,
-          1.055,
+          0.9092,
+          1.0551,
           -1.415,
-          0.8564,
-          1.055,
+          0.9092,
+          1.0551,
           5.84,
-          0.8564,
-          2.456,
+          0.9092,
+          2.6483,
           -1.415,
-          0.8564,
-          2.456,
+          0.9092,
+          2.6483,
           5.84
         ]
       },
@@ -2518,59 +2498,30 @@
       {
         "node": "TwinOtter-cabin-TwinOtter-alloy",
         "points": [
-          -0.823,
-          1.0701,
+          -0.8227,
+          1.0699,
           -1.617,
-          -0.823,
-          1.0701,
-          5.2578,
-          -0.823,
-          1.8296,
+          -0.8227,
+          1.0699,
+          5.2589,
+          -0.8227,
+          1.8329,
           -1.617,
-          -0.823,
-          1.8296,
-          5.2578,
-          0.743,
-          1.0701,
+          -0.8227,
+          1.8329,
+          5.2589,
+          0.7427,
+          1.0699,
           -1.617,
-          0.743,
-          1.0701,
-          5.2578,
-          0.743,
-          1.8296,
+          0.7427,
+          1.0699,
+          5.2589,
+          0.7427,
+          1.8329,
           -1.617,
-          0.743,
-          1.8296,
-          5.2578
-        ]
-      },
-      {
-        "node": "TwinOtter-cabin-TwinOtter-liner",
-        "points": [
-          -0.8924,
-          1.2201,
-          -1.7484,
-          -0.8924,
-          1.2201,
-          5.035,
-          -0.8924,
-          1.7617,
-          -1.7484,
-          -0.8924,
-          1.7617,
-          5.035,
-          0.8924,
-          1.2201,
-          -1.7484,
-          0.8924,
-          1.2201,
-          5.035,
-          0.8924,
-          1.7617,
-          -1.7484,
-          0.8924,
-          1.7617,
-          5.035
+          0.7427,
+          1.8329,
+          5.2589
         ]
       },
       {
@@ -2600,6 +2551,64 @@
           0.7752,
           2.405,
           4.51
+        ]
+      },
+      {
+        "node": "TwinOtter-cabin-TwinOtter-liner",
+        "points": [
+          -0.8158,
+          1.4384,
+          -1.7484,
+          -0.8158,
+          1.4384,
+          4.4387,
+          -0.8158,
+          1.7617,
+          -1.7484,
+          -0.8158,
+          1.7617,
+          4.4387,
+          0.728,
+          1.4384,
+          -1.7484,
+          0.728,
+          1.4384,
+          4.4387,
+          0.728,
+          1.7617,
+          -1.7484,
+          0.728,
+          1.7617,
+          4.4387
+        ]
+      },
+      {
+        "node": "TwinOtter-cabin-TwinOtter-sidewall",
+        "points": [
+          -0.9036,
+          1.09,
+          3.9801,
+          -0.9036,
+          1.09,
+          5.2807,
+          -0.9036,
+          2.9975,
+          3.9801,
+          -0.9036,
+          2.9975,
+          5.2807,
+          0.9036,
+          1.09,
+          3.9801,
+          0.9036,
+          1.09,
+          5.2807,
+          0.9036,
+          2.9975,
+          3.9801,
+          0.9036,
+          2.9975,
+          5.2807
         ]
       },
       {
@@ -2663,28 +2672,28 @@
       {
         "node": "TwinOtter-cabin-TwinOtter-instrument-ink-panel-print",
         "points": [
-          -0.5161,
-          1.8384,
+          -0.5156,
+          1.8334,
           5.251,
-          -0.5161,
-          1.8384,
+          -0.5156,
+          1.8334,
           5.27,
-          -0.5161,
+          -0.5156,
           2.2379,
           5.251,
-          -0.5161,
+          -0.5156,
           2.2379,
           5.27,
-          0.5014,
-          1.8384,
+          0.6362,
+          1.8334,
           5.251,
-          0.5014,
-          1.8384,
+          0.6362,
+          1.8334,
           5.27,
-          0.5014,
+          0.6362,
           2.2379,
           5.251,
-          0.5014,
+          0.6362,
           2.2379,
           5.27
         ]

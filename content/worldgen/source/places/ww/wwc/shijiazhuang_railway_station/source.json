@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shijiazhuang_railway_station",
+  "kind": "static-structure",
+  "title": "Shijiazhuang Railway Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shijiazhuang_railway_station",
+        "output": "assets/places/ww/wwc/shijiazhuang_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:acccaf4208ec480ebcd12a7a7d495fabfd870db265a252c093793bac7dba22df"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/shijiazhuang-railway-station.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

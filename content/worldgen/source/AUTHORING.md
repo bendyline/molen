@@ -18,6 +18,7 @@ specifications, material graphs, sidecars and review records belong in Git.
 | Selected round, pause state and completion gates | [CURRENT-ROUND.md](structure-catalog/CURRENT-ROUND.md) |
 | Existing-output and review reconciliation | [STATUS-RECONCILIATION.json](structure-catalog/STATUS-RECONCILIATION.json) |
 | Next production selection | [NEXT-300.json](structure-catalog/NEXT-300.json) |
+| Landmark backlogs by urban-area rank (1–402, Demographia 2025; planning only, not shipped) | [landmark-backlogs/](landmark-backlogs/) |
 | Target look, palette bands and polygon budgets | [medium-fi style guide](../../../docs-src/guide/medium-fi.md) |
 | Corpus audit against that look, and its backlog | [MEDIUM-FI-REVIEW.md](MEDIUM-FI-REVIEW.md) |
 

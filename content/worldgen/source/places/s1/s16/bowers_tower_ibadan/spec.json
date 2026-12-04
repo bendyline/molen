@@ -1,0 +1,239 @@
+{
+  "id": "bowers_tower_ibadan",
+  "assetId": "molen.worldgen.structure.bowers_tower_ibadan",
+  "title": "Bower's Tower",
+  "category": "observation-tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.896598056,
+    "latitude": 7.392036111
+  },
+  "visualBrief": "Terracotta stepped footing and tapering lookout shaft with balcony rails and compact upper lookout cap.",
+  "size": [
+    6.340000152587891,
+    18.730000913143158,
+    6.319999933242798
+  ],
+  "actualBounds": {
+    "min": [
+      -3.1700000762939453,
+      -0.4399999976158142,
+      -2.8299999237060547
+    ],
+    "max": [
+      3.1700000762939453,
+      18.290000915527344,
+      3.490000009536743
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal threshold side of the stepped tower base",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Oyo State's tourism book identifies the 1936 monument on Oke Are as 60 ft high and publishes a photograph of the upper deck.",
+    "An independent visitor documents the terracotta-painted concrete and narrow internal approach. Dated exterior photographs show the stepped base, tapered shaft and projecting ring-level lookout."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://tourism.oyostate.gov.ng/wp-content/uploads/2025/07/NEW-DEAL-BOOK-ITSOYOSTATE-2025.pdf#page=25",
+    "https://www.foluoyefeso.com/post/bowers-tower-ibadan",
+    "https://commons.wikimedia.org/wiki/File:The_Iconic_Bowers_Tower_Monument_-_Layipo,_Ibadan,_Nigeria._02.jpg",
+    "https://www.wikidata.org/wiki/Q108910280"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      3.896598056,
+      7.392036111
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q108910280",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named Bower Tower item Q108910280 and government hilltop identity resolve the location. Published images are useful for geometry. They leave the exact shaft center, step azimuth and summit slab grade unresolved."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Small plan dimensions and rail geometry are scaled by photography. Hill terrain, antennae and independent hilltop buildings are outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "hilltop-taper-and-balcony",
+      "position": [
+        19,
+        11,
+        27
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "observation-balcony",
+      "position": [
+        10,
+        18.2,
+        16
+      ],
+      "lookAt": [
+        0,
+        14.4,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "rear-step-and-shaft",
+      "position": [
+        -18,
+        11,
+        -25
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s16/bowers_tower_ibadan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89
+      },
+      "shaft": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.87
+      },
+      "band": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.81
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "shadow": {
+        "slot": "window",
+        "localRef": "palette:#484039",
+        "name": "Observation and access recess",
+        "roughness": 0.69
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "shaft": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.87
+          },
+          "band": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#484039",
+            "name": "Observation and access recess",
+            "roughness": 0.69
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "shaft": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.87
+          },
+          "band": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "shadow": {
+            "slot": "window",
+            "localRef": "palette:#484039",
+            "name": "Observation and access recess",
+            "roughness": 0.69
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 932,
+    "vertices": 1800,
+    "materials": 5,
+    "bytes": 79224,
+    "sha256": "sha256:5cce2a7444ccb8183515e7d1d2295e53b934eb29644b57b06d9b0f45355ca384"
+  }
+}

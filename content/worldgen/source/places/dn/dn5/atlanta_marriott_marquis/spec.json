@@ -1,0 +1,277 @@
+{
+  "id": "atlanta_marriott_marquis",
+  "assetId": "molen.worldgen.structure.atlanta_marriott_marquis",
+  "title": "Atlanta Marriott Marquis",
+  "wikidataId": "Q756193",
+  "category": "hotel",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.38511,
+    "latitude": 33.76159
+  },
+  "visualBrief": "Portman's high concrete tower with narrow vertical glazing, an exaggerated parabolic skirt and its large street-level podium.",
+  "sourceFacts": {
+    "heightMeters": 168.9,
+    "publishedHotelRoomCount": 1663,
+    "publishedFloors": 52,
+    "openedYear": 1985
+  },
+  "actualBounds": {
+    "min": [
+      -58.27000045776367,
+      0,
+      -42.65999984741211
+    ],
+    "max": [
+      53.61000061035156,
+      168.89999389648438,
+      65.6500015258789
+    ]
+  },
+  "size": [
+    111.88000106811523,
+    168.89999389648438,
+    108.31000137329102
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Peachtree Center Avenue side and west skybridge",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://portmanarchitects.com/project/atlanta-marriott-marquis-hotel/",
+    "https://www.skyscrapercenter.com/building/marriott-marquis-hotel/2858",
+    "https://structurae.net/en/structures/marriott-marquis-hotel",
+    "https://ctycms.com/ga-atlanta/docs/-2-way-conversion-stakeholder-project-briefing.pdf#page=13",
+    "https://mapcarta.com/W39448231",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -84.38511,
+      33.76159
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W39448231",
+    "note": "Mapped hotel way 39448231 centers the tower and podium. The city’s street plan and hotel floor plans locate Peachtree Center Avenue to the west and Courtland Street to the east. The working +Z azimuth is west, pending the actual footprint measurements."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dn/dn5/atlanta_marriott_marquis/models/marriott-marquis.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75,
+        "metallic": 0.14
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.36,
+        "metallic": 0.1
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.14
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.1
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.14
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.1
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75,
+            "metallic": 0.14
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The height and period are verified. Cross sections, flare extent, curtainwall grids, connected skybridge stub and podium entrances are measured visually. The atrium interior and neighboring buildings are outside the exterior model."
+  ],
+  "qaCameras": [
+    {
+      "name": "peachtree-tower-and-flared-skirt",
+      "position": [
+        171,
+        108,
+        225
+      ],
+      "lookAt": [
+        0,
+        75,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "courtland-and-tapered-concrete",
+      "position": [
+        -191,
+        127,
+        -192
+      ],
+      "lookAt": [
+        0,
+        74,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "podium-and-flared-fins",
+      "position": [
+        -56,
+        15,
+        108
+      ],
+      "lookAt": [
+        0,
+        31,
+        14
+      ],
+      "fov": 63
+    },
+    {
+      "name": "roof-and-vertical-window-grid",
+      "position": [
+        98,
+        187,
+        77
+      ],
+      "lookAt": [
+        0,
+        131,
+        0
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 27168,
+    "vertices": 54368,
+    "materials": 4,
+    "bytes": 2286076,
+    "sha256": "sha256:fb9b52eee5f323a7485b6de452340def5a23568a1d35364ac03fb29cde8c4e4d"
+  }
+}

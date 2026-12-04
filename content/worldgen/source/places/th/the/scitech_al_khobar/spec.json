@@ -1,0 +1,220 @@
+{
+  "id": "scitech_al_khobar",
+  "assetId": "molen.worldgen.structure.scitech_al_khobar",
+  "title": "Sultan Bin Abdulaziz Science and Technology Center",
+  "category": "science museum",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 50.22793,
+    "latitude": 26.31924
+  },
+  "visualBrief": "A bright, wide low-rise science museum with a large reflective many-panel dome, an off-white colonnade at the covered entry, gray-blue glazing and low upper services. Exterior massing excludes the sea and nearby observatory grounds.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z is toward the landward entrance and visitor forecourt. Published footprint locator supplies the anchor. Compass bearing and clearance from Corniche paths and shore require native review."
+  },
+  "sourceFacts": {
+    "reportedBuiltUpAreaSquareMeters": 14100,
+    "reportedSiteAreaSquareMeters": 21700,
+    "reportedMainExhibitHalls": 7,
+    "reportedEstablishedUniversityYear": 2006,
+    "reportedInteriorImaxScreenDiameterMeters": 24
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://scitech.sa/en/p/2/",
+    "https://mapcarta.com/W1544665782",
+    "https://fddb.org/venues/sultan-bin-abdulaziz-science-technology-center-scitech",
+    "https://venuewise.com/venue/scitech-imax-cinema",
+    "https://scitech.sa/en/p/18/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      50.22793,
+      26.31924
+    ],
+    "heading": -1.45,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1544665782",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z is toward the landward entrance and visitor forecourt. Published footprint locator supplies the anchor. Compass bearing and clearance from Corniche paths and shore require native review. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/the/scitech_al_khobar/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "limestone": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "concrete": {
+        "graph": "concrete_panel",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "alloy": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "roof",
+        "roughness": 0.58,
+        "metallic": 0.27
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.77,
+        "metallic": 0.22
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.48,
+        "metallic": 0.17,
+        "name": "Museum cool tinted glass"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "limestone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "alloy": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "roof",
+            "roughness": 0.58,
+            "metallic": 0.27
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.77,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.48,
+            "metallic": 0.17,
+            "name": "Museum cool tinted glass"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        113,
+        59,
+        133
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -105,
+        61,
+        -125
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        20,
+        14,
+        61
+      ],
+      "lookAt": [
+        -8,
+        11,
+        15
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    124,
+    25.3799991607666,
+    73
+  ],
+  "actualBounds": {
+    "min": [
+      -62,
+      0,
+      -42
+    ],
+    "max": [
+      62,
+      25.3799991607666,
+      31
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4946,
+    "vertices": 9972,
+    "materials": 5,
+    "bytes": 421600,
+    "sha256": "sha256:7fda893c09f94ce7d220dc03905e8ca0ffda35b835875528bc3286d4e9ee60ed"
+  }
+}

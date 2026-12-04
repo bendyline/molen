@@ -1,0 +1,310 @@
+{
+  "id": "allahabad_high_court",
+  "assetId": "molen.worldgen.structure.allahabad_high_court",
+  "title": "Allahabad High Court",
+  "category": "courthouse",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 81.8208378,
+    "latitude": 25.4533826
+  },
+  "visualBrief": "Original public heritage exterior with pale stone and cream tiled trim, arcaded wings, double-pitched Allahabad tile roofs, a triangular west pediment and a broad white dome.",
+  "size": [
+    153.16727447509766,
+    37.44000053405762,
+    70.68354034423828
+  ],
+  "actualBounds": {
+    "min": [
+      -65.46540069580078,
+      -9,
+      -26.403541564941406
+    ],
+    "max": [
+      87.70187377929688,
+      28.440000534057617,
+      44.279998779296875
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Interior site point with sea-level datum at 105 m"
+  },
+  "sourceFacts": [
+    "The main historic courthouse opened in 1916. Government conservation documents identify Frank Lishman as the architect.",
+    "The court's published history specifically identifies the double roofing and local Allahabad tiles.",
+    "The published principal-seat view shows long arched wings, a prominent west pediment, and the white dome.",
+    "The retained main building relation preserves the open light court and separates the courthouse grounds, adjacent institutional buildings and street geometry."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.allahabadhighcourt.in/event/OriginAndGrowthOfHighCourtSDayal.html",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226926&lang=1&reg=1",
+    "https://cdnbbsr.s3waas.gov.in/s3ec0490f1f4972d133619a60c30f3559e/uploads/2024/07/annual_report_2017-_2018.pdf#page=149",
+    "https://www.allahabadhighcourt.in/misc/AHC-Newsletter-2022-23.pdf#page=18",
+    "https://www.allahabadhighcourt.in/photogallery.html",
+    "https://commons.wikimedia.org/wiki/File:Allahabad_high_court.jpg",
+    "https://www.openstreetmap.org/relation/12505866",
+    "https://www.openstreetmap.org/way/701826461"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      81.8208378,
+      25.4533826
+    ],
+    "heading": -1.7024801803433876,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/12505866",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The historic west front is fixed by the surviving long court range, central projecting gabled portico and public geotagged view. The exact joined historic shell and its open court are the placement extent. The annexes and all road routes remain independent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Dimensions of the dome, district roof forms, verandah bays and stair detailing are representative exterior values.",
+    "The original retained light court remains open. This asset covers the public building exterior.",
+    "The level 15 viewer interpolates retained level 13 elevation."
+  ],
+  "qaCameras": [
+    {
+      "name": "west",
+      "position": [
+        -55,
+        51,
+        115
+      ],
+      "lookAt": [
+        10,
+        11,
+        17
+      ],
+      "fov": 46
+    },
+    {
+      "name": "east",
+      "position": [
+        78,
+        54,
+        -107
+      ],
+      "lookAt": [
+        11,
+        9,
+        4
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tud/allahabad_high_court/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.89
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.84
+      },
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.94
+      },
+      "roof": {
+        "graph": "tile_flat",
+        "slot": "roof",
+        "roughness": 0.85
+      },
+      "iron": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.65,
+        "metallic": 0.14
+      },
+      "pane": {
+        "localRef": "palette:#485354",
+        "name": "recessed shutters",
+        "slot": "window",
+        "roughness": 0.54,
+        "baseColorFactor": [
+          0.27,
+          0.32,
+          0.33,
+          1
+        ]
+      },
+      "wood": {
+        "localRef": "palette:#605043",
+        "name": "dark timber doors",
+        "slot": "door",
+        "roughness": 0.76,
+        "baseColorFactor": [
+          0.34,
+          0.28,
+          0.23,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.89
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.84
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.85
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.14
+          },
+          "pane": {
+            "localRef": "palette:#485354",
+            "name": "recessed shutters",
+            "slot": "window",
+            "roughness": 0.54,
+            "baseColorFactor": [
+              0.27,
+              0.32,
+              0.33,
+              1
+            ]
+          },
+          "wood": {
+            "localRef": "palette:#605043",
+            "name": "dark timber doors",
+            "slot": "door",
+            "roughness": 0.76,
+            "baseColorFactor": [
+              0.34,
+              0.28,
+              0.23,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.89
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.84
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.85
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.14
+          },
+          "pane": {
+            "localRef": "palette:#485354",
+            "name": "recessed shutters",
+            "slot": "window",
+            "roughness": 0.54,
+            "baseColorFactor": [
+              0.27,
+              0.32,
+              0.33,
+              1
+            ]
+          },
+          "wood": {
+            "localRef": "palette:#605043",
+            "name": "dark timber doors",
+            "slot": "door",
+            "roughness": 0.76,
+            "baseColorFactor": [
+              0.34,
+              0.28,
+              0.23,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14080,
+    "vertices": 30162,
+    "materials": 7,
+    "bytes": 1258872,
+    "sha256": "sha256:dd51c5d7b3a91fadea3a61362ef250439c1a7390bcbc031c628586498901c74f"
+  }
+}

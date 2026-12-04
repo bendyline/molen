@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.london_aquatics_centre",
+  "kind": "static-structure",
+  "title": "London Aquatics Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "draft-site-survey.json",
+      "site-grade-grid.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.london_aquatics_centre",
+        "output": "assets/places/gc/gcp/london_aquatics_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:093d3b532fd04d7b3e0958d940dfb3d5e715ef79f817822cd20cb40043f4015a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/legacy-wave.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-diagnostic.json",
+      "native-placement-review.json"
+    ]
+  }
+}

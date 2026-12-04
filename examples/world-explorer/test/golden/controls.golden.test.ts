@@ -81,9 +81,14 @@ it('moves the explorer from a connected joystick and suspends it while remapping
     expect(await position()).toEqual(unfocused);
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
     await waitForMovement(unfocused);
-    await page.getByRole('button', { name: 'Controllers (1)', exact: true }).click();
-    await page.getByLabel('Profile', { exact: true }).selectOption('fly');
-    // Keep holding the stick: opening the editor must stop navigation immediately.
+    // The controls screen (since 2026-11-28) counts connected controllers on its button, loads on
+    // demand and suspends gameplay input while it is mounted. Open the held stick's own page.
+    await page.getByRole('button', { name: 'Controls (1)', exact: true }).click();
+    await page
+      .getByRole('navigation', { name: 'Devices' })
+      .getByRole('button', { name: /^Explorer flight stick/ })
+      .click();
+    // Keep holding the stick: the open screen must hold navigation still.
     const paused = await page.locator('#view').evaluate(async () => {
       await new Promise((resolve) => setTimeout(resolve, 600));
       const node = document.querySelector<HTMLElement>('#navigation-status');

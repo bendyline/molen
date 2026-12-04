@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museo_de_arte_costarricense_san_jose",
+  "kind": "static-structure",
+  "title": "Museo de Arte Costarricense",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museo_de_arte_costarricense_san_jose",
+        "output": "assets/places/d1/d1u/museo_de_arte_costarricense_san_jose/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:69c9d66550bcdcde8e3e1b79f91577b81609b60f034cc1601945a467027c3abe"
+      }
+    ],
+    "generators": [
+      {
+        "id": "plan",
+        "path": "models/terminal-plan.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/la-sabana-terminal.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

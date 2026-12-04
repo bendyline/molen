@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_water_park",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:833e3e62b3464b3b424be3d0d467df946f5a0b223f699c1d43cc4156365cfc58",
+  "sourceHash": "sha256:a1a52de7712fe8a378d9ef5611c2e46faba005581dfa15e4f3fe8c4ee4910e45",
+  "runtimeHash": "sha256:cd22d190e38c628701cf728b02f3ce0aa328f19cadbd661d6608d4eb738983b5",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/slide-tower.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/water-park.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and slide-tower. A paved water park inside a low wall: a free-form leisure pool with a beach entry, a lazy river round a palm island with two arched footbridges, a white slide tower with platforms at 7 and 14 m and three tube slides (yellow, red, blue) sweeping down into a splash pool, a kids' pool with mushroom fountains, palms in planters and a coral changing house with a striped canopy at the +Z entrance. Its water (molenWater, at -0.15 m) shows only where the host cuts the terrain (module notes list every basin); the medium-fi rig cuts none, so its basins show the rig's ground.",
+    "captureReportHash": "sha256:4e2bdfafdbfa00d2c70cd22cbf9148ad50a780f94f36e69f11c5db095a2af3a7",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_balloon_base,attraction_water_park"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 1000,
+      "drawCalls": 1,
+      "bytes": 32468,
+      "errorMeters": 1.5178932768808222
+    },
+    {
+      "name": "district",
+      "triangles": 4445,
+      "drawCalls": 5,
+      "bytes": 466412,
+      "errorMeters": 0.2845202213942161
+    },
+    {
+      "name": "street",
+      "triangles": 15951,
+      "drawCalls": 5,
+      "bytes": 1729056,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 15951,
+      "drawCalls": 5,
+      "bytes": 1729056,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_water_park: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_water_park --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Needs a groundCutout of its basins; the lazy river is an annulus, given to the host as its two outlines.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

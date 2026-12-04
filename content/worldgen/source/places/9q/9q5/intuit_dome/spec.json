@@ -1,0 +1,231 @@
+{
+  "id": "intuit_dome",
+  "assetId": "molen.worldgen.structure.intuit_dome",
+  "title": "Intuit Dome",
+  "category": "arena",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -118.34229,
+    "latitude": 33.94377
+  },
+  "visualBrief": "Pale oval arena with basketball-net diagrid, blue-gray enclosure, broad recessed glazing at the public plaza and rooftop solar arrays.",
+  "size": [
+    186.05519104003906,
+    46.45000046491623,
+    165.66329956054688
+  ],
+  "actualBounds": {
+    "min": [
+      -93.02759552001953,
+      -0.6800000071525574,
+      -79.36329650878906
+    ],
+    "max": [
+      93.02759552001953,
+      45.77000045776367,
+      86.30000305175781
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "architect": "AECOM",
+    "structuralEngineer": "Walter P Moore",
+    "openedYear": 2024,
+    "publishedApproximateHeightFeet": 150
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://aecom.com/press-releases/aecom-celebrates-the-opening-of-the-intuit-dome-new-home-of-the-la-clippers/",
+    "https://www.walterpmoore.com/projects/intuit-dome",
+    "https://www.intuitdome.com/plan-your-visit/venue-map",
+    "https://commons.wikimedia.org/wiki/File:Intuit_Dome_Façade.jpg",
+    "https://mapcarta.com/es/W1209626565",
+    "https://la.urbanize.city/post/new-home-la-clippers-opens-inglewood",
+    "https://whc.unesco.org/en/list/1496/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -118.34229,
+      33.94377
+    ],
+    "heading": -2.362835,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1209626565",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The mapped arena center and northwest plaza evidence support a draft pose. Exact polygon fit, terrain contact and live exterior review remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior footprint dimensions and density of the skin panels are photo-derived.",
+    "The main arena is modeled. Separate parking structures, training building, art, signage and the rest of the outdoor plaza remain outside scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "arena-diagrid",
+      "position": [
+        121,
+        64,
+        204
+      ],
+      "lookAt": [
+        0,
+        21,
+        4
+      ],
+      "fov": 49
+    },
+    {
+      "name": "public-plaza",
+      "position": [
+        10,
+        8,
+        153
+      ],
+      "lookAt": [
+        0,
+        20,
+        62
+      ],
+      "fov": 60
+    },
+    {
+      "name": "solar-roof",
+      "position": [
+        138,
+        159,
+        -151
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9q5/intuit_dome/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      },
+      "membrane": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.82
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.54,
+        "metallic": 0.34
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque arrival glazing",
+        "roughness": 0.36,
+        "metallic": 0.23
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.54,
+            "metallic": 0.34
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque arrival glazing",
+            "roughness": 0.36,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "membrane": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.54,
+            "metallic": 0.34
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque arrival glazing",
+            "roughness": 0.36,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2280,
+    "vertices": 5704,
+    "materials": 4,
+    "bytes": 235480,
+    "sha256": "sha256:bee037350187e400deed23df0f33344318dadea1f72e309094d9021b7fbb2839"
+  }
+}

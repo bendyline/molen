@@ -1,0 +1,253 @@
+{
+  "id": "saint_louis_art_museum",
+  "assetId": "molen.worldgen.structure.saint_louis_art_museum",
+  "title": "Saint Louis Art Museum Main Building",
+  "category": "art museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.29455713993404,
+    "latitude": 38.63931426943654
+  },
+  "visualBrief": "The Cass Gilbert limestone Main Building has a raised central vaulted hall and large arched light. A pale colonnade and stone stair face Art Hill, while matching lower wings carry arched openings and small projecting pedimented bays.",
+  "size": [
+    108.17630004882812,
+    29.8212673664093,
+    72.6057014465332
+  ],
+  "actualBounds": {
+    "min": [
+      -53.62419891357422,
+      -2.700000047683716,
+      -31.31570053100586
+    ],
+    "max": [
+      54.552101135253906,
+      27.121267318725586,
+      41.290000915527344
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X along the main facade toward the northwest. +Z toward Art Hill and Fine Arts Drive.",
+    "origin": "Central axis offset 29 m behind the portico, at the approximate exterior stair datum."
+  },
+  "sourceFacts": [
+    "The original Main Building opened in 1904 as the permanent Palace of Fine Arts.",
+    "The measured portico faces Art Hill and the Fine Arts Drive forecourt.",
+    "The museum reports a 78-foot Sculpture Hall vault and arched clerestories."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.slam.org/architecture/",
+    "https://www.slam.org/wp-content/uploads/2025/02/SLAM-Social-Narrative.pdf#page=3",
+    "https://www.slam.org/audio/abstraction-in-art-of-the-indigenous-americas/?stop=1",
+    "https://cassgilbertsociety.org/works/stl-art-museum/",
+    "https://www.linkedin.com/posts/saint-louis-art-museum_art-in-the-architecture-sculpture-hall-inspired-activity-7260742882444095490-gfA1",
+    "https://www.usmodernist.org/AR/AR-1978-10.pdf#page=21",
+    "https://www.slam.org/blog/art-in-the-architecture-more-than-20-medallions-of-influential-artists-adorn-museum-facade/",
+    "https://www.openstreetmap.org/way/40690459"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -90.29455713993404,
+      38.63931426943654
+    ],
+    "heading": 2.4905159321223955,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/40690459",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The limestone central portico and low gallery wings occupy the retained W40690459 envelope, with the shallow north stair aligned to Art Hill. The independently mapped East Building, rear annex and public routes remain. The stair toe is fitted to the drawn sidewalk."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Sculptural details, precise roof levels and the stair dimensions are medium-fi estimates.",
+    "The East Building, rear annex, independent equestrian monument and lines of Fine Arts Drive remain outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "Art Hill entrance",
+      "position": [
+        -58,
+        27,
+        96
+      ],
+      "lookAt": [
+        -1,
+        12,
+        16
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Raised Sculpture Hall",
+      "position": [
+        92,
+        52,
+        -74
+      ],
+      "lookAt": [
+        0,
+        13,
+        -11
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9y/9yz/saint_louis_art_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.95
+      },
+      "carved": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.64
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.89
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_copper",
+        "roughness": 0.84
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.64
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.89
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.95
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.64
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.89
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7566,
+    "vertices": 14966,
+    "materials": 6,
+    "bytes": 633416,
+    "sha256": "sha256:b8cf68eb10df8bdfa6c2f166fd370f676e1d364366b6cb252cbd4696d34c3892"
+  }
+}

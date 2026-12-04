@@ -23,10 +23,25 @@ The fifty-one additions and their reference credits are listed in
 [source/AIRCRAFT-EXPANSION.md](source/AIRCRAFT-EXPANSION.md) and
 `source/aircraft-references.json`. These are original polygonal interpretations; dimensions,
 cockpit installations and flight tuning are approximate, not manufacturer CAD or flight-test
-reconstructions. The Bendy Small Airliner remains a generic design. The additions carry descriptive
-type lettering and original safety stencils, without manufacturer logos, military unit insignia,
+reconstructions. The Bendy Small Airliner remains a generic design. The model geometry carries
+only operator-neutral lettering and original safety stencils, without manufacturer logos,
 external weapons or gun pods. Reference photographs keep their individual PD/CC licenses;
 no reference image pixels are distributed in the GLBs.
+
+## Aircraft liveries
+
+Every aircraft type's `livery` component offers three to eight schemes, each modeled on a real
+operator's paint and linked to the photographs it was studied from. Military and government
+liveries show real national insignia, service titles, tail codes, serials and unit tail art,
+redrawn as original vector artwork (no traced or copied image pixels, no trademarked characters
+or mascots, and no claim to be an official replica). Civil liveries (airlines, charter, police,
+air ambulance, corporate) reproduce only the operator's colors, cheatlines and tail pattern. They
+carry no operator name, logo, emblem or wordmark, and use fictional registrations in the national
+format. No livery carries a manufacturer's logo. Lettering is outlined from Overpass, Overpass
+Mono and Jost (SIL OFL 1.1; the license texts are in the Molen repository's
+`content/entities/fonts/` and `content/earth/fonts/`). A paint scheme can be an operator's trade dress: these
+schemes identify a period or operator for simulation only, and a host can replace a type's
+`livery` component with its own.
 
 ## Real road vehicle and motorhome identities
 
@@ -52,8 +67,9 @@ Molen's own `BENDY` house lettering.
 
 ## Real rail rolling-stock identities
 
-Three locomotives (GE ES44AC, EMD GP38-2, MPI MP36PH-3C) and two passenger cars (Bombardier
-BiLevel coach and cab car) use manufacturer and model names to identify what each original
+Three locomotives (GE ES44AC, EMD GP38-2, MPI MP36PH-3C), two passenger cars (Bombardier
+BiLevel coach and cab car) and the two Alweg monorail cars (cab car and intermediate car, after
+the 1962 Seattle Center trains) use manufacturer and model names to identify what each original
 polygonal interpretation depicts; the seven freight cars use generic class names (boxcar,
 covered hopper, DOT-117 tank car and so on). The names live in asset IDs, labels and documents
 only; the catalog is [RAIL.md](RAIL.md). Dimensions are rounded authoring targets and running
@@ -61,7 +77,8 @@ data is game tuning. **The geometry carries no railroad or manufacturer mark:** 
 heralds, wordmarks, builder's plates, real reporting marks or real liveries. Liveries are
 generic two-tone and commuter schemes; the only lettering is the fictional reporting mark `MLN`
 (locomotives) or `MLNX` (cars) with plain numbers, unbranded containers and lumber wrap, and
-generic stencils such as the DOT-117 class marking.
+generic stencils such as the DOT-117 class marking. The monorail cars carry a plain car number
+and no operator name or emblem; their colour below the windows is the host's `vehicle.color`.
 
 ## Statement
 

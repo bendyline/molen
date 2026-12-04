@@ -1,0 +1,266 @@
+{
+  "id": "utah_state_capitol",
+  "assetId": "molen.worldgen.structure.utah_state_capitol",
+  "title": "Utah State Capitol",
+  "category": "state capitol",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -111.8882,
+    "latitude": 40.77735
+  },
+  "visualBrief": "A granite capitol with a long Corinthian colonnade, triangular entry pediments and a silver ribbed dome above a tall windowed drum.",
+  "size": [
+    124.47000122070312,
+    91.46799612045288,
+    85.82999801635742
+  ],
+  "actualBounds": {
+    "min": [
+      -63.720001220703125,
+      -4.599999904632568,
+      -42.97999954223633
+    ],
+    "max": [
+      60.75,
+      86.86799621582031,
+      42.849998474121094
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the south stairs and downtown, +X east",
+    "origin": "Fixed viewer grade at the retained building anchor"
+  },
+  "sourceFacts": [
+    "Richard K. A. Kletting designed the main Capitol building. Its exterior uses Little Cottonwood Canyon granite.",
+    "The National Register nomination reports an overall height of 285 feet and a dome diameter of 64 feet. The operator's tour guide reports 250 feet to the dome. The staged silhouette uses 76.2 m for the main dome crest and 86.87 m for the lantern and finial allowance.",
+    "The original plans and the later operator maps describe four principal wings centered on the rotunda. The south-side granite stair and surrounding Capitol Hill walkways are mapped independently."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://archives.utah.gov/research/digital/capitol-plans/",
+    "https://npgallery.nps.gov/GetAsset/6a0a347f-d91c-4d5a-a78d-c00c79776d7d/",
+    "https://utahstatecapitol.utah.gov/wp-content/uploads/Tour-Flash-Cards-for-Web.pdf",
+    "https://historytogo.utah.gov/utah-state-capitol/",
+    "https://www.vcbo.com/insights/articles/vcbo-architecture-celebrates-50-years",
+    "https://www.openstreetmap.org/way/32920861",
+    "https://whc.unesco.org/en/statesparties/us"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -111.8882,
+      40.77735
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/32920861",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Exact Capitol building way 32920861 controls the foundation. The south stairway volume follows the adjoining mapped stair lanes. Nearby Capitol Hill buildings and civic paths remain native."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The shell and porticos approximate the documented exterior. Column capitals, window detailing, and historic decorative work are simplified. The authored south stair flights follow the retained stair lanes in plan. Other plaza approaches are rendered from their retained map features."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-front",
+      "position": [
+        22,
+        34,
+        157
+      ],
+      "lookAt": [
+        0,
+        31,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "east-portico",
+      "position": [
+        132,
+        55,
+        117
+      ],
+      "lookAt": [
+        0,
+        31,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "north-plaza",
+      "position": [
+        -87,
+        48,
+        -145
+      ],
+      "lookAt": [
+        0,
+        33,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9x/9x0/utah_state_capitol/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "ashlar": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.89
+      },
+      "carved": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.78
+      },
+      "dome": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.73,
+        "metallic": 0.16
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#53606b",
+        "name": "Dark exterior glazing",
+        "roughness": 0.39
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.89
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.78
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.16
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#53606b",
+            "name": "Dark exterior glazing",
+            "roughness": 0.39
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "ashlar": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.89
+          },
+          "carved": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.78
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.16
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#53606b",
+            "name": "Dark exterior glazing",
+            "roughness": 0.39
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14738,
+    "vertices": 28088,
+    "materials": 6,
+    "bytes": 1191732,
+    "sha256": "sha256:7ceea87a4c041118a4c67429f676333f5ef5d019d0ef6d9088d45c5d3d2f8e11"
+  }
+}

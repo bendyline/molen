@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.anjely_mainty_antananarivo",
+  "kind": "static-structure",
+  "title": "Anjely Mainty",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.anjely_mainty_antananarivo",
+        "output": "assets/places/mh/mh9/anjely_mainty_antananarivo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7cdc5d755936e816fe51c489da0ba12fb162fd0ab8541273baa24083c86cd88d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

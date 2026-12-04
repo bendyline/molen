@@ -1,0 +1,82 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-hotas-4",
+  "name": "Thrustmaster T.Flight Hotas 4",
+  "maker": "Thrustmaster",
+  "kind": "hotas",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "b67c"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "throttle",
+      "label": "Throttle",
+      "type": "lever",
+      "usage": "z",
+      "role": "power"
+    },
+    {
+      "id": "twist-rudder",
+      "label": "Twist rudder",
+      "type": "axis",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    },
+    {
+      "id": "throttle-2",
+      "label": "Throttle",
+      "type": "lever",
+      "usage": "slider",
+      "rest": "center"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://linux-hardware.org/?id=usb:044f-b67c",
+    "https://github.com/SudoKrondor/EliteIntel/blob/master/app/src/main/resources/bindforge/FrontierStock-DeviceMappings.xml",
+    "https://github.com/SCToolsfactory/SCJMapper-V2/blob/master/graphics/layouts/PidVid.txt",
+    "https://github.com/OpenCloudGaming/OpenNOW/blob/main/docs/flight-controls.md",
+    "https://testts.thrustmaster.com/download/pub/webupdate/TFlightHotas/ReleaseNote_2024_TFHT_1.txt",
+    "https://ts.thrustmaster.com/download/accessories/manuals/TFRP/TFRP_User_Manual.pdf",
+    "https://github.com/richardbuckle/EDRefCard/blob/dev/www/scripts/bindingsData.py",
+    "https://support.thrustmaster.com/en/kb/1881-en/",
+    "https://chromium.googlesource.com/chromium/src/+/main/device/gamepad/raw_input_gamepad_device_win.cc"
+  ],
+  "notes": "Id 044f:b67c is named 'T.Flight Hotas 4' on linux-hardware.org. It is the primary id in Frontier's DeviceMappings and the only HOTAS 4 id in GeForce NOW's flight-controls HID allowlist. Thrustmaster requires HID mode for GeForce NOW, so b67c being HID mode is an inference. Thrustmaster's driver notes say: '4/6 Axis Mode (PS indicator light is Red): On PC axes Rocker (Slider 0), Twist (RZ) & Rudder (Slider 1) are all combined on a single axis (RZ)', and in 5/8-axis mode (green) all axes are separate. Throttle = Z comes only from EDRefCard (one source). TFRP toe-brake usages on this device are unconfirmed. With the Thrustmaster PC driver installed, joy.cpl shows the name 'T.FLIGHT HOTAS 4'. Button count was not confirmed. The default PS4-compatible mode enumerates as 044f:b67b instead (separate record). KB 1881 was read only through search-result excerpts (the site blocks automated fetches). Chrome on Windows (raw_input_gamepad_device_win.cc) maps each Generic Desktop usage to its fixed slot once and drops a repeated usage instead of moving it, so with two slider usages only one of them reaches the Gamepad API (which one is unconfirmed)."
+}

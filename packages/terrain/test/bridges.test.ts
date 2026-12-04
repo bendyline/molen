@@ -296,6 +296,89 @@ describe('automatic bridge structures', () => {
     }
     disposeTerrainSurfaceObject(object);
   });
+  it('opens a footbridge rail where a walkway joins it or runs beside it, not for a sidewalk', () => {
+    // The Overlook Walk on Seattle's waterfront: footbridges meeting footbridges at one height.
+    // Paths never opened a barrier (a sidewalk mapped beside a bridge would strip its rail), so
+    // every walkway that joined a deck ran into a rail, its own rails stood across the deck, and
+    // a plaza mapped as walkways side by side had a rail down the middle.
+    const tile = createEmptyTerrainSemanticTile();
+    const walk = (line: [number, number][], deckElevation = 11): TerrainTransportationFeature => ({
+      class: 'path',
+      subclass: 'footway',
+      bridge: true,
+      width: 3,
+      deckElevation,
+      lines: [line],
+    });
+    tile.transportation.push(
+      walk([
+        [-0.1, 0.5],
+        [1.1, 0.5],
+      ]),
+      // Joining from the south at x = 100, ending on the deck's centerline.
+      walk([
+        [0.5, 0.5],
+        [0.5, 0.8],
+      ]),
+      // A second walkway beside the first, north of it, for its west half.
+      walk([
+        [-0.1, 0.4875],
+        [0.4, 0.4875],
+      ]),
+      // A walkway passing beneath.
+      walk(
+        [
+          [0.25, 0.2],
+          [0.25, 0.8],
+        ],
+        6,
+      ),
+      // A street bridge to the north with a sidewalk mapped beside it.
+      {
+        class: 'minor_road',
+        subclass: 'residential',
+        bridge: true,
+        width: 8,
+        deckElevation: 11,
+        lines: [
+          [
+            [-0.1, 0.25],
+            [1.1, 0.25],
+          ],
+        ],
+      },
+      walk([
+        [-0.1, 0.2675],
+        [1.1, 0.2675],
+      ]),
+    );
+    const object = createTerrainSurfaceObject(tile, context());
+    const p = vertices(object, 'surfaces:bridges');
+    const rail = Array.from({ length: p.count }, (_, i) => i).filter((i) => p.getY(i) > 11.6);
+    const south = rail.filter((i) => p.getZ(i) > 101 && p.getZ(i) < 103);
+    // The south rail opens across the walkway and stands either side of it.
+    expect(south.some((i) => p.getX(i) < 90)).toBe(true);
+    expect(south.some((i) => p.getX(i) > 110)).toBe(true);
+    expect(south.some((i) => Math.abs(p.getX(i) - 100) < 1.4)).toBe(false);
+    // The walkway's own rails stop at the deck's edge rather than standing across it.
+    expect(
+      rail.some(
+        (i) =>
+          Math.abs(Math.abs(p.getX(i) - 100) - 1.4) < 0.4 && p.getZ(i) > 99.9 && p.getZ(i) < 101.5,
+      ),
+    ).toBe(false);
+    // Over the walkway passing beneath, the rail is unbroken.
+    expect(south.some((i) => Math.abs(p.getX(i) - 50) < 1)).toBe(true);
+    // No rail between the two walkways side by side; east of the second, the first's is back.
+    const between = rail.filter((i) => p.getZ(i) > 97.6 && p.getZ(i) < 99.5);
+    expect(between.some((i) => p.getX(i) > 10 && p.getX(i) < 70)).toBe(false);
+    expect(between.some((i) => p.getX(i) > 100)).toBe(true);
+    // The street bridge keeps its rail on the sidewalk's side (z = 54.15 for an 8 m deck).
+    expect(
+      rail.some((i) => Math.abs(p.getZ(i) - 54.25) < 0.4 && p.getX(i) > 60 && p.getX(i) < 140),
+    ).toBe(true);
+    disposeTerrainSurfaceObject(object);
+  });
   it('builds an elevated deck, vertical slab faces, barriers and supports on water-height terrain', () => {
     const object = createTerrainSurfaceObject(fixture(), context());
     const p = vertices(object, 'surfaces:bridges');

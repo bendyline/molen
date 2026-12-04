@@ -1,0 +1,315 @@
+{
+  "id": "amanora_gateway_towers",
+  "assetId": "molen.worldgen.structure.amanora_gateway_towers",
+  "title": "Amanora Gateway Towers",
+  "category": "landmark",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.94101718286436,
+    "latitude": 18.51682459599253
+  },
+  "visualBrief": [
+    "Pair of residential high-rises with continuous light projecting balcony bands",
+    "Different crown heights, receding terrace stages and a slim elevated connecting walkway",
+    "Shared elevated podium beneath the pair"
+  ],
+  "sourceFacts": {
+    "heightMeters": 101.3,
+    "heightEstimated": true,
+    "towers": 2,
+    "registration": "P52100000321",
+    "estimatedTower99Floors": 30,
+    "estimatedTower98Floors": 28,
+    "estimatedTower98HeightMeters": 93.3
+  },
+  "actualBounds": {
+    "min": [
+      -51,
+      0,
+      -16.700000762939453
+    ],
+    "max": [
+      51,
+      101.30000305175781,
+      16.899999618530273
+    ]
+  },
+  "size": [
+    102,
+    101.30000305175781,
+    33.60000038146973
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.squareyards.com/pune-residential-property/amanora-gateway-towers/7013/project/rera/p52100000321",
+    "https://www.aurumproptech.in/pulse/rera/maharashtra/pune/amanora-gateway-towers-98-and-99-P52100000321",
+    "https://reragenie.com/p/amanora-gateway-towers-98-and-99-amanora-park-town-376iv679/",
+    "https://www.smcrealty.com/images/microsites/brochure/amanora-gateway-towers-2144.pdf#page=3",
+    "https://d1uczv4l7tlcpy.cloudfront.net/admin/public/images/brochure/1651911813_brochure.pdf#page=31",
+    "https://d1uczv4l7tlcpy.cloudfront.net/admin/public/images/brochure/1651911813_brochure.pdf#page=21",
+    "https://www.squareyards.com/pune-residential-property/amanora-gateway-towers/7013/project/rera/p52100000380"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      73.94101718286436,
+      18.51682459599253
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.squareyards.com/pune-residential-property/amanora-gateway-towers/7013/project/rera/p52100000321",
+    "note": "The original pair plan places Tower 99 west of Tower 98 and shows the open pool side along the pair. The model faces the provisional south courtyard, approximately ±30 degrees."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/te/tek/amanora_gateway_towers/models/amanora.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.83
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.19,
+        "roughness": 0.35
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.23,
+        "roughness": 0.55
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.85
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.35
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.55
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.35
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.55
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.35
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.55
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.85
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original registered towers 98 and 99 only. Separate towers 100 and 101 belong to separate registrations and phases.",
+    "Heights, slab contours, podium extent and walkway elevation are estimated from registration and illustrated project plans.",
+    "Placement uses the registered development point. True survey center, heading, boundary and terrain grade remain unverified."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-pair",
+      "position": [
+        129,
+        67,
+        153
+      ],
+      "lookAt": [
+        0,
+        48,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-crowns",
+      "position": [
+        -127,
+        133,
+        -153
+      ],
+      "lookAt": [
+        0,
+        46,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "balcony-and-link",
+      "position": [
+        38,
+        80,
+        67
+      ],
+      "lookAt": [
+        0,
+        78,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "podium",
+      "position": [
+        28,
+        14,
+        58
+      ],
+      "lookAt": [
+        5,
+        13,
+        1
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 13036,
+    "vertices": 25576,
+    "materials": 5,
+    "bytes": 1080396,
+    "sha256": "sha256:3ca86380e2b93b6617539cffecd92298fa506ab12e1c03d256608f4789f37639"
+  }
+}

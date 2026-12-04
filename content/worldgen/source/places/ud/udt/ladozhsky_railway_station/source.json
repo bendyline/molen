@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ladozhsky_railway_station",
+  "kind": "static-structure",
+  "title": "Ladozhsky railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ladozhsky_railway_station",
+        "output": "assets/places/ud/udt/ladozhsky_railway_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ff7237864d128aedc82fdfe3b3da7797fcd8ec7274cffdf6c55a3d719839fb28"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

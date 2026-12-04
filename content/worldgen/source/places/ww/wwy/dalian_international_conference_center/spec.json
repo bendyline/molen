@@ -1,0 +1,186 @@
+{
+  "id": "dalian_international_conference_center",
+  "assetId": "molen.worldgen.structure.dalian_international_conference_center",
+  "title": "Dalian International Conference Center",
+  "category": "convention_center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.66776,
+    "latitude": 38.92857
+  },
+  "visualBrief": "A wide 60 m silver angular conference and opera venue on the reclaimed East Harbor, with projecting roof facets, bands of louvered fins and slit glazing.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces one southwest public approach side in the draft. Detailed building boundaries, main entrance rotation and pier or quay connection require site controls."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 60,
+    "publishedLengthMeters": 220,
+    "publishedWidthMeters": 200,
+    "opened": 2012
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://coop-himmelblau.cn/projects/dalian-international-conference-center/",
+    "https://www.bollinger-grohmann.com/en.projects.dalian-international-conference-center.html",
+    "https://divisare.com/projects/226614-coop-himmelb-l-au-wolf-d-prix-partner-duccio-malagamba-dalian-international-conference-center",
+    "https://mapcarta.com/W207888214",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.66776,
+      38.92857
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/207888214",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OSM convention center building matches Wikidata and the architect's Dalian waterfront project. It is distinct from the Xinghai Convention Center."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwy/dalian_international_conference_center/models/dalian-conference.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68,
+            "metallic": 0.22
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.19
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "walls": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "faceted-waterfront",
+      "position": [
+        164,
+        77,
+        200
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "steel-and-glass",
+      "position": [
+        50,
+        12,
+        105
+      ],
+      "lookAt": [
+        0,
+        24,
+        12
+      ],
+      "fov": 53
+    },
+    {
+      "name": "lightwell-roof",
+      "position": [
+        -128,
+        113,
+        -154
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    220.51737213134766,
+    60,
+    200.48343658447266
+  ],
+  "actualBounds": {
+    "min": [
+      -110.2577896118164,
+      0,
+      -100.2413330078125
+    ],
+    "max": [
+      110.25958251953125,
+      60,
+      100.24210357666016
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8419,
+    "vertices": 17997,
+    "materials": 5,
+    "bytes": 752200,
+    "sha256": "sha256:bad9161e516ac667f4d5c566ea1f44ca0b3e4fd02b0b50c15cd094a9bf8b7f44"
+  }
+}

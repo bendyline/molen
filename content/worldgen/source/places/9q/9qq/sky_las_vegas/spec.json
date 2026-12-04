@@ -1,0 +1,114 @@
+{
+  "id": "sky_las_vegas",
+  "assetId": "molen.worldgen.structure.sky_las_vegas",
+  "title": "Sky Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.16139,
+    "latitude": 36.13861
+  },
+  "visualBrief": "Blue glass tower with light horizontal bands · Projected residential balcony stacks · Integrated low glazed podium and separate street approaches",
+  "size": [
+    72.57200241088867,
+    154.20699393749237,
+    76.33100128173828
+  ],
+  "actualBounds": {
+    "min": [
+      -21.582000732421875,
+      -1.8070000410079956,
+      -32.25600051879883
+    ],
+    "max": [
+      50.9900016784668,
+      152.39999389648438,
+      44.07500076293945
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/Sky_Las_Vegas",
+    "https://www.skyscrapercenter.com/las-vegas/sky-las-vegas/3825",
+    "https://www.openstreetmap.org/way/543641002",
+    "https://www.openstreetmap.org/way/134068316",
+    "https://www.lochsa.com/projects/sky-las-vegas",
+    "https://www.clarkcountynv.gov/assets/documents/government/departments/administrative_services/town___liaison_services/winchester-agenda-101023.pdf"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.16139,
+      36.13861
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Fitted to retained W543641002 and W134068316 with native private driveway, sidewalk and steps preserved at grade.",
+    "terrainElevation": 627.4,
+    "terrainBasis": "Standard World Explorer rendered grade from original effective zoom-14 relief under the model.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/sky_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The exterior balcony bands, retail glazing, and route openings are medium-fi approximations. The adjacent buildings and separately mapped access routes remain native."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        25.58980083465576,
+        3,
+        76.07500076293945
+      ],
+      "lookAt": [
+        14.704000473022461,
+        22,
+        5.9095001220703125
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1044,
+    "vertices": 2122,
+    "materials": 4,
+    "bytes": 91692,
+    "sha256": "sha256:3c6b2731f9ed51a1aa2180d6f9136bed25882e4785dd970a0d901060980675f4"
+  }
+}

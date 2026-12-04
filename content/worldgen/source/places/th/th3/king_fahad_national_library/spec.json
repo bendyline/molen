@@ -1,0 +1,229 @@
+{
+  "id": "king_fahad_national_library",
+  "assetId": "molen.worldgen.structure.king_fahad_national_library",
+  "title": "King Fahad National Library",
+  "category": "library",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 46.68645,
+    "latitude": 24.68566
+  },
+  "visualBrief": "Low cubic library wrapped in white, billowing diamond sails over gray-blue glazing, with roof skylights and an open public entry terrace.",
+  "size": [
+    127.20000076293945,
+    26.419999986886978,
+    135.5
+  ],
+  "actualBounds": {
+    "min": [
+      -63.5,
+      -0.41999998688697815,
+      -64.30000305175781
+    ],
+    "max": [
+      63.70000076293945,
+      26,
+      71.19999694824219
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the east-northeastern public garden approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Gerber documents a square cuboid around the older library, a tensile-steel frame and fiberglass textile shades.",
+    "Archnet reports 14,618 m² ground-floor area, used as a scale check for the 120 m approximate square."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.gerberarchitekten.de/en/project/king-fahad-national-library/",
+    "https://www.gerberarchitekten.de/en/project/king-fahad-national-library-urban-design/",
+    "https://kfnl.gov.sa/Ar/Documents/25/kfnl_en.pdf",
+    "https://s3.amazonaws.com/media.archnet.org/system/publications/contents/10759/original/DTP103144.pdf",
+    "https://mapcarta.com/W53447619",
+    "https://mapcarta.com/W53156796",
+    "https://whc.unesco.org/en/list/1329/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      46.68645,
+      24.68566
+    ],
+    "heading": 1.980291,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W53447619",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Mapped library building center and eastern garden support a draft public frontage. Exact square corners, sill datum and footpath contact remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 26 m exterior crest and fabric module spacing are visual estimates. The public forecourt is represented by an immediate plinth and steps.",
+    "Historic internal dome and stairs beyond the entrance, surrounding park and streets are outside scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "cloth-and-glass",
+      "position": [
+        118,
+        73,
+        136
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "east-plaza",
+      "position": [
+        5,
+        8,
+        121
+      ],
+      "lookAt": [
+        0,
+        13,
+        32
+      ],
+      "fov": 47
+    },
+    {
+      "name": "roof-skylights",
+      "position": [
+        -125,
+        131,
+        -118
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/th3/king_fahad_national_library/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.84
+      },
+      "cloth": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.93
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.47,
+        "metallic": 0.36
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Blue-grey shadow glazing behind textile",
+        "roughness": 0.39,
+        "metallic": 0.31
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "cloth": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.47,
+            "metallic": 0.36
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-grey shadow glazing behind textile",
+            "roughness": 0.39,
+            "metallic": 0.31
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "cloth": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.47,
+            "metallic": 0.36
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-grey shadow glazing behind textile",
+            "roughness": 0.39,
+            "metallic": 0.31
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 13604,
+    "vertices": 29988,
+    "materials": 4,
+    "bytes": 1245612,
+    "sha256": "sha256:5a9dbd91d9c2f580dd8757219b957ccc5cf7c8d488c16c2cb7d9de0eed4b5afc"
+  }
+}

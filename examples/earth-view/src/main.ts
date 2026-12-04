@@ -8,18 +8,28 @@
 // Space Needle for a place of the host's own and back (a map override); `?override=1` mounts
 // with it already in place.
 
-import { composeMarkerImage } from '@bendyline/molen-client/markers';
-import { createNavigationControls } from '@bendyline/molen-client/navigation';
 import {
+  migrateNavigationControlsV1,
+  navigationControlCatalog,
+} from '@bendyline/molen-client/controllers';
+import { composeMarkerImage } from '@bendyline/molen-client/markers';
+import { exportVideo } from '@bendyline/molen-client/video';
+import {
+  createClipVideoSource,
+  EARTH_PLAYBACK_CAMERAS,
   type EarthOverride,
+  type EarthPlaybackCamera,
   type EarthView,
   type EarthViewMode,
+  type EarthViewOptions,
+  earthClipStart,
   loadEarthContent,
   mountEarthView,
   openPacksFromIndex,
 } from '@bendyline/molen-earth/client';
 import type { TerrainPackageDescriptor } from '@bendyline/molen-terrain/kernel';
 import dioramaCatalog from '../../../content/dioramas/placements.json';
+import { openReplayDialog } from '../../shared/replay-dialog';
 import { loadDiorama } from './load-diorama.js';
 import { SAMMAMISH_TERRAIN, SEATTLE_TERRAIN } from './terrain-regions.js';
 
@@ -27,6 +37,8 @@ declare global {
   interface Window {
     /** For tests and the console. */
     __earthView?: EarthView;
+    /** The replay dialog's view while it is open, for tests and the console. */
+    __earthReplay?: EarthView;
   }
 }
 
@@ -144,26 +156,79 @@ async function main(): Promise<void> {
             )
         : new URL(packageParam, location.href);
 
+  // What the live view and a replay of it share: where terrain comes from, the content packs,
+  // ambient life and the worker factories.
+  const terrainSource: EarthViewOptions['terrainSource'] = async ({ longitude }, signal) => {
+    const region =
+      fixedManifest !== undefined
+        ? 'package'
+        : longitude < -122.15
+          ? SEATTLE_TERRAIN
+          : SAMMAMISH_TERRAIN;
+    const manifestUrl =
+      fixedManifest ?? new URL(`terrain/${region}/terrain-package.json`, location.href);
+    let terrain = manifests.get(region);
+    if (terrain === undefined) {
+      const response = await fetch(manifestUrl, { signal });
+      if (!response.ok) throw new Error(`Terrain ${region}: HTTP ${response.status}`);
+      terrain = (await response.json()) as TerrainPackageDescriptor;
+      manifests.set(region, terrain);
+    }
+    return { key: region, terrain, baseUrl: manifestUrl };
+  };
+  const ambient: EarthViewOptions['ambient'] =
+    params.get('ambient') === '0' ? false : { density: 0.6 };
+  // Vite bundles a worker only from the literal `new Worker(new URL(...))` pattern.
+  const workers: EarthViewOptions['workers'] = {
+    elevation: () =>
+      new Worker(new URL('./elevation.worker.ts', import.meta.url), { type: 'module' }),
+    landcover: () =>
+      new Worker(new URL('./landcover.worker.ts', import.meta.url), { type: 'module' }),
+    surface: () => new Worker(new URL('./surface.worker.ts', import.meta.url), { type: 'module' }),
+    worldgen: () =>
+      new Worker(new URL('./worldgen.worker.ts', import.meta.url), { type: 'module' }),
+    material: () =>
+      new Worker(new URL('./material.worker.ts', import.meta.url), { type: 'module' }),
+  };
+
   const view = await mountEarthView({
     canvas,
-    terrainSource: async ({ longitude }, signal) => {
-      const region =
-        fixedManifest !== undefined
-          ? 'package'
-          : longitude < -122.15
-            ? SEATTLE_TERRAIN
-            : SAMMAMISH_TERRAIN;
-      const manifestUrl =
-        fixedManifest ?? new URL(`terrain/${region}/terrain-package.json`, location.href);
-      let terrain = manifests.get(region);
-      if (terrain === undefined) {
-        const response = await fetch(manifestUrl, { signal });
-        if (!response.ok) throw new Error(`Terrain ${region}: HTTP ${response.status}`);
-        terrain = (await response.json()) as TerrainPackageDescriptor;
-        manifests.set(region, terrain);
+    // The last 30 seconds, kept for the replay (F9 or the Replay button); `?record=0` turns it off.
+    recording: params.get('record') === '0' ? false : { seconds: 30 },
+    // The player's keys and controllers, kept in this browser (shared with the World explorer).
+    inputSettings: loadControlSettings(),
+    onInputSettingsChange: (settings) => {
+      try {
+        localStorage.setItem(CONTROL_SETTINGS_KEY, JSON.stringify(settings));
+      } catch {
+        // Storage full or blocked: the change still applies until the page closes.
       }
-      return { key: region, terrain, baseUrl: manifestUrl };
     },
+    // A host's own action, bindable on the controls screen like the engine's: `?` shows the help.
+    inputActions: [
+      {
+        id: 'page',
+        label: 'This page',
+        modes: 'all',
+        actions: [
+          {
+            id: 'page-help',
+            label: 'Show or hide the help',
+            kind: 'button',
+            action: 'page-help',
+            keys: ['Slash'],
+          },
+          {
+            id: 'page-replay',
+            label: 'Replay the last seconds',
+            kind: 'button',
+            action: 'page-replay',
+            keys: ['F9'],
+          },
+        ],
+      },
+    ],
+    terrainSource,
     content,
     dioramas: {
       placements:
@@ -177,7 +242,7 @@ async function main(): Promise<void> {
               },
             })),
     },
-    ambient: params.get('ambient') === '0' ? false : { density: 0.6 },
+    ambient,
     // Overrides can be there from the start, or set and removed while the view runs (below).
     ...(params.get('override') === '1' ? { overrides: [NEEDLE_YARD] } : {}),
     camera: {
@@ -197,19 +262,7 @@ async function main(): Promise<void> {
       heading: 0.9,
       pitch: 0.42,
     },
-    // Vite bundles a worker only from the literal `new Worker(new URL(...))` pattern.
-    workers: {
-      elevation: () =>
-        new Worker(new URL('./elevation.worker.ts', import.meta.url), { type: 'module' }),
-      landcover: () =>
-        new Worker(new URL('./landcover.worker.ts', import.meta.url), { type: 'module' }),
-      surface: () =>
-        new Worker(new URL('./surface.worker.ts', import.meta.url), { type: 'module' }),
-      worldgen: () =>
-        new Worker(new URL('./worldgen.worker.ts', import.meta.url), { type: 'module' }),
-      material: () =>
-        new Worker(new URL('./material.worker.ts', import.meta.url), { type: 'module' }),
-    },
+    workers,
     // On touch devices (or `?console=1`): the vehicle's own controls along the bottom.
     console: { container: stage, ...(params.get('console') === '1' ? { touch: 'always' } : {}) },
     // `?snow=1500` lays snow above that height in meters; `?snow=0` covers the lowlands too.
@@ -340,14 +393,14 @@ async function main(): Promise<void> {
     help.textContent = {
       orbit:
         'Drag to orbit · scroll to zoom · WASD or arrows to move · Q/E altitude · Tab to controls',
-      walk: 'WASD or arrows to walk · drag to look · Shift to run · Space to jump · E to interact · Esc releases mouse',
+      walk: 'WASD or arrows to walk · Q/E sidestep · drag to look · Shift to run · Space to jump · R to interact · Esc releases mouse',
       drive:
-        'W/S or ↑/↓ accelerate / brake · A/D or ←/→ steer · Space brake · E exit · V change view',
-      fly: 'W/S pitch · A/D bank · Z/C rudder · =/− power · I engine · G gear · F flaps · E exit · V view',
+        'W/S or ↑/↓ accelerate / brake · A/D or ←/→ steer · Q/E lean a cycle · Space brake · R exit · V change view',
+      fly: 'W/S pitch · A/D bank · Q/E rudder · Z/C power · I engine · G gear · F flaps · R exit · V view',
     }[mode];
     if (mode === 'drive' && view.vehicleStatus()?.kind === 'boat')
       help.textContent =
-        'W/S thrust / reverse · A/D helm · Space opposing thrust · hold Shift to anchor slowly · E dockside exit · V view';
+        'W/S thrust / reverse · A/D helm · Space opposing thrust · hold Shift to anchor slowly · R dockside exit · V view';
   };
   view.on('modechange', ({ mode }) => syncButtons(mode));
   // Buttons are host controls: they always switch (`force`), and Drive adds a car on the nearest
@@ -368,7 +421,7 @@ async function main(): Promise<void> {
   const enterBoat = (): void => {
     view.setMode('drive', { vehicle: 'molen.entities.watercraft.speedboat', force: true });
     help.textContent =
-      'W/S thrust / reverse · A/D helm · Space reverse thrust · hold Shift to anchor below walking speed · E dockside exit · V view';
+      'W/S thrust / reverse · A/D helm · Space reverse thrust · hold Shift to anchor below walking speed · R dockside exit · V view';
     canvas.focus();
   };
   document.getElementById('boat')?.addEventListener('click', enterBoat);
@@ -378,17 +431,150 @@ async function main(): Promise<void> {
   message.hidden = true;
   if (startMode === 'walk' || startMode === 'drive' || startMode === 'fly') enter(startMode);
   controls.disabled = false;
-  const controllerControls = createNavigationControls(view.input, {
-    container: controls,
-    focusTarget: canvas,
-    storageKey: 'molen:navigation-controls:v1',
+  view.input.map.onPress('page-help', () => {
+    help.hidden = !help.hidden;
   });
+  // The replay: the last seconds in a second view at Ultra, while this one waits.
+  const replayButton = document.createElement('button');
+  replayButton.type = 'button';
+  replayButton.textContent = 'Replay';
+  replayButton.title = 'Replay the last seconds (F9)';
+  controls.append(replayButton);
+  let replaying = false;
+  const openReplay = (): void => {
+    if (replaying) return;
+    const clip = view.recorder?.snapshot();
+    if (clip === undefined) {
+      show('Nothing recorded yet: play for a moment first');
+      return;
+    }
+    replaying = true;
+    view.setPaused(true);
+    openReplayDialog({
+      cameras: EARTH_PLAYBACK_CAMERAS.map((id) => ({ id, label: REPLAY_CAMERAS[id] })),
+      mount: (replayCanvas) =>
+        mountEarthView({
+          canvas: replayCanvas,
+          terrainSource,
+          content,
+          ambient,
+          workers,
+          overrides: [...view.overrides.list()],
+          quality: 'ultra',
+          audio: false,
+          camera: earthClipStart(clip),
+          playback: { clip },
+        }).then((replay) => {
+          window.__earthReplay = replay;
+          return replay;
+        }),
+      exportVideo: async (replay, settings, signal, onProgress) => {
+        const source = createClipVideoSource(replay, {
+          width: settings.width,
+          height: settings.height,
+          fps: 30,
+        });
+        try {
+          const result = await exportVideo(source, {
+            quality: settings.quality,
+            signal,
+            onProgress,
+          });
+          if (source.incompleteFrames.length > 0)
+            console.warn(
+              `${source.incompleteFrames.length} replay frames were drawn before their scene finished loading`,
+            );
+          return result.blob;
+        } finally {
+          source.dispose();
+        }
+      },
+      fileName: `earth-replay-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.mp4`,
+      onClose: () => {
+        window.__earthReplay = undefined;
+        replaying = false;
+        view.setPaused(false);
+        canvas.focus();
+      },
+    });
+  };
+  replayButton.addEventListener('click', openReplay);
+  view.input.map.onPress('page-replay', openReplay);
+  const closeControls = addControlsButton(view, controls, canvas);
   window.addEventListener('pagehide', (event) => {
     if (event.persisted) return;
     clearTimeout(hideTimer);
-    controllerControls.dispose();
+    closeControls();
     view.dispose();
   });
+}
+
+const CONTROL_SETTINGS_KEY = 'molen:input-settings:v1';
+
+/** How the replay dialog names its cameras. */
+const REPLAY_CAMERAS: Record<EarthPlaybackCamera, string> = {
+  recorded: 'As played',
+  chase: 'Chase',
+  flyby: 'Fly-by',
+  orbit: 'Orbit',
+};
+
+/** Stored controls, converting the retired controller dialog's save the first time. */
+function loadControlSettings(): unknown {
+  try {
+    const saved = localStorage.getItem(CONTROL_SETTINGS_KEY);
+    if (saved !== null) return JSON.parse(saved);
+    const old = localStorage.getItem('molen:navigation-controls:v1');
+    return old === null
+      ? undefined
+      : migrateNavigationControlsV1(JSON.parse(old), navigationControlCatalog());
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * A "Controls" button that opens the controls screen in a dialog. React and the screen load the
+ * first time it opens. Returns the function that removes them.
+ */
+function addControlsButton(
+  view: Awaited<ReturnType<typeof mountEarthView>>,
+  container: HTMLElement,
+  canvas: HTMLElement,
+): () => void {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Controls';
+  container.append(button);
+  const dialog = document.createElement('dialog');
+  dialog.setAttribute('aria-label', 'Controls');
+  dialog.style.cssText =
+    'box-sizing:border-box;width:min(1080px,calc(100vw - 24px));height:min(860px,calc(100dvh - 24px));padding:14px 16px;border:1px solid #607b8a;border-radius:12px;background:#0f1a22;color:#e8eef2;overflow:auto';
+  const host = document.createElement('div');
+  dialog.append(host);
+  document.body.append(dialog);
+  let unmount: (() => void) | undefined;
+  button.addEventListener('click', async () => {
+    if (dialog.open) return;
+    dialog.showModal();
+    const { mountControlsPanel } = await import('./controls-panel.js');
+    if (!dialog.open || unmount !== undefined) return;
+    unmount = mountControlsPanel(host, {
+      model: view.controls,
+      mode: view.mode === 'fly' ? 'pilot' : view.mode === 'orbit' ? 'camera' : view.mode,
+      onDone: () => dialog.close(),
+    });
+  });
+  dialog.addEventListener('close', () => {
+    unmount?.();
+    unmount = undefined;
+    canvas.focus();
+  });
+  return () => {
+    unmount?.();
+    dialog.remove();
+    button.remove();
+  };
 }
 
 /**

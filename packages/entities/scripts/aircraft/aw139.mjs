@@ -3,6 +3,15 @@
  */
 
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import {
+  bar,
+  lathe,
+  partPalette,
+  pedalGeometry,
+  place,
+  roundedBox,
+  tube,
+} from './cockpit-parts.mjs';
 import { glassDisplay } from './glass-display.mjs';
 import {
   beveledBox,
@@ -18,7 +27,14 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
-import { cabinShell } from './robinson-r44.mjs';
+import {
+  addParts,
+  authoredControl,
+  cabinShell,
+  gripBody,
+  posedKit,
+  turbineCollective,
+} from './robinson-r44.mjs';
 export const aw139Frame = () => ({
   heli: true,
   fighter: false,
@@ -229,14 +245,13 @@ export function buildAW139(s) {
       [2.2, 0.018],
       [0.52, 0.017],
     ])
-      d.rod(q(0.75, y, 0.022), q(-1.72, y, 0.022), r, metal);
+      d.rod(q(0.75, y, 0.03), q(-1.72, y, 0.03), r, metal);
     for (const z of [1.55, 0.73, -1.1])
       for (let i = 0; i < 14; i++)
         d.add(new T.SphereGeometry(0.0033, 5, 3), metal, q(z, 0.62 + i * 0.1, 0.001));
     for (const z of [1.75, 1.22, -0.9])
       d.rod(q(z, 0.99, 0.012), q(z + 0.15, 0.99, 0.012), 0.013, metal);
-    // Turned with the boom's taper so the whole name stays clear of the skin.
-    d.text('AW139', q(-4.6, 1.68, 0.02), 0.11, side * (Math.PI / 2 + 0.12), accent);
+    // Titles and registrations are livery lettering (liveries/aircraft/aw139.mjs).
     // Stub sponsons enclose the main-gear wells and carry the boarding step.
     const sg = group(root, `AW139-sponson-${side}`, [side * 1.3, 0.67, -1.1]),
       sd = detailKit(sg, 'sponson');
@@ -255,9 +270,10 @@ export function buildAW139(s) {
           ...Array.from({ length: 11 }, (_, k) => {
             const a = ((k - 5) * Math.PI) / 10,
               s = Math.sin(a);
+            // 2.5 cm deeper underneath than above: room for the stowed main wheel.
             return [
               side * w * Math.pow(Math.cos(a), 2 / 2.6),
-              0.015 + 0.175 * Math.sign(s) * Math.pow(Math.abs(s), 2 / 2.6),
+              0.015 + (s < 0 ? 0.2 : 0.175) * Math.sign(s) * Math.pow(Math.abs(s), 2 / 2.6),
             ];
           }),
           [-side * 0.36, 0.12],
@@ -265,12 +281,15 @@ export function buildAW139(s) {
       })),
       paint,
     );
-    sd.box([0.23, 0.015, 0.56], [side * 0.12, -0.166, -0.07], trim);
+    sd.box([0.23, 0.015, 0.56], [side * 0.12, -0.19, -0.07], trim);
     sd.finish();
-    d.rod([side * 1.18, 0.35, 0.4], [side * 1.44, 0.35, 0.4], 0.02, metal);
+    // The step's two arms rise to the rolled belly corner and end 3 cm inside the skin. They
+    // used to run level to where a flat cabin wall would be and stop in the air under the belly.
+    d.rod(q(0.4, 0.45, -0.03), [side * 1.44, 0.35, 0.4], 0.02, metal);
     d.rod([side * 1.44, 0.35, 0.4], [side * 1.44, 0.35, -0.9], 0.024, metal);
-    d.rod([side * 1.44, 0.35, -0.9], [side * 1.18, 0.35, -0.9], 0.02, metal);
-    d.box([0.055, 0.055, 0.07], q(1.37, 2.05, 0.02), side < 0 ? d.green : d.red);
+    d.rod([side * 1.44, 0.35, -0.9], q(-0.9, 0.45, -0.03), 0.02, metal);
+    // Lifted clear of the skin: at 0.02 their inner faces showed inside the cabin roof.
+    d.box([0.055, 0.055, 0.07], q(1.37, 2.05, 0.045), side < 0 ? d.green : d.red);
   }
   // Frame joints around the skin.
   for (const z of [1.55, 0.73, -1.1, -1.9, -2.85, -4.6, -6.3])
@@ -284,35 +303,50 @@ export function buildAW139(s) {
   // Broad integrated transmission fairing (JCG front photo): flanks leaning in slightly under a
   // rounded crown, its foot following the curved roof so no gap opens at the shoulders.
   const cowl = (z, w, b, t) => {
-    // The foot flares out into the roof before the flank rises (JCG front photo); the underside
-    // follows the roof, so no slab hangs inside the cabin.
-    const under = (x) => Math.min(b, shell.at(z, roof(z, x))[1] - 0.03),
-      foot = under(w * 1.12),
+    // The foot flares out into the roof before the flank rises (JCG front photo).
+    const foot = Math.min(b, shell.at(z, roof(z, w * 1.12))[1] - 0.03),
       y = t - (t - foot) * 0.62;
     return {
       z,
+      w,
+      foot,
+      arc: Array.from({ length: 13 }, (_, k) => {
+        const a = ((k - 6) * Math.PI) / 12,
+          s = Math.sin(a),
+          h = y + (t - y) * Math.pow(Math.cos(a), 2 / 2.6);
+        return [
+          w *
+            (1 - (0.08 * (h - foot)) / (t - foot)) *
+            Math.sign(s) *
+            Math.pow(Math.abs(s), 2 / 2.6),
+          h,
+        ];
+      }),
+    };
+  };
+  // The flank shape keeps its old feet (3 cm under the roof), but the flare tips now sit
+  // on the skin and the underside rides 15 mm over it, re-fitted every 0.2 m between
+  // the stations (each in-between arc on the old straight loft). The old straight underside
+  // dipped under the curved roof and hung in bands below the cabin ceiling.
+  const section = ({ z, w, foot, arc }) => {
+    const roofY = (x) => shell.at(z, roof(z, x))[1],
+      base = roofY(w * 1.12) + 0.001;
+    return {
+      z,
       points: [
-        [-w * 1.12, foot],
+        [-w * 1.12, base],
         [-w, foot + 0.07],
-        ...Array.from({ length: 13 }, (_, k) => {
-          const a = ((k - 6) * Math.PI) / 12,
-            s = Math.sin(a),
-            h = y + (t - y) * Math.pow(Math.cos(a), 2 / 2.6);
-          return [
-            w *
-              (1 - (0.08 * (h - foot)) / (t - foot)) *
-              Math.sign(s) *
-              Math.pow(Math.abs(s), 2 / 2.6),
-            h,
-          ];
-        }),
+        ...arc,
         [w, foot + 0.07],
-        [w * 1.12, foot],
-        ...[0.6, 0, -0.6].map((k) => [k * w, under(k * w) + 0.05]),
+        [w * 1.12, base],
+        ...[1, 0.85, 0.7, 0.55, 0.4, 0.2, 0, -0.2, -0.4, -0.55, -0.7, -0.85, -1].map((k) => [
+          k * w,
+          roofY(k * w) + 0.015,
+        ]),
       ],
     };
   };
-  const cowls = [
+  const stations = [
     cowl(2.0, 0.46, 2.12, 2.28),
     cowl(0.65, 0.71, 2.25, 2.89),
     cowl(0.26, 0.66, 2.25, 3.13),
@@ -321,6 +355,21 @@ export function buildAW139(s) {
     cowl(-2.78, 0.62, 2.18, 2.57),
     cowl(-3.2, 0.44, 2.13, 2.28),
   ];
+  const cowls = stations.flatMap((a, i) => {
+    const b = stations[i + 1];
+    if (!b) return [section(a)];
+    const n = Math.ceil((a.z - b.z) / 0.2);
+    return Array.from({ length: n }, (_, k) => {
+      const u = k / n,
+        mix = (p, q) => p + (q - p) * u;
+      return section({
+        z: mix(a.z, b.z),
+        w: mix(a.w, b.w),
+        foot: mix(a.foot, b.foot),
+        arc: a.arc.map((p, j) => p.map((c, m) => mix(c, b.arc[j][m]))),
+      });
+    });
+  });
   loft(d, cowls, paint);
   /** Half width of the fairing at station z and height y (its +X flank). */
   const cowlX = (z, y) => {
@@ -363,18 +412,23 @@ export function buildAW139(s) {
         );
     }
     // Photos: the outlets sit on the cowling flanks and splay aft-outboard (not rear "eyes").
-    const eg = group(root, `AW139-exhaust-${side}`, [side * 0.6, 2.53, -2.5]),
+    const eg = group(root, `AW139-exhaust-${side}`, [side * 0.53, 2.56, -2.5]),
       ed = detailKit(eg, 'exhaust');
     eg.rotation.order = 'YXZ';
     eg.rotation.y = -side * 0.5;
     eg.rotation.x = 0.1;
+    // A tall oval outlet faired into the flank (photos), not a round can standing off it.
     ed.add(
-      new T.CylinderGeometry(0.19, 0.2, 0.5, 20, 1, true).rotateX(Math.PI / 2),
+      new T.CylinderGeometry(0.19, 0.2, 0.5, 20, 1, true).rotateX(Math.PI / 2).scale(0.62, 1.12, 1),
       metal,
       [0, 0, 0],
     );
-    ed.add(new T.CircleGeometry(0.17, 20).rotateY(Math.PI), trim, [0, 0, -0.255]);
-    ed.ring(0.19, 0.02, [0, 0, -0.255], metal);
+    ed.add(
+      new T.CircleGeometry(0.17, 20).rotateY(Math.PI).scale(0.62, 1.12, 1),
+      trim,
+      [0, 0, -0.255],
+    );
+    ed.ring(0.19, 0.02, [0, 0, -0.255], metal).scale.set(0.62, 1.12, 1);
     ed.finish();
   }
   // Swept vertical fin, stabilizer and starboard four-blade tail rotor.
@@ -440,8 +494,11 @@ export function buildAW139(s) {
   const mast = group(root, 'AW139-mast', [0, 3.57, 0]);
   mast.rotation.x = (4 * Math.PI) / 180;
   const md = detailKit(mast, 'mast');
-  md.rod([0, -0.42, 0], [0, 0.01, 0], 0.085, metal);
+  // The mast runs 6 cm down into the fairing crown (its foot used to rest 2 cm over it), and
+  // the swashplate is a plate on the mast: its rim alone hung round the mast as a loose ring.
+  md.rod([0, -0.5, 0], [0, 0.01, 0], 0.085, metal);
   md.ring(0.27, 0.03, [0, -0.22, 0], metal, 'y');
+  md.add(new T.CylinderGeometry(0.255, 0.255, 0.035, 20), metal, [0, -0.22, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, 'hub');
@@ -452,7 +509,12 @@ export function buildAW139(s) {
     g.rotation.y = (-(i * 72 + 16) * Math.PI) / 180;
     dd.rod([0.1, 0, 0], [0.86, 0, 0], 0.054, metal);
     dd.rod([0.2, -0.23, 0.1], [0.72, -0.02, 0.1], 0.019, metal);
+    // Pitch horn from the blade grip to the head of the pitch link, which stopped 3 cm short.
+    dd.rod([0.72, 0, 0], [0.72, -0.02, 0.1], 0.017, metal);
     dd.rod([0.25, 0.04, -0.13], [0.7, 0.02, -0.17], 0.028, trim);
+    // Lug pinning the lead-lag damper's outer end to the blade grip: the damper ran out from
+    // the hub and stopped in the air 8 cm short of the blade root.
+    dd.rod([0.7, 0, 0], [0.7, 0.02, -0.17], 0.02, metal);
     wing(
       dd,
       [
@@ -468,25 +530,60 @@ export function buildAW139(s) {
     dd.finish();
   }
   rd.finish();
-  const gearNodes = [];
-  for (const [name, x, z, dual] of [
-    ['nose', 0, 3.08, true],
-    ['left', 1.52, -1.26, false],
-    ['right', -1.52, -1.26, false],
-  ]) {
-    const g = group(root, `AW139-gear-${name}`, [x, 0.55, z]),
-      gd = detailKit(g, 'gear');
-    gd.rod([0, 0.06, 0], [0, -0.3, 0], 0.04, metal);
-    gd.rod([0, 0.03, 0.22], [0, -0.23, 0], 0.026, paint);
-    for (const off of dual ? [-0.115, 0.115] : [0])
-      wheel(gd, [off, -0.29, 0], 0.26, dual ? 0.16 : 0.21, rubber, metal, paint);
-    gd.box([dual ? 0.32 : 0.26, 0.03, 0.39], [0, 0.06, -0.03], paint);
+  // Own retraction rig (the generic one folded the wheels out under the sponsons and the
+  // nose, in plain view with the gear up). The twin nose wheels fold forward into a well
+  // under the cockpit floor (closed over by a housing between the pedals); each main leg
+  // swings inboard about the sponson's outer lower edge and lays its wheel flat inside the
+  // sponson. Ground contact and wheel stations are unchanged.
+  const gearNodes = [],
+    gearBindings = [],
+    fold = (node, axis, angle) =>
+      gearBindings.push({
+        node,
+        source: 'gear',
+        property: 'rotation',
+        axis,
+        keys: [
+          [0, angle],
+          [0.15, angle],
+          [0.85, 0],
+          [1, 0],
+        ],
+        ease: 'smooth',
+      });
+  {
+    const g = group(root, 'AW139-gear-nose', [0, 0.595, 3.095]),
+      gd = detailKit(g, 'gear'),
+      axle = [0, -0.405, -0.015];
+    gd.rod([0, -0.02, 0], [0, axle[1] + 0.03, axle[2]], 0.036, metal);
+    gd.rod([0, -0.05, 0.2], [0, -0.24, -0.008], 0.022, paint);
+    gd.rod([-0.16, axle[1], axle[2]], [0.16, axle[1], axle[2]], 0.022, metal);
+    for (const off of [-0.1, 0.1])
+      wheel(gd, [off, axle[1], axle[2]], 0.19, 0.12, rubber, metal, paint);
     gd.finish();
     gearNodes.push(g.name);
+    fold(g.name, 'x', -Math.PI / 2);
+  }
+  for (const [name, side] of [
+    ['left', 1],
+    ['right', -1],
+  ]) {
+    const g = group(root, `AW139-gear-${name}`, [side * 1.64, 0.56, -1.26]),
+      gd = detailKit(g, 'gear'),
+      hub = [-side * 0.12, -0.325, 0];
+    gd.rod([-side * 0.01, -0.04, 0], [-side * 0.03, hub[1], 0], 0.03, metal);
+    gd.rod([-side * 0.03, hub[1], 0], hub, 0.024, metal);
+    gd.rod([0, -0.06, 0.24], [-side * 0.012, -0.2, 0], 0.02, paint);
+    wheel(gd, hub, 0.235, 0.17, rubber, metal, paint);
+    gd.finish();
+    gearNodes.push(g.name);
+    fold(g.name, 'z', (-side * Math.PI) / 2);
   }
   for (const side of [-1, 1]) {
-    d.rod(onRoof(3.12, side * 0.42, 0.02), onRoof(2.64, side * 0.78, 0.02), 0.012, trim);
-    d.rod(onRoof(2.64, side * 0.78, 0.02), onRoof(2.55, side * 0.96, 0.02), 0.008, trim);
+    // Wiper blade and arm: slim, as on the aircraft (2.4 cm thick they read as a frame bar
+    // across the windscreen from the seats).
+    d.rod(onRoof(3.12, side * 0.42, 0.014), onRoof(2.64, side * 0.78, 0.014), 0.006, trim);
+    d.rod(onRoof(2.64, side * 0.78, 0.014), onRoof(2.55, side * 0.96, 0.014), 0.005, trim);
     // Nose lamps sit flush on the radome, facing along its skin normal.
     const lamp = shell.headOn(side * 0.46, 0.71, 0.004),
       facing = new T.Quaternion().setFromUnitVectors(
@@ -502,7 +599,11 @@ export function buildAW139(s) {
   d.rod([0, 1.98, -5.47], [0, 2.2, -5.65], 0.012, paint);
   d.box([0.055, 0.06, 0.055], [0, 2.23, -3.03], d.red);
   d.finish();
-  const interior = cockpit(root, { paint, accent, trim, metal }, shell);
+  const interior = cockpit(root, { paint, accent, trim, metal }, shell, [
+    ...panes,
+    ...eyebrows,
+    ...windows,
+  ]);
   cleanGeometry(root);
   return {
     root,
@@ -516,7 +617,7 @@ export function buildAW139(s) {
       gearNodes,
       flaps: [],
       ailerons: [],
-      animation: { bindings: [] },
+      animation: { bindings: gearBindings },
       interior,
     },
   };
@@ -533,10 +634,11 @@ function wheel(d, p, r, w, rubber, metal, paint) {
     d.ring(r * 0.4, 0.009, [p[0] + s * w * 0.57, p[1], p[2]], metal, 'x');
   }
 }
-function cockpit(root, m, shell) {
+function cockpit(root, m, shell, apertures) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'AW139-cockpit'),
     bindings = [],
+    derived = {},
     face = mat('AW139-panel', '#3b4244'),
     seat = mat('AW139-seats', '#777d7a'),
     belt = mat('AW139-harness', '#444b4b'),
@@ -605,20 +707,30 @@ function cockpit(root, m, shell) {
           d.ivory,
         );
       }
-    } else glassDisplay(d, x, y, z - 0.023, w, h, kind);
+    } else
+      glassDisplay(
+        d,
+        x,
+        y,
+        z - 0.023,
+        w,
+        h,
+        kind,
+        kind === 'attitude'
+          ? { parent: cabin, name: `AW139-pfd-${u}`, bindings, derived }
+          : undefined,
+      );
     for (const side of [-1, 1])
       for (let i = 0; i < 6; i++)
         d.box([0.009, 0.014, 0.01], [x + side * 0.092, y + 0.092 - i * 0.037, z - 0.047], face);
-    if (kind === 'attitude') {
-      const g = group(cabin, `AW139-horizon-${u}`, [x, y + 0.04, z - 0.068]),
-        dd = detailKit(g, 'horizon');
-      dd.box([0.056, 0.0015, 0.001], [0, 0, 0], dd.amber);
-      dd.finish();
-      bindings.push({ node: g.name, source: 'roll', property: 'rotation', axis: 'z', scale: -1 });
-    }
   }
   glassDisplay(d, px(648), py(1430), z - 0.023, 0.193, 0.137, 'map');
-  glassDisplay(d, px(744), py(1381), z - 0.023, 0.044, 0.049, 'attitude');
+  glassDisplay(d, px(744), py(1381), z - 0.023, 0.044, 0.049, 'attitude', {
+    parent: cabin,
+    name: 'AW139-standby',
+    bindings,
+    derived,
+  });
   for (const [u, v] of [
     [547, 1503],
     [746, 1503],
@@ -628,15 +740,36 @@ function cockpit(root, m, shell) {
       for (const dx of [-15, 15]) pt.knob(px(u + dx), py(v + dy), z - 0.04, 0.009);
   }
   pt.gauge(px(552), py(1381), z - 0.019, 0.022, undefined, false);
-  pt.gauge(px(744), py(1430), z - 0.019, 0.022, undefined, false);
   for (const u of [372, 483, 855, 967]) {
     d.box([0.06, 0.012, 0.008], at(u, 1384, -0.025), d.dark);
     d.text('AW139', at(u, 1384, -0.032), 0.005, Math.PI, d.ivory);
   }
-  d.box([0.066, 0.065, 0.02], at(747, 1470, -0.02), m.trim);
-  for (let r = 0; r < 5; r++)
-    for (let c = 0; c < 5; c++)
-      d.box([0.006, 0.006, 0.006], at(734 + c * 6, 1458 + r * 6, -0.033), d.ivory);
+  // Landing-gear panel under the standby instrument, right of the chart display (Ahunt CC0 panel
+  // photo): the wheel-knob lever in its slot, three down-and-locked lamps above it.
+  d.box([0.066, 0.1, 0.012], at(747, 1428, -0.006), m.trim);
+  d.box([0.012, 0.055, 0.003], at(747, 1440, -0.0135), d.dark);
+  for (const du of [-12, 0, 12])
+    d.add(new T.CircleGeometry(0.0045, 12).rotateY(Math.PI), d.green, at(747 + du, 1408, -0.0125));
+  d.text('LDG GEAR', at(747, 1417, -0.0125), 0.0055, Math.PI, d.ivory);
+  const { d: gear } = authoredControl(cabin, 'AW139-gear-lever', at(747, 1440, -0.014), [0, 0, 0], {
+    action: 'gear',
+    motion: { property: 'rotation', axis: 'x', scale: -0.7, offset: 0.35 },
+  });
+  // The lever out of its slot to a wheel-shaped knob with the red in-transit lamp in its hub.
+  addParts(gear, [
+    [m.metal, bar([0, 0, 0], [0, 0, -0.062], 0.005, 12)],
+    [m.metal, place(roundedBox([0.012, 0.014, 0.016], 0.003), [0, 0, -0.005])],
+    [gear.ivory, place(new T.TorusGeometry(0.019, 0.007, 6, 18), [0, 0, -0.07])],
+    [
+      gear.ivory,
+      place(new T.CylinderGeometry(0.014, 0.014, 0.011, 16), [0, 0, -0.07], [Math.PI / 2, 0, 0]),
+    ],
+    [
+      gear.red,
+      place(new T.CylinderGeometry(0.008, 0.008, 0.012, 12), [0, 0, -0.07], [Math.PI / 2, 0, 0]),
+    ],
+  ]);
+  gear.finish();
   // Long sloped center console: twin FMS CDUs, engine levers, audio and flight controls.
   const pg = group(cabin, 'AW139-pedestal', [0, 1.15, 2.9]);
   pg.rotation.x = 1;
@@ -657,10 +790,47 @@ function cockpit(root, m, shell) {
         );
       }
   }
-  for (const x of [-0.055, 0.055]) {
-    pd.box([0.033, 0.16, 0.022], [x, -0.135, -0.06], face);
-    pd.rod([x, -0.1, -0.08], [x, -0.09, -0.14], 0.009, m.metal);
-    pd.box([0.027, 0.03, 0.024], [x, -0.09, -0.15], pd.red);
+  // The two engine control levers in their gate at the head of the console (OFF / FLIGHT),
+  // red-knobbed as in the panel photograph; together they are the engine master.
+  for (const [n, x] of [
+    [1, 0.055],
+    [2, -0.055],
+  ]) {
+    pd.box([0.036, 0.17, 0.022], [x, -0.135, -0.06], face);
+    pd.box([0.008, 0.13, 0.002], [x, -0.125, -0.0715], pd.dark);
+    pd.text(`ENG ${n}`, [x, -0.215, -0.0715], 0.0065, Math.PI, pd.ivory);
+    const { d: lever } = authoredControl(
+      pg,
+      `AW139-ecl-${n}`,
+      [x, -0.1, -0.072],
+      [-Math.PI / 2, 0, 0],
+      {
+        action: 'engine',
+        motion: { property: 'rotation', axis: 'x', scale: 0.6, offset: -0.3 },
+      },
+    );
+    addParts(lever, [
+      [m.metal, place(roundedBox([0.008, 0.06, 0.014], 0.002), [0, 0.03, 0])],
+      [
+        lever.red,
+        lathe(
+          [
+            [0.006, 0],
+            [0.013, 0.004],
+            [0.0145, 0.012],
+            [0.013, 0.026],
+            [0.009, 0.031],
+            [0, 0.032],
+          ],
+          18,
+        ).translate(0, 0.058, 0),
+      ],
+      [
+        lever.ivory,
+        place(new T.TorusGeometry(0.0143, 0.0011, 4, 18), [0, 0.068, 0], [Math.PI / 2, 0, 0]),
+      ],
+    ]);
+    lever.finish();
   }
   for (let r = 0; r < 4; r++)
     for (const x of [-0.2, -0.1, 0.1, 0.2]) {
@@ -673,18 +843,44 @@ function cockpit(root, m, shell) {
         pd.ivory,
       );
     }
-  pd.rod([0.27, -0.17, -0.065], [0.27, -0.1, -0.14], 0.011, m.metal);
-  pd.box([0.025, 0.1, 0.025], [0.27, -0.1, -0.15], pd.red);
+  pd.add(bar([0.27, -0.17, -0.065], [0.27, -0.1, -0.14], 0.008, 12), m.metal);
+  pd.add(place(roundedBox([0.024, 0.1, 0.024], 0.008), [0.27, -0.1, -0.15]), pd.red);
   pd.finish();
-  // Cabin deck trimmed to the rolled-under belly corners of the shell.
+  // Cabin deck trimmed to the rolled-under belly corners of the shell. It runs on under the
+  // pedals to the nose bay: ending at 2.75 it left the nose gear in view from the seats.
   fittedFloor(
     d,
-    [-2.3, -1.8, -1, 0, 1, 1.5, 2.22, 2.6, 3].map((q) => ({
+    [-2.3, -1.8, -1, 0, 1, 1.5, 2.22, 2.6, 3, 3.4, 3.8].map((q) => ({
       z: q,
       points: Array.from({ length: 48 }, (_, j) => shell.at(q, -0.5 + j / 48).slice(0, 2)),
     })),
     m.trim,
-    { y: 0.6025, front: 2.75, back: -2.11, width: 2.02, thickness: 0.045 },
+    { y: 0.6025, front: 3.74, back: -2.11, width: 2.02, thickness: 0.045 },
+  );
+  // Dark trim 2 cm inside the skin, open at every window, with reveals round each opening: from
+  // the crew seats the windscreen post, roof, door skins and nose read as the dark interior of the
+  // panel photograph instead of the white exterior paint seen from behind.
+  shell.build(
+    d,
+    face,
+    apertures.map((poly) => ({ poly, material: null })),
+    shell.samples(0.4).filter((q) => q > -1.55),
+    22,
+    0.02,
+  );
+  for (const poly of apertures) shell.reveal(d, poly, 0.021, face);
+  // Nose-wheel well housing between the pedal sets: the twin wheels fold forward into it.
+  beveledBox(d, [0.44, 0.22, 0.66], [0, 0.71, 3.42], face, 0.03);
+  // Bulkhead behind the last seat row: the cabin used to open straight down the tail boom to
+  // the fin.
+  sheet(
+    d,
+    Array.from({ length: 40 }, (_, j) => {
+      const [x, y] = shell.at(-1.52, -0.5 + j / 40);
+      return [x * 0.985, 1.3 + (y - 1.3) * 0.985, -1.52];
+    }),
+    face,
+    [0, 0, 1],
   );
   const addSeat = (x, y, z) => {
     const sd = detailKit(cabin, 'AW139-seat');
@@ -711,22 +907,45 @@ function cockpit(root, m, shell) {
   for (const side of [-1, 1]) {
     const x = side * 0.48;
     addSeat(x, 0.95, 2.05);
+    // Cranked cyclic under the AW139 grip: a tall body with the SAS and trim release buttons
+    // down its front, a forward-canted head with two beepers and the red guarded release.
     const cg = group(cabin, `AW139-cyclic-${side}`, [x, 0.59, 2.4]),
       cd = detailKit(cg, 'cyclic');
-    outline(
-      cd,
+    addParts(cd, [
       [
-        [0, 0, 0],
-        [0, 0.32, 0],
-        [0, 0.46, -0.08],
-        [0, 0.6, -0.08],
+        m.trim,
+        lathe(
+          [
+            [0, 0],
+            [0.055, 0],
+            [0.052, 0.016],
+            [0.038, 0.027],
+            [0.036, 0.04],
+            [0.025, 0.055],
+            [0.021, 0.07],
+            [0, 0.07],
+          ],
+          18,
+          28,
+        ),
       ],
-      0.018,
-      m.trim,
-      false,
-    );
-    beveledBox(cd, [0.075, 0.14, 0.07], [0, 0.63, -0.08], m.trim, 0.012);
-    cd.box([0.025, 0.025, 0.018], [0, 0.67, -0.125], cd.red);
+      [
+        cd.dark,
+        tube(
+          [
+            [0, 0.05, 0],
+            [0, 0.31, 0],
+            [0, 0.37, -0.035],
+            [0, 0.45, -0.075],
+            [0, 0.5, -0.08],
+            [0, 0.55, -0.08],
+          ],
+          0.015,
+          14,
+        ),
+      ],
+    ]);
+    aw139Grip(posedKit(cd, [0, 0.545, -0.08]));
     cd.finish();
     bindings.push(
       { node: cg.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.15 },
@@ -734,15 +953,18 @@ function cockpit(root, m, shell) {
     );
     const lg = group(cabin, `AW139-collective-${side}`, [x + 0.26, 0.8, 1.83]),
       ld = detailKit(lg, 'collective');
-    ld.rod([0, 0, 0], [0, 0.24, 0.37], 0.023, m.trim);
-    beveledBox(ld, [0.1, 0.065, 0.17], [0, 0.25, 0.4], m.trim, 0.01);
+    turbineCollective(posedKit(ld, [0, 0, 0], [Math.atan2(0.37, 0.24), 0, 0]), {
+      head: 'aw139',
+      length: 0.5,
+      side: -1,
+    });
     ld.finish();
     bindings.push({ node: lg.name, source: 'power', property: 'rotation', axis: 'x', scale: -0.4 });
     for (const j of [-1, 1]) {
-      const g = group(cabin, `AW139-pedal-${side}-${j}`, [x + j * 0.13, 0.68, 3.06]),
+      // Broad pedals with toe brakes for the wheels, hung from the pedal box under the panel.
+      const g = group(cabin, `AW139-pedal-${side}-${j}`, [x + j * 0.13, 0.69, 3.06]),
         dd = detailKit(g, 'pedal');
-      dd.box([0.14, 0.04, 0.08], [0, 0, 0], m.metal);
-      dd.rod([0, 0, 0], [0, -0.09, 0.08], 0.014, m.trim);
+      pedalGeometry(dd, { style: 'airliner', side: j, scale: 0.78, lean: 0.3 });
       dd.finish();
       bindings.push({
         node: g.name,
@@ -762,11 +984,75 @@ function cockpit(root, m, shell) {
   for (let i = 0; i < 5; i++)
     for (const x of [-0.055, 0.055]) {
       od.box([0.04, 0.008, 0.08], [x, -0.025, -0.27 + i * 0.13], face);
+      // Behind the crew's heads: plain levers are enough here.
       od.rod([x, -0.03, -0.27 + i * 0.13], [x, -0.06, -0.25 + i * 0.13], 0.004, m.metal);
     }
   od.finish();
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  return { nodes: ['cockpit'], bindings, derived };
+}
+
+/** The AW139 cyclic grip from its base (+Y up, trigger forward +Z, the pilot at -Z). */
+function aw139Grip(d) {
+  const P = partPalette();
+  const parts = [
+    [
+      P.alloy,
+      lathe(
+        [
+          [0, 0],
+          [0.019, 0],
+          [0.02, 0.014],
+          [0, 0.014],
+        ],
+        16,
+      ),
+    ],
+    [
+      P.grip,
+      gripBody([
+        [0.012, 0, 0.019, 0.022, 2],
+        [0.05, 0.004, 0.021, 0.025, 2],
+        [0.1, 0.008, 0.021, 0.026, 2.1],
+        [0.13, 0.016, 0.024, 0.03, 2.4],
+        [0.152, 0.026, 0.029, 0.036, 2.8],
+        [0.17, 0.032, 0.028, 0.034, 2.8],
+        [0.178, 0.034, 0.016, 0.02, 2.4],
+      ]),
+    ],
+    // Head: red guarded release, two beepers and the trim release.
+    [P.red, place(roundedBox([0.018, 0.004, 0.026], 0.0015), [0.008, 0.18, 0.03], [0.3, 0, 0])],
+    [P.black, place(new T.CylinderGeometry(0.0065, 0.0075, 0.006, 16), [-0.01, 0.18, 0.04])],
+    [P.black, place(new T.CylinderGeometry(0.0055, 0.0065, 0.006, 16), [-0.008, 0.176, 0.016])],
+    [
+      P.black,
+      place(
+        new T.CylinderGeometry(0.0055, 0.0055, 0.008, 14),
+        [0.004, 0.164, 0.002],
+        [Math.PI / 2, 0, 0],
+      ),
+    ],
+    // Radio trigger.
+    [
+      P.black,
+      tube(
+        [
+          [0, 0.128, 0.044],
+          [0, 0.116, 0.054],
+          [0, 0.104, 0.05],
+        ],
+        0.0055,
+        10,
+      ),
+    ],
+  ];
+  // SAS and trim release buttons down the front of the body.
+  for (const y of [0.085, 0.06])
+    parts.push([
+      P.red,
+      place(new T.CylinderGeometry(0.0055, 0.0055, 0.006, 14), [0, y, 0.031], [Math.PI / 2, 0, 0]),
+    ]);
+  addParts(d, parts);
 }
 
 /** Convex (z, y) outline with every corner rounded off `r` along both of its edges. */

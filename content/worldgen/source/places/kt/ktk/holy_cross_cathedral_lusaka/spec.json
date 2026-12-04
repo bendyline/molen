@@ -1,0 +1,241 @@
+{
+  "id": "holy_cross_cathedral_lusaka",
+  "assetId": "molen.worldgen.structure.holy_cross_cathedral_lusaka",
+  "title": "Cathedral of the Holy Cross",
+  "category": "cathedral",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.30361,
+    "latitude": -15.41878
+  },
+  "visualBrief": "Cathedral Hill’s brick-and-concrete nave, ribbed glazing, copper roof and cylindrical brick entrance tower.",
+  "size": [
+    42.35000038146973,
+    24.450000405311584,
+    87.57999801635742
+  ],
+  "actualBounds": {
+    "min": [
+      -19.649999618530273,
+      -1.850000023841858,
+      -45.29999923706055
+    ],
+    "max": [
+      22.700000762939453,
+      22.600000381469727,
+      42.279998779296875
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the west-facing nave and entrance along the retained shell. +X points along the cross-nave axis toward the south.",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Church history documents the 1962 cathedral and copper roof with multicolored glazing.",
+    "The west approach and high pale concrete detail are known from two independent published exterior photographs."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://scielo.org.za/scielo.php?pid=S1017-04992021000100007&script=sci_arttext",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Holy_Cross,_Lusaka,_exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:Anglican_Cathedral_of_the_Holy_Cross,_Lusaka.jpg",
+    "https://mapcarta.com/W1422882767"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.30361,
+      -15.41878
+    ],
+    "heading": -1.4334550493586546,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1422882767",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The paired long sides of the named W1422882767 fix the signed nave axis. The western portal and cylindrical tower follow the documented west approach. Attached low wings remain in the same mapped shell."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof flanges, glazing spacing, tower and stair details are approximate from credited exterior views.",
+    "The retained W1422882767 footprint controls the main nave and approximate low wing envelopes. Surrounding buildings, roads and drives remain independent.",
+    "The ordinary terrain has effective native zoom-13 resolution and slopes across the cathedral hill."
+  ],
+  "qaCameras": [
+    {
+      "name": "western-approach",
+      "position": [
+        39,
+        17,
+        61
+      ],
+      "lookAt": [
+        0,
+        8,
+        10
+      ],
+      "fov": 53
+    },
+    {
+      "name": "copper-nave-and-glazing",
+      "position": [
+        -48,
+        27,
+        18
+      ],
+      "lookAt": [
+        0,
+        9,
+        -4
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -53,
+        30,
+        -71
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kt/ktk/holy_cross_cathedral_lusaka/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.87
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.82
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Colored cathedral glazing",
+        "roughness": 0.45
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.87
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Colored cathedral glazing",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.87
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Colored cathedral glazing",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3724,
+    "vertices": 7268,
+    "materials": 5,
+    "bytes": 309604,
+    "sha256": "sha256:d0d0ff5add192145e62f4cd404ad532c64321c9eba4bd8ffa4c241d2db396c91"
+  }
+}

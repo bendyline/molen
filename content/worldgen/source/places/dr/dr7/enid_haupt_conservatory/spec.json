@@ -1,0 +1,198 @@
+{
+  "id": "enid_haupt_conservatory",
+  "assetId": "molen.worldgen.structure.enid_haupt_conservatory",
+  "title": "Enid A. Haupt Conservatory",
+  "category": "conservatory",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.88194,
+    "latitude": 40.86389
+  },
+  "visualBrief": "The tall white-framed double dome above the Palm House anchors ten low curved and hipped glasshouses in the C-shaped complex.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the Palm House porch and formal lawn. The wings turn toward local −Z.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "completed": 1902,
+    "glasshouses": 11,
+    "mainHouseDiameterFeet": 100,
+    "mainHouseHeightFeet": 90,
+    "totalSpanFeet": 512,
+    "publishedPalmHouseMainBays": 20,
+    "baseMinMeters": -1.87,
+    "modelTopMeters": 27.43
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.nybg.org/garden/conservatory/palm-dome-restoration/",
+    "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1998-issue-1.pdf#page=15",
+    "https://s-media.nyc.gov/agencies/lpc/lp/0481.pdf#page=1",
+    "https://www.conservatoryheritage.org/historic-conservatories-library/20-century/project-four-ke6bp",
+    "https://www.nybg.org/join-support/donate-today/",
+    "https://mapcarta.com/W284835739",
+    "https://en.wikipedia.org/wiki/Enid_A._Haupt_Conservatory",
+    "https://whc.unesco.org/en/statesparties/us/",
+    "https://www.nybg.org/content/uploads/2026/06/2025-NYBG-Accessibility-Guide-ADA.pdf#page=2"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -73.88193677897618,
+      40.86393541752364
+    ],
+    "heading": 2.133,
+    "elevation": 31.63155464567069,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/284835739",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/dr7/enid_haupt_conservatory/models/victorian-glasshouse.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.56,
+            "metallic": 0.12
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.14,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.72
+            ]
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.56,
+            "metallic": 0.12
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.14,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.72
+            ]
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The gallery lengths, arc roofs and local porch proportions were interpreted from the documented overall plan and restoration photography. Landings, pools, planting and glasshouse interiors are outside the model.",
+    "The offline geometry review shows tinted glazing as opaque. The shared frame materials and translucent glazing are supplied in the model for browser review."
+  ],
+  "qaCameras": [
+    {
+      "name": "lawn",
+      "position": [
+        30,
+        20,
+        113
+      ],
+      "lookAt": [
+        0,
+        8,
+        -8
+      ],
+      "fov": 52
+    },
+    {
+      "name": "pools",
+      "position": [
+        -65,
+        45,
+        -112
+      ],
+      "lookAt": [
+        0,
+        8,
+        -12
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    164.63199615478516,
+    29.300000309944153,
+    69.57993507385254
+  ],
+  "actualBounds": {
+    "min": [
+      -79.39299774169922,
+      -1.8700000047683716,
+      -53.20993423461914
+    ],
+    "max": [
+      85.23899841308594,
+      27.43000030517578,
+      16.3700008392334
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10625,
+    "vertices": 23263,
+    "materials": 3,
+    "bytes": 967332,
+    "sha256": "sha256:a67702d16889ba6497d168066626b467d5695eb485731141167f88e72d5cbae5"
+  }
+}

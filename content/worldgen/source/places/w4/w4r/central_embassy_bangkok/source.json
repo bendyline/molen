@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.central_embassy_bangkok",
+  "kind": "static-structure",
+  "title": "Central Embassy and Park Hyatt Bangkok",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.central_embassy_bangkok",
+        "output": "assets/places/w4/w4r/central_embassy_bangkok/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e068efa115102aa84d93871079a590a189cb4b105264adfdadb38bcf9ede0b4c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/central-embassy.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

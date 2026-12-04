@@ -93,7 +93,11 @@ const off = input.onPress('flaps.fullUp', () => sendCommand('flaps', { position:
 ```
 
 These indices are examples, not universal controller layouts. Use discovery/learning to bind
-actual hardware. `getProfile(name)` returns a detached JSON-compatible profile (`getProfile()` reads the active one);
+actual hardware. A binding's `device` narrows it to one controller: `id` (the browser's
+`Gamepad.id`), `index`, or `mapping`. `mapping: 'standard'` matches only pads the browser lays
+out as the standard gamepad, where axes 2 and 3 are the right stick. `mapping: ''` matches only
+other devices. Bind standard-layout assumptions this way, so a flight stick's throttle on the same
+axis index is left alone. `getProfile(name)` returns a detached JSON-compatible profile (`getProfile()` reads the active one);
 `defineProfile(name, profile)` validates and replaces it atomically. Pass `undefined` for the root
 profile. `profileNames()` lists named profiles; `activeProfile` is the selection.
 `onProfilesChanged` lets custom UI observe selection or definition changes.
@@ -163,7 +167,10 @@ Replay recorded commands, not live hardware samples.
 
 ## Optional React editor
 
-Install `@bendyline/molen-input-react` alongside React 18 or 19. `InputRemapper` is controlled and
+Install `@bendyline/molen-input-react` alongside React 18 or 19. For a complete controls screen
+(modes, keys and controllers together, recognized devices, guided setup, theming) use
+`ControlSettings`; see [Controllers and the controls screen](controllers.md). `InputRemapper`,
+below, is the raw profile editor that screen offers under Advanced. It is controlled and
 unstyled: hosts supply the profile, action labels and callbacks. It offers key/button/axis
 learning, raw device readings, manual axis/button selection, thresholds, calibration, inversion,
 dead zones, response curves, removal, and optional save/reset buttons. Escape cancels learning;
@@ -218,30 +225,18 @@ React dependency. No storage writes or permission prompts occur unless the host 
 
 ## Navigation controller settings
 
-World Explorer and the Earth view sample expose **Controllers (N)** beside their navigation
-buttons. Open it, press a controller button if no device is listed, then move the stick and read
-the numbered axes. Choose the relevant profile (`pilot` for an aircraft), assign axes and buttons,
-and use **Reverse axis** or **Dead zone** as needed. Assign a throttle slider to
-**Throttle / collective (absolute lever)**; its position sets power directly. **Done** resumes
-gameplay; **Save** remembers all profiles in this browser. **Reset profile** restores the default
-gamepad layout; save again to retain the reset. Keyboard controls remain available.
+World Explorer and the Earth view sample have a **Controls** button beside their navigation
+buttons. It opens the controls screen: each mode's actions with their keys and controller
+bindings, live meters, **+** to bind whatever you press or move next, the connected controllers
+(recognized ones map their levers and switches themselves) and guided setup for the rest. See
+[Controllers and the controls screen](controllers.md) to add it to your own host, store a player's
+settings, recognize controllers and add your own actions.
 
-Custom navigation hosts can mount the same framework-free editor:
+`createNavigationControls`, the earlier framework-free "Joystick and controller settings" dialog,
+still works but is deprecated. `migrateNavigationControlsV1` from
+`@bendyline/molen-client/controllers` converts what it saved.
 
-```ts
-import { createNavigationControls } from '@bendyline/molen-client/navigation';
-
-const controls = createNavigationControls(input, {
-  container: toolbar,
-  focusTarget: canvas,
-  storageKey: 'my-app:controls:v1', // optional; enables Save and restores saved profiles
-});
-// On host disposal: controls.dispose();
-```
-
-Here `input` is the host's `NavigationInputSource`. Continue calling `input.read(dt)` every frame.
-The modal editor suspends gameplay while polling devices, then restores canvas focus on close.
-Mappings are saved by browser device ID; identical devices can share an ID. The selected editor
-profile does not change the gameplay mode. `nav-power` uses a `unit` axis; the optional
-`NavigationInput.pilot.power` is absent while that axis is disconnected or input is suspended,
-so hosts can retain the existing throttle setting. Zero is a valid connected lever reading.
+`nav-power` and the other levers (`nav-propeller`, `nav-mixture`, the per-engine levers) use
+`unit` axes; their `NavigationInput.pilot` fields are absent while the lever is disconnected or
+input is suspended, so hosts can retain the existing setting. Zero is a valid connected lever
+reading.

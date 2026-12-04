@@ -6,6 +6,7 @@
 
 import { fleetCatalogSchema } from '@bendyline/molen-ambient/kernel';
 import { type AssetProvider, decodeStarCatalog, type SkyStar } from '@bendyline/molen-client';
+import type { DioramaDefinition } from '@bendyline/molen-dioramas/client';
 import {
   createTypeLibrary,
   type TypeChecks,
@@ -63,6 +64,11 @@ import {
   wildlifeRangesSchema,
 } from '@bendyline/molen-worldgen-earth/kernel';
 import { createEarthAirports, type EarthAirportIndex, type EarthAirports } from './airports';
+import {
+  type EarthDioramaSceneCatalog,
+  type EarthDioramaSceneLoadOptions,
+  readEarthDioramaScenes,
+} from './diorama-scenes';
 import type { EarthFleetContent } from './fleet';
 import { type EarthLandcoverPatches, readEarthLandcoverPatches } from './landcover-patches';
 import { withModelArchives } from './model-archives';
@@ -241,6 +247,25 @@ export interface EarthContent {
   worldgenError?: string;
   /** The star catalog, read from the sky pack on first use (empty without one). */
   stars(): Promise<SkyStar[]>;
+  /**
+   * The diorama scenes of the open packs (those that provide `scenes` with `diorama-bounds`, as
+   * the `molen.dioramas` pack does), by the ref an override's `scene.ref` or
+   * `view.dioramas.add({ ref })` names them with: each scene's directory name. Scripted and
+   * data-only alike; `<pack id>/<name>` also names one. The packs' own demo placements are never
+   * placed: a scene plays only where a host puts it.
+   */
+  dioramaScenes: readonly string[];
+  /**
+   * The subset of `dioramaScenes` without scripts: what a view mounted with
+   * `dioramas: { allowScripts: false }` can play (`view.dioramas.scenes()` there).
+   */
+  dataDioramaScenes: readonly string[];
+  /**
+   * Load a scene of the open packs by ref: its manifest (with its scripts read in, when it has
+   * any and they are allowed), its bounds and `options.config`. Rejects for an unknown ref, and
+   * for a scripted scene with `allowScripts: false`.
+   */
+  dioramaScene(ref: string, options?: EarthDioramaSceneLoadOptions): Promise<DioramaDefinition>;
 }
 
 export interface LoadEarthContentOptions {
@@ -312,18 +337,24 @@ interface GlyphAtlasSource {
 /**
  * What sets mapped names on storefront signs: the Earth pack's sign looks, and the glyph atlases
  * of every open pack (the Earth pack's Latin faces first, then, in the order opened, any a region
- * pack adds for its own scripts). Absent, or unreadable, signs keep their descriptor text.
+ * pack adds for its own scripts). Absent, or unreadable, signs keep their descriptor text. With
+ * them, the pack's regional signage and invented advertisers, when it has them.
  */
 async function readSignContent(
   earth: Pack,
   opened: readonly Pack[],
   warn: (message: string) => void,
-): Promise<{ signLooks: unknown; glyphs: GlyphAtlasSource[] } | undefined> {
+): Promise<
+  | { signLooks: unknown; glyphs: GlyphAtlasSource[]; signage?: unknown; advertisers?: unknown }
+  | undefined
+> {
   const looksPath = earth.manifest.provides['sign-looks']?.[0];
   if (looksPath === undefined) return undefined;
+  const signagePath = earth.manifest.provides.signage?.[0];
+  const advertisersPath = earth.manifest.provides.advertisers?.[0];
   try {
     const packs = [earth, ...opened.filter((pack) => pack !== earth)];
-    const [signLooks, glyphs] = await Promise.all([
+    const [signLooks, glyphs, signage, advertisers] = await Promise.all([
       earth.readJson(looksPath),
       Promise.all(
         packs.flatMap((pack) =>
@@ -336,8 +367,17 @@ async function readSignContent(
           ),
         ),
       ),
+      signagePath !== undefined ? earth.readJson(signagePath) : undefined,
+      advertisersPath !== undefined ? earth.readJson(advertisersPath) : undefined,
     ]);
-    return glyphs.length > 0 ? { signLooks, glyphs } : undefined;
+    return glyphs.length > 0
+      ? {
+          signLooks,
+          glyphs,
+          ...(signage !== undefined ? { signage } : {}),
+          ...(advertisers !== undefined ? { advertisers } : {}),
+        }
+      : undefined;
   } catch (error) {
     warn(`storefront names unavailable: ${(error as Error).message}`);
     return undefined;
@@ -404,19 +444,39 @@ async function readWorldgen(
     landmarks: { catalog, models },
     businesses,
     ...(signs !== undefined
-      ? { signLooks: signs.signLooks, glyphs: signs.glyphs.map((source) => source.doc) }
+      ? {
+          signLooks: signs.signLooks,
+          glyphs: signs.glyphs.map((source) => source.doc),
+          ...(signs.signage !== undefined ? { signage: signs.signage } : {}),
+          ...(signs.advertisers !== undefined ? { advertisers: signs.advertisers } : {}),
+        }
       : {}),
   };
   let places: PlacesContent;
   try {
     places = createPlacesContent(placesDocs);
   } catch (error) {
-    // Bad sign content costs the names, not the buildings.
     if (signs === undefined) throw error;
-    warn(`storefront names unavailable: ${(error as Error).message}`);
-    delete placesDocs.signLooks;
-    delete placesDocs.glyphs;
-    places = createPlacesContent(placesDocs);
+    // A bad signage document costs the regional sign forms and boards; bad looks or glyphs, the
+    // names. Neither costs the buildings.
+    let recovered: PlacesContent | undefined;
+    if (placesDocs.signage !== undefined) {
+      delete placesDocs.signage;
+      delete placesDocs.advertisers;
+      try {
+        recovered = createPlacesContent(placesDocs);
+        warn(`regional signage unavailable: ${(error as Error).message}`);
+      } catch {
+        recovered = undefined;
+      }
+    }
+    if (recovered === undefined) {
+      warn(`storefront names unavailable: ${(error as Error).message}`);
+      delete placesDocs.signLooks;
+      delete placesDocs.glyphs;
+      recovered = createPlacesContent(placesDocs);
+    }
+    places = recovered;
   }
   const glyphSet = places.signs?.glyphs;
   let pixels: Promise<{ width: number; height: number; data: Uint8Array }> | undefined;
@@ -738,6 +798,8 @@ export async function loadEarthContent(
     earthPack && alignmentsPath
       ? earthPack.readJson(alignmentsPath).then(readEarthRoadAlignments)
       : Promise.resolve(undefined);
+  // Never rejects: a scene that cannot be read is left out with a warning.
+  const dioramaScenesRead: Promise<EarthDioramaSceneCatalog> = readEarthDioramaScenes(opened, warn);
   const [
     typesResult,
     fontsResult,
@@ -814,8 +876,12 @@ export async function loadEarthContent(
   const parkedVehicles: TerrainParkedVehicle[] =
     types !== undefined ? earthParkedVehicles(types, false) : [];
   const railCars = types !== undefined ? earthRailCars(types) : [];
+  const dioramaCatalog = await dioramaScenesRead;
   return {
     packs,
+    dioramaScenes: dioramaCatalog.refs,
+    dataDioramaScenes: dioramaCatalog.dataRefs,
+    dioramaScene: (ref, options) => dioramaCatalog.load(ref, options),
     ...(airports ? { airports } : {}),
     ...(waterFeatures ? { waterFeatures } : {}),
     ...(landcoverPatches ? { landcoverPatches } : {}),

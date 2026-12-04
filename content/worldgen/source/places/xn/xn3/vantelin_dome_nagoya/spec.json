@@ -1,0 +1,196 @@
+{
+  "id": "vantelin_dome_nagoya",
+  "assetId": "molen.worldgen.structure.vantelin_dome_nagoya",
+  "title": "Vantelin Dome Nagoya",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 136.9474,
+    "latitude": 35.18595
+  },
+  "visualBrief": "A broad silver lattice dome with a pale glazed center sits above the stadium’s circular tiered concourses and raised approach.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z aims west-northwest toward the Aeon Mall and pedestrian approach.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "roofHeightMeters": 66.9,
+    "venueOuterRoofDiameterMeters": 230,
+    "perimeterColumnDiameterMeters": 229.6,
+    "engineeringRoofBaseDiameterMeters": 187.2,
+    "latticeTensionRingDiameterMeters": 183.6,
+    "latticeRiseMeters": 32.95,
+    "glassRooflightSquareMetersApprox": 5000,
+    "opening": "1997-03-12"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.nagoya-dome.co.jp/aboutus/gaiyo.php",
+    "https://www.jisf.or.jp/business/tech/sctt/docs/no17.pdf#page=8",
+    "https://www.dragons.jp/nagoyadome/facilities/",
+    "https://womens-marathon.nagoya/__assets/_common/pdf/guidance/guidance_for_womens_en.pdf#page=3",
+    "https://mapcarta.com/W48179162",
+    "https://mapcarta.com/W158182418",
+    "https://whc.unesco.org/en/statesparties/jp/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      136.9474,
+      35.18595
+    ],
+    "heading": -2.05,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W48179162",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W48179162 and Wikidata Q929524 identify the stadium building itself. The public access map links the raised deck to transit through the northwest approach, and mapped Aeon Mall lies west-northwest of the stadium center. The draft uses that bearing for the representative deck stair. Verify the exact gate alignment and grade at native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn3/vantelin_dome_nagoya/models/vantelin-dome.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.17
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0.07
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.32,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative public exterior with the exact mapped dome and open deck. The west gate approach is fitted to retained displayed bridge and ground. Nearby route meshes, stairways, mall and station remain separate.",
+    "The operator’s 230 m roof and 66.9 m height are used. Glazing, raised deck contours, roof panels and supports are simplified."
+  ],
+  "qaCameras": [
+    {
+      "name": "dome-and-concourse",
+      "position": [
+        162,
+        104,
+        224
+      ],
+      "lookAt": [
+        0,
+        28,
+        4
+      ],
+      "fov": 53
+    },
+    {
+      "name": "triangular-roof-plan",
+      "position": [
+        45,
+        329,
+        76
+      ],
+      "lookAt": [
+        0,
+        16,
+        4
+      ],
+      "fov": 53
+    },
+    {
+      "name": "public-deck",
+      "position": [
+        -38,
+        6,
+        153
+      ],
+      "lookAt": [
+        -2,
+        18,
+        100
+      ],
+      "fov": 73
+    },
+    {
+      "name": "outer-ring",
+      "position": [
+        -212,
+        52,
+        -178
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    252.95201110839844,
+    75.60899639129639,
+    246.68222045898438
+  ],
+  "actualBounds": {
+    "min": [
+      -115.32301330566406,
+      -8.699999809265137,
+      -114.49160766601562
+    ],
+    "max": [
+      137.62899780273438,
+      66.90899658203125,
+      132.19061279296875
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5250,
+    "vertices": 12900,
+    "materials": 4,
+    "bytes": 530216,
+    "sha256": "sha256:28247af0750a762c0588a5bdcf338011cb9ac613134d1b42801ca1eb23b323e0"
+  }
+}

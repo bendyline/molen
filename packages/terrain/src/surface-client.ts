@@ -22,6 +22,7 @@ import {
 } from './linear-features';
 import { normalizeRing, pointInPolygon, polygonBounds } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
+import { isTerrainMonorail } from './rail-features';
 import { renderedGroundSampler } from './rendered-ground';
 import { DEFAULT_ROAD_SIGN_PROFILE, type TerrainRoadSignProfile } from './road-sign-styles';
 import { keepTerrainSemanticTile } from './semantic-packet';
@@ -33,6 +34,9 @@ import type {
 import {
   appendBridgeApproachSupport,
   appendBridgeStructure,
+  approachSupportHalfWidth,
+  bridgeDeckDepth,
+  bridgeDeckHalfWidth,
   bridgeDeckProfile,
 } from './surface-bridges';
 import { incomingArm, surfaceJunctionControls } from './surface-controls';
@@ -80,6 +84,7 @@ import {
 } from './surface-styles';
 import { tagTerrainObject } from './tagged-objects';
 import { inferLaneCount, isArterialRoad } from './transport-features';
+import { setTerrainTunnelNight } from './tunnel-fittings';
 
 export interface TerrainSurfaceStats {
   /** Resident tile fragments; a runway crossing tiles contributes more than once. */
@@ -364,7 +369,12 @@ export function createTerrainSurfaceObject(
     context.tileSize,
     context.surfaceResolution,
   );
-  const graded = gradeHighwayBridges(tile.transportation, context.tileSize, (x, z) =>
+  // Monorails the host draws as guideways are not roads, rails or bridges here.
+  const transportation =
+    details.monorails === 'host'
+      ? tile.transportation.filter((feature) => !isTerrainMonorail(feature))
+      : tile.transportation;
+  const graded = gradeHighwayBridges(transportation, context.tileSize, (x, z) =>
     renderedGround(context.origin[0] + x, context.origin[1] + z),
   );
   const network = new SurfaceNetwork(
@@ -664,11 +674,17 @@ export function createTerrainSurfaceObject(
     context.heightfield.sampleHeight(context.origin[0] + x, context.origin[1] + z) + road.elevation;
   const covered = (road: SurfaceRoad, x: number, z: number): boolean =>
     network.overlappingPavement(x, z, road, heightOnRoad);
+  // A barrier opens where another carriageway's pavement runs into it, and where any way, a
+  // footpath or stair included, meets the deck across its edge at the deck's height.
+  const opening =
+    (road: SurfaceRoad) =>
+    (x: number, z: number, dx: number, dz: number): boolean =>
+      covered(road, x, z) || network.joinsAcross(x, z, road, dx, dz, heightOnRoad);
   for (const [road, profile] of bridgeProfiles) {
     if (road.feature.bridge)
       appendBridgeStructure(bridges, road, profile, detailed ? 6 : 16, {
         shoulder: detailed ? shoulder(road) : 0.3,
-        covered: (x, z) => covered(road, x, z),
+        covered: opening(road),
         supportBlocked: (x, z) => network.pavementBelow(x, z, road, heightOnRoad),
       });
     else
@@ -679,7 +695,7 @@ export function createTerrainSurfaceObject(
         detailed ? 2 : 6,
         detailed ? shoulder(road) : 0,
         // Parapets are street detail: a few decimeters wide, for the finest tiles only.
-        detailed ? { covered: (x, z) => covered(road, x, z) } : undefined,
+        detailed ? { covered: opening(road) } : undefined,
       );
   }
   const bridgeMesh = bridges.mesh('surfaces:bridges', roadMaterial);
@@ -693,6 +709,28 @@ export function createTerrainSurfaceObject(
     supportMesh.receiveShadow = true;
     group.add(supportMesh);
   }
+  // How far a deck's structure reaches from its line, plus the half width of a lamp head.
+  const deckReach = (road: SurfaceRoad): number =>
+    (road.feature.bridge
+      ? bridgeDeckHalfWidth(road, shoulder(road))
+      : approachSupportHalfWidth(road, shoulder(road))) + 0.3;
+  /**
+   * Whether a deck's structure occupies any height from `from` to `to` over a point: a bridge's
+   * slab, or a raised approach, which is solid from its pavement down to the ground. Lamps,
+   * poles and their wires stand on the ground beside the roads, so where a road passes under an
+   * overpass or alongside a ramp climbing to one, they stood up through its pavement (a mast-arm
+   * lamp through a flyover ramp at Castanheira, Belém).
+   */
+  const deckThrough = (x: number, z: number, from: number, to: number): boolean => {
+    for (const road of network.roadsWithin(x, z, deckReach)) {
+      const profile = bridgeProfiles.get(road);
+      if (profile === undefined) continue;
+      const top = profile(x, z);
+      const bottom = road.feature.bridge ? top - bridgeDeckDepth(road) : -Infinity;
+      if (top > from && bottom < to) return true;
+    }
+    return false;
+  };
   const fixtures: TerrainBoxPlacement[] = [];
   const signalHeads: TerrainSignalHead[] = [];
   const streetLights: TerrainStreetLight[] = [];
@@ -701,7 +739,10 @@ export function createTerrainSurfaceObject(
     road.kind === 'motorway' ||
     /^(trunk|primary)/.test(road.feature.subclass ?? road.feature.class) ||
     laneCount(road) >= 4;
-  /** A lamp standing at `x, z` on `ground`; `dx, dz` (unit) is the way its arm would reach. */
+  /**
+   * A lamp standing at `x, z` on `ground`; `dx, dz` (unit) is the way its arm would reach. False,
+   * with nothing placed, where a deck passes through the pole, the arm or the head.
+   */
   const streetLamp = (
     x: number,
     z: number,
@@ -711,7 +752,12 @@ export function createTerrainSurfaceObject(
     arm: boolean,
     groundLift: number,
     footing = false,
-  ): void => {
+  ): boolean => {
+    // From just above its footing (a ramp starting from the ground beside it is not over it) to
+    // a little over the top of the head; out along the arm to the head's far end.
+    const top = ground + (arm ? 7.45 : 5.1) + 0.2;
+    const reach = arm ? [0, 0.9, 1.8, 2.25] : [0];
+    if (reach.some((r) => deckThrough(x + dx * r, z + dz * r, ground + 0.5, top))) return false;
     const yaw = Math.atan2(dx, dz);
     fixtures.push(
       arm
@@ -726,7 +772,7 @@ export function createTerrainSurfaceObject(
         { x, z, y: ground + 5.04, yaw, size: [0.5, 0.08, 0.5], color: '#667078' },
       );
       streetLights.push({ x, z, y: ground + 4.75, yaw, groundLift, post: true });
-      return;
+      return true;
     }
     fixtures.push(
       {
@@ -747,6 +793,7 @@ export function createTerrainSurfaceObject(
       },
     );
     streetLights.push({ x: x + dx * 1.8, z: z + dz * 1.8, y: ground + 7.2, yaw, groundLift });
+    return true;
   };
   const vehicles: VehiclePlacement[] = [];
   group.userData.vehicles = vehicles;
@@ -1035,16 +1082,18 @@ export function createTerrainSurfaceObject(
           context.heightfield.sampleHeight(context.origin[0] + p.x, context.origin[1] + p.z) +
           elevation;
         // Toward the road: the arm, where there is one, reaches over it.
-        streetLamp(
-          p.x,
-          p.z,
-          ground,
-          side * p.dz,
-          -side * p.dx,
-          mastArmRoad(road),
-          Math.max(0.5, elevation + 0.06),
-        );
-        stats.streetlights++;
+        if (
+          streetLamp(
+            p.x,
+            p.z,
+            ground,
+            side * p.dz,
+            -side * p.dx,
+            mastArmRoad(road),
+            Math.max(0.5, elevation + 0.06),
+          )
+        )
+          stats.streetlights++;
       }
     }
     if (sidewalked(road)) {
@@ -1139,6 +1188,26 @@ export function createTerrainSurfaceObject(
           }
           const ground = groundAt(p.x, p.z);
           const top = ground + 9;
+          // Never up through a deck; nor are lines strung through one between two poles.
+          if (deckThrough(p.x, p.z, ground + 0.5, top + 0.2)) {
+            previous = undefined;
+            continue;
+          }
+          if (previous !== undefined) {
+            const from = previous;
+            const steps = Math.ceil(Math.hypot(p.x - from.x, p.z - from.z) / 4);
+            const sag = (top + from.top) / 2 - 0.75;
+            for (let k = 1; k < steps && previous !== undefined; k++)
+              if (
+                deckThrough(
+                  from.x + ((p.x - from.x) * k) / steps,
+                  from.z + ((p.z - from.z) * k) / steps,
+                  sag - 0.5,
+                  sag + 0.5,
+                )
+              )
+                previous = undefined;
+          }
           const along = Math.atan2(p.dx, p.dz);
           const across = Math.atan2(-p.dz, p.dx);
           fixtures.push(
@@ -1668,9 +1737,7 @@ export function createTerrainSurfaceObject(
         style.streetlights &&
         !mappedLampNearby &&
         streetLights.length < maxStreetlights &&
-        arms.some((arm) => arm.road.feature.tags?.lit !== 'no')
-      ) {
-        stats.streetlights++;
+        arms.some((arm) => arm.road.feature.tags?.lit !== 'no') &&
         // A corner touching an arterial keeps the mast arm, reaching into the junction.
         streetLamp(
           x,
@@ -1681,8 +1748,9 @@ export function createTerrainSurfaceObject(
           arms.some((arm) => mastArmRoad(arm.road)),
           Math.max(0.5, a.road.elevation + a.road.stack + 0.06),
           true,
-        );
-      }
+        )
+      )
+        stats.streetlights++;
       // A curbside mast reaches across the approach, with heads facing arriving traffic.
       const approach = side === 1 ? a : b;
       const approachIndex = side === 1 ? i : (i + 1) % arms.length;
@@ -2230,7 +2298,9 @@ export interface TerrainSurfaceRenderer {
    * Hide each tile's small street detail (signs, fixtures, signal lenses, lane markings, parked
    * cars) when the tile lies farther from `position` (the scene camera's world position) than
    * the detail's `userData.detailDistance`, and show it again as the camera nears. Call every
-   * frame; it works only after the camera has moved or tiles have changed.
+   * frame; it works only after the camera has moved or tiles have changed. Detail that coarser
+   * tiles draw too (`userData.detailCoarserLevels`) is measured to the coarsest such tile over
+   * the same ground, so a tile and the finer ones that replace it show the same detail.
    */
   updateDetail(position: THREE.Vector3): void;
   stats(): TerrainSurfaceStats & {
@@ -2289,6 +2359,8 @@ export function markTerrainSurfaceDetail(group: THREE.Object3D): void {
                   ? WIRE_DISTANCE
                   : undefined;
     if (distance !== undefined) child.userData.detailDistance = distance;
+    // Cars stand in rail yards on tiles a level coarser than the finest too (see surface-rail.ts).
+    if (child.name === 'surface:parked-cars') child.userData.detailCoarserLevels = 1;
   }
 }
 
@@ -2336,6 +2408,100 @@ export function createTerrainSurfaceRenderer(
   const detailAt = new THREE.Vector3(Number.POSITIVE_INFINITY, 0, 0);
   const detailMin = new THREE.Vector3();
   const detailMax = new THREE.Vector3();
+  /**
+   * Tiles whose detail was last chosen before they had a place in a scene (built, and still being
+   * prepared and published), with the top of the tree each was under then. A pass waits for the
+   * camera to move 25 m, and a tile shown in the meantime kept the choice made where it was not:
+   * its signs, markings and parked cars went missing for a few hundred milliseconds after it
+   * replaced a coarser tile that drew them (longer, the slower the camera). These are chosen
+   * again the frame their place changes.
+   */
+  const unplaced = new Map<THREE.Object3D, THREE.Object3D>();
+  const topOf = (object: THREE.Object3D): THREE.Object3D => {
+    let top = object;
+    while (top.parent !== null) top = top.parent;
+    return top;
+  };
+  /** Horizontal distance from `position` to the footprint of `root`'s ancestor `up` levels coarser. */
+  const footprintDistance = (
+    root: THREE.Object3D,
+    context: TerrainPyramidTileLayerContext,
+    up: number,
+    position: THREE.Vector3,
+  ): number => {
+    const size = context.tileSize;
+    const scale = 2 ** up;
+    const x = -(context.address.x % scale) * size;
+    const z = -(context.address.z % scale) * size;
+    detailMin.set(x, 0, z).applyMatrix4(root.matrixWorld);
+    detailMax.set(x + size * scale, 0, z + size * scale).applyMatrix4(root.matrixWorld);
+    const dx = Math.max(
+      Math.min(detailMin.x, detailMax.x) - position.x,
+      0,
+      position.x - Math.max(detailMin.x, detailMax.x),
+    );
+    const dz = Math.max(
+      Math.min(detailMin.z, detailMax.z) - position.z,
+      0,
+      position.z - Math.max(detailMin.z, detailMax.z),
+    );
+    return Math.hypot(dx, dz);
+  };
+  const chooseDetail = (root: THREE.Object3D, entry: Entry, position: THREE.Vector3): void => {
+    const top = topOf(root);
+    if ((top as THREE.Scene).isScene === true) unplaced.delete(root);
+    else unplaced.set(root, top);
+    const object = root.children[0];
+    if (object === undefined) return;
+    // Where the tile stands now. The matrix it was last drawn with is not that: a stream keeps
+    // tiles out of the scene's walks while they are hidden (its warm cache, ground prepared ahead
+    // of the camera), and each floating-origin rebase since moved the world under them. Measured
+    // by a stale matrix, a tile ahead of an aircraft read a rebase or two farther off than it
+    // was, and came on screen with detail hidden that its place called for.
+    root.updateWorldMatrix(true, false);
+    const { address, pyramid } = entry.context;
+    const size = entry.context.tileSize;
+    // Measured to the tile's footprint, not each mesh's bounds: computing those for every
+    // newly arrived tile's meshes was a 10 ms frame under a jet.
+    const distance = footprintDistance(root, entry.context, 0, position);
+    const originX = Math.min(detailMin.x, detailMax.x);
+    const originY = detailMin.y;
+    const originZ = Math.min(detailMin.z, detailMax.z);
+    // Detail drawn on coarser tiles as well is measured to the coarsest of them over this ground.
+    // Each tile's own footprint gave a tile and its children different answers: a coarse tile is
+    // near when any part of it is, so the cars in a yard a kilometer and a half off stood on the
+    // coarse tile, went when its children took over, and came back as the camera closed in.
+    const everyLevel = options.details?.detailLevelsBelowMax ?? 0;
+    const below = pyramid.maxLevel - address.level;
+    let sharedUp = -1;
+    let sharedDistance = distance;
+    // The camera's height above the tile's ground, for detail flagged detailAboveGround.
+    let above: number | undefined;
+    for (const child of object.children) {
+      const limit = child.userData.detailDistance as number | undefined;
+      if (limit === undefined) continue;
+      const coarser = Math.max(everyLevel, (child.userData.detailCoarserLevels as number) ?? 0);
+      const up = Math.max(0, Math.min(coarser - below, address.level - pyramid.minLevel));
+      let reach = distance;
+      if (up > 0) {
+        if (up !== sharedUp) {
+          sharedUp = up;
+          sharedDistance = footprintDistance(root, entry.context, up, position);
+        }
+        reach = sharedDistance;
+      }
+      if (child.userData.detailAboveGround === true) {
+        above ??=
+          position.y -
+          originY -
+          entry.context.heightfield.sampleHeight(
+            entry.context.origin[0] + Math.max(0, Math.min(size, position.x - originX)),
+            entry.context.origin[1] + Math.max(0, Math.min(size, position.z - originZ)),
+          );
+        child.visible = Math.hypot(reach, Math.max(0, above)) <= limit;
+      } else child.visible = reach <= limit;
+    }
+  };
   let pavement: THREE.Material | undefined;
   const plain = new WeakMap<THREE.Mesh, THREE.Material | THREE.Material[]>();
   const dress = (object: THREE.Object3D): void => {
@@ -2428,6 +2594,7 @@ export function createTerrainSurfaceRenderer(
       const entry = tiles.get(root);
       if (entry && root.children.length > 0) geometryRevision++;
       tiles.delete(root);
+      unplaced.delete(root);
       entry?.controller?.abort();
       entry?.cleanup();
       delete root.userData.disposeTerrainSurfaces;
@@ -2458,6 +2625,8 @@ export function createTerrainSurfaceRenderer(
     setNightFactor(factor) {
       if (!Number.isFinite(factor)) throw new Error('Night factor must be finite');
       const next = Math.max(0, Math.min(1, factor));
+      // A tunnel's lamps are the terrain's too, and every host that has a night sets it here.
+      setTerrainTunnelNight(next);
       if (next === nightFactor) return;
       nightFactor = next;
       for (const root of tiles.keys()) {
@@ -2480,45 +2649,16 @@ export function createTerrainSurfaceRenderer(
       }
     },
     updateDetail(position) {
+      // A tile published since its detail was chosen: chosen again now, where it stands.
+      for (const [root, top] of unplaced) {
+        const entry = tiles.get(root);
+        if (entry === undefined) unplaced.delete(root);
+        else if (topOf(root) !== top) chooseDetail(root, entry, position);
+      }
       if (detailRevision === geometryRevision && detailAt.distanceToSquared(position) < 625) return;
       detailRevision = geometryRevision;
       detailAt.copy(position);
-      // Measured to the tile's footprint, not each mesh's bounds: computing those for every
-      // newly arrived tile's meshes was a 10 ms frame under a jet.
-      for (const [root, entry] of tiles) {
-        const object = root.children[0];
-        if (object === undefined) continue;
-        const size = entry.context.tileSize;
-        detailMin.set(0, 0, 0).applyMatrix4(root.matrixWorld);
-        detailMax.set(size, 0, size).applyMatrix4(root.matrixWorld);
-        const dx = Math.max(
-          Math.min(detailMin.x, detailMax.x) - position.x,
-          0,
-          position.x - Math.max(detailMin.x, detailMax.x),
-        );
-        const dz = Math.max(
-          Math.min(detailMin.z, detailMax.z) - position.z,
-          0,
-          position.z - Math.max(detailMin.z, detailMax.z),
-        );
-        const distance = Math.hypot(dx, dz);
-        // The camera's height above the tile's ground, for detail flagged detailAboveGround.
-        let above: number | undefined;
-        for (const child of object.children) {
-          const limit = child.userData.detailDistance as number | undefined;
-          if (limit === undefined) continue;
-          if (child.userData.detailAboveGround === true) {
-            above ??=
-              position.y -
-              detailMin.y -
-              entry.context.heightfield.sampleHeight(
-                entry.context.origin[0] + Math.max(0, Math.min(size, position.x - detailMin.x)),
-                entry.context.origin[1] + Math.max(0, Math.min(size, position.z - detailMin.z)),
-              );
-            child.visible = Math.hypot(distance, Math.max(0, above)) <= limit;
-          } else child.visible = distance <= limit;
-        }
-      }
+      for (const [root, entry] of tiles) chooseDetail(root, entry, position);
     },
     updateSignals(elapsedSeconds, resolve) {
       if (!Number.isFinite(elapsedSeconds)) throw new Error('Signal time must be finite');

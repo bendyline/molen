@@ -1,0 +1,190 @@
+{
+  "id": "faisalabad_clock_tower",
+  "assetId": "molen.worldgen.structure.faisalabad_clock_tower",
+  "title": "Faisalabad Clock Tower",
+  "category": "clock tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.07909,
+    "latitude": 31.41871
+  },
+  "visualBrief": "Square red sandstone civic tower with four pale clocks, projecting cornices, corner cupolas and a domed lantern above a circular central island.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces roughly east along the Rail Bazaar axis toward the outer Kaiseri Gate."
+  },
+  "sourceFacts": {
+    "clockFaces": 4,
+    "documentedStages": 5,
+    "opened": 1905
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://faisalabad.punjab.gov.pk/important-places",
+    "https://scispace.com/pdf/establishing-significance-of-old-central-hub-faisalabad-4idlzpmatd.pdf#page=5",
+    "https://fda.gov.pk/uploads/fmp2141/F_Master%20Plan%20Report_260123.pdf#page=98",
+    "https://www.independenturdu.com/node/121206",
+    "https://landing.hijra.city/cities/faisalabad",
+    "https://mapcarta.com/N4987211622",
+    "https://whc.unesco.org/en/statesparties/pk/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      73.07909,
+      31.41871
+    ],
+    "heading": 1.647,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/4987211622",
+    "sourceDocument": "site-reference.json",
+    "note": "The named clock tower point and central Eight Bazaars field report agree. The surveyed outer Rail Bazaar gate vicinity gives an approximate signed approach. The tower island is authored with approximate extent and the streets and bazaar shops remain independent."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tte/faisalabad_clock_tower/models/red-sandstone-ghanta-ghar.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.39,
+            "roughness": 0.56
+          },
+          "dark": {
+            "localRef": "palette:#ffffff",
+            "name": "recess and clock hands",
+            "slot": "window",
+            "metallic": 0.07,
+            "roughness": 0.53
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "ghanta-ghar-and-island",
+      "position": [
+        26,
+        12,
+        38
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "clock-stage-and-cupolas",
+      "position": [
+        15,
+        7,
+        23
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roof-crown-and-bazaar-axis",
+      "position": [
+        -32,
+        28,
+        -42
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    18.860000610351562,
+    19.510000228881836,
+    18.860000610351562
+  ],
+  "actualBounds": {
+    "min": [
+      -9.430000305175781,
+      0,
+      -9.430000305175781
+    ],
+    "max": [
+      9.430000305175781,
+      19.510000228881836,
+      9.430000305175781
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4792,
+    "vertices": 9528,
+    "materials": 5,
+    "bytes": 403772,
+    "sha256": "sha256:ffc86c45968556dd24e9ff4419b506609b812f5251bdaead98d3fccd0a0e5629"
+  }
+}

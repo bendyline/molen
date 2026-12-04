@@ -1,0 +1,180 @@
+{
+  "id": "tangshan_railway_station",
+  "assetId": "molen.worldgen.structure.tangshan_railway_station",
+  "title": "Tangshan Railway Station",
+  "category": "rail station",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.1117,
+    "latitude": 39.62424
+  },
+  "visualBrief": "Modern station hall with expansive glass frontage, folded canopy panels and a deep public arrival apron.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the approximate east passenger arrival. Confirm current building center and the long rail and access axes."
+  },
+  "sourceFacts": {
+    "modelScope": "current principal station hall exterior"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.people.com.cn/24hour/n/2013/1202/c25408-23709088.html",
+    "https://tangshan.huanbohainews.com.cn/2023-03/15/content_50186642.html",
+    "https://zh.wikipedia.org/wiki/%E5%94%90%E5%B1%B1%E7%AB%99",
+    "https://mapcarta.com/38548914",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.1117,
+      39.62424
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/38548914",
+    "sourceDocument": "site-reference.json",
+    "note": "Published current station coordinates distinguish the modern Tangshan station from its historical downtown predecessor and separately named Tangshan West."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wx/wx5/tangshan_railway_station/models/tangshan-railway-station.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.79
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "face": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "new-station-and-roof",
+      "position": [
+        182,
+        64,
+        237
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "public-arrival-canopy",
+      "position": [
+        57,
+        11,
+        101
+      ],
+      "lookAt": [
+        0,
+        15,
+        11
+      ],
+      "fov": 54
+    },
+    {
+      "name": "station-roof-plan",
+      "position": [
+        -181,
+        138,
+        -209
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    247.39999389648438,
+    42.79999923706055,
+    143.8300018310547
+  ],
+  "actualBounds": {
+    "min": [
+      -123.69999694824219,
+      0,
+      -66
+    ],
+    "max": [
+      123.69999694824219,
+      42.79999923706055,
+      77.83000183105469
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6828,
+    "vertices": 15064,
+    "materials": 5,
+    "bytes": 627492,
+    "sha256": "sha256:e2fb26bcc16933b0eba878defbdc2f5d68902d9c83a59609255f798581b5adb0"
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "id": "stockholm_concert_hall",
+  "assetId": "molen.worldgen.structure.stockholm_concert_hall",
+  "title": "Stockholm Concert Hall",
+  "category": "concert hall",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.06317,
+    "latitude": 59.33508
+  },
+  "visualBrief": "Blue neoclassical performance hall with a full-width ten-column portico, shadowed copper-and-glass portals, light stone steps and a tall hipped roof.",
+  "size": [
+    50.43165969848633,
+    27.299999713897705,
+    63.27490043640137
+  ],
+  "actualBounds": {
+    "min": [
+      -26.438276290893555,
+      -3.9000000953674316,
+      -30.274900436401367
+    ],
+    "max": [
+      23.993383407592773,
+      23.399999618530273,
+      33
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the colonnade on Hötorget",
+    "origin": "Interior of W18779818 at model elevation datum"
+  },
+  "sourceFacts": [
+    "Ten columns and nine doors on the Hötorget front follow Tengbom’s 1925 elevation.",
+    "The blue stucco represents the venue’s documented Coelin-blue color.",
+    "The signed plan uses retained OpenStreetMap way 18779818."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.konserthuset.se/en/about-us/the-building/exterior-renovation-202526/",
+    "https://stockholmskallan.stockholm.se/post/35685",
+    "https://www.konserthuset.se/en/your-visit/welcome-inside/",
+    "https://www.konserthuset.se/en/about-us/the-building/entrance-and-foyers/",
+    "https://www.openstreetmap.org/way/18779818",
+    "https://whc.unesco.org/en/list/558/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      18.06317,
+      59.33508
+    ],
+    "heading": -1.105855057485423,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/18779818",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Heading aligns to the straight Kungsgatan edge orthogonal to the Hötorget façade. The hall remains independent of the market square and surrounding streets."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Hip heights, column capitals, small opening details and stair risers are representative. The stair base is measured against the viewer’s retained terrain.",
+  "qaCameras": [
+    {
+      "position": [
+        53,
+        36,
+        78
+      ],
+      "lookAt": [
+        0,
+        9,
+        2
+      ],
+      "fov": 47
+    },
+    {
+      "position": [
+        -56,
+        36,
+        -71
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u6/u6s/stockholm_concert_hall/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stucco": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.91
+      },
+      "granite": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.82
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.78
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.65,
+        "metallic": 0.27
+      },
+      "copper": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.27
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.24,
+        "metallic": 0.2
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stucco": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.91
+          },
+          "granite": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.82
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.78
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.65,
+            "metallic": 0.27
+          },
+          "copper": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.27
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stucco": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.91
+          },
+          "granite": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.82
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.78
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.65,
+            "metallic": 0.27
+          },
+          "copper": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.27
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.2
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3430,
+    "vertices": 6388,
+    "materials": 6,
+    "bytes": 274856,
+    "sha256": "sha256:4f386926fb04ceeda5a1a09364b99571bcb220fc202c3319ddc65e9bd71923ce"
+  }
+}

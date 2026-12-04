@@ -1,0 +1,247 @@
+{
+  "id": "jubilee_house_accra",
+  "assetId": "molen.worldgen.structure.jubilee_house_accra",
+  "title": "Jubilee House",
+  "category": "government-building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -0.18845,
+    "latitude": 5.57975
+  },
+  "visualBrief": "Asesedwa stool-like headquarters with four tapered gold lattice supports, dark glazing and a broad concave upper canopy between low wings.",
+  "size": [
+    140,
+    31.34000000357628,
+    73.22900772094727
+  ],
+  "actualBounds": {
+    "min": [
+      -70,
+      -0.3400000035762787,
+      -36.06450271606445
+    ],
+    "max": [
+      70,
+      31,
+      37.16450500488281
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the east side of the photographed public facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "African Affairs documents four stool legs and a concave roof as the built design. Public photographs in 2019 and December 2025 show the visible exterior form.",
+    "The Accra way is the existing Kanda Jubilee House. The earlier seat at Osu Castle is geographically separate."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://academic.oup.com/afraf/article/120/480/333/6323300",
+    "https://commons.wikimedia.org/wiki/File:Jubilee_Hous_4.jpg",
+    "https://blog.meqasa.com/10-popular-architectural-designs-ghana/",
+    "https://mapcarta.com/W33912638",
+    "https://whc.unesco.org/en/list/034/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -0.18845,
+      5.57975
+    ],
+    "heading": 1.398906,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W33912638",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named Jubilee House way anchors the stool-shaped contemporary building. A December 2025 public photo taken east of the building signs the front approximately. Exact core centroid, angle and grade are pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Upper sweep, width, lattice pattern and height are architectural visual estimates. The approximate public exterior has no layout of internal rooms or estate infrastructure.",
+    "Scope includes the visual stool-like core and immediately joined low building extensions. Excludes perimeter, vehicular context and the historical Osu Castle."
+  ],
+  "qaCameras": [
+    {
+      "name": "stool-canopy-and-gold-supports",
+      "position": [
+        87,
+        51,
+        127
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "perforated-front-supports",
+      "position": [
+        7,
+        9,
+        67
+      ],
+      "lookAt": [
+        0,
+        15,
+        4
+      ],
+      "fov": 47
+    },
+    {
+      "name": "curved-roof-and-joined-wings",
+      "position": [
+        -86,
+        71,
+        -96
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/eb/ebz/jubilee_house_accra/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.81
+      },
+      "lattice": {
+        "slot": "trim",
+        "graph": "metal_perforated_square",
+        "roughness": 0.68,
+        "metallic": 0.16
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.59,
+        "metallic": 0.2
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.72
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#637e78",
+        "name": "Dark atrium glazing",
+        "roughness": 0.38
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "lattice": {
+            "slot": "trim",
+            "graph": "metal_perforated_square",
+            "roughness": 0.68,
+            "metallic": 0.16
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.59,
+            "metallic": 0.2
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#637e78",
+            "name": "Dark atrium glazing",
+            "roughness": 0.38
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "lattice": {
+            "slot": "trim",
+            "graph": "metal_perforated_square",
+            "roughness": 0.68,
+            "metallic": 0.16
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.59,
+            "metallic": 0.2
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#637e78",
+            "name": "Dark atrium glazing",
+            "roughness": 0.38
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 20740,
+    "vertices": 41288,
+    "materials": 5,
+    "bytes": 1738496,
+    "sha256": "sha256:81dc110d228e27f34bb87b9d67ecaee74ba28c4a867ca8b8a6c81faeefefc158"
+  }
+}

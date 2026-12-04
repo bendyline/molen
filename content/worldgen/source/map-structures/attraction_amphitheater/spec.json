@@ -1,0 +1,185 @@
+{
+  "id": "attraction_amphitheater",
+  "assetId": "molen.worldgen.structure.attraction_amphitheater",
+  "title": "Open-air park amphitheater",
+  "category": "amphitheater",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Seven white flutes arch over a timber stage and its suspended lighting truss. A paved half-circle opens onto seven tiers of grass seating divided by three stone aisles.",
+  "size": [
+    39.4,
+    9.95,
+    31.32
+  ],
+  "actualBounds": {
+    "min": [
+      -19.700000762939453,
+      -0.550000011920929,
+      -15.619999885559082
+    ],
+    "max": [
+      19.700000762939453,
+      9.399999618530273,
+      15.699999809265137
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "The origin is at grade near the middle of the footprint. Footings reach Y=-0.55 m and the stage opens toward the gate at +Z."
+  },
+  "scaleBasis": "The 14 × 8 m stage stands 1.1 m high. The orchestra is 10 m across, each 1 m lawn terrace rises 0.4 m, and the 2 m upper walk returns to grade on two 6.8 m runs.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "shell": "#f4f2ec",
+      "soffit": "#d9dcdd",
+      "joint": "#bac1bd",
+      "timber": "#a8784a",
+      "board": "#ac7e52",
+      "reveal": "#805c40",
+      "stone": "#c9c2b3",
+      "paving": "#bdb5a6",
+      "coping": "#d8d1c2",
+      "course": "#aaa392",
+      "grass": "#6f9a4a",
+      "bank": "#779751",
+      "rig": "#565e60",
+      "lamp": "#ffe2a8"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2.4,
+        1.5
+      ],
+      "projection": "courses"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        0.25
+      ],
+      "projection": "long-edge"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_amphitheater",
+    "footprint": [
+      39.4,
+      31.32
+    ],
+    "footprintBounds": [
+      [
+        -19.7,
+        -15.62
+      ],
+      [
+        19.7,
+        15.7
+      ]
+    ],
+    "height": 9.4,
+    "buriedDepth": 0.55,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        39.3,
+        31.3
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.6,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      44,
+      36
+    ],
+    "surface": "grass",
+    "notes": "Place at metre scale with the gate on +Z. Keep both sides clear for access to the upper concourse. The performance deck is centred at [0, 1.1, -9.5]."
+  },
+  "limitations": [
+    "Static architecture and fixtures. The host supplies performers, audience and show cues.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        0,
+        1.7,
+        30
+      ],
+      "lookAt": [
+        0,
+        4.1,
+        -6
+      ]
+    },
+    {
+      "name": "from-the-seats",
+      "position": [
+        1.3,
+        2.8,
+        4.4
+      ],
+      "lookAt": [
+        0,
+        3.4,
+        -9.5
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 7322,
+    "vertices": 20850,
+    "materials": 5,
+    "bytes": 841732,
+    "sha256": "sha256:88c23fa166e0a12eec9837470d5a39bf8127e3603fdbf7a350e4685031a0a2d5"
+  }
+}

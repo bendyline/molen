@@ -40,7 +40,8 @@ are [`content/worldgen`](https://github.com/bendyline/molen/tree/main/content/wo
 repository.
 
 The core package has no terrain dependency and a test forbids map vocabulary in its sources. Core
-inputs are `BuildingRequest` (identity, labels, outline, optional height/levels/minHeight) and
+inputs are `BuildingRequest` (identity, labels, outline, optional height/levels/minHeight, and a
+`waterline` for a building that floats) and
 `ScatterRequest` (labeled polygons, exclusions, an anchor frame, a keep fraction). Outputs are
 `MeshBuffers` (positions, normals, uvs, 8-bit colors, indices, material groups) and
 `PlacementSet`s (10 floats per instance: position, yaw, scale, tint).
@@ -125,9 +126,18 @@ pinpoint errors with did-you-mean hints for palette names. The sections:
   `height` nor `levels` (ordered `when` rules, last one is a catch-all), how the platform follows
   the ground (`platform-average` keeps within 4 m of the mean, `platform-max` sits on the highest
   point), the exposed foundation, wing decomposition limits, and tower setbacks.
-- `roof`: weighted `choices` among `flat | gable | hip | pyramid | shed | mansard | gambrel`, each
-  with a pitch range and optional eligibility (`when: { elongationMin: 1.15 }` keeps gables off
-  square plans). Roofs are built per wing: an L becomes two gable wings meeting in a valley.
+- `roof`: weighted `choices` among `flat | gable | hip | half-hip | gablet | pyramid | shed |
+  mansard | gambrel`, each with a pitch range and optional eligibility
+  (`when: { elongationMin: 1.15 }` keeps gables off square plans). A `half-hip` is a gable whose
+  peak is clipped back to a small hip (a jerkinhead); a `gablet` is a hip with a little gable
+  under each end of its ridge (a Dutch gable, East Asia's hip-and-gable). Roofs are built per
+  wing: an L becomes two gable wings meeting in a valley. `features.crossGable` stands a gable
+  on one long wall of a ridged roof (`probability`, and its `width` as a share of the wall), its
+  ridge running back into the slope: the front gable of a suburban house on a plain rectangular
+  plan. It is part of the roof's shape, kept at every tier that keeps the roof, and left off a
+  wall too short or a roof too low to carry one, and off any building of more than one wing: an
+  L has its cross wing already, and the gable could stand where that wing joins. A gable 1.7 m
+  or more above the eave carries a window at the tiers that draw the facade's.
   Outlines that do not decompose, cut pieces at tile edges, and anything beyond `maxWingSpan` fall
   back to flat (with a parapet when the choice has one) or, for small irregular plans, a skillion.
   A parapet is drawn no taller than 0.9 m (`MAX_PARAPET_HEIGHT`) whatever the choice asks for, so
@@ -338,6 +348,19 @@ The adapter also decides tile-edge ownership: a footprint that appears complete 
 rendered by the tile holding more of it, and a footprint cut by both buffers is rendered piecewise
 with seam walls and a flat roof. Both tiles reach the same verdict from their own copy.
 
+Buildings that stand on the same ground are reconciled before generation, since two buildings on
+one footprint put coincident walls and roofs in the same place, which z-fight. The basemap carries
+no relation between an outline and its parts, so the footprints decide: a `building_part` belongs
+to the smallest outline holding all of it, and the outline is generated as its parts and what
+remains round them. A mapped building lying at least 90% inside a larger one is treated as its part
+when the larger one has little ground of its own left round what it holds (a grouping relation such
+as Miami International's "North Terminal", drawn on the same ways as "Concourse D", or a second copy
+of the same footprint), or when the inner one is mapped at least as tall (a tower on its podium).
+Of two copies of one footprint, the one with a height or floor count, a use or a name is kept. A
+building inside a taller one with ground of its own (a kiosk under a canopy, a shop in a hall) is
+left as mapped, since cutting it out would open a pit in the roof. Raised buildings (a minimum
+height above zero) and invented ones are never nested.
+
 Stock Protomaps buildings should be extracted through zoom 15. At zoom 14 and below the
 basemap merges footprints and rounds heights; zoom 15 retains individual features and the
 available unrounded heights. The adapter consumes height, minimum height, and building parts.
@@ -383,6 +406,26 @@ Size alone is not enough in an old town, where a hotel, a school or a museum occ
 of the street: a footprint that is one of a row with no height mapped keeps its region's
 exterior, and so does one that holds four other businesses or a second institution, since old
 centers are often mapped a block to an outline (`BuildingUseEvidence.shared`).
+
+### Floating homes
+
+Houseboats moored along a dock (Lake Union, Portland, Sausalito, Amsterdam's canals) arrive as
+plain footprints drawn out on the water. The adapter reads a mapped building as a floating home
+(`associateFloatingHomes`) when it is house-sized (30 to 450 m²; larger ones over water are
+covered moorages and boathouse halls), at least three quarters of its corners and its middle lie
+in a lake, river, canal or sea polygon of 2,000 m² or more (never a pool or a fountain), less
+than a third of them on a `pier`, and two more such buildings lie within 40 m of it: floating
+homes are moored in rows, while a lone small building over water is most often a boat lift's
+canopy or a private boathouse. It is labelled `floating_home` (`FLOATING_HOME_LABEL`), takes the
+pack's `molen.worldgen.use.floating_home` style when the pack has one, whatever its tenants, and
+its request carries `waterline`: the height the host draws that water at, worked out as the
+terrain's water surface is (`floatingWaterLevel`; the adapter's `water` option names the host's
+offset and sea level, the Earth view's by default). A request with a `waterline` ignores the
+ground under its outline. It stands on a rectangular float in the style's foundation material,
+up to 1.15 m wider than its walls on each side (less round a narrow house) and reaching 0.8 m
+below the water, whose deck is the style's
+foundation height above it (clamped to 0.2 to 1.2 m), and everything it carries stands on that
+deck.
 
 ### How tall an unmeasured building is
 
@@ -669,6 +712,12 @@ position passed to `updateInteriors` is within 25 m of the ground and moving at 
 tiles within 90 m are regenerated round it, and again each 36 m it moves (never while it is inside
 a building, and the tile shown stays until its replacement is ready). In a dense Seattle tile of
 1,091 buildings, where the largest 75 were detailed, that details the nearest 148, out to 140 m.
+A driver gets the same further apart: from 10 to 34 m/s the buildings are chosen round a point
+four seconds ahead along the car's travel (at most 100 m), and again after six seconds of it, and
+only the tiles within 40 m of that point are regenerated. `focusViewer(position)` gives the
+renderers a driver's position without streaming interiors round it. At a five-second step and a
+90 m reach a street driven at 15 m/s showed half as many frames again over 33 ms as with nothing
+chosen; at these it showed a tenth more.
 A focused batch also keeps half of `maxBuildingVertices` from the buildings outside its focus
 while the passes below reserve walls, roofs and simplified facades, so a batch with more
 buildings than its budget has walls for still details the nearest: in a 3 km tile of 11,558
@@ -680,10 +729,23 @@ the largest (`detailedCount`) gain full detail. The simplified facade preserves 
 footprint, roof shape and, where the active style tier permits them, a window on every floor:
 walls with up to three bays keep their real windows, and longer walls draw each floor's punched or
 grid windows as one strip whose window texture repeats once per bay, four vertices a floor and
-wall. It uses shared vertex-colored materials during reservation; eligible simplified buildings
-recover their shared textures when material groups fit, even if no geometric detail fits. Interior
+wall. Budget tiers keep their building's textures: a shell or a simplified facade is drawn in
+its style's siding, render, brick, stone and roofing, since a texture costs no vertex. Each
+textured surface is a material group, and a batch has `maxMaterialGroups` of them: six stay for
+the flat colors, and the rest go to the textured surfaces that cover the most of the batch,
+chosen before anything is built. A building's walls and windows count by its wall area and its
+roof by its plan (the foundation and trim of the buildings that will be detailed count too), and
+a building round a viewer on the ground counts eight times over. Every building, detailed or
+not, then draws each surface in its texture where that group was chosen and in its vertex color
+where it was not, so what goes flat in a crowded district is its rarest roof covering or window
+and never a whole house. (Handing groups to whole buildings first come first served left a
+quarter of central Honolulu's buildings and two fifths of Los Angeles's flat, and could leave a
+batch no group for any window once its shells' walls and roofs had taken them.) A batch
+with fewer than 12 groups (Economy's 8) keeps the older order: budget tiers flat, textures for
+the detailed buildings alone, first come first served. Interior
 openings come with full detail only: cut into every budget facade they would cost a crowded
-neighbourhood its windows. High admits 24 material groups at the finest level, including flat
+neighbourhood its windows. High admits 24 material groups at the finest level and Balanced 22,
+including the flat
 fallback slots. The fallback omits raised window surrounds, trim bands, overhangs, separate
 foundation meshes, and roof props. Simplified and coarse buildings extend their walls below the
 lowest sampled ground, keeping roofs and windows level without gaps on downhill sides or extra
@@ -734,8 +796,9 @@ Detail tiers come from the level below the finest (tier 0 at the finest level, 1
 below, ...) plus one at economy quality. A style's `lod.tiers` say which features survive each
 tier: roof shape, roof features, facade windows, facade bands, props; beyond the last tier the
 building is a stand-in. `maxMaterialGroups` caps the mesh groups (draw calls) of one batch:
-once a batch would exceed it, later buildings render their textured parts as vertex colors
-(`stats.materialsCollapsed`), so the largest buildings keep their textures first.
+the surfaces whose groups it has no room for are drawn in vertex colors, and
+`stats.materialsCollapsed` counts the buildings with any such surface (see the reservation
+passes above for which surfaces keep their textures).
 
 Scatter is bounded the same way. `maxInstances` caps the props of one batch as a whole (the
 sampler thins uniformly across rules by the same acceptance draw, so a tighter budget is a subset
@@ -819,7 +882,21 @@ For every other model the horizon model is the far model and adds no level. That
 `maxPixelError`): a host that relaxes `maxPixelError` with camera height, to shed leaf cards,
 keeps `horizonPixelError` at its base value, or every conifer under an aircraft is the cone. A
 batch within a quarter of a handover's distance asks for the material across it, so its shaders
-are built by the time it gets there. With `vanishPixels` a batch stops drawing
+are built by the time it gets there. A level drawn with leaf cards costs the screen its cards
+cover, layer on layer, in the view and again in the sun's shadow map (the lighting is the lesser
+part: the same crowns drawn unlit took the same GPU time), and two things keep that to the crowns
+that need it. With `detailCells: { size }` a batch at a level that draws cards is drawn as one
+batch per cell of that many meters, each cell choosing its own level, and is the single batch
+again from its first level without cards: a batch shows one level for all of its plants, measured
+from its nearest point, so a camera at the edge of a quarter tile of forest drew every crown in it
+with cards. The semantic renderers pass 160 m. And a batch whose crowns cover more than half of
+the ground it spans (closed forest: 0.9 to 2.3 in a quarter tile of rainforest, measured over a
+hectare at least so that a few street trees are never dense) keeps less of its card levels' reach
+in proportion, down to 0.3 of it: beyond the nearest trees a closed canopy reads the same drawn as
+solid crowns, while a park's or a street's trees, each seen whole against the ground, keep theirs.
+Over forest east of Belém at Balanced (2560 x 1330, an NVIDIA laptop GPU, 100 m up) the crowns
+drawn with cards went from 10,300 to 1,500 and the GPU's frame from 43 ms to 12-23 ms; in a low
+flight across it, from 46 ms to 25 ms. With `vanishPixels` a batch stops drawing
 once its largest instance spans fewer pixels than that from the batch's nearest point (15%
 hysteresis): the semantic renderers pass 1.5 for street props and signs, which from a few
 kilometers were a draw each for a pixel or less, but not for plants, as a distant forest is the
@@ -863,7 +940,7 @@ changes and disposing when the entity goes away.
   outline is still one building under one roof.
 - Crowns are five forms, placed by rule (a tower at one end, a dome over the middle), not where
   the real building has them.
-- Windows are surface quads, not openings; dormers and setbacks are declared in the format but not
+- Windows are surface quads, not openings; setbacks are declared in the format but not
   built yet; the `wall-any` prop anchor places nothing yet. `ground-any` props do not know where
   driveways and paths run, so on a lot that is paved to the wall one can stand on the paving.
 - Builtin vegetation uses spatially batched distance or screen-space LOD. Custom GLBs retain their authored

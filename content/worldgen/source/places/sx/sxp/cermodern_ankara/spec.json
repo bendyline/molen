@@ -1,0 +1,263 @@
+{
+  "id": "cermodern_ankara",
+  "assetId": "molen.worldgen.structure.cermodern_ankara",
+  "title": "CerModern",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.84973,
+    "latitude": 39.93211
+  },
+  "visualBrief": "The restored railway maintenance sheds form a sequence of pitched industrial roofs with historic masonry, thin steel roof details and a contemporary curved glazed link on the courtyard.",
+  "size": [
+    99.70500183105469,
+    12.752630650997162,
+    78.23999786376953
+  ],
+  "actualBounds": {
+    "min": [
+      -49.185001373291016,
+      -0.1899999976158142,
+      -42.81999969482422
+    ],
+    "max": [
+      50.52000045776367,
+      12.562630653381348,
+      35.41999816894531
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z northeast toward the Altınsoy entrance yard",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Uygur Architects documents the retained early-Republic warehouse bays, curved glass reconnecting the historic units and added buildings shaping the multipurpose public yard.",
+    "Prota identifies the converted wagon maintenance building at 11,500 m². Yurdakul describes retained steel trusses. Operator gives Altınsoy Caddesi No. 3."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://mapcarta.com/W435399786",
+    "https://www.openstreetmap.org/way/435399786",
+    "https://mapcarta.com/W879793992",
+    "https://divisare.com/projects/428094-uygur-architects-cemal-emden-cer-modern-arts-centre",
+    "https://www.prota.com.tr/ankara-cermodern-arts-center/",
+    "https://libdigitalcollections.ku.edu.tr/digital/collection/TKV/id/642/",
+    "https://www.cermodern.org/en/contact-us",
+    "https://whc.unesco.org/en/documents/195248"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.84973,
+      39.93211
+    ],
+    "heading": 2.356194,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W435399786",
+    "orientationPolicy": "approximate-visualization",
+    "note": "CerModern way W435399786 identifies the restored arts center and its yard parcel. The northeast frontage follows the documented workshop axis and public yard, with exact shed footprints and podium grade still pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 12.5 m ridge height, shed divisions and the precise placement of newer links are exterior reconstructions from visual references. The theater parcel, surrounding railway and detached outdoor art are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "shed-roofs-and-former-workshop-yard",
+      "position": [
+        102,
+        56,
+        121
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "restored-gables-and-glazed-link",
+      "position": [
+        17,
+        5.5,
+        89
+      ],
+      "lookAt": [
+        0,
+        5,
+        24
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-roof-strips-and-masonry",
+      "position": [
+        -111,
+        54,
+        -112
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sx/sxp/cermodern_ankara/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.84
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.8
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#657577",
+        "name": "Curved link and shed windows",
+        "roughness": 0.44
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#657577",
+            "name": "Curved link and shed windows",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#657577",
+            "name": "Curved link and shed windows",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6336,
+    "vertices": 12666,
+    "materials": 6,
+    "bytes": 535740,
+    "sha256": "sha256:e974ca68104c35b2f6625f1067ae51c38094673ee70ff35fe561065613c2b521"
+  }
+}

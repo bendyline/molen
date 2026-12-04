@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ataturk_cultural_centre_taksim",
+  "kind": "static-structure",
+  "title": "Atatürk Cultural Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ataturk_cultural_centre_taksim",
+        "output": "assets/places/sx/sxk/ataturk_cultural_centre_taksim/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e3b95ad733ef34687685a5a5eb47fbbb26d69930def9d2d7d1a8f698d44a67ea"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

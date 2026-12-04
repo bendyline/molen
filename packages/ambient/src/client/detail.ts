@@ -16,11 +16,15 @@ export interface AmbientVehicleModels {
   vehicle(type: string): VehicleData | undefined;
 }
 
+/** The least opaque traffic glass gets (see {@link tintGlass}). */
+const TRAFFIC_GLASS_OPACITY = 0.62;
+
 /**
  * Authored glazing is often nearly clear (about 16% opaque), so from the street a passing car
  * reads as an open frame of pillars and seats. Traffic glass is tinted and glossy instead:
  * darker, at least 60% opaque and smooth enough to pick up the sky. Only traffic: a car the
- * player sits in keeps its authored glass. The visual's materials are its own clones.
+ * player sits in keeps its authored glass. The visual's materials are its own clones. The opacity
+ * it settles on is kept on the material, for {@link clearGlass} to cap.
  */
 function tintGlass(object: THREE.Object3D): void {
   const mesh = object as THREE.Mesh;
@@ -29,9 +33,21 @@ function tintGlass(object: THREE.Object3D): void {
     if (!material.transparent || !/glass|glazing/i.test(material.name)) continue;
     if (!(material instanceof THREE.MeshStandardMaterial)) continue;
     material.color.multiplyScalar(0.3);
-    material.opacity = Math.max(material.opacity, 0.62);
+    material.opacity = Math.max(material.opacity, TRAFFIC_GLASS_OPACITY);
     material.roughness = Math.min(material.roughness, 0.08);
+    material.userData.trafficGlass = material.opacity;
   }
+}
+
+/**
+ * Glass over people: a car drawn with someone inside has its traffic glass no more opaque than
+ * `cap`, so they show through it; undefined puts the tinted glass back as it was.
+ */
+function clearGlass(material: THREE.Material, cap: number | undefined): void {
+  const tinted = material.userData.trafficGlass as number | undefined;
+  if (tinted === undefined) return;
+  const opacity = cap === undefined ? tinted : Math.min(tinted, cap);
+  if (material.opacity !== opacity) material.opacity = opacity;
 }
 
 export interface DetailCandidate {
@@ -59,6 +75,11 @@ export interface DetailOptions {
   near?: number;
   /** Demote beyond this distance (m). */
   far?: number;
+  /**
+   * The most opaque a type's traffic glass may be, for a type drawn with people inside
+   * (undefined: its tinted glass as it is). Read each time a car takes a model.
+   */
+  glassOpacity?: (type: string) => number | undefined;
 }
 
 /** Buffer residency estimate; textures add their decoded base level plus mip overhead. */
@@ -220,6 +241,19 @@ export class VehicleDetail {
     return this.active.size;
   }
 
+  /** The glass rule changed (see `glassOpacity`): apply it to the cars that hold a model now. */
+  refreshGlass(): void {
+    for (const entry of this.active.values()) {
+      const glass = this.options.glassOpacity?.(entry.type);
+      entry.visual.object.traverse((object) => {
+        const mesh = object as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material])
+          clearGlass(material, glass);
+      });
+    }
+  }
+
   /**
    * Meters to the nearest selected car still waiting for a model of `type`. Infinity when none
    * is, which a frame queue treats as unordered: arrival order, after anything nearer.
@@ -270,12 +304,15 @@ export class VehicleDetail {
     const data = this.options.models.vehicle(candidate.type);
     if (data === undefined) return;
     const paint = new THREE.Color(candidate.color);
+    const glass = this.options.glassOpacity?.(candidate.type);
     visual.object.traverse((object) => {
       const mesh = object as THREE.Mesh;
       if (!mesh.isMesh) return;
-      for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material])
+      for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
         if (material.name === data.visual.paintMaterial && 'color' in material)
           (material as THREE.MeshStandardMaterial).color.copy(paint);
+        clearGlass(material, glass);
+      }
     });
     visual.object.visible = true;
     this.active.set(candidate.id, {

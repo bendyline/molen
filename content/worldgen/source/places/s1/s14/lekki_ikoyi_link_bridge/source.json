@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lekki_ikoyi_link_bridge",
+  "kind": "static-structure",
+  "title": "Lekki–Ikoyi Link Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lekki_ikoyi_link_bridge",
+        "output": "assets/places/s1/s14/lekki_ikoyi_link_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:844273b47150b12d50314b98c3abd5fdb90968598fdbd20abb5911c631a3c507"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bundle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/bridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json"
+    ]
+  }
+}

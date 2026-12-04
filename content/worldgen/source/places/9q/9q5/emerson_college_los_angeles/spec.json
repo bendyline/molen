@@ -1,0 +1,233 @@
+{
+  "id": "emerson_college_los_angeles",
+  "assetId": "molen.worldgen.structure.emerson_college_los_angeles",
+  "title": "Emerson College Los Angeles Center",
+  "category": "education",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -118.319748491,
+    "latitude": 34.0976396107
+  },
+  "visualBrief": "Two narrow screened housing towers joined by an upper bridge, framing a sculpted metal academic volume and tiered Sunset Boulevard terraces.",
+  "size": [
+    49.6619987487793,
+    43.33360052108765,
+    49.77174949645996
+  ],
+  "actualBounds": {
+    "min": [
+      -24.590999603271484,
+      -3.0999999046325684,
+      -25
+    ],
+    "max": [
+      25.070999145507812,
+      40.23360061645508,
+      24.77174949645996
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "architect": "Morphosis",
+    "publishedDesignHeightFeet": 132,
+    "aboveGroundStories": 10,
+    "lotAreaSquareFeet": 37351,
+    "asBuiltPublishedHeightFeet": 130,
+    "retainedMapHeightMetres": 38.4,
+    "retainedEnvelopeMetres": [
+      51.6754,
+      54.3952
+    ]
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://planning.lacity.gov/eir/EmersonCollege/FEIR/FEIR%20Appendices/Appendix%20B_Updated%20H%26A%20Report.pdf#page=30",
+    "https://cityclerk.lacity.org/onlinedocs/2009/09-2092_misc_10-6-09g.pdf#page=104",
+    "https://www.morphosis-architects.com/projects/emerson-college-los-angeles",
+    "https://azahner.com/projects/emerson-la/",
+    "https://whc.unesco.org/en/list/1496/maps/",
+    "https://www.openstreetmap.org/way/422146689",
+    "https://ela.emerson.edu/visit/building-architecture/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -118.319748491,
+      34.0976396107
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/422146689",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The upper bridge and principal void face north across Sunset Boulevard. The college main envelope, isolated classroom infill and open-sided approach are placed within the retained corner parcel. The lower stair noses follow the settled viewer’s local forecourt cross-slope."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Medium-fi exterior. The metal sunshades, faceted academic core and bridge are simplified. The retained site controls the plan extent and signed approach."
+  ],
+  "qaCameras": [
+    {
+      "name": "sunset-oblique",
+      "position": [
+        48,
+        46,
+        81
+      ],
+      "lookAt": [
+        0,
+        17,
+        4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "urban-void",
+      "position": [
+        10,
+        7,
+        56
+      ],
+      "lookAt": [
+        0,
+        19,
+        11
+      ],
+      "fov": 56
+    },
+    {
+      "name": "housing-and-terraces",
+      "position": [
+        51,
+        64,
+        -61
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9q5/emerson_college_los_angeles/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.48,
+        "metallic": 0.33
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.81
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque dormitory and classroom glazing",
+        "roughness": 0.35
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48,
+            "metallic": 0.33
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque dormitory and classroom glazing",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.48,
+            "metallic": 0.33
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque dormitory and classroom glazing",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2608,
+    "vertices": 5192,
+    "materials": 4,
+    "bytes": 221008,
+    "sha256": "sha256:01c5d2be37a68a33c9945e253a2a28e5760d161329f51ee4b24bd7273b107559"
+  }
+}

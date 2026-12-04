@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:6c35527ff10d47ae120d5dc348d6656ac4ecbdae3ffc8fc3ce6c0064f9799061",
-  "sourceHash": "sha256:e16104116982d5cbea3a233258af790cc65d825b8b92f1936edc86c8e0e1e98e",
+  "hash": "sha256:fd613fd3dd35ffa0c43465021213a4fe03989bed64abe3a595abce5590c372b8",
+  "sourceHash": "sha256:0aa3f891183dde0592e64efad161cdf644b0872907e445a075c002460874ca8c",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 56737,
-    "vertices": 52350,
-    "meshes": 372,
-    "primitives": 372,
-    "materials": 43,
+    "triangles": 52729,
+    "vertices": 42764,
+    "meshes": 368,
+    "primitives": 368,
+    "materials": 34,
     "textures": 22,
     "animations": 0,
-    "sizeBytes": 2291000
+    "sizeBytes": 2231748
   },
   "nodes": [
     {
@@ -306,14 +306,6 @@
       "triangles": 128
     },
     {
-      "name": "national-insignia",
-      "triangles": 2344
-    },
-    {
-      "name": "national-insignia",
-      "triangles": 896
-    },
-    {
       "name": "antenna-mast",
       "triangles": 24
     },
@@ -343,7 +335,7 @@
     },
     {
       "name": "compass-scale",
-      "triangles": 492
+      "triangles": 82
     },
     {
       "name": "compass-number-0",
@@ -391,7 +383,7 @@
     },
     {
       "name": "airspeed-scale",
-      "triangles": 492
+      "triangles": 82
     },
     {
       "name": "airspeed-number-0",
@@ -483,7 +475,7 @@
     },
     {
       "name": "attitude-scale",
-      "triangles": 492
+      "triangles": 82
     },
     {
       "name": "horizon-sky",
@@ -539,7 +531,7 @@
     },
     {
       "name": "altimeter-scale",
-      "triangles": 492
+      "triangles": 82
     },
     {
       "name": "altimeter-number-0",
@@ -551,6 +543,14 @@
     },
     {
       "name": "altimeter-number-2",
+      "triangles": 2
+    },
+    {
+      "name": "altimeter-number-3",
+      "triangles": 2
+    },
+    {
+      "name": "altimeter-number-4",
       "triangles": 2
     }
   ],
@@ -678,22 +678,6 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "insignia-blue",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "ivory-markings",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
       "name": "detail-alloy",
       "slots": [
         "baseColor"
@@ -792,29 +776,12 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "warning-cream-card",
+      "name": "ivory-markings",
       "slots": [
         "baseColor"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "checklist-red-header",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "warning-red-print-period-font",
-      "slots": [
-        "baseColor",
-        "emissive"
-      ],
-      "doubleSided": false,
-      "alphaMode": "BLEND"
     },
     {
       "name": "interior-green-paint",
@@ -883,62 +850,12 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "flight-control-panel-panel",
-      "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "flight-control-alloy-brushed",
-      "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "flight-control-grip-rubber",
-      "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "flight-control-master",
+      "name": "cockpit-frame-lining",
       "slots": [
         "baseColor"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "flight-control-legend",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "flight-control-legend-period-font",
-      "slots": [
-        "baseColor",
-        "emissive"
-      ],
-      "doubleSided": false,
-      "alphaMode": "BLEND"
     }
   ],
   "collision": {
@@ -2658,58 +2575,58 @@
         "node": "canopy-windscreen",
         "points": [
           -0.4174,
-          2.2034,
-          -0.2123,
+          2.1955,
+          -0.2122,
           -0.4174,
-          2.2034,
-          0.3626,
+          2.1955,
+          0.3644,
           -0.4174,
-          2.6674,
-          -0.2123,
+          2.6671,
+          -0.2122,
           -0.4174,
-          2.6674,
-          0.3626,
+          2.6671,
+          0.3644,
           0.4174,
-          2.2034,
-          -0.2123,
+          2.1955,
+          -0.2122,
           0.4174,
-          2.2034,
-          0.3626,
+          2.1955,
+          0.3644,
           0.4174,
-          2.6674,
-          -0.2123,
+          2.6671,
+          -0.2122,
           0.4174,
-          2.6674,
-          0.3626
+          2.6671,
+          0.3644
         ]
       },
       {
         "node": "canopy-frame",
         "points": [
-          -0.4045,
-          2.2976,
+          -0.4051,
+          2.2904,
           -0.2317,
-          -0.4045,
-          2.2976,
-          0.3801,
-          -0.4045,
-          2.6865,
+          -0.4051,
+          2.2904,
+          0.3819,
+          -0.4051,
+          2.6862,
           -0.2317,
-          -0.4045,
-          2.6865,
-          0.3801,
-          0.4045,
-          2.2976,
+          -0.4051,
+          2.6862,
+          0.3819,
+          0.4051,
+          2.2904,
           -0.2317,
-          0.4045,
-          2.2976,
-          0.3801,
-          0.4045,
-          2.6865,
+          0.4051,
+          2.2904,
+          0.3819,
+          0.4051,
+          2.6862,
           -0.2317,
-          0.4045,
-          2.6865,
-          0.3801
+          0.4051,
+          2.6862,
+          0.3819
         ]
       },
       {
@@ -2855,64 +2772,6 @@
           0.4668,
           2.3307,
           1.5398
-        ]
-      },
-      {
-        "node": "national-insignia",
-        "points": [
-          -5.1504,
-          0.829,
-          -3.2085,
-          -5.1504,
-          0.829,
-          0.3506,
-          -5.1504,
-          1.8031,
-          -3.2085,
-          -5.1504,
-          1.8031,
-          0.3506,
-          5.1497,
-          0.829,
-          -3.2085,
-          5.1497,
-          0.829,
-          0.3506,
-          5.1497,
-          1.8031,
-          -3.2085,
-          5.1497,
-          1.8031,
-          0.3506
-        ]
-      },
-      {
-        "node": "national-insignia",
-        "points": [
-          -5.1012,
-          0.8835,
-          -3.1672,
-          -5.1012,
-          0.8835,
-          0.3046,
-          -5.1012,
-          1.7975,
-          -3.1672,
-          -5.1012,
-          1.7975,
-          0.3046,
-          5.0993,
-          0.8835,
-          -3.1672,
-          5.0993,
-          0.8835,
-          0.3046,
-          5.0993,
-          1.7975,
-          -3.1672,
-          5.0993,
-          1.7975,
-          0.3046
         ]
       },
       {
@@ -3126,25 +2985,25 @@
           0.0485,
           0.2952,
           2.1559,
-          0.0674,
+          0.0664,
           0.2952,
-          2.2337,
+          2.2335,
           0.0485,
           0.2952,
-          2.2337,
-          0.0674,
+          2.2335,
+          0.0664,
           0.3748,
           2.1559,
           0.0485,
           0.3748,
           2.1559,
-          0.0674,
+          0.0664,
           0.3748,
-          2.2337,
+          2.2335,
           0.0485,
           0.3748,
-          2.2337,
-          0.0674
+          2.2335,
+          0.0664
         ]
       },
       {
@@ -3474,25 +3333,25 @@
           0.0451,
           0.1307,
           2.1587,
-          0.0668,
+          0.0658,
           0.1307,
-          2.2484,
+          2.2482,
           0.0451,
           0.1307,
-          2.2484,
-          0.0668,
+          2.2482,
+          0.0658,
           0.2393,
           2.1587,
           0.0451,
           0.2393,
           2.1587,
-          0.0668,
+          0.0658,
           0.2393,
-          2.2484,
+          2.2482,
           0.0451,
           0.2393,
-          2.2484,
-          0.0668
+          2.2482,
+          0.0658
         ]
       },
       {
@@ -4141,25 +4000,25 @@
           0.0449,
           -0.0302,
           2.1581,
-          0.0669,
+          0.0659,
           -0.0302,
-          2.2493,
+          2.249,
           0.0449,
           -0.0302,
-          2.2493,
-          0.0669,
+          2.249,
+          0.0659,
           0.0802,
           2.1581,
           0.0449,
           0.0802,
           2.1581,
-          0.0669,
+          0.0659,
           0.0802,
-          2.2493,
+          2.249,
           0.0449,
           0.0802,
-          2.2493,
-          0.0669
+          2.249,
+          0.0659
         ]
       },
       {
@@ -4547,25 +4406,25 @@
           0.0449,
           -0.1958,
           2.1404,
-          0.071,
+          0.07,
           -0.1958,
-          2.2493,
+          2.249,
           0.0449,
           -0.1958,
-          2.2493,
-          0.071,
+          2.249,
+          0.07,
           -0.0842,
           2.1404,
           0.0449,
           -0.0842,
           2.1404,
-          0.071,
+          0.07,
           -0.0842,
-          2.2493,
+          2.249,
           0.0449,
           -0.0842,
-          2.2493,
-          0.071
+          2.249,
+          0.07
         ]
       },
       {
@@ -4653,6 +4512,64 @@
           -0.174,
           2.2112,
           0.0552
+        ]
+      },
+      {
+        "node": "altimeter-number-3",
+        "points": [
+          -0.1812,
+          2.1778,
+          0.0586,
+          -0.1812,
+          2.1778,
+          0.0609,
+          -0.1812,
+          2.1875,
+          0.0586,
+          -0.1812,
+          2.1875,
+          0.0609,
+          -0.1743,
+          2.1778,
+          0.0586,
+          -0.1743,
+          2.1778,
+          0.0609,
+          -0.1743,
+          2.1875,
+          0.0586,
+          -0.1743,
+          2.1875,
+          0.0609
+        ]
+      },
+      {
+        "node": "altimeter-number-4",
+        "points": [
+          -0.167,
+          2.1591,
+          0.0632,
+          -0.167,
+          2.1591,
+          0.0652,
+          -0.167,
+          2.1675,
+          0.0632,
+          -0.167,
+          2.1675,
+          0.0652,
+          -0.1594,
+          2.1591,
+          0.0632,
+          -0.1594,
+          2.1591,
+          0.0652,
+          -0.1594,
+          2.1675,
+          0.0632,
+          -0.1594,
+          2.1675,
+          0.0652
         ]
       }
     ]

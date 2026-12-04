@@ -183,6 +183,8 @@ const spill = new EarthNightLighting({
   root: renderer.worldRoot,
   world,
   surface: surfaces,
+  // The renderer's lamp field, as the Earth view passes it: without it lamps light nothing.
+  lampField: renderer.lampField,
   vehicleHeights: { sedan: 1.45 },
   sampleHeight: () => 0,
 });
@@ -217,10 +219,8 @@ const api = {
       direction: direction.toArray(),
       factor: enabled && realLights ? factor : 0,
     });
-    if (!beams)
-      spill.object.traverse((o) => {
-        if (o instanceof THREE.SpotLight) o.intensity = 0;
-      });
+    // Headlight beams are the lamp field's, not three lights.
+    if (!beams) renderer.lampField.setBeams([]);
     renderer.render();
     await frame();
     renderer.render();

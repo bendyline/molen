@@ -1,0 +1,241 @@
+{
+  "id": "maritime_museum_douala",
+  "assetId": "molen.worldgen.structure.maritime_museum_douala",
+  "title": "Musée Maritime de Douala",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.68445,
+    "latitude": 4.03862
+  },
+  "visualBrief": "Three-story ship-stern building · Rounded white balconies and dark crown · Red vertical façade mass, portholes and a blue upper strip",
+  "size": [
+    27.763999938964844,
+    17.449999809265137,
+    14.372400283813477
+  ],
+  "actualBounds": {
+    "min": [
+      -14.350000381469727,
+      -1.75,
+      -4.860300064086914
+    ],
+    "max": [
+      13.413999557495117,
+      15.699999809265137,
+      9.512100219726562
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z points northwest toward the curved street-facing stern. +X runs southwest along the long side of the building.",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The operator gives a 2013 opening, three stories and around 600 m², and identifies the stylized stern and harbour terrace.",
+    "Supplier documentation credits Sylvain Djache Nzefa. The CNCC published front photo shows white curved balconies, red side face, blue upright, dark upper canopy and left portholes."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.cncc.cm/fr/realisations/musee-maritime-de-douala-1",
+    "https://seigneurie-mia.cm/referencesChantiers/MuseeMaritimeCameroun",
+    "https://blueecoafrica.com/wp-content/uploads/2023/10/BlueEcoAfrica_001.pdf#page=23",
+    "https://mapcarta.com/W322262590",
+    "https://whc.unesco.org/en/statesparties/cm/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      9.68445,
+      4.03862
+    ],
+    "heading": -2.3490003696701316,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W322262590",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The retained W322262590 outline fixes the curved stern and attached rectangular wing. The credited street-facing image and Rue de l’Hôpital locate the public approach."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Curved balconies, portholes, roof crown and the low wing are medium-fi exterior approximations from the operator photograph and retained mapping.",
+    "Nearby hotel shells, streets and property boundaries remain independent. Elevation has effective native zoom-13 resolution."
+  ],
+  "qaCameras": [
+    {
+      "name": "stern-and-round-balconies",
+      "position": [
+        27,
+        22,
+        32
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "portholes-and-balcony-rims",
+      "position": [
+        -10,
+        8.5,
+        24
+      ],
+      "lookAt": [
+        0,
+        6.2,
+        5
+      ],
+      "fov": 46
+    },
+    {
+      "name": "harbour-terrace",
+      "position": [
+        -25,
+        27,
+        -30
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s0/s0w/maritime_museum_douala/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.78
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.67
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.61
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#58757d",
+        "name": "Museum ribbon glazing",
+        "roughness": 0.36
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.67
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#58757d",
+            "name": "Museum ribbon glazing",
+            "roughness": 0.36
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.67
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#58757d",
+            "name": "Museum ribbon glazing",
+            "roughness": 0.36
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3004,
+    "vertices": 5272,
+    "materials": 5,
+    "bytes": 229088,
+    "sha256": "sha256:0e6cec172acabdd0b167cb86d137427d6ef241111f2df4f837a207197809d878"
+  }
+}

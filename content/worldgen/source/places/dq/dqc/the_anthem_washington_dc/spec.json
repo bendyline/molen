@@ -1,0 +1,258 @@
+{
+  "id": "the_anthem_washington_dc",
+  "assetId": "molen.worldgen.structure.the_anthem_washington_dc",
+  "wikidataId": "Q30611662",
+  "title": "The Anthem",
+  "category": "theatre",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -77.0259,
+    "latitude": 38.88007
+  },
+  "visualBrief": "A dark low Wharf marquee and tall concrete pylons frame a blue-glass lobby, with the music hall and adjoining upper Wharf bays behind.",
+  "size": [
+    79,
+    35.5,
+    81
+  ],
+  "actualBounds": {
+    "min": [
+      -40,
+      0,
+      -48
+    ],
+    "max": [
+      39,
+      35.5,
+      33
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along Wharf Street toward its southeast end",
+    "front": "+Z approximately southwest to Wharf Street and Washington Channel",
+    "origin": "Grade beneath the mapped performance hall point"
+  },
+  "sourceFacts": {
+    "address": "901 Wharf Street SW, Washington, DC",
+    "openedYear": 2017,
+    "designTeam": "David M. Schwarz Architects, Perkins Eastman and Rockwell Group",
+    "venueLevels": 4,
+    "capacityUpTo": 6000,
+    "concretePylonHeightMeters": 18.288
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.dmsas.com/project/the-anthem/",
+    "https://www.rockwellgroup.com/projects/the-anthem",
+    "https://wsdg.com/wp-content/uploads/241028-2024-WSDG-Company-Profile-Arts-Entertainment-Sports-LR.pdf#page=56",
+    "https://theanthemdc.com/contact-directions/",
+    "https://mapcarta.com/N5156179874",
+    "https://mapcarta.com/W1084525501",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9372/12537.png",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -77.0259,
+      38.88007
+    ],
+    "heading": -0.84,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N5156179874",
+    "note": "OSM amenity node 5156179874 identifies the hall. Public operator directions and separate southwest box-office point support the waterfront-facing sign. The −0.84 rad draft approximates the Wharf Street frontage. Cached Terrarium results are recorded separately; promenade and door sill elevations require native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Façade follows published glass lobby, four board-formed concrete pylons and protruding marquee. Door setbacks, storefront bays and hall massing are exterior interpretations.",
+    "Adjoining Wharf building fragments provide architectural context at either side of the entrance. Adjacent developments and the wider waterfront are outside the asset.",
+    "Native bearing, façade depth and promenade threshold remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "marquee-and-front-doors",
+      "position": [
+        -14,
+        3,
+        69
+      ],
+      "lookAt": [
+        0,
+        9,
+        23
+      ],
+      "fov": 60
+    },
+    {
+      "name": "pylons-and-glass-foyer",
+      "position": [
+        51,
+        19,
+        63
+      ],
+      "lookAt": [
+        -5,
+        10,
+        16
+      ],
+      "fov": 55
+    },
+    {
+      "name": "hall-between-wharf-bays",
+      "position": [
+        62,
+        69,
+        -49
+      ],
+      "lookAt": [
+        0,
+        12,
+        2
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dq/dqc/the_anthem_washington_dc/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "pylons": {
+        "slot": "wall",
+        "graph": "concrete_boardformed",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.54,
+        "metallic": 0.18
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#526c76",
+        "name": "tall lobby glazing",
+        "roughness": 0.28,
+        "metallic": 0.15
+      },
+      "sign": {
+        "slot": "trim",
+        "localRef": "palette:#e9dcbd",
+        "name": "ivory marquee sign",
+        "roughness": 0.65,
+        "metallic": 0.1
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "pylons": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.54,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#526c76",
+            "name": "tall lobby glazing",
+            "roughness": 0.28,
+            "metallic": 0.15
+          },
+          "sign": {
+            "slot": "trim",
+            "localRef": "palette:#e9dcbd",
+            "name": "ivory marquee sign",
+            "roughness": 0.65,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1188,
+    "vertices": 2376,
+    "materials": 7,
+    "bytes": 103740,
+    "sha256": "sha256:5b6cee5b0cff5dd1543053a4aa2cb91069f25c6471a59ffbb41345f0c13b3862"
+  }
+}

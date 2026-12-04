@@ -1,0 +1,188 @@
+{
+  "id": "haus_der_kulturen_der_welt",
+  "assetId": "molen.worldgen.structure.haus_der_kulturen_der_welt",
+  "title": "Haus der Kulturen der Welt",
+  "category": "arts center",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.36485,
+    "latitude": 52.51874
+  },
+  "visualBrief": "Doubly curved saddle roof over the congress hall. Raised concrete podium above the riverbank. South forecourt and reflection basin.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The reflecting pool and John-Foster-Dulles-Allee forecourt to the south",
+    "origin": "Published reference point with local grade at zero"
+  },
+  "sourceFacts": {
+    "roofLengthMeters": 92,
+    "roofWidthMeters": 61,
+    "roofSpanMeters": 78,
+    "reconstructionCompleted": 1987
+  },
+  "referencePages": [
+    "https://www.hkw.de/en/the-house/the-building/the-building",
+    "https://www.grassl-ing.de/project/kongresshalle_22.html",
+    "https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09050270",
+    "https://www.berlin.de/landesdenkmalamt/denkmale/highlight-denkmale-der-alliierten/usa/mitte/kongresshalle-647648.php",
+    "https://mapcarta.com/de/26233816",
+    "https://whc.unesco.org/en/statesparties/de/"
+  ],
+  "geometrySource": "Original procedural mesh based on published facts and architectural appearance.",
+  "fidelityTarget": "medium-fi",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u3/u33/haus_der_kulturen_der_welt/models/kongresshalle.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_travertine",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "shell": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "walls": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.59,
+            "metallic": 0.18
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "terrace-glazing",
+            "slot": "window",
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              0.49,
+              0.62,
+              0.64,
+              0.77
+            ],
+            "roughness": 0.22,
+            "metallic": 0.03
+          },
+          "water": {
+            "localRef": "palette:#fefefe",
+            "name": "basin-water",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.11
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Shell apex, terrace detailing and forecourt basin dimensions are approximations unless explicitly dimensioned in the engineering source.",
+    "The model depicts the present outer hall and public approach. Sculpture, interiors, park and river landing are omitted."
+  ],
+  "qaCameras": [
+    {
+      "name": "public entrance and reflecting basin",
+      "position": [
+        78,
+        42,
+        149
+      ],
+      "lookAt": [
+        0,
+        9,
+        17
+      ],
+      "fov": 48
+    },
+    {
+      "name": "Spree side and saddle",
+      "position": [
+        -104,
+        71,
+        -101
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "arched roof supports",
+      "position": [
+        125,
+        35,
+        16
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "size": [
+    93.16427612304688,
+    26.663549423217773,
+    124.10499954223633
+  ],
+  "actualBounds": {
+    "min": [
+      -46.58213806152344,
+      0,
+      -43.10499954223633
+    ],
+    "max": [
+      46.58213806152344,
+      26.663549423217773,
+      81
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4948,
+    "vertices": 11480,
+    "materials": 6,
+    "bytes": 476272,
+    "sha256": "sha256:8f8549dd518d443ab60e64ad3c211b290c9fb15c3630b525461f74891eb7619d"
+  }
+}

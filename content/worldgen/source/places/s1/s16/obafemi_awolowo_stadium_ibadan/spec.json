@@ -1,0 +1,257 @@
+{
+  "id": "obafemi_awolowo_stadium_ibadan",
+  "assetId": "molen.worldgen.structure.obafemi_awolowo_stadium_ibadan",
+  "title": "Obafemi Awolowo Stadium",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.87413,
+    "latitude": 7.36603
+  },
+  "visualBrief": "Open athletics bowl with reddish track, rings of blue-toned seats, a central press grandstand and exposed concrete terraces.",
+  "size": [
+    222.6915283203125,
+    31.03999961912632,
+    142.8800048828125
+  ],
+  "actualBounds": {
+    "min": [
+      -111.34576416015625,
+      -0.14000000059604645,
+      -68.58000183105469
+    ],
+    "max": [
+      111.34576416015625,
+      30.899999618530273,
+      74.30000305175781
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X follows the pitch's long axis; +Z extends toward the grandstand",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The Western Region Sports Council report establishes Liberty Stadium in Ibadan. The named stadium map links the original Liberty Stadium to the current Obafemi Awolowo Stadium.",
+    "University of Ibadan and contemporary outdoor photographs show the oval track, football pitch, blue seats, raised grandstand and roof silhouette.",
+    "The national archive holds an early entrance photograph for the same venue. It serves as independent identity evidence."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/ea4841cb-9ffd-4257-b6c8-ff5afd8ac24e/content#page=6",
+    "https://pgcollege.ui.edu.ng/image/PGHandbook.pdf#page=72",
+    "https://hotels.ng/guides/travel-ideas/10-fun-things-ibadan/",
+    "https://dp.la/item/36a9c97bd81fdaf001213ca10eeca3c6",
+    "https://mapcarta.com/W123139031"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      3.87413,
+      7.36603
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W123139031",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named stadium way 123139031 identifies the venue. The precise field axis, signed grandstand side, exterior footprint and pitch grade remain provisional."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Individual seating geometry, athletics track dimensions, mast height, edge landscaping and grandstand details are photo-scaled estimates. Other structures in the stadium complex are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "oval-and-covered-grandstand",
+      "position": [
+        160,
+        119,
+        -188
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "track-and-seating-bays",
+      "position": [
+        66,
+        26,
+        -82
+      ],
+      "lookAt": [
+        0,
+        10,
+        10
+      ],
+      "fov": 56
+    },
+    {
+      "name": "stadium-and-concrete-exterior",
+      "position": [
+        -155,
+        74,
+        176
+      ],
+      "lookAt": [
+        0,
+        8,
+        1
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s16/obafemi_awolowo_stadium_ibadan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.77
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71
+      },
+      "pitch": {
+        "slot": "foundation",
+        "localRef": "palette:#728560",
+        "name": "Natural playing turf",
+        "roughness": 0.93
+      },
+      "track": {
+        "slot": "foundation",
+        "localRef": "palette:#a87260",
+        "name": "Weathered reddish track",
+        "roughness": 0.91
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#515d58",
+        "name": "Press glazing",
+        "roughness": 0.44
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "pitch": {
+            "slot": "foundation",
+            "localRef": "palette:#728560",
+            "name": "Natural playing turf",
+            "roughness": 0.93
+          },
+          "track": {
+            "slot": "foundation",
+            "localRef": "palette:#a87260",
+            "name": "Weathered reddish track",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#515d58",
+            "name": "Press glazing",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "pitch": {
+            "slot": "foundation",
+            "localRef": "palette:#728560",
+            "name": "Natural playing turf",
+            "roughness": 0.93
+          },
+          "track": {
+            "slot": "foundation",
+            "localRef": "palette:#a87260",
+            "name": "Weathered reddish track",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#515d58",
+            "name": "Press glazing",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5420,
+    "vertices": 11092,
+    "materials": 6,
+    "bytes": 467876,
+    "sha256": "sha256:8e9fd0e87d6abce46d29b0659f486a2c068c0fcb9162dcf1a60fe20bd2d02364"
+  }
+}

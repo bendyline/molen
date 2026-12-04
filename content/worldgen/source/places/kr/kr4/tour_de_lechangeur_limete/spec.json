@@ -1,0 +1,312 @@
+{
+  "id": "tour_de_lechangeur_limete",
+  "assetId": "molen.worldgen.structure.tour_de_lechangeur_limete",
+  "title": "Tour de l’Échangeur de Limete",
+  "wikidataId": "Q63483561",
+  "category": "tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.34544,
+    "latitude": -4.37435
+  },
+  "visualBrief": "Four concrete pylons with exposed intervals, rising above a round base and broad curved approach to a floret of projecting observation pods.",
+  "sourceFacts": {
+    "heightMeters": 150,
+    "tourismReportedBuiltHeightMeters": 150,
+    "reportedDesignHeightMeters": 210,
+    "shafts": 4,
+    "structuralWorkYears": [
+      1970,
+      1974
+    ]
+  },
+  "actualBounds": {
+    "min": [
+      -22.183853149414062,
+      0,
+      -12.899999618530273
+    ],
+    "max": [
+      12.899999618530273,
+      150,
+      47.383602142333984
+    ]
+  },
+  "size": [
+    35.083852767944336,
+    150,
+    60.28360176086426
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://congo-tourisme.org/Lieux-embl%C3%A9matiques/echangeur-de-limete/",
+    "https://acp.cd/culture/rdc-lechangeur-de-limete-un-reve-monumental-de-mobutu-demeure-inacheve-a-kinshasa/",
+    "https://commons.wikimedia.org/wiki/File:%C3%89changeur_de_limete.jpg",
+    "https://www.sisiafrika.com/congo-style-how-two-dictators-shaped-the-drcs-art-architecture-and-monuments/",
+    "https://www.fulcrum.org/concern/monographs/bv73c281q",
+    "https://www.openstreetmap.org/way/57890331"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      15.34544,
+      -4.37435
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/57890331",
+    "note": "The named tower way supplies the draft centroid. The photographed walkway and published eastern entrance relationship support an approximate easterly +Z."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kr/kr4/tour_de_lechangeur_limete/models/limete-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "body": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "shade": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.2,
+        "roughness": 0.58
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.21,
+        "roughness": 0.6
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.91
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "body": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.58
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.21,
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.91
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "body": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.58
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.21,
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.91
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "body": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.58
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.21,
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.91
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Uses the 150 m built-height estimate. Several sources quote 210 m, which the national news agency describes as the initial project height. A physical survey is unavailable.",
+    "Pod sizes, tower-base diameter, ties and walkway reconstruction are approximate. The wider park, plaza sculpture, junction ramps and interiors are outside scope.",
+    "Mapped center and approximate approach direction are provisional until native footprint and terrain checks."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza-and-crown",
+      "position": [
+        110,
+        72,
+        239
+      ],
+      "lookAt": [
+        0,
+        71,
+        9
+      ],
+      "fov": 36
+    },
+    {
+      "name": "four-shafts",
+      "position": [
+        2,
+        91,
+        -244
+      ],
+      "lookAt": [
+        0,
+        72,
+        2
+      ],
+      "fov": 38
+    },
+    {
+      "name": "floret-crown",
+      "position": [
+        38,
+        139,
+        62
+      ],
+      "lookAt": [
+        0,
+        135,
+        0
+      ],
+      "fov": 34
+    },
+    {
+      "name": "sweeping-approach",
+      "position": [
+        -44,
+        11,
+        62
+      ],
+      "lookAt": [
+        -3,
+        12,
+        15
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7180,
+    "vertices": 13228,
+    "materials": 5,
+    "bytes": 565620,
+    "sha256": "sha256:86da91b72fadf39eac0b3a13813a61ac2c05eb1c7419d5548f4f7df01d465d65"
+  }
+}

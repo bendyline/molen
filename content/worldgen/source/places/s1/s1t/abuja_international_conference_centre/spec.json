@@ -1,0 +1,281 @@
+{
+  "id": "abuja_international_conference_centre",
+  "assetId": "molen.worldgen.structure.abuja_international_conference_centre",
+  "title": "Bola Ahmed Tinubu International Conference Centre",
+  "category": "conference centre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.492649629712105,
+    "latitude": 9.044108542962267
+  },
+  "visualBrief": "Broad silver curved canopy over the glazed arrival face, red portico columns, tan low side walls, and formal main steps.",
+  "size": [
+    71.47600173950195,
+    21.72599458694458,
+    193.75942993164062
+  ],
+  "actualBounds": {
+    "min": [
+      -35.75600051879883,
+      -4.400000095367432,
+      -78.55943298339844
+    ],
+    "max": [
+      35.720001220703125,
+      17.32599449157715,
+      115.19999694824219
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the formal Herbert Macaulay Way and Radio House approach to the southwest.",
+    "origin": "Center of the mapped hall plan at trial fitted approach grade."
+  },
+  "sourceFacts": {
+    "originalOpened": 1991,
+    "renovatedReopening": "2025-06-10",
+    "mappedBuildingWay": 173858928,
+    "siteRelation": 12218103
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.julius-berger.com/fileadmin/julius_berger_nigeria_pictures/6_0_investor_relations/202506_julius_berger_2025_investors_forum_presentation_.pdf#page=22",
+    "https://statehouse.gov.ng/abuja-international-conference-centre-renamed-in-president-tinubus-honour-as-he-mandates-payment-for-its-use/",
+    "https://www.fcta.gov.ng/ova_por/abuja-international-conference-centre/",
+    "https://digitalnigeria.gov.ng/",
+    "https://www.openstreetmap.org/way/173858928",
+    "https://www.openstreetmap.org/relation/12218103"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      7.492649629712105,
+      9.044108542962267
+    ],
+    "heading": -1.0199954713224457,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/173858928",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The archived building arrives in two buffered vector tiles. Their union fixes the exact rotated 72 by 158 m hall. Preserve the linked side and drop-off routes."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The four retained corners fix the main hall extent and arrival axis. Roof heights, glazing rhythm and the portico rise are medium-fi interpretations of current contractor and government photographs.",
+    "The native grades follow retained Mapzen data and the existing approach network. The assignment covers the main conference hall."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach",
+      "position": [
+        94,
+        42,
+        160
+      ],
+      "lookAt": [
+        0,
+        7,
+        30
+      ],
+      "fov": 43
+    },
+    {
+      "name": "roof and rear",
+      "position": [
+        -93,
+        82,
+        -150
+      ],
+      "lookAt": [
+        0,
+        7,
+        -10
+      ],
+      "fov": 40
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s1t/abuja_international_conference_centre/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.48,
+        "metallic": 0.28
+      },
+      "fascia": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.55,
+        "metallic": 0.18
+      },
+      "glass": {
+        "localRef": "palette:#4d6977",
+        "name": "blue-gray arrival glazing",
+        "slot": "window",
+        "roughness": 0.28,
+        "metallic": 0.19,
+        "baseColorFactor": [
+          0.27,
+          0.39,
+          0.46,
+          1
+        ]
+      },
+      "columns": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.55,
+        "metallic": 0.07
+      },
+      "paving": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.89,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.48,
+            "metallic": 0.28
+          },
+          "fascia": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.18
+          },
+          "glass": {
+            "localRef": "palette:#4d6977",
+            "name": "blue-gray arrival glazing",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.19,
+            "baseColorFactor": [
+              0.27,
+              0.39,
+              0.46,
+              1
+            ]
+          },
+          "columns": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.07
+          },
+          "paving": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.48,
+            "metallic": 0.28
+          },
+          "fascia": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.18
+          },
+          "glass": {
+            "localRef": "palette:#4d6977",
+            "name": "blue-gray arrival glazing",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.19,
+            "baseColorFactor": [
+              0.27,
+              0.39,
+              0.46,
+              1
+            ]
+          },
+          "columns": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.07
+          },
+          "paving": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5752,
+    "vertices": 11448,
+    "materials": 5,
+    "bytes": 484464,
+    "sha256": "sha256:a269197b3cc5fd98b745c9ec42393d38757c6b907c96b2b2444b7b887f14bd14"
+  }
+}

@@ -206,7 +206,12 @@ describe('agricultural regions', () => {
     expect(count).toBeLessThanOrEqual(budget.maxAgricultureInstances);
   });
   it('covers every habitat, supplies three annual forms, and shifts coarse seasons by hemisphere', () => {
-    expect(catalog.profiles.every((profile) => profile.agriculture)).toBe(true);
+    // Shore profiles (debris on beaches) are not habitats.
+    expect(
+      catalog.profiles
+        .filter((profile) => profile.shore === undefined)
+        .every((profile) => profile.agriculture),
+    ).toBe(true);
     const corn = environment.library.crops.get('molen.ecology.crop.maize');
     if (!corn?.variants) throw new Error('Missing maize variants');
     expect(corn.variants).toHaveLength(3);

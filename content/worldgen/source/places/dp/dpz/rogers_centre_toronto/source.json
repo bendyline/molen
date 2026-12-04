@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rogers_centre_toronto",
+  "kind": "static-structure",
+  "title": "Rogers Centre (SkyDome)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rogers_centre_toronto",
+        "output": "assets/places/dp/dpz/rogers_centre_toronto/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/rogers-centre.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

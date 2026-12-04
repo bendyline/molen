@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yinchuan_drum_tower",
+  "kind": "static-structure",
+  "title": "Yinchuan Drum Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/exterior-fit.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yinchuan_drum_tower",
+        "output": "assets/places/wq/wqg/yinchuan_drum_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fd13e70181ab030330f34add210ae24919d6156e1926e8c9a7a6937906ba8a20"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

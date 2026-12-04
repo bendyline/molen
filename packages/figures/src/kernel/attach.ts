@@ -6,7 +6,6 @@
  * follows the animated seat socket instead of the rigid seat point.
  */
 
-import { LocalTransform, Parent, Transform, type World } from '@bendyline/molen-kernel';
 import {
   composeTransforms,
   dmath,
@@ -15,6 +14,7 @@ import {
   type Vec3,
 } from '@bendyline/molen-kernel/determinism';
 import { Mounted } from '@bendyline/molen-kernel/vehicles';
+import { LocalTransform, Parent, Transform, type World } from '@bendyline/molen-kernel/world';
 import type { EntityId } from '@bendyline/molen-schema';
 import { Figure, FigureAttachment, type FigureAttachmentData } from './components';
 import { poseModelSpace, socketTransform } from './pose';

@@ -1,0 +1,239 @@
+{
+  "id": "national_heroes_stadium_lusaka",
+  "assetId": "molen.worldgen.structure.national_heroes_stadium_lusaka",
+  "title": "National Heroes Stadium",
+  "category": "stadium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.27271193265915,
+    "latitude": -15.369564139743742
+  },
+  "visualBrief": "Oval bowl, white-and-gold wave canopy and orange portals over concrete galleries. A blue track and contrasting red and blue stands remain visible through the open roof.",
+  "size": [
+    248.8800048828125,
+    50.80000114440918,
+    291.20001220703125
+  ],
+  "actualBounds": {
+    "min": [
+      -124.44000244140625,
+      -12.399999618530273,
+      -145.60000610351562
+    ],
+    "max": [
+      124.44000244140625,
+      38.400001525878906,
+      145.60000610351562
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the retained south end of the measured long pitch axis. +X follows its east side.",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "StadiumDB documents approximately 60,000 seats and the 2014 inauguration.",
+    "Dated aerial and exhibition photographs document the pale roof, gold bands, orange frames, concrete galleries, steel underside and blue track."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://stadiumdb.com/stadiums/zam/national_heroes_stadium",
+    "https://www.behance.net/gallery/47036583/Experimental-Aerial-Photography",
+    "https://www.bata.co.zm/wp-content/uploads/2019/07/ICR-2019-HIGHLIGHTS.pdf#page=4",
+    "https://www.openstreetmap.org/relation/9099651"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.27271193265915,
+      -15.369564139743742
+    ],
+    "heading": -0.015829812208146946,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/9099651",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The complete R9099651 bowl controls the outer roof plan, and W379231384 fixes the center and signed long axis of the independently retained football pitch."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The seating deck, orange portal frames and scalloped white-and-gold canopy are medium-fi exterior approximations. The modeled blue track follows the dated 2019 track photographs.",
+    "R9099651 defines the outer bowl. W379231384 pitch is retained, and the track and field lines represent the same playing surface visually. External paths, buildings and roads remain independent.",
+    "Ordinary elevation has effective zoom-13 resolution and substantial west–south relief across the broader venue."
+  ],
+  "qaCameras": [
+    {
+      "name": "wave-canopy-and-track",
+      "position": [
+        205,
+        168,
+        218
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "entrance-and-gallery",
+      "position": [
+        63,
+        22,
+        185
+      ],
+      "lookAt": [
+        0,
+        16,
+        88
+      ],
+      "fov": 60
+    },
+    {
+      "name": "opposite-gallery-and-canopy",
+      "position": [
+        -185,
+        73,
+        -170
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kt/ktk/national_heroes_stadium_lusaka/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.78
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.81
+      },
+      "field": {
+        "slot": "foundation",
+        "localRef": "palette:#6a864c",
+        "name": "Field and track",
+        "roughness": 0.93
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#476575",
+        "name": "Gallery glazing",
+        "roughness": 0.43
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#6a864c",
+            "name": "Field and track",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#476575",
+            "name": "Gallery glazing",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          },
+          "field": {
+            "slot": "foundation",
+            "localRef": "palette:#6a864c",
+            "name": "Field and track",
+            "roughness": 0.93
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#476575",
+            "name": "Gallery glazing",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 13236,
+    "vertices": 30120,
+    "materials": 5,
+    "bytes": 1246332,
+    "sha256": "sha256:e72d875f6c84a212181fed9e9a67498cfde0e741c7d52d57c6112b713d404b54"
+  }
+}

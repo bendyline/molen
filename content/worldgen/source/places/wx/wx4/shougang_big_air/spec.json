@@ -1,0 +1,204 @@
+{
+  "id": "shougang_big_air",
+  "assetId": "molen.worldgen.structure.shougang_big_air",
+  "title": "Big Air Shougang",
+  "category": "sports venue",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.14522,
+    "latitude": 39.91057
+  },
+  "visualBrief": "Tall open-lattice steel start tower, flowing ski-venue deck with colored ribbons, and four industrial cooling towers.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X follows the downhill northwest-to-southeast engineering axis. The industrial backdrop is on the far side in the scene cameras.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "rampLengthMeters": 164,
+    "rampMaximumWidthMeters": 34,
+    "publishedRampTopMeters": 61,
+    "coolingTowerHeightMeters": 70,
+    "opened": 2019
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.olympics.com/ioc/news/beijing-s-shougang-park-how-the-olympic-games-helped-turn-a-steel-mill-into-a-trendy-urban-area",
+    "https://m.fx361.com/news/2020/0623/13230564.html",
+    "https://www.olympic.sk/sites/default/files/field_media_file/2021-12/Freestyle%20Skiing%26Snowboard-Team%20Leaders%27%20Guide.pdf#page=83",
+    "https://english.visitbeijing.com.cn/article/4JQ4NhRjMlr",
+    "https://www.olympedia.org/venues/2136",
+    "https://mapcarta.com/W976963312",
+    "https://whc.unesco.org/en/list/1714/maps"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      116.14522,
+      39.91057
+    ],
+    "heading": -0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://www.olympedia.org/venues/2136",
+    "sourceDocument": "site-reference.json",
+    "note": "The Olympedia venue point fixes the approximate ramp anchor. The published northwest-to-southeast alignment and Beijing 2022 master plan support the draft flow direction. The arc and the neighboring context towers require a standard-map footprint and grade fit."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wx/wx4/shougang_big_air/models/big-air.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "deck": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.56,
+            "metallic": 0.2
+          },
+          "concrete": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "apron": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The venue and four immediate backdrop towers form a site ensemble. Tower spacing, referee building, section stations, steel member layout and seat rows are visual estimates.",
+    "The ramp represents the exterior silhouette and permanent frame. Temporary event branding, competition surfacing and surrounding industrial works are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "steelworks-overview",
+      "position": [
+        147,
+        93,
+        206
+      ],
+      "lookAt": [
+        -24,
+        24,
+        -15
+      ],
+      "fov": 48
+    },
+    {
+      "name": "side-profile",
+      "position": [
+        -2,
+        44,
+        222
+      ],
+      "lookAt": [
+        -26,
+        32,
+        -15
+      ],
+      "fov": 44
+    },
+    {
+      "name": "under-deck",
+      "position": [
+        -19,
+        11,
+        65
+      ],
+      "lookAt": [
+        -48,
+        22,
+        -13
+      ],
+      "fov": 68
+    },
+    {
+      "name": "start-and-landing",
+      "position": [
+        -151,
+        126,
+        54
+      ],
+      "lookAt": [
+        -22,
+        21,
+        -22
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    205.0999984741211,
+    70,
+    130.13999938964844
+  ],
+  "actualBounds": {
+    "min": [
+      -123.0999984741211,
+      0,
+      -85.0999984741211
+    ],
+    "max": [
+      82,
+      70,
+      45.040000915527344
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5052,
+    "vertices": 9992,
+    "materials": 5,
+    "bytes": 423560,
+    "sha256": "sha256:7f6ee1feaf33cac7caa1d0c476d034d46d9eba6f0b4c1e386a40e3811631afa4"
+  }
+}

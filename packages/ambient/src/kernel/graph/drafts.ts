@@ -89,13 +89,18 @@ export function classifyFeature(
   if (cls === 'ferry' || sub === 'ferry') return { class: 'water', kind: 'ferry' };
   const kind = transportKind(feature);
   if (kind === 'rail') {
-    if (/disused|abandoned|construction|proposed|platform|station|miniature|funicular/.test(sub))
+    // A monorail's beam carries only its own trains, which the host runs (not ambient trams).
+    if (
+      /disused|abandoned|construction|proposed|platform|station|miniature|funicular|monorail/.test(
+        sub,
+      )
+    )
       return undefined;
     // Yards, sidings and crossovers carry no through service.
     if (feature.service !== undefined && /yard|siding|spur|crossover/.test(feature.service))
       return undefined;
     // Trams, light rail and metros: light, electric lines with their own rolling stock.
-    return { class: 'rail', kind: /tram|light_rail|subway|monorail/.test(sub) ? 'tram' : 'rail' };
+    return { class: 'rail', kind: /tram|light_rail|subway/.test(sub) ? 'tram' : 'rail' };
   }
   if (kind === 'path') {
     if (/cycleway|bridleway/.test(sub)) return undefined;

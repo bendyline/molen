@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_the_moving_image",
+  "kind": "static-structure",
+  "title": "Museum of the Moving Image",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_the_moving_image",
+        "output": "assets/places/dr/dr5/museum_of_the_moving_image/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:94a18c4d9d46912155e53b3e698f7e7203a472fd2fa591d3c1ed3a95d423c3d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/astoria-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "map-frame.json",
+      "native-placement-review.json"
+    ]
+  }
+}

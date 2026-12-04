@@ -1,0 +1,223 @@
+{
+  "id": "yangon_city_hall",
+  "assetId": "molen.worldgen.structure.yangon_city_hall",
+  "title": "Yangon City Hall",
+  "category": "civic-building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 96.15967574405774,
+    "latitude": 16.775039533154118
+  },
+  "visualBrief": "Three-story pale lilac civic arcade, repeated inset arches, layered Burmese pyatthat towers and purple entrance relief.",
+  "size": [
+    119.73969268798828,
+    35.68880009651184,
+    87.76430130004883
+  ],
+  "actualBounds": {
+    "min": [
+      -59.869911193847656,
+      -2.688800096511841,
+      -43.064300537109375
+    ],
+    "max": [
+      59.869781494140625,
+      33,
+      44.70000076293945
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z along exact near-south façade normal toward Maha Bandula Park",
+    "origin": "Mapped building center at fixed retained-terrain reference elevation, 14.54 m."
+  },
+  "sourceFacts": [
+    "Architectural Guide credits U Tin, names pyatthat, peacocks, lotus ornament and purple naga, and describes pale lilac repaint.",
+    "Exterior views from Maha Bandula Garden show the south facade and the separate west plaza corner."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.yangongui.de/city-hall/",
+    "https://commons.wikimedia.org/wiki/Category:Yangon_City_Hall",
+    "https://commons.wikimedia.org/wiki/File:02f-Yangon_City_Hall_(NgnL)-09792.jpg",
+    "https://www.maseana.iis.u-tokyo.ac.jp/assets/maseana-2015.pdf#page=113",
+    "https://whc.unesco.org/en/statesparties/mm/",
+    "https://www.openstreetmap.org/relation/5677100",
+    "https://placesjournal.org/article/history-of-the-present-yangon-myanmar/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      96.15967574405774,
+      16.775039533154118
+    ],
+    "heading": -0.029260553289200818,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/5677100",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Exact retained OpenStreetMap relation 5677100 encloses the civic wings and documented inner court. Signed azimuth uses the exact rear face. Outer and courtyard foundation ribbons sample the retained provider grid under the structure."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Civic envelope, exact height and tier shape are visual estimates. Entry relief is a geometric interpretation; no copy of municipal emblems or textiles.",
+    "Excludes Sule Pagoda and the separate High Court. Private and operational spaces are omitted."
+  ],
+  "qaCameras": [
+    {
+      "name": "lilac-civic-arcades",
+      "position": [
+        95,
+        54,
+        126
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "public-entry-and-pyatthat",
+      "position": [
+        7,
+        7,
+        70
+      ],
+      "lookAt": [
+        0,
+        13,
+        18
+      ],
+      "fov": 47
+    },
+    {
+      "name": "corner-towers-and-rear",
+      "position": [
+        -85,
+        55,
+        -96
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w4/w4u/yangon_city_hall/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.69
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_panel",
+        "roughness": 0.78
+      },
+      "dark": {
+        "slot": "trim",
+        "localRef": "palette:#737077",
+        "name": "Set-back arcade and roof shadows",
+        "roughness": 0.76
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.78
+          },
+          "dark": {
+            "slot": "trim",
+            "localRef": "palette:#737077",
+            "name": "Set-back arcade and roof shadows",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.78
+          },
+          "dark": {
+            "slot": "trim",
+            "localRef": "palette:#737077",
+            "name": "Set-back arcade and roof shadows",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 12216,
+    "vertices": 23074,
+    "materials": 4,
+    "bytes": 980056,
+    "sha256": "sha256:dedd968219dcb5904083ca8a2771742f7b57d1974e55684250384793290a5940"
+  }
+}

@@ -13,6 +13,7 @@ import {
   createTerrainWaterMaterial,
   disposeTerrainSemanticObject,
   setTerrainWaterTime,
+  terrainLandcoverColor,
 } from '../src/semantic-client';
 import type { TerrainSemanticTile } from '../src/semantic-types';
 
@@ -422,25 +423,42 @@ describe('normalized semantic mesh adapter', () => {
     expect(cancelled).toBeUndefined();
   });
 
-  it('keeps polygonal water flat to avoid visible triangulation and overlap shading', () => {
-    const ctx = context();
-    ctx.heightfield = new Heightfield(new Float32Array([0.1, 0.8, 0.35, 0.95]), 2, 2, {
+  it('keeps polygonal water level away from its shore, and meets lower ground at it', () => {
+    // A lake on level ground stands its offset (0.65 m) above the ground and the land cover's
+    // lift (0.18 m) above that: its edge once hung 0.47 m over a cut in the ground. Water must
+    // not follow the terrain beneath it (triangulation and overlap shading show), so it is level
+    // everywhere but a short taper down to its shore.
+    const ctx = { ...context(), tileSize: 1000 };
+    ctx.heightfield = new Heightfield(new Float32Array(17 * 17).fill(0.5), 17, 17, {
       origin: [200, 400],
-      worldSize: [100, 100],
+      worldSize: [1000, 1000],
       height: { min: 0, max: 20 },
     });
-    const object = createTerrainSemanticObject(semanticTile(), ctx, {
-      renderLandcover: false,
-      renderTransportation: false,
-      renderBuildings: false,
-    });
+    const lake = [
+      [0.2, 0.2],
+      [0.8, 0.2],
+      [0.8, 0.8],
+      [0.2, 0.8],
+    ] as [number, number][];
+    const object = createTerrainSemanticObject(
+      { ...semanticTile(), water: [{ polygons: [{ outer: lake }] }] },
+      ctx,
+      { renderLandcover: false, renderTransportation: false, renderBuildings: false },
+    );
     const water = object.getObjectByName('semantic:water') as THREE.Mesh;
     const positions = water.geometry.getAttribute('position');
-    const heights = new Set<number>();
     for (let index = 0; index < positions.count; index++) {
-      heights.add(Number(positions.getY(index).toFixed(5)));
+      const x = positions.getX(index),
+        z = positions.getZ(index),
+        y = positions.getY(index);
+      const fromShore = Math.min(x - 200, 800 - x, z - 200, 800 - z);
+      if (fromShore > 36) expect(y).toBeCloseTo(10.65, 5);
+      else if (fromShore < 1e-6) expect(y).toBeCloseTo(10.18, 4);
+      else {
+        expect(y).toBeGreaterThan(10.18);
+        expect(y).toBeLessThanOrEqual(10.65 + 1e-5);
+      }
     }
-    expect(heights.size).toBe(1);
     expect(water.userData.terrainWaterSurface).toBe(true);
   });
 
@@ -449,7 +467,7 @@ describe('normalized semantic mesh adapter', () => {
     expect(material.transparent).toBe(false);
     expect(material.depthWrite).toBe(true);
     expect(material.userData.terrainWaterMaterial).toBe(true);
-    expect(material.customProgramCacheKey()).toBe('terrain-water@4:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@5:[]');
     expect(() => setTerrainWaterTime(material, 2.5, [100, 200])).not.toThrow();
   });
   it('closes banks against a separate raised landcover layer when this tile renders only water', () => {
@@ -711,5 +729,21 @@ describe('degenerate building rings', () => {
       vi.doUnmock('../src/semantic-types');
       vi.resetModules();
     }
+  });
+});
+
+describe('land cover colors for a host', () => {
+  it('names the color the ground paints an appearance with', () => {
+    // The built-in palette: a class's own color, and the generic ground green for one it lacks.
+    expect(terrainLandcoverColor('grass').getHexString()).toBe('79915e');
+    expect(terrainLandcoverColor('aerodrome').getHexString()).toBe('78836b');
+    // A host's palette replaces it, matched as the land cover matches: by name, then by the
+    // first palette class the name contains.
+    const palette = { grass: '#7b8b63', forest: '#406047' };
+    expect(terrainLandcoverColor('grass', palette).getHexString()).toBe('7b8b63');
+    expect(terrainLandcoverColor('mixed_forest', palette).getHexString()).toBe('406047');
+    expect(terrainLandcoverColor('aerodrome', palette).getHexString()).toBe('78836b');
+    // Railway land is ballast under any palette that does not name it.
+    expect(terrainLandcoverColor('railway', palette).getHexString()).not.toBe('78836b');
   });
 });

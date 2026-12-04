@@ -1,0 +1,231 @@
+{
+  "id": "sinan_erdem_dome",
+  "assetId": "molen.worldgen.structure.sinan_erdem_dome",
+  "title": "Sinan Erdem Dome",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.85401,
+    "latitude": 40.9886
+  },
+  "visualBrief": "Low silver spherical-shell roof with a widened eave, long blue arrival glazing, paired concrete supports and shallow stepped forecourt.",
+  "size": [
+    154.1999969482422,
+    28.204756796360016,
+    119.10313415527344
+  ],
+  "actualBounds": {
+    "min": [
+      -77.0999984741211,
+      -0.5400000214576721,
+      -55.94313430786133
+    ],
+    "max": [
+      77.0999984741211,
+      27.664756774902344,
+      63.15999984741211
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "publishedRoofSpanMeters": [
+      154,
+      112
+    ],
+    "structuralTwinColumnPairs": 6,
+    "approximateHeightFromExteriorMeters": 27.6
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.iba.sport/wp-content/uploads/2022/03/IBA-Womens-WCH-Team-Delegation-Handbook-V3.pdf#page=17",
+    "https://en.wikipedia.org/wiki/Sinan_Erdem_Dome",
+    "https://mapcarta.com/fr/W325726729",
+    "https://hacisohretdemirozfl.meb.k12.tr/meb_iys_dosyalar/34/36/768366/dosyalar/2023_06/14152218_okul-tanitim.pdf#page=72",
+    "https://whc.unesco.org/en/list/0356/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.85401,
+      40.9886
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/325726729",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The mapped building and published East Entrance identify the draft axis. Venue footprint orientation, relief and native browser review remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof height and glazing proportions are visual estimates. The 154 × 112 m published roof span establishes the horizontal scale.",
+    "The arena shell and immediate entrance terraces are modeled. The neighboring athletics venue, vehicles and signs remain separate."
+  ],
+  "qaCameras": [
+    {
+      "name": "atakoy-oblique",
+      "position": [
+        100,
+        62,
+        153
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "east-forecourt",
+      "position": [
+        11,
+        9,
+        120
+      ],
+      "lookAt": [
+        0,
+        12,
+        39
+      ],
+      "fov": 55
+    },
+    {
+      "name": "roof-and-tail",
+      "position": [
+        116,
+        123,
+        -134
+      ],
+      "lookAt": [
+        0,
+        13,
+        -5
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sx/sxk/sinan_erdem_dome/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.77
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.54,
+        "metallic": 0.34
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque blue arena glazing",
+        "roughness": 0.36,
+        "metallic": 0.18
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.77
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.54,
+            "metallic": 0.34
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque blue arena glazing",
+            "roughness": 0.36,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.77
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.54,
+            "metallic": 0.34
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque blue arena glazing",
+            "roughness": 0.36,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2540,
+    "vertices": 4776,
+    "materials": 4,
+    "bytes": 205204,
+    "sha256": "sha256:3c5e982ee643b6b28ff3c8bf4882307a277b813608653935220811dedcbb8e14"
+  }
+}

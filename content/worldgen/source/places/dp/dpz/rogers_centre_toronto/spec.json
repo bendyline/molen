@@ -1,0 +1,317 @@
+{
+  "id": "rogers_centre_toronto",
+  "assetId": "molen.worldgen.structure.rogers_centre_toronto",
+  "title": "Rogers Centre (SkyDome)",
+  "wikidataId": "Q76318",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.38918181968084,
+    "latitude": 43.641610815660805
+  },
+  "visualBrief": "Toronto's wide round concrete baseball bowl with four nested white roof segments, roof seams, and the north hotel integrated into its profile.",
+  "sourceFacts": {
+    "heightMeters": 86,
+    "publishedHeightAboveFieldFeet": 282,
+    "roofSegments": 4,
+    "movingRoofSegments": 3,
+    "retainedOutlineWidthMeters": 219.47,
+    "retainedOutlineDepthMeters": 222.05,
+    "openedYear": 1989,
+    "foundationBelowConcourseMeters": 2.1
+  },
+  "actualBounds": {
+    "min": [
+      -109.55000305175781,
+      -2.0999999046325684,
+      -118.91000366210938
+    ],
+    "max": [
+      109.55000305175781,
+      86,
+      103.75
+    ]
+  },
+  "size": [
+    219.10000610351562,
+    88.09999990463257,
+    222.66000366210938
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the north fixed dome panel and Front Street hotel",
+    "origin": "Lower southern concourse datum, with footing down to Y −2.10 m"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.mlb.com/bluejays/ballpark/information/history",
+    "https://iibec.org/publication-post/reroofing-an-icon-is-a-moving-target-a-case-study-of-the-reroofing-of-the-rogers-centre/",
+    "https://www.mlb.com/bluejays/ballpark/accessibility",
+    "https://www.openstreetmap.org/way/7969701",
+    "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/9157/11960.png",
+    "https://whc.unesco.org/en/statesparties/ca/",
+    "https://www.mlb.com/bluejays/ballpark/information/accessibility",
+    "https://www.toronto.ca/legdocs/mmis/2022/te/bgrd/backgroundfile-227462.pdf",
+    "https://www.toronto.ca/wp-content/uploads/2017/11/97bf-FINAL_AODA_RDP_ENGSTUDYAPPENDICES_RED.pdf",
+    "https://uwaterloo.ca/lib-geospatial/collections/canadian-geospatial-data-resources/city-toronto-and-greater-toronto-area-gta/city-toronto-lidar-2015",
+    "https://open.canada.ca/data/en/dataset/7c3d7022-2631-45bc-8f6b-f3d51b7779a7"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -79.38918181968084,
+      43.641610815660805
+    ],
+    "heading": -2.871188792578312,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/7969701",
+    "note": "The centroid of retained 77-node OSM stadium way 7969701 fixes the origin. Eastern footprint nodes 10103560951 and 12831656032 define a 344.507 degree direction toward Front Street. IIBEC identifies the stationary north roof panel, signing the local +Z direction."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dpz/rogers_centre_toronto/models/rogers-centre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.79,
+        "metallic": 0.12
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7,
+        "metallic": 0.15
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.32,
+        "metallic": 0.09
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.12
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.09
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.12
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.09
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.12
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.15
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.09
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Modeled with the roof closed, including the fixed north quarter, two middle barrel sections, and the moving south quarter. The field and roof machinery are hidden in this pose.",
+    "Outer concourse recess, fascia heights, height above the lower exterior and cardinal gate positions are photographic approximations. The nearby CN Tower is a separately managed asset.",
+    "A continuous south footing extension follows the observed drop from the lower concourse datum. Streets, bridge decks, and entrance stairs remain outside this model."
+  ],
+  "qaCameras": [
+    {
+      "name": "cn-tower-side-dome-and-bowl",
+      "position": [
+        -263,
+        171,
+        -177
+      ],
+      "lookAt": [
+        0,
+        37,
+        -7
+      ],
+      "fov": 47
+    },
+    {
+      "name": "closed-roof-four-panels",
+      "position": [
+        157,
+        336,
+        -57
+      ],
+      "lookAt": [
+        0,
+        30,
+        -5
+      ],
+      "fov": 45
+    },
+    {
+      "name": "north-fixed-roof-and-hotel",
+      "position": [
+        154,
+        70,
+        212
+      ],
+      "lookAt": [
+        0,
+        34,
+        26
+      ],
+      "fov": 53
+    },
+    {
+      "name": "layered-south-concourse",
+      "position": [
+        -80,
+        7.8,
+        -153
+      ],
+      "lookAt": [
+        15,
+        25,
+        -67
+      ],
+      "fov": 65
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10244,
+    "vertices": 20408,
+    "materials": 5,
+    "bytes": 860880,
+    "sha256": "sha256:d536925765eb38810819e6b0283554e6dff0d90d0b1a5f768ee70e345fd103c4"
+  }
+}

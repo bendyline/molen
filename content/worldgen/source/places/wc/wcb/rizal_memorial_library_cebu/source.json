@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rizal_memorial_library_cebu",
+  "kind": "static-structure",
+  "title": "Rizal Memorial Library and Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rizal_memorial_library_cebu",
+        "output": "assets/places/wc/wcb/rizal_memorial_library_cebu/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37d7839e69e68e6a4746623a40f14e39028540589ad354b218b6d1193fd4cec8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/library.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "native-placement-review.json",
+      "import-report.json"
+    ]
+  }
+}

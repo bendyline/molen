@@ -1,0 +1,184 @@
+{
+  "id": "palacio_nacional_de_la_cultura_guatemala",
+  "assetId": "molen.worldgen.structure.palacio_nacional_de_la_cultura_guatemala",
+  "title": "Palacio Nacional de la Cultura",
+  "category": "palace and cultural center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.51322778,
+    "latitude": 14.64294167
+  },
+  "visualBrief": "The long green-gray National Palace has a central ornamental public front, paired courts, flanking corner pavilions and roofline balustrades overlooking Plaza de la Constitución.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Front +Z faces south over the plaza. Local +X points approximately east. Confirm the short grid rotation from the actual footprint."
+  },
+  "sourceFacts": {
+    "publishedFrontageMeters": 127,
+    "publishedDepthMeters": 70,
+    "openedYear": 1943
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://agn.gt/visite-el-palacio-nacional-de-la-cultura-y-conozca-la-riqueza-que-resguarda/",
+    "https://culturaguate.gob.gt/palacio-nacional-de-la-cultura/",
+    "https://noticias.mcd.gob.gt/2026/05/07/curiosidades-del-palacio-nacional-de-la-cultura-detalles-que-pocos-conocen/",
+    "https://commons.wikimedia.org/wiki/File:Vista_del_Palacio_Nacional_de_Guatemala.jpg",
+    "https://www.wikidata.org/wiki/Q6974722",
+    "https://es.wikipedia.org/wiki/Palacio_Nacional_de_la_Cultura_(Guatemala)",
+    "https://whc.unesco.org/en/statesparties/gt/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -90.51322778,
+      14.64294167
+    ],
+    "heading": 0.02,
+    "groundModelY": 0,
+    "source": "https://es.wikipedia.org/wiki/Palacio_Nacional_de_la_Cultura_(Guatemala)",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the published National Palace point. Face the main facade south toward the plaza according to the stated east-west facade and a frontal photo geotag. Verify the block outline, paired courtyards, portico grade and surrounding street clearance in the viewer."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9f/9fx/palacio_nacional_de_la_cultura_guatemala/models/palacio-nacional-de-la-cultura-guatemala.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "cut": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza-front",
+      "position": [
+        88,
+        51,
+        137
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "paired-courts-and-rear",
+      "position": [
+        -100,
+        85,
+        -139
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "central-entrance",
+      "position": [
+        24,
+        13,
+        72
+      ],
+      "lookAt": [
+        0,
+        14,
+        27
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    127.2300033569336,
+    27.420000076293945,
+    73.1349983215332
+  ],
+  "actualBounds": {
+    "min": [
+      -63.6150016784668,
+      0,
+      -34.974998474121094
+    ],
+    "max": [
+      63.6150016784668,
+      27.420000076293945,
+      38.15999984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7364,
+    "vertices": 14184,
+    "materials": 5,
+    "bytes": 602252,
+    "sha256": "sha256:afd8177c3975429e16b7b11b19280cd053dc40edd14d0ebbc762a1083c84a380"
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "id": "pulkovo_airport_terminal",
+  "assetId": "molen.worldgen.structure.pulkovo_airport_terminal",
+  "title": "Pulkovo Airport main terminal",
+  "category": "airport-terminal",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.272144,
+    "latitude": 59.799914
+  },
+  "visualBrief": "Landside glass terminal under a 270-by-162-m folded roof, gold soffit panels and repetitive prismatic rooflights.",
+  "size": [
+    270,
+    24.905000299215317,
+    162.36000061035156
+  ],
+  "actualBounds": {
+    "min": [
+      -135,
+      -0.3499999940395355,
+      -81.18000030517578
+    ],
+    "max": [
+      135,
+      24.55500030517578,
+      81.18000030517578
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the east-northeast landside frontage and forecourt",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Grimshaw describes 12 bays at 18 m spacing, inverted rooflight prisms and gold-toned soffit. The technical design gives a 270×162 m overall roof and 18×45 m column grid.",
+    "The operator describes the gold finish and expressly distinguishes the historical terminal. The contemporary published exterior shows the gold eave over glazed entry."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://grimshaw.global/projects/aviation/pulkovo-airport/",
+    "https://sciup.org/metallicheskie-konstrukcii-krovli-novogo-terminala-ajeroporta-pulkovo-14322218",
+    "https://pulkovoairport.ru/about/about_pulkovo/art/",
+    "https://commons.wikimedia.org/wiki/Category:Pulkovo_2013_terminal",
+    "https://archi.ru/projects/world/3933/aeroport-pulkovo-rekonstrukciya",
+    "https://commons.wikimedia.org/wiki/File:Pulkovo-1-terminal-pulkovo-airport-petersburg-october-2013.jpg",
+    "https://whc.unesco.org/en/list/540/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      30.272144,
+      59.799914
+    ],
+    "heading": 1.906562,
+    "groundModelY": 0,
+    "source": "https://commons.wikimedia.org/wiki/Category:Pulkovo_2013_terminal",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named Grimshaw terminal location is used for the 2013 hall only. A documented east-side photo gives an approximate outward axis. Exact mapped terminal and apron grades are pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Overall roof height, thickness and prism proportions are visual estimates. Photographic geometry represents one current exterior, with no terminal interior.",
+    "Scope is the 2013 main terminal exterior and immediately attached forecourt canopy. Excludes old Pulkovo-1, terminal galleries, apron, runways and detached access infrastructure."
+  ],
+  "qaCameras": [
+    {
+      "name": "glass-terminal-and-gold-folds",
+      "position": [
+        185,
+        111,
+        220
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "gold-soffit-and-front-entries",
+      "position": [
+        33,
+        9,
+        120
+      ],
+      "lookAt": [
+        0,
+        12,
+        47
+      ],
+      "fov": 47
+    },
+    {
+      "name": "prismatic-rooflights-and-sides",
+      "position": [
+        -163,
+        121,
+        -174
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ud/udt/pulkovo_airport_terminal/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.72
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.64,
+        "metallic": 0.22
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.69
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6c8a95",
+        "name": "Landside curtain wall and rooflights",
+        "roughness": 0.42
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.64,
+            "metallic": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6c8a95",
+            "name": "Landside curtain wall and rooflights",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.64,
+            "metallic": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6c8a95",
+            "name": "Landside curtain wall and rooflights",
+            "roughness": 0.42
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6972,
+    "vertices": 14136,
+    "materials": 5,
+    "bytes": 595840,
+    "sha256": "sha256:8fe3454b5e6f8cd335fcd0014089a3de123861f1ce539256c846849d47580ffb"
+  }
+}

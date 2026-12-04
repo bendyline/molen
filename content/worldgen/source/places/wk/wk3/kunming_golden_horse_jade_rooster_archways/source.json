@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kunming_golden_horse_jade_rooster_archways",
+  "kind": "static-structure",
+  "title": "Golden Horse and Jade Rooster Archways",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kunming_golden_horse_jade_rooster_archways",
+        "output": "assets/places/wk/wk3/kunming_golden_horse_jade_rooster_archways/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:de78315b8f548de9390ebbb57436c568b07e252de496ffe108dbc0413286a209"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/kunming-archways.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

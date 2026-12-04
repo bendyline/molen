@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.franklin_institute_philadelphia",
+  "kind": "static-structure",
+  "title": "The Franklin Institute",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.franklin_institute_philadelphia",
+        "output": "assets/places/dr/dr4/franklin_institute_philadelphia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:25a7283fd75e422862a3b816c9217c4d19f84ca7329aa2185ef5883d7e5cb556"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/franklin.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

@@ -124,6 +124,83 @@ describe('mapped street lamps', () => {
   });
 });
 
+describe('mapped furniture and drawn carriageways', () => {
+  // One direction of a divided street along z = 50 m, drawn 8 m wide (a secondary with no lanes
+  // mapped), as San Francisco's Market Street maps its one-lane bus and taxi carriageways.
+  const carriageway = (
+    z: number,
+    subclass = 'secondary',
+  ): TerrainSemanticTile['transportation'][number] => ({
+    class: 'major_road',
+    subclass,
+    oneway: true,
+    lines: [
+      [
+        [0, z / 100],
+        [1, z / 100],
+      ],
+    ],
+  });
+  const rack = (point: [number, number], id = 1): TerrainPoiFeature => ({
+    id,
+    class: 'bicycle_parking',
+    point,
+  });
+  const placed = (tile: TerrainSemanticTile) =>
+    mappedPropRequests(tile, geom, false, PLACES.landmarks).map((request) => ({
+      identity: request.identity,
+      at: request.at,
+      yaw: request.yaw,
+    }));
+
+  it('steps a rack mapped in a lane out past the edge, on its side, facing the street', () => {
+    const tile = tileWith([rack([0.3, 0.497]), rack([0.6, 0.5], 2)]);
+    tile.transportation = [carriageway(50)];
+    const [beside, onLine] = placed(tile);
+    // 4 m half-width + 0.9 m: mid-sidewalk.
+    expect(beside?.at[0]).toBeCloseTo(30);
+    expect(beside?.at[1]).toBeCloseTo(45.1);
+    expect(beside?.yaw).toBeCloseTo(0);
+    // On the centre line: out to the line's right.
+    expect(onLine?.at[1]).toBeCloseTo(54.9);
+    expect(Math.abs(onLine?.yaw ?? 0)).toBeCloseTo(Math.PI);
+    // Scattered decoration keeps clear of where it stands, not of the lane.
+    const [from] = mappedPropExclusions(tile, geom.size)[0]?.polyline ?? [];
+    expect(from?.[0]).toBeCloseTo(29.99);
+    expect(from?.[1]).toBeCloseTo(45.1);
+  });
+
+  it('leaves furniture off the road where it is mapped, and bridges over it', () => {
+    const tile = tileWith([rack([0.3, 0.44])]);
+    tile.transportation = [carriageway(50), { ...carriageway(45), bridge: true }];
+    expect(placed(tile)[0]?.at).toEqual([30, 44]);
+  });
+
+  it('leaves out furniture deep in a road or boxed in by carriageways', () => {
+    // 12 m wide, two-way: 0.5 m off its centre line is 6.4 m inside the clearance.
+    const deep = tileWith([rack([0.3, 0.495])]);
+    deep.transportation = [{ ...carriageway(50, 'primary'), oneway: false }];
+    expect(placed(deep)).toEqual([]);
+    expect(mappedPropExclusions(deep, geom.size)).toEqual([]);
+    // Carriageways 9 m apart leave no ground between them.
+    const boxed = tileWith([rack([0.3, 0.52])]);
+    boxed.transportation = [carriageway(50), carriageway(59)];
+    expect(placed(boxed)).toEqual([]);
+  });
+
+  it('keeps lamps and a host bench where they are put', () => {
+    const tile = tileWith([
+      { id: 1, class: 'street_lamp', point: [0.3, 0.5] },
+      hostPoi('seat', { class: 'bench', point: [0.6, 0.49] }),
+    ]);
+    tile.transportation = [carriageway(50)];
+    expect(placed(tile).map((request) => request.at)).toEqual([
+      [30, 50],
+      [60, 49],
+    ]);
+  });
+});
+
 describe('props a map override places', () => {
   it('places its trees and furniture one level coarser than mapped ones', () => {
     const tile = tileWith([

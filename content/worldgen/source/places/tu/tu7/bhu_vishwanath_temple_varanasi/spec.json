@@ -1,0 +1,192 @@
+{
+  "id": "bhu_vishwanath_temple_varanasi",
+  "assetId": "molen.worldgen.structure.bhu_vishwanath_temple_varanasi",
+  "title": "New Vishwanath Temple, BHU",
+  "category": "Hindu temple",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 82.98797,
+    "latitude": 25.26599
+  },
+  "visualBrief": "A tall ivory shikhara rises over a pink-edged plinth, four corner towers and a low, columned entrance hall. Its broad east approach and pale marble silhouette follow the Banaras Hindu University temple.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the east entrance documented in the university history.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 77,
+    "completedYear": 1966,
+    "intermediateTowerCount": 4
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://kashi.gov.in/listing-details/vishwanath-temple-bhu",
+    "https://advocatetanmoy.com/wp-content/uploads/2023/05/History-of-the-BHU.pdf#page=1030",
+    "https://mapcarta.com/W320995844",
+    "https://whc.unesco.org/en/tentativelists/6526",
+    "https://whc.unesco.org/en/list/927/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      82.98797,
+      25.26599
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/320995844",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W320995844 identifies the present BHU temple building. University history corroborates the east approach. Native ground, the tower-to-porch offset and the footprint still require verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tu7/bhu_vishwanath_temple_varanasi/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "cream": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.47,
+            "metallic": 0.15
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.79
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Main dimensions aside from the published tower height, annex contours and surface relief are exterior reconstructions.",
+    "Native site orientation, contact and surrounding overlap remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        108,
+        41,
+        142
+      ],
+      "lookAt": [
+        0,
+        36,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite aerial view",
+      "position": [
+        -107,
+        68,
+        89
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Facade and footing",
+      "position": [
+        16,
+        12,
+        75
+      ],
+      "lookAt": [
+        0,
+        16,
+        8
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    42.400001525878906,
+    77.18999999761581,
+    50.97999954223633
+  ],
+  "actualBounds": {
+    "min": [
+      -21.200000762939453,
+      -0.1899999976158142,
+      -20.549999237060547
+    ],
+    "max": [
+      21.200000762939453,
+      77,
+      30.43000030517578
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5768,
+    "vertices": 11300,
+    "materials": 5,
+    "bytes": 479392,
+    "sha256": "sha256:25b4f2d1b43c362824280d3f1f231e3d52ce27a2b79b7ff39070ec3425080a2d"
+  }
+}

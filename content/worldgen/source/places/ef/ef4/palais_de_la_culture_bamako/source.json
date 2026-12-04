@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palais_de_la_culture_bamako",
+  "kind": "static-structure",
+  "title": "Palais de la Culture Amadou Hampâté Bâ",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palais_de_la_culture_bamako",
+        "output": "assets/places/ef/ef4/palais_de_la_culture_bamako/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:676833fa1fde8776ad842b37c4a92f6cf9f459f9c45b6701be8e971eba41983b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

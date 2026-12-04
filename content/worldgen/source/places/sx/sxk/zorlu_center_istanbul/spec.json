@@ -1,0 +1,248 @@
+{
+  "id": "zorlu_center_istanbul",
+  "assetId": "molen.worldgen.structure.zorlu_center_istanbul",
+  "title": "Zorlu Center",
+  "category": "mixed-use-complex",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 29.0169,
+    "latitude": 41.0667
+  },
+  "visualBrief": "Four tall glass towers rising from folded green roofs, retail terraces and a sunken pedestrian square, with the Raffles tower on the hotel side.",
+  "size": [
+    257,
+    107.55000001192093,
+    215
+  ],
+  "actualBounds": {
+    "min": [
+      -129,
+      -0.550000011920929,
+      -103
+    ],
+    "max": [
+      128,
+      107,
+      112
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "designers": "Emre Arolat Architecture and Tabanlıoğlu Architects",
+    "towerCount": 4,
+    "publishedTowerHeightMeters": 107
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://emrearolat.com/project/zorlu-center-mixed-use-complex/",
+    "https://www.tabanlioglu.com/project/zorlu-center/",
+    "https://www.skyscrapercenter.com/complex/1622",
+    "https://www.zorlucenter.com.tr/media/0yvnnuwp/nisan-2016.pdf#page=44",
+    "https://architect-atlas.com/buildings/zorlu-center-istanbul/",
+    "https://all.accor.com/hotel/A5E2/index.en.shtml",
+    "https://whc.unesco.org/en/list/0356/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      29.0169,
+      41.0667
+    ],
+    "heading": 1.032151,
+    "groundModelY": 0,
+    "source": "https://architect-atlas.com/buildings/zorlu-center-istanbul/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Published complex and hotel points constrain the rough complex rotation. Individual mapped tower polygons, native terrain, public-terrace relief correspondence and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Individual tower massing positions and podium relief are reconstructed from operator maps and architect aerial views.",
+    "The model covers the four primary towers and their shared podium. Surrounding roads, branding and furnishings remain outside scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "four-towers-and-roof",
+      "position": [
+        229,
+        186,
+        285
+      ],
+      "lookAt": [
+        0,
+        36,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "public-bowl",
+      "position": [
+        40,
+        21,
+        104
+      ],
+      "lookAt": [
+        1,
+        20,
+        -11
+      ],
+      "fov": 66
+    },
+    {
+      "name": "greens-and-terraces",
+      "position": [
+        -161,
+        203,
+        -200
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sx/sxk/zorlu_center_istanbul/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.84
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.28
+      },
+      "planted": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "name": "Green podium landscape",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque tower glazing",
+        "roughness": 0.36,
+        "metallic": 0.21
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.28
+          },
+          "planted": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Green podium landscape",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque tower glazing",
+            "roughness": 0.36,
+            "metallic": 0.21
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.86
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.28
+          },
+          "planted": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Green podium landscape",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque tower glazing",
+            "roughness": 0.36,
+            "metallic": 0.21
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6840,
+    "vertices": 13650,
+    "materials": 5,
+    "bytes": 576548,
+    "sha256": "sha256:a7c6d94a9eb34e19230f1e12d90c458758f358a7ac523ac69a3f5bf1d7aedcb8"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.surat_science_centre",
+  "kind": "static-structure",
+  "title": "Surat Science Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.surat_science_centre",
+        "output": "assets/places/te/teg/surat_science_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5f668485098cc23c896ed3a5b3e391fd0f6c1111348e92a8b23f2761807300dc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/city-light-glass-court.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

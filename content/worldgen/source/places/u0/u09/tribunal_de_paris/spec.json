@@ -1,0 +1,227 @@
+{
+  "id": "tribunal_de_paris",
+  "assetId": "molen.worldgen.structure.tribunal_de_paris",
+  "title": "Tribunal de Paris",
+  "category": "courthouse",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 2.31,
+    "latitude": 48.89485
+  },
+  "visualBrief": "Three progressively shorter glazed work blocks above a long low courthouse, green sky terraces, and a slender external circulation and mullion system.",
+  "size": [
+    162,
+    160.40000000596046,
+    77.70000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -80,
+      -0.4000000059604645,
+      -43.5
+    ],
+    "max": [
+      82,
+      160,
+      34.20000076293945
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the documented east public entrance",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "RFR documents 160 m height, approximately 22 m tower breadth, three diminishing tower blocks and the court podium.",
+    "Public arrival is from Parvis Robert Badinter."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.rfr.fr/en/projets/paris-law-courts",
+    "https://www.tribunal-de-paris.justice.fr/75/se-rendre-au-tribunal-de-paris",
+    "https://www.tribunal-de-paris.justice.fr/sites/default/files/2020-06/22TDP%20et%20cit%C3%A9%20acc%C3%A8s%20public.pdf",
+    "https://www.archdaily.com/921741/renzo-pianos-paris-courthouse-through-the-lens-of-marwan-harmouche",
+    "https://mapcarta.com/es/W481196425"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      2.31,
+      48.89485
+    ],
+    "heading": 1.570796,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W481196425",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Mapped courthouse way 481196425 supplies the draft center. The official public-access plan identifies the east portal. Exact slab alignment, podium contact and adjacent mass conflicts remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Tier lengths, setbacks, facade bay spacing and landscaping are visual estimates.",
+    "This model covers the connected podium and tower with the adjacent bastion mass only. The parvis and adjacent Maison de l’Ordre des avocats remain outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "stepped-skyline",
+      "position": [
+        237,
+        201,
+        302
+      ],
+      "lookAt": [
+        0,
+        77,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "parvis-and-podium",
+      "position": [
+        88,
+        8,
+        156
+      ],
+      "lookAt": [
+        0,
+        47,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "terraces",
+      "position": [
+        -140,
+        211,
+        -193
+      ],
+      "lookAt": [
+        0,
+        85,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u0/u09/tribunal_de_paris/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "green": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.96
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.38,
+        "roughness": 0.43
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Muted double-skin curtain wall",
+        "metallic": 0.29,
+        "roughness": 0.34
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "green": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.38,
+            "roughness": 0.43
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Muted double-skin curtain wall",
+            "metallic": 0.29,
+            "roughness": 0.34
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "green": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.96
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.38,
+            "roughness": 0.43
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Muted double-skin curtain wall",
+            "metallic": 0.29,
+            "roughness": 0.34
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7872,
+    "vertices": 15744,
+    "materials": 4,
+    "bytes": 663992,
+    "sha256": "sha256:dea35e7a287ee8067b2395c0fbeb15f9e25ff53ffe107ac20811ed9385a0d514"
+  }
+}

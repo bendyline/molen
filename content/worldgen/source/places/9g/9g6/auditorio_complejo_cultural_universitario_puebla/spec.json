@@ -1,0 +1,224 @@
+{
+  "id": "auditorio_complejo_cultural_universitario_puebla",
+  "assetId": "molen.worldgen.structure.auditorio_complejo_cultural_universitario_puebla",
+  "title": "Auditorio del Complejo Cultural Universitario",
+  "category": "university auditorium",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -98.2399633526802,
+    "latitude": 19.019258508108422
+  },
+  "sourceFacts": {
+    "modelTopMeters": 18.6,
+    "baseMinMeters": -1.899,
+    "opened": 2008,
+    "publicLevels": 3,
+    "publishedAreaM2": 7713
+  },
+  "visualBrief": "Sweeping pale auditorium fascia over blue-grey entry glazing on the plaza side, stepped approach, and low articulated service wings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z points toward the Explanada del Auditorio",
+    "origin": "Retained CCU6 POI at the viewer ground datum."
+  },
+  "geometrySource": "Original exterior from W422894053 and university project references.",
+  "referencePages": [
+    "https://cultura.buap.mx/cronicauniversitaria/complejo-cultural-universitario-buap-proyecto",
+    "https://comunicacion.buap.mx/sites/default/files/gaceta306-digital.pdf#page=45",
+    "https://sic.cultura.gob.mx/ficha.php?table=auditorio&table_id=1023",
+    "https://arqa.com/arquitectura/complejo-cultural-universitario-benemerita-universidad-autonoma-de-puebla-mejico.html",
+    "https://www.milenio.com/politica/comunidad/cartelera-cultural-ccu-buap-4-10-abril-2022",
+    "https://www.milenio.com/politica/gobierno/manana-colocan-piedra-cu-2-buap",
+    "https://www.openstreetmap.org/way/422894053",
+    "https://whc.unesco.org/en/list/0416/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -98.2399633526802,
+      19.019258508108422
+    ],
+    "heading": 2.36,
+    "elevation": 2105.3252816200256,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/422894053"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9g/9g6/auditorio_complejo_cultural_universitario_puebla/models/ccu-exterior.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.65,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.48,
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "whiteWall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.16
+          },
+          "vents": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "roughness": 0.64,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.27
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
+          "whiteWall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.16
+          },
+          "vents": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "roughness": 0.64,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.27
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Medium-fi interpretation of the auditorium massing, glazing frames, roof levels and raised entries, using published exterior views and the retained outline.",
+    "Ordinary viewer terrain establishes approximate entry risers and retaining-wall contact."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza",
+      "position": [
+        25,
+        33,
+        156
+      ],
+      "lookAt": [
+        5,
+        8,
+        22
+      ],
+      "fov": 50
+    },
+    {
+      "name": "support-wings",
+      "position": [
+        104,
+        45,
+        -112
+      ],
+      "lookAt": [
+        2,
+        8,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    114.28555679321289,
+    20.499000430107117,
+    103.07781600952148
+  ],
+  "actualBounds": {
+    "min": [
+      -54.48273849487305,
+      -1.8990000486373901,
+      -44.19295883178711
+    ],
+    "max": [
+      59.802818298339844,
+      18.600000381469727,
+      58.884857177734375
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3255,
+    "vertices": 7219,
+    "materials": 6,
+    "bytes": 302704,
+    "sha256": "sha256:cbc4b3d1ac71583519d9d875a7509dfa76177416e56f3b3009898e7b5ac73102"
+  }
+}

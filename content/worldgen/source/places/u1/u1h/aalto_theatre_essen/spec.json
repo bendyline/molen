@@ -1,0 +1,211 @@
+{
+  "id": "aalto_theatre_essen",
+  "assetId": "molen.worldgen.structure.aalto_theatre_essen",
+  "title": "Aalto Theatre",
+  "category": "theatre",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 7.01267,
+    "latitude": 51.44686
+  },
+  "visualBrief": "Pale curved granite façades and staggered low wings sit below a sloping copper roof, with a slender entrance canopy on the Stadtgarten side.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the northwestern forecourt and its low entrance canopy. Local -Z faces the taller stage-house roof and service side.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "originalArchitect": "Alvar Aalto",
+    "realizedDesignArchitects": "Elissa Aalto and Harald Deilmann",
+    "opening": 1988,
+    "publishedMainFloorSquareMeters": 6000,
+    "publishedTotalAreaSquareMeters": 26300,
+    "publishedStagehouseDesignHeightMeters": 35,
+    "publishedSeatCount": 1125,
+    "publishedStageAreaSquareMeters": 1750,
+    "cladding": "Light granite",
+    "roof": "Standing-seam copper"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.theater-essen.de/ihr-besuch/spielstaetten/aalto-theater/",
+    "https://www.baukunst-nrw.de/objekte/286-aalto-theater",
+    "https://www.gve-essen.de/facility-management/aalto-theater/",
+    "https://theatrecrafts.com/archive/bookreader/journals/cue/57/cue_57.pdf#page=27",
+    "https://www.aeta.nl/sites/default/files/downloads/2018/130730_Verslag_Essen-klein.pdf#page=47",
+    "https://commons.wikimedia.org/wiki/File:Park_Aalto-Theater_Rundumsicht.jpg",
+    "https://www.red-dot.org/magazine/red-dot-design-week-2022-award-ceremony-2022",
+    "https://mapcarta.com/29605066",
+    "https://whc.unesco.org/en/list/975/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      7.01267,
+      51.44686
+    ],
+    "heading": -2.369,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/29605066",
+    "sourceDocument": "site-reference.json",
+    "note": "The named Aalto opera house uses OSM N280397516, corroborated by GeoNames 8629694. Baukunst NRW and a published aerial site reading locate the main entrance at the northwest corner. The first-pass heading follows the local bearing from the theatre point to the documented northwestern Stadtgarten photograph. Check the curved north and west walls and canopy against the native building outline."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u1h/aalto_theatre_essen/models/aalto-theatre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "copper": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.69,
+            "metallic": 0.22
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.53,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.07
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the main opera house, low service wings and arrival canopy. The park landscape and neighbouring Philharmonie are separate context.",
+    "The source documents the theatre’s overall floor scale and the integrated stage volume. Exact wall curvature, the roof transition and the window positions are exterior estimates pending footprint alignment."
+  ],
+  "qaCameras": [
+    {
+      "name": "stadtgarten-arrival",
+      "position": [
+        -77,
+        35,
+        117
+      ],
+      "lookAt": [
+        1,
+        11,
+        2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "northwest-canopy",
+      "position": [
+        -17,
+        3.9,
+        56
+      ],
+      "lookAt": [
+        -4,
+        7.1,
+        27
+      ],
+      "fov": 64
+    },
+    {
+      "name": "integrated-stage-house",
+      "position": [
+        74,
+        83,
+        -82
+      ],
+      "lookAt": [
+        1,
+        12,
+        -3
+      ],
+      "fov": 52
+    },
+    {
+      "name": "granite-and-copper",
+      "position": [
+        65,
+        29,
+        70
+      ],
+      "lookAt": [
+        3,
+        12,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    93.18518447875977,
+    35.0260009765625,
+    86.49629592895508
+  ],
+  "actualBounds": {
+    "min": [
+      -45.074073791503906,
+      0,
+      -41.296295166015625
+    ],
+    "max": [
+      48.11111068725586,
+      35.0260009765625,
+      45.20000076293945
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1771,
+    "vertices": 3673,
+    "materials": 5,
+    "bytes": 156724,
+    "sha256": "sha256:99ba10623b1a25489326ecfd53b2b4f724edcce3f005a0749a4ed22ee9ac6d7f"
+  }
+}

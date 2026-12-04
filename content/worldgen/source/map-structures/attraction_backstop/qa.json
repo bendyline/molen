@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_backstop",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:b1153d041fa0feb5d544f1a567eaf90794089f263b72e3663b02bbc878bd1088",
+  "sourceHash": "sha256:32c39ec24be4f1004d3b255fe7c7cbeb43048b389e50581131df0fa3154d9852",
+  "runtimeHash": "sha256:89f86d2e0439e72b8d65c5002d8aa51902e3b0d93f61476e57defe00aee4c02a",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/dugout.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/backstop.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and dugout. A curved chain-link backstop on posts behind home plate, sunken dugouts with benches either side and aluminium bleachers along the baselines; the dugout's bench and railing read up close. At block distance it is a low green-and-grey arc; at 300 m almost nothing, as a ball field's furniture should be.",
+    "captureReportHash": "sha256:1d40f28132a101e78fb4595d01f5d1393bba5a24ae7d561f97f7d85a21923d6f",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 1000,
+      "drawCalls": 1,
+      "bytes": 32324,
+      "errorMeters": 0.22230593103675525
+    },
+    {
+      "name": "district",
+      "triangles": 4200,
+      "drawCalls": 5,
+      "bytes": 439868,
+      "errorMeters": 0.06809895855314652
+    },
+    {
+      "name": "street",
+      "triangles": 6644,
+      "drawCalls": 5,
+      "bytes": 612352,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 6644,
+      "drawCalls": 5,
+      "bytes": 612352,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_backstop: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_backstop --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Low and open by design: from the skyline it reads only as a thin line.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

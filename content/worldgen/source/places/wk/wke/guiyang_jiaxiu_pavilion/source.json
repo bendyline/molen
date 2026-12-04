@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guiyang_jiaxiu_pavilion",
+  "kind": "static-structure",
+  "title": "Jiaxiu Pavilion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guiyang_jiaxiu_pavilion",
+        "output": "assets/places/wk/wke/guiyang_jiaxiu_pavilion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c11f85ad0299cf94e4466f915ac559799e372cccd0511a9ffe86e5dcab9a3b5d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/guiyang-jiaxiu-pavilion.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

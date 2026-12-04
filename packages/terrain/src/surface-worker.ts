@@ -6,6 +6,11 @@ import type { VehiclePlacement } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { AIRPORT_PAVEMENT_MESH, tagAirportPavement } from './airport-surfaces';
 import { compactAttribute, packSnorm8x4, packUnorm8x4 } from './compact-attributes';
+import {
+  markTerrainGroundSurfaceKind,
+  type TerrainGroundSurfaceKind,
+  terrainGroundSurfaceKind,
+} from './ground-cutout';
 import { Heightfield } from './heightfield';
 import { type TerrainLandcoverWorker, takeMostUrgent } from './landcover-worker';
 import { TERRAIN_PAVEMENT } from './linear-features';
@@ -65,6 +70,12 @@ interface MeshData {
   name: string;
   castShadow: boolean;
   pavement?: boolean;
+  /**
+   * How the mesh was marked as ground that openings cut, as built (`terrainGroundSurfaceKind`).
+   * The marks are the worker's own: unless they come back with the mesh, no bore, landmark or
+   * other opening cuts roads or rail beds built here, as they cut those built on the page.
+   */
+  surface?: TerrainGroundSurfaceKind;
   positions?: Float32Array;
   /** Packed normals and colors (compact-attributes.ts): normalized bytes, four per vertex. */
   normals?: Int8Array;
@@ -167,6 +178,8 @@ export function installTerrainSurfaceWorker(
               transfer.push(data.surfaceDetail.buffer as ArrayBuffer);
             }
             if (mesh.userData[TERRAIN_PAVEMENT] === true) data.pavement = true;
+            const surface = terrainGroundSurfaceKind(mesh);
+            if (surface) data.surface = surface;
           }
           data.sphere = [sphere.center.x, sphere.center.y, sphere.center.z, sphere.radius];
           return data;
@@ -365,6 +378,7 @@ export function createTerrainSurfaceWorkerBridge(
         mesh = new THREE.Mesh(geometry, material);
         mesh.userData.terrainOwnedGeometry = true;
         if (data.pavement) mesh.userData[TERRAIN_PAVEMENT] = true;
+        if (data.surface) markTerrainGroundSurfaceKind(mesh, data.surface);
       }
       mesh.name = data.name;
       mesh.castShadow = data.castShadow;

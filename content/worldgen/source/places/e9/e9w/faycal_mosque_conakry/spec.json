@@ -1,0 +1,221 @@
+{
+  "id": "faycal_mosque_conakry",
+  "assetId": "molen.worldgen.structure.faycal_mosque_conakry",
+  "title": "Grande Mosquée Fayçal",
+  "category": "mosque",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -13.684129,
+    "latitude": 9.533175
+  },
+  "visualBrief": "Warm ivory and ochre prayer hall with broad turquoise bands, very tall four corner minarets and a low dome group. Use the January 2025 aerial photos for colors and massing and keep the gardens, mausoleum and large outdoor plaza outside the model.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z represents the broad documented courtyard approach. The prayer-hall point within the larger mapped mosque site is used as an anchor. Rotated footprint, minaret positions, and courtyard grade need registration in the Earth viewer."
+  },
+  "sourceFacts": {
+    "originalOpeningYear": 1982,
+    "reopenedAfterRestoration": 2023,
+    "reportedGfaSquareMeters": 12000,
+    "fourCornerMinarets": true,
+    "reportedDomes": 5
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://gouvernement.gov.gn/la-grande-mosquee-faycal-rouverte-la-proprete-des-lieux-fortement-exigee-par-le-president-de-la-transition/",
+    "https://en.wikipedia.org/wiki/Grand_Mosque_of_Conakry",
+    "https://mapcarta.com/W427802714",
+    "https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_Fay%C3%A7al_de_Conakry_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_Fay%C3%A7al_de_Conakry_2.jpg",
+    "https://balci-groupe.com/fr/realisations/Restauration%20de%20la%20mosqu%C3%A9e%20Roi%20Fai%C3%A7al%20de%20Conakry%20%28Grande%20Mosqu%C3%A9e%20de%20la%20guin%C3%A9e%29"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -13.684129,
+      9.533175
+    ],
+    "heading": 2.65,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Grand_Mosque_of_Conakry",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z represents the broad documented courtyard approach. The prayer-hall point within the larger mapped mosque site is used as an anchor. Rotated footprint, minaret positions, and courtyard grade need registration in the Earth viewer. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/e9/e9w/faycal_mosque_conakry/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plaster": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "ceramic": {
+        "graph": "tile_glazed",
+        "slot": "trim",
+        "roughness": 0.74,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.78,
+        "metallic": 0.12
+      },
+      "window": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.51,
+        "metallic": 0.11,
+        "name": "Dark jade grille backing"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "ceramic": {
+            "graph": "tile_glazed",
+            "slot": "trim",
+            "roughness": 0.74,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.78,
+            "metallic": 0.12
+          },
+          "window": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.51,
+            "metallic": 0.11,
+            "name": "Dark jade grille backing"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        123,
+        82,
+        156
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -118,
+        89,
+        -128
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        32,
+        22,
+        73
+      ],
+      "lookAt": [
+        0,
+        13,
+        26
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    98,
+    57,
+    84.75
+  ],
+  "actualBounds": {
+    "min": [
+      -49,
+      0,
+      -40
+    ],
+    "max": [
+      49,
+      57,
+      44.75
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4087,
+    "vertices": 7535,
+    "materials": 5,
+    "bytes": 323492,
+    "sha256": "sha256:aad1a27416686f961c091ee305cc16846d3172f6d25011e794e605b63594d8f6"
+  }
+}

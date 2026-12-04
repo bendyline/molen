@@ -1,0 +1,112 @@
+{
+  "reviewedOn": "2026-12-01",
+  "app": "World Explorer native WebGL Human mode",
+  "status": "draft-review",
+  "asset": "molen.worldgen.structure.yangon_city_hall",
+  "sourceHash": "sha256:14021dc3b2911f3d858336f72a92ade4a8e740dcb3dd0b175f8ce81ae5d5bc34",
+  "runtimeHash": "sha256:8a8d4a8ba82ca0f782aa14b1acc26f57c1739370907715d9e7a52368426e8c3c",
+  "frameHash": "sha256:7130e111604f3b0ee107b10a903659b61b640dc8212202dedcb7355e4801e25c",
+  "terrainMap": "yangon-city-hall",
+  "terrainData": "Retained OSM extract around Sule Pagoda and original Mapzen terrain at z15/25136/14834. The screenshot reports a missing adjacent southern tile.",
+  "trialPlacement": {
+    "id": "yangon.city.hall",
+    "title": "Yangon City Hall",
+    "asset": "molen.worldgen.structure.yangon_city_hall",
+    "anchor": [
+      96.159656,
+      16.775025
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "status": "preview",
+    "replaceFootprint": true,
+    "source": "https://commons.wikimedia.org/wiki/Category:Yangon_City_Hall",
+    "minLevel": 13
+  },
+  "nativeFrame": {
+    "modelOrigin": [
+      10248962.33847864,
+      14.48302234621842,
+      -1814033.4845940028
+    ],
+    "lod": "district",
+    "drawn": true
+  },
+  "sampledContacts": [
+    {
+      "model": [
+        0,
+        0,
+        0
+      ],
+      "sample": [
+        10248962.33847864,
+        14.48302234621842,
+        -1814033.4845940028
+      ],
+      "ground": 14.48302234621842,
+      "clearance": 0
+    },
+    {
+      "model": [
+        -28,
+        0,
+        -18
+      ],
+      "sample": [
+        10248934.33847864,
+        14.48302234621842,
+        -1814051.4845940028
+      ],
+      "ground": 15.87852572437383,
+      "clearance": -1.3955033781554107
+    },
+    {
+      "model": [
+        28,
+        0,
+        -18
+      ],
+      "sample": [
+        10248990.33847864,
+        14.48302234621842,
+        -1814051.4845940028
+      ],
+      "ground": 16.40930581350301,
+      "clearance": -1.9262834672845912
+    },
+    {
+      "model": [
+        -28,
+        0,
+        18
+      ],
+      "sample": [
+        10248934.33847864,
+        14.48302234621842,
+        -1814015.4845940028
+      ],
+      "ground": 12.94714985930544,
+      "clearance": 1.5358724869129787
+    },
+    {
+      "model": [
+        28,
+        0,
+        18
+      ],
+      "sample": [
+        10248990.33847864,
+        14.48302234621842,
+        -1814015.4845940028
+      ],
+      "ground": 13.840138167581728,
+      "clearance": 0.6428841786366917
+    }
+  ],
+  "findings": [
+    "The native view depicts the restored civic roofline and front arcade. The placement still has procedurally generated trees projecting through the roof.",
+    "Perimeter samples range from 1.93 m below to 1.54 m above retained terrain. Resolve the local site coverage, vegetation and perimeter grade before preview activation."
+  ]
+}

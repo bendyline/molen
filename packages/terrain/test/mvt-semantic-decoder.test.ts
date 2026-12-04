@@ -244,7 +244,12 @@ function fixture(): Uint8Array {
     {
       name: 'water',
       features: [
-        { id: 3, type: 3, properties: { kind: 'lake' }, geometry: [outer] },
+        {
+          id: 3,
+          type: 3,
+          properties: { kind: 'lake', kind_detail: 'reservoir' },
+          geometry: [outer],
+        },
         {
           id: 4,
           type: 2,
@@ -334,6 +339,20 @@ describe('MVT terrain semantic decoder', () => {
       [0, 1],
     ]);
     expect(tile.landcover[1]).toMatchObject({ id: 2, class: 'park', density: 0.5 });
+    // Protomaps' `landcover` layer classifies imagery; its `landuse` layer is mapped.
+    expect(tile.landcover[0]?.evidence).toBe('classified');
+    expect(tile.landcover[1]?.evidence).toBeUndefined();
+    const plain = createProtomapsTerrainMvtDecoder({ classifiedLandcoverLayers: [] }).decode(
+      fixture(),
+      {
+        address: { level: 13, x: 1318, z: 2861 },
+        content: 'landcover',
+        encoding: 'mvt',
+        layers: ['landcover'],
+      },
+    );
+    if (plain instanceof Promise) return;
+    expect(plain.landcover.map((feature) => feature.evidence)).toEqual([undefined, undefined]);
   });
 
   it('decodes requested water, roads, bridge/tunnel flags, and building metrics', () => {
@@ -346,8 +365,10 @@ describe('MVT terrain semantic decoder', () => {
     });
     if (tile instanceof Promise) throw new Error('expected synchronous MVT decoding');
     expect(tile.water).toHaveLength(2);
-    expect(tile.water[0]).toMatchObject({ id: 3, class: 'lake' });
+    // The finer kind is kept: it says how deep a walker finds the water (water-depth.ts).
+    expect(tile.water[0]).toMatchObject({ id: 3, class: 'lake', subclass: 'reservoir' });
     expect(tile.water[1]).toMatchObject({ id: 4, class: 'river', width: 12 });
+    expect(tile.water[1]?.subclass).toBeUndefined();
     expect(tile.water[1]?.lines?.[0]).toEqual([
       [-0.03125, 0.5],
       [1.03125, 0.5],

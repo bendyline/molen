@@ -1,0 +1,204 @@
+{
+  "id": "orquideorama_medellin",
+  "assetId": "molen.worldgen.structure.orquideorama_medellin",
+  "title": "Orquideorama",
+  "category": "pavilion",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.5636111,
+    "latitude": 6.2708333
+  },
+  "visualBrief": "Interconnected timber honeycomb canopies, ten garden-patio trunks and repeated open hexagonal sky courts. Use the scaled architectural general plan for approximate roof spacing and the photographed underside for the flaring pátula pine assemblies.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The +Z public garden edge and general project-plan north arrow give a provisional southeast facade direction. The architect's seconds-rounded coordinate and review heading need exact native footprint registration."
+  },
+  "sourceFacts": {
+    "buildYear": 2006,
+    "reportedProjectAreaSquareMeters": 4000,
+    "treeFlowerModules": 10,
+    "roofHexagonsPerModule": 6,
+    "openGardenHexagonsPerModule": 1
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://landscapeasurbanismamericas.net/wp-content/uploads/2016/11/PlanB_Orquideorama_2006.pdf",
+    "https://agendarquitectura.com/eng/orquideorama-2/",
+    "https://www.scielo.cl/pdf/arq/n67/art12.pdf#page=4"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -75.5636111,
+      6.2708333
+    ],
+    "heading": 0.52,
+    "groundModelY": 0,
+    "source": "https://landscapeasurbanismamericas.net/wp-content/uploads/2016/11/PlanB_Orquideorama_2006.pdf",
+    "sourceDocument": "site-reference.json",
+    "note": "The +Z public garden edge and general project-plan north arrow give a provisional southeast facade direction. The architect's seconds-rounded coordinate and review heading need exact native footprint registration. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d3/d34/orquideorama_medellin/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "pine": {
+        "graph": "wood_vertical",
+        "slot": "trim",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.79,
+        "metallic": 0.18
+      },
+      "steel": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.77,
+        "metallic": 0.15
+      },
+      "curb": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "pine": {
+            "graph": "wood_vertical",
+            "slot": "trim",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.79,
+            "metallic": 0.18
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.77,
+            "metallic": 0.15
+          },
+          "curb": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        105,
+        68,
+        100
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -64,
+        37,
+        -95
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        15,
+        5.4,
+        25
+      ],
+      "lookAt": [
+        4,
+        8,
+        7
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    109.21446228027344,
+    11.829999923706055,
+    70.55999755859375
+  ],
+  "actualBounds": {
+    "min": [
+      -54.59394454956055,
+      0,
+      -35.279998779296875
+    ],
+    "max": [
+      54.62051773071289,
+      11.829999923706055,
+      35.279998779296875
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8160,
+    "vertices": 17040,
+    "materials": 4,
+    "bytes": 714264,
+    "sha256": "sha256:bb9db9043f1596b36460c5579a1c83ff0247a883623c9bba4f080703f7187d28"
+  }
+}

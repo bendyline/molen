@@ -1,0 +1,200 @@
+{
+  "id": "sheikh_jaber_cultural_centre_kuwait",
+  "assetId": "molen.worldgen.structure.sheikh_jaber_cultural_centre_kuwait",
+  "title": "Sheikh Jaber Al-Ahmad Cultural Centre",
+  "category": "performing arts center",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 47.95652,
+    "latitude": 29.36036
+  },
+  "visualBrief": "Four distinct jewel-shaped theater and archive buildings with angular bronze-titanium lattice frames around cool glazing. Low limestone steps and public courts separate the buildings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The current named cultural-centre POI anchors the four-building complex. The Opera House public theatre point is about 210 m southwest. The site axis and campus faces are draft and require a full complex outline."
+  },
+  "sourceFacts": {
+    "publicVolumes": 4,
+    "campusSquareMeters": 290243,
+    "completed": 2016
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.sshic.com/our-projects/the-sheikh-jaber-al-ahmad-cultural-centre/",
+    "https://www.archnet.org/sites/21358?media_content_id=688543",
+    "https://mapcarta.com/N4559012302",
+    "https://mapcarta.com/N4559012192"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      47.95652,
+      29.36036
+    ],
+    "heading": 0.89,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N4559012302",
+    "sourceDocument": "site-reference.json",
+    "note": "The current named cultural-centre POI anchors the four-building complex. The Opera House public theatre point is about 210 m southwest. The site axis and campus faces are draft and require a full complex outline. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tj/tj4/sheikh_jaber_cultural_centre_kuwait/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plaza": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.93
+      },
+      "ribs": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "trim",
+        "metallic": 0.42,
+        "roughness": 0.52
+      },
+      "solid": {
+        "graph": "metal_stainless",
+        "slot": "roof",
+        "metallic": 0.42,
+        "roughness": 0.48
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "blue-gray triangular curtain glazing",
+        "slot": "window",
+        "metallic": 0.16,
+        "roughness": 0.34
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "plaza": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.93
+          },
+          "ribs": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "trim",
+            "metallic": 0.42,
+            "roughness": 0.52
+          },
+          "solid": {
+            "graph": "metal_stainless",
+            "slot": "roof",
+            "metallic": 0.42,
+            "roughness": 0.48
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue-gray triangular curtain glazing",
+            "slot": "window",
+            "metallic": 0.16,
+            "roughness": 0.34
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        300,
+        162,
+        350
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -315,
+        178,
+        -325
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        55,
+        17,
+        150
+      ],
+      "lookAt": [
+        -35,
+        23,
+        40
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    467.43646240234375,
+    49.60882568359375,
+    122.97686004638672
+  ],
+  "actualBounds": {
+    "min": [
+      -263.5433654785156,
+      0,
+      -59.568965911865234
+    ],
+    "max": [
+      203.89309692382812,
+      49.60882568359375,
+      63.407894134521484
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7332,
+    "vertices": 14856,
+    "materials": 4,
+    "bytes": 625664,
+    "sha256": "sha256:c771f1ce3484a64111b80ca8fcf56e14f7342b0f11c4a324f0fa3b5226851325"
+  }
+}

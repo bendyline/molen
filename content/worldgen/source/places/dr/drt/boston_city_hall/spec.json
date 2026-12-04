@@ -1,0 +1,169 @@
+{
+  "id": "boston_city_hall",
+  "assetId": "molen.worldgen.structure.boston_city_hall",
+  "title": "Boston City Hall",
+  "category": "civic building",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -71.05796,
+    "latitude": 42.36043
+  },
+  "visualBrief": "Board-formed concrete overhanging an exposed brick base. Deeply projecting civic chambers at intermediate levels. Upper concrete fins and a monumental entrance plaza.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The main southwest-facing City Hall Plaza entrance",
+    "origin": "Published reference point with local grade at zero"
+  },
+  "sourceFacts": {
+    "openedToPublic": 1969,
+    "majorMaterial": "board-formed concrete and brick"
+  },
+  "referencePages": [
+    "https://content.boston.gov/sites/default/files/file/2024/11/224.07%20Boston%20City%20Hall%20final%20report%20November%202024.pdf",
+    "https://bostonpreservation.org/sites/default/files/2023-05/boston_city_hall_cmp.pdf",
+    "https://mapcarta.com/22207614/Map",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geometrySource": "Original procedural mesh based on measured design facts and appearance.",
+  "fidelityTarget": "medium-fi",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/drt/boston_city_hall/models/city-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "brick": {
+            "graph": "brick",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "bronze-framed civic glazing",
+            "slot": "window",
+            "doubleSided": true,
+            "roughness": 0.28,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Interior rooms and plaza furniture are outside the model scope. Architectural massing, opening proportions and balcony rhythm are geometric approximations tied to the preserved footprint."
+  ],
+  "qaCameras": [
+    {
+      "name": "City Hall Plaza frontage",
+      "position": [
+        98,
+        49,
+        108
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "Congress Street elevation",
+      "position": [
+        -117,
+        63,
+        -107
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "lobby and projecting council chambers",
+      "position": [
+        42,
+        18,
+        83
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "size": [
+    123.13093948364258,
+    32.60000002384186,
+    93.50056076049805
+  ],
+  "actualBounds": {
+    "min": [
+      -60.729888916015625,
+      -0.6000000238418579,
+      -40.00056076049805
+    ],
+    "max": [
+      62.40105056762695,
+      32,
+      53.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8780,
+    "vertices": 17564,
+    "materials": 5,
+    "bytes": 740896,
+    "sha256": "sha256:d7d18090308f299ecf052dc410f02c8cbf1792975b38bd2e35939796077b6cc0"
+  }
+}

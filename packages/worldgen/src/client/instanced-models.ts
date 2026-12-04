@@ -9,9 +9,9 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { generateLandmarkModel } from '../kernel/landmark-models';
 import type { LandmarkDefinitions } from '../kernel/landmark-types';
-import type { PlantPreset } from '../kernel/plant-types';
+import { isSoftPlant, type PlantPreset } from '../kernel/plant-types';
 import { packedColorAttribute } from './color-attribute';
-import { createPlantGeometry } from './plant-geometry';
+import { createPlantModel } from './plant-geometry';
 import { createScatterMaterial, setScatterCanopy } from './scatter-material';
 import { createVegetationGeometry } from './vegetation';
 
@@ -43,6 +43,17 @@ export interface PreparedModel {
   /** Model-space bounds (meters, base at y = 0 for authored models). */
   bounds: THREE.Box3;
   builtin: boolean;
+  /**
+   * A plant vehicles drive through (`isSoftPlant`): its placement batches carry
+   * `userData.walkSoft`. Absent for everything else.
+   */
+  soft?: boolean;
+  /**
+   * A tree's trunk alone, in `geometry`'s frame (`PlantModel.trunk`): what a vehicle strikes
+   * rather than its branches and crown. Its placement batches carry it as `userData.walkTrunk`.
+   * Absent for soft plants and for everything that collides as drawn.
+   */
+  trunk?: THREE.BufferGeometry;
 }
 
 export type ModelLoader = (ref: string) => Promise<THREE.Object3D>;
@@ -306,7 +317,9 @@ export class ModelLibrary {
     this.references.delete(key);
     const evict = (): void => {
       if (this.references.has(key)) return;
-      this.prepared.get(key)?.geometry.dispose();
+      const model = this.prepared.get(key);
+      model?.geometry.dispose();
+      model?.trunk?.dispose();
       this.prepared.delete(key);
     };
     evict();
@@ -318,14 +331,18 @@ export class ModelLibrary {
     const coarse = detail === 'horizon' && !this.hasHorizon(ref) ? 'distant' : detail;
     const plant = this.plants[ref] ?? BUILTIN_PLANTS[ref];
     if (plant !== undefined) {
-      const geometry = createPlantGeometry(plant, coarse);
+      const { geometry, trunk } = createPlantModel(plant, coarse);
       setScatterCanopy(geometry, true);
+      // A vehicle drives through a soft plant whole, trunk and all.
+      const soft = isSoftPlant(plant);
       return {
         ref,
         geometry,
         material: this.material,
         bounds: geometry.boundingBox ?? new THREE.Box3(),
         builtin: ref.startsWith('builtin:'),
+        ...(soft ? { soft: true } : {}),
+        ...(trunk !== undefined && !soft ? { trunk } : {}),
       };
     }
     if (ref.startsWith('builtin:')) {
@@ -339,7 +356,10 @@ export class ModelLibrary {
       // Primitive texture coordinates would sample the leaf atlas; builtins draw solid.
       geometry.deleteAttribute('uv');
       geometry.computeBoundingBox();
-      setScatterCanopy(geometry, /^(tree|shrub|bush|hedge)/.test(ref.slice('builtin:'.length)));
+      setScatterCanopy(
+        geometry,
+        /^(tree|shrub|bush|hedge|turf)/.test(ref.slice('builtin:'.length)),
+      );
       return {
         ref,
         geometry,
@@ -388,7 +408,10 @@ export class ModelLibrary {
   dispose(): void {
     this.disposed = true;
     this.references.clear();
-    for (const model of this.prepared.values()) model.geometry.dispose();
+    for (const model of this.prepared.values()) {
+      model.geometry.dispose();
+      model.trunk?.dispose();
+    }
     this.prepared.clear();
     if (this.ownsMaterial) this.material.dispose();
   }

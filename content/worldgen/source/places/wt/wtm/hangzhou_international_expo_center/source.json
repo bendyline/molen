@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hangzhou_international_expo_center",
+  "kind": "static-structure",
+  "title": "Hangzhou International Expo Center (2016 complex)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hangzhou_international_expo_center",
+        "output": "assets/places/wt/wtm/hangzhou_international_expo_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0f24429dc5cb36439764891ca4bca4fd48d3528d6a02b39a37117bf0a30875a3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/expo-garden-roof.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

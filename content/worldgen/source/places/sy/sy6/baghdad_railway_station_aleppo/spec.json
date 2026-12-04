@@ -1,0 +1,181 @@
+{
+  "id": "baghdad_railway_station_aleppo",
+  "assetId": "molen.worldgen.structure.baghdad_railway_station_aleppo",
+  "title": "Baghdad Railway Station",
+  "category": "railway station",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.14776,
+    "latitude": 36.21391
+  },
+  "sourceFacts": {
+    "opened": 1912,
+    "osmWay": 450876394
+  },
+  "visualBrief": "Long pale-stone station with an offset central clock pavilion. Dark hipped roof contrasting with warm masonry. Rhythmic recessed tall arched windows and the projecting entrance.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The draft public-facing axis points southeast away from the platform side. Survey the street and tracks to set the signed angle.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://syrian-treasures.com/en/baghdad-railway-station-aleppo-central-station/",
+    "https://commons.wikimedia.org/wiki/File:Aleppo_Bagdad_Railway_Station,_cropped.jpg",
+    "https://mapcarta.com/W450876394",
+    "https://whc.unesco.org/document/119296",
+    "https://mapcarta.com/W450876394",
+    "https://whc.unesco.org/document/119296"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Station envelope and height are photograph-derived. This source depicts the main station building. The rail alignment, adjoining platform canopy and ground require a bounded local extract."
+  ],
+  "qaCameras": [
+    {
+      "name": "street frontage",
+      "position": [
+        80,
+        46,
+        83
+      ],
+      "lookAt": [
+        0,
+        11,
+        1
+      ],
+      "fov": 44
+    },
+    {
+      "name": "platform side",
+      "position": [
+        -82,
+        43,
+        -80
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "clock pavilion and arrivals",
+      "position": [
+        24,
+        13,
+        45
+      ],
+      "lookAt": [
+        0,
+        9,
+        9
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sy/sy6/baghdad_railway_station_aleppo/models/baghdad-station.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "ashlar": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "dressed": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.74,
+            "metallic": 0
+          },
+          "foundation": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "slate": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "wood_vertical",
+            "slot": "trim",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "inset station glazing",
+            "slot": "window",
+            "roughness": 0.42,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    89.5,
+    19.8700008392334,
+    28.170000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -44.29999923706055,
+      0,
+      -12.399999618530273
+    ],
+    "max": [
+      45.20000076293945,
+      19.8700008392334,
+      15.770000457763672
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2425,
+    "vertices": 5219,
+    "materials": 6,
+    "bytes": 220688,
+    "sha256": "sha256:7da07d8cd53a5a0410e39c088eacb6d8834fbe064b05e2798bc4eb21f6cfb81e"
+  }
+}

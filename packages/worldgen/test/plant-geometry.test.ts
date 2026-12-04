@@ -2,8 +2,13 @@ import { readFile } from 'node:fs/promises';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { ModelLibrary } from '../src/client/instanced-models';
-import { createPlantGeometry } from '../src/client/plant-geometry';
-import { SCATTER_MASS_UV, SCATTER_SOLID_UV } from '../src/client/scatter-material';
+import { createPlantGeometry, createPlantModel } from '../src/client/plant-geometry';
+import {
+  SCATTER_BLOSSOM_UVS,
+  SCATTER_MASS_UV,
+  SCATTER_SOLID_UV,
+  SCATTER_SPRAY_UVS,
+} from '../src/client/scatter-material';
 import { seasonalPlantPresets } from '../src/kernel/plant-seasons';
 import { type PlantPreset, plantPresetSchema } from '../src/kernel/plant-types';
 
@@ -106,6 +111,141 @@ describe('regional procedural plants', () => {
       if ((counts[1] as number) > 0) expect(counts[1]).toBeGreaterThan(counts[2] as number);
     }
   }, 30_000); // Checks every preset's vertices at three detail levels; exceeds 5 s on CI.
+
+  it('gives every tree a trunk for vehicles to strike, from the ground into its crown', () => {
+    const stemmed = ['broadleaf', 'conifer', 'palm', 'banana', 'bamboo', 'mangrove', 'deadwood'];
+    const ray = new THREE.Raycaster();
+    let trees = 0;
+    for (const p of plants)
+      for (const detail of [false, true] as const) {
+        const label = `${p.id}/${detail}`;
+        const { geometry, trunk } = createPlantModel(p, detail);
+        // The drawn plant is the one createPlantGeometry draws.
+        const drawn = createPlantGeometry(p, detail);
+        expect(geometry.getAttribute('position').array, label).toEqual(
+          drawn.getAttribute('position').array,
+        );
+        drawn.dispose();
+        geometry.dispose();
+        if (!stemmed.includes(p.family)) {
+          // Cacti, rocks, logs, shrubs and ground plants collide as drawn.
+          expect(trunk, label).toBeUndefined();
+          continue;
+        }
+        if (trunk === undefined) throw new Error(`${label}: no trunk`);
+        trees++;
+        const box = trunk.boundingBox as THREE.Box3;
+        // Where the stem stands: the ground, or as little above it as leaves drawn lower than its
+        // foot lift it, like the drawn plant's own margin (at most 3.2% of the height, 2.8 cm on
+        // a 0.9 m tea bush; 10.8 cm on any plant).
+        expect(box.min.y, label).toBeGreaterThan(-1e-4);
+        expect(box.min.y, label).toBeLessThan(0.04 * p.height);
+        // Up past a car's roof however low the tree forks, and no higher than the tree.
+        expect(box.max.y, label).toBeGreaterThan(Math.min(2.5, p.height) - 1e-4);
+        expect(box.max.y, label).toBeLessThan(p.height + 1e-4);
+        // A stem or a clump of them, nothing like a crown's spread: at most 1.22 times a stem's
+        // lean and girth together (normalizing to the crown's width widens it), and a bamboo
+        // clump at most 0.48 of the plant's width.
+        const size = box.getSize(new THREE.Vector3());
+        expect(Math.max(size.x, size.z), label).toBeLessThan(
+          p.family === 'bamboo' ? p.width * 0.6 : (p.lean * p.height + p.stemRadius * 2) * 1.35,
+        );
+        if (p.family === 'bamboo') continue;
+        // Wound to face outward: a ray from any side meets the near face of the stem, not the
+        // inside of the far one.
+        const mesh = new THREE.Mesh(trunk, new THREE.MeshBasicMaterial());
+        // Just above the middle of the stem's foot, where a lean has yet to carry it aside: a
+        // sprawling vine maple's stem leaves its foot 12 cm behind by 10 cm up.
+        const center = new THREE.Vector3();
+        const positions = trunk.getAttribute('position');
+        let feet = 0;
+        for (let i = 0; i < positions.count; i++)
+          if (positions.getY(i) < box.min.y + 1e-4) {
+            center.x += positions.getX(i);
+            center.z += positions.getZ(i);
+            feet++;
+          }
+        center.divideScalar(feet).setY(box.min.y + 0.02);
+        for (const angle of [0, 1.3, 2.6, 3.9, 5.2]) {
+          const from = new THREE.Vector3(Math.cos(angle) * 50, 0, Math.sin(angle) * 50);
+          ray.set(from.clone().add(center), from.clone().negate().normalize());
+          const [hit] = ray.intersectObject(mesh);
+          expect(hit?.distance ?? Number.POSITIVE_INFINITY, `${label} from ${angle}`).toBeLessThan(
+            50,
+          );
+        }
+        trunk.dispose();
+      }
+    // 360 tree presets and seasonal variants, at two levels each.
+    expect(trees).toBeGreaterThan(600);
+  }, 30_000);
+
+  it('swells bottle trunks, holds candelabra candles over a trunk and clumps columns', () => {
+    const preset = (name: string) => {
+      const found = plants.find((p) => p.id === `molen.ecology.plant.${name}`);
+      if (found === undefined) throw new Error(`no ${name}`);
+      return found;
+    };
+    // Widest horizontal reach of the vertices between two heights, as fractions of the height.
+    const reach = (g: THREE.BufferGeometry, h: number, from: number, to: number): number => {
+      const positions = g.getAttribute('position');
+      let widest = 0;
+      for (let i = 0; i < positions.count; i++) {
+        const y = positions.getY(i) / h;
+        if (y >= from && y <= to)
+          widest = Math.max(widest, Math.hypot(positions.getX(i), positions.getZ(i)));
+      }
+      return widest;
+    };
+    // Half the band's width, wherever a lean has carried it.
+    const girth = (g: THREE.BufferGeometry, h: number, from: number, to: number): number => {
+      const positions = g.getAttribute('position');
+      const box = new THREE.Box3();
+      for (let i = 0; i < positions.count; i++) {
+        const y = positions.getY(i) / h;
+        if (y >= from && y <= to)
+          box.expandByPoint(new THREE.Vector3().fromBufferAttribute(positions, i));
+      }
+      return box.isEmpty() ? 0 : Math.max(box.max.x - box.min.x, box.max.z - box.min.z) / 2;
+    };
+    // A baobab's trunk is widest a third of the way up and still stout under the crown; a plain
+    // broadleaf's narrows all the way.
+    for (const [name, swollen] of [
+      ['baobab', true],
+      ['bottle_baobab', true],
+      ['acacia', false],
+    ] as const) {
+      const p = preset(name);
+      const trunk = createPlantModel(p, false).trunk;
+      if (trunk === undefined) throw new Error(`${name}: no trunk`);
+      // The trunk's rings: at its foot, in its lower half and toward the crown.
+      const top = p.crownBase;
+      const low = girth(trunk, p.height, 0, 0.02);
+      const belly = girth(trunk, p.height, top * 0.05, top * 0.6);
+      const neck = girth(trunk, p.height, top * 0.62, top * 1.2);
+      expect(belly > low, name).toBe(swollen);
+      if (swollen) expect(neck / belly, name).toBeGreaterThan(0.5);
+      trunk.dispose();
+    }
+    // A candelabra euphorbia: below its candles, only the trunk; above, candles across the crown.
+    const euphorbia = preset('tree_euphorbia');
+    for (const detail of [false, true, 'distant'] as const) {
+      const g = createPlantGeometry(euphorbia, detail);
+      const half = euphorbia.width / 2;
+      expect(reach(g, euphorbia.height, 0.02, 0.25), `${detail}`).toBeLessThan(half * 0.3);
+      expect(reach(g, euphorbia.height, 0.5, 1), `${detail}`).toBeGreaterThan(half * 0.7);
+      g.dispose();
+    }
+    // An octopus tree: columns leave the ground close together and stand apart above.
+    const octopus = preset('octopus_tree');
+    for (const detail of [false, true, 'distant'] as const) {
+      const g = createPlantGeometry(octopus, detail);
+      const half = octopus.width / 2;
+      expect(reach(g, octopus.height, 0, 0.03), `${detail}`).toBeLessThan(half * 0.45);
+      expect(reach(g, octopus.height, 0.25, 1), `${detail}`).toBeGreaterThan(half * 0.6);
+      g.dispose();
+    }
+  });
 
   it('draws a far broadleaf crown round the near crown, on its trunk', () => {
     const tree = catalog.plants.find(
@@ -359,5 +499,67 @@ describe('regional procedural plants', () => {
       [0, 10 * 12],
       [0, 0],
     ]);
+  });
+  it('dresses shrubs, thickets and hedges in leaf cards up close only, with blossoms where they flower', () => {
+    const [left, right] = [
+      Math.min(...SCATTER_BLOSSOM_UVS.flat().map(([u]) => u)),
+      Math.max(...SCATTER_BLOSSOM_UVS.flat().map(([u]) => u)),
+    ];
+    // Leaf-card and blossom vertices of one level: atlas coordinates left of the solid block,
+    // blossoms in their own column.
+    const parts = (p: PlantPreset, detail: boolean | 'distant') => {
+      const geometry = createPlantGeometry(p, detail);
+      const uv = geometry.getAttribute('uv');
+      let leaves = 0,
+        blossoms = 0,
+        mass = 0;
+      for (let i = 0; i < uv.count; i++) {
+        const u = uv.getX(i);
+        if (u === Math.fround(SCATTER_SOLID_UV[0])) {
+          if (uv.getY(i) === Math.fround(SCATTER_MASS_UV[1])) mass++;
+        } else if (u >= Math.fround(left) && u <= Math.fround(right)) blossoms++;
+        else leaves++;
+      }
+      geometry.dispose();
+      return { leaves, blossoms, mass };
+    };
+    const preset = (family: string, form: string, flowering: boolean): PlantPreset => {
+      const p = plants.find(
+        (plant) =>
+          plant.family === family &&
+          plant.form === form &&
+          (plant.bloom !== undefined) === flowering &&
+          !plant.leafless,
+      );
+      if (!p) throw new Error(`no ${flowering ? 'flowering ' : ''}${form} ${family}`);
+      return p;
+    };
+    for (const [family, form, flowering] of [
+      ['shrub', 'round', false],
+      ['shrub', 'round', true],
+      ['thicket', 'branching', true],
+      ['thicket', 'round', false],
+      ['hedge', 'columnar', false],
+      ['hedge', 'round', true],
+      ['hedge', 'umbrella', false],
+    ] as const) {
+      const p = preset(family, form, flowering);
+      const near = parts(p, false);
+      // Up close: leaves on cards (twelve vertices each), and blossoms only where it flowers.
+      expect(near.leaves, p.id).toBeGreaterThanOrEqual(8 * 12);
+      expect(near.leaves % 12, p.id).toBe(0);
+      expect(near.blossoms > 0, p.id).toBe(flowering);
+      // Beyond, closed solids only, so a small shrub's empty far level takes over no sooner.
+      for (const detail of [true, 'distant'] as const)
+        expect(parts(p, detail), `${p.id}/${detail}`).toMatchObject({ leaves: 0, blossoms: 0 });
+    }
+    // A loose shrub's medium lobes are foliage masses, shaded as clumps of leaves.
+    expect(parts(preset('shrub', 'round', false), true).mass).toBeGreaterThan(0);
+    // Blossoms sit between the fir spray and the solid block, each kind in a cell of its own.
+    expect(left).toBeGreaterThan(SCATTER_SPRAY_UVS[1]?.[0] as number);
+    expect(right).toBeLessThan(0.94);
+    const rows = SCATTER_BLOSSOM_UVS.map((corners) => [corners[0]?.[1], corners[2]?.[1]]);
+    for (let i = 1; i < rows.length; i++)
+      expect(rows[i]?.[0]).toBeGreaterThan(rows[i - 1]?.[1] as number);
   });
 });

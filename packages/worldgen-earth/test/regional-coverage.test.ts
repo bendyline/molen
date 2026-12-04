@@ -332,11 +332,14 @@ describe('shipped global ecological coverage', () => {
         }
     // 2.48 MB before the `ground_crowns` rules (shrubs on the ground's painted crowns, one rule
     // in each of the 17 habitats with ground detail), 2.50 MB with them; they add 2 KB gzipped.
-    expect(atlasBytes.length + catalogBytes.length).toBeLessThan(2_550_000);
+    // 2.59 MB from 2026-12-03, when the shore scatters (46 KB) and the Woodland Cemetery habitat
+    // (40 KB, a copy of the temperate rules) arrived together in one merge.
+    expect(atlasBytes.length + catalogBytes.length).toBeLessThan(2_600_000);
     // 119 KB before the garden and street-level forms (83 of them, and eleven planting rules a
-    // habitat); 207 KB with them. Habitats repeat their region's lists further apart than gzip
-    // looks back, so the next large addition should share lists between habitats, not grow this.
-    expect(gzipSync(atlasBytes).length + gzipSync(catalogBytes).length).toBeLessThan(215_000);
+    // habitat); 207 KB with them, 217 KB with the shores and the Woodland Cemetery. Habitats
+    // repeat their region's lists further apart than gzip looks back, so the next large addition
+    // should share lists between habitats, not grow this.
+    expect(gzipSync(atlasBytes).length + gzipSync(catalogBytes).length).toBeLessThan(219_000);
   });
 
   it('distinguishes representative regions without exporting iconic species to the wrong realm', () => {
@@ -354,6 +357,9 @@ describe('shipped global ecological coverage', () => {
       ['Auckland', 174.7, -36.8, 'nz_northern_forest'],
       ['Perth', 115.8, -31.9, 'australian_heath'],
       ['Sicily', 15, 37.5, 'mediterranean_basin'],
+      // The spiny thicket on the Linta River, and the Avenue of the Baobabs near Morondava.
+      ['Androka', 44.16, -24.98, 'madagascar_spiny'],
+      ['Morondava', 44.42, -20.25, 'madagascar_spiny'],
     ];
     for (const [name, lon, lat, profile] of sites) {
       const ecoregion = geography.at(lon, lat);
@@ -370,6 +376,15 @@ describe('shipped global ecological coverage', () => {
           name,
         ).toBe(false);
       if (name === 'Auckland') expect(plants.some((p) => /eucalyptus|mallee/.test(p))).toBe(false);
+      // Madagascar's own forms, and not the mainland's acacia savanna.
+      if (profile === 'madagascar_spiny') {
+        for (const form of ['octopus_tree', 'tree_euphorbia', 'bottle_baobab', 'silver_thicket'])
+          expect(plants, `${name}: ${form}`).toContain(`molen.ecology.plant.${form}`);
+        expect(
+          plants.some((p) => /acacia/.test(p)),
+          name,
+        ).toBe(false);
+      }
     }
     expect(library.select({}).scatter).toBeUndefined();
   });

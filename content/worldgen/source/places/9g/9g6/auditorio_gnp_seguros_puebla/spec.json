@@ -1,0 +1,290 @@
+{
+  "id": "auditorio_gnp_seguros_puebla",
+  "assetId": "molen.worldgen.structure.auditorio_gnp_seguros_puebla",
+  "title": "Auditorio GNP Seguros",
+  "category": "concert arena",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -98.16635817289352,
+    "latitude": 19.076073187961
+  },
+  "visualBrief": "A broad covered round arena with a dark glazed ring, slim white radial columns and a shallow sweeping silver roof over the public forecourt.",
+  "size": [
+    106.68006896972656,
+    45.20000076293945,
+    109.39225769042969
+  ],
+  "actualBounds": {
+    "min": [
+      -49.515830993652344,
+      -20,
+      -54.4619140625
+    ],
+    "max": [
+      57.16423797607422,
+      25.200000762939453,
+      54.93034362792969
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public east-southeast forecourt. +X runs along the venue’s public façade.",
+    "origin": "Exterior elevation datum at the arena center."
+  },
+  "sourceFacts": {
+    "opened": 2016,
+    "capacity": 10500,
+    "roofContractSquareMetres": 6000,
+    "previousName": "Acrópolis Puebla"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.openstreetmap.org/way/525307597",
+    "https://www.auditoriognpseguros.mx/nosotros",
+    "https://www.auditoriognpseguros.mx/como-llegar",
+    "https://techosindustriales.com.mx/proyectos/acropolis-puebla/",
+    "https://grupomycasa.com/wp-content/uploads/2018/03/Presentaci%C3%B3n-Grupo-MYCASA-2018-I.pdf#page=17",
+    "https://oem.com.mx/elsoldepuebla/gossip/ya-no-cobraran-estacionamiento-en-el-auditorio-gnp-23912733",
+    "https://whc.unesco.org/en/list/0416/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -98.16635817289352,
+      19.076073187961
+    ],
+    "heading": 1.2792647417753924,
+    "groundModelY": 0,
+    "elevationMeters": 2227,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:4d239bea78ead66fba011d6db67179fcd9f10fb0a4df6b33cc0efdf8823c2022",
+    "source": "https://www.openstreetmap.org/way/525307597",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The independently mapped entrance and round covered arena open towards the east-southeast public approach. The adjacent venue, baseball stadium, parking and streets remain preserved."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The concrete shell and outer curve follow the retained footprint. The roof rise, portal sizes and east-southeast entrance placement are representative exterior estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "public-arrival",
+      "position": [
+        -64,
+        22,
+        111
+      ],
+      "lookAt": [
+        0,
+        10,
+        32
+      ],
+      "fov": 41
+    },
+    {
+      "name": "roof-and-round-arena",
+      "position": [
+        85,
+        88,
+        -78
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "glazed-lobby",
+      "position": [
+        12,
+        7,
+        79
+      ],
+      "lookAt": [
+        -5,
+        8,
+        47
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9g/9g6/auditorio_gnp_seguros_puebla/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "footing": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.89
+      },
+      "deck": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.68
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.64
+      },
+      "window": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.58
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#416276",
+        "name": "Blue charcoal arena curtain wall",
+        "roughness": 0.35,
+        "metallic": 0.12
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.89
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.64
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#416276",
+            "name": "Blue charcoal arena curtain wall",
+            "roughness": 0.35,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.89
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.64
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.58
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#416276",
+            "name": "Blue charcoal arena curtain wall",
+            "roughness": 0.35,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2886,
+    "vertices": 5832,
+    "materials": 7,
+    "bytes": 248804,
+    "sha256": "sha256:54a74d0b033a308fff0dfdfc8997c96a972fc3b64d2911550e3046a1df70e027"
+  }
+}

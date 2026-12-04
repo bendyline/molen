@@ -6,7 +6,7 @@ import {
   navigationInputProfiles,
 } from '../src/navigation/input-source';
 import { NavigationPointer } from '../src/navigation/pointer';
-import { TouchStick } from '../src/navigation/touch-joystick';
+import { createTouchJoystick, TouchStick } from '../src/navigation/touch-joystick';
 
 type Listener = (event: never) => void;
 
@@ -177,6 +177,20 @@ describe('navigation input source', () => {
     source.dispose();
     expect(windowTarget.count() + documentTarget.count()).toBe(0);
   });
+  it('holds the horn on H while driving, and nowhere else', () => {
+    const surface = new FakeSurface();
+    const source = new NavigationInputSource({ element: surface, profile: 'drive' });
+    expect(source.read(0).horn).toBeUndefined();
+    surface.emit('keydown', { code: 'KeyH' });
+    expect(source.read(0).horn).toBe(true);
+    expect(source.read(0).horn).toBe(true);
+    surface.emit('keyup', { code: 'KeyH' });
+    expect(source.read(0).horn).toBeUndefined();
+    source.setProfile('walk');
+    surface.emit('keydown', { code: 'KeyH' });
+    expect(source.read(0).horn).toBeUndefined();
+    source.dispose();
+  });
   it('starts mouse look when constructed in walk mode', () => {
     const surface = new FakeSurface();
     const source = new NavigationInputSource({ element: surface, profile: 'walk' });
@@ -188,7 +202,7 @@ describe('navigation input source', () => {
   it('discards queued actions on blur, suspension and profile changes', () => {
     const surface = new FakeSurface();
     const source = new NavigationInputSource({ element: surface, profile: 'walk' });
-    surface.emit('keydown', { code: 'KeyE' });
+    surface.emit('keydown', { code: 'KeyR' });
     source.setProfile('drive');
     expect(source.read(0).interact).toBe(0);
     surface.emit('keydown', { code: 'KeyV' });
@@ -236,9 +250,9 @@ describe('navigation input source', () => {
       gamepadLookSpeed: 100,
     });
     surface.emit('keydown', { code: 'KeyW' });
-    surface.emit('keydown', { code: 'KeyE' });
-    surface.emit('keyup', { code: 'KeyE' });
-    surface.emit('keydown', { code: 'KeyE' });
+    surface.emit('keydown', { code: 'KeyR' });
+    surface.emit('keyup', { code: 'KeyR' });
+    surface.emit('keydown', { code: 'KeyR' });
     surface.emit('pointerdown', pointer(1, 0, 0));
     surface.emit('pointermove', pointer(1, 10, 0));
     const frame = source.read(0.5);
@@ -251,7 +265,41 @@ describe('navigation input source', () => {
     expect(surface.count()).toBe(0);
   });
 
-  it('switches bindings per mode: E climbs in flight but interacts on foot', () => {
+  it('looks with axes 2 and 3 only on a standard gamepad, not with a flight stick throttle', () => {
+    const surface = new FakeSurface();
+    // A flight stick (no standard mapping) with its throttle on axis 3 at the forward stop, and the
+    // stick itself pushed forward: on first load the view turned straight up.
+    const stick = {
+      id: 'Flight stick',
+      index: 0,
+      connected: true,
+      mapping: '',
+      axes: [0, -1, 0.8, -1],
+      buttons: [],
+    };
+    const pads = [stick];
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'fly',
+      getGamepads: () => pads,
+      gamepadLookSpeed: 100,
+    });
+    const flying = source.read(0.5);
+    expect(flying.look).toEqual([0, 0]);
+    expect(flying.move.forward).toBe(1);
+    pads.push({
+      ...stick,
+      id: 'Xbox controller',
+      index: 1,
+      mapping: 'standard',
+      axes: [0, 0, 0, -1],
+    });
+    // The standard gamepad's right stick held up looks up at 100 px/s.
+    expect(source.read(0.5).look[1]).toBeCloseTo(-50, 6);
+    source.dispose();
+  });
+
+  it('switches bindings per mode: E climbs in the free camera and sidesteps on foot, where R interacts', () => {
     const surface = new FakeSurface();
     const source = new NavigationInputSource({ element: surface, profile: 'fly' });
     surface.emit('keydown', { code: 'KeyE' });
@@ -259,9 +307,15 @@ describe('navigation input source', () => {
     surface.emit('keyup', { code: 'KeyE' });
     source.setProfile('walk');
     surface.emit('keydown', { code: 'KeyE' });
+    surface.emit('keydown', { code: 'KeyR' });
     const walking = source.read(0);
     expect(walking.move.up).toBe(0);
+    expect(walking.move.right).toBe(1);
     expect(walking.interact).toBe(1);
+    surface.emit('keyup', { code: 'KeyE' });
+    surface.emit('keyup', { code: 'KeyR' });
+    surface.emit('keydown', { code: 'KeyQ' });
+    expect(source.read(0).move.right).toBe(-1);
     expect(Object.keys(navigationInputProfiles())).toEqual([
       'orbit',
       'fly',
@@ -269,27 +323,52 @@ describe('navigation input source', () => {
       'drive',
       'pilot',
     ]);
+    source.dispose();
+  });
+
+  it('leans a rider with Q/E in a vehicle only, apart from the steering', () => {
+    const surface = new FakeSurface();
+    const source = new NavigationInputSource({ element: surface, profile: 'drive' });
+    expect(source.read(0).lean).toBeUndefined();
+    surface.emit('keydown', { code: 'KeyE' });
+    const riding = source.read(0);
+    expect(riding.lean).toBe(1);
+    expect(riding.move.right).toBe(0);
+    surface.emit('keyup', { code: 'KeyE' });
+    surface.emit('keydown', { code: 'KeyQ' });
+    expect(source.read(0).lean).toBe(-1);
+    surface.emit('keyup', { code: 'KeyQ' });
+    source.setProfile('walk');
+    surface.emit('keydown', { code: 'KeyQ' });
+    expect(source.read(0).lean).toBeUndefined();
+    source.dispose();
   });
 
   it('reads flight controls only in the pilot profile, with edge-triggered switches', () => {
     const surface = new FakeSurface();
     const source = new NavigationInputSource({ element: surface, profile: 'drive' });
-    surface.emit('keydown', { code: 'KeyR' });
+    surface.emit('keydown', { code: 'Backspace' });
     expect(source.read(0).recover).toBe(1);
     expect(source.read(0).recover).toBeUndefined();
+    surface.emit('keyup', { code: 'Backspace' });
+    // R leaves the vehicle; it repaired one before the exit key moved to it.
+    surface.emit('keydown', { code: 'KeyR' });
+    const leaving = source.read(0);
+    expect(leaving.interact).toBe(1);
+    expect(leaving.recover).toBeUndefined();
     surface.emit('keyup', { code: 'KeyR' });
     surface.emit('keydown', { code: 'KeyG' });
     expect(source.read(0).pilot).toBeUndefined();
     surface.emit('keyup', { code: 'KeyG' });
     source.setProfile('pilot');
-    for (const code of ['KeyS', 'KeyD', 'KeyZ', 'Equal']) surface.emit('keydown', { code });
+    for (const code of ['KeyS', 'KeyD', 'KeyQ', 'KeyC']) surface.emit('keydown', { code });
     surface.emit('keydown', { code: 'KeyG' });
     surface.emit('keyup', { code: 'KeyG' });
     surface.emit('keydown', { code: 'KeyI' });
     surface.emit('keydown', { code: 'KeyJ' });
     surface.emit('keydown', { code: 'KeyM' });
     const frame = source.read(0);
-    // S pulls the nose up (pitch = -forward), D banks right, Z is left rudder.
+    // S pulls the nose up (pitch = -forward), D banks right, Q is left rudder, C adds power.
     expect(frame.move.forward).toBe(-1);
     expect(frame.move.right).toBe(1);
     expect(frame.pilot).toEqual({
@@ -354,21 +433,115 @@ describe('navigation input source', () => {
     source.dispose();
   });
 
-  it('sets pilot power with = and - and leaves Ctrl chords to the browser', () => {
+  it('reads levers, per-engine levers, trim and switch positions while they are mapped', () => {
+    const surface = new FakeSurface();
+    const quadrant = {
+      id: 'quadrant',
+      index: 0,
+      connected: true,
+      mapping: '',
+      axes: [-1, 1, 0, 0.5],
+      buttons: [
+        { pressed: true, value: 1 },
+        { pressed: false, value: 0 },
+      ],
+    };
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'pilot',
+      getGamepads: () => [quadrant],
+    });
+    source.map.defineProfile('pilot', {
+      bindings: { Home: A.trimUp },
+      axes: [
+        { axis: 0, action: A.propeller, mode: 'unit' },
+        { axis: 1, action: A.mixture, mode: 'unit' },
+        { axis: 2, action: 'nav-power-2', mode: 'unit', deadZone: 0 },
+        { axis: 3, action: A.trim, mode: 'signed', deadZone: 0 },
+      ],
+      buttons: [
+        { button: 0, action: A.gearDown, release: A.gearUp },
+        { button: 1, action: A.flapsExtend },
+      ],
+    });
+    const first = source.read(0).pilot;
+    expect(first).toMatchObject({ propeller: 0, mixture: 1, trim: 0.5 });
+    expect(first?.engines).toEqual([undefined, { power: 0.5 }]);
+    // The gear lever was down when the profile started: no command until it moves.
+    expect(first?.gearCommand).toBeUndefined();
+    quadrant.buttons = [
+      { pressed: false, value: 0 },
+      { pressed: true, value: 1 },
+    ];
+    surface.emit('keydown', { code: 'Home' });
+    const second = source.read(0).pilot;
+    expect(second).toMatchObject({ gearCommand: 'up', flapSteps: 1, trimRate: 1 });
+    expect(source.read(0).pilot?.gearCommand).toBeUndefined();
+    source.dispose();
+  });
+
+  it('sets pilot power with Z/C and leaves Ctrl chords to the browser and the host', () => {
     const surface = new FakeSurface();
     const source = new NavigationInputSource({ element: surface, profile: 'pilot' });
-    surface.emit('keydown', { code: 'Equal' });
-    expect(source.read(0).pilot?.throttle).toBe(1);
-    surface.emit('keyup', { code: 'Equal' });
-    surface.emit('keydown', { code: 'Minus' });
-    expect(source.read(0).pilot?.throttle).toBe(-1);
-    surface.emit('keyup', { code: 'Minus' });
+    for (const [code, throttle] of [
+      ['KeyC', 1],
+      ['KeyZ', -1],
+      ['NumpadAdd', 1],
+      ['NumpadSubtract', -1],
+      ['PageUp', 1],
+      ['PageDown', -1],
+      // − and = zoom the view instead.
+      ['Equal', 0],
+      ['Minus', 0],
+    ] as const) {
+      surface.emit('keydown', { code });
+      expect(source.read(0).pilot?.throttle).toBe(throttle);
+      surface.emit('keyup', { code });
+    }
+    // Rudder is on Q/E, not on the power keys.
+    surface.emit('keydown', { code: 'KeyE' });
+    expect(source.read(0).pilot).toMatchObject({ yaw: 1, throttle: 0 });
+    surface.emit('keyup', { code: 'KeyE' });
     surface.emit('keydown', { code: 'ControlLeft', ctrlKey: true });
     expect(source.read(0).pilot?.throttle).toBe(0);
     // Ctrl+W closes the tab, so it must not also read as nose-down.
     surface.emit('keydown', { code: 'KeyW', ctrlKey: true });
     expect(source.read(0).move.forward).toBe(0);
+    // Ctrl+R is a host's to use (the World Explorer ejects on it): it is not the exit key.
+    surface.emit('keydown', { code: 'KeyR', ctrlKey: true });
+    expect(source.read(0).interact).toBe(0);
+    surface.emit('keyup', { code: 'KeyR' });
+    surface.emit('keyup', { code: 'ControlLeft' });
+    surface.emit('keydown', { code: 'KeyR' });
+    expect(source.read(0).interact).toBe(1);
     source.dispose();
+  });
+});
+
+describe('view zoom keys', () => {
+  it('zooms in on = and out on − while held, in a vehicle and an aircraft, on top of the wheel', () => {
+    for (const profile of ['drive', 'pilot'] as const) {
+      const surface = new FakeSurface();
+      const source = new NavigationInputSource({ element: surface, profile });
+      surface.emit('keydown', { code: 'Equal' });
+      // Three times as large each second held.
+      expect(source.read(0.5).zoom).toBeCloseTo(Math.log(3) / 2, 6);
+      surface.emit('keyup', { code: 'Equal' });
+      surface.emit('keydown', { code: 'Minus' });
+      expect(source.read(0.25).zoom).toBeCloseTo(-Math.log(3) / 4, 6);
+      surface.emit('keyup', { code: 'Minus' });
+      expect(source.read(0.25).zoom).toBe(0);
+      // A wheel notch toward the screen zooms in as well.
+      surface.emit('wheel', { deltaY: -100 });
+      expect(source.read(0.1).zoom).toBeCloseTo(0.25, 6);
+      source.dispose();
+    }
+    // On foot − and = are free.
+    const surface = new FakeSurface();
+    const walk = new NavigationInputSource({ element: surface, profile: 'walk' });
+    surface.emit('keydown', { code: 'Equal' });
+    expect(walk.read(0.5).zoom).toBe(0);
+    walk.dispose();
   });
 });
 
@@ -407,4 +580,105 @@ describe('virtual inputs and the touch stick', () => {
     expect(stick.active).toBe(false);
     expect(stick.axes()).toEqual({ forward: 0, right: 0 });
   });
+
+  it('runs past 70% of the way up, holds a wavering thumb, and walks at full speed below', () => {
+    const stick = new TouchStick({ radius: 100 });
+    stick.press(0, 0);
+    stick.drag(0, -69);
+    expect(stick.running).toBe(false);
+    // With run, the walk is full at the line; without, it would still have a third to go.
+    expect(stick.axes({ run: true }).forward).toBeCloseTo((0.69 - 0.12) / (0.7 - 0.12), 9);
+    expect(stick.axes().forward).toBeCloseTo((0.69 - 0.12) / 0.88, 9);
+    stick.drag(0, -70);
+    expect(stick.running).toBe(true);
+    expect(stick.axes({ run: true }).forward).toBeCloseTo(1, 9);
+    // Hysteresis: a thumb slipping a few pixels back keeps running, a real pull back walks.
+    stick.drag(0, -66);
+    expect(stick.running).toBe(true);
+    stick.drag(0, -63);
+    expect(stick.running).toBe(false);
+    stick.drag(0, -66);
+    expect(stick.running).toBe(false);
+    // Measured straight up: sideways or back at the rim walks, ahead and a little aside runs.
+    stick.drag(100, 0);
+    expect(stick.running).toBe(false);
+    expect(stick.axes({ run: true })).toEqual({ forward: 0, right: 1 });
+    stick.drag(0, 100);
+    expect(stick.running).toBe(false);
+    stick.drag(60, -80);
+    expect(stick.running).toBe(true);
+    const diagonal = stick.axes({ run: true });
+    expect(Math.hypot(diagonal.forward, diagonal.right)).toBeCloseTo(1, 9);
+    stick.release();
+    expect(stick.running).toBe(false);
+    // A fresh press starts walking, even where the last one ran.
+    stick.press(0, 0);
+    expect(stick.running).toBe(false);
+  });
+
+  it('holds sprint from the stick only while running is on, and lets go when it turns off', () => {
+    const root = joystickHarness();
+    const map = new InputMap({ bindings: {} });
+    const joystick = createTouchJoystick(root.container as never, map);
+    const element = root.created[0] as FakeElement;
+    const thumb = (type: string, up: number): void =>
+      element.emit(
+        type,
+        // The stick's center is the middle of its 144 px box (radius 56 + 16 px each side).
+        pointer(1, 72, 72 - up, {
+          pointerType: 'touch',
+          preventDefault: () => {},
+          stopPropagation: () => {},
+        }),
+      );
+    thumb('pointerdown', 0);
+    thumb('pointermove', 50);
+    expect(map.value(A.forward)).toBeCloseTo((50 / 56 - 0.12) / 0.88, 9);
+    expect(map.value(A.sprint)).toBe(0);
+    joystick.setRun(true);
+    expect(map.value(A.sprint)).toBe(1);
+    expect(map.value(A.forward)).toBeCloseTo(1, 9);
+    thumb('pointermove', 30);
+    expect(map.value(A.sprint)).toBe(0);
+    thumb('pointermove', 56);
+    expect(map.value(A.sprint)).toBe(1);
+    // Into a car with the thumb still down: sprint would be the handbrake.
+    joystick.setRun(false);
+    expect(map.value(A.sprint)).toBe(0);
+    joystick.setRun(true);
+    expect(map.value(A.sprint)).toBe(1);
+    thumb('pointerup', 56);
+    expect(map.value(A.sprint)).toBe(0);
+    expect(map.value(A.forward)).toBe(0);
+    joystick.dispose();
+  });
 });
+
+/** A DOM element just big enough for `createTouchJoystick`. */
+class FakeElement extends FakeSurface {
+  className = '';
+  style: Record<string, string> = {};
+  readonly children: FakeElement[] = [];
+  setAttribute(): void {}
+  append(...children: FakeElement[]): void {
+    this.children.push(...children);
+  }
+  remove(): void {}
+  override getBoundingClientRect() {
+    return { left: 0, top: 0, width: 144, height: 144 };
+  }
+}
+
+/** A container whose document makes `FakeElement`s, listing them in `created`. */
+function joystickHarness(): { container: FakeElement; created: FakeElement[] } {
+  const created: FakeElement[] = [];
+  const container = new FakeElement();
+  container.ownerDocument = {
+    createElement: () => {
+      const element = new FakeElement();
+      created.push(element);
+      return element;
+    },
+  } as never;
+  return { container, created };
+}

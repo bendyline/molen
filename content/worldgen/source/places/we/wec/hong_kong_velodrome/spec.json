@@ -1,0 +1,236 @@
+{
+  "id": "hong_kong_velodrome",
+  "assetId": "molen.worldgen.structure.hong_kong_velodrome",
+  "wikidataId": "Q10957376",
+  "title": "Hong Kong Velodrome",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.26249,
+    "latitude": 22.31305
+  },
+  "visualBrief": "A long white convex helmet roof above a low glazed hall, with a sweeping canopy and bridge landing at the approach.",
+  "size": [
+    153.10345458984375,
+    28.98996353149414,
+    115.5
+  ],
+  "actualBounds": {
+    "min": [
+      -78.10345458984375,
+      0,
+      -53
+    ],
+    "max": [
+      75,
+      28.98996353149414,
+      62.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the nominated Po Hong Road approach",
+    "front": "+Z approximately southwest toward the Po Hong Road and park arrival side",
+    "origin": "Grade beneath the mapped indoor cycling hall"
+  },
+  "sourceFacts": {
+    "address": "105–107 Po Hong Road, Tseung Kwan O",
+    "completedYear": 2013,
+    "architect": "P&T Architects and Engineers",
+    "roofConcept": "cycling helmet"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.archsd.gov.hk/en/exhibition/hong-kong-velodrome.html",
+    "https://hkie.org.hk/ea/en/project/187",
+    "https://www.2025nationalgames.gov.hk/en/ng/hongkongvelodrome.html",
+    "https://mapcarta.com/W205732254",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.26249,
+      22.31305
+    ],
+    "heading": -0.65,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W205732254",
+    "note": "OSM cycling facility way 205732254 identifies the indoor arena. The −0.65 rad initial bearing estimates the Po Hong Road arrival side from official project maps and views. Exact axis, bridge and lawn geometry remain approximate. Terrain tile 15/26784/14299 is absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Main helmet envelope, longitudinal roof seams, transparent-looking ground floor and sloping entrance approach interpret documented architectural form. Precise building dimensions are modeled estimates.",
+    "The nearby Tseung Kwan O outdoor Sports Ground is a separate facility. The velodrome includes only an immediate bridge fragment and stairs.",
+    "Exact siting, levels at the outdoor arrival and native material response await native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "helmet-skylight-bands",
+      "position": [
+        -16,
+        139,
+        80
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "glass-and-entry-overhang",
+      "position": [
+        18,
+        4.5,
+        88
+      ],
+      "lookAt": [
+        0,
+        9,
+        28
+      ],
+      "fov": 59
+    },
+    {
+      "name": "landing-and-silver-edge",
+      "position": [
+        -94,
+        27,
+        72
+      ],
+      "lookAt": [
+        -5,
+        9,
+        16
+      ],
+      "fov": 55
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/we/wec/hong_kong_velodrome/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "shell": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.61,
+        "metallic": 0.2
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.59,
+        "metallic": 0.17
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#55737c",
+        "name": "lower hall glazing",
+        "roughness": 0.28,
+        "metallic": 0.13
+      },
+      "lawn": {
+        "slot": "foundation",
+        "localRef": "palette:#728353",
+        "name": "landing garden",
+        "roughness": 0.94,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.61,
+            "metallic": 0.2
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.59,
+            "metallic": 0.17
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#55737c",
+            "name": "lower hall glazing",
+            "roughness": 0.28,
+            "metallic": 0.13
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#728353",
+            "name": "landing garden",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2860,
+    "vertices": 5268,
+    "materials": 6,
+    "bytes": 227548,
+    "sha256": "sha256:26711abecdaae85716c75ddce3daaf24f152fb4065885a1dc6cb71d8c5171c2d"
+  }
+}

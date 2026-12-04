@@ -1,0 +1,261 @@
+{
+  "id": "lalbagh_palace_indore",
+  "assetId": "molen.worldgen.structure.lalbagh_palace_indore",
+  "title": "Lalbagh Palace",
+  "category": "palace",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.8471,
+    "latitude": 22.7001
+  },
+  "visualBrief": "Pale Renaissance-revival Holkar palace with a central projecting carriage portico, paired columns, rhythmic arched openings and layered cornices.",
+  "size": [
+    64.4000015258789,
+    18.34999966621399,
+    45.532501220703125
+  ],
+  "actualBounds": {
+    "min": [
+      -32.20000076293945,
+      -0.5299999713897705,
+      -19.600000381469727
+    ],
+    "max": [
+      32.20000076293945,
+      17.81999969482422,
+      25.9325008392334
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X along the north–south palace mass; +Z nominal east frontage",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Indore District attributes the palace to Bernard Triggs and describes its Renaissance, Palladian and Baroque elements.",
+    "Dated street-side and preservation photographs show symmetrical two-level wings, the projecting columned portico, curved moulding, three arched entrance windows and a low restrained roof.",
+    "The palace assistant curator documents the principal north–south direction."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://indore.nic.in/en/tourist-place/lalbag-palace/",
+    "https://www.tripuntold.com/india/madhya-pradesh/indore/lal-bagh-palace/",
+    "https://timesofindia.indiatimes.com/city/bhopal/the-palace-of-allusions/articleshow/129871679.cms",
+    "https://commons.wikimedia.org/wiki/Category:Lalbagh_Palace",
+    "https://mapcarta.com/W192149966"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      75.8471,
+      22.7001
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://commons.wikimedia.org/wiki/Category:Lalbagh_Palace",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The protected-monument locator identifies the palace. The mapped W192149966 estate way centers about 220 m away and is retained as surrounding context. The main long axis is documented; signed entrance and occupied grade still need native verification."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Width, height, roof sections and architectural detail are photo-scaled. The formal garden, independent metal gates and lion sculptures are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "portico-and-symmetrical-wings",
+      "position": [
+        67,
+        38,
+        83
+      ],
+      "lookAt": [
+        0,
+        8,
+        2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "arched-entrance-and-upper-balcony",
+      "position": [
+        -23,
+        13,
+        44
+      ],
+      "lookAt": [
+        0,
+        8,
+        15
+      ],
+      "fov": 52
+    },
+    {
+      "name": "roof-cornices-and-rear-bays",
+      "position": [
+        -68,
+        49,
+        -77
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsj/lalbagh_palace_indore/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.9
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.89
+      },
+      "pale": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.82
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#515d58",
+        "name": "Dark palace window bays",
+        "roughness": 0.45
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#515d58",
+            "name": "Dark palace window bays",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "pale": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.82
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#515d58",
+            "name": "Dark palace window bays",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4151,
+    "vertices": 7609,
+    "materials": 6,
+    "bytes": 327456,
+    "sha256": "sha256:2803366f0da6a8b7cffa3dca8b0b825e418ff14f5f4d602544939e1d693d800a"
+  }
+}

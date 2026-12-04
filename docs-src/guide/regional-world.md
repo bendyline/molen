@@ -22,7 +22,7 @@ catalogs across those packs, validates references, and passes plain documents to
 An architecture-only catalog works without an ecological atlas. A catalog scoped to a different
 style pack is omitted, so a custom style pack can retain the ecological content.
 
-The ecological atlas and catalog total about 207 KB gzip (212 KB as a content pack). Its 546 procedural plant presets need no
+The ecological atlas and catalog total about 214 KB gzip. Its 567 procedural plant presets need no
 GLB downloads. The architectural atlas is about 313 KB gzip; ordinary regional recipes are small
 JSON files using the default pack's shared material graphs. Authored landmark GLBs continue to
 use the existing geographically sharded, lazy model archives.
@@ -62,7 +62,11 @@ one call, which Earth's regional palette provides: per-vertex calls boxed a quar
 arguments per tile on the main thread); it runs before upload for both worker-prepared and local meshes and
 returns linear RGB. An explicit host `style.ground` palette takes precedence in `mountEarthView`.
 Nature-reserve, national-park and protected-area designations retain their protection metadata,
-but do not paint over the physical habitat beneath them. With no mapped physical cover, sparse
+but do not paint over the physical habitat beneath them. Where the map has no land polygon, the
+basemap's coarse classification of imagery still names the ground: a finer tile carries its
+zoom-7 ancestor's classified forest, scrub, grassland, barren or glacier beneath its own land use
+([terrain](terrain.md)), so southern Madagascar's spiny thicket is planted as scrub, not as bare
+open ground with a tree every two hectares. With neither mapped nor classified cover, sparse
 open-ground planting remains a prior, rather than inferred forest or a wildlife-presence claim.
 A named neighborhood outline is read the same way. The Protomaps basemap reports one as land use
 `other`, in place of any land use mapped on the same outline, so it paints nothing and labels no
@@ -77,8 +81,13 @@ missing references, and equal-priority overlapping profiles in the same channel 
 
 A profile matches any listed value within a dimension and all specified dimensions together:
 `biomes`, `realms`, `ecoregions`, and architectural atlas `regions`. Higher `priority` wins
-independently for `scatter`, `buildings`, and `wildlife`. A botanical module can refine the vegetation without
+independently for `scatter`, `shore`, `buildings`, and `wildlife`. A botanical module can refine the vegetation without
 changing buildings; a city architecture module can refine buildings without rearranging plants.
+A profile's `shore` names a scatter whose rules apply on top of the habitat's own `scatter`: what
+washes up and grows on beaches is much the same along most coasts, so it is kept once rather than
+in every habitat. The bundled ecology catalog has a temperate shore (seaweed wrack, shells,
+driftwood, dune grass) and a tropical one (shells, driftwood, beach vines), placed by distance from
+mapped water.
 Architecture catalogs may name `stylePack`, matching the resolved style pack's `name` identity
 (the default is `molen-worldgen-default`, distinct from its content-pack ID).
 
@@ -115,7 +124,18 @@ mangrove, deadwood, shrub, thicket, forb, vine, mat, fallen-wood, clipped hedge,
 parks, yards, verges, orchards, and wetlands. Regional refinements keep American cacti out of Old World wild
 desert profiles and avoid applying Australian eucalyptus profiles to New Zealand.
 
-Each of the 182 plant forms has a base, spreading, and slender preset, available in
+Three forms draw the Old World's dryland silhouettes. A broadleaf `bottle` swells its trunk a third
+of the way up and keeps it stout under a crown of a few thick limbs (baobabs, Australia's boab,
+Pachypodium). In the cactus family, `candelabra` holds a crown of upright candles on a short woody
+trunk (tree euphorbias), and `clump` raises several columns from one base (Madagascar's
+Didiereaceae, organ pipes). Madagascar's south-west, its spiny thicket and succulent woodland
+(ecoregions 99 and 100), has a habitat of its own on red sand: octopus-tree clumps, candelabra
+euphorbias and silver-grey spiny thicket under scattered baobabs and Pachypodium, where the acacia
+scrub of mainland Africa stood before. The mainland's savannas gain baobabs and candelabra
+euphorbias, its xeric scrub the euphorbias. Their `taxa` give a mapped baobab, boab, bottle tree
+or tree euphorbia anywhere its form.
+
+Each of the 189 plant forms has a base, spreading, and slender preset, available in
 every applicable habitat and crop rule. Optional `shapeSeed` varies branch/frond arrangements,
 crown contours and stem profiles independently of the placement seed. Dimensions, crown height,
 trunk lean and restrained foliage tones also vary; these are visual forms, not additional taxa.
@@ -123,7 +143,9 @@ All 21 procedural families share the existing near/medium/far triangle limits.
 
 ### Brush and ground coverage
 
-Shrubs and thickets have multiple stems and foliage at several heights. Grass and reed `patch`
+Shrubs and thickets have multiple stems and foliage at several heights, drawn up close as leaf
+cards (with blossoms where they flower) and further off as solid lobes; clipped hedges, globes
+and topiary pads are coated in cards up close ([medium-fi](medium-fi.md)). Grass and reed `patch`
 recipes contain five tussocks with seed heads; fern colonies contain three overlapping plants.
 Herb patches, trailing ground vines, low moss/litter mats, fallen trunks and small trees fill the
 space below the canopy. Humid tropical `climber` recipes add vines around their own generated
@@ -190,6 +212,57 @@ Lists are nearly flat for the same reason.
 Limits: hedge runs are placed like any other plant, at a random bearing, and do not follow a lot
 line or a fence. Blossom on shrubs and beds does not follow the month. Planting follows mapped
 land use, so a yard mapped as nothing in particular gets verge grass, not a garden.
+
+### Tufts of grass
+
+Grass is not a scatter rule. A lawn or a meadow is two tufts a square meter, a few hundred
+thousand a tile, and a camera sees the few thousand within some tens of meters. So a tile holds
+no placements for them. Its finest level carries a turf cover (`WorldgenBatchOutput.turf`): a
+mask of where its ground grows grass and which sward, a meter a cell, stored as runs (about
+10 KB for an airfield, 70 KB for a dense suburb). The host stands tufts from it around the camera.
+
+The Earth binding decides what grows grass from what the ground is painted as:
+
+| Ground | Sward |
+| --- | --- |
+| `grass`, `park`, `garden`, `cemetery` | Mown turf, 15 cm |
+| `aerodrome` | Airfield grass, 26 cm |
+| `meadow`, `grassland` | Standing grass, 50 cm |
+| `orchard`, `wetland` | Rough grass and marsh tussocks |
+| `open_ground`, `residential`, `scrub`, `heath` | Grass only where the region paints them green |
+
+The last row is the palette's call: unmapped land is a verge in a temperate town and sand in a
+desert, so those classes grow grass when the habitat's `surface.colors` lead in green. Courts,
+greens, fairways, crops and woodland floor grow none. Grass stops at the edge of what is paved:
+a street's sidewalk, a runway, a house's wall, water, and ground the land cover paves over as
+built-up.
+
+`createTurf` (from `@bendyline/molen-worldgen/client`) makes a `THREE.LOD` that a renderer hands
+the view camera each frame. Every tuft within 28 m stands, they thin out to 68 m, and each
+shrinks over its last 8 m, so the sward frays into the ground's own texture. A tuft's place,
+size and tone come from its position alone, on a lattice anchored in the world, so the same
+tufts stand whenever a camera returns. Each takes the color of the ground under it, darker at
+the root and paler at the tip. Tufts draw at three levels: 22 narrow bent blades within 9 m, 14
+straight ones to 26 m, and 7 broad ones beyond. Short grass reaches less far than tall grass.
+They cast no shadows and take no part in walk collision.
+
+The mask grows grass over a tunnel, as the hill over a bore grows it, and scatter plants it
+there too. Where a bore lies under less ground than its roof's depth (its portals' mouths, an
+open cutting), the terrain cuts the drawn ground away down to it, and nothing planted stands
+there. The host's `GroundOpenings` (from `@bendyline/molen-worldgen/client`) names the squares
+near a mapped tunnel; the tufts, the plants on painted crowns and the instanced scatter (through
+a `GroundOpeningGuard`, which draws a hidden instance at no size) ask for each root in them
+whether it lies within one of the bores round the terrain stream (`sampleTerrainTunnel`). The
+roads layer can draw a bore after the plants are up, so they ask again whenever the tile's other
+layers are shown, hidden or replaced (`GroundOpenings.version`).
+
+The Earth view does this for each finest tile at Balanced and High quality. The worldgen
+renderers' `turf` option sets the distances and a density multiplier, or `false` turns it off;
+Balanced draws about a third of High's triangles, and Economy draws none.
+
+Limits: tufts do not move with the wind. The mask is as fine as its cells, so grass can stop a
+meter short of a curb. A sward's color is its land class's, without the ground's dry and lush
+patches. A landmark model with no mapped footprint can have tufts standing through its floor.
 
 ### Shrubs on painted crowns
 
@@ -308,22 +381,47 @@ tree line at sea level comes from the ecological atlas's tundra, not from this. 
 own `altitude` limits still apply; pass `treeline` to the worldgen kernel's scatter sampler to
 use the mechanism elsewhere.
 
-The ordinary architectural catalog supplies 608 recipes across 32 construction families and nine
+The ordinary architectural catalog supplies 741 recipes across 39 construction families and nine
 uses: detached homes, attached homes, apartments, commercial, towers, civic, industrial, farm
 buildings, and places of worship. Mapped use wins over neighborhood inference. Taller measured
 residential buildings select compatible apartment recipes; source footprint, height, and levels
 still control the generated geometry. Named precedents from the 120-entry structure library
 remain available explicitly. Without evidence of age, the ordinary catalog does not randomly
-assign an iconic historic building type to an untyped home.
+assign an iconic historic building type to an untyped home. An untyped building on park, zoo,
+recreation-ground or playground land, at any size, takes its family's civic recipe: a pavilion,
+museum or comfort station, not a house. A building the map types as a house keeps its house.
 
 A family is what an ordinary building in its regions is made of and roofed with: several wall
 materials and roof coverings, each with its own palette and texture scale (brick colors stay on
 brick), a roof pitch, the share of flat roofs, the colors shutters and doors are painted, and
-which way a house in a row turns its ridge. Britain's is brick, render and sandstone under slate
-with eaves to the street; the Low Countries' dark brick under pantiles with gables to it;
-the Mediterranean's warm render and limestone under terracotta; the Cyclades' limewash under
+which way a house in a row turns its ridge. Britain's is brick, render and coursed sandstone
+under slate with eaves to the street; the Low Countries' dark brick under pantiles with gables to
+it; Germany's pastel render and half-timber under steep clay tile; the Mediterranean's warm
+render and rubble stone under barrel tile; the Cyclades' limewash under
 flat roofs; the Maghreb's and South Asia's render under roof terraces; sub-Saharan Africa's and
-the Pacific's under corrugated sheet. Where a town's larger buildings are built like its houses,
+the Pacific's under corrugated sheet.
+
+A family also says which roof forms its houses take, whether they carry a front gable, and what
+they are glazed with, since a street's silhouette and its windows place it as surely as its
+walls. Houses are hipped more often than gabled in Florida, California, Hawaii, Australia and
+Southeast Asia; Central Europe clips a share of its gables to a half-hip; Japan, China, Korea,
+Bali and the Malabar coast build the gablet, a hip with a small gable under each ridge end; New
+England keeps a few gambrels. A third of North American detached houses on a plain rectangular
+plan, and a share in Britain, Germany and Australia, stand a cross gable on their front wall
+(about one house in seven of a Seattle suburb: the others have a cross wing already, or too
+short a wall). Sash windows glaze Britain, the
+Low Countries, the American Northeast, Australia and New Zealand; tall many-paned casements
+France, Germany, Iberia, Italy and Latin America; louvre windows the tropics; sliding panes
+Japan, China and the Sunbelt.
+
+Seven families stand for places inside a country, or a country inside the group it was mapped
+with, that build unlike their neighbours: the Sunbelt (California, Nevada and Florida: stucco
+under low hipped shingle and tile), Hawaii (board and batten and block under broad hips with
+deep eaves), Bali (brick, render and grey stone under steep hipped clay tile, the odd thatched
+pavilion), the Malabar coast and Sri Lanka (render and laterite under pitched Mangalore tile,
+where the north of the subcontinent builds terraces), Siena (brick, inside a Tuscany of stone
+and render), Germany with Alsace, and Portugal (whitewash, tile-faced fronts and granite). Each
+is a rectangle masked by its country's land, or a country's own outline, in the region atlas. Where a town's larger buildings are built like its houses,
 its flats, shops and civic buildings take the family's walls and keep a pitched roof through the
 height those roofs were built to. They are also drawn as masonry blocks: storeys of 3.15–3.5 m
 over a 3.7–4.3 m ground floor (so a mapped 21 m is five floors, not seven), windows taller than
@@ -372,7 +470,7 @@ also include high windows and larger service doors.
 
 ## Agricultural land use
 
-All 38 habitat profiles supply an independent `agriculture` channel, refined by ten worldwide
+All 39 habitat profiles supply an independent `agriculture` channel, refined by ten worldwide
 agricultural overrides (including the Corn Belt, Cerrado/Pampas and Indus/Gangetic plains). It activates only on
 mapped or retrieved farmland, cropland, orchards, vineyards, plantations and pasture. Climate
 alone never turns natural habitat into a farm. Ordinary farmland receives agricultural
@@ -381,7 +479,7 @@ appearance from the ecology pack without another download.
 The 22 crop recipes cover maize, soybean, small cereals, rice, cotton, sugarcane, sunflower,
 rapeseed, root vegetables, sorghum; olive, fruit, date, coconut, oil-palm, coffee, tea, banana,
 rubber and grape cultivation; and pasture/fallow surfaces. Ten annual forms each have three
-procedural variants. The complete catalog now has 546 plant recipes and 837 appearances with
+procedural variants. The complete catalog now has 567 plant recipes and 858 appearances with
 crop stages and deciduous seasons. Several source tags share a visual recipe: wheat, barley
 and rye use the small-cereal model. Preserve the source `crop` tag when presenting observations;
 `cultivation.crop` identifies a rendering recipe.

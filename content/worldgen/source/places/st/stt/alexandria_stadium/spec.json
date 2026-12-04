@@ -1,0 +1,330 @@
+{
+  "id": "alexandria_stadium",
+  "assetId": "molen.worldgen.structure.alexandria_stadium",
+  "title": "Alexandria Stadium",
+  "wikidataId": "Q622225",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 29.91381,
+    "latitude": 31.19742
+  },
+  "visualBrief": "A low oval track bowl with the Graeco-Roman entrance arch, two-level Royal Pavilion and contemporary floodlight arrays.",
+  "sourceFacts": {
+    "heightMeters": 34,
+    "publishedPlayingFieldMeters": [
+      109,
+      69
+    ],
+    "historicalAthleticGroundLengthMeters": 207,
+    "openedYear": 1929,
+    "royalPavilionStoreys": 2
+  },
+  "actualBounds": {
+    "min": [
+      -123,
+      0,
+      -75.5
+    ],
+    "max": [
+      123,
+      34,
+      88.55000305175781
+    ]
+  },
+  "size": [
+    246,
+    34,
+    164.0500030517578
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the historic stadium entrance on the side of the Royal Pavilion",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=504999",
+    "https://pfe.cealex.org/diffusion/PFEWeb/pfe_068/PFE_068_002_1_w.pdf#page=60",
+    "https://collection.nam.ac.uk/detail.php?acc=2013-07-8-19",
+    "https://assets.kooora.com/images/v3/kooora_523153_1/stad01.jpg?auto=webp&format=pjpg&quality=60",
+    "https://mapcarta.com/W25381769",
+    "https://whc.unesco.org/en/statesparties/eg/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      29.91381,
+      31.19742
+    ],
+    "heading": null,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W25381769",
+    "note": "Mapped stadium way 25381769 supplies the public venue center. Early published drawings and contemporary views fix the Royal Pavilion along the stand and the entrance composition. No verified mapped gate or stadium vertices were available to settle the signed orientation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/st/stt/alexandria_stadium/models/alexandria-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7,
+        "metallic": 0.15
+      },
+      "pitch": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.96,
+        "metallic": 0
+      },
+      "seat": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.81,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.34,
+        "metallic": 0.15
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.15
+          },
+          "pitch": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "seat": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.15
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.15
+          },
+          "pitch": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "seat": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.15
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.15
+          },
+          "pitch": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "seat": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The two architectural landmarks and current open bowl are represented. Modern seating, narrow façade bands, entrance placement and floodlight heights are estimated from exterior views.",
+    "The older city walls and street traffic are separate context."
+  ],
+  "qaCameras": [
+    {
+      "name": "entrance-and-open-bowl",
+      "position": [
+        -169,
+        128,
+        241
+      ],
+      "lookAt": [
+        0,
+        8,
+        1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "seats-track-and-royal-pavilion",
+      "position": [
+        93,
+        155,
+        -151
+      ],
+      "lookAt": [
+        0,
+        5,
+        14
+      ],
+      "fov": 49
+    },
+    {
+      "name": "monumental-arch-and-classical-piers",
+      "position": [
+        19,
+        3.65,
+        128
+      ],
+      "lookAt": [
+        0,
+        8,
+        83
+      ],
+      "fov": 58
+    },
+    {
+      "name": "royal-pavilion-from-field",
+      "position": [
+        43,
+        13,
+        1
+      ],
+      "lookAt": [
+        1,
+        12,
+        57
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10895,
+    "vertices": 21203,
+    "materials": 6,
+    "bytes": 897524,
+    "sha256": "sha256:64e1750db77436c6b2388af6e064591529b3ec9be4cdf4b574906202a9c200b7"
+  }
+}

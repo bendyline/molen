@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.caleido_tower",
+  "kind": "static-structure",
+  "title": "Caleido Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.caleido_tower",
+        "output": "assets/places/ez/ezj/caleido_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5e7fad2cc076a1420204e0e1dda55be4ce749c3d30c3df7e460afebdd3345e55"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/caleido-tower.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

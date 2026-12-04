@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.beetham_tower_manchester",
+  "kind": "static-structure",
+  "title": "Beetham Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.beetham_tower_manchester",
+        "output": "assets/places/gc/gcw/beetham_tower_manchester/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0ef9a8bc0abe6aeb29de639c76e585faee1d1cc98075149adad534be2f8ad04a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/beetham-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.osanbashi_passenger_terminal",
+  "kind": "static-structure",
+  "title": "Osanbashi Yokohama International Passenger Terminal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.osanbashi_passenger_terminal",
+        "output": "assets/places/xn/xn7/osanbashi_passenger_terminal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f0de7208b075795859fa22d1a05a536339bdb3f7c5f0c32fb5df7619af666dc4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/folded-terminal.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

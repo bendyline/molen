@@ -1,12 +1,12 @@
 # Space Needle — A01
 
-Seattle's 605 ft observation tower at Seattle Center: six white steel legs in three pairs that pinch to a plated hourglass waist at 373 ft and splay out under the top house; a dark six-sided core with gold elevator cabs; the three-winged SkyLine level at 100 ft and the 200 ft platform; the flying-saucer top house with its white sunburst underside, the Loupe's tilted glass at 500 ft, the downward-sloping bronze halo 138 ft across, the open 520 ft deck behind outward-tilted glass barriers, the white roof, pagoda and penthouse drum; the slender spire with its red beacon; and the glass pavilion wrapped round the base.
+Seattle's 605 ft observation tower at Seattle Center: six white steel legs in three pairs that pinch to a plated hourglass waist at 373 ft and splay out under the top house; a dark six-sided core with gold elevator cabs; the three-winged SkyLine level at 100 ft and the 200 ft platform; the flying-saucer top house with its white sunburst underside, the Loupe's tilted glass at 500 ft, the downward-sloping bronze halo 138 ft across, the open 520 ft deck behind outward-tilted clear glass barriers round the glazed observation room with its lift core, the white roof, pagoda and penthouse drum; the slender spire with its red beacon; and the glass pavilion wrapped round the base, with the visitor entrance and its ELEVATORS sign on the north side.
 
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c22/space-needle/models/generate-space-needle.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 12993 triangles,
-7 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.space_needle`; its runtime
+`packages/worldgen/scripts/place-master-emitter.mjs`: 14019 triangles,
+8 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.space_needle`; its runtime
 levels come from the landmark LOD generator after import.
 
 ## Frame
@@ -26,6 +26,7 @@ ground there (40.66 m). The placement in
 - 2018 Century Project: 11 x 7 ft structural glass barriers on the 520 ft open deck that tilt outward to match the angle of the building; floor-to-ceiling glass inside; revolving glass floor at 500 ft (https://www.spaceneedle.com/renovation)
 - Original colors: Astronaut White legs, Orbital Olive core, Re-entry Red halo, Galaxy Gold sunburst and roof; the roof was repainted from Galaxy Gold back to Astronaut White in May 2023 (https://www.fox13seattle.com/news/space-needle-being-repainted-from-galaxy-gold-back-to-astronaut-white)
 - 2000 pavilion: a glazed, two-storey building at the foot of the Needle that wraps around the base in a spiral form (https://pcad.lib.washington.edu/building/4565)
+- The visitor entrance is on the north side of the tower, across from the monorail station (https://www.spaceneedle.com/faq)
 
 ## Limitations
 
@@ -35,6 +36,8 @@ ground there (40.66 m). The placement in
 - The SkyLine wings follow the mapped outlines with a simplified sloped soffit and glass band; the 200 ft platform is a deck with a glass rail.
 - The base pavilion is mapped only as the 20 ft drum 35184766343165; the model raises that drum to two storeys (8.5 m) and simplifies the spiral ramp and canopies to a circular glass ring (r 19 m, 4.55 m) under a flat roof, sized from aerial photographs; the real ring is a spiral and partly open.
 - The spire is a solid tapering mast with a beacon instead of an open lattice; flagpoles, antennas, railings, benches and rooftop equipment are omitted.
+- The observation room at 520 ft is a plausible fit-out, not a survey: a flat floor and ceiling inside the 13.7 m glass wall, a doorway onto the open deck straight out from each lift, the core with three gold lift doors, and three benches. Its glass and the deck barriers are drawn clear so a visitor can look out; the Loupe level below has no interior.
+- The entrance is a glazed vestibule set into the bay of the outer pavilion ring centred on north, under a canopy with an ELEVATORS sign; its doors stand for the way to the lifts and open onto no modelled lobby.
 - Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded.
 
 ## Rebuild

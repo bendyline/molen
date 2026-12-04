@@ -1,0 +1,197 @@
+{
+  "id": "rajasthan_vidhan_sabha_jaipur",
+  "assetId": "molen.worldgen.structure.rajasthan_vidhan_sabha_jaipur",
+  "title": "Rajasthan Vidhan Sabha",
+  "category": "assembly building",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.7973,
+    "latitude": 26.89184
+  },
+  "visualBrief": "A symmetrical contemporary assembly complex in pink and buff stone, with a broad central dome, flanking chhatris and a large ceremonial stair.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the provisional north approach along Janpath.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 44.196,
+    "mainDomeDiameterMeters": 31.6992,
+    "storeys": 8,
+    "completedYear": 2001
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://assembly.rajasthan.gov.in/Containers/Overview/AssemblyBuilding.aspx",
+    "https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/pdf/tender-pdf/88.pdf#page=43",
+    "https://www.thestatesman.com/india/rajasthan-assembly-running-without-deputy-speaker-leader-of-opposition-chief-whip-1503161842.html",
+    "https://mapcarta.com/W757525132",
+    "https://whc.unesco.org/en/documents/176277",
+    "https://whc.unesco.org/document/123790"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      75.7973,
+      26.89184
+    ],
+    "heading": 3.08,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/757525132",
+    "sourceDocument": "site-reference.json",
+    "note": "The named office way identifies the current assembly building in Jyoti Nagar. The provisional north heading aligns it toward the Janpath approach described by Rajasthan Tourism. The mapped extent, lawn, steps and adjacent roads need native verification before activation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsv/rajasthan_vidhan_sabha_jaipur/models/vidhan-sabha.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model represents the modern assembly building in Jyoti Nagar and the first stair. The older assembly at Jaleb Chowk, lawns, statue and adjacent offices are separate.",
+    "The government publishes structural height and dome diameter. Overall wing extents, trim and levels remain photo-proportioned."
+  ],
+  "qaCameras": [
+    {
+      "name": "janpath-entrance",
+      "position": [
+        72,
+        41,
+        150
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "center-stair",
+      "position": [
+        -21,
+        8,
+        86
+      ],
+      "lookAt": [
+        0,
+        15,
+        34
+      ],
+      "fov": 59
+    },
+    {
+      "name": "dome-and-wings",
+      "position": [
+        -70,
+        110,
+        131
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "rear-and-side",
+      "position": [
+        112,
+        48,
+        -119
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    156,
+    44.19599914550781,
+    85.16999816894531
+  ],
+  "actualBounds": {
+    "min": [
+      -78,
+      0,
+      -37
+    ],
+    "max": [
+      78,
+      44.19599914550781,
+      48.16999816894531
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7364,
+    "vertices": 14920,
+    "materials": 5,
+    "bytes": 628712,
+    "sha256": "sha256:01a4a111e27ea8c54475cbbe22dc4986bf346e267d98b2e5fd995b38b2648c1e"
+  }
+}

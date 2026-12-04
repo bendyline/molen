@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palais_des_sports_ouaga_2000",
+  "kind": "static-structure",
+  "title": "Palais des Sports de Ouaga 2000",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palais_des_sports_ouaga_2000",
+        "output": "assets/places/ef/efn/palais_des_sports_ouaga_2000/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c179db95bde850e183b1e6b63b917692e6d4a666a768b5a2fde2bb707e5da7ef"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.wenzhou_museum",
+  "kind": "static-structure",
+  "title": "Wenzhou Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.wenzhou_museum",
+        "output": "assets/places/ws/wsv/wenzhou_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:863067c96fecce9d8e948859db74db78f139923191e3148a8258425bd3e7ef29"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/wenzhou-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

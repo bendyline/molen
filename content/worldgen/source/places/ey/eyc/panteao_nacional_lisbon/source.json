@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.panteao_nacional_lisbon",
+  "kind": "static-structure",
+  "title": "Panteão Nacional",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.panteao_nacional_lisbon",
+        "output": "assets/places/ey/eyc/panteao_nacional_lisbon/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eb37c3aee9c341ff77cffab5b085202fd5eecda4554eb027bf63e4ff55af0fed"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/panteao.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

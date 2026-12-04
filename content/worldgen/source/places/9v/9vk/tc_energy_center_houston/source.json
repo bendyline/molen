@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tc_energy_center_houston",
+  "kind": "static-structure",
+  "title": "TC Energy Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tc_energy_center_houston",
+        "output": "assets/places/9v/9vk/tc_energy_center_houston/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52a644c9e234876a0bebb92adc5da4f42f3d1190273d5df08656e958aac17285"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/tc-energy.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

@@ -2,10 +2,12 @@
 import { z } from 'zod';
 
 export {
+  type AtlasIcon,
   type AtlasTextLayout,
   type AtlasTextOptions,
   assembleGlyphAtlasPixels,
   createGlyphAtlasSet,
+  GLYPH_ATLAS_SET_HEIGHT,
   type GlyphAtlasDoc,
   type GlyphAtlasFace,
   type GlyphAtlasGlyph,
@@ -14,6 +16,33 @@ export {
   type GlyphAtlasSetPage,
   parseGlyphAtlas,
 } from './glyph-atlas';
+export {
+  type Affine,
+  composeAffine,
+  createGlyphOutlineSet,
+  type GlyphOutlineFace,
+  type GlyphOutlineFaceDoc,
+  type GlyphOutlineFaceInfo,
+  type GlyphOutlineGlyphDoc,
+  type GlyphOutlineSet,
+  type GlyphOutlinesDoc,
+  type GlyphOutlinesFaceEntry,
+  type OutlineBounds,
+  type OutlineContour,
+  type OutlineGlyph,
+  type OutlineLine,
+  type OutlineLineGlyph,
+  type OutlinePolygon,
+  type OutlineSegment,
+  type OutlineShape,
+  outlineBounds,
+  outlinePolygons,
+  outlineSvgPath,
+  parseGlyphOutlineFace,
+  parseGlyphOutlines,
+  parseOutlinePath,
+  transformOutline,
+} from './glyph-outlines';
 
 /** Glyph coordinates and advance are in em units, Y up. Triangles face +Z. */
 export interface VectorGlyph {

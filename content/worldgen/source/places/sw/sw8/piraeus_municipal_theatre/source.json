@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.piraeus_municipal_theatre",
+  "kind": "static-structure",
+  "title": "Municipal Theatre of Piraeus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.piraeus_municipal_theatre",
+        "output": "assets/places/sw/sw8/piraeus_municipal_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31b582c87b9aaad0142dc4698f91ed209609f85477576fd1c1c7401ab7685f7d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/piraeus-municipal-theatre.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

@@ -184,6 +184,24 @@ function personFor(preset: string, seed: number): FigureDescriptor {
   return pool[Math.floor(unit01(seed, 40) * pool.length)] as FigureDescriptor;
 }
 
+/** How many of each age's pool ride in cars: few, so the people drawn in them share few bodies. */
+const OCCUPANT_LOOKS: Readonly<Record<AmbientPedestrianType['preset'], number>> = {
+  'human.adult': 9,
+  'human.elder': 3,
+  'human.child': 3,
+};
+
+/**
+ * The people who ride in cars, by age: the first few of the pedestrian pool of that age, so
+ * someone who steps out of a car is a walker the street could have had anyway. The same objects
+ * on every call.
+ */
+export function occupantLooks(
+  preset: AmbientPedestrianType['preset'],
+): readonly FigureDescriptor[] {
+  return poolFor(preset).slice(0, OCCUPANT_LOOKS[preset]);
+}
+
 /** Built-in templates: vehicles render through `ambient-vehicle`, pedestrians as figures. */
 export const DEFAULT_TEMPLATES: Readonly<Record<AmbientKind, AmbientTemplate>> = {
   boat: (agent) => ({ renderable: { kind: 'ambient-vehicle', ref: agent.type } }),

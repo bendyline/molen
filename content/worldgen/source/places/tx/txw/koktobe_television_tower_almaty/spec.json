@@ -1,0 +1,249 @@
+{
+  "id": "koktobe_television_tower_almaty",
+  "assetId": "molen.worldgen.structure.koktobe_television_tower_almaty",
+  "title": "Koktobe Television Tower",
+  "category": "communications tower",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.976313,
+    "latitude": 43.228706
+  },
+  "visualBrief": "Tall narrow faceted silver tower with two projecting circular service decks above the low angular base, tapering into a slender antenna.",
+  "size": [
+    88.40230560302734,
+    382.30000019073486,
+    70.60000228881836
+  ],
+  "actualBounds": {
+    "min": [
+      -27.27230453491211,
+      -10.800000190734863,
+      -34.380001068115234
+    ],
+    "max": [
+      61.130001068115234,
+      371.5,
+      36.220001220703125
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X points east from the faceted tower center. The broad base follows the retained polygon.",
+    "origin": "Axis of the mapped tower above the retained base platform."
+  },
+  "sourceFacts": [
+    "Published public architecture references give the overall height of 371.5 m, the two deck heights of 146 m and 252 m and 16 steel-clad facets.",
+    "The published shaft narrows from 18.5 m to 13 and 9 m in diameter. The retained ground building and attached parts define the hilltop scope.",
+    "The base is a distinct low building around the tower axis. Public exterior references show a combination of cool gray metal and vertical façades."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.qtr.kz/kok-tobe/?lang=en",
+    "https://archcode.kz/objects/view?id=95",
+    "https://kazakhstan.travel/en/attractions/400",
+    "https://www.openstreetmap.org/way/539144120"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      76.976313,
+      43.228706
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/539144120",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Retained W539144120 fixes the 32-vertex podium and east annex. The overlapping retained service road passes through an open modeled corridor. The retained footway reaches the east annex threshold. Neighboring resort buildings stay independent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior openings, antenna details and technical equipment interpret the public references. The service corridor is open where the retained road crosses the podium outline. Foundation and east threshold elevations are based on World Explorer terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "whole tower",
+      "position": [
+        270,
+        190,
+        360
+      ],
+      "lookAt": [
+        0,
+        180,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "ridge context",
+      "position": [
+        -330,
+        240,
+        250
+      ],
+      "lookAt": [
+        0,
+        170,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entry podium",
+      "position": [
+        80,
+        28,
+        115
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tx/txw/koktobe_television_tower_almaty/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "gray": {
+        "graph": "metal_painted",
+        "slot": "wall",
+        "roughness": 0.61,
+        "metallic": 0.25
+      },
+      "white": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.58,
+        "metallic": 0.28
+      },
+      "red": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.61,
+        "metallic": 0.22
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.26,
+        "metallic": 0.25
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "gray": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.61,
+            "metallic": 0.25
+          },
+          "white": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.58,
+            "metallic": 0.28
+          },
+          "red": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.61,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.25
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "gray": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.61,
+            "metallic": 0.25
+          },
+          "white": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.58,
+            "metallic": 0.28
+          },
+          "red": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.61,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.25
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2140,
+    "vertices": 4164,
+    "materials": 5,
+    "bytes": 178852,
+    "sha256": "sha256:01747e82f862ba771c19ba4a6ac0e5681f61db7041d0168d9d2608c608ab79b2"
+  }
+}

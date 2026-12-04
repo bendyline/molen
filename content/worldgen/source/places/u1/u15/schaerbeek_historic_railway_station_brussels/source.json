@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.schaerbeek_historic_railway_station_brussels",
+  "kind": "static-structure",
+  "title": "Schaerbeek historic railway station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "models/exterior-fit.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.schaerbeek_historic_railway_station_brussels",
+        "output": "assets/places/u1/u15/schaerbeek_historic_railway_station_brussels/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:43ecdd99cf674d4d01fe54c0affe0c6af7d1b070154bd1184acb17fee485b979"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

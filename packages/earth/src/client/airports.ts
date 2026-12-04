@@ -36,20 +36,45 @@ export interface EarthAirportLayout {
   /** Authored ground activities, kept clear of automatically parked aircraft. WGS84 centres. */
   activityZones?: { center: TerrainSemanticPoint; radius: number }[];
   bounds: [number, number, number, number];
+  /** Drawn: merged into every semantic tile it overlaps (aprons, and for a full layout more). */
   tile: TerrainSemanticTile;
+  /**
+   * Kept clear of parked aircraft but never drawn: the buildings and taxiways beside the aprons
+   * that the basemap already draws itself. WGS84.
+   */
+  clearance?: {
+    buildings?: { outer: TerrainSemanticPoint[] }[];
+    taxiways?: { width?: number; line: TerrainSemanticPoint[] }[];
+  };
 }
 
 export interface EarthAirportIndex {
   format: 'molen/airports@1';
   level: number;
   cells: Record<string, string>;
+  /** Layouts read when the airports are created. */
   layouts: string[];
+  /** Level of `layoutCells`' Web Mercator tiles. */
+  layoutLevel?: number;
+  /**
+   * Layouts read when first needed: tile "x-y" at `layoutLevel` → a JSON array of the layouts
+   * whose bounds touch that tile.
+   */
+  layoutCells?: Record<string, string>;
   attribution?: TerrainPackageAttribution[];
 }
 
 export interface EarthAirports {
   readonly attribution: readonly TerrainPackageAttribution[];
+  /** The layouts read at creation (`EarthAirportIndex.layouts`); see `layoutsIn` for all. */
   readonly layouts: readonly EarthAirportLayout[];
+  /**
+   * Every layout whose bounds touch WGS84 [west, south, east, north]: those read at creation and
+   * those of the layout cells the bounds touch, read on first use (four cells at most).
+   */
+  layoutsIn(
+    bounds: readonly [number, number, number, number],
+  ): Promise<readonly EarthAirportLayout[]>;
   /** Catalog records in the geographic cell containing this point. */
   at(latitude: number, longitude: number): Promise<readonly EarthAirport[]>;
   /** Catalog records in cells touching WGS84 [west, south, east, north]; bounded to four cells. */
@@ -69,10 +94,63 @@ export async function createEarthAirports(
     index.format !== 'molen/airports@1' ||
     !Number.isInteger(index.level) ||
     index.level < 0 ||
-    index.level > 8
+    index.level > 8 ||
+    (index.layoutCells !== undefined &&
+      (!Number.isInteger(index.layoutLevel) ||
+        (index.layoutLevel as number) < 0 ||
+        (index.layoutLevel as number) > 12))
   )
     throw new Error('Invalid airport index');
   const layouts = await Promise.all(index.layouts.map((path) => read<EarthAirportLayout>(path)));
+  const layoutCache = new Map<string, Promise<EarthAirportLayout[]>>();
+  const loadLayouts = (path: string): Promise<EarthAirportLayout[]> => {
+    const found = layoutCache.get(path);
+    if (found) {
+      // Most recently used last, so the oldest cell is evicted first.
+      layoutCache.delete(path);
+      layoutCache.set(path, found);
+      return found;
+    }
+    const pending = read<EarthAirportLayout[]>(path).catch((error: unknown) => {
+      layoutCache.delete(path);
+      throw error;
+    });
+    layoutCache.set(path, pending);
+    if (layoutCache.size > 8) layoutCache.delete(layoutCache.keys().next().value as string);
+    return pending;
+  };
+  const touches = (
+    l: EarthAirportLayout,
+    [west, south, east, north]: readonly [number, number, number, number],
+  ): boolean =>
+    l.bounds[0] <= east && l.bounds[2] >= west && l.bounds[1] <= north && l.bounds[3] >= south;
+  const layoutsIn: EarthAirports['layoutsIn'] = async (bounds) => {
+    const found = layouts.filter((l) => touches(l, bounds));
+    const cells = index.layoutCells;
+    if (!cells || index.layoutLevel === undefined) return found;
+    const [west, south, east, north] = bounds;
+    const min = wgs84ToWebMercatorTile(west, north, index.layoutLevel);
+    const max = wgs84ToWebMercatorTile(east, south, index.layoutLevel);
+    if ((max.x - min.x + 1) * (max.y - min.y + 1) > 4) return found;
+    const paths = new Set<string>();
+    for (let x = min.x; x <= max.x; x++)
+      for (let y = min.y; y <= max.y; y++) {
+        const path = cells[`${x}-${y}`];
+        if (path) paths.add(path);
+      }
+    // A layout touching two cells is listed in both: keep one copy.
+    const seen = new Set(found);
+    const byKey = new Set(found.map((l) => `${l.id}:${l.bounds.join(',')}`));
+    for (const list of await Promise.all([...paths].sort().map(loadLayouts)))
+      for (const l of list) {
+        const key = `${l.id}:${l.bounds.join(',')}`;
+        if (seen.has(l) || byKey.has(key) || !touches(l, bounds)) continue;
+        seen.add(l);
+        byKey.add(key);
+        found.push(l);
+      }
+    return found;
+  };
   const cache = new Map<string, Promise<EarthAirport[]>>();
   const load = (path: string): Promise<EarthAirport[]> => {
     const found = cache.get(path);
@@ -106,6 +184,7 @@ export async function createEarthAirports(
   return {
     attribution: index.attribution ?? [],
     layouts,
+    layoutsIn,
     inBounds,
     async at(latitude, longitude) {
       const cell = wgs84ToWebMercatorTile(longitude, latitude, index.level);
@@ -120,7 +199,10 @@ export async function createEarthAirports(
         se = geo(context.origin[0] + context.tileSize, context.origin[1] + context.tileSize);
       // A planetary overview needs no airport geometry or global catalog download.
       if (context.tileSize > 100_000) return tile;
-      const airports = await inBounds([nw[0], se[1], se[0], nw[1]]);
+      const [airports, relevant] = await Promise.all([
+        inBounds([nw[0], se[1], se[0], nw[1]]),
+        layoutsIn([nw[0], se[1], se[0], nw[1]]),
+      ]);
       if (context.signal.aborted) return tile;
       const local = (p: TerrainSemanticPoint): TerrainSemanticPoint => {
         const [x, z] = wgs84ToWebMercator(...p);
@@ -151,13 +233,6 @@ export async function createEarthAirports(
             },
           ];
         }),
-      );
-      const relevant = layouts.filter(
-        (l) =>
-          l.bounds[0] <= se[0] &&
-          l.bounds[2] >= nw[0] &&
-          l.bounds[1] <= nw[1] &&
-          l.bounds[3] >= se[1],
       );
       if (!strips.length && !relevant.length) return tile;
       const polygons = (ps: TerrainSemanticTile['buildings'][number]['polygons']) =>

@@ -16,7 +16,8 @@ You speak latitude and longitude; the view keeps its metric world frame internal
 [Night lighting](night-lighting.md) follows the sky’s Sun position: occupied windows and street
 lamps fade in through dusk. Existing model glass can opt in with material lighting metadata.
 
-[Boost mode](boost-mode.md) makes walking, driving and flying four times faster: press **T**, or
+[Boost mode](boost-mode.md) makes your own walking, driving and flying four times faster, while
+traffic, pedestrians and other aircraft keep their normal pace: press **T**, or
 call `view.setBoostMode(true)`. Pass `boostMode: true` at mount to start enabled; read
 `view.boostMode` and listen for `boostchange` to keep a host's toggle in sync.
 
@@ -97,7 +98,18 @@ given the sunlight comes from the same point, so lit faces agree with the glow i
 `ground` recolors the terrain package's bare-ground surface layers by name (for example
 `{ lowland: '#8b9e70' }`), and `landcover` sets landcover class colors (forest, grass, park,
 residential, commercial…) over the style pack's palette; an unlisted class falls back to a
-neutral olive.
+neutral olive. Those colors apply everywhere, so a palette that paints wild ground green paints a
+desert's scrub as a lawn; `landcoverByBiome` replaces `landcover` on ground of the listed RESOLVE
+biomes (the ecology atlas's numbers, first entry naming a biome first). An entry for biome 13
+(deserts and xeric shrublands) that names only built and watered classes leaves wild ground there
+to the region's own palette:
+
+```ts
+style: {
+  landcover: { scrub: '#7c9161', grassland: '#86a764', park: '#6f9b58', commercial: '#c3bfb3' },
+  landcoverByBiome: [{ biomes: [13], landcover: { park: '#6f9b58', commercial: '#c3bfb3' } }],
+}
+```
 
 Buildings, trees and landmarks cast sun shadows onto everything around what the camera frames:
 the orbit target (sized to the view), or a little ahead of the walker, car or aircraft. The
@@ -147,6 +159,23 @@ handles and dials, or a car's wheel and pedals, in a see-through strip along the
 on touch devices (`touch: 'always'` everywhere), follows the mode, and is `view.console`. A page
 lays out around it with the `--molen-console-height` CSS property it sets on the container.
 
+`view.setViewInsets({ top, right, bottom, left })` tells the view which parts of the canvas the
+page's own interface covers, in CSS pixels from each edge: a toolbar along the top, the console
+or a map sheet along the bottom of a phone held upright. The view then centres on the rest, so
+the car or aircraft of a chase view, the walker and the orbit target stand in the middle of what
+can be seen instead of behind the panel. It is a lens shift (three's view offset, through
+`Renderer.setLensShift`): the picture moves without being scaled or cropped, the whole canvas
+still draws, and markers, taps and `markerScreenPosition` follow it. A change eases in over
+`transitionMs` (default 250 ms, `0` jumps), so a page can pass its panels' sizes as they open and
+close; `setViewInsets(undefined)` centres on the whole canvas again, and `view.viewInsets` reads
+what was last set. The view does not measure the page: its own console covers the bottom only
+where the page says so. Clip playback and exports draw centred.
+
+```ts
+// A phone held upright: the toolbar over the top 70 px, a map sheet over the bottom 60%.
+view.setViewInsets({ top: 70, bottom: Math.round(canvas.clientHeight * 0.6) });
+```
+
 ## Modes
 
 - **orbit** (default): the map camera from [camera navigation](navigation.md). `flyTo(target)`
@@ -157,11 +186,13 @@ lays out around it with the `--molen-console-height` CSS property it sets on the
   back past where the scene still draws; a farther `range` is clamped, and the limit follows
   adaptive quality.
 - **walk**: `setMode('walk')` drops a walker at the view center. It has capsule collision against
-  terrain, buildings and props, WASD or the touch stick to move, mouse-look with pointer lock, and
-  Space to jump. The camera is first person until the host gives the walker a body; then V
+  terrain, buildings and props, WASD or the touch stick to move (Q/E step sideways as A/D do),
+  Shift or the touch stick pushed more than 70% of the way up to run, mouse-look with pointer
+  lock, and Space to jump. The camera is first person until the host gives the walker a body; then V
   switches to a camera behind it (see [Walking](#walking-place-pose-avatar-and-third-person)).
-- **drive**: while walking, press E (or `setMode('drive')`) next to a parked car to get in. W/S
-  drive, A/D steer, Space brakes, V switches between cockpit and chase views, and E gets out. A car
+- **drive**: while walking, press R (or `setMode('drive')`) next to a parked car to get in. W/S
+  drive, A/D steer (Q/E lean a cycle or a board the same way), Space brakes, V steps through the
+  cockpit, chase and flyby views (see **Flyby view** below), and R gets out. A car
   at rest with no throttle holds itself, even on a slope. Cars come from the entities content
   pack. `message` events explain when entering or leaving is blocked, for example "Move closer to
   the door". From any mode, `setMode('drive', { vehicle: true })` puts the viewer in a car in the
@@ -171,23 +202,101 @@ lays out around it with the `--molen-console-height` CSS property it sets on the
   running, gear up, heading the way the view faced. From orbit it starts a little behind the view,
   flying toward it, at a height matched to the orbit camera; `airborne: { altitude, speed }`
   chooses meters above the ground and m/s, and `airborne: false` parks it on the ground with the
-  engine off. The `pilot` input profile flies it (see [navigation](navigation.md)); V switches
-  cockpit and chase views, R recovers after an impact (`view.recover()`), and E leaves once it
-  has landed, stopped and shut down. See [aircraft](aircraft.md) for the flight model.
+  engine off. The `pilot` input profile flies it (see [navigation](navigation.md)); V steps
+  through the cockpit, chase and flyby views, Backspace recovers after an impact (`view.recover()`), and R leaves once it
+  has landed, stopped and shut down, or after a crash (see below). Ctrl+R ejects (see **Ejecting**).
+  See [aircraft](aircraft.md) for the flight model.
+
+Drive and fly take `livery: '<variant id>'` to dress the car, boat or aircraft they add in one of
+its type's [liveries](liveries.md) (an id the type does not carry is ignored).
+`vehicleStatus().livery` names the variant the vehicle aboard wears, and
+`view.setVehicleLivery(id)` repaints it in place, an owned vehicle for good; it returns false on
+foot, while boarding, or for a variant the type lacks.
 
 Drive and fly need the ground under their start, and drive a road lane, so `setMode` switches at
-once and boards when that has streamed in, keeping the orbit camera on the spot meanwhile. With no
+once and boards when that has streamed in, keeping the orbit camera on the spot meanwhile. Fly also
+waits for the aircraft's model, which loads while the ground streams: the aircraft appears, and the
+pilot boards it, only once it can be drawn, so nothing flies, sounds or answers the controls
+before, and no pilot sits alone in the sky (`vehicleStatus()` stays undefined until then; after 45
+seconds it boards anyway and the model shows when it arrives). With no
 lane after a few seconds the car takes the nearest open ground, never a roof, deck or catalogued
 landmark. Leaving follows the vehicle's rules (stop, land, shut down); a host control such as a
 mode menu passes `{ force: true }` to step out at once, which also removes a vehicle `setMode`
-added.
+added. A crashed car can always be left: with both doors blocked (a wall, a tree's crown) the
+driver climbs out on the nearest open ground around it, a car lying off its wheels is left beside
+it even with nowhere clear, and a car that has held still for three quarters of a second counts as
+stopped whatever speed its state reports (a wreck caught in a tree). A stopped car on its wheels
+with nowhere clear around it is climbed out of on a second press of R within six seconds
+("Doors blocked — try again to climb out"). A crashed aircraft can always be left too, whatever
+its engine is doing and however it lies: R (and a mode switch) climbs out of the wreck and stands
+the pilot on open ground beside it, cutting its engines and leaving it where it lies. A wreck still
+reporting speed is climbed out of on a second press ("The wreck is still moving — try again to
+climb out"); a host mode switch with `force` climbs out of one at rest instead of removing it.
+
+**Ejecting.** Ctrl+R (`view.eject()`) leaves the flown aircraft by whatever way is open: the normal
+exit when it is landed, stopped and shut down, climbing out of a wreck at rest, and otherwise, in
+flight or from a wreck still moving, the ejection seat. The seat fires the pilot clear with the
+airframe's velocity and the view switches to walk (`modechange`); a steerable ram-air parachute
+opens a couple of seconds later and glides down at about 4.5 m/s, landing on terrain, a roof or
+water, where the walker takes over. The walk profile flies it: forward and back trim the glide (full
+glide, brakes), left and right pull the toggles, jump flares before touchdown, and the view key
+switches between a chase camera and the pilot's eyes. The aircraft flies on without a pilot,
+running its own ejection mechanism if it has one (a helicopter's blades), until it comes down, and
+stays where it does. The pilot is the walker's avatar (`walker.setAvatar`), strapped in the seat and
+then hanging from the risers by both hands, the lines running down to its fists whatever its
+height; without an avatar, or with one that has no arms (an animal), a suited stand-in rides down
+instead. `view.parachute()` reports the descent for a HUD (`EarthParachuteStatus`:
+phase, height above the landing surface, ground speed, sink rate, compass heading, whether the
+canopy is still opening or the ground below has not streamed) and is undefined once down; a
+`message` says "Landed" or "Hard landing". Any mode switch, or `walker.place`, takes the viewer out
+from under the canopy. While an aircraft is flown or its pilot is under the canopy, the view keeps
+Ctrl+R from reloading the page (Ctrl+Shift+R still does), and in flight R's refusal adds
+"· Ctrl+R ejects". The input profiles leave Ctrl to hosts for chords, so Ctrl+R is not a bindable
+action: `mountEarthView({ ejectKey: false })` leaves the chord to the host, which can still call
+`eject()` (a game whose passengers would ride the wreck down might offer neither). The pieces are
+exported for hosts with their own aircraft: `EarthAircraft.eject()`/`climbOut()`/`ejectable` and
+`EarthParachute` (`setFigure` gives it the pilot's body).
+
+**Flyby view.** While driving or flying, V steps cockpit → chase → flyby → cockpit. The flyby is a
+camera standing beside the path ahead that turns to watch the car, ride, boat or aircraft come and
+go by, then moves on ahead to wait again on the other side: an aircraft's a few seconds of flight
+ahead (up to 600 m) and a little below its path, a road vehicle's at a bystander's eye height at
+the roadside, in front of facades, walls and cut slopes rather than behind them. The vehicle is
+drawn whole with its driver aboard, as in the chase view, and heard from where it is, approaching
+and passing. `vehicleStatus().view` says `'flyby'`, so a HUD can name it and keep the dials it
+shows beside a chase view. A mode switch, or boarding another vehicle, ends it. On foot and under a
+parachute V keeps its own views. `mountEarthView({ flyby: false })` keeps V to cockpit and chase.
+The camera is exported for hosts with their own vehicles: `FlybyCamera` in
+`@bendyline/molen-client/navigation`, with tunings for aircraft, road vehicles and walkers.
+
+**View zoom.** While driving or flying, hold = or − (`nav-zoom-in`, `nav-zoom-out`) or turn the
+mouse wheel to zoom the view in or out. The zoom narrows or widens the lens, from 0.5× (about 98°)
+to 8×. The cockpit, chase and flyby views each keep their own zoom until you leave the vehicle. The
+cockpit and chase start at 1× and the flyby at 2×. The crash camera and staged shots draw at 1×.
+The ground and landmarks stream for the zoomed lens, and a recording keeps it (`EarthClipCamera.fov`).
+The zoom is `ViewZoom` in `@bendyline/molen-client/navigation`.
+
+**Crash camera.** `mountEarthView({ crashCam: true })` (off by default; `{ seconds }` sets the
+shortest shot, 4 by default, half as long again for an aircraft) cuts to a camera beside the
+vehicle's path, a little ahead of it, when a part breaks off the car being driven or the aircraft
+being flown (an aircraft's crash counts too). The camera follows the wreck with a slow push in,
+dollies after it if it runs on, and gives the view back once it has come to rest, at least
+`seconds` and at most that again past the last part to break. The view key (V) cuts back at once,
+and `view.setCrashCam(false | true | { seconds })` changes it live (off mid-shot cuts back);
+`view.crashCam` reads the settings and whether a shot is on screen. The `crash` event reports each
+break (`{ id, kind, parts, broken }`) whether or not the camera is on, and `crashcam` reports the
+cuts (`{ active }`), for a HUD that names the shot or holds its own impact card back. The pieces
+are exported for hosts with their own vehicles: `CrashCam` takes the vehicle each frame and
+returns the camera.
 
 `view.vehicleStatus()` describes the car or aircraft the viewer is in for a HUD: speed and
 heading for a car, with its gear, engine rev/min, traction or stability control at work
 (`assist`) and the grip of the surface under it (`surfaceGrip`); airspeed, altitude and height
 above ground, vertical speed, attitude, load factor (g), sideslip, power, engine, gear, flaps,
-fuel remaining, stall buffet, the pilot's `greyout` and `redout` under g, and stall/impact flags
-for an aircraft (SI units, compass radians). Both carry the type's `label` and entity `type`, and, where the type declares them, its name-free
+fuel remaining and burn, reheat for an afterburning jet, stall buffet, the pilot's `greyout` and
+`redout` under g, and stall/impact flags
+for an aircraft (SI units, compass radians). A sailboat adds `sails`, how its sails are drawing
+and the wind they trim to (see [boats](boats.md#host-api)). Both carry the type's `label` and entity `type`, and, where the type declares them, its name-free
 `genericLabel` (`Full-size pickup`) and `bodyStyle`, so a HUD that must not show a real
 manufacturer or model name has something to show instead. An airplane started in flight is trimmed for level flight at its launch speed.
 `view.setThrottle(power)` sets an aircraft's throttle or collective from an on-screen lever.
@@ -206,10 +315,23 @@ and `createAircraftInstrumentDisplay(canvas)` draws them.
 
 Driving, the same canvas shows the vehicle's speedometer, and a car's or boat's
 `vehicleStatus().instruments` lists it (`[{ kind: 'speed', unit }]` once the model has loaded). It
-is a dial of the console kit for every vehicle (a dashboard's own dial has no numerals, and a
-cycle or boat has none), numbered a little past the vehicle's top speed in the `speedUnit` the
-view was mounted with (`'km/h'` by default, or `'mph'`; a boat's reads knots), with the speed in
-digits under the hub. It draws in every view.
+is a dial of the console kit for every vehicle (a cycle or boat has no dial of its own),
+numbered a little past the vehicle's top speed in the `speedUnit` the view was mounted with
+(`'km/h'` by default, or `'mph'`; a boat's reads knots), with the speed in digits under the hub.
+It draws in every view. The car's own cluster comes alive too. The dashboard's speedometer is
+numbered the same way, in the same units, and stands on the driver's left. A working tachometer
+on the right shows the gear in its window (an electric car's shows power in kW). A digital
+cluster shows both dials on its display. See [Vehicles](vehicles.md#the-instrument-cluster).
+
+From the driver's seat, a car's centre screen shows a moving map in place of the still one its
+dashboard prints: the streamed roads and water around the car, turned so the way it is going is up,
+with the street it is on along the bottom. It zooms out as the car speeds up. From the pilot's
+seat, one of an aircraft's displays shows the same map, zoomed out with its ground speed: a glass
+NAV page, a G1000's MFD, an airliner's navigation display, a fighter's MFD. At a boat's helm, its
+chart plotter shows the map as a chart, with the boat's speed over the ground on a dial in knots
+and its course over the ground beside it. Cars with only a radio or a driver's cluster, and
+cockpits of round gauges, show none. `mountEarthView({ movingMap: false })`
+keeps the printed displays; see [Vehicles](vehicles.md#screens-and-a-moving-map) for the pieces.
 
 ```ts
 const view = await mountEarthView({ canvas, speedUnit: 'mph' /* ...content, workers */ });
@@ -232,7 +354,9 @@ automatically.
 
 A game built on the view needs to know where the viewer is every frame, put the walker somewhere,
 give it a body, keep a few vehicles and characters of its own, and hear the interact key. These are
-the generic pieces; what they mean (missions, scores, dialogue) stays in the host.
+the generic pieces; what they mean (missions, scores, dialogue) stays in the host. Short scripted
+scenes played over the map while the walker waits (an airliner taking off, a cut between cameras)
+are [staged sequences](earth-staging.md), `view.stage`.
 
 ### Per-frame hook and coordinates
 
@@ -246,7 +370,12 @@ view.on('frame', ({ dt, now, mode, viewer }) => {
 const [x, z] = view.toWorld(47.6205, -122.3493); // world meters in the current frame
 view.toGeo(x, z);                                 // { latitude, longitude }
 view.groundHeight(47.6205, -122.3493);           // m ASL, or undefined until that ground has streamed
+view.waterAt(47.6205, -122.3493);                // water's surface (m ASL), null on dry land, undefined until streamed
 ```
+
+`waterAt` answers from the water the view draws (or the `waterAt` option), the same water a walker
+swims in, so a host can keep a walk start, a picnic or a parked car out of a lake. It reads the
+drawn surfaces: ask a few dozen places when choosing a spot, not every frame.
 
 `frame` fires once per rendered frame, after the world has stepped and before the camera is set,
 so markers and objects placed from it appear in the frame being drawn. World meters are relative to
@@ -258,21 +387,49 @@ geographic (`viewer`, poses, places) is stable across re-anchors.
 ```ts
 view.setMode('walk', { at: { latitude, longitude, heading } }); // start here, facing heading
 view.walker.place({ latitude, longitude });                       // teleport (enters walk mode if needed)
-view.walker.pose();   // { latitude, longitude, altitude, heading, speed, grounded, swimming } | undefined
+view.walker.pose();   // { latitude, longitude, altitude, heading, speed, grounded, swimming, water, immersion } | undefined
 view.walker.ready;    // placed on streamed ground or water
+await view.walker.whenPlaced({ signal, timeoutMs: 30_000 });   // the pose, once standing
 ```
 
 A place inside the current frame drops the walker at once (it lands when the ground there has
 streamed, as a walk start always does). A place more than about a degree of latitude away, or in
 another terrain region with `terrainSource`, re-anchors first: the mode is `walk` immediately, the
 orbit camera holds over the destination while the frame rebuilds, and the walker lands when it is
-done.
+done. `whenPlaced` resolves with the pose on the frame the walker lands (at once when they already
+stand), across that re-anchor; it rejects when `signal` aborts or after `timeoutMs` (60 s) of wall
+time, whether or not frames are drawn.
 
-Walking into deep water automatically starts surface swimming; reaching shallow ground returns
-to walking. The same movement controls apply, with Shift swimming faster. The camera stays above
-the water, and `view.walker.pose()?.swimming` reports the transition without changing the `walk`
-navigation mode. Water coverage comes from rendered water surfaces or the `waterAt` option,
-including lakes above sea level.
+Walking into water wades, and swimming starts where it is deeper than the walker's chest; finding
+the bottom again stands them up. Map data carries no depth, so the view makes up a bed from the
+distance to the shore: 5 cm at the waterline (or at the foot of a beach's sloping face), then a
+tenth of a metre deeper a metre out from a beach and about a sixth off any other bank. Walking out
+from a beach wades for 13 m or so before it swims, and water narrower than about 15 m bank to
+bank (a creek, a small river, a pond) is waded all the way across. Some kinds of mapped water have
+beds of their own: fountains, reflecting and paddling pools stay under knee deep wherever you
+stand, basins, ditches and drains about knee deep, a swimming pool is deep from its wall, and a
+canal or dock a stride from the quay. Streams drawn as lines are waded on the ground beneath them.
+A model's own pool keeps its real floor.
+
+`view.walker.pose()` reports `water` (`'dry'`, `'wading'` or `'swimming'`) and `immersion` (how
+deep the feet are under the surface, meters); `swimming` stays true only afloat. None of this
+changes the `walk` navigation mode, and the same movement controls apply: a wader slows as the
+water deepens, Shift swims faster, and in the water speed glides rather than stopping dead. The
+viewer's figure wades with its hands lifted clear of deep water, and afloat it treads water when
+still, swims a head-up breaststroke, and a head-up front crawl with Shift, easing between them
+and back onto its feet. Rings spread around a swimmer, its strokes and a wader's steps, a wake
+trails a swimmer under way, and going in from above splashes (with the sound pack: splashing
+steps, the swim itself, the splash and the drips of climbing out). Afloat in first person the eye
+rides low over the water, and a third-person camera tilted down stays above it. On a touch screen
+the stick swims and the Jump button reads "Climb out" while afloat.
+
+A bank never keeps a swimmer in: swimming into it, or the jump key facing it, climbs out onto the
+shore's ground however high the bank stands (the shore wall the view draws where a lake's bank
+stands above it is often taller than a jump, metres tall where the elevation runs over a forest
+canopy), and onto a jetty, deck or boat up to 3 m over the water. A walk start on dry ground is
+never moved into the water to make room. Water coverage comes from rendered water surfaces or the
+`waterAt` option, including lakes above sea level; a `waterAt` that gives a `depth` sets the bed
+there. The view's actors wade and swim by the same rules, and their poses report `water` too.
 
 ```ts
 view.walker.setAvatar({ figure: { preset: 'human.adult', height: 1.7, palette: { top: '#2f5a3b' } } });
@@ -290,8 +447,8 @@ it, and calling `setAvatar` again re-dresses the body on screen. In the third-pe
 front of any wall between it and the walker. Mouse-look turns the walker's heading and the camera
 with it; vertical look tilts the camera and eases back. Movement stays relative to the camera, and
 the body faces the way it walks (the camera's heading while standing). The avatar is drawn on foot
-in the third-person view and seated at the wheel in a car's or aircraft's chase view; never in first
-person or a cockpit. Seated, its eye is at the seat's and its feet rest on the floor of the car or
+in the third-person view, seated at the wheel in a car's or aircraft's chase view, and under the
+canopy after an ejection (see **Ejecting**); never in first person or a cockpit. Seated, its eye is at the seat's and its feet rest on the floor of the car or
 cockpit, however tall it is.
 
 ### Owned vehicles
@@ -303,13 +460,31 @@ const car = view.vehicles.spawn({
   latitude, longitude, heading, color: '#b8362d',
 });
 await view.vehicles.whenPlaced(car);     // the ground under it has streamed and the entity exists
-view.vehicles.pose(car);                 // { kind, type, latitude, longitude, altitude, heading, speed, occupied, placed }
+                                         // (an aircraft's model has loaded too: board it at once)
+view.vehicles.pose(car);                 // { kind, type, latitude, longitude, altitude, heading, speed, occupied, placed, damage? }
 view.vehicles.board(car);                // within reach of the door; { force: true } from anywhere
 view.vehicles.release();                 // step out at once; the car stays
 view.vehicles.setColor(car, '#123456');  // cars only: the type's paintMaterial
+view.vehicles.setMarkings(car, [         // a host's own artwork by role, over any livery
+  { role: 'title', graphic: lockup },    // (see "Roles" in the liveries guide)
+  { role: 'emblem', graphic: mark },
+]);
+view.vehicles.markingRoles(car);         // [{ role, aspect, copies }]: where the worn livery leaves room
+view.vehicles.repair(car);               // damaged and at rest: whole again where it is
 view.vehicles.remove(car);
 view.on('vehiclechange', ({ id, change }) => save(id, view.vehicles.pose(id)));
 ```
+
+A crash leaves its mark on an owned vehicle: `pose(id).damage` is `{ broken, crashed, overturned }`
+(parts broken off it, an aircraft that has come down, a car off its wheels) while anything is
+wrong, and absent while it is whole. `repair(id)` makes it whole where it is, with whoever is
+aboard still aboard: parts back on, a car set on its wheels, a crashed aircraft standing at rest
+on the ground under it with its engine off (`recover()` instead puts a crashed aircraft back in
+the air). It returns false while the vehicle is still moving, for an aircraft in flight, and when
+nothing is wrong. A game that charges for repairs listens for `vehiclechange`: `repaired` comes
+from `repair()` and from the recover key (Backspace) or `recover()` on a car, which rights and
+repairs it, and `recovered` from the recover key or `recover()` on an aircraft. A re-anchor places
+every owned vehicle again whole.
 
 Owned vehicles differ from the car `setMode('drive', { vehicle: true })` adds: they survive
 stepping out, forced exits and re-anchors, and they are never removed by the view. The registry
@@ -317,8 +492,8 @@ is geographic: a vehicle whose ground has not streamed (parked out of view) is p
 viewer gets there, and after a long trip rebuilds the frame every owned vehicle is placed again
 from its last known place. An aircraft spawned `airborne` flies once; after a re-anchor it is parked
 where it was. `vehiclechange` reports `placed`, `boarded`, `left` (read `pose()` then to persist
-where it was parked), `painted`, `removed` and `blocked` (no room within 30 m of the spot; the
-view retries every few seconds). `type` must be a car (`vehicle`) or aircraft type from the content
+where it was parked), `painted`, `removed`, `repaired`, `recovered` and `blocked` (no room within
+30 m of the spot; the view retries every few seconds). `type` must be a car (`vehicle`) or aircraft type from the content
 packs; `spawn` throws otherwise, and when the id is already taken. `setMode('drive' | 'fly', {
 board: id })` is the same boarding through the mode API. The entities pack's cars and the OH-6
 carry a `passenger` seat and the P-51D a rear seat, so a companion can ride along (see
@@ -350,11 +525,12 @@ until `remove(id)`. A behaviour decides what it does:
 | Behaviour | What the actor does |
 |---|---|
 | `{ kind: 'idle' }` | Stands, turning toward its `lookAt` target when that is behind it. The default. |
-| `{ kind: 'wander', around, radius? }` | Strolls the mapped footways within `radius` (default 20 m) of a place, pausing between walks. It stands when ambient life is off or no footway is near. |
+| `{ kind: 'wander', around, radius?, on? }` | Strolls within `radius` (default 20 m) of a place, pausing between walks: along the mapped footways (it stands when ambient life is off or no footway is near), or with `on: 'ground'` to spots anywhere on the open ground, as a dog in a park or sheep in a field do; a ground stroll that runs into something picks another spot. An override's actors take `on` where `view.overrides.features.groundWander` is true. |
 | `{ kind: 'follow', target, distance?, jogBeyond?, teleportBeyond? }` | Keeps `distance` (2.5 m) behind the viewer on foot or another actor (`{ actor: id }`), jogs past `jogBeyond` (8 m), and teleports behind the target past `teleportBeyond` (60 m; `Infinity` never). |
 | `{ kind: 'goTo', to, arriveWithin? }` | Walks to a place, emits `arrived` within `arriveWithin` (1 m), then idles facing `to.heading`. |
 | `{ kind: 'board', vehicle, seat?, force? }` | Walks to the door nearest the seat and sits: `seat` names one, otherwise the first free `passenger` seat. `force` seats it at once, from anywhere and whatever the vehicle is doing. |
-| `{ kind: 'alight' }` | Steps out by the vehicle's exits once it has stopped, then idles. |
+| `{ kind: 'ride', seat? }` | Sits on a [ride](rides.md)'s seat at once (rides never stop): `seat` names one (an `EarthRideSeat.id`), otherwise the free seat on the viewer's own mount when the viewer rides, then the nearest on that ride, else the free seat nearest the actor. |
+| `{ kind: 'alight' }` | Steps out by the vehicle's exits once it has stopped, then idles; off a ride, stands on the ground under the seat. |
 
 `stuck` carries a reason: `blocked` (a goal and no progress for three seconds), `target-mounted`,
 `no-vehicle`, `no-seat`, `moving` (the vehicle has not stopped) or `unreachable`. Each is reported
@@ -381,6 +557,12 @@ vehicle needs an `alight` first. When the vehicle is removed it stands where the
 (`alighted` with reason `vehicle-gone`). An actor seated in an owned vehicle is seated again when a
 re-anchor places that vehicle again. A passenger never drives and does not start an engine sound.
 
+On a ride the viewer's followers stand and report `target-mounted` too (the viewer's `vehicle` is
+then its seat id), and `{ kind: 'ride' }` sits them beside the viewer. A riding actor's pose has
+`ride` (its seat id) and `mode: 'sit'`, and its figure sits by its pelvis on the seat as it moves;
+when the ride's scene goes away it stands on the ground under the seat (`alighted` with
+`ride-ended`).
+
 Actors walk straight at their goal; there is no pathfinding, so a building between an actor and
 its goal leaves it `stuck`. The few nearest the viewer walk with the walker's capsule collision
 against buildings and props; the rest move over the bare terrain, through walls, until they come
@@ -394,7 +576,7 @@ walker. `actors.adopt(pedestrianId)` turns an ambient pedestrian into an actor (
 ```ts
 const view = await mountEarthView({ /* … */ interaction: { reach: 2.5, pedestrians: true } });
 view.setInteraction({ pedestrians: false }); // change it later, e.g. only while a game runs
-view.interactable();   // { kind: 'actor' | 'vehicle' | 'pedestrian' | 'elevator' | 'door' | 'none', id?, distance?, open? }
+view.interactable();   // { kind: 'actor' | 'vehicle' | 'pedestrian' | 'elevator' | 'door' | 'portal' | 'ride' | 'host' | 'none', id?, distance?, open?, title?, to?, riding? }
 view.on('interact', (interaction) => {
   if (interaction.kind === 'actor') {
     interaction.claim();   // the view does nothing else with this press
@@ -405,21 +587,131 @@ view.on('interact', (interaction) => {
   } else if (interaction.kind === 'door' && !interaction.open && !hasKey) {
     interaction.claim();   // keep this door shut until the player finds the key
     say('Locked.');
+  } else if (interaction.kind === 'portal' && !ticket) {
+    interaction.claim();   // no ride up without a ticket
+    say('Tickets at the kiosk.');
   }
 });
 ```
 
-The interact key (E, or F, or the right mouse button) emits `interact` first with what it found. On
+The interact key (R, or F, or the right mouse button) emits `interact` first with what it found. On
 foot that is the nearest of: a car or aircraft within reach of its door (aircraft can be boarded on
-foot too), a building's door within 1.8 m and in front of the walker (`open` says whether it is
-open), an interactable actor within `interaction.reach` (2.5 m) of the walker's eyes and in
-sight, and, with `interaction.pedestrians`, an ambient pedestrian. Standing in a lift, it is the
-`elevator`. Aboard, it is the vehicle the viewer is in; otherwise `none`. A handler that calls
-`claim()` synchronously takes the press, and nothing else happens. Unclaimed, the view boards or
-leaves a vehicle as it always did (or explains why there is nothing to board), opens or shuts a
-door (away from the walker, so it never swings into them), takes a lift up a floor, and does
-nothing for an actor or a pedestrian. A door opens onto rooms that are built, waiting for them
-if need be; see [Doors](building-interiors.md#doors).
+foot too), a boat within reach of its hull (one moored in a harbor too, or one under way that
+has stopped for the swimming walker, under the `id` its drivable stand-in takes when boarded), a
+building's door within 1.8 m and in front of the walker (`open` says whether it is
+open), a landmark's [portal](#portals-landmark-doors-and-lifts) stop the walker stands at (`title`
+says where it goes, e.g. "Elevator to Observation level"), a free seat of a [ride](rides.md) in a
+scene whose entry is within reach (`title` names the ride), an interactable actor within
+`interaction.reach` (2.5 m) of the walker's eyes and in sight, and, with
+`interaction.pedestrians`, an ambient pedestrian. Standing in a lift, it is the `elevator`. On a
+ride, it is the ride (`riding: true`: the key gets off). Aboard, it is the vehicle the viewer is in;
+otherwise `none`. A handler that calls `claim()` synchronously
+takes the press, and nothing else happens. Unclaimed, the view boards or leaves a vehicle as it
+always did (or explains why there is nothing to board), opens or shuts a door (away from the
+walker, so it never swings into them), takes a lift up a floor, takes a portal to its next stop,
+and does nothing for an actor or a pedestrian. A door opens onto rooms that are built, waiting for
+them if need be; see [Doors](building-interiors.md#doors).
+
+#### The host's own offer
+
+```ts
+view.on('buildingchange', ({ building }) => {
+  const terminal = building?.use === 'terminal' && building.where !== 'beside';
+  view.setInteraction({ offer: terminal ? { id: 'departures', title: 'Departures' } : null });
+});
+view.on('interactablechange', (found) => {
+  prompt.textContent = found.kind === 'host' ? `R · ${found.title}` : '';
+});
+view.on('interact', (interaction) => {
+  if (interaction.kind === 'host' && interaction.id === 'departures') {
+    interaction.claim();
+    openDeparturesBoard();
+  }
+});
+```
+
+`interaction.offer` is something the host offers on the interact key: `{ id, title }`, set at mount
+or with `setInteraction` and withdrawn with `null`. While walking with nothing else in reach, the
+key's target is `{ kind: 'host', id, title }`: it is the lowest priority, so a door, a lift, a
+portal, a vehicle, an actor or a pedestrian within reach wins. The `interact` event carries it like
+any other kind, and unclaimed a press does nothing (no "No vehicle within reach"). On a touch device
+the vehicle console's Use button takes the offer's title (its label and tooltip) while the offer is
+the target, and is "Use" again otherwise.
+
+`interactablechange` reports a change of what the key would act on (its `kind`, `id`, door state
+or `title`), looked at up to ten times a second while a handler listens, in every mode: on foot,
+and aboard (where it is the vehicle). Call `interactable()` for the state when you start listening.
+
+> [!WARNING]
+> `kind` gained `'host'`. A `switch` over `EarthInteractable['kind']` that the TypeScript compiler
+> checks for exhaustiveness (a `never` default) no longer compiles until it handles `'host'`; one
+> without a default falls through as it did for `'none'`.
+
+### Portals: landmark doors and lifts
+
+A landmark placement can declare `portals`: a door or lift with two or more stops, such as the Space
+Needle's elevator from its north entrance to the 520 ft observation room. On foot, R at a stop takes
+the walker to the next one (with two stops, the other; with more, up a level, wrapping). The touch
+console's **Use** button and the gamepad's interact button do the same.
+
+```ts
+const view = await mountEarthView({ /* … */ portals: { shade: shadeElement } });
+view.portals.list();   // [{ id: 'seattle.space-needle/elevator', landmark, kind, title, stops }]
+view.portals.travel('seattle.space-needle/elevator', 'observation');   // from anywhere near it
+view.on('transit', ({ transit, outcome }) => {
+  // transit: { id, title, from?, to, phase: 'out' | 'wait' | 'in', shade, elapsed } while under way
+  // outcome on the end: 'arrived' | 'cancelled'
+});
+```
+
+The walker is never moved before the destination can hold them. The trip darkens `shade` (an
+element over the canvas whose `style.opacity` the view sets; without one the view cuts), pins the
+landmark at its street level of detail and waits until its floor is drawn at the stop, then sets the
+walker on it facing the stop's `facing` and lifts the shade. A destination still not there after
+`portals.timeout` seconds (10) is called off with a `message`, and the walker stays where they were.
+The interact key does nothing during a trip, and `view.portals.cancel()` calls one off.
+
+While the walker stands on an elevated stop's `area`, a collision-only floor just under the authored
+one (and, with `rail`, an invisible wall round its edge) holds them up if the model is swapped for a
+coarser level or hidden for a moment, and the pin keeps its street level drawn. Both are let go once
+the walker leaves the area, takes the portal down, or is placed elsewhere. The sun's shadow map
+centres on the walker's feet while they are more than 20 m above the ground there.
+
+Stops are in native model metres, so they follow the placement's anchor, heading, scale and
+resolved elevation; the fields are in [structure placements](../schemas/structure-placements.md).
+`snap: 'ground'` stands a stop on the drawn ground at its X/Z. A stop more than 3 m up needs an
+`area`, and must stand inside it. `{ id: 'observation', title: 'Observation level', position: [0, 158.5, -3],
+facing: [0, -1], area: { circle: { radius: 17.6 }, rail: 1.5 } }` is the Needle's.
+
+#### Riding an elevator's cab
+
+An elevator with a `car` is ridden in view before the shade falls: the view builds its cab (brass
+and glass, or a clear `glass` finish, from its `size`) on the lift line at the stop the walker left,
+and moves it to the next stop over `seconds` (16), eased in and out. Going up, the camera first
+watches it climb from outside (from `vantage`, or out in front of the line), then cuts inside the
+cab, at its `eye`, looking out its front, where the walker can look round; going down, inside first.
+The landmark is held at its street level of detail meanwhile. Then the shade falls on the last view
+and the trip arrives as any other. The view key or the interact key skips the rest of a ride
+(`view.portals.skip()`). `transit.phase` is `ride` while it runs, with `shot` `outside` or `inside`.
+
+```json
+"car": {
+  "path": [[0, 0, -3.4], [0, 158.5, -3.4]],
+  "facing": [0, -1],
+  "size": [2.7, 3.4, 1.9],
+  "eye": [0, 1.6, 0.45],
+  "seconds": 16
+}
+```
+
+`path` holds the cab floor's centre at each stop, in stop order; `facing` is where its front looks
+(its back, toward the shaft, is closed). A trip a host starts with `travel` from nowhere in
+particular has no stop to leave from and fades as before; so does an `instant` one.
+
+`EarthPortals` in `@bendyline/molen-earth/client` is the same machinery for a host that runs its own
+walk loop (World Explorer does): `bind` it to the stream's root and the worldgen renderers'
+`structureFrames` and `pinStructure`, call `reach` for a prompt, `use` on the interact key, and
+`update(dt, walker)` before walking each frame.
 
 ### Where am I: streets and places
 
@@ -475,6 +767,82 @@ the city's label, are loaded. A lookup takes well under a millisecond in a dense
 map data: call it on a timer or a key press, not every frame. The view's frame changes on a
 re-anchor; the remembered labels start again with it.
 
+### Buildings: what stands here, and where the walker is
+
+```ts
+view.buildingAt({ latitude, longitude, radius: 6 });   // the nearest building or landmark, or undefined
+view.buildings({ latitude, longitude, radius: 300, match: ['terminal', 'aeroway=terminal'], minArea: 1000 });
+view.walker.building();   // { …hit, where: 'inside' | 'footprint' | 'beside' } | undefined
+view.on('buildingchange', ({ building, previous }) => {
+  if (building?.use === 'terminal' && building.where !== 'beside') showPrompt('R · Departures');
+  else hidePrompt();
+});
+```
+
+A hit (`EarthBuildingHit`) is the mapped footprint or placed landmark: `kind`, `id` (the map
+feature's, stable while its tile streams), `name`, `class` (the map's finer class when it has one),
+`outlines` and `bounds` in `[longitude, latitude]`, `height`, `levels`, `distance` (meters from the
+place asked about; 0 inside the footprint) and:
+
+- `area`: the plan area in square meters, courtyards excluded, every piece of a footprint a tile edge
+  cut counted.
+- `tags`: the map tags the footprint kept, such as `building`, `building:use`, `aeroway`, `amenity`
+  and `shop` (molen's own `molen:` tags are left out).
+- `use`: what worldgen argued the building is for, from the map around it: `station`, `terminal`,
+  `mall`, `hotel`, `school`, `office` and the other uses of the
+  [building generator](worldgen.md). It is there once the building's tile has been generated.
+- `land`: the land the building stands on, as worldgen read the map's land cover for it
+  (`aerodrome`, `residential`, `commercial`, `industrial`…), the same reading the generator's styles
+  and uses rest on. Like `use`, it is there once the tile has been generated, and only where land use
+  is mapped. A host can tell an airside building from one across the road with it, even where the
+  map does not say what the building is.
+- `interior`: present only where a walker can go in, with the `profile` its rooms are laid out by,
+  whether they are `loaded` (built as a walker comes near), and the `door` nearest the place asked
+  about (`id`, `latitude`, `longitude`, `heading` of the way in, `open`, `locked`). See
+  [Building interiors](building-interiors.md#asking-about-a-building).
+
+`view.buildings(query)` keeps the buildings within `radius` meters (default 30, at most 2,000) whose
+class, use or a tag value is one of `match` (case-insensitive; `key=value` matches a tag exactly; a
+landmark matches by its title), at least `minArea` square meters, and enterable or not with
+`enterable`, nearest first or largest first (`sort: 'area'`), at most `limit` (16). Answers come
+from the tiles streamed now: before the map round a place has streamed, and without content packs,
+they are empty.
+
+`view.walker.building({ reach })` is the building the walker is in or beside, within `reach` meters
+of their feet (6): `where` is `inside` in its rooms, `footprint` within its mapped plan where there
+are no rooms (or they are not built yet), `beside` outside it. It is synchronous and cheap: each
+tile's footprints are indexed the first time a tile is asked about, and the index goes with the tile.
+While a handler listens, `buildingchange` looks about four times a second on foot and reports a
+change of building, or of where the walker is in it, once, with the `previous` one; leaving walk
+mode reports `building: undefined`.
+
+#### Finding buildings before they stream
+
+```ts
+const [terminal] = await view.findBuildings(
+  { latitude, longitude, radius: 2_000, match: ['terminal'], sort: 'area', limit: 1 },
+  { signal, timeoutMs: 15_000 },
+);
+```
+
+`view.findBuildings(query, { signal, timeoutMs })` answers the same query as `buildings`, but for
+the map round a place the view has not built yet, such as an airport's terminal a kilometer or two
+from where the camera is. It reads the terrain package's `features.buildingDetail` tiles round the
+place itself (through the byte cache when the view has one, decoded on the semantic worker), finds
+each building's plan area and tags, argues its `use` with the same rules the generated buildings
+get (a `terminal` among them, from the land use in the package's feature tiles), and joins the
+pieces a tile edge cut by their map id. Buildings the view has already generated at that level
+come from the view, with their `interior`; the others have none, since doors and rooms exist only
+once a building is generated. Without a building-detail level it answers as `buildings` does.
+
+It waits out a re-anchor and answers for the view's current terrain region: after a far
+`walker.place`, ask once `whenPlaced` (or `whenIdle`) resolves. A radius of 2 km reads a few dozen
+tiles; the search rejects when `signal` aborts and after `timeoutMs` (20 s) of wall time, with a
+`TimeoutError`.
+
+A view that lacks an event never fires it: `view.on('buildingchange', …)` on an older engine
+subscribes to nothing and returns its unsubscribe, so a host can listen without checking the version.
+
 ### Overrides: replacing mapped places
 
 ```ts
@@ -488,14 +856,23 @@ const warehouseYard: EarthOverride = {
     { id: 'shed', rect: { center: [-40, -20], size: [56, 36] }, height: 10, use: 'warehouse' },
     { id: 'office', outline: [[-59, 22], [-33, 22], [-33, 38], [-59, 38]], levels: 2, wall: '#d8d2c4' },
   ],
-  models: [{ id: 'tank', asset: 'my.host.tank', position: [-40, 44] }],
+  models: [
+    // Stood on the highest ground under its 12 m by 12 m base rather than at its origin.
+    { id: 'tank', asset: 'my.host.tank', position: [-40, 44], ground: { footprint: [12, 12], fit: 'max' } },
+  ],
   props: [
     { id: 'lamp', kind: 'street_lamp', position: [-70, -50] },
     { id: 'oak', kind: 'tree', position: [20, 48], height: 11 },
   ],
-  actors: [{ id: 'foreman', figure: { preset: 'human.adult' }, position: [-8, -6] }],
+  ground: [{ id: 'lawn', surface: 'grass', rect: { center: [40, 0], size: [50, 40] } }],
+  paths: [{ id: 'walk', kind: 'footway', points: [[-75, 10], [10, 10], [40, -30]] }],
+  actors: [
+    { id: 'foreman', figure: { preset: 'human.adult' }, position: [-8, -6] },
+    { id: 'visitor', figure: { preset: 'human.adult' }, position: [0, 10], behaviour: { kind: 'wander', radius: 30 } },
+  ],
   vehicles: [{ id: 'van', type: 'molen.entities.vehicle.sedan', position: [-22, 44], heading: Math.PI / 2 }],
-  scene: { load: (signal) => loadMyScene(signal), position: [40, 0] },
+  // A scene of the open content packs, by name; or { load: (signal) => loadMyScene(signal) }.
+  scene: { ref: 'ferris-wheel', position: [40, 0], groundFootprint: [12, 6] },
 };
 
 const view = await mountEarthView({
@@ -549,8 +926,58 @@ What stands there:
   host opened. A host's own model is drawn at one detail level, from tile level 13 by default: use
   static meshes in meters, +Y up, the origin on the ground and the front toward +Z, without Draco,
   meshopt or KTX2 compression, at most 32 MiB and 300,000 triangles. At most 16 an override.
+  A model stands on the ground at its `position` (`ground: 'origin'`, the default). On sloping
+  ground give it `ground: { footprint: [width, depth], fit }`: the view samples the ground nine
+  times over that rectangle of the model's own x and z (its corners, edge centers and center,
+  turned with the model) and stands it on the highest (`'max'`), the mean or the lowest
+  (`'min'`). With `'max'`, author a buried plinth so its low side does not float.
+  A model that draws something below its origin (a pool, a sunken bowl) gives `groundCutout`:
+  1 to 64 rings in its own x and z (meters, turned and scaled with it) where the terrain is cut
+  away while it is drawn (`features.modelGroundCutout`). Still water in a model is a material with
+  the glTF extras `molenWater: true` (a flat surface): the walker passes through it, wades where
+  the model's own floor is shallow and swims where it is deeper than the walker's chest (1.25 m
+  for an adult), as in the terrain's own water (`features.modelWater`). Unlike map water, whose
+  bed is made up from its shores, a model's water keeps the floor the model draws.
 - **`props`** are small things drawn many at a time: a `kind` (`tree`, `street_lamp`, `bench`,
-  `bike_rack`, `charger`) or a `model` ref with an optional `scale` and `color`. At most 256.
+  `bike_rack`, `charger`) or a `model` ref with an optional `scale` and `color`. At most 1024.
+  A plain box, `{ model: 'builtin:box', scale: [width, height, depth], color }`, stands on the
+  ground at its position: a fence panel, a post, site hoarding, anything thinner than the 1.5 m a
+  generated building needs on each side (narrower footprints are not built). It has no collision.
+  `features.boxProps` says a view takes it.
+- **`ground`** patches lay another surface inside the cleared rectangle: a sandpit, a lawn, a
+  plaza, or a sports pitch (`surface: 'pitch'`, `features.pitches`), drawn as molen draws a mapped
+  pitch: its ground and the line markings of the game its shape gives away (a court 20 to 45 m
+  long is tennis or basketball, a field from 45 m football, a quarter-circle fan with straight foul
+  lines a ball diamond). Each has a `surface` (as `surface` above) and a `rect` or an `outline` ring; it is cut at
+  the rectangle's edge, and a patch declared later lies over an earlier one. No plants are
+  scattered on a patch. With `clear.vegetation: false` the mapped ground stays around the patches
+  and gives way under them. At most 64.
+- **`paths`** are laid as mapped ways are: `kind` is `footway`, `path`, `cycleway` or `service`,
+  `points` its center line (2 to 256 points, cut at the rectangle's edge) and `width` meters
+  (default 2.4 for a path, 4.5 for a service road). They are drawn, ambient walkers walk the
+  footways and paths, and an actor that `wander`s strolls them. Like mapped ways, they join the
+  network where they cross a way of their kind or end on one. At most 64.
+- **`boards`** are free-standing signs, drawn as the map's roadside boards are: a panel with a
+  face each way on a low frame (`mount: 'stand'`, the default), two legs (`posts`), a mast
+  (`pole`) or a plinth (`pylon`), `size: [width, height]` (each 0.2 to 12 m), `clearance` (its
+  lower edge above the ground, default by mount) and a `frame` color. `heading` turns the first
+  face as a prop's front turns. Each face is a `BoardFace`: lettering (`text`, a `font` role or
+  face id, `letterSpacing`, a `second` line), a pictogram (`icon`), an `accent` band, a `foot`
+  strip with its own lettering, one large pictogram (`art`), or a host's own picture: `graphic`,
+  colored polygons in a unit box with its `aspect` (the shape of a livery graphic, so one logo
+  serves a sign and a vehicle), fitted to the panel without stretching and drawn as colored
+  triangles, sharp up close. Boards stand on the finest tiles only, like roadside boards, and
+  need the view's sign lettering (the Earth pack's glyph atlas); a view without it draws none.
+  At most 16. `features.boards` and `features.boardGraphics` say a view takes them.
+
+  ```ts
+  boards: [{
+    id: 'gate-sign', position: [3.3, -13.2], heading: Math.PI, size: [1.6, 0.72],
+    frame: '#1f7a7a',
+    faces: [{ plate: '#fbf8f1', ink: '#1f7a7a', graphic: logo,
+              foot: { text: 'Plateau Park', plate: '#1f7a7a', ink: '#ffffff' } }],
+  }]
+  ```
 
 A change does not flash. The view goes on showing what stood there, emits `overridechange` with
 `state: 'pending'`, builds the map tiles around the rectangle again, swaps them in, and emits
@@ -562,25 +989,48 @@ The bundles come and go with the override. `actors` become [actors](#actors-comp
 and `vehicles` become [owned vehicles](#owned-vehicles), each under the id
 `<override id>/<its id>`, so `view.actors.setBehaviour('needle-yard/foreman', …)` and
 `view.vehicles.board('needle-yard/van')` reach them. `scene` is registered as a
-[diorama](dioramas.md) standing on the rectangle, as `<override id>/scene`. Setting an override
+[diorama](dioramas.md) standing on the rectangle, as `<override id>/scene`. It names a scene of
+the open content packs by `ref` (plain data: `ferris-wheel`, or `<pack id>/<name>`; see
+[Scenes by ref](dioramas.md#scenes-by-ref)), with an optional `config` handed to it, or loads one
+with the host's own `load`; give one of the two. `view.dioramas.scenes()` lists the refs the view
+can play. `enterDistance`, `exitDistance` and `holdDistance` (loaded and drawn but paused from
+afar, as a Ferris wheel seen across town) are the diorama's. It stands 0.15 m above the highest of
+nine ground samples over `groundFootprint` (half-extents, default half the rectangle); `groundLift`
+changes that height (`features.sceneGroundLift`). A scene drawn in the frame of one of the
+override's models (a train on a model's track, a show on its stage) gives the model's ground
+footprint halved and `groundLift: 0`, and then stands exactly where the model does with
+`ground: { footprint, fit: 'max' }`. A ref the view cannot play (unknown, or a scripted scene in a view mounted with
+`dioramas: { allowScripts: false }`) does not refuse the override: its scene fails as it would
+load, reported through `onError` (context `diorama <override id>/scene`), and the rest of the
+place stands. Setting an override
 again keeps the entities whose declaration did not change as they are (a car that was driven off
 stays where it is), replaces the changed ones, and replaces them all when the area moved or
 turned.
 
 `view.buildingAt({ latitude, longitude, radius })` answers "what building is here": the mapped
 footprint or landmark at a place, or the nearest within `radius` meters (default 6), with its
-outline, bounds, name and class. Use its `bounds` to size the rectangle that replaces it. It reads
-map data, so call it on a key press, not every frame. A building an override placed comes back
-with `override` set to that override's id.
+outline, bounds, name and class (see [Buildings](#buildings-what-stands-here-and-where-the-walker-is)
+for the rest of a hit). Use its `bounds` to size the rectangle that replaces it. A building an
+override placed comes back with `override` set to that override's id.
 
-Overrides are plain data apart from `scene.load`, and `molen/map-overrides@1` documents hold them:
+Overrides are plain data apart from `scene.load` and `scene.active`, and
+`molen/map-overrides@1` documents hold them, a scene by `ref` included:
 `{ "format": "molen/map-overrides@1", "overrides": [ … ] }` validates with `molen validate` (see
 the [schema](../schemas/map-overrides.md)).
+
+A host that composes overrides as data and must also run against an older view reads
+`view.overrides.features` (before mounting, `EARTH_OVERRIDE_FEATURES` from
+`@bendyline/molen-earth/client`, and `content.dioramaScenes` for the refs):
+`{ sceneRefs, ground, paths, modelGround, maxProps, boxProps, boards, boardGraphics, groundWander,
+modelGroundCutout, modelWater, pitches, sceneGroundLift }`. A view
+without the property takes none of those: no scene by ref, ground patches, paths or model ground
+fit, and at most 256 props. Leave out what a view does not take, rather than have it refuse the
+override.
 
 Limits of this version:
 
 - The terrain is not reshaped. Buildings are fitted to the ground as mapped ones are, and a model
-  stands on the ground at its origin.
+  stands on the ground at its origin or on its footprint's highest, mean or lowest ground.
 - Cleared roads leave their grading: the ground stays leveled where the road ran. Bridges,
   tunnels, railways and runways are never cut, and traffic turns around at the new dead ends.
 - From high altitude a generated building is a plain block in a neutral color, as every building
@@ -593,7 +1043,40 @@ A host composing its own view from the pieces uses the same parts:
 `@bendyline/molen-worldgen-earth/client` around the land-cover and feature renderers (inside
 `withEarthAirports`, outside whatever observes tiles), and `bindMapOverrides` and
 `bindMapOverrideEntities` from `@bendyline/molen-earth/client` to rebuild tiles
-(`stream.refreshLayers`) and to add the bundles when the set changes.
+(`stream.refreshLayers`) and to add the bundles when the set changes. `EarthSiteSurvey` (a
+feature-tile observer, chained inside `withMapOverrides`) with `surveyEarth` gives such a view a
+`survey`, and `EarthOverridePreviews` its ghosts, both from `@bendyline/molen-earth/client`.
+
+#### Fitting a site and previewing it
+
+```ts
+const fit = view.fitSite({
+  seed: { center: [longitude, latitude], heading: walkerHeading + Math.PI },
+  size: { min: [20, 20], preferred: [45, 35], max: [60, 50] },
+  maxRelief: 3,
+});
+const ghost = view.overrides.preview(myPlace(fit.area), {
+  state: fit.ok ? 'ok' : 'blocked',
+  removals: fit.removes,
+});
+```
+
+To put a place of the host's own in "the block ahead", `view.fitSite(request)` fits the largest
+rectangle, up to a preferred size, inside one block around a seed point: it never crosses a road
+or railway, covers no landmark, overlaps no other override, keeps off water and is refused on
+steep ground. Its `area` is an override's `area`; `removes` lists the mapped buildings the
+override would clear (by the map edit's own rule), `absorbs` the footpaths it takes in, and
+`blockers` every reason it cannot stand. `view.survey({ latitude, longitude, radius })` is the map
+it reads: every way as drawn, water, buildings, landmarks (loaded or not) and the overrides set.
+`view.overrides.preview(override, options)` draws a translucent ghost of an override before it is
+set: its rectangle on the ground, its buildings, models and props, and the buildings in `removals`
+in red, never solid to walkers or vehicles. See [Site fitting](site-fitting.md); the fitter alone
+is the pure `@bendyline/molen-earth/sites`.
+
+A saved set of overrides may hold one that no longer validates. Mount with
+`onInvalidOverride: 'skip'` to report such an override through `onError` (context
+`map override <id>`) and mount with the others, rather than refusing the mount (`'throw'`, the
+default); `validateEarthOverride(override)` checks one without setting it.
 
 ## Weather and snow
 
@@ -752,6 +1235,21 @@ for `terrainchange` to refresh an attribution panel when the package changes. Di
 completed flights resolve the destination immediately; manual panning rechecks the host source
 after about five kilometers. A second jump while a region is loading follows the latest target.
 
+A package's pyramid ends where its elevation does, which for a basemap-backed world package is
+zoom 13: tiles 3.3 km a side in Seattle and 4.9 km at the equator, with the buildings carried
+beside them at zoom 15 (`features.buildingDetail`). Everything the view builds for a tile is
+budgeted for a tile about a kilometer across: its building vertices, the buildings it details and
+opens, the houses it invents along unmapped streets, its plants, the grid its roads are graded on.
+So the view streams such a package down to its building detail level, drawing each finer tile's
+ground from the nearest elevation tile above it and overzooming the vector tiles the same way.
+Near the camera a town is then built in zoom-15 tiles, as a regional package's is. Over Singaraja
+at Balanced that finished a view from 40 m in 49 s instead of 170 s, with half the geometry and a
+third of the draws, and a street that had been stand-in boxes had windows, doors, interiors and
+lane paint; driving it ran at a median 12.6 ms a frame instead of 20.7 ms. A package that already
+reaches its building detail level, or declares none, is streamed as it is. `detailLevels: false`
+keeps a package's own finest level, and `earthDetailPackage(pkg)` is the same step for a host that
+composes its own stream.
+
 ## Tile preparation, byte cache and prefetch
 
 During flight and fast driving, nearby terrain is prepared ahead of travel automatically, even
@@ -822,8 +1320,9 @@ network requests, stored bytes and prefetch progress.
 ## Ambient life
 
 Cars drive the mapped roads, pedestrians walk the footways, trains run the railways and aircraft
-pass overhead. They appear out of sight around the viewer and leave once it moves on. The layer is
-on by default:
+pass overhead. Ferries run their mapped routes, boats lie moored at mapped docks and marinas, and
+boats under way cross open water. They appear out of sight around the viewer and leave once it
+moves on. The layer is on by default:
 
 ```ts
 const view = await mountEarthView({ canvas, terrain, content, camera, ambient: { density: 0.4 } });
@@ -831,8 +1330,8 @@ view.setAmbientEnabled(false);
 view.setAmbientDensity(1); // busier streets from now on (view.ambientDensity reads it)
 ```
 
-`density` runs from 0 to 1 (default 0.6). `cars`, `pedestrians`, `rail` and `aircraft` switch a
-class off, and `ambient: false` removes the layer. The quality tier caps how many agents run and
+`density` runs from 0 to 1 (default 0.6). `cars`, `pedestrians`, `rail`, `aircraft` and `boats`
+switch a class off, and `ambient: false` removes the layer. The quality tier caps how many agents run and
 how many cars get full models. With the entities pack in `content`, vehicles use its car, bus,
 light-rail and airliner models near the camera. The car you drive stops against ambient traffic,
 and traffic waits for it. See [Ambient life](ambient-life.md) for the tier table and how the
@@ -867,6 +1366,11 @@ if (runway !== undefined) {
   centre facing from `a` to `b`, and `beside` is the threshold moved `options.offsetM` (default
   40) metres to the right of the runway, facing parallel to it. It returns `undefined` once no
   registered tile carries that runway.
+- `runway(id)` is the runway with that id, or `undefined` once no registered tile carries it.
+
+An airliner taking off from or landing on a runway, watched from beside it, is a staged sequence:
+`view.stage.runwayDeparture({ runway: runway.id })` writes one and `view.stage.play` plays it (see
+[Earth staging](earth-staging.md)).
 
 Runways exist only for the tiles the ambient layer has registered: those within its activity
 radius plus 250 m of the viewer. Move the camera to the airport first (`flyTo` or `jumpTo`) and
@@ -1149,6 +1653,11 @@ neighboring footprints, so there a polygon the model covers less than half of mu
 ring the anchor, and is suppressed only when neither side exceeds the loaded model's horizontal
 extent by more than 1.6 times plus 12 meters; a larger polygon is a merged block of other
 buildings and keeps its procedural shell. Neighbouring tiles' footprints apply in exact data only.
+A loaded `replaceFootprint` model also replaces the mapped footbridges that lie wholly on its own
+footprint: an entry bridge or skybridge mapped inside a building's outline is the model's to draw
+at the floor it serves, where the road painter would grade it down to the ground under the model.
+A footbridge that reaches past the model, a road bridge, and any path at grade stay. Roads in a tile
+with a footbridge within 250 m of such an anchor wait for the model before they are painted.
 An Earth pack without a placement document still loads.
 
 For unsurveyed orientation, `orientation: 'mapped'` requires an explicit
@@ -1431,8 +1940,15 @@ does not establish bridge engineering type, navigation clearance, foundations or
 The SR-520 preview replaces the floating section; its approaches use this same fallback.
 
 Mapped tunnels receive separate inferred underground bores and portal cuts that retain the
-terrain above them; a way tagged as a tunnel only beneath bridges is drawn as the street under
-them instead. Aircraft support queries use the bore floor while underground. Centerlines
+terrain above them. The roads into them run down cuttings to their portals, and the bores keep
+their clear height and cover under level ground rather than standing on it; a way tagged as a
+tunnel only beneath bridges is drawn as the street under them instead. Track, lane lines and
+lamps go on through a bore, bores that overlap or nearly touch (a double track) are one space,
+and ambient traffic is drawn on a bore's floor. Aircraft support queries use the bore floor while underground,
+and so do a driven car's wheels (`EarthVehicles`): inside a bore, or the open trough down to its portal, a
+wheel stands on the floor (`sampleTerrainTunnel`) and the slope its support grades by is read on the floor
+too. Read from the elevation, which over a bore is the hill, a car met the hillside at the portal as a wall
+and bounced off it, or rode on ground the portal had cut away, in the air over the road. Centerlines
 alone do not establish surveyed grades, widths or clearances; see [Tunnels](surface-rendering.md#tunnels)
 for the metadata overrides, inference and bounded route stitching.
 
@@ -1447,6 +1963,17 @@ These regional forms are visual priors, not surveyed attributes of individual bu
 
 ## Credits, quality, lifecycle
 
+- `view.readiness({ radius })` says how finished the picture around the viewer is, for a host that
+  covers the view while a place loads (a loading card, a map of the area) and lifts its cover once
+  there is a finished scene to show: `viewer` (the walker stands on streamed ground, the car or
+  aircraft is boarded and drawn; always true in orbit), `tiles` and `complete` (in-view terrain
+  tiles within `radius` meters of the camera, default 400, and those drawn at their selected detail
+  with every layer: roads, buildings, land cover, water), `structures` (landmark models loading or
+  queued), `models` (vehicle and aircraft models loading) and `ready`, true when the viewer is in
+  place and nothing counted is missing. `whenIdle()` waits for the whole view, which over a dense
+  city is minutes of distant streaming. `complete / tiles` makes a progress bar. Ask a few times a
+  second: it walks the view's tile selection. Give the wait a ceiling of your own: a tile whose
+  source fails stays incomplete until its retry succeeds.
 - `view.credits` holds the package's required attributions, OpenStreetMap first with its link.
   Keep them visible whenever the view is.
 - `quality: 'auto'` adapts terrain budgets, building detail and pixel ratio to measured frame
@@ -1456,12 +1983,20 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   switch to the high preset, which rebuilds them across the view). Where the browser can time the GPU (`renderer.createGpuTimer()`), the view
   reports GPU and CPU work per frame, so slow frames while tiles stream in lower the level only
   when rendering itself is the cost; without GPU timing it goes by frame times alone. The view
-  first calibrates quickly, so a slow device settles within seconds (it lowers detail after 2.5 s
-  of overload, not one burst of streaming as a takeoff reveals the view). Once a level has held for
-  12 s it turns sticky, because a level change swaps resolution and detail across the view: down
-  after 2.5 s of sustained overload, up after 20 s of headroom, at least 6 s apart. Any change
-  waits until the camera has been still for 0.6 s (at most 4 s); memory pressure above 1.25
-  applies it at once.
+  calibrates at the beginning and then keeps what it chose. For the first seconds after its first
+  view has settled a slow device settles on what it can draw (a step down after 2.5 s of
+  overload, not one burst of streaming as a takeoff reveals the view; a change waits until the
+  camera has been still for 0.6 s, at most 4 s). Once a level has held for 12 s it is the level
+  for the session: nothing a frame costs moves it again, up or down, and `stats().qualityCalibrating`
+  turns false. Left adapting, a view over a city lost a level every time frames dipped and rebuilt
+  it when they recovered. Calibration moves the level the view is drawn at (`stats().qualityLevel`:
+  resolution, shadows, clouds, ambient life, model hand-over). The level the world is built at
+  (`stats().worldQualityLevel`: terrain detail and reach, building and surface quality) follows it
+  up, and is never taken below the level the device started at for slow frames. Only memory lowers
+  the world, at any time and for good: what is on show over `memoryBudget` for ten seconds running
+  (or a quarter past it for two) gives a level up for the rest of the session, so size a custom
+  budget for the level the view should keep in the densest place it shows. See
+  [Adaptive rendering performance](adaptive-performance.md).
 - A fixed quality never adapts. `'economy'`, `'balanced'` and `'high'` hold a terrain preset's
   budgets at the device's pixel ratio. `'ultra'` is `'high'` drawn sharper: models load their
   finer levels sooner (the Ultra tier's object error, 1.5 px rather than 2), and the view
@@ -1500,17 +2035,26 @@ These regional forms are visual priors, not surveyed attributes of individual bu
 
 ## Sound
 
-With the `molen.sounds` pack in `content`, the view plays 100 contextual sounds: 88 recorded
-ambience beds and 12 walking surfaces, alongside vehicle engines and music. Rain and wind
-follow weather, morning birds and warm-night crickets/frogs follow the rendered sky clock,
-and broad regional palettes follow geographic location. Surf fades away from mapped ocean
-shores; rivers and traffic follow nearby watercourses and streets. Enclosed cockpits smoothly
-reduce outdoor ambience to 18%; open boats and exterior cameras retain outside sound.
-Mapped ground materials, rain and snow select walking sounds. Birds, crickets and traffic come from
-the ground, so they fade as the view rises above the terrain and are gone a few hundred meters
-up. Unknown terrain height silences ground ambience. Traffic also fades with distance from the nearest street. Sound starts on the first click or
-key press. The `audioready` event fires once it has loaded, and then `view.audio` sets volume,
-mute and bus gains (`view.audio.setBusGain('music', 0)` turns music off).
+With the `molen.sounds` pack in `content`, the view plays a soundscape chosen by place, season,
+hour and weather, the voice of every vehicle, aircraft, train and boat, and music. Each ambience
+bed comes from the pack's soundscape catalog, which says where and when it belongs: Pacific chorus
+frogs on a spring night near Seattle, cicadas only in a hot Tokyo or Chicago summer, a horn-free
+road bed in Japan and a honking one in Delhi. Insects and frogs follow a climate estimate for the
+place and season, not the weather preset's temperature. Surf, lakes, rivers, harbors, motorways
+and streets follow the mapped water and roads near the camera, and fade as the view rises above
+the terrain; unknown terrain height silences ground ambience. Horns, sirens, dogs, crows, a
+motorcycle or a bus going by, level-crossing bells and thunder are events at rates set by the
+country's traffic, the hour and how near a street the camera is. Mapped ground materials, rain and
+snow select walking sounds.
+
+Vehicles are voiced by the pack's sound profiles: the one you drive or fly, and the nearest eight
+others (three on a touch-only device). In a cockpit view the cabin muffles the world by its own
+figures (an airliner's more than a Cessna's, a motorcycle's not at all) and plays its interior
+layers; in a chase view the vehicle is held close. Tunnels reverberate. Hold H (gamepad B) to
+sound the horn. Sound starts on the first click or key press. The `audioready` event fires once
+it has loaded, and then `view.audio` sets volume (as perceived loudness), mute and bus gains:
+`view.audio.setBusGain('music', 0)` turns music off, and `ambience` and `sfx` set the world
+and the vehicles.
 
 ```ts
 const view = await mountEarthView({ canvas, content, terrain, audio: { volume: 0.6, music: false } });
@@ -1518,18 +2062,18 @@ view.on('audioready', () => view.audio?.setMuted(localStorage.getItem('muted') =
 ```
 
 Pass `audio: false` to keep the view silent, or `audio: { environment }` to replace the rules.
-The legacy/default rules are exported as `EARTH_AUDIO_ENVIRONMENT`; `createEarthAudio` extends
-them using bank tags `earth:category:*` and `earth:region:*` unless given a custom environment.
-A composing host passes `location`, `solarHour`, `terrain`, and `inVehicle` to `update`.
-`EarthAudioTerrain.observer` can wrap water, landcover and features renderers with
-`observeSemanticTiles`; sample it at about 4 Hz for coast/river/street distances and ground
-material. `surface` overrides the mapped walking material, and `indoors` attenuates outdoor
-ambience for a host that detects interiors. Missing mapped data uses conservative fallbacks;
-lakes do not produce surf, and wildlife rendering density does not mute regional ambience.
-A pack's `birdsong` catalog replaces broad bird palettes with curated recordings selected by
-geography, habitat, season and sunlight; uncovered places stay quiet. The default pack includes
-eight such recordings. Hosts pass the sky's `utcMs` and `sunAltitudeDeg` in `location`, along with
-`regionalAmbience.habitat` and habitat levels. Curated birds fade out inside enclosed vehicles.
+The default rules are exported as `EARTH_AUDIO_ENVIRONMENT`; `createEarthAudio` extends them with
+the catalog's beds (or, for a pack without one, beds tagged `earth:category:*` and
+`earth:region:*`) unless given a custom environment. A composing host passes `location`,
+`solarHour`, `terrain`, `inVehicle`, `vehicle` (the entity ridden), `reverb: 'tunnel'` inside a
+bore, and `horn` to `update`. `EarthAudioTerrain.observer` can wrap water, landcover and features
+renderers with `observeSemanticTiles`; sample it at about 4 Hz for coast, river, lake, street and
+motorway distances and ground material. `surface` overrides the mapped walking material, and
+`indoors` (or `space: 'building'`) muffles the outdoors for a host that detects interiors. A
+pack's `birdsong` catalog adds curated recordings selected by geography, habitat, season and
+sunlight; where one sings it replaces the regional bird bed. Hosts pass the sky's `utcMs` and
+`sunAltitudeDeg` in `location`, along with `regionalAmbience.habitat` and habitat levels.
+`createEarthAudio` takes `maxVoices` and `maxEmitters` for a tighter budget.
 See [Sound and music](audio.md) for the rule format.
 
 The composing pieces are exported too, for hosts that build their own view: `createEarthWorldgen`,
@@ -1546,12 +2090,39 @@ See [Boats and water](boats.md) for controls, mounting, limitations and the reus
 
 ## Dioramas
 
-Use `dioramas: { maxActive, placements }` or `view.dioramas.add(...)` for bounded scripted set
-pieces such as a football game, apron traffic or a market. Each geographic placement supplies
-a lazy scene loader, optional calendar policy, and entry/exit distances. It waits for terrain,
-plays nearby, and releases its local world when out of range. See [Dioramas](dioramas.md) for
-the full contract and current prototype limits. A diorama does not clear what the map shows
+Use `dioramas: { maxActive, placements }` or `view.dioramas.add(...)` for bounded set pieces
+such as a football game, apron traffic, a market or a Ferris wheel. Each geographic placement
+supplies a lazy scene loader or the `ref` of a scene in the open content packs
+(`view.dioramas.scenes()` lists them), optional calendar policy, and entry/exit distances. It
+waits for terrain, plays nearby, and releases its local world when out of range. `maxActive`
+(default 2) caps how many play at once. `allowScripts: false` plays only data-only scenes, which
+never load SES: a page that must not be hardened, or that forbids `unsafe-eval`, mounts with it.
+See [Dioramas](dioramas.md) for the full contract and current prototype limits. A diorama does not clear what the map shows
 under it; an [override](#overrides-replacing-mapped-places) does, and can carry a scene of its own.
+A scene's `mountable` entities are [rides](rides.md): the walker boards them with R (`view.rides`,
+`view.riding()`, the `ridechange` event). Scenes step before the camera each frame, so a rider's
+eyes are where the seat is drawn.
+
+### Landmarks with a scene
+
+A placed landmark can carry a `scene`: a data-only diorama by ref that plays in the model's place
+near the viewer, in the model's own frame (origin at the anchor and resolved elevation, turned by
+`heading`). The Seattle Great Wheel's is `great-wheel`: within 300 m its wheel turns and its
+gondolas can be ridden from the boarding platform.
+
+```json
+{ "id": "seattle.great-wheel", "asset": "molen.worldgen.structure.a11_seattle_great_wheel",
+  "scene": { "ref": "great-wheel", "enterDistance": 300, "exitDistance": 380 } }
+```
+
+The view registers each such landmark's scene as it streams in (`view.dioramas.list()` shows it
+as `landmark:<placement id>`) and lets it go once the landmark has been out of reach for five
+seconds. While the scene is drawn (playing, or held still in its hold band) the landmark's model is
+hidden on every tile and level it is placed on (the worldgen renderers' `setStructureHidden`), and
+it is drawn again in the frame the scene goes, so there is never a frame with two wheels or none.
+A hidden model is not walk collision and its frame reports `drawn: false`; the scene draws
+everything the model shows there, its deck and platforms too. A scene stands in only for a
+landmark that is not scaled.
 
 ## Airport layouts
 
@@ -1568,7 +2139,10 @@ bridges are stacked clear of what they cross. `mountEarthView` does both by defa
 `roadGrading: { earthworks: false }` keeps the ground as surveyed and `roadGrading: false`
 turns both off. A host composing its own stream applies the road grading before the airport's
 with `composeEarthGroundGrading(semantic.roadGrading, airportGrading)`. See
-[Road grading](surface-rendering.md#road-grading).
+[Road grading](surface-rendering.md#road-grading). Streets the map gives no width to are also
+fitted between the buildings that line them, so a town of narrow streets does not have its
+houses standing in the road; `streetFit: false` draws every street at its class width (see
+[Street widths](surface-rendering.md#street-widths)).
 
 The `molen.earth` content pack supplies a lazy worldwide runway catalog and a detailed Boeing
 Field layout. Both Earth hosts use measured runway endpoints and widths, draw runway numbers,
@@ -1577,13 +2151,25 @@ taxiways and aprons have airport markings; airside areas do not become car parks
 The pavement is drawn about half a metre above the terrain, and aircraft stand on it. A host
 placing its own objects there reads that height with `sampleAirportPavement(root, x, z, ground)`
 from `@bendyline/molen-terrain/client`, which returns undefined off the pavement.
+
+That half metre, like the lifts that keep land cover, streets, paths and sidewalks apart in the
+depth buffer, is not a ledge to anything that drives. Beside the open edge of a draped surface the
+ground a wheel stands on rises to the edge at a grade: 1 in 12.5 at airport pavement for aircraft
+(`sampleAirportSupport(root, x, z, ground, { grade: AIRPORT_SHOULDER_GRADE, ground })`, which a
+wheel within its reach reads in place of `sampleAirportPavement`), 1 in 10 at any draped edge for
+cars. A driver feels the rise; an airliner taxiing off a taxiway and back keeps its wheels down,
+and a car crossing a lawn edge at speed neither strikes it nor goes over. The higher surface is
+not lowered, so whatever stands on it stands where it is drawn. A curb, whose face is a riser
+under its edge, stays a curb, and anything taller than the lifts (about 55 cm) stays a ledge.
 The airport overlay also supplies mapped hangar/building footprints and suppresses inferred
 vegetation and buildings on the airfield. Aircraft traffic uses the runway approach/departure
 corridors and remains simulated, rather than live aviation tracking.
 
 The runway snapshot covers 10,746 airports with complete endpoint and width records. Detailed
-aprons, taxiways and hangars are currently bundled for Boeing Field; elsewhere these depend on
-the map's coverage. Building heights and untagged taxiway widths are interpreted. Runways with
+aprons, taxiways and hangars are bundled for Boeing Field. For the snapshot's other large and
+medium airports the pack carries their mapped OpenStreetMap aprons, which the basemap lacks:
+drawn as pavement and graded level, read lazily per map cell. Their taxiways and buildings
+come from the map. Building heights and untagged taxiway widths are interpreted. Runways with
 missing endpoints, closed runways and water runways are omitted. Supplemental airports also
 render when the basemap has no tile, such as an airport outside a package's street-detail
 coverage. The bundled Seattle and Kyoto street detail include Boeing Field and Osaka Itami and
@@ -1592,13 +2178,16 @@ No airport data is fetched without a supplied pack. Hosts composing their own
 terrain renderer can use `withEarthAirports`
 around semantic renderers and observers, passing `content.airports` from `loadEarthContent`.
 
-Mapped layouts also populate their aprons with boardable aircraft. Fleet profiles distinguish
-general aviation, regional service, airline hubs and mixed operations; Boeing Field uses a mix
-of light aircraft, business aircraft and larger jets. Aircraft are fitted inside apron polygons
-with clearance from buildings, taxiways, runways, other aircraft and reserved diorama areas.
+Mapped aprons are also populated with boardable aircraft. Fleet profiles distinguish
+general aviation, regional service, airline hubs and mixed operations; large airports park
+airliners, medium ones light aircraft, and Boeing Field a mix of light aircraft, business
+aircraft and larger jets. Aircraft are fitted inside apron polygons with clearance from
+buildings, taxiways, runways, other aircraft and reserved diorama areas: the fleet in turn first,
+then the space left with the largest airframe that fits, by a clearance circle and then by the
+airframe's real footprint on the shared parked heading.
 The fleet and parking positions are simulated, not live aircraft tracking or exact stand assignments.
 
-Walk to an aircraft's door and press **E** to board, **I** to start, and **=/−** to adjust
+Walk to an aircraft's door and press **R** to board, **I** to start, and **Z/C** to adjust
 power. The same aircraft taxis and flies away; its original stand remains empty for the session.
 Land, stop and shut down before exiting. Automatic parking keeps at most twelve unclaimed
 aircraft within 1.8 km; claimed aircraft remain owned vehicles across terrain re-anchors.
@@ -1606,6 +2195,8 @@ Set `airportTraffic: false` on `mountEarthView`, or `?airportTraffic=0` in World
 disable automatic parking. Hosts composing their own loop can use `planAirportApron` and
 `EarthAirportPopulation` with callbacks into their aircraft world.
 
-Detailed apron population currently ships for Boeing Field. Runway-only catalog records do
-not invent parking ground. The **Living places** picker also offers flight-school briefing and
-cargo handling there; these ground scenes reserve space beside the boardable fleet.
+Apron population ships for Boeing Field and the large and medium airports whose aprons
+OpenStreetMap maps. Small airports, and airports without mapped aprons, keep their runways only:
+catalog records never invent parking ground. The **Living places** picker also offers
+flight-school briefing and cargo handling at Boeing Field; these ground scenes reserve space
+beside the boardable fleet.

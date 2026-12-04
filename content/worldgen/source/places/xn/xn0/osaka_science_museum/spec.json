@@ -1,0 +1,202 @@
+{
+  "id": "osaka_science_museum",
+  "assetId": "molen.worldgen.structure.osaka_science_museum",
+  "title": "Osaka Science Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 135.49150366490517,
+    "latitude": 34.69119663328354
+  },
+  "visualBrief": "Broad curved white exhibition drums, strong layered horizontal bands, glass entrance below the curved wings and gently terraced steps.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the museum approach on the side toward the National Museum of Art, roughly northeast."
+  },
+  "sourceFacts": {
+    "opened": 1989,
+    "exhibitionFloors": 4,
+    "planetariumDiameterMeters": 26.5,
+    "publishedBuildingAreaSquareMeters": 3165.78
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.sci-museum.jp/wp-content/uploads/2021/12/osm2.pdf#page=1",
+    "https://osaka-info.jp/experience/en/osaka/spot/391",
+    "https://www.japan-guide.com/e/e4015.html",
+    "https://mapcarta.com/W231449189",
+    "https://mapcarta.com/W231449111",
+    "https://whc.unesco.org/en/statesparties/jp/",
+    "https://www.sci-museum.jp/about/facility/"
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "anchor": [
+      135.49150366490517,
+      34.69119663328354
+    ],
+    "heading": 2.269,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/231449111",
+    "sourceDocument": "native-placement-review.json",
+    "note": "Reviewed in World Explorer against the retained Kyoto terrain package. The approach faces northeast toward the plaza. The resized oval and exact map identity clear the overlapping ordinary roof. The stair starts near the mapped forecourt grade. Neighboring art-museum geometry remains separate."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xn/xn0/osaka_science_museum/models/orbital-balconies.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "enamel": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.24,
+            "roughness": 0.58
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.27,
+            "roughness": 0.62
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "masonry": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "exhibition window glass",
+            "slot": "window",
+            "metallic": 0.14,
+            "roughness": 0.26
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "white-curve-and-entry",
+      "position": [
+        70,
+        34,
+        96
+      ],
+      "lookAt": [
+        0,
+        10,
+        4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "glazed-entrance",
+      "position": [
+        22,
+        6,
+        65
+      ],
+      "lookAt": [
+        1,
+        12,
+        11
+      ],
+      "fov": 57
+    },
+    {
+      "name": "horizontal-bands",
+      "position": [
+        -65,
+        59,
+        -80
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    55.23119926452637,
+    28.94999933242798,
+    80.31982803344727
+  ],
+  "actualBounds": {
+    "min": [
+      -26.895599365234375,
+      -6.150000095367432,
+      -36.144229888916016
+    ],
+    "max": [
+      28.335599899291992,
+      22.799999237060547,
+      44.17559814453125
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4980,
+    "vertices": 10068,
+    "materials": 6,
+    "bytes": 425940,
+    "sha256": "sha256:4ef7e17b7bbaae17a47531b9df060e3c930b63e469eabb73465a0275908b3620"
+  }
+}

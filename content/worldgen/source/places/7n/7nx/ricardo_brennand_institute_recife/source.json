@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ricardo_brennand_institute_recife",
+  "kind": "static-structure",
+  "title": "Instituto Ricardo Brennand",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ricardo_brennand_institute_recife",
+        "output": "assets/places/7n/7nx/ricardo_brennand_institute_recife/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:302728194a0ba33dea9c5262f993b391aacace81b4d901d353f35259f6025615"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

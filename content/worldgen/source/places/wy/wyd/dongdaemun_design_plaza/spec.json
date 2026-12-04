@@ -1,0 +1,186 @@
+{
+  "id": "dongdaemun_design_plaza",
+  "assetId": "molen.worldgen.structure.dongdaemun_design_plaza",
+  "title": "Dongdaemun Design Plaza",
+  "category": "design and exhibition center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 127.00947,
+    "latitude": 37.56744
+  },
+  "visualBrief": "Connected silver-clad exhibition halls with three rounded roof folds, a broad open passage and a low rising park edge.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the Jangchungdan-ro and Oullim Square approach on the west side. +X extends toward the south."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 29,
+    "facadePanels": 45133,
+    "opened": 2014
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://english.seoul.go.kr/seoul-policy-archive/dongdaemun-design-plaza/",
+    "https://www.samoo.com/home/works/view.do?cntntsSn=38",
+    "https://news.samsungcnt.com/en/features/engineering-construction/2024-10-ddp-the-worlds-largest-3d-amorphous-structure-and-a-cultural-landmark/",
+    "https://culture.seoul.go.kr/culture/cmmn/file/fileDown.do?atchFileId=9d570b840a9c422197e73375d99b9199&bbsId=&fileSn=2&menuNo=200050#page=6",
+    "https://applied.group/projects/dongdaemun-design-plaza",
+    "https://mapcarta.com/Dongdaemun_Design_Plaza_R10647068",
+    "https://whc.unesco.org/en/statesparties/kr/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      127.00947,
+      37.56744
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/10647068",
+    "sourceDocument": "site-reference.json",
+    "note": "The OSM relation label fixes the site reference. Seoul’s visitor plan shows the west approach to Oullim Square and the park behind the halls. The draft points +Z west. The constituent roofs and road fit still need native map and terrain review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wy/wyd/dongdaemun_design_plaza/models/folded-halls.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "aluminum": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.38,
+            "roughness": 0.55
+          },
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "soffit": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.18,
+            "roughness": 0.67
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed glass",
+            "slot": "window",
+            "metallic": 0.17,
+            "roughness": 0.21
+          },
+          "park": {
+            "localRef": "palette:#ffffff",
+            "name": "rising grass terrace",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.97
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-and-north",
+      "position": [
+        175,
+        95,
+        185
+      ],
+      "lookAt": [
+        4,
+        9,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "under-the-fold",
+      "position": [
+        11,
+        4.5,
+        101
+      ],
+      "lookAt": [
+        4,
+        8,
+        -6
+      ],
+      "fov": 63
+    },
+    {
+      "name": "park-and-roofs",
+      "position": [
+        -132,
+        118,
+        -170
+      ],
+      "lookAt": [
+        4,
+        6,
+        -5
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    276,
+    29,
+    174
+  ],
+  "actualBounds": {
+    "min": [
+      -137,
+      0,
+      -100
+    ],
+    "max": [
+      139,
+      29,
+      74
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2854,
+    "vertices": 5764,
+    "materials": 5,
+    "bytes": 244816,
+    "sha256": "sha256:250ec7d0bc3de0fb65c0a3c3c2c047ccc9b578fc17f1659b82d1f4a0762e3d64"
+  }
+}

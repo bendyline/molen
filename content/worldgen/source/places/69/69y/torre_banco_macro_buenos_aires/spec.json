@@ -1,0 +1,191 @@
+{
+  "id": "torre_banco_macro_buenos_aires",
+  "assetId": "molen.worldgen.structure.torre_banco_macro_buenos_aires",
+  "title": "Torre Banco Macro",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -58.37177,
+    "latitude": -34.59415
+  },
+  "visualBrief": "Blue glass follows the tapering oval shaft and pinched sides. A curved white crown repeats the curve of the entrance canopy.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces toward the city and the approximate Avenida Leandro N. Alem approach, roughly west-southwest.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 130,
+    "publishedOfficeFloors": 28,
+    "architectGrossAreaSquareMeters": 53000,
+    "architectCompletion": 2019
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://pcparch.com/work/banco-macro",
+    "https://www.clarin.com/arq/arquitectura/ultima-obra-construida-cesar-pelli-buenos-aires_0_lvs9Vwi-.html",
+    "https://www.macro.com.ar/relaciones-inversores/documento/1517359430797/enannualreport2017.pdf#page=121",
+    "https://www.macro.com.ar/oyp/bm-reporte-integrado-.-informe-principal-final-2023.pdf#page=62",
+    "https://mapcarta.com/es/W611221580",
+    "https://whc.unesco.org/en/list/1681/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -58.37177,
+      -34.59415
+    ],
+    "heading": -1.46,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/es/W611221580",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OpenStreetMap building way gives the point. The architect’s interview identifies the flattened city-facing elevation and clear approach from Alem and Plaza San Martín. The slight rotations of the entry, rounded tower footprint and ground fit still need native verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/69/69y/torre_banco_macro_buenos_aires/models/banco-macro.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.49,
+            "metallic": 0.17
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.19
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The curtain wall pinching, grille height and front canopy shapes use photographs and published design descriptions. Exact floor outlines and facade grid spacing are approximations.",
+    "The model depicts the exterior tower and entrance. Branding, internal building functions and adjacent Catalinas buildings are outside the model scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "city-elevation",
+      "position": [
+        126,
+        94,
+        176
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "pinched-crown",
+      "position": [
+        75,
+        156,
+        -80
+      ],
+      "lookAt": [
+        0,
+        117,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "curved-entrance",
+      "position": [
+        36,
+        7,
+        58
+      ],
+      "lookAt": [
+        0,
+        9,
+        12
+      ],
+      "fov": 68
+    },
+    {
+      "name": "river-side",
+      "position": [
+        -135,
+        79,
+        -171
+      ],
+      "lookAt": [
+        0,
+        65,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    39.36195373535156,
+    130,
+    61.053253173828125
+  ],
+  "actualBounds": {
+    "min": [
+      -19.813161849975586,
+      0,
+      -27.90325164794922
+    ],
+    "max": [
+      19.548791885375977,
+      130,
+      33.150001525878906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7752,
+    "vertices": 16598,
+    "materials": 4,
+    "bytes": 693324,
+    "sha256": "sha256:c1ef3488a3b5373208f382e39eed22d7dbe5114d7500ad3f542b8aa96a2b737b"
+  }
+}

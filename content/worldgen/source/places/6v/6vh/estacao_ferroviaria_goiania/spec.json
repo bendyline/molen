@@ -1,0 +1,275 @@
+{
+  "id": "estacao_ferroviaria_goiania",
+  "assetId": "molen.worldgen.structure.estacao_ferroviaria_goiania",
+  "title": "Antiga Estação Ferroviária de Goiânia",
+  "category": "railway station",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -49.26172839041731,
+    "latitude": -16.663407947978705
+  },
+  "sourceFacts": {
+    "collection": "Urban areas ranked 201–402",
+    "clockTower": true,
+    "railwayUse": "Historic Estrada de Ferro Goyaz",
+    "currentUse": "Museu Frei Nazareno Confaloni",
+    "mappedMainFrontWidthMeters": 71.35,
+    "modelArchitecturalHeightMeters": 22.35,
+    "heightEstimated": true,
+    "finish": "Restored cream plaster, dark stone, glass blocks, terracotta roofs."
+  },
+  "visualBrief": "Long cream Art Deco rail station with graded stone toe, grid windows, shallow terracotta roofs, an open rail-side canopy and locomotive shelter, and square central clock tower with finial.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces Praça do Trabalhador and Avenida Goiás.",
+    "origin": "Retained terrain near the central forecourt approach."
+  },
+  "geometrySource": "Original meter-scale exterior mesh from municipal outline and archived exterior reference.",
+  "referencePages": [
+    "https://www4.goiania.go.gov.br/portal/Dados/uploads/arquivos/1/426156095486111.pdf#page=1",
+    "https://goias.gov.br/turismo/wp-content/uploads/sites/4/2022/11/CensoGoiania2022finalizado-c00.pdf#page=55",
+    "https://commons.wikimedia.org/wiki/File:Antiga_Esta%C3%A7%C3%A3o_Ferrovi%C3%A1ria_(Goi%C3%A2nia,_Brasil)_0.jpg",
+    "https://www.goiania.go.gov.br/html/gabinete_civil/sileg/dados/legis/2019/lc_20191009_000000320.html",
+    "https://www.biapo.com.br/portfolio-item/estacao-ferroviaria-de-goiania/",
+    "https://www.openstreetmap.org/way/993337266",
+    "https://whc.unesco.org/en/list/0993/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -49.26172839041731,
+      -16.663407947978705
+    ],
+    "heading": 0.2760954462652197,
+    "datum": "sea-level",
+    "elevation": 740.024,
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/993337266",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6v/6vh/estacao_ferroviaria_goiania/models/estacao-ferroviaria.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.1,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.34
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.69
+          },
+          "clock": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.79
+          },
+          "shelterGlass": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.63
+            ],
+            "doubleSided": true
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.34
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.69
+          },
+          "clock": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.79
+          },
+          "shelterGlass": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.63
+            ],
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The roof and tower proportions use documentary and photographic estimates. The station does not include the separate locomotive, terminal parks, or indoor murals.",
+    "The graded base supports the exterior on the standard regional viewer terrain, where the rear east approaches slope down."
+  ],
+  "qaCameras": [
+    {
+      "name": "clock-and-forecourt",
+      "position": [
+        14,
+        8,
+        74
+      ],
+      "lookAt": [
+        0,
+        10,
+        5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "east-west-wings",
+      "position": [
+        57,
+        19,
+        39
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rear-appendage",
+      "position": [
+        54,
+        20,
+        -50
+      ],
+      "lookAt": [
+        0,
+        6,
+        -2
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    73.15066909790039,
+    27.670000553131104,
+    27.274995803833008
+  ],
+  "actualBounds": {
+    "min": [
+      -36.575679779052734,
+      -5.320000171661377,
+      -14.79499626159668
+    ],
+    "max": [
+      36.574989318847656,
+      22.350000381469727,
+      12.479999542236328
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3284,
+    "vertices": 6618,
+    "materials": 8,
+    "bytes": 282128,
+    "sha256": "sha256:df052fa73acc7229d12457438383252f80babeb934fa7fe168e33ab37193e1a7"
+  }
+}

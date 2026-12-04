@@ -1,0 +1,258 @@
+{
+  "id": "art_gallery_wa_main_building_perth",
+  "assetId": "molen.worldgen.structure.art_gallery_wa_main_building_perth",
+  "title": "Art Gallery of Western Australia Main Building",
+  "category": "modern art gallery",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 115.86090445518494,
+    "latitude": -31.95058279968915
+  },
+  "visualBrief": "Angular 1979 concrete-block gallery with projecting upper masses, recessed glazed west entry, present glazed triangular lift and rooftop garden.",
+  "size": [
+    70.25362205505371,
+    29.75,
+    74.82882308959961
+  ],
+  "actualBounds": {
+    "min": [
+      -30.917295455932617,
+      -9.149999618530273,
+      -35.458824157714844
+    ],
+    "max": [
+      39.336326599121094,
+      20.600000381469727,
+      39.369998931884766
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces west onto the Cultural Centre concourse",
+    "origin": "Main Gallery POI at 28.01 m above sea level"
+  },
+  "sourceFacts": [
+    "The 1979 Main Gallery Building is Charles Sierakowski’s late Brutalist gallery on a hexagonal plan.",
+    "The west entrance is level with the pedestrian concourse above Roe Street. Separate Gallery Walk and Perth Railway Station approaches remain native.",
+    "The 2021 rooftop addition gives a dark triangular external lift and skybridge, roof deck and open sculpture walk."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://inherit.dplh.wa.gov.au/Admin/api/file/2e2deccb-2478-801e-f3e6-bdbfb14e0695#page=2",
+    "https://www.vincent.wa.gov.au/documents/2234/central-perth-heritage-inventory#page=232",
+    "https://artgallery.wa.gov.au/whats-on/exhibitions/perth-brutal-dreaming-in-concrete/",
+    "https://fjcstudio.com/projects/art-gallery-of-western-australia-2/",
+    "https://artgallery.wa.gov.au/wp-content/uploads/2025/02/AGWA_Visual-Story.pdf#page=4",
+    "https://artgallery.wa.gov.au/wp-content/uploads/2026/11/AGWA_Map_A3_web_Nov2026.pdf",
+    "https://www.openstreetmap.org/way/30736563",
+    "https://www.openstreetmap.org/way/846329994",
+    "https://www.cits.wa.gov.au/infrastructure/perth-cultural-centre-rejuvenation/perth-culture-centre-accessibility"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      115.86090445518494,
+      -31.95058279968915
+    ],
+    "heading": -1.526577382416196,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/30736563",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The public concourse is on the west side. Rooftop access is represented by the documented separate triangular lift and connected short skybridge."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Roof elevations, individual masonry details and the lift dimensions are representative. The art screen uses an original neutral pattern.",
+    "This model depicts the permanent main building. The other heritage galleries, museum, temporary construction and park connect through the native precinct."
+  ],
+  "qaCameras": [
+    {
+      "position": [
+        -49,
+        33,
+        111
+      ],
+      "lookAt": [
+        0,
+        9,
+        5
+      ],
+      "fov": 39
+    },
+    {
+      "position": [
+        62,
+        35,
+        -87
+      ],
+      "lookAt": [
+        2,
+        8,
+        -2
+      ],
+      "fov": 39
+    },
+    {
+      "position": [
+        -9,
+        6,
+        59
+      ],
+      "lookAt": [
+        0,
+        9.3,
+        29
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qd/qd6/art_gallery_wa_main_building_perth/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.91
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.94
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.78
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "wood_plain",
+        "roughness": 0.88
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#577171",
+        "roughness": 0.4,
+        "baseColorFactor": [
+          0.44,
+          0.58,
+          0.6,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#577171",
+            "roughness": 0.4,
+            "baseColorFactor": [
+              0.44,
+              0.58,
+              0.6,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#577171",
+            "roughness": 0.4,
+            "baseColorFactor": [
+              0.44,
+              0.58,
+              0.6,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2566,
+    "vertices": 5156,
+    "materials": 5,
+    "bytes": 219708,
+    "sha256": "sha256:dc08afde6f9422c29fbe989759321bcd391c53bb650b7dd2abec032e2fcb04b7"
+  }
+}

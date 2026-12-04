@@ -1,0 +1,236 @@
+{
+  "id": "mashhad_railway_station",
+  "assetId": "molen.worldgen.structure.mashhad_railway_station",
+  "title": "Mashhad railway station",
+  "category": "railway_station",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 59.62373,
+    "latitude": 36.30436
+  },
+  "visualBrief": "A long pale concrete terminal beneath a continuous rising wave roof, with deep repeating portico bays facing Rah Ahan Square.",
+  "size": [
+    183,
+    22.54094123840332,
+    61.810001373291016
+  ],
+  "actualBounds": {
+    "min": [
+      -91.5,
+      0,
+      -28
+    ],
+    "max": [
+      91.5,
+      22.54094123840332,
+      33.810001373291016
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X northwest along the station's public facade",
+    "front": "+Z southwest toward the railway square",
+    "origin": "Grade below the mapped main station building"
+  },
+  "sourceFacts": {
+    "locality": "Rah Ahan Square, Mashhad",
+    "publicCompletionYear": 1966,
+    "designers": "Fernand Pouillon, Heydar Ghiai and Mohsen Foroughi",
+    "architecturalForm": "Two parallel rows of oval concrete columns beneath a wavy roof"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://roark.archi/p/mashhad-railway-station",
+    "https://en.wikipedia.org/wiki/Mashhad_railway_station",
+    "https://www.isau.ir/article_61957_c888860e9c489c1442f60494df027d90.pdf#page=8",
+    "https://mapcarta.com/W50772503",
+    "https://mapcarta.com/N14133531327",
+    "https://whc.unesco.org/en/statesparties/ir/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      59.62373,
+      36.30436
+    ],
+    "heading": -0.79,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W50772503",
+    "note": "OpenStreetMap way 50772503 distinguishes the 1966 hall from the railway stop and station approaches. The separate railway metro reference is southwest, consistent with the current Rah Ahan Square arrival. +Z serves that public elevation with a provisional bearing. Exact retained native polygon and z15 tile 21811/12833 are absent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original model represents the central terminal, immediate steps and platform edge. Separate station buildings, active rail systems and interiors are outside scope.",
+    "Envelope and repeating bay dimensions are photo-based approximations.",
+    "Native station approach and finished rail/road levels remain pending review."
+  ],
+  "qaCameras": [
+    {
+      "name": "rah-ahan-square-and-front-wave",
+      "position": [
+        -24,
+        8,
+        78
+      ],
+      "lookAt": [
+        0,
+        12,
+        15
+      ],
+      "fov": 67
+    },
+    {
+      "name": "recessed-portico-bays",
+      "position": [
+        46,
+        4,
+        45
+      ],
+      "lookAt": [
+        -13,
+        9,
+        11
+      ],
+      "fov": 65
+    },
+    {
+      "name": "terminal-roof-and-rail-side",
+      "position": [
+        -76,
+        114,
+        -59
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tq/tq6/mashhad_railway_station/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_panel",
+        "roughness": 0.69,
+        "metallic": 0.08
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.61,
+        "metallic": 0.16
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#68796e",
+        "name": "Inlaid terminal glazing",
+        "roughness": 0.39,
+        "metallic": 0.13
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#4a5148",
+        "name": "Station entrance doors",
+        "roughness": 0.6,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.69,
+            "metallic": 0.08
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.16
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#68796e",
+            "name": "Inlaid terminal glazing",
+            "roughness": 0.39,
+            "metallic": 0.13
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#4a5148",
+            "name": "Station entrance doors",
+            "roughness": 0.6,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6268,
+    "vertices": 12056,
+    "materials": 6,
+    "bytes": 512816,
+    "sha256": "sha256:7e1c17cf036478368cbb0effa13704bf3d8bf6897f82a5cfa84ca3dd04b1bf0e"
+  }
+}

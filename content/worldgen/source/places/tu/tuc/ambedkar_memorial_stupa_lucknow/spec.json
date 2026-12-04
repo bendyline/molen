@@ -1,0 +1,181 @@
+{
+  "id": "ambedkar_memorial_stupa_lucknow",
+  "assetId": "molen.worldgen.structure.ambedkar_memorial_stupa_lucknow",
+  "title": "Ambedkar Memorial Stupa",
+  "category": "memorial",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.975969,
+    "latitude": 26.8479306
+  },
+  "visualBrief": "A red sandstone memorial podium leads to four axial portals around the domed stupa, with lower domes giving the footprint a petal silhouette.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the prospective northern plaza axis. Local Y 0 is the model stair foot.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 34.138,
+    "publishedHeightFeet": 112,
+    "portalCount": 4,
+    "material": "Red sandstone from Rajasthan"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/lucknow/dr-ambedkar-memorial-park.html",
+    "https://www.indiaairport.com/tourism/lucknow/ambedkar_memorial.htm",
+    "https://commons.wikimedia.org/wiki/File:Ambedkar_Memorial_Park-Lucknow-Uttar_Pradesh-MA22.jpg",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.975969,
+      26.8479306
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q4741185",
+    "sourceDocument": "site-reference.json",
+    "note": "The park Wikidata point and geotagged memorial imagery give the same provisional vicinity. This is a park-level pin, pending independent confirmation of the stupa center and its arrival axis. The model deliberately stays in draft and uses no provisional footprint replacement."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tuc/ambedkar_memorial_stupa_lucknow/models/memorial-stupa.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.93
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "opening": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The source is the central stupa and the immediate plinth. The two newer separate large domes, museum, elephant avenue and rest of the park are excluded.",
+    "The public source gives the stupa height and four-way organization. Arm dimensions, dome counts outside the core, grade and footprint are medium-fi estimates or pending control."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza-and-dome",
+      "position": [
+        49,
+        23,
+        84
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "four-petal-plan",
+      "position": [
+        61,
+        94,
+        55
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "axial-portal",
+      "position": [
+        0,
+        6,
+        51
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 61
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    84,
+    34.13800048828125,
+    84
+  ],
+  "actualBounds": {
+    "min": [
+      -42,
+      0,
+      -42
+    ],
+    "max": [
+      42,
+      34.13800048828125,
+      42
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3824,
+    "vertices": 7392,
+    "materials": 5,
+    "bytes": 315212,
+    "sha256": "sha256:e29bd1e7ca05db7c7c30c6877cbe4f0d78c32af39bf5ec4cd39d7c03a244a5ff"
+  }
+}

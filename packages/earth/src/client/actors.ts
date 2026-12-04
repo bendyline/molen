@@ -18,6 +18,7 @@ import { AmbientFigures, type WalkerView } from '@bendyline/molen-ambient/client
 import type { AmbientHandle } from '@bendyline/molen-ambient/kernel';
 import {
   RUN_SPEED,
+  SWIM_DEPTH,
   WALK_PLACEMENT_RADIUS,
   WALK_SPEED,
   WalkCollision,
@@ -37,28 +38,34 @@ import {
   VehicleState,
   vehicleLocalPoint,
 } from '@bendyline/molen-kernel/vehicles';
-import { componentHandle, isBoostMode, Transform, type World } from '@bendyline/molen-kernel/world';
-import { boostSpeedMultiplier } from '@bendyline/molen-schema';
+import { componentHandle, Transform, type World } from '@bendyline/molen-kernel/world';
 import type * as THREE from 'three';
 import type { EarthPlace } from './airfields';
 import {
   AvatarMotion,
   type EarthAvatarFrame,
+  figureSwimDepth,
   headingRotation,
+  RIDE_SEATED,
+  SwimEase,
   seatedPose,
   turnToward,
 } from './avatar';
+import type { SwimEffectsSubject } from './swim-effects';
 import type { EarthVehicles } from './vehicles';
+import type { EarthWalkerWater } from './water';
 
 /** What an actor does. Set it with {@link EarthActors.setBehaviour}; distances are meters. */
 export type EarthActorBehaviour =
   /** Stand still (turning toward its `lookAt` target when that is behind it). */
   | { kind: 'idle' }
   /**
-   * Stroll the mapped footways within `radius` (default 20) of a place, pausing between walks.
-   * Footways come from ambient life's walk network; without one nearby the actor stands.
+   * Stroll within `radius` (default 20) of a place, pausing between walks: along the mapped
+   * footways (ambient life's walk network; without one nearby the actor stands), or with
+   * `on: 'ground'` to spots anywhere on the open ground (a dog in a park, sheep in a field). A
+   * ground stroll that runs into something picks another spot.
    */
-  | { kind: 'wander'; around: EarthPlace; radius?: number }
+  | { kind: 'wander'; around: EarthPlace; radius?: number; on?: 'footways' | 'ground' }
   /**
    * Keep `distance` (default 2.5) behind the viewer (on foot) or another actor: walk, jog past
    * `jogBeyond` (default 8), and teleport behind the target past `teleportBeyond` (default 60;
@@ -80,6 +87,14 @@ export type EarthActorBehaviour =
    * decides when the vehicle leaves.
    */
   | { kind: 'board'; vehicle: string; seat?: string; force?: boolean }
+  /**
+   * Sit on a ride's seat in a scene (see `EarthView.rides`): `seat` names one (an
+   * `EarthRideSeat.id`), otherwise the free seat nearest the viewer's on the ride the viewer is
+   * on, else the free seat nearest the actor. Rides never stop, so the actor hops in at once;
+   * `boarded`, or `stuck` with `no-seat`. It rides until `alight` (it stands on the ground under
+   * the seat) or the ride ends (`alighted` with `ride-ended`).
+   */
+  | { kind: 'ride'; seat?: string }
   /** Step out of the vehicle by its exits once it has stopped, then idle. On foot: just idle. */
   | { kind: 'alight' };
 
@@ -98,7 +113,7 @@ export interface EarthActorSpec {
   heading?: number;
   /** Default `idle`. */
   behaviour?: EarthActorBehaviour;
-  /** Offered to the interact key (E) within reach (default false). */
+  /** Offered to the interact key (R) within reach (default false). */
   interactable?: boolean;
 }
 
@@ -116,8 +131,12 @@ export interface EarthActorPose {
   behaviour: EarthActorBehaviour['kind'];
   /** The vehicle and seat it sits in. */
   mounted?: { vehicle: string; seat: string };
+  /** The ride's seat it sits on (an `EarthRideSeat.id`). */
+  ride?: string;
   /** Its entity exists in the current terrain frame (false until its ground has streamed). */
   placed: boolean;
+  /** On foot in water: standing in it, or swimming (absent on dry ground or seated). */
+  water?: 'wading' | 'swimming';
 }
 
 /** What an actor's head turns toward: a place, the viewer, another actor, or nothing. */
@@ -171,6 +190,12 @@ export interface EarthActorHost {
   toWorld(latitude: number, longitude: number): [number, number];
   toGeo(x: number, z: number): { latitude: number; longitude: number };
   groundHeight(x: number, z: number): number | undefined;
+  /**
+   * Water as someone on foot finds it (see `EarthWater.sampleWalker`): an actor that walks into
+   * it wades, and swims where it is deep, as the viewer does. `feet` is the height of the feet
+   * asking (water over a tunnel they walk through is not theirs). Without it, water is ground.
+   */
+  waterAt?(x: number, z: number, feet?: number): EarthWalkerWater | null | undefined;
   /** Share of walking pace left at a place (deep snow); see `WalkController.paceAt`. */
   paceAt?(x: number, y: number, z: number): number;
   types?: TypeLibrary;
@@ -180,6 +205,20 @@ export interface EarthActorHost {
   ownsVehicle?(id: string): boolean;
   /** Height of an aircraft's cockpit floor in its own frame, for the feet of whoever sits in it. */
   cockpitFloor?: (aircraft: string) => number | undefined;
+  /** The rides in the view's scenes, for actors that ride them (`kind: 'ride'`). */
+  rides?: EarthActorRides;
+}
+
+/** What actors need of the view's rides (rides.ts `EarthRides`). */
+export interface EarthActorRides {
+  /** A free seat to sit an actor on: nearest the viewer's seat when it rides, else `near`. */
+  pick(near: readonly [number, number, number]): string | undefined;
+  hold(seat: string, holder: string): boolean;
+  release(holder: string): void;
+  /** Where a held seat is this frame (the rider's pelvis, and the seat's rotation). */
+  seatPose(
+    seat: string,
+  ): { seat: [number, number, number]; rotation: [number, number, number, number] } | undefined;
 }
 
 /** The pieces of one terrain stack the director works in. */
@@ -246,9 +285,16 @@ function seededRandom(text: string): () => number {
 }
 
 function checkBehaviour(behaviour: EarthActorBehaviour): EarthActorBehaviour {
-  const kinds = ['idle', 'wander', 'follow', 'goTo', 'board', 'alight'];
+  const kinds = ['idle', 'wander', 'follow', 'goTo', 'board', 'ride', 'alight'];
   if (behaviour === null || typeof behaviour !== 'object' || !kinds.includes(behaviour.kind))
     throw new Error(`Unknown actor behaviour ${JSON.stringify(behaviour)}`);
+  if (
+    behaviour.kind === 'wander' &&
+    behaviour.on !== undefined &&
+    behaviour.on !== 'footways' &&
+    behaviour.on !== 'ground'
+  )
+    throw new Error(`A wander is on 'footways' or 'ground', not ${JSON.stringify(behaviour.on)}`);
   return behaviour;
 }
 
@@ -303,6 +349,8 @@ interface Actor {
   geo: { latitude: number; longitude: number; altitude: number | undefined; heading: number };
   /** The seat it holds, also while unplaced (a re-anchor seats it again). */
   seat: { vehicle: string; seat: string } | undefined;
+  /** The ride's seat it sits on (rides end with their frame, so not kept across a re-anchor). */
+  ride: string | undefined;
   placed: boolean;
   /** World feet (on foot) or eye point (seated) while placed. */
   pos: [number, number, number];
@@ -315,6 +363,9 @@ interface Actor {
   face: number | undefined;
   walker: WalkController | undefined;
   collision: WalkCollision | undefined;
+  /** How deep it hangs afloat (by its stature), and its ease between standing and swimming. */
+  swimDepth: number;
+  water: SwimEase;
   /** Meters walked, for follow progress. */
   travelled: number;
   progress: { key: unknown; best: number; at: number } | undefined;
@@ -342,7 +393,11 @@ export class EarthActorDirector {
   private figures: AmbientFigures | undefined;
   private avatar: FigureData | undefined;
   private avatarVisible = false;
+  /** The viewer sits on a scene's seat (`EarthAvatarFrame.seat`): drawn seated by its pelvis. */
+  private avatarRiding = false;
   private readonly avatarMotion = new AvatarMotion();
+  /** The figures the last frame drew, for a recorder (see `drawn`). */
+  private lastDrawn: readonly WalkerView[] = [];
   private sequence = 0;
   private syncedAt = Number.NEGATIVE_INFINITY;
   private now = 0;
@@ -412,6 +467,11 @@ export class EarthActorDirector {
 
   // --- Avatar ---------------------------------------------------------------------------------
 
+  /** The figures the last frame drew (actors and the avatar), as a recorder keeps them. */
+  drawn(): readonly WalkerView[] {
+    return this.lastDrawn;
+  }
+
   /** The viewer's own figure (drawn on foot in third person and seated in a chase view). */
   setAvatar(avatar: FigureData | { type: string } | undefined): void {
     this.avatar = avatar === undefined ? undefined : this.resolveFigure(avatar).figure;
@@ -420,6 +480,11 @@ export class EarthActorDirector {
 
   get hasAvatar(): boolean {
     return this.avatar !== undefined;
+  }
+
+  /** The viewer's own figure, resolved (a parachute hangs it under the canopy). */
+  get avatarFigure(): FigureData | undefined {
+    return this.avatar;
   }
 
   private applyAvatar(): void {
@@ -490,7 +555,7 @@ export class EarthActorDirector {
   solids(): { x: number; z: number; radius: number }[] {
     const out: { x: number; z: number; radius: number }[] = [];
     for (const actor of this.actors.values())
-      if (actor.placed && actor.seat === undefined)
+      if (actor.placed && actor.seat === undefined && actor.ride === undefined)
         out.push({ x: actor.pos[0], z: actor.pos[2], radius: 0.5 });
     return out;
   }
@@ -505,7 +570,7 @@ export class EarthActorDirector {
     for (const actor of this.actors.values()) {
       if (!actor.placed || !actor.interactable) continue;
       const point: [number, number, number] =
-        actor.seat !== undefined
+        actor.seat !== undefined || actor.ride !== undefined
           ? [actor.pos[0], actor.pos[1] - 0.2, actor.pos[2]]
           : [actor.pos[0], actor.pos[1] + 1.1, actor.pos[2]];
       const distance = Math.hypot(point[0] - eye[0], point[1] - eye[1], point[2] - eye[2]);
@@ -619,6 +684,7 @@ export class EarthActorDirector {
     if (actor === undefined) return;
     const world = this.stack?.world;
     if (actor.placed && world?.exists(id) === true) world.destroy(id);
+    if (actor.ride !== undefined) this.host.rides?.release(id);
     this.deactivate(actor);
     this.actors.delete(id);
     this.emit(id, 'removed');
@@ -635,11 +701,40 @@ export class EarthActorDirector {
       altitude: placed ? actor.pos[1] : (actor.geo.altitude ?? 0),
       heading: placed ? actor.heading : actor.geo.heading,
       speed: placed ? actor.speed : 0,
-      mode: actor.seat !== undefined ? 'sit' : placed ? actor.mode : 'idle',
+      mode:
+        actor.seat !== undefined || actor.ride !== undefined ? 'sit' : placed ? actor.mode : 'idle',
       behaviour: actor.behaviour.kind,
       ...(actor.seat !== undefined ? { mounted: { ...actor.seat } } : {}),
+      ...(actor.ride !== undefined ? { ride: actor.ride } : {}),
       placed,
+      ...(placed &&
+      actor.seat === undefined &&
+      actor.ride === undefined &&
+      actor.water.water !== 'dry'
+        ? { water: actor.water.water }
+        : {}),
     };
+  }
+
+  /** Actors on foot, as the swim effects follow them in and out of water (see SwimEffects). */
+  swimmers(): SwimEffectsSubject[] {
+    const out: SwimEffectsSubject[] = [];
+    for (const actor of this.actors.values()) {
+      if (!actor.placed || actor.seat !== undefined || actor.ride !== undefined) continue;
+      const surface = actor.water.surfaceHeight;
+      out.push({
+        id: actor.id,
+        water: actor.water.water,
+        ...(surface !== undefined ? { surface } : {}),
+        x: actor.pos[0],
+        z: actor.pos[2],
+        speed: actor.speed,
+        heading: actor.heading,
+        // About a stroke every two meters (FIGURE_STROKE_LENGTH of an adult).
+        stroke: (actor.travelled / 2) % 1,
+      });
+    }
+    return out;
   }
 
   private setBehaviour(id: string, behaviour: EarthActorBehaviour): void {
@@ -652,16 +747,18 @@ export class EarthActorDirector {
     actor.face = undefined;
     actor.retryAt = 0;
     actor.wander = { goal: undefined, until: 0 };
-    // A forced boarding is immediate, so the host can drive off in the same breath.
+    // A forced boarding is immediate, so the host can drive off in the same breath; so is hopping
+    // on a ride, which never stops.
     if (
-      behaviour.kind === 'board' &&
-      behaviour.force === true &&
+      ((behaviour.kind === 'board' && behaviour.force === true) || behaviour.kind === 'ride') &&
       this.stack !== undefined &&
-      !actor.seat
+      !actor.seat &&
+      actor.ride === undefined
     ) {
       const outer = this.raising;
       this.raising = new Set();
-      this.board(actor, behaviour);
+      if (behaviour.kind === 'ride') this.boardRide(actor, behaviour);
+      else this.board(actor, behaviour as Extract<EarthActorBehaviour, { kind: 'board' }>);
       actor.raised = this.raising;
       this.raising = outer;
       for (const reason of actor.raised) this.emit(actor.id, 'stuck', reason);
@@ -716,6 +813,7 @@ export class EarthActorDirector {
       look: null,
       geo,
       seat: undefined,
+      ride: undefined,
       placed: false,
       pos: [0, 0, 0],
       heading: geo.heading,
@@ -725,6 +823,8 @@ export class EarthActorDirector {
       face: undefined,
       walker: undefined,
       collision: undefined,
+      swimDepth: figureSwimDepth(figure, SWIM_DEPTH),
+      water: new SwimEase(),
       travelled: 0,
       progress: undefined,
       raised: new Set(),
@@ -772,8 +872,7 @@ export class EarthActorDirector {
     // Resolve a supported, unoccupied spot before drawing the figure; gravity is not placement.
     const collision = new WalkCollision();
     collision.update(stack.root, x, z);
-    const walker = new WalkController();
-    if (this.host.paceAt) walker.paceAt = (px, py, pz) => this.host.paceAt?.(px, py, pz) ?? 1;
+    const walker = this.controller(actor);
     walker.reset(x, z);
     const groundCollision = new WalkCollision({ ignoreVehicles: true });
     groundCollision.update(stack.root, x, z);
@@ -832,14 +931,43 @@ export class EarthActorDirector {
 
   private activate(actor: Actor): void {
     if (actor.walker !== undefined) return;
-    const walker = new WalkController();
-    if (this.host.paceAt) walker.paceAt = (px, py, pz) => this.host.paceAt?.(px, py, pz) ?? 1;
+    const walker = this.controller(actor);
     walker.feet.set(actor.pos[0], actor.pos[1], actor.pos[2]);
     walker.ready = true;
     walker.grounded = true;
     walker.waitingForTerrain = false;
     actor.walker = walker;
     actor.collision = new WalkCollision({ radius: 12, rebuildDistance: 4, rescanIntervalMs: 250 });
+  }
+
+  /** A walk controller for an actor: the view's pace, and its water (wading, then swimming). */
+  private controller(actor: Actor): WalkController {
+    const walker = new WalkController();
+    if (this.host.paceAt) walker.paceAt = (px, py, pz) => this.host.paceAt?.(px, py, pz) ?? 1;
+    const waterAt = this.host.waterAt;
+    if (waterAt !== undefined) {
+      // Asked for the height and then the depth at one spot each step: read once a frame.
+      let x = Number.NaN;
+      let z = Number.NaN;
+      let at = Number.NaN;
+      let last: EarthWalkerWater | null | undefined;
+      const read = (px: number, pz: number): EarthWalkerWater | null | undefined => {
+        if (px !== x || pz !== z || at !== this.now) {
+          x = px;
+          z = pz;
+          at = this.now;
+          last = waterAt(px, pz, walker.feet.y);
+        }
+        return last;
+      };
+      walker.sampleWaterHeight = (px, pz) => {
+        const water = read(px, pz);
+        return water == null ? water : water.height;
+      };
+      walker.sampleWaterDepth = (px, pz) => read(px, pz)?.depth;
+    }
+    walker.swimDepth = actor.swimDepth;
+    return walker;
   }
 
   private deactivate(actor: Actor): void {
@@ -872,8 +1000,12 @@ export class EarthActorDirector {
       this.stepSeated(world, actor);
       return;
     }
+    if (actor.ride !== undefined) {
+      this.stepRiding(world, actor);
+      return;
+    }
     const steer = this.steer(world, actor);
-    if (actor.seat !== undefined) return; // boarded this frame
+    if (actor.seat !== undefined || actor.ride !== undefined) return; // boarded this frame
     this.move(world, actor, steer, dt);
     this.watchProgress(actor, steer);
   }
@@ -900,6 +1032,49 @@ export class EarthActorDirector {
     if (behaviour.kind === 'alight') this.alight(world, actor);
     else if (behaviour.kind === 'board' && behaviour.vehicle === mounted.vehicle)
       actor.behaviour = IDLE;
+  }
+
+  /** Sit on a ride's seat at once (rides never stop), or report `no-seat`. */
+  private boardRide(actor: Actor, behaviour: Extract<EarthActorBehaviour, { kind: 'ride' }>): void {
+    const rides = this.host.rides;
+    const world = this.stack?.world;
+    const seat = behaviour.seat ?? rides?.pick(actor.pos);
+    if (!rides || !world || seat === undefined || !rides.hold(seat, actor.id)) {
+      this.raise('no-seat');
+      return;
+    }
+    actor.ride = seat;
+    actor.behaviour = IDLE;
+    this.stepRiding(world, actor);
+    if (actor.ride !== undefined) this.emit(actor.id, 'boarded');
+  }
+
+  /** Carried by a ride's seat; off on `alight` (onto the ground under it) or when it ends. */
+  private stepRiding(world: World, actor: Actor): void {
+    const id = actor.ride as string;
+    const rides = this.host.rides;
+    const pose = rides?.seatPose(id);
+    const getOff = (reason?: string): void => {
+      rides?.release(actor.id);
+      actor.ride = undefined;
+      const [x, , z] = actor.pos;
+      const ground = this.host.groundHeight(x, z) ?? actor.pos[1] - 1;
+      this.standUp(world, actor, [x, ground, z]);
+      this.emit(actor.id, 'alighted', reason);
+    };
+    if (pose === undefined) {
+      getOff('ride-ended');
+      return;
+    }
+    actor.pos = [...pose.seat];
+    actor.heading = rotationHeading(pose.rotation);
+    actor.speed = 0;
+    world.patch(actor.id, Transform, { pos: [...pose.seat], rot: [...pose.rotation] });
+    this.setMode(world, actor, 'sit');
+    if (actor.behaviour.kind === 'alight') {
+      actor.behaviour = IDLE;
+      getOff();
+    }
   }
 
   private readSeat(world: World, actor: Actor): void {
@@ -932,6 +1107,9 @@ export class EarthActorDirector {
         return this.wanderStep(actor, behaviour);
       case 'board':
         return this.board(actor, behaviour);
+      case 'ride':
+        this.boardRide(actor, behaviour);
+        return STAND;
       case 'alight':
         actor.behaviour = IDLE;
         return this.standing(actor);
@@ -1021,7 +1199,11 @@ export class EarthActorDirector {
     const wander = actor.wander;
     if (wander.goal === undefined) {
       if (this.now < wander.until) return this.standing(actor);
-      wander.goal = this.wanderGoal(actor, behaviour.around, Math.max(1, behaviour.radius ?? 20));
+      const radius = Math.max(1, behaviour.radius ?? 20);
+      wander.goal =
+        behaviour.on === 'ground'
+          ? this.groundGoal(actor, behaviour.around, radius)
+          : this.wanderGoal(actor, behaviour.around, radius);
       if (wander.goal === undefined) {
         wander.until = this.now + 4_000;
         return this.standing(actor);
@@ -1038,6 +1220,14 @@ export class EarthActorDirector {
       speed: Math.min(1.1, Math.max(0.5, distance * 1.2)),
       run: false,
     };
+  }
+
+  /** A spot on the open ground within `radius` of a place (uniform over the disc). */
+  private groundGoal(actor: Actor, around: EarthPlace, radius: number): [number, number] {
+    const [cx, cz] = this.host.toWorld(around.latitude, around.longitude);
+    const angle = actor.random() * TAU;
+    const r = radius * Math.sqrt(actor.random());
+    return [cx + Math.cos(angle) * r, cz + Math.sin(angle) * r];
   }
 
   /** A point on a mapped footway within `radius` of a place, or undefined when none is near. */
@@ -1205,7 +1395,6 @@ export class EarthActorDirector {
 
   /** Walk (near the viewer, with collision) or glide over the terrain toward the steer goal. */
   private move(world: World, actor: Actor, steer: Steer, dt: number): void {
-    const boosted = isBoostMode(world);
     const before = actor.pos;
     let vx = 0;
     let vz = 0;
@@ -1213,7 +1402,6 @@ export class EarthActorDirector {
     const collision = actor.collision;
     const root = this.stack?.root;
     if (walker !== undefined && collision !== undefined && root !== undefined) {
-      walker.boostMode = boosted;
       collision.update(root, walker.feet.x, walker.feet.z);
       const input: WalkInput =
         steer.goal !== undefined && steer.speed > 0
@@ -1229,22 +1417,43 @@ export class EarthActorDirector {
       actor.pos = [walker.feet.x, walker.feet.y, walker.feet.z];
       vx = walker.velocity.x;
       vz = walker.velocity.z;
+      const surface = walker.waterSurface;
+      actor.water.update(
+        surface !== undefined
+          ? { surface, swimming: walker.swimming, depth: walker.immersion }
+          : undefined,
+        dt,
+      );
     } else if (steer.goal !== undefined && steer.speed > 0 && dt > 0) {
       const dx = steer.goal[0] - actor.pos[0];
       const dz = steer.goal[1] - actor.pos[2];
       const distance = Math.hypot(dx, dz);
       const pace = this.host.paceAt?.(actor.pos[0], actor.pos[1], actor.pos[2]) ?? 1;
-      const step = Math.min(distance, steer.speed * pace * dt * boostSpeedMultiplier(boosted));
+      const step = Math.min(distance, steer.speed * pace * dt);
       const x = actor.pos[0] + (dx / distance) * step;
       const z = actor.pos[2] + (dz / distance) * step;
       const ground = this.host.groundHeight(x, z);
       // Unstreamed ground is not walked onto, as the walker never steps off the loaded terrain.
       if (ground !== undefined && distance > 1e-6) {
-        actor.pos = [x, ground, z];
+        // Over water, on its bed where that is shallow, else afloat (no collision out here).
+        const water = this.host.waterAt?.(x, z, actor.pos[1]);
+        const depth = water == null ? 0 : Math.max(0, water.depth ?? water.height - ground);
+        const feet = water == null ? ground : water.height - Math.min(depth, actor.swimDepth);
+        actor.pos = [x, feet, z];
+        actor.water.update(
+          water == null
+            ? undefined
+            : {
+                surface: water.height,
+                swimming: depth >= actor.swimDepth,
+                depth: Math.min(depth, actor.swimDepth),
+              },
+          dt,
+        );
         vx = (dx / distance) * (step / dt);
         vz = (dz / distance) * (step / dt);
       }
-    }
+    } else actor.water.update(undefined, dt);
     actor.travelled += Math.hypot(actor.pos[0] - before[0], actor.pos[2] - before[2]);
     actor.speed = Math.hypot(vx, vz);
     const turn = Math.max(0, dt);
@@ -1268,8 +1477,9 @@ export class EarthActorDirector {
       actor,
       actor.speed > 0.15 ? (steer.run && actor.speed > 2.2 ? 'run' : 'walk') : 'idle',
     );
+    // A swimmer is drawn from the surface (its feet stay where they are for everything else).
     world.patch(actor.id, Transform, {
-      pos: [...actor.pos],
+      pos: [actor.pos[0], actor.water.drawnY(actor.pos[1]), actor.pos[2]],
       rot: headingRotation(actor.heading),
     });
   }
@@ -1331,6 +1541,7 @@ export class EarthActorDirector {
 
   private updateAvatar(world: World, frame: EarthAvatarFrame, dt: number): void {
     this.avatarVisible = frame.visible && this.avatar !== undefined;
+    this.avatarRiding = frame.seat !== undefined;
     if (this.avatar === undefined || !world.exists(PLAYER)) return;
     const at = this.avatarMotion.update(frame, world.has(PLAYER, Mounted), world.tick, dt);
     if (at !== undefined) world.patch(PLAYER, Transform, at);
@@ -1342,6 +1553,7 @@ export class EarthActorDirector {
     if (figures === undefined) return;
     // Nobody to draw (the common case): skip walking the world's figures every frame.
     if (this.actors.size === 0 && !this.avatarVisible) {
+      this.lastDrawn = [];
       if (figures.count > 0) figures.update([], camera, world.tick, world.tickRate);
       return;
     }
@@ -1352,11 +1564,20 @@ export class EarthActorDirector {
         mounted !== undefined ? seatedPose(world, mounted, this.host.cockpitFloor) : undefined;
       if (id === PLAYER) {
         if (this.avatarVisible)
-          walkers.push(this.avatarMotion.walker(id, figure as FigureData, t, seated));
+          walkers.push(
+            this.avatarMotion.walker(
+              id,
+              figure as FigureData,
+              t,
+              seated ?? (this.avatarRiding ? RIDE_SEATED : undefined),
+            ),
+          );
         continue;
       }
       const actor = this.actors.get(id);
       const look = actor !== undefined ? this.lookPoint(actor) : undefined;
+      const water =
+        seated === undefined && actor?.ride === undefined ? actor?.water.view() : undefined;
       walkers.push({
         id,
         figure: figure as FigureData,
@@ -1365,10 +1586,17 @@ export class EarthActorDirector {
         speed: seated !== undefined ? 0 : (actor?.speed ?? 0),
         since: actor?.modeSince ?? 0,
         hidden: false,
-        ...(seated ?? (actor !== undefined ? { mode: actor.mode } : {})),
+        ...(seated ??
+          (actor?.ride !== undefined
+            ? RIDE_SEATED
+            : actor !== undefined
+              ? { mode: actor.mode }
+              : {})),
+        ...(water !== undefined ? { water } : {}),
         ...(look !== undefined ? { lookAt: look } : {}),
       });
     }
+    this.lastDrawn = walkers;
     figures.update(walkers, camera, world.tick, world.tickRate);
   }
 }

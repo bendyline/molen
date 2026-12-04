@@ -1,0 +1,201 @@
+{
+  "id": "daljirka_dahsoon_mogadishu",
+  "assetId": "molen.worldgen.structure.daljirka_dahsoon_mogadishu",
+  "title": "Daljirka Dahsoon",
+  "category": "war memorial",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 45.342,
+    "latitude": 2.03916
+  },
+  "visualBrief": "Tapering pale memorial rise beyond a broad geometric stair and dark plinth. A sky-blue front panel bears a white five-pointed star.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z faces the broad stair, star emblem and public ceremonial approach. The front bearing remains provisional at the named monument node."
+  },
+  "sourceFacts": {
+    "recentCeremonyYear": 2025
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://x.com/TheVillaSomalia/status/1940019564357570681",
+    "https://voicesofafrica.co.za/the-mogadishu-you-dont-read-about/daljirka-dahson/",
+    "https://commons.wikimedia.org/wiki/Category:Daljirka_Dahsoon",
+    "https://mapcarta.com/N4340149892"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      45.342,
+      2.03916
+    ],
+    "heading": 0.53,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N4340149892",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z faces the broad stair, star emblem and public ceremonial approach. The front bearing remains provisional at the named monument node. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t0/t02/daljirka_dahsoon_mogadishu/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "pylon": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "apron": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "plinth": {
+        "graph": "stone_granite",
+        "slot": "trim",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "emblem": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.73,
+        "metallic": 0.14
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "pylon": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "apron": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "plinth": {
+            "graph": "stone_granite",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "emblem": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.73,
+            "metallic": 0.14
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        28,
+        19,
+        46
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -32,
+        24,
+        -43
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        11,
+        4.7,
+        24
+      ],
+      "lookAt": [
+        0,
+        3.9,
+        8
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    16.700000762939453,
+    17.549999237060547,
+    16.34999990463257
+  ],
+  "actualBounds": {
+    "min": [
+      -8.350000381469727,
+      0,
+      -6.150000095367432
+    ],
+    "max": [
+      8.350000381469727,
+      17.549999237060547,
+      10.199999809265137
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 437,
+    "vertices": 979,
+    "materials": 4,
+    "bytes": 43356,
+    "sha256": "sha256:287bdbd2cd65ac5a20be641f8a4fad91ff64dcc3aa8892a3ce04383073982453"
+  }
+}

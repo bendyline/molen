@@ -1,0 +1,155 @@
+{
+  "id": "attraction_sculpture_spheres",
+  "assetId": "molen.worldgen.structure.attraction_sculpture_spheres",
+  "title": "Balance",
+  "category": "sculpture",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "Three mirror-polished stainless steel spheres balance on a low square granite plinth. The middle sphere leans right and the crown tips toward the rear.",
+  "size": [
+    2.2,
+    3.89,
+    2.2
+  ],
+  "actualBounds": {
+    "min": [
+      -1.100000023841858,
+      -0.30000001192092896,
+      -1.100000023841858
+    ],
+    "max": [
+      1.100000023841858,
+      3.5911266803741455,
+      1.100000023841858
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Y=0 is grade at the center of the plinth. The footing reaches Y=-0.3 m and the front faces +Z."
+  },
+  "scaleBasis": "The spheres measure 1.5, 1.05 and 0.7 m in diameter. The 2.2 m square plinth stands 0.45 m above grade, with a 0.03 m step at its upper edge.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "steel": "#d4d8dc",
+      "lowerSteel": "#b9bec3",
+      "granite": "#4c4f52",
+      "graniteTop": "#5c6064"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_sculpture_spheres",
+    "footprint": [
+      2.2,
+      2.2
+    ],
+    "footprintBounds": [
+      [
+        -1.1,
+        -1.1
+      ],
+      [
+        1.1,
+        1.1
+      ]
+    ],
+    "height": 3.59,
+    "buriedDepth": 0.3,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        2.1,
+        2.1
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.3,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      7,
+      7
+    ],
+    "surface": "grass",
+    "notes": "Place at true scale with open lawn on all four sides so visitors can circle the stack."
+  },
+  "limitations": [
+    "Static sculpture for viewing from ground level. The steel reflects the host environment.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        18,
+        1.7,
+        24
+      ],
+      "lookAt": [
+        0,
+        1.8,
+        0
+      ]
+    },
+    {
+      "name": "close",
+      "position": [
+        -2.4,
+        1.6,
+        3.2
+      ],
+      "lookAt": [
+        0.1,
+        1.85,
+        0
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        1.8,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 2192,
+    "vertices": 4536,
+    "materials": 2,
+    "bytes": 191508,
+    "sha256": "sha256:b55265661813d8dcd7bd33dfdb34b48e93428f9157f6ff46a13ff6856bccad80"
+  }
+}

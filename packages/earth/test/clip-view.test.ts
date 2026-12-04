@@ -1,0 +1,284 @@
+import { readFileSync } from 'node:fs';
+import { createTypeLibrary } from '@bendyline/molen-kernel/content';
+import { componentHandle, World } from '@bendyline/molen-kernel/world';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import type { EarthContent } from '../src/client/content';
+import { FLAT_ARCHIVE, FLAT_EARTH, fakeCanvas, pump, stubFrameGlobals } from './view-harness';
+
+vi.mock('@bendyline/molen-client', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@bendyline/molen-client')>();
+  const { stubCreateViewer } = await import('./view-harness');
+  return { ...actual, applyEnvironment: () => {}, createViewer: stubCreateViewer(actual) };
+});
+const { mountEarthView } = await import('../src/client/earth-view');
+beforeEach(stubFrameGlobals);
+afterEach(() => vi.unstubAllGlobals());
+
+const Vehicle = componentHandle('vehicle');
+const Transform = componentHandle('transform');
+
+function cycleContent(): EarthContent {
+  const types = createTypeLibrary([
+    JSON.parse(
+      readFileSync(
+        new URL('../../../content/entities/types/cycle.types.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  ]);
+  return {
+    types,
+    parkedVehicles: [],
+    assets: { load: async () => new Uint8Array(), loadText: async () => '' },
+    stars: async () => [],
+    packs: {
+      readBytes: async () => {
+        throw new Error('No GLBs needed for the headless recorder test');
+      },
+    },
+  } as unknown as EarthContent;
+}
+
+async function mount(
+  recording: false | { seconds: number },
+  playback?: import('../src/client/clip-playback').EarthPlaybackOptions,
+) {
+  return mountEarthView({
+    canvas: fakeCanvas() as unknown as HTMLCanvasElement,
+    terrain: FLAT_EARTH,
+    archives: { elevation: FLAT_ARCHIVE },
+    content: cycleContent(),
+    ambient: false,
+    audio: false,
+    style: { sky: false },
+    camera: { latitude: 47.6, longitude: -122.33, range: 500 },
+    recording,
+    ...(playback !== undefined ? { playback } : {}),
+  });
+}
+
+/** Record a ride on the first cycle type: ten frames idle, a minute and a half of riding. */
+async function recordRide() {
+  const view = await mount({ seconds: 5 });
+  try {
+    await pump(10);
+    const type = cycleContent().types.idsWith('vehicle')[0] as string;
+    expect(view.setMode('drive', { vehicle: type, force: true })).toBe(true);
+    await pump(60);
+    view.input.map.setVirtual('test', 'nav-forward', 1);
+    await pump(90);
+    view.input.map.clearVirtual('test');
+    const clip = view.recorder?.snapshot();
+    if (clip === undefined) throw new Error('no clip');
+    return clip;
+  } finally {
+    view.dispose();
+  }
+}
+
+it('records nothing unless asked to', async () => {
+  const view = await mount(false);
+  try {
+    await pump(10);
+    expect(view.recorder).toBeUndefined();
+  } finally {
+    view.dispose();
+  }
+});
+
+it('records a ride through the public Earth view and replays it into a passive world', async () => {
+  const view = await mount({ seconds: 5 });
+  try {
+    await pump(10);
+    const type = cycleContent().types.idsWith('vehicle')[0] as string;
+    expect(view.setMode('drive', { vehicle: type, force: true })).toBe(true);
+    await pump(60);
+    view.input.map.setVirtual('test', 'nav-forward', 1);
+    await pump(90);
+    view.input.map.clearVirtual('test');
+    const recorder = view.recorder;
+    expect(recorder?.recording).toBe(true);
+    expect(recorder?.seconds).toBeGreaterThan(2);
+    const clip = recorder?.snapshot();
+    if (clip === undefined) throw new Error('no clip');
+    expect(clip.frame.latitude).toBe(47.6);
+    expect(clip.frame.metersPerUnit).toBeGreaterThan(0.6);
+    expect(clip.duration).toBeGreaterThan(2);
+    // Getting on the cycle changed the camera rig: a cut.
+    expect(clip.cuts.length).toBeGreaterThanOrEqual(1);
+    // The ridden cycle is on the tape and moves forward over the clip.
+    const ridden = clip
+      .entitiesAt(clip.duration)
+      .find((id) => clip.get(id, 'vehicle', clip.duration));
+    if (ridden === undefined) throw new Error('no vehicle recorded');
+    const passive = new World({ tickRate: 60, devFreeze: false });
+    clip.apply(clip.duration - 1, passive);
+    const before = passive.get(ridden, Transform) as { pos: number[] } | undefined;
+    clip.apply(clip.duration, passive);
+    const after = passive.get(ridden, Transform) as { pos: number[] } | undefined;
+    expect(passive.get(ridden, Vehicle)).toBeDefined();
+    if (before === undefined || after === undefined) throw new Error('no transform');
+    const moved = Math.hypot(after.pos[0] - before.pos[0], after.pos[2] - before.pos[2]);
+    expect(moved).toBeGreaterThan(0.5);
+    // The camera rode with it.
+    const start = clip.camera(clip.duration - 1);
+    const end = clip.camera(clip.duration);
+    if (start === undefined || end === undefined) throw new Error('no camera');
+    expect(
+      Math.hypot(end.position[0] - start.position[0], end.position[2] - start.position[2]),
+    ).toBeGreaterThan(0.5);
+    // The world it applied into is a plain passive one: nothing there steps.
+    expect(passive.describeSystems()).toEqual([]);
+  } finally {
+    view.dispose();
+  }
+  expect(view.recorder?.recording).toBe(false);
+});
+
+it('plays a recording back in a second view, from the recorded camera or a chase camera', async () => {
+  const clip = await recordRide();
+  const view = await mount(false, { clip, autoplay: false });
+  try {
+    await pump(5);
+    const playback = view.playback;
+    if (playback === undefined) throw new Error('no playback');
+    // A playback view never records.
+    expect(view.recorder).toBeUndefined();
+    expect(playback.duration).toBe(clip.duration);
+    expect(playback.camera).toBe('recorded');
+    // Paused, the clock holds.
+    expect(playback.time).toBe(0);
+    await pump(10);
+    expect(playback.time).toBe(0);
+    // The view's camera is the one the player saw, at any time sought.
+    const camera = view.viewer.renderer.camera.position;
+    for (const t of [0, clip.duration / 2, clip.duration]) {
+      playback.seek(t);
+      await pump(1);
+      const recorded = clip.camera(t);
+      expect(camera.x).toBeCloseTo(recorded?.position[0] ?? Number.NaN, 6);
+      expect(camera.y).toBeCloseTo(recorded?.position[1] ?? Number.NaN, 6);
+      expect(camera.z).toBeCloseTo(recorded?.position[2] ?? Number.NaN, 6);
+    }
+    // Playing moves the clock on by the frames' time (16 ms each in the harness).
+    playback.seek(1);
+    playback.play();
+    await pump(30);
+    expect(playback.time).toBeCloseTo(1 + 30 * 0.016, 6);
+    // The chase camera rides behind the cycle the player rode, not where the player looked from.
+    playback.pause();
+    playback.setCamera('chase');
+    await pump(1);
+    const ridden = clip
+      .entitiesAt(playback.time)
+      .find((id) => clip.get(id, 'vehicle', playback.time) !== undefined) as string;
+    const at = clip.get(ridden, 'transform', playback.time) as unknown as { pos: number[] };
+    const behind = Math.hypot(camera.x - (at.pos[0] ?? 0), camera.z - (at.pos[2] ?? 0));
+    expect(behind).toBeGreaterThan(5);
+    expect(behind).toBeLessThan(40);
+    // At the end a looping playback starts again.
+    playback.setCamera('recorded');
+    playback.seek(clip.duration - 0.01);
+    playback.play();
+    await pump(3);
+    expect(playback.time).toBeLessThan(0.1);
+    expect(playback.playing).toBe(true);
+    // Without looping it stops at the end.
+    playback.setLoop(false);
+    playback.seek(clip.duration - 0.01);
+    await pump(3);
+    expect(playback.time).toBe(clip.duration);
+    expect(playback.playing).toBe(false);
+  } finally {
+    view.dispose();
+  }
+});
+
+/** Resolve `promise` while pumping frames, as a browser keeps drawing. */
+async function pumping<T>(promise: Promise<T>): Promise<T> {
+  let settled = false;
+  let value: T | undefined;
+  let failure: unknown;
+  promise.then(
+    (result) => {
+      settled = true;
+      value = result;
+    },
+    (error: unknown) => {
+      settled = true;
+      failure = error;
+    },
+  );
+  while (!settled) await pump(1);
+  if (failure !== undefined) throw failure;
+  return value as T;
+}
+
+it('draws a playback frame by frame at a fixed size, each once its ground has loaded', async () => {
+  const clip = await recordRide();
+  const view = await mount(false, { clip, autoplay: true });
+  const copies: { source: unknown; width: number; height: number }[] = [];
+  // The 2D canvas frames are copied into (the harness has no DOM).
+  vi.stubGlobal('document', {
+    hidden: false,
+    visibilityState: 'visible',
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    createElement: () => ({
+      width: 0,
+      height: 0,
+      getContext: () => ({
+        imageSmoothingEnabled: false,
+        imageSmoothingQuality: 'low',
+        clearRect: () => {},
+        drawImage: (source: unknown, _x: number, _y: number, width: number, height: number) => {
+          copies.push({ source, width, height });
+        },
+      }),
+    }),
+  });
+  try {
+    await pump(5);
+    const { createClipVideoSource } = await import('../src/client/clip-export');
+    const source = createClipVideoSource(view, {
+      width: 320,
+      height: 180,
+      fps: 10,
+      camera: 'recorded',
+      preloadStep: 1,
+      frameTimeoutMs: 5_000,
+    });
+    expect(source.frameCount).toBe(Math.floor(clip.duration * 10 + 1e-6) + 1);
+    const progress: number[] = [];
+    await pumping(
+      source.prepare?.(new AbortController().signal, (f) => progress.push(f)) as Promise<void>,
+    );
+    expect(progress.at(-1)).toBe(1);
+    // The export's size, not the canvas's layout.
+    expect(view.viewer.renderer.getViewportSize()).toEqual([320, 180]);
+    const camera = view.viewer.renderer.camera.position;
+    const signal = new AbortController().signal;
+    for (let k = 0; k < source.frameCount; k++) {
+      const frame = await pumping(source.frame(k, signal));
+      const recorded = clip.camera(Math.min(clip.duration, k / 10));
+      expect(camera.x).toBeCloseTo(recorded?.position[0] ?? Number.NaN, 6);
+      expect(camera.z).toBeCloseTo(recorded?.position[2] ?? Number.NaN, 6);
+      // Each frame is copied out of the view's own canvas at the export's size.
+      expect(copies.at(-1)).toMatchObject({ width: 320, height: 180 });
+      expect(copies.at(-1)?.source).toBe(copies[0]?.source);
+      expect(frame).toBeDefined();
+    }
+    // Flat ground, no buildings: every frame's scene was ready.
+    expect(source.incompleteFrames).toEqual([]);
+    expect(source.lastReadiness?.ready).toBe(true);
+    // Handed back: the view's own size and loop, and the playback as it was.
+    source.dispose();
+    expect(view.viewer.renderer.getViewportSize()).not.toEqual([320, 180]);
+    const before = view.playback?.time ?? 0;
+    await pump(10);
+    expect(view.playback?.playing).toBe(true);
+    expect(view.playback?.time).not.toBe(before);
+  } finally {
+    view.dispose();
+  }
+});

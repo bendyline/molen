@@ -31,8 +31,20 @@ export {
   Lifetime,
   Transform,
 } from './component';
+// The hierarchy's components: capability packages (figures) attach and parent entities with them.
+export { LocalTransform, Parent, type ParentData } from './gameplay';
 export type { Rng } from './rng';
 export { createRng, rngFromState, seedToInt } from './rng';
+// The tape records a main-thread world's entities for replay cameras and video (no SES).
+export {
+  createWorldTape,
+  estimateJsonBytes,
+  type WorldTape,
+  type WorldTapeApplyOptions,
+  type WorldTapeEvent,
+  type WorldTapeOptions,
+  type WorldTapeSlice,
+} from './tape';
 export type { AtmosphereSample } from './weather';
 export { sampleAtmosphere, Weather, weatherOf } from './weather';
 export type { WindField } from './wind';

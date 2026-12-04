@@ -116,11 +116,9 @@ export function createAircraftCockpit(model: THREE.Object3D, spec: AircraftSpec)
     return node ? model.worldToLocal(node.getWorldPosition(new THREE.Vector3())).x : 0;
   };
   powerNodes.sort((a, b) => localX(b) - localX(a));
-  add(
-    'power',
-    spec.model === 'helicopter' ? 'Collective' : 'All throttles',
-    independent ? [] : powerNodes,
-  );
+  // With a lever per engine, "all throttles" is all of those levers: the per-engine controls,
+  // added after it, own each lever's pick, and the common control needs no lever of its own.
+  add('power', spec.model === 'helicopter' ? 'Collective' : 'All throttles', [...powerNodes]);
   for (const [index, engine] of engines.entries()) {
     if (engines.length < 2) break;
     const names = independent ? [powerNodes[index] as string] : [];
@@ -416,6 +414,177 @@ export function applyAircraftControl(
       break;
   }
   return next;
+}
+
+/**
+ * Where on the throttle lever (0..1) an afterburning jet's reheat begins: its military-power
+ * detent, the kernel's `afterburnerDetent` (default 0.85). Undefined for an aircraft with no
+ * afterburner. Reheat is the same lever pushed on past the detent, not a separate control.
+ */
+export function aircraftReheatDetent(spec: AircraftSpec): number | undefined {
+  const bank = spec.engines ?? (spec.engine ? [spec.engine] : []);
+  const engine = bank.find((candidate) => candidate.afterburnerThrust !== undefined);
+  return engine === undefined ? undefined : (engine.afterburnerDetent ?? 0.85);
+}
+
+/** A throttle position as a pilot reads it. */
+export interface AircraftThrottleReading {
+  /** Dry power, 0..1: 1 at military power (the detent), or the whole lever without reheat. */
+  dry: number;
+  /** How far into the reheat range the lever is, 0..1; undefined with no afterburner. */
+  reheat?: number;
+  /** HUD text: "74%", "MIL" at the detent, "AB 60%" past it. */
+  label: string;
+}
+
+/**
+ * Read a throttle lever (0..1) as 0–100% up to military power, then the share of the reheat range
+ * beyond it: pushing the throttle "past 100%". Without an afterburner the lever is its percentage.
+ */
+export function aircraftThrottleReading(
+  spec: AircraftSpec,
+  power: number,
+): AircraftThrottleReading {
+  const lever = Math.max(0, Math.min(1, power));
+  const detent = aircraftReheatDetent(spec);
+  if (detent === undefined) return { dry: lever, label: `${Math.round(lever * 100)}%` };
+  const dry = Math.min(1, lever / detent);
+  const reheat = Math.max(0, (lever - detent) / (1 - detent || 1));
+  const percent = Math.round(reheat * 100);
+  return {
+    dry,
+    reheat,
+    label: percent > 0 ? `AB ${percent}%` : dry >= 0.995 ? 'MIL' : `${Math.round(dry * 100)}%`,
+  };
+}
+
+/**
+ * A throttle worked by held keys or buttons, which catches at an afterburner's military-power
+ * detent as a real lever does: held forward from below, the lever runs up to the detent and
+ * stays there; let go and push again to carry it on into reheat. Pulling back passes the detent
+ * freely. Absolute levers (a joystick throttle axis, an on-screen lever) do not go through this.
+ */
+export class AircraftThrottleRamp {
+  /** Lever position when the current push began; undefined while no push is held. */
+  private start: number | undefined;
+  /** True while a held push is resting against the detent. */
+  caught = false;
+
+  /**
+   * The lever after this frame. `change` is this frame's signed movement from the held control
+   * (0 when nothing is held); `detent` from aircraftReheatDetent.
+   */
+  step(power: number, change: number, detent: number | undefined): number {
+    if (!Number.isFinite(change) || change <= 0) {
+      this.start = undefined;
+      this.caught = false;
+      return change < 0 ? Math.max(0, Math.min(1, power + change)) : power;
+    }
+    this.start ??= power;
+    const next = Math.max(0, Math.min(1, power + change));
+    this.caught = detent !== undefined && this.start < detent - 1e-9 && next > detent;
+    return this.caught && detent !== undefined ? detent : next;
+  }
+}
+
+/** Flap settings the flap keys and steps move through: up, half and full. */
+export const AIRCRAFT_FLAP_SETTINGS: readonly number[] = [0, 0.5, 1];
+
+/**
+ * Hardware levers and switch positions for one frame (`PilotInput`'s fields of the same names):
+ * absolute levers 0..1 present while mapped, per-engine levers by engine position, and switch
+ * positions or flap steps since the previous frame.
+ */
+export interface AircraftHardwareInput {
+  propeller?: number;
+  mixture?: number;
+  flapLever?: number;
+  vectorLever?: number;
+  engines?: ReadonlyArray<{ power?: number; propeller?: number; mixture?: number } | undefined>;
+  gearCommand?: 'up' | 'down';
+  engineCommand?: 'on' | 'off';
+  flapSteps?: number;
+}
+
+/**
+ * Apply hardware levers and switches to an aircraft's controls through the same rules as the
+ * cockpit's own (a jet ignores a mixture lever; gear moves only in the air). Per-engine levers
+ * reach the aircraft's engines in spec order; the rest follow the common levers.
+ */
+export function applyAircraftHardware(
+  input: AircraftInputData,
+  hardware: AircraftHardwareInput,
+  spec: AircraftSpec,
+  state?: AircraftStateData,
+): AircraftInputData {
+  let next = input;
+  const control = (action: AircraftControlAction, value: number, engine?: string): void => {
+    next = applyAircraftControl(
+      next,
+      {
+        control: {
+          id: engine ?? 'common',
+          label: action,
+          action,
+          nodes: [],
+          ...(engine ? { engine } : {}),
+        },
+        value,
+      },
+      spec,
+      state,
+    );
+  };
+  if (hardware.propeller !== undefined) control('propeller', hardware.propeller);
+  if (hardware.mixture !== undefined) control('mixture', hardware.mixture);
+  if (hardware.flapLever !== undefined) control('flaps', hardware.flapLever);
+  if (hardware.vectorLever !== undefined) control('thrustVector', hardware.vectorLever);
+  const bank = spec.engines ?? (spec.engine ? [{ ...spec.engine, id: 'main' }] : []);
+  hardware.engines?.forEach((levers, position) => {
+    const engine = bank[position]?.id;
+    if (levers === undefined || engine === undefined) return;
+    // One engine is the common lever: a single-engine aircraft takes "engine 1" as its throttle.
+    const id = bank.length > 1 ? engine : undefined;
+    if (levers.power !== undefined) control('power', levers.power, id);
+    if (levers.propeller !== undefined) control('propeller', levers.propeller, id);
+    if (levers.mixture !== undefined) control('mixture', levers.mixture, id);
+  });
+  if (hardware.gearCommand !== undefined) control('gear', hardware.gearCommand === 'down' ? 1 : 0);
+  if (hardware.engineCommand !== undefined)
+    control('engine', hardware.engineCommand === 'on' ? 1 : 0);
+  if (hardware.flapSteps) {
+    const current = Number(next.flaps);
+    const settings = AIRCRAFT_FLAP_SETTINGS;
+    let index = settings.findIndex((setting) => setting >= current - 1e-6);
+    if (index < 0) index = settings.length - 1;
+    // Between settings, a step lands on the next one in its direction.
+    if (hardware.flapSteps < 0 && (settings[index] ?? 0) > current + 1e-6) index -= 1;
+    const target = settings[Math.max(0, Math.min(settings.length - 1, index + hardware.flapSteps))];
+    if (target !== undefined) control('flaps', target);
+  }
+  return next;
+}
+
+/**
+ * Turns a trim wheel's position into the flight model's trim rate: rolling the wheel trims, a
+ * still wheel holds. Keep one per flown aircraft.
+ */
+export class AircraftTrimWheel {
+  private last: number | undefined;
+  /** Trim rate -1..1 (nose up positive) for this frame; undefined while the wheel is still. */
+  rate(position: number | undefined, dt: number): number | undefined {
+    if (position === undefined || !Number.isFinite(position)) {
+      this.last = undefined;
+      return undefined;
+    }
+    const previous = this.last;
+    this.last = position;
+    if (previous === undefined || dt <= 0) return undefined;
+    const moved = position - previous;
+    if (Math.abs(moved) < 1e-4) return undefined;
+    // A quarter turn of a typical wheel (0.25 of its travel) in a second is full trim rate.
+    return Math.max(-1, Math.min(1, moved / dt / 0.25));
+  }
 }
 
 /** Transient pointer axes are mixed with keyboard/gamepad axes without latching after release. */

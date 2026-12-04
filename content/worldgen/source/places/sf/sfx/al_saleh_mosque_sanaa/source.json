@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.al_saleh_mosque_sanaa",
+  "kind": "static-structure",
+  "title": "Al-Saleh Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.al_saleh_mosque_sanaa",
+        "output": "assets/places/sf/sfx/al_saleh_mosque_sanaa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f525f40febc3749f0aadcfe8095a252c39b859e281eb6d608e6d26afb7be9a2a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

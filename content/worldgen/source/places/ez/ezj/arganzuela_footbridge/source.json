@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.arganzuela_footbridge",
+  "kind": "static-structure",
+  "title": "Arganzuela Footbridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.arganzuela_footbridge",
+        "output": "assets/places/ez/ezj/arganzuela_footbridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:efc79d6e057173c30750d13d21213cf599ee725e057080812bdbf27d55dbfc82"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/arganzuela-footbridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

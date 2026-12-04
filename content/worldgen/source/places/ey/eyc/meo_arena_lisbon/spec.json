@@ -1,0 +1,179 @@
+{
+  "id": "meo_arena_lisbon",
+  "assetId": "molen.worldgen.structure.meo_arena_lisbon",
+  "title": "MEO Arena",
+  "category": "indoor arena",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -9.0939,
+    "latitude": 38.76847
+  },
+  "sourceFacts": {
+    "opened": 1998,
+    "architecturalHeightMeters": 38.4,
+    "osmWay": 821784762
+  },
+  "visualBrief": "Broad asymmetrical oxidized-zinc ovoid roof. Low glazed rim and tapered ends recalling an inverted ship hull. Dark repeated roof bays and low attached visitor pavilion.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The low glazed visitor side represents the plaza-facing approach approximately west-southwest.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.som.com/projects/atlantico-pavilion/",
+    "https://arena.meo.pt/content/files/guia-visual-sala-meo-en.pdf#page=1",
+    "https://fig.net/resources/proceedings/2017/2017_10_INGEO/21PR_TS3-1_Henriques.pdf#page=1",
+    "https://whc.unesco.org/en/list/263/maps/",
+    "https://whc.unesco.org/en/statesparties/pt",
+    "https://mapcarta.com/pt/35964648",
+    "https://whc.unesco.org/en/list/263/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The 38.4 m height comes from SOM and is treated as the architectural rise. The OSM height has a different undocumented datum and should be checked before activation. Full plan, stairs and facade setout remain provisional."
+  ],
+  "qaCameras": [
+    {
+      "name": "zinc roof and entrance apron",
+      "position": [
+        155,
+        108,
+        172
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "opposite hull profile",
+      "position": [
+        -159,
+        100,
+        -175
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "low glazed vestibule",
+      "position": [
+        67,
+        12,
+        100
+      ],
+      "lookAt": [
+        0,
+        13,
+        29
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ey/eyc/meo_arena_lisbon/models/meo-arena.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "zinc": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.76,
+            "metallic": 0.13
+          },
+          "dark": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0.09
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "glazed": {
+            "localRef": "palette:#ffffff",
+            "name": "low interior blue-gray curtain wall",
+            "slot": "window",
+            "roughness": 0.37,
+            "metallic": 0.12
+          },
+          "skylight": {
+            "localRef": "palette:#b7c8d3",
+            "name": "dark narrow roof openings",
+            "slot": "roof",
+            "roughness": 0.43,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    147.21986389160156,
+    38.400001525878906,
+    191.60000610351562
+  ],
+  "actualBounds": {
+    "min": [
+      -73.60993194580078,
+      0,
+      -95.80000305175781
+    ],
+    "max": [
+      73.60993194580078,
+      38.400001525878906,
+      95.80000305175781
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3884,
+    "vertices": 7032,
+    "materials": 6,
+    "bytes": 303376,
+    "sha256": "sha256:e8ffad1aab3d2e9460c62e02b0c8a0c40c0bd32848bac6d0d405b86211a00321"
+  }
+}

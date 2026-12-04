@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.orange_county_convention_center_west",
+  "kind": "static-structure",
+  "title": "Orange County Convention Center West Concourse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.orange_county_convention_center_west",
+        "output": "assets/places/dj/djn/orange_county_convention_center_west/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:36dc1c55e3b0fb9f3a8ef3c9f10437f900462000c5a809e01e7c5f0493d00e8a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/orange-county-convention-center-west.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

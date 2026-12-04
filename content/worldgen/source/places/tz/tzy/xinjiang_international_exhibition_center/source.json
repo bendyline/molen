@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.xinjiang_international_exhibition_center",
+  "kind": "static-structure",
+  "title": "Xinjiang International Convention and Exhibition Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.xinjiang_international_exhibition_center",
+        "output": "assets/places/tz/tzy/xinjiang_international_exhibition_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1637495b841312f1c1308f523f271b6887304093ca90db765d8d9eb09940592b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/xinjiang-exhibition-center.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

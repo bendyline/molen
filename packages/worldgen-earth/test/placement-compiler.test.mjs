@@ -64,7 +64,7 @@ describe('placement source checks', () => {
   it('accepts every authored source record', async () => {
     const catalog = await readStructurePlacements();
     expect(() => checkPlacementSources(catalog.entries)).not.toThrow();
-  }, 30_000);
+  }, 120_000); // Reads all 7,834 source records one at a time: 5-8 s alone, past 30 s in a full run.
 
   it('rejects keys and values the compiler would refuse', () => {
     expect(placementSourceIssues({ ...hall, roof: 'slate' })).toEqual(['Unrecognized key: "roof"']);
@@ -87,6 +87,75 @@ describe('placement source checks', () => {
     expect(placementSourceIssues({ ...hall, buildingCutout: unexplained })).toEqual([
       'buildingCutout.basis: Invalid input: expected string, received undefined',
     ]);
+  });
+
+  it('keeps portals for runtime and refuses ones a walker could not use', () => {
+    const base = { id: 'base', title: 'Ground', position: [22, 0, 0], snap: 'ground' };
+    const deck = {
+      id: 'deck',
+      title: 'Observation level',
+      position: [15, 158.5, 0],
+      facing: [1, 0],
+      area: { circle: { radius: 17.6 }, rail: 1.5 },
+    };
+    const elevator = { id: 'elevator', kind: 'elevator', title: 'Elevator', stops: [base, deck] };
+    const tower = { ...hall, portals: [elevator] };
+    expect(placementSourceIssues(tower)).toEqual([]);
+    expect(runtimePlacement(tower).portals).toEqual([elevator]);
+    expect(() =>
+      createStructureIndex({
+        format: 'molen/structure-placement-data@1',
+        title: 'Portals',
+        entries: [runtimePlacement(tower)],
+      }),
+    ).not.toThrow();
+    const issues = (stops, extra = {}) =>
+      placementSourceIssues({ ...hall, portals: [{ ...elevator, ...extra, stops }] });
+    expect(issues([base, { ...deck, lift: 2 }])).toEqual([
+      'portals.0.stops.1: Unrecognized key: "lift"',
+    ]);
+    expect(issues([base, { ...deck, id: 'base' }])).toEqual([
+      'portals.0.stops.1.id: duplicate stop base',
+    ]);
+    const { area: _area, ...floating } = deck;
+    expect(issues([base, floating])).toEqual([
+      'portals.0.stops.1: a stop above 3 m needs an area to stand on',
+    ]);
+    expect(issues([base, { ...deck, position: [30, 158.5, 0] }])).toEqual([
+      'portals.0.stops.1: the stop must stand inside its area',
+    ]);
+    expect(issues([{ ...base, area: deck.area }, deck])).toEqual([
+      'portals.0.stops.0.area: a ground stop has no area',
+    ]);
+    expect(
+      issues([
+        base,
+        {
+          ...deck,
+          area: {
+            ...deck.area,
+            outline: [
+              [0, 0],
+              [1, 0],
+              [0, 1],
+            ],
+          },
+        },
+      ]),
+    ).toEqual(['portals.0.stops.1.area: give exactly one of circle or outline']);
+    expect(issues([base, { ...deck, facing: [0, 0] }])).toEqual([
+      'portals.0.stops.1.facing: facing must be a nonzero [x, z] direction',
+    ]);
+    // The runtime index refuses the same records the schema does.
+    expect(() =>
+      createStructureIndex({
+        format: 'molen/structure-placement-data@1',
+        title: 'Portals',
+        entries: [
+          runtimePlacement({ ...tower, portals: [{ ...elevator, stops: [base, floating] }] }),
+        ],
+      }),
+    ).toThrow(/invalid portals placement-check-hall: portals\.0\.stops\.1: a stop above 3 m/);
   });
 
   it('lists every failing record by its description', () => {
@@ -149,7 +218,7 @@ describe('placement compiler', () => {
       }
     }
     stream.dispose();
-  }, 30_000); // Reads every source record twice and queries the full compiled catalog under suite load.
+  }, 120_000); // Reads every source record twice and queries the full catalog: 16 s alone.
 
   it('emits deterministic files, subdivides dense regions, and matches built outputs', async () => {
     const source = await readStructurePlacements();
@@ -168,7 +237,7 @@ describe('placement compiler', () => {
     expect(
       Object.values(divided.directory.shards).reduce((sum, shard) => sum + shard.count, 0),
     ).toBe(source.entries.length);
-  }, 30_000); // Reads every source record and compiles the full catalog three times under suite load.
+  }, 120_000); // Reads every source record and compiles the full catalog three times: 10 s alone.
 
   it('indexes extended bounds and identity neighborhoods across boundaries and at the poles', async () => {
     const entry = (id, anchor) => ({

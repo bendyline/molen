@@ -1,0 +1,184 @@
+{
+  "id": "markthal_rotterdam",
+  "assetId": "molen.worldgen.structure.markthal_rotterdam",
+  "title": "Markthal",
+  "category": "covered market and housing",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 4.4869,
+    "latitude": 51.92
+  },
+  "sourceFacts": {
+    "opened": 2014,
+    "architecturalHeightMeters": 40,
+    "buildingLengthMeters": 120,
+    "buildingWidthMeters": 70
+  },
+  "visualBrief": "Apartment horseshoe around a vaulted covered market. Tensioned glazed end elevations under the arch. Grey regularly banded cladding and repeated pale window slots.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The public arch faces the Binnenrotte approach, approximately northeast. The proposed angle is provisional.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://markthal.nl/en/bezoek-markthal/gebouw/",
+    "https://www.architectuur.org/bouwwerk/688/De_Markthal.html",
+    "https://www.mvrdv.com/projects/115/markthal",
+    "https://commons.wikimedia.org/wiki/File:Markthal_Rotterdam_2024-12-02.jpg",
+    "https://whc.unesco.org/en/list/1441/maps/",
+    "https://www.canonreferences.com/arch/markthal",
+    "https://whc.unesco.org/en/list/1441/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Published overall dimensions and two exposed arch profiles set the envelope. The shortened interior uses simple abstract roof colors without reproducing the commissioned artwork. The exact building outline and thresholds remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "north market arch",
+      "position": [
+        92,
+        56,
+        131
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "south facade and housing windows",
+      "position": [
+        -92,
+        55,
+        -124
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "cable glass and vault",
+      "position": [
+        15,
+        12,
+        91
+      ],
+      "lookAt": [
+        0,
+        19,
+        32
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u15/markthal_rotterdam/models/markthal.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.09
+          },
+          "pavement": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "pane": {
+            "localRef": "palette:#b5d5d9",
+            "name": "tensioned transparent end glazing",
+            "slot": "window",
+            "roughness": 0.17,
+            "metallic": 0.04,
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              0.72,
+              0.87,
+              0.91,
+              0.28
+            ]
+          },
+          "apartment": {
+            "localRef": "palette:#ffffff",
+            "name": "apartment windows",
+            "slot": "window",
+            "roughness": 0.42,
+            "metallic": 0.05
+          },
+          "vault": {
+            "localRef": "palette:#ffffff",
+            "name": "abstract interior vault tones",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    70.02660369873047,
+    40,
+    120
+  ],
+  "actualBounds": {
+    "min": [
+      -35.013301849365234,
+      0,
+      -60
+    ],
+    "max": [
+      35.013301849365234,
+      40,
+      60
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2460,
+    "vertices": 4976,
+    "materials": 6,
+    "bytes": 212128,
+    "sha256": "sha256:b8c08545d5aa0d709cf2986abc68f4f9cf8e7192cf90ade50418409dd486c513"
+  }
+}

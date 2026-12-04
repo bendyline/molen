@@ -1,0 +1,227 @@
+{
+  "id": "mogadishu_stadium",
+  "assetId": "molen.worldgen.structure.mogadishu_stadium",
+  "title": "Mogadishu Stadium",
+  "category": "athletics and football stadium",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 45.33547,
+    "latitude": 2.06746
+  },
+  "visualBrief": "Restored open concrete athletics oval with long side terracing, red oval track, green marked football pitch, pale exterior buttresses and four tall floodlight pylons.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +X is the longitudinal pitch axis and +Z shows the main long-side grandstand. The OSM stadium way identifies the bowl, and orientation remains provisional until the oval and track are matched in native maps."
+  },
+  "sourceFacts": {
+    "opened": 1978,
+    "reopened": 2020
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://inside.fifa.com/en/advancing-football/fifa-forward/news/joyous-return-for-stadium-mogadishu-after-16-year-wait",
+    "https://sonna.so/en/article/joyous-return-for-stadium-mogadishu-after-16-year-wait",
+    "https://revenuedirectorate.gov.so/sites/default/files/gbb-uploads/2023000360SOMeng003_Fiscal%20Pulse%20.pdf#page=7",
+    "https://mapcarta.com/34490432"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      45.33547,
+      2.06746
+    ],
+    "heading": 0.22,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/34490432",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +X is the longitudinal pitch axis and +Z shows the main long-side grandstand. The OSM stadium way identifies the bowl, and orientation remains provisional until the oval and track are matched in native maps. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t0/t02/mogadishu_stadium/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "apron": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.75,
+        "metallic": 0.12
+      },
+      "turf": {
+        "localRef": "palette:#ffffff",
+        "name": "green sports turf",
+        "slot": "foundation",
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "track": {
+        "localRef": "palette:#ffffff",
+        "name": "oxide red athletics surface",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "markings": {
+        "localRef": "palette:#ffffff",
+        "name": "white sports lines",
+        "slot": "trim",
+        "roughness": 0.93,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "apron": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.75,
+            "metallic": 0.12
+          },
+          "turf": {
+            "localRef": "palette:#ffffff",
+            "name": "green sports turf",
+            "slot": "foundation",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "track": {
+            "localRef": "palette:#ffffff",
+            "name": "oxide red athletics surface",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "markings": {
+            "localRef": "palette:#ffffff",
+            "name": "white sports lines",
+            "slot": "trim",
+            "roughness": 0.93,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        166,
+        129,
+        210
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -152,
+        136,
+        -222
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        30,
+        32,
+        98
+      ],
+      "lookAt": [
+        0,
+        8,
+        11
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    237.89999389648438,
+    41.20000076293945,
+    146.25
+  ],
+  "actualBounds": {
+    "min": [
+      -118.94999694824219,
+      0,
+      -70.94999694824219
+    ],
+    "max": [
+      118.94999694824219,
+      41.20000076293945,
+      75.30000305175781
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6040,
+    "vertices": 12010,
+    "materials": 5,
+    "bytes": 507984,
+    "sha256": "sha256:b26c7c77c313c197b2973fad8ada7fd19083d1bb0e0112603f8fe3d75ff2e076"
+  }
+}

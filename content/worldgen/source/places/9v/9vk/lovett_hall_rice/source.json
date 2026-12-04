@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lovett_hall_rice",
+  "kind": "static-structure",
+  "title": "Lovett Hall, Rice University",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lovett_hall_rice",
+        "output": "assets/places/9v/9vk/lovett_hall_rice/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99e8d418aeabe2bb8d18619d1fc8c116448e9fdd5f613f3cdd06bd9b6754e1d3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/lovett.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

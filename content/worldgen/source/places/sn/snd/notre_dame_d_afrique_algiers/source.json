@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.notre_dame_d_afrique_algiers",
+  "kind": "static-structure",
+  "title": "Notre-Dame d’Afrique",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.notre_dame_d_afrique_algiers",
+        "output": "assets/places/sn/snd/notre_dame_d_afrique_algiers/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d77be6ccbf870500eed369674eca165772352f480a98c4bd3b12ac2c51ab5ba5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/notre-dame-afrique.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

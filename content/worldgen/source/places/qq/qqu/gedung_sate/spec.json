@@ -1,0 +1,249 @@
+{
+  "id": "gedung_sate",
+  "assetId": "molen.worldgen.structure.gedung_sate",
+  "title": "Gedung Sate",
+  "category": "government-office",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 107.61878,
+    "latitude": -6.90265
+  },
+  "visualBrief": "Two balanced cream-white wings, recessed arcades, broad brown tiled hipped roofs and a receding central turret with the six-part skewer finial.",
+  "size": [
+    112.9832534790039,
+    42.60000038146973,
+    78.24956893920898
+  ],
+  "actualBounds": {
+    "min": [
+      -56.30742263793945,
+      -9.600000381469727,
+      -37.912113189697266
+    ],
+    "max": [
+      56.67583084106445,
+      33,
+      40.33745574951172
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward Jalan Diponegoro and Gasibu across the northern forecourt.",
+    "origin": "Representative exterior datum 740 metres above sea level."
+  },
+  "sourceFacts": [
+    "Indonesia Travel identifies the symmetrical civic façade, layered Indonesian turret and six-part finial. The national Toponym System identifies the original governor’s office separately.",
+    "A conservation study reports 10,877.734 m² for the building.",
+    "The matching retained governor’s office footprint is a compact T-shaped plan 110.89 metres along its front."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.indonesia.travel/id/id/travel-ideas/heritage/gedung-sate",
+    "https://sinar.big.go.id/Pencarian/Detail/163720",
+    "https://repo.unwim.ac.id/31/1/Signifikansi%20Atribut%20Lantai%20Pada%20Arsitektur%20Interior%20Gedung%20Sate%20Bandung.pdf#page=18",
+    "https://mapcarta.com/W634270768",
+    "https://mapcarta.com/N11048805968",
+    "https://whc.unesco.org/en/statesparties/id/",
+    "https://repo.unwim.ac.id/31/1/Signifikansi%20Atribut%20Lantai%20Pada%20Arsitektur%20Interior%20Gedung%20Sate%20Bandung.pdf#page=18",
+    "https://jabarprov.go.id/en/berita/sambut-hut-ri-ke-81-kenali-sejarah-gedung-sate-di-museum-gedung-sate-25095",
+    "https://www.openstreetmap.org/way/634270768"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      107.61878,
+      -6.90265
+    ],
+    "heading": -3.120205540740797,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/634270768",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The site fit follows the retained eight corner T-shaped governor’s office, with exact frontage axis and separate adjacent civic buildings. The main stair uses the retained native viewer terrain."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The roof crest and sash spacing are visual estimates. The stair approach uses representative retained rendered terrain; the provincial courtyard redevelopment is represented by available city-map geometry.",
+    "Only the historical Gedung Sate building and immediate entry steps are modeled. Separate Pos museum, provincial legislature, Gasibu sports grounds, street and garden paths are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "white-wings-and-turret",
+      "position": [
+        102,
+        73,
+        140
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "north-arcade",
+      "position": [
+        11,
+        8,
+        103
+      ],
+      "lookAt": [
+        0,
+        12,
+        23
+      ],
+      "fov": 47
+    },
+    {
+      "name": "roofs-and-court",
+      "position": [
+        -98,
+        79,
+        -105
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qq/qqu/gedung_sate/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "base": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.49,
+        "metallic": 0.23
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Dark recessed arcade and sash glazing",
+        "roughness": 0.41
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "base": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.49,
+            "metallic": 0.23
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark recessed arcade and sash glazing",
+            "roughness": 0.41
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "base": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.49,
+            "metallic": 0.23
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark recessed arcade and sash glazing",
+            "roughness": 0.41
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4238,
+    "vertices": 10054,
+    "materials": 5,
+    "bytes": 416048,
+    "sha256": "sha256:5c13c2195aa25c2dc2b351b91cf99d24d653d73ab2fe0d52e0a51698bf7dbfee"
+  }
+}

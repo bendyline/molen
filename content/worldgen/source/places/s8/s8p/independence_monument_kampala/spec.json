@@ -1,0 +1,189 @@
+{
+  "id": "independence_monument_kampala",
+  "assetId": "molen.worldgen.structure.independence_monument_kampala",
+  "title": "Independence Monument",
+  "category": "monument",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.5817,
+    "latitude": 0.31551
+  },
+  "visualBrief": "A deliberately angular interpretation of the wrapped standing figure lifting a child aloft in one continuous stone silhouette, on the low stepped plinth within Speke Road's planted square. Preserve the brown concrete stepping and maintain the distinction between the original statue and wider landscaping.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z faces the photographed frontal approach to the Speke Road plinth. The historic monument node identifies the exact object. Compass pose, stair elevation and separation from the surrounding paved plaza await native checks."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 6,
+    "unveiledYear": 1962,
+    "sculptor": "Gregory Maloba",
+    "primaryMaterial": "Concrete",
+    "condition": "Gazetted National Monument"
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://visitkampala.kcca.go.ug/business_details/independence-monument",
+    "https://www.openstreetmap.org/node/1737903918",
+    "https://mapcarta.com/N1737903918",
+    "https://museums.tourism.go.ug/independence-monument/",
+    "https://commons.wikimedia.org/wiki/File:Uganda_Independence_Monument.jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.5817,
+      0.31551
+    ],
+    "heading": -0.42,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/1737903918",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z faces the photographed frontal approach to the Speke Road plinth. The historic monument node identifies the exact object. Compass pose, stair elevation and separation from the surrounding paved plaza await native checks. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s8/s8p/independence_monument_kampala/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "figure": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "concrete_panel",
+        "slot": "trim",
+        "roughness": 0.89,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "figure": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "concrete_panel",
+            "slot": "trim",
+            "roughness": 0.89,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        7.4,
+        6.15,
+        11.4
+      ],
+      "lookAt": [
+        0,
+        3.1,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -7.2,
+        5.3,
+        -10.2
+      ],
+      "lookAt": [
+        0,
+        3.1,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        2.9,
+        4.1,
+        7.3
+      ],
+      "lookAt": [
+        0,
+        4.25,
+        0.15
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    2.9600000381469727,
+    6,
+    2.78000009059906
+  ],
+  "actualBounds": {
+    "min": [
+      -1.4800000190734863,
+      0,
+      -1.340000033378601
+    ],
+    "max": [
+      1.4800000190734863,
+      6,
+      1.440000057220459
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1786,
+    "vertices": 3242,
+    "materials": 3,
+    "bytes": 140556,
+    "sha256": "sha256:4ee0eac06c28463b6974f45af62597b78089634f31049a25d11a60c77b5e9a7e"
+  }
+}

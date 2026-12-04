@@ -1,0 +1,311 @@
+{
+  "id": "bank_of_america_corporate_center_charlotte",
+  "assetId": "molen.worldgen.structure.bank_of_america_corporate_center_charlotte",
+  "title": "Bank of America Corporate Center",
+  "category": "office tower",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -80.84223,
+    "latitude": 35.22731
+  },
+  "visualBrief": "César Pelli’s Charlotte skyscraper with four slightly bowed granite-and-glass façades, green Vermont marble entrance columns, successive shoulders and a stepped fan of silver aluminum crown rods.",
+  "size": [
+    52.55559158325195,
+    268.75,
+    48.94894599914551
+  ],
+  "actualBounds": {
+    "min": [
+      -25.305591583251953,
+      -3.25,
+      -24.603073120117188
+    ],
+    "max": [
+      27.25,
+      265.5,
+      24.34587287902832
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Centre of the joined tower footprint at sea level 231.20 m in native review"
+  },
+  "sourceFacts": [
+    "The 60-story Charlotte tower opened in 1992 and stands 265.5 metres to its architectural top.",
+    "Architectural records describe Texas sunset rose granite, Vermont green marble, thermal agate, bow-shaped façades and ascending aluminum crown rods.",
+    "The structural engineer describes a 100-foot metallic crown. The visible stepped body and contained roof parts confirm the location of the shoulders.",
+    "W341587198 crosses two level-15 tile fragments. The nearby Founders Hall and Blumenthal Performing Arts Center keep separate native footprints."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/bank-of-america-corporate-center/711/",
+    "https://www.walterpmoore.com/projects/bank-america-corporate-center",
+    "https://www.focuslighting.com/bank-of-america-corporate-center",
+    "https://architecture-history.org/books/Cesar%20Pelli-%20Selected%20And%20Current%20Works.pdf#page=68",
+    "https://www.usmodernist.org/AJ/A-1993-05.pdf#page=42",
+    "https://www.historiccharlotte.org/downloads/HCI_MCM_Uptown_Walking_Tour_Final.pdf#page=6",
+    "https://www.pps.org/article/bankusa",
+    "https://www.openstreetmap.org/way/341587198",
+    "https://www.openstreetmap.org/way/341587199",
+    "https://www.openstreetmap.org/way/380092603",
+    "https://www.openstreetmap.org/way/502718738",
+    "https://www.openstreetmap.org/way/985188327",
+    "https://www.openstreetmap.org/way/985188325"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -80.84223,
+      35.22731
+    ],
+    "heading": -2.422762653948606,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/341587198",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Main plan faces North Tryon Street along +Z. The documented colonnaded public plaza entrance is on the southwest +X side beside the preserved fountain."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior window, pier and crown profiles simplify published photographic and architectural evidence. Tower height is pinned to the CTBUH architectural measurement.",
+    "The recessed plaza entrance, foundation and orientation fit normal World Explorer terrain. The model scope is the tower’s public exterior."
+  ],
+  "qaCameras": [
+    {
+      "name": "full-tower",
+      "position": [
+        194,
+        155,
+        238
+      ],
+      "lookAt": [
+        0,
+        126,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "crown-and-setbacks",
+      "position": [
+        76,
+        302,
+        -107
+      ],
+      "lookAt": [
+        1,
+        237,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dn/dnq/bank_of_america_corporate_center_charlotte/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "granite": {
+        "graph": "stone_granite",
+        "slot": "wall",
+        "roughness": 0.81
+      },
+      "trim": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.86
+      },
+      "marble": {
+        "graph": "stone_marble",
+        "slot": "trim",
+        "roughness": 0.59
+      },
+      "silver": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "roof",
+        "roughness": 0.59
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.68
+      },
+      "glass": {
+        "localRef": "palette:#4a6068",
+        "name": "cool dark office and lobby glazing",
+        "slot": "window",
+        "roughness": 0.36,
+        "baseColorFactor": [
+          0.48,
+          0.57,
+          0.6,
+          1
+        ]
+      },
+      "crownGlass": {
+        "localRef": "palette:#738289",
+        "name": "smoked crown glazing",
+        "slot": "window",
+        "roughness": 0.45,
+        "baseColorFactor": [
+          0.65,
+          0.71,
+          0.73,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "graph": "stone_granite",
+            "slot": "wall",
+            "roughness": 0.81
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.86
+          },
+          "marble": {
+            "graph": "stone_marble",
+            "slot": "trim",
+            "roughness": 0.59
+          },
+          "silver": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "roof",
+            "roughness": 0.59
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68
+          },
+          "glass": {
+            "localRef": "palette:#4a6068",
+            "name": "cool dark office and lobby glazing",
+            "slot": "window",
+            "roughness": 0.36,
+            "baseColorFactor": [
+              0.48,
+              0.57,
+              0.6,
+              1
+            ]
+          },
+          "crownGlass": {
+            "localRef": "palette:#738289",
+            "name": "smoked crown glazing",
+            "slot": "window",
+            "roughness": 0.45,
+            "baseColorFactor": [
+              0.65,
+              0.71,
+              0.73,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "graph": "stone_granite",
+            "slot": "wall",
+            "roughness": 0.81
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.86
+          },
+          "marble": {
+            "graph": "stone_marble",
+            "slot": "trim",
+            "roughness": 0.59
+          },
+          "silver": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "roof",
+            "roughness": 0.59
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68
+          },
+          "glass": {
+            "localRef": "palette:#4a6068",
+            "name": "cool dark office and lobby glazing",
+            "slot": "window",
+            "roughness": 0.36,
+            "baseColorFactor": [
+              0.48,
+              0.57,
+              0.6,
+              1
+            ]
+          },
+          "crownGlass": {
+            "localRef": "palette:#738289",
+            "name": "smoked crown glazing",
+            "slot": "window",
+            "roughness": 0.45,
+            "baseColorFactor": [
+              0.65,
+              0.71,
+              0.73,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 11109,
+    "vertices": 22033,
+    "materials": 7,
+    "bytes": 930612,
+    "sha256": "sha256:432521198a5a27fb472be462f98dc87b80840193211b0cd16827446f4afd8250"
+  }
+}

@@ -1,0 +1,403 @@
+{
+  "id": "barnes_foundation_philadelphia",
+  "assetId": "molen.worldgen.structure.barnes_foundation_philadelphia",
+  "title": "Barnes Foundation, Philadelphia",
+  "wikidataId": "Q808462",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.17271,
+    "latitude": 39.96063
+  },
+  "visualBrief": [
+    "Two low panels of warm fossil limestone and a wrapped pavilion",
+    "Long translucent raised light box over linking court",
+    "North entry beside a reflecting pool and short bridge"
+  ],
+  "sourceFacts": {
+    "heightMeters": 18.5928,
+    "heightEstimated": false,
+    "lightBoxDimensionsMeters": [
+      85.344,
+      13.817
+    ],
+    "aboveGradeFloors": 2,
+    "publishedGrossAreaSqFt": 93000
+  },
+  "actualBounds": {
+    "min": [
+      -45.753822326660156,
+      -2.8499999046325684,
+      -25.162538528442383
+    ],
+    "max": [
+      53.23974609375,
+      18.59280014038086,
+      35.6930046081543
+    ]
+  },
+  "size": [
+    98.99356842041016,
+    21.442800045013428,
+    60.85554313659668
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://twbta.com/work/cultural/the-barnes-foundation/",
+    "https://s3.amazonaws.com/barnes-images-p-e1c3c83bd163b8df/assets/R3-Design-Narrative-REV.pdf#page=8",
+    "https://www.engr.psu.edu/ae/thesis/portfolios/2015/jmb6168/buildstat.html",
+    "https://www.engr.psu.edu/ae/thesis/portfolios/2015/jmb6168/Final/NoAppendices.pdf#page=22",
+    "https://dmsabia.com/portfolio/the-barnes-foundation/",
+    "https://mapcarta.com/W183620616",
+    "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/9541/12409.png",
+    "https://opendataphilly.org/datasets/building-footprints/",
+    "https://apps.nationalmap.gov/epqs/",
+    "https://www.openstreetmap.org/way/183620616",
+    "https://www.barnesfoundation.org/school-programs/field-trips/faq",
+    "https://averyreview.com/media/pages/issues/44/lost-at-the-barnes/177ce92eee-1772703975/rustow-what-has-been-lost-at-the-barnes.pdf#page=6"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -75.17271,
+      39.96063
+    ],
+    "heading": 2.3819241049984266,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/183620616",
+    "elevationMeters": 12.11,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:62b45a84c86e312fb6cde7ee2a9135d09e8ca4e6effeda50b370da390581d3ed",
+    "note": "+X follows the long north museum wall toward the northwest Light Box cantilever. +Z faces the entrance path at the northeast side."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/dr4/barnes_foundation_philadelphia/models/barnes.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.16,
+        "roughness": 0.42
+      },
+      "lightbox": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.06,
+        "roughness": 0.61,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.92
+        ],
+        "doubleSided": true
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.21,
+        "roughness": 0.63
+      },
+      "garden": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.92
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.42
+          },
+          "lightbox": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.06,
+            "roughness": 0.61,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.92
+            ],
+            "doubleSided": true
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.21,
+            "roughness": 0.63
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.92
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.42
+          },
+          "lightbox": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.06,
+            "roughness": 0.61,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.92
+            ],
+            "doubleSided": true
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.21,
+            "roughness": 0.63
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.92
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.42
+          },
+          "lightbox": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.06,
+            "roughness": 0.61,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.92
+            ],
+            "doubleSided": true
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.21,
+            "roughness": 0.63
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.92
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The limestone panel patterns, glazing, reflecting-pool contours and tree spacing use representative exterior proportions. The approach preserves the retained paths and uses the published circulation layout."
+  ],
+  "qaCameras": [
+    {
+      "name": "north-entry-and-light-box",
+      "position": [
+        -64,
+        42,
+        106
+      ],
+      "lookAt": [
+        2,
+        8,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "two-wings-and-court",
+      "position": [
+        67,
+        99,
+        -78
+      ],
+      "lookAt": [
+        -1,
+        8,
+        1
+      ],
+      "fov": 58
+    },
+    {
+      "name": "reflecting-pool",
+      "position": [
+        -8,
+        6,
+        55
+      ],
+      "lookAt": [
+        -8,
+        6,
+        26
+      ],
+      "fov": 62
+    },
+    {
+      "name": "limestone-and-lantern",
+      "position": [
+        56,
+        19,
+        51
+      ],
+      "lookAt": [
+        20,
+        11,
+        9
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3591,
+    "vertices": 7173,
+    "materials": 6,
+    "bytes": 304952,
+    "sha256": "sha256:3b3056c61d81bc089250e1d2eb22faae7839b805447d90f0296ce9fcc5ba6092"
+  }
+}

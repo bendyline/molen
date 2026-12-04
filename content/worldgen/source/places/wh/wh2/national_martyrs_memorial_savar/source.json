@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_martyrs_memorial_savar",
+  "kind": "static-structure",
+  "title": "National Martyrs’ Memorial",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_martyrs_memorial_savar",
+        "output": "assets/places/wh/wh2/national_martyrs_memorial_savar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2cbc084f1f1476c1f949b33d20ee49e84b782fb0fd1ddd71b59fd1e0f5fd3635"
+      }
+    ],
+    "generators": [
+      {
+        "id": "savar-memorial",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/savar-memorial.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "REVIEW.md",
+      "preview.png",
+      "reference-rights/sources.json",
+      "import-report.json",
+      "draft-placement-evidence.json"
+    ]
+  }
+}

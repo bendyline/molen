@@ -1,0 +1,73 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-tca-sidestick-left",
+  "name": "Thrustmaster TCA Sidestick Airbus Edition (pilot)",
+  "maker": "Thrustmaster",
+  "kind": "stick",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "0405"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "twist-rudder",
+      "label": "Twist rudder",
+      "type": "axis",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    },
+    {
+      "id": "throttle",
+      "label": "Throttle",
+      "type": "lever",
+      "usage": "slider",
+      "role": "power"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://ts.thrustmaster.com/download/accessories/manuals/TCA_Sidestick/TCA_Sidestick_AE_User_Manual.pdf",
+    "https://github.com/MobiFlight/MobiFlight-Connector/blob/main/src/MobiFlightConnector/Joysticks/thrustmaster/t.a320_pilot.joystick.json",
+    "https://github.com/tpn/falcon-bms/blob/main/TARGET/target.tmh",
+    "https://linux-hardware.org/?id=usb:044f-0405",
+    "https://treexy.com/products/driver-fusion/database/id/usb/vid_044f/",
+    "https://testts.thrustmaster.com/download/pub/webupdate/TFlightHotas/ReleaseNote_2024_TFHT_1.txt",
+    "https://flight.wiki.gg/wiki/Thrustmaster_TCA_Sidestick_Airbus_Edition"
+  ],
+  "notes": "The manual's diagram labels the axes X and Y (0-16383), RZ (twist, 0-255) and 'Slider0 Axis' (0 at the '+' end, 255 at the '-' end), with 'Slider0 Axis 17' marking the virtual button. MobiFlight's definition for 'T.A320 Pilot' 0x044F/0x0405 lists axis ids 48, 49, 53, 54 (decimal HID usages X, Y, Rz, Slider) and buttons 1-17 (17 = 'Slider switch'). The newer TARGET target.tmh aliases A320Pilot = VID_044F&PID_0405 and A320Copilot = PID_0406. Physically it is 16 buttons (trigger + 15) plus virtual button 17. Thrustmaster driver 2020_TFHT_3 added a 'Throttle mode selector' to the control panel; its effect was not checked. flight.wiki.gg puts the virtual button at the bottom 5-10% of travel, but the manual says 20%."
+}

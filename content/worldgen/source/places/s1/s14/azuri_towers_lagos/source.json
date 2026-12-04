@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.azuri_towers_lagos",
+  "kind": "static-structure",
+  "title": "Azuri Towers",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.azuri_towers_lagos",
+        "output": "assets/places/s1/s14/azuri_towers_lagos/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:63518b76ef8aa609d5bce1d12651d7fe8d826123f36d5db9730393c9837460a1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "coordinate-control.json",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

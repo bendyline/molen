@@ -1,0 +1,199 @@
+{
+  "id": "jeddah_king_abdullah_sports_city_stadium",
+  "assetId": "molen.worldgen.structure.jeddah_king_abdullah_sports_city_stadium",
+  "title": "King Abdullah Sports City main stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 39.165096,
+    "latitude": 21.762627
+  },
+  "visualBrief": "Open oval football arena with a pale roof ring, a faceted golden mashrabiya facade and low stadium concourse.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z follows the southeast bearing of the sourced northwest–southeast pitch axis."
+  },
+  "sourceFacts": {
+    "fieldLengthMeters": 105,
+    "fieldWidthMeters": 68,
+    "fifaBidStadiumOrientationDegrees": -40,
+    "architectReportedCapacity": 60000
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.arup.com/en-us/projects/king-abdullah-sports-city/",
+    "https://idrettspolitikk.no/wp-content/uploads/2024/07/The-Saudi-Arabia-FIFA-World-Cup-2034-Bid-Book.pdf#page=42",
+    "https://www.sixconstruct.com/en/projects/king-abdullah-sports-city",
+    "https://mapcarta.com/W504162355",
+    "https://api.thesportsdb.com/venue/16052",
+    "https://en.wikipedia.org/wiki/King_Abdullah_Sports_City_Stadium",
+    "https://whc.unesco.org/en/list/1361/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      39.165096,
+      21.762627
+    ],
+    "heading": 0.6981317007977318,
+    "groundModelY": 0,
+    "datum": "terrain",
+    "source": "https://en.wikipedia.org/wiki/King_Abdullah_Sports_City_Stadium",
+    "sourceDocument": "site-reference.json",
+    "note": "The main stadium's published center is 105 m southeast of OSM way/504162355's sports-campus label. The sports campus polygon and separate training hall remain independent. The FIFA bid book publishes −40° stadium orientation, equivalent to bearings 320° and 140° at opposite ends. The draft selects 140° for local +Z."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sg/sgg/jeddah_king_abdullah_sports_city_stadium/models/golden-jewel-mashrabiya.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.44,
+            "roughness": 0.54
+          },
+          "mesh": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.53,
+            "roughness": 0.52
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "shaded stadium concourse",
+            "slot": "window",
+            "metallic": 0.1,
+            "roughness": 0.42
+          },
+          "field": {
+            "localRef": "palette:#ffffff",
+            "name": "field, pitch marking and seat colors",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.86
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "the-jewel-golden-shell",
+      "position": [
+        166,
+        91,
+        193
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "mashrabiya-and-entry",
+      "position": [
+        70,
+        12,
+        147
+      ],
+      "lookAt": [
+        0,
+        21,
+        22
+      ],
+      "fov": 54
+    },
+    {
+      "name": "open-oval-and-triangle-roof",
+      "position": [
+        -137,
+        198,
+        -188
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    255.85052490234375,
+    50.53125,
+    281.91766357421875
+  ],
+  "actualBounds": {
+    "min": [
+      -127.85052490234375,
+      0,
+      -140.95883178710938
+    ],
+    "max": [
+      128,
+      50.53125,
+      140.95883178710938
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8632,
+    "vertices": 18174,
+    "materials": 6,
+    "bytes": 761480,
+    "sha256": "sha256:f6a5dda6413441faf9019c13a437b504fac45be95e01fc62e66f80ad466b52dd"
+  }
+}

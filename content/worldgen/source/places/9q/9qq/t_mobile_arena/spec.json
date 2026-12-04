@@ -1,0 +1,117 @@
+{
+  "id": "t_mobile_arena",
+  "assetId": "molen.worldgen.structure.t_mobile_arena",
+  "title": "T-Mobile Arena",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.17833,
+    "latitude": 36.10278
+  },
+  "visualBrief": "Wide elliptical desert-colored bowl · Layered copper and sandstone ribbons · Glazed plaza face with projecting balconies",
+  "size": [
+    174,
+    42,
+    151
+  ],
+  "actualBounds": {
+    "min": [
+      -87,
+      0,
+      -71
+    ],
+    "max": [
+      87,
+      42,
+      80
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/T-Mobile_Arena",
+    "https://populous.com/projects/t-mobile-arena",
+    "https://se.ucsd.edu/seminars/las-vegas-t-mobile-arena-structural-and-tuned-mass-damper-design"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.17833,
+      36.10278
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/t_mobile_arena/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        26.099999999999998,
+        3,
+        112
+      ],
+      "lookAt": [
+        0,
+        15.96,
+        4.5
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 892,
+    "vertices": 1712,
+    "materials": 6,
+    "bytes": 75924,
+    "sha256": "sha256:a5da50998b8e3f5ffc651e67233288a2dbe77fa086653500a1fbb4fe629b2d0a"
+  }
+}

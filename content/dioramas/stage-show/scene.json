@@ -1,0 +1,802 @@
+{
+  "format": "molen/scene@3",
+  "name": "Stage show",
+  "seed": "stage-show-1",
+  "tickRate": 30,
+  "camera": { "mode": "fixed", "position": [0, 4, 14], "lookAt": [0, 1.8, -9] },
+  "entities": [
+    {
+      "id": "band-0",
+      "components": {
+        "transform": { "pos": [-3.5, 1.1, -11.5], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.75,
+          "palette": {
+            "top": "#1d1d1d",
+            "bottom": "#2b2b2b",
+            "skin": "#d7a880",
+            "shoes": "#1d1d1d"
+          }
+        }
+      }
+    },
+    {
+      "id": "band-1",
+      "components": {
+        "transform": { "pos": [0, 1.1, -11.5], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.75,
+          "palette": {
+            "top": "#1d1d1d",
+            "bottom": "#2b2b2b",
+            "skin": "#9b6548",
+            "shoes": "#1d1d1d"
+          }
+        }
+      }
+    },
+    {
+      "id": "band-2",
+      "components": {
+        "transform": { "pos": [3.5, 1.1, -11.5], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.75,
+          "palette": {
+            "top": "#1d1d1d",
+            "bottom": "#2b2b2b",
+            "skin": "#e3bd9e",
+            "shoes": "#1d1d1d"
+          }
+        }
+      }
+    },
+    {
+      "id": "dancer-0",
+      "components": {
+        "transform": { "pos": [-5, 1.1, -7.1], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "speedSource": "transform",
+          "height": 1.7,
+          "palette": {
+            "top": "#c8423a",
+            "bottom": "#3fb2a8",
+            "skin": "#9b6548",
+            "shoes": "#efe7d0"
+          }
+        },
+        "path": { "points": [[5, 1.1, -7.1]], "speed": 1.4, "loop": "pingpong", "delay": 0 }
+      }
+    },
+    {
+      "id": "dancer-1",
+      "components": {
+        "transform": { "pos": [5, 1.1, -8.9], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "speedSource": "transform",
+          "height": 1.7,
+          "palette": {
+            "top": "#f2c230",
+            "bottom": "#8a4fb5",
+            "skin": "#e3bd9e",
+            "shoes": "#efe7d0"
+          }
+        },
+        "path": { "points": [[-5, 1.1, -8.9]], "speed": 1.4, "loop": "pingpong", "delay": 45 }
+      }
+    },
+    {
+      "id": "dancer-2",
+      "components": {
+        "transform": { "pos": [-5, 1.1, -7.1], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "speedSource": "transform",
+          "height": 1.7,
+          "palette": {
+            "top": "#3fb2a8",
+            "bottom": "#c8423a",
+            "skin": "#704a38",
+            "shoes": "#efe7d0"
+          }
+        },
+        "path": { "points": [[5, 1.1, -7.1]], "speed": 1.4, "loop": "pingpong", "delay": 90 }
+      }
+    },
+    {
+      "id": "dancer-3",
+      "components": {
+        "transform": { "pos": [5, 1.1, -8.9], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "speedSource": "transform",
+          "height": 1.7,
+          "palette": {
+            "top": "#8a4fb5",
+            "bottom": "#f2c230",
+            "skin": "#d7a880",
+            "shoes": "#efe7d0"
+          }
+        },
+        "path": { "points": [[-5, 1.1, -8.9]], "speed": 1.4, "loop": "pingpong", "delay": 135 }
+      }
+    },
+    {
+      "id": "footlight-0",
+      "components": {
+        "transform": { "pos": [-5, 1.18, -5.7], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.16, 0.2] },
+          "materialRef": "palette:#ffe2a8",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "footlight-1",
+      "components": {
+        "transform": { "pos": [-3, 1.18, -5.7], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.16, 0.2] },
+          "materialRef": "palette:#ffe2a8",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "footlight-2",
+      "components": {
+        "transform": { "pos": [-1, 1.18, -5.7], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.16, 0.2] },
+          "materialRef": "palette:#ffe2a8",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "footlight-3",
+      "components": {
+        "transform": { "pos": [1, 1.18, -5.7], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.16, 0.2] },
+          "materialRef": "palette:#ffe2a8",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "footlight-4",
+      "components": {
+        "transform": { "pos": [3, 1.18, -5.7], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.16, 0.2] },
+          "materialRef": "palette:#ffe2a8",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "footlight-5",
+      "components": {
+        "transform": { "pos": [5, 1.18, -5.7], "rot": [0, 0, 0, 1] },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "primitive": { "size": [0.3, 0.16, 0.2] },
+          "materialRef": "palette:#ffe2a8",
+          "shadows": { "cast": true, "receive": true }
+        }
+      }
+    },
+    {
+      "id": "audience-0",
+      "components": {
+        "transform": { "pos": [-1.6709, 0.85, 2.0744], "rot": [0, 0.997198, 0, 0.074803] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.7917472346220165,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#c8423a",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-1",
+      "components": {
+        "transform": { "pos": [-1.1571, 0.45, 1.1722], "rot": [0, 0.998397, 0, 0.056601] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.child",
+          "facing": "manual",
+          "height": 1.3,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#3fb2a8",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-2",
+      "components": {
+        "transform": { "pos": [3.123, 0.45, 0.2822], "rot": [0, -0.986862, 0, 0.161565] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.580790424044244,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#efe7d0",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-3",
+      "components": {
+        "transform": { "pos": [-3.4711, 1.65, 3.5393], "rot": [0, 0.990898, 0, 0.134617] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.child",
+          "facing": "manual",
+          "height": 1.3,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#f2c230",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-4",
+      "components": {
+        "transform": { "pos": [-3.7448, 0.45, -0.2495], "rot": [0, 0.97963, 0, 0.20081] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.603205461986363,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#5b7fb5",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-5",
+      "components": {
+        "transform": { "pos": [-2.5967, 0.45, 0.6203], "rot": [0, 0.991325, 0, 0.131435] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5860167499398814,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#8a4fb5",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-6",
+      "components": {
+        "transform": { "pos": [4.1415, 1.25, 2.0115], "rot": [0, -0.983867, 0, 0.178903] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.7006003190297634,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#6f9a4a",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-7",
+      "components": {
+        "transform": { "pos": [-3.4455, 1.25, 2.4357], "rot": [0, 0.989314, 0, 0.145798] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.6939146362477915,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#c8423a",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-8",
+      "components": {
+        "transform": { "pos": [5.9977, 0.85, -2.0719], "rot": [0, -0.937029, 0, 0.349252] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.699382192757912,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#3fb2a8",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-9",
+      "components": {
+        "transform": { "pos": [-5.1344, 0.45, -2.6856], "rot": [0, 0.942304, 0, 0.33476] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5604783602058887,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#efe7d0",
+            "bottom": "#53677b",
+            "skin": "#e3bd9e",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-10",
+      "components": {
+        "transform": { "pos": [-2.6071, 0.85, 1.7352], "rot": [0, 0.992914, 0, 0.118839] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.6681080708047376,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#f2c230",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-11",
+      "components": {
+        "transform": { "pos": [3.9012, 2.05, 4.4422], "rot": [0, -0.990044, 0, 0.140761] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.6745732361916452,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#5b7fb5",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-12",
+      "components": {
+        "transform": { "pos": [2.1098, 1.65, 4.0274], "rot": [0, -0.996779, 0, 0.080192] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.80620055119507,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#8a4fb5",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-13",
+      "components": {
+        "transform": { "pos": [-4.539, 2.85, 6.3483], "rot": [0, 0.989683, 0, 0.143275] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.558415491064079,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#6f9a4a",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-14",
+      "components": {
+        "transform": { "pos": [2.4497, 0.85, 1.8042], "rot": [0, -0.993792, 0, 0.11125] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.662701112171635,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#c8423a",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-15",
+      "components": {
+        "transform": { "pos": [3.2712, 0.85, 1.3841], "rot": [0, -0.988381, 0, 0.151999] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.7286012841854246,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#3fb2a8",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-16",
+      "components": {
+        "transform": { "pos": [2.0814, 0.45, 0.8742], "rot": [0, -0.99461, 0, 0.103687] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5728969836840407,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#efe7d0",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-17",
+      "components": {
+        "transform": { "pos": [-2.6972, 1.65, 3.8495], "rot": [0, 0.994654, 0, 0.103267] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.8361024479614572,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#f2c230",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-18",
+      "components": {
+        "transform": { "pos": [-6.1351, 0.85, -2.5681], "rot": [0, 0.928333, 0, 0.37175] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.837278382666409,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#5b7fb5",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-19",
+      "components": {
+        "transform": { "pos": [5.2519, 0.45, -3.2872], "rot": [0, -0.931714, 0, 0.363193] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.5909599325619639,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#8a4fb5",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-20",
+      "components": {
+        "transform": { "pos": [4.5307, 0.85, 0.3776], "rot": [0, -0.974787, 0, 0.22314] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.adult",
+          "facing": "manual",
+          "height": 1.777504013106227,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#6f9a4a",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    },
+    {
+      "id": "audience-21",
+      "components": {
+        "transform": { "pos": [1.8807, 1.25, 3.0536], "rot": [0, -0.997007, 0, 0.077311] },
+        "renderable": {
+          "kind": "figure",
+          "ref": "procedural",
+          "lod": 1,
+          "shadows": { "cast": true }
+        },
+        "figure": {
+          "preset": "human.child",
+          "facing": "manual",
+          "height": 1.3,
+          "speedSource": "transform",
+          "palette": {
+            "top": "#c8423a",
+            "bottom": "#53677b",
+            "skin": "#704a38",
+            "shoes": "#42494b"
+          }
+        },
+        "figureIntent": { "mode": "sit" }
+      }
+    }
+  ]
+}

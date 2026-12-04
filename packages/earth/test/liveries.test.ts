@@ -104,3 +104,49 @@ it('uses the latest aircraft livery when its model finishes loading', async () =
   aircraft.dispose();
   vehicles.dispose();
 });
+
+it("keeps a host's markings through repaints and a new livery, and takes them off on request", () => {
+  const kind = 'molen.entities.vehicle.sedan';
+  const catalog = ENTITY_TYPES.component<LiveryData>(kind, 'livery');
+  const other = catalog.variants.find(
+    (v) => v.id !== catalog.selected,
+  ) as LiveryData['variants'][number];
+  const vehicles = new EarthVehicles({
+    root: new THREE.Group(),
+    sampleHeight: () => 0,
+    types: ENTITY_TYPES,
+    loadModel: () => new Promise(() => {}),
+  });
+  const logo = {
+    role: 'title',
+    graphic: {
+      aspect: 3,
+      shapes: [
+        {
+          color: '#1f7a7a',
+          points: [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ] as [number, number][],
+        },
+      ],
+    },
+  };
+  const id = vehicles.spawn(kind, [0, 0, 0], 0, { markings: [logo] }) as string;
+  const markings = () => vehicles.world.get(id, Livery)?.markings;
+  expect(markings()).toEqual([logo]);
+  vehicles.setColor(id, '#abcdef');
+  expect(markings()).toEqual([logo]);
+  vehicles.setLivery(id, other.id);
+  expect(vehicles.world.get(id, Livery)?.selected).toBe(other.id);
+  expect(markings()).toEqual([logo]);
+  expect(vehicles.setMarkings(id, [])).toBe(true);
+  expect(markings()).toBeUndefined();
+  expect(vehicles.setMarkings(id, [logo])).toBe(true);
+  expect(markings()).toEqual([logo]);
+  // The type's own livery is never touched.
+  expect(ENTITY_TYPES.component<LiveryData>(kind, 'livery').markings).toBeUndefined();
+  vehicles.dispose();
+});

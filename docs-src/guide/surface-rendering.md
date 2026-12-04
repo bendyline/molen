@@ -160,7 +160,10 @@ Roads overlap wherever they meet: at a junction, at the corners of their sidewal
 median. Their paving never shares a plane there, or which road drew on top would change pixel by
 pixel as the camera moved: the widest road keeps its nominal heights, and each road overlapping
 another sits one or more 2 mm steps lower, asphalt, sidewalks, curbs and paint alike
-(`SurfaceNetwork.stackRoads`). A mapped line that would lie on itself becomes separate roads: where
+(`SurfaceNetwork.stackRoads`). There are four levels; where a crowded road finds them all held, it
+shares the one whose roads lie beside the fewest meters of it, so a busway mapped down an avenue's
+median lane shares a level with a side street at one crossing, never with the avenue along its
+length. A mapped line that would lie on itself becomes separate roads: where
 it doubles back more sharply than a band can miter, as two one-way carriageways joined where a
 divided road narrows do, and at the vertex its own end returns to, as a cul-de-sac mapped up the
 street and round a loop back to its middle does. A stall line two parking bays share is painted once.
@@ -218,6 +221,11 @@ hydrants (1,200 boxes) and mailboxes and bins (4,800) have
 per-tile budgets of their own, enough to furnish every street of a dense suburban tile.
 Placement is fixed per road, skips junctions, buildings and other roads, and draws in the same
 instanced box batch as the lights (`streetFurniture` in the surface stats).
+
+Lamps and utility poles stand on the ground, so none is placed where a deck would pass through
+it: under a bridge's slab lower than the lamp's head (a mast arm stands about 7.5 m, a post-top
+5 m, a pole 9 m), or inside the solid fill of an approach ramp beside the road. Lines are not
+strung through a deck between two poles either. Lamps under a high viaduct stay.
 
 `TERRAIN_SURFACE_STYLES` provides immutable presets. Pass a custom `TerrainSurfaceStyle` to
 change colors, inferred road widths, sidewalk width, and defaults for each detail class:
@@ -298,6 +306,14 @@ await surfaces.setOptions({
   layout checks keep bays out of mapped aisles, holes, buildings and water. Cars are drawn from
   `details.parkedVehicles`, a list of `{ id, spec }` a host builds from loaded vehicle types (the
   world explorer uses the `molen.entities` pack's, in type order); without it no cars are parked.
+- A bridge's mapped outline is not paved land. OpenStreetMap outlines many bridges
+  (`man_made=bridge`), and the Protomaps basemap files that outline as a `pedestrian` land-use
+  area, so it was once paved at ground level under the deck: a pale strip across the road or
+  river beneath. A package's visual layers drop a pedestrian polygon when at least half of it
+  (`TERRAIN_BRIDGE_OUTLINE_SHARE`) lies within a bridge way's carriageway half width plus
+  `TERRAIN_BRIDGE_OUTLINE_MARGIN` world units (`withoutTerrainBridgeOutlines`), for land colors,
+  paved areas and scatter alike. Plazas a footbridge merely lands in score far lower; other land
+  under a deck (a parking lot under a viaduct) is never dropped.
 - Some basemaps omit parking polygons. Service-aisle pairs can infer pavement inside mapped
   commercial/retail sites, near large buildings outside mapped residential areas, or with explicit
   `parking_aisle` metadata. These pairs can be angled and 9–60 world units apart, with at least
@@ -310,13 +326,28 @@ await surfaces.setOptions({
   land use. This covers office loops and small entrance courts without paving an entire property.
   Faces must be 80–12,000 square units and no more than 240 units across. Junctions tolerate up to
   0.6 units of source simplification error; larger gaps and clipped tile boundaries remain open.
-  Tagged driveways, alleys, unpaved roads, bridges,
+  Tagged driveways, alleys, unpaved roads, alleys a style draws unpaved, bridges,
   tunnels and other road layers do not supply inference geometry.
 - Inferred areas are clipped to the site or tile and cut around buildings, water, existing parking,
   and mapped vegetation, playgrounds and sports fields. New loop fills also exclude residential
   land use. This is a visual inference, not surveyed parking geometry; disable `inferParking` to
   use only mapped lots. Large unclassified buildings can still be mistaken for commercial premises,
   and repeated aisle patterns can occur in residential developments too.
+- `unpavedAlleys: true` on a style draws residential back alleys as dirt lanes, with wheel ruts
+  and ragged edges, for regions where most alleys are unpaved (the world explorer sets it for
+  Yuma). Few tiles say which service road is an alley: the Protomaps basemap keeps OpenStreetMap's
+  `service` subtype only on railways and carries no `surface`, so an alley, a driveway and a
+  parking aisle all arrive as an unnamed `service` line. Each 8 m of such a lane is judged from
+  what lies around it: a street roughly parallel on each side and the two at most 170 m apart, or
+  one such street with homes on both sides of the lane; footprints of homes or residential land
+  beside it; and no commercial, school, parking or similar land, no large footprint, and no
+  parallel aisle within 25 m. Short flips are smoothed away, and an apron past the edge of a
+  street the alley leaves stays paved. A lane tagged `service=alley` skips the parallel-street
+  test; a named lane, or one tagged `driveway`, `parking_aisle` or a hard `surface`, is never an
+  alley, and a lane with nothing mapped around it stays paved. A tile holds only its own piece of
+  a lane that crosses its edge, and judges it from what lies near it, so neighboring tiles mostly
+  agree where they meet; over central Yuma about 4% of those crossings still change surface at
+  the tile edge. Off by default.
 - Circa 1910 uses earth-colored roads, narrower inferred widths, and wheel tracks. Its defaults
   omit road paint, sidewalks, signals, streetlights, parking stripes, and modern parked cars.
   It retains the **present-day map layout and buildings**; this is an art treatment rather than
@@ -335,7 +366,11 @@ decks, slabs, barriers and supports, at heights that clear whatever they cross (
 descent to the roads joined to it there, which climb on retaining walls with a parapet along
 any drop of a meter or more. Curved profiles follow distance along the mapped road. Barriers
 sit outside paved shoulders and open at merges where the adjoining carriageway is at the same
-height; edge paint also clears these openings. Traffic uses the same grading samples.
+height; edge paint also clears these openings. They also open wherever another way, a footpath
+or stair included, meets the deck across its edge at the deck's height (more than 25° to it),
+so walkways joining a footbridge pass through its rail, and their own rails stop at its edge.
+Footbridges mapped side by side at one height are one wide walkway, with no rail between them;
+a sidewalk mapped alongside a road bridge leaves the road's rail whole. Traffic uses the same grading samples.
 Surveyed deck heights and authored bridge connections take precedence. Inferred grades depend
 on the available tile geometry and terrain, so they are not surveyed engineering profiles.
 Crossing paint, inferred sidewalks, signal placement and parking occupancy are decorative,
@@ -470,6 +505,24 @@ the terrain, everything draped on it and everything that drives on it agree:
   road's own direction, weighted toward the point: bumps shorter than a block go, the hill
   stays. It is read from one elevation level, two below the finest (about the resolution
   elevation is surveyed at), so every tile and every level of detail gets the same answer.
+- **Ends.** Where a road stops (no other road carries on from its end within 60 degrees of
+  straight on) its profile reads nothing past the end, and the road comes to the ground at its
+  end. A street that ends at a road cut into a hillside otherwise read the cutting's face
+  beyond it, and a road at a tunnel's mouth the hill over the bore, and each arrived meters
+  high: a hump in the road it joined, a ramp up to the portal. On a plain slope nothing
+  changes. A bridge carries a road on, so the road at an abutment reads on as before.
+- **Divided roads.** The two carriageways of one road are graded to one bench: each takes the
+  mean of its own profile and the other's across from it. Each read its profile along its own
+  line, so on a hillside the uphill one stood meters above the other a lane's width away,
+  closer than the ground grid can step, and both were drawn tilted across the slope between
+  them (Cabrillo Highway south of the Tom Lantos Tunnels: 18-25 degrees of crossfall). The two
+  are told by the map: one-way ways with the same class and the same name or route number,
+  that are not ramps, running side by side. They are leveled fully while their graded edges are
+  within 12 m, less and less up to 30 m, and by no more than 4 m each, so a split-level
+  motorway keeps what is left of its step. What meets a leveled carriageway meets it where it
+  now is: a street comes to the junction over its last 30 m, a way lying on the carriageway
+  (it joins, crosses or merges) takes its height there, and a lane along its edge runs level
+  with it. A tunnel's bore starts at the height its carriageway arrives at.
 - **Cross-section.** The road is level from edge to edge at that height: the carriageway with
   its curbs and sidewalks, a freeway with its shoulders, a track with its ballast.
 - **Bench.** A road draped on the ground grid is only as level as the grid vertices around
@@ -478,9 +531,25 @@ the terrain, everything draped on it and everything that drives on it agree:
   and 21 m; at Ultra, half as much.
 - **Between roads** the nearest one decides. Two streets on one slope each keep their own
   bench and the block between them takes up the difference, as a graded city block does.
+- **Triangles.** Each cell of the ground grid is drawn as two triangles split along whichever
+  diagonal joins the closer heights, so a bench's edge or a bluff running diagonally across the
+  grid lies along triangle edges. With one diagonal everywhere, the edge zigzagged through every
+  cell it crossed, and a road or track beside it rode a sawtooth: the BNSF tracks along the
+  foot of Seattle's waterfront bluff rose and fell by 1-3 m every 13 m. The mesh, the draped
+  roads and land cover, and every height query (`renderedGroundSampler`, the stream's
+  `sampleSurfaceHeight`) make the same choice.
 - Bridges and tunnels are not graded for (the ground under a deck is the river's or the lower
   road's), nor are footpaths, which take the ground as they find it. Mapped water keeps its
-  bed beside a road. No point moves more than 12 m.
+  bed beside a road.
+- **Depth.** Beside a road the ground is cut or filled as far as the level cross-section asks,
+  up to 40 m (`maxBenchChange`): along a slope steeper than one in two the edge of the bench
+  is more than a dozen meters off the hill, and held to 12 m the road was drawn tilted
+  instead. Past the end of a road, where nothing runs beside the ground moved, no point moves
+  more than 12 m (`maxChange`): the hill over a tunnel's mouth is not dug back to road level.
+- **Cuttings.** A way that runs into a tunnel goes down a cutting to its portal (see
+  [Tunnels](#tunnels)): below its profile by as much as the bore needs at the portal, and less
+  by its class's grade every meter back from it. A footpath into a tunnel is graded along its
+  cutting too.
 
 Grading runs for the two finest feature levels, where the rendered grid is no coarser than
 28 m between vertices; coarser tiles are seen from too far to tell. Adjacent tiles agree on
@@ -511,6 +580,10 @@ Every inferred bridge gets a height profile, and so does every road that has to 
 - A deck falls away from a crossing no faster than its class allows: 5% for a freeway, 7% for
   its ramps, 6 to 8% for streets, 10% for service roads and footpaths, 3% for heavy rail and
   as stairs do for steps. Breaks in grade are rounded over about 20 m.
+- Where a deck's ends stand farther apart in height than half its class's grade covers (a
+  viaduct down a hillside), it may fall as steeply as the line between its ends plus half its
+  class's grade. Held to its class alone, such a viaduct reached its foot stories up, and the
+  streets and parking aisles there climbed to meet it.
 - A road climbing to a structure fits beneath every deck that passes over it, its own
   bridge's or another's: it stands no higher there than leaves the deck its clearance, and
   comes down to that as steeply as 25% if it must. A deck is never raised to clear a road that
@@ -563,8 +636,11 @@ coarsest grid that is leveled. A host with its own transform (an airport's level
 the road grading first; `composeEarthGroundGrading(roads, airports)` from
 `@bendyline/molen-earth/client` does that. The pieces are public for custom hosts:
 `createTerrainRoadGrading` and `withTerrainRoadGrading` (client), and the pure
-`gradeRoadEarthworks`, `roadProfileHeight` and `gradeTransportSeparations` (kernel), which need
-neither three.js nor a tile stream.
+`gradeRoadEarthworks`, `roadProfileHeight`, `roadProfiles` and `gradeTransportSeparations`
+(kernel), which need neither three.js nor a tile stream. `gradeRoadEarthworks` reads the lines
+it is given together (ends, divided roads); a host that grades line by line with
+`beginRoadEarthworks` passes `profiles: roadProfiles(reference, lines, roadOpenEnds(...))` to
+get the same.
 
 Both passes do their heavy part in the elevation worker when the stream has one: the ground by
 the source's `gradeEarthworks`, a tile's bridges by its `gradeSeparations`. The main thread
@@ -602,23 +678,186 @@ camera does not hold a frame. A town tile's earthworks take 3 to 10 ms in all; a
 interchange and its surroundings, 10 to 60 ms a tile, and the densest in Seattle 300 ms. A
 grading that no tile still waits for stops.
 
+## Street widths
+
+Most basemaps keep a road's class and drop its width and lane count, so a street is drawn as
+wide as its class: every trunk road 12 m and four lanes, every residential street 6 m, with a
+sidewalk where the frontage is built up. Where streets are narrower than that, the houses along
+them end up standing in the road. Singaraja, Bali, is an example: its trunk road runs between
+walls about 13 m apart, and its kampung lanes are a few meters wide.
+
+`createTerrainPackageSemanticLayers` (and so `mountEarthView` and world explorer) fits each
+street the map gives no width to between the footprints that line it:
+
+- **Width.** Every 3 m along the street, the nearest wall is found on each side, and the asphalt
+  stops 0.6 m short of the nearer one. The street stays centered on its mapped line. Widths come
+  in whole meters, never narrower than a floor for the class: 6 m on a trunk or primary road,
+  5 m on a secondary road, 4.5 m on a tertiary road, 3 m on a residential street or living
+  street.
+- **Stretches.** A narrowing is held 12 m past the walls that need it, and a stretch shorter than
+  30 m takes its narrower neighbor's width, so a street does not change width lot by lot. A road
+  that changes width part way is drawn as pieces that meet end to end.
+- **Everything agrees.** The fitted width is written as the road's `width`, which the painter,
+  sidewalks, street furniture, traffic lanes, scatter and infill all read. A two-way street
+  fitted to a width that would read as three lanes (8.25 to 11.5 m) is drawn with two, not three
+  around a turning lane.
+- **Footprints still in the road.** Where the floor keeps the street wider than the gap, the
+  corners of a building that stand in the street are moved out to its edge. A building the mapped
+  line runs through is clipped. One that would lose half its area or more is dropped.
+
+Left as mapped: roads with a mapped `width` or `lanes`, bridges and the roads graded up to them,
+tunnels, roads on another `layer`, ramps, motorways, service roads, paths and rails. Buildings
+raised off the ground (skybridges, upper floors over an arcade) and tiles whose footprints are
+generalized are ignored.
+
+The fit runs on the graded tile in slices of about 2 ms, like the grading. Over Qualla's zoom-13
+tile of Singaraja it takes about 23 ms in all, and 21 ms for a zoom-15 tile there with every
+footprint. On that zoom-15 tile, the share of points along a street with a wall more than
+0.25 m into the carriageway fell from 20% to none on the trunk road, from 39% to 0.7% on
+residential streets and from 71% to 1.3% on living streets.
+
+`streetFit: false` turns it off; in world explorer, compare with `?streetFit=0`. The kernel
+functions are `withTerrainStreetsFitted` (in one go) and `withTerrainStreetsFittedSliced`.
+
 ## Tunnels
 
 World explorer and `mountEarthView` render mapped `tunnel: true` corridors in Human mode.
-Roads, paths and railways receive an open-ended floor, walls and ceiling. Portal cuts remove
-terrain and draped paving only below the bore ceiling, leaving the hill above it intact.
+Roads, paths and railways receive an open-ended floor, walls and ceiling, and what each carries
+goes on through it: a railway's track, a road's lane lines and curbs, lamps on the walls or the
+roof. Portal cuts remove terrain and draped paving only below the bore ceiling, leaving the hill
+above it intact.
 Visible mesh collision includes the lining. World explorer's free flight slows near the ground,
 can descend to 2 m above a road, and uses the bore floor and ceiling while underground.
 Aircraft ground support also uses the bore floor at the aircraft's altitude; its existing body
 collision still determines whether an aircraft fits.
 
 The Seattle PMTiles fixture contains `is_tunnel` centerlines for the Mount Baker Ridge road and
-bicycle/pedestrian tunnels. It supplies neither surveyed floor elevations nor clearances.
-The default infers a straight grade between terrain heights at the complete route's endpoints,
-with 6.5 m road, 6 m rail and 3.5 m path clearance and the existing transport width defaults.
-These are approximate interiors, not surveyed tunnel geometry. Semantic providers can supply
+bicycle/pedestrian tunnels. It supplies neither surveyed floor elevations nor clearances, and
+neither does any basemap (Protomaps drops OSM's `layer`), so a bore's depth is inferred, with
+6.5 m road, 6 m rail and 3.5 m path clearance and the existing transport width defaults. These
+are buildable interiors, not surveyed tunnel geometry. Semantic providers can supply
 `tunnelFloorElevation` (absolute world Y) and `tunnelClearance`; the MVT decoder accepts
 `tunnel_floor_elevation` and `tunnel_clearance`/`tunnel_height`, or configurable property names.
+
+A map draws only the covered stretch as a tunnel; the road before it runs down a cutting that no
+elevation model holds. Graded from the ground at one portal to the ground at the other, a bore
+under a level city stood on the surface as a 6.5 m concrete box, and a street dipping under a
+motorway at grade was a box across the motorway. The inference, in
+`@bendyline/molen-terrain/kernel` (`findTerrainTunnelPortals`, `terrainTunnelCutting`,
+`terrainTunnelBoreProfile`), is now the engineer's:
+
+- **Cuttings.** Where a road grading runs (see [Road grading](#road-grading)), the way into
+  each portal is cut down to it: by the bore's clear height, 1.5 m of cover
+  (`TERRAIN_TUNNEL_COVER`) and its pavement where the ground is level, by less or nothing where
+  a hillside closes over the bore within 15 m of the portal (`TERRAIN_TUNNEL_PORTAL_ZONE`), and
+  no deeper than the approach can climb back from at its grade (8% for a road, 4% for a
+  railway, 1 in 12 for a path: `TERRAIN_TUNNEL_GRADE`) before it must be on the ground. A
+  junction, a way crossing it at grade, a bridge it goes on over, or the edge of what the tile
+  and its neighbors show hold it there; another tunnel does not. Each portal's answer reads only
+  what lies near it, so tiles that share a portal cut it alike.
+- **Bores.** A bore's floor starts at its portals' cuttings (`tunnelPortalGround` of the road
+  grading) or, without one, on the ground. Between them it keeps its clear height and the cover
+  under the ground, climbing and falling no faster than its grade: under a hill that is the
+  straight grade between its portals, as before; under level ground it goes down and back up.
+- **Bridges into portals.** Tunnels take no part in grade separation, so a bridge that ends at a
+  portal had nothing joined to its end there: it was a free end, held 6 m over the ground, and the
+  deck stood as a wall over the tunnel's mouth (CA 1's Tom Lantos Tunnels, southbound off the
+  Devil's Slide bridges). The grading is told where tunnels open (`GradeSeparationOptions.portals`,
+  by default the ends of the tunnels among its ways; a `RoadSeparationRequest` carries them as
+  `portals`), and a deck that ends at one lands on the ground at the portal plus its pavement,
+  where the bore's floor begins. Graded over a reference ground, such a deck is not moved onto
+  the ground a tile draws near that landing (its samples' `anchor` is 0), since the bore's floor
+  is not moved either.
+- **Open stretches.** Where a bore still cannot get under (an approach cut short by a junction
+  at its mouth, a hillside that closes over it only some way in, no grading at all), it is an
+  open cutting: retaining walls to the ground and a 0.9 m parapet, no roof, the ground opened
+  over it. Where a way crosses such a stretch at grade, the roof stays as a lid 0.4 m under the
+  way's ground, at whatever clear height that leaves: neither ever stands over the ground, which
+  is where the boxes were. A face closes the ground above a roof at each portal and wherever an
+  open stretch meets a covered one. Cuttings come from the road grading, which runs only where
+  the rendered grid is 28 m or finer; where a package's finest tiles render a coarser one (roads
+  that end at zoom 13, at a quality that caps the grid), its short underpasses are open stretches
+  and lids.
+- **Cuttings hold their ground.** Within a cutting's own carriageway (and at least three
+  quarters of a grid cell) its floor is the ground, whatever the roads beside it want. Weighed
+  against them, a carriageway at grade 9 m away held the Eastern Distributor's cutting at half
+  its depth.
+- **Troughs.** The ground is drawn on a grid, and where a cutting ends it slopes across a cell,
+  16 m on a city tile at default quality. Cut down to the portal, that slope lay over the bore:
+  its first stretch stood bare as a box, and a street or railway crossing over it was drawn down
+  the slope and through it. So a cutting stops short of its portal, far enough that no vertex it
+  holds shares a cell with ground past the portal (`terrainTunnelCutStart`: three quarters of a
+  cell or the way's own footprint, a cell's diagonal, a station and a meter). The trough begins a
+  cell and a half before that, where the ground has come down to the cutting's floor, so the way
+  meets the trough's floor without a step (`terrainTunnelTroughLength`: about 64 m on a 16 m grid,
+  35 m on an 8 m one, never more than 96 m). The last of the approach becomes a trough. The road grading
+  (`tunnelApproaches`, applying `withTerrainTunnelApproaches`) hands that stretch to the tunnel
+  as a piece marked `tunnelOpen`. The painter then leaves it, traffic runs on its floor, and the
+  bores build it as walls with a parapet over the ground beside each, open to the sky and never
+  roofed, with a lid where a way crosses. It begins at the cutting's floor where the cutting
+  stops (`terrainTunnelTroughEnd`) and meets its tunnel end to end at the portal, so the roof
+  still begins where the map's tunnel does. The ground at the portal and over the bore is left
+  as the map has it. Between two tunnels (an underground station mapped without the tunnel) each
+  end is a trough, and neither cutting digs into the other's trough. A stretch shorter than two
+  troughs is all trough: Wolli Creek's 84 m between the Airport line's tunnels is.
+- **Forks.** A tunnel that forks inside the hill is built when every branch reaches a portal (or
+  another fork that does). A branch may leave partway along a line that runs straight on: the line
+  is cut there. The floor at a fork is where a straight bore between the two portals that run most
+  nearly through it would have it, raised no higher than the clear height and cover under the
+  ground allow and kept within each branch's grade of its portal, so every branch meets it at one
+  floor. No portal's face stands over a fork. A branch with no way out is left out, and the line
+  it leaves is built on through the fork.
+- **Platforms.** A railway bore widens over a platform the map has beside its track, one that
+  begins within the bore or a meter past its wall, out to the platform's far edge. It draws the
+  platform at the height over its floor that the surface layer gives platforms by their track
+  (0.9 m for a main line, 1 m for a metro, 0.36 m for light rail), with its faces down to the floor
+  and a tactile strip along each edge beside a track. Two bores either side of an island platform
+  each take the half nearer their own track, with no wall down the middle. The surface layer
+  leaves out a platform whose nearest track runs in a tunnel or trough; drawn on the ground,
+  Wolli Creek's platforms stood on the street eight meters over the trains that stop at them.
+  `createTerrainTunnelObject` takes the tile's platforms as `options.platforms`; `withTerrainTunnels`
+  passes them from the tile's land cover (`isTerrainPlatform`).
+- **Bores that meet are one space.** A double track is two ways a few meters apart, each mapped
+  as a tunnel, and a bore for each stood the inner wall of either in the middle of the other.
+  Where two bores overlap at the same depth, each keeps the part of its cross-section that lies
+  deeper inside it than inside the other (up to the line midway between twin tracks) and no wall
+  stands along that line, only a step where their floors or roofs differ. Bores whose walls
+  would stand less than 2 m apart are built out to that line too, and where the two end within
+  12 m of each other along the way, the one that ends farther in is built out to the other's
+  end, so both open in one mouth. The same rule opens a doorway where a cross-passage meets a
+  bore and a chamber where two bores cross. Bores at different depths stay apart.
+- **What stands over the floor follows the ground that is drawn.** The floor is fitted to the
+  map's ground, read alike by every tile a bore passes. A stretch is roofed only where the
+  ground the tile draws lies over the roof, a lid lies under the road as drawn, and an open
+  stretch's walls end a parapet over the ground beside each of them. A bore is cut into pieces
+  at its tile's edges so that each tile reads its own ground. The face over a portal stops a
+  parapet above the ground drawn behind it, and is at least a 0.4 m curb along the roof's edge.
+
+Openings cut the road and rail surfaces the surface layer draws as well as the ground, whether
+the layer is built on the page or in its worker. A worker's marks are its own, so the worker
+hands each mesh's mark back with it (`terrainGroundSurfaceKind`, `markTerrainGroundSurfaceKind`).
+Before that, nothing cut the worker's meshes, and a railway crossing over a bore hung inside it.
+Landmark openings now cut the map's bridge decks and airport pavement under them in the worker
+build too, as they already did in a page build.
+
+What a bore carries is laid on its floor by the same layer (`TERRAIN_TUNNEL_MESHES` names the
+meshes). None of it is solid: a walker steps over a rail, and vehicles read the floor.
+
+- **Track.** A railway bore has sleepers every 0.65 m and two rails at the gauge and height the
+  surface layer lays them outside the portal, a walkway against each wall, and cable runs.
+- **Roads.** A road bore has an edge line each side, lane lines where the surface layer and the
+  traffic put lanes (`inferLaneCount` across the way's width, a solid line between two ways in
+  one bore), a curb against each wall and, under cover, paneling to 2.6 m.
+- **Lamps.** Under cover a railway bore has a lamp on each wall every 12 m, a road two rows on
+  the roof every 8 m (one row under 6.5 m wide), and a path one row every 6 m. A lamp is an unlit
+  bright face and the light it throws is a soft additive patch on the floor and the wall, as for
+  street lamps: no light source is added. They show by day too. The surface renderer's
+  `setNightFactor` passes its factor to `setTerrainTunnelNight`, and the patches count for more
+  as the daylight goes.
+- **Where bores share their space**, each lays its fittings only in its own part of the
+  cross-section and stands nothing against the side that is open to the other.
+
+`createTerrainTunnelObject(tile, context, groundAt, { fittings: false })` builds bare bores.
 
 Fragments are clipped out of their tile buffers and joined across neighboring tiles before
 grading, so tile boundaries do not create portals or conflicting floor heights. Searches are
@@ -642,11 +881,17 @@ lines the tile does not see whole and lines that continue as a tunnel.
 
 Custom package hosts opt in with `createTerrainPackageSemanticLayers` (or its profiled variant),
 passing `tunnels: { heights: elevationSource }` alongside their feature renderer. Share the
-elevation source returned by `openTerrainPackagePyramid` with the terrain stream.
-`withTerrainTunnels` wraps a custom semantic renderer, and `sampleTerrainTunnel(root, x, y, z)`
-returns a visible bore's floor and ceiling in the root's coordinate frame. Observers above the
-ceiling continue using the surface height. Static hosts can use `createTerrainTunnelObject`
-with complete route lines and a ground sampler that covers both portals.
+elevation source returned by `openTerrainPackagePyramid` with the terrain stream. With
+`roadGrading` too, and its `transformHeightfield` on the stream, approaches are cut and bores
+begin at their cuttings. `withTerrainTunnels` wraps a custom semantic renderer (its `portals`
+option takes the road grading), and `sampleTerrainTunnel(root, x, y, z)` returns a visible
+bore's floor and ceiling (an open stretch's wall tops) in the root's coordinate frame.
+`sampleTerrainTunnelFloor(root, x, z)` answers without a height, for what follows the map's
+line: the floor of the bore whose centerline passes nearest, which is how ambient traffic comes
+to run on a bore's floor (see [Ambient life](ambient-life.md)).
+Observers above the ceiling continue using the surface height. Static hosts can use
+`createTerrainTunnelObject` with complete route lines and a ground sampler that covers the
+whole route; its `portalGround` option starts a bore at the floor of its cuttings.
 
 ## Railways
 
@@ -671,6 +916,12 @@ tile draws the same railway on every load and neighboring tiles agree.
   main-line gauge (1.067 m for Japan's conventional lines, 1.676 m for India's); light rail,
   trams, subways and lines named as Shinkansen stay standard gauge, and lines mapped as
   `narrow_gauge` are 1 m.
+- **Monorails.** A monorail line is drawn like a light railway: a bridge deck where it is mapped
+  as a bridge, a track bed elsewhere. A host that draws the guideway beams itself sets the detail
+  `monorails: 'host'`, and the painter leaves those lines out altogether (`isTerrainMonorail`
+  picks them). Pass `monorails: 'host'` to the road grading too, so it neither grades them as
+  bridges nor raises embankments where a guideway meets its station. The Earth package's
+  `EarthGuideways` is such a host (see [monorails](vehicles.md#monorails)).
 - **Rails in 3D.** On the finest tiles each rail is also modeled: a 72 mm polished steel head on a
   rusty web 0.17 m deep, its head `TERRAIN_RAIL_HEIGHT` (0.21 m) above the ballast top. Rails run
   on unbroken through level crossings and over bridges and stay out of walking and driving

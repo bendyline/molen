@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museo_jumex",
+  "kind": "static-structure",
+  "title": "Museo Jumex",
+  "files": {
+    "definitions": [
+      "scene.json",
+      "spec.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museo_jumex",
+        "output": "assets/places/9g/9g3/museo_jumex/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:37d280179acaef4e89388cb6996717478d033161f0accbe98193c323b20df86d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/travertine-museum.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "site-reference.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json"
+    ]
+  }
+}

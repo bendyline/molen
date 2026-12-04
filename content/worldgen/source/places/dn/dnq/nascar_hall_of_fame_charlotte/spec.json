@@ -1,0 +1,246 @@
+{
+  "id": "nascar_hall_of_fame_charlotte",
+  "assetId": "molen.worldgen.structure.nascar_hall_of_fame_charlotte",
+  "title": "NASCAR Hall of Fame",
+  "category": "museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -80.84412,
+    "latitude": 35.22104
+  },
+  "visualBrief": "A long stainless-steel ribbon with narrow horizontal cuts, sweeping around the glazed oval Great Hall and lifting into a canopy over the permanent plaza frontage.",
+  "size": [
+    106.2083969116211,
+    34.80000019073486,
+    203.5107192993164
+  ],
+  "actualBounds": {
+    "min": [
+      -55.26399612426758,
+      -4.800000190734863,
+      -99.05653381347656
+    ],
+    "max": [
+      50.944400787353516,
+      30,
+      104.45418548583984
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points along the ribbon toward the plaza and East Martin Luther King Jr Boulevard.",
+    "origin": "Former museum center at the retained grade"
+  },
+  "sourceFacts": {
+    "opened": 2010,
+    "architect": "Pei Cobb Freed & Partners",
+    "publishedMuseumAreaSquareFeet": 175000,
+    "retainedMainMuseumHeightMetres": 20,
+    "retainedElevatedRibbonTopMetres": 30,
+    "museumPartOfCompositeWay": 322278731
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.pcf-p.com/projects/nascar-hall-of-fame/",
+    "https://www.architectmagazine.com/project-gallery/nascar-hall-of-fame/",
+    "https://www.nascarhall.com/plan-a-visit",
+    "https://www.nascarhall.com/renovations",
+    "https://www.crva.com/our-brands/nascar-hall-of-fame",
+    "https://www.openstreetmap.org/way/322278731",
+    "https://whc.unesco.org/en/list/259/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -80.84412,
+      35.22104
+    ],
+    "heading": 2.270384225492063,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/322278731",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The composite map envelope is separated by exact museum and ribbon parts. The office tower, ballroom and independent convention center retain their own geometry. Exterior represents the stable architectural form during an operator-announced renovation."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative exterior. The ribbon cross section, glazing divisions and the plaza-facing surround are approximate.",
+    "The operator reports a temporary entrance off South Caldwell Street during renovation through summer 2027. Live visitor routing, doors, construction elements and future replacements are outside the modeled exterior.",
+    "The independent NASCAR Plaza Tower, connected ballroom, convention center and public bridge retain their own mapped context."
+  ],
+  "qaCameras": [
+    {
+      "name": "forecourt-and-sweep",
+      "position": [
+        -91,
+        53,
+        143
+      ],
+      "lookAt": [
+        0,
+        15,
+        30
+      ],
+      "fov": 33
+    },
+    {
+      "name": "ribbon-and-urban-edge",
+      "position": [
+        99,
+        53,
+        -133
+      ],
+      "lookAt": [
+        3,
+        14,
+        -12
+      ],
+      "fov": 35
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dn/dnq/nascar_hall_of_fame_charlotte/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.62,
+        "metallic": 0.14
+      },
+      "soffit": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.08
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.7,
+        "metallic": 0.11
+      },
+      "window": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Great Hall glazing",
+        "roughness": 0.29,
+        "metallic": 0.14
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.62,
+            "metallic": 0.14
+          },
+          "soffit": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.08
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.11
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Great Hall glazing",
+            "roughness": 0.29,
+            "metallic": 0.14
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.62,
+            "metallic": 0.14
+          },
+          "soffit": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.08
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.11
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Great Hall glazing",
+            "roughness": 0.29,
+            "metallic": 0.14
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5480,
+    "vertices": 11100,
+    "materials": 5,
+    "bytes": 468656,
+    "sha256": "sha256:b60852155f6eaad63fff155248f5b6bc5bac7a08bd7c7ed906d0d903fa11de21"
+  }
+}

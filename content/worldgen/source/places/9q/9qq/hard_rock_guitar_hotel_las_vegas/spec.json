@@ -1,0 +1,219 @@
+{
+  "id": "hard_rock_guitar_hotel_las_vegas",
+  "assetId": "molen.worldgen.structure.hard_rock_guitar_hotel_las_vegas",
+  "title": "Hard Rock Las Vegas Guitar Hotel Construction",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.17299,
+    "latitude": 36.12115
+  },
+  "visualBrief": "Broad blue-glass solid-body guitar tower forming two lobes and an inset waist · A partial exposed steel neck above the body as of November 2026 · The former Mirage’s Y-shaped hotel wings undergoing blue-glass recladding behind the new tower",
+  "size": [
+    168.58960723876953,
+    179.09999990463257,
+    373.55999755859375
+  ],
+  "actualBounds": {
+    "min": [
+      -74.98257446289062,
+      -2.0999999046325684,
+      -314.55999755859375
+    ],
+    "max": [
+      93.6070327758789,
+      177,
+      59
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://klaijubawald.com/projects/hard-rock-hotel-casino-las-vegas",
+    "https://www.fox5vegas.com/2023/08/14/hard-rock-hotels-guitar-shaped-design-take-form-for-las-vegas-strip/",
+    "https://www.openstreetmap.org/way/27727143",
+    "https://www.theb1m.com/video/why-is-vegas-building-a-massive-guitar",
+    "https://www.casino.org/news/video-hard-rock-las-vegas-construction-update/",
+    "https://mapcarta.com/W1468774558"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.17299,
+      36.12115
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Retained W27727143 former Mirage tower and independently located W1468774558 construction anchor.",
+    "terrainElevation": 641.35,
+    "terrainBasis": "Retained World Explorer terrain and Protomaps vector grade controls.",
+    "note": "Construction-era snapshot. The regional preview scene shows approximated current massing."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/hard_rock_guitar_hotel_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "opaque glazing",
+            "roughness": 0.34,
+            "metallic": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.25,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "opaque glazing",
+            "roughness": 0.34,
+            "metallic": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The new construction podium and guitar width are representative. The former Mirage tower follows its separate retained outline. This exterior study represents November 2026."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        34.60067024230957,
+        3,
+        91
+      ],
+      "lookAt": [
+        9.31222915649414,
+        22,
+        -127.77999877929688
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2792,
+    "vertices": 5670,
+    "materials": 5,
+    "bytes": 240836,
+    "sha256": "sha256:98f961d0e9acae670236ebd17ca270c8b9e6a59a72dd489aafd97ee61bea3ff3"
+  }
+}

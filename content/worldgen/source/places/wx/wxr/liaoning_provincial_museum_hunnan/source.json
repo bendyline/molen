@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.liaoning_provincial_museum_hunnan",
+  "kind": "static-structure",
+  "title": "Liaoning Provincial Museum, Hunnan building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.liaoning_provincial_museum_hunnan",
+        "output": "assets/places/wx/wxr/liaoning_provincial_museum_hunnan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9d0cec5d5ad3f9e82aca63db1b5916d52cfc33a0f18df4bbf2cf9ba33d9964e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/museum.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

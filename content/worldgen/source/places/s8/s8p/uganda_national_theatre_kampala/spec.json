@@ -1,0 +1,237 @@
+{
+  "id": "uganda_national_theatre_kampala",
+  "assetId": "molen.worldgen.structure.uganda_national_theatre_kampala",
+  "title": "Uganda National Theatre",
+  "category": "theater",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.58915,
+    "latitude": 0.31577
+  },
+  "visualBrief": "The distinctive curved modernist auditorium wall with circular perforated terrazzo bands, low sun-shaded foyer and wings, higher backstage volume and pale stone base. Follow the published floor plan and current exterior observations when approximating meter-scale dimensions.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z is the low De Winton visitor approach. The exact historic theatre building way controls the draft anchor. The curved auditorium, stage tower and perimeter wing require native outline and orientation checks."
+  },
+  "sourceFacts": {
+    "opened": 1959,
+    "architect": "Peatfield & Bodgener",
+    "characteristicScreen": "Round terrazzo brise soleil panels with East African white marble chips",
+    "secondaryMaterials": "Concrete frame and cedar-framed glazing"
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.uncc.co.ug/",
+    "https://www.openstreetmap.org/way/195857182",
+    "https://mapcarta.com/W195857182",
+    "https://discovery.ucl.ac.uk/id/eprint/10188046/1/Developing-Theatre-in-the-Global-South.pdf#page=107",
+    "https://www.gavinstewart.co.uk/blog/2017/2/28/kampala-moderism",
+    "https://www.arcomai.org/2026/08/09/the-held-breath-of-tropical-modernism-the-auditorium-of-the-uganda-national-cultural-centre/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.58915,
+      0.31577
+    ],
+    "heading": -0.3320594675525881,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/195857182",
+    "sourceDocument": "site-reference.json",
+    "note": "The curved screen keeps its original rhythm and faces the open forecourt. The retained W195857182 outline controls the shell and preserves independent service drives and access to the crafts village."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s8/s8p/uganda_national_theatre_kampala/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "terrazzo": {
+        "graph": "concrete_plain",
+        "slot": "trim",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "walls": {
+        "graph": "concrete_panel",
+        "slot": "wall",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "wood": {
+        "graph": "wood_plain",
+        "slot": "trim",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.83,
+        "metallic": 0.07
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.49,
+        "metallic": 0.12,
+        "name": "Cedar framed foyer glazing"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "terrazzo": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "walls": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wood": {
+            "graph": "wood_plain",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0.07
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.49,
+            "metallic": 0.12,
+            "name": "Cedar framed foyer glazing"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        69,
+        34,
+        82
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -71,
+        43,
+        39
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        19,
+        9,
+        38
+      ],
+      "lookAt": [
+        -9,
+        7,
+        14
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    38.13999938964844,
+    19.640000104904175,
+    41.459999084472656
+  ],
+  "actualBounds": {
+    "min": [
+      -22.079999923706055,
+      -2.299999952316284,
+      -20.5
+    ],
+    "max": [
+      16.059999465942383,
+      17.34000015258789,
+      20.959999084472656
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 13558,
+    "vertices": 27138,
+    "materials": 6,
+    "bytes": 1143404,
+    "sha256": "sha256:3c7e0cefc32d0022ebab6fb0cc90212a5a5fb8c8cf9dfc8118b2e234aacc632c"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kings_theatre_brooklyn",
+  "kind": "static-structure",
+  "title": "Kings Theatre",
+  "files": {
+    "definitions": [
+      "scene.json",
+      "spec.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kings_theatre_brooklyn",
+        "output": "assets/places/dr/dr5/kings_theatre_brooklyn/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0ff8e8e15ef6ed4261d92adeeb1866b4adf595935347a6a69513a7f66c71a006"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/flatbush-palace.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "site-reference.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json",
+      "map-frame.json",
+      "native-placement-review.json"
+    ]
+  }
+}

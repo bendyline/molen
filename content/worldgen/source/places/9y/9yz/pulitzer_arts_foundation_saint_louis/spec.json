@@ -1,0 +1,225 @@
+{
+  "id": "pulitzer_arts_foundation_saint_louis",
+  "assetId": "molen.worldgen.structure.pulitzer_arts_foundation_saint_louis",
+  "title": "Pulitzer Arts Foundation",
+  "category": "art museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.23452,
+    "latitude": 38.64021
+  },
+  "visualBrief": "A pair of minimalist cast-concrete galleries with staggered heights, an open reflecting court and a recessed glazed visitor landing.",
+  "size": [
+    24.366832733154297,
+    12.699999809265137,
+    66.46139144897461
+  ],
+  "actualBounds": {
+    "min": [
+      -12.092159271240234,
+      -4.300000190734863,
+      -32.96295166015625
+    ],
+    "max": [
+      12.274673461914062,
+      8.399999618530273,
+      33.49843978881836
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Washington Boulevard visitor approach",
+    "origin": "Interior of W379499176 at model elevation datum"
+  },
+  "sourceFacts": [
+    "Tadao Ando divided the museum into two parallel galleries around a water court.",
+    "The cast-concrete wings have equal widths but different heights and lengths.",
+    "The named main museum matches retained OpenStreetMap way 379499176."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://pulitzerarts.org/location/museum/",
+    "https://architecture-history.org/books/Tadao%20Ando%20%20light%20and%20water%20BY%20Vignelli%2C%20Massimo.pdf#page=80",
+    "https://www.openstreetmap.org/way/379499176",
+    "https://whc.unesco.org/en/list/198/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -90.23452,
+      38.64021
+    ],
+    "heading": 2.632673983744046,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/379499176",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Heading aligns to the straight Kungsgatan edge orthogonal to the Hötorget façade. The room remains independent of the market square and surrounding streets."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Roof levels, internal glazing, landscape detail and threshold dimensions are representative exterior estimates. The retained water feature supplies the reflecting court basin.",
+  "qaCameras": [
+    {
+      "position": [
+        35,
+        23,
+        63
+      ],
+      "lookAt": [
+        0,
+        3,
+        4
+      ],
+      "fov": 49
+    },
+    {
+      "position": [
+        -38,
+        31,
+        -58
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9y/9yz/pulitzer_arts_foundation_saint_louis/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.88
+      },
+      "footing": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.9
+      },
+      "deck": {
+        "graph": "concrete_panel",
+        "slot": "roof",
+        "roughness": 0.94
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.61,
+        "metallic": 0.22
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.29,
+        "metallic": 0.23
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88
+          },
+          "footing": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9
+          },
+          "deck": {
+            "graph": "concrete_panel",
+            "slot": "roof",
+            "roughness": 0.94
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.61,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.29,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88
+          },
+          "footing": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9
+          },
+          "deck": {
+            "graph": "concrete_panel",
+            "slot": "roof",
+            "roughness": 0.94
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.61,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.29,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2769,
+    "vertices": 4637,
+    "materials": 5,
+    "bytes": 203432,
+    "sha256": "sha256:096ddd64235b7f0306cbd8f20e17a047a2454c6b6a43c59d3a2bcdcb080fbd02"
+  }
+}

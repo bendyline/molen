@@ -1,0 +1,227 @@
+{
+  "id": "ocean_pavilion_seattle_aquarium",
+  "assetId": "molen.worldgen.structure.ocean_pavilion_seattle_aquarium",
+  "title": "Seattle Aquarium Ocean Pavilion",
+  "category": "aquarium",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -122.34281,
+    "latitude": 47.60813
+  },
+  "visualBrief": "Rounded waterfront pavilion with warm cedar below a pale sweeping roof. Public stairs open to a planted elevated walk.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the waterfront. Local -Z faces uphill toward the Overlook Walk connection. Heading is fitted to the long retained eastern wall.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 15.24,
+    "grossSquareFeet": 50000,
+    "publicRoofSquareFeet": 16000,
+    "completed": 2024,
+    "architect": "LMN Architects and Field Operations"
+  },
+  "geometrySource": "Original meter-scale deterministic geometry from architectural documentation, archival plans and external imagery.",
+  "referencePages": [
+    "https://lmnarchitects.com/project/seattle-aquarium-ocean-pavilion",
+    "https://www.mka.com/projects/seattle-aquarium-ocean-pavilion/",
+    "https://arqa.com/en/architecture/seattle-aquarium-ocean-pavilion.html",
+    "https://www.hydrotechusa.com/projects/seattle-aquarium-expansion-and-ocean-pavilion",
+    "https://mapcarta.com/W1256939021",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -122.34281,
+      47.60813
+    ],
+    "heading": -1.0096729722787197,
+    "groundModelY": 0,
+    "terrainReference": {
+      "anchor": [
+        -122.34281,
+        47.60813
+      ],
+      "modelHeight": 0,
+      "basis": "Proposed grade control against the retained Mapzen/USGS Terrain Tiles z14. Detailed threshold and surrounding contact remain pending native review."
+    },
+    "source": "https://mapcarta.com/W1256939021",
+    "sourceDocument": "site-reference.json",
+    "note": "Named place W1256939021 and retained Protomaps building feature 35185629027853. Context realigned from the exact local ring. Verify threshold datum and mapped neighbors in World Explorer."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/c2/c23/ocean_pavilion_seattle_aquarium/models/curved-cedar-and-roof-walk.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "cedar": {
+            "graph": "wood_vertical",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "brow": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "rise": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.67,
+            "metallic": 0.31
+          },
+          "plant": {
+            "localRef": "palette:#ffffff",
+            "slot": "roof",
+            "roughness": 0.96,
+            "metallic": 0
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.23,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "The newer land-side Ocean Pavilion uses the retained current building outline. Phase-alternative EIS dimensions describe earlier schemes. Piers 59 and 60, the full elevated Overlook Walk and fine visitor features are separate. The rooftop and exterior detail represent the documented construction in simplified form."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        62,
+        52,
+        83
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "street-front",
+      "position": [
+        -24,
+        7,
+        75
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -61,
+        37,
+        -76
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        21,
+        84,
+        29
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    70.82219696044922,
+    15.239999771118164,
+    34.02500534057617
+  ],
+  "actualBounds": {
+    "min": [
+      -35.90964889526367,
+      0,
+      -13.97249984741211
+    ],
+    "max": [
+      34.91254806518555,
+      15.239999771118164,
+      20.052505493164062
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1238,
+    "vertices": 2484,
+    "materials": 7,
+    "bytes": 108356,
+    "sha256": "sha256:70fb344a7654824bfcbd4c29c4a1e913e9dd72d491028ea3f70674d54ab1bcbb"
+  }
+}

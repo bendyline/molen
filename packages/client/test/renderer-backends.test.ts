@@ -11,6 +11,8 @@ const factories = vi.hoisted(() => ({
   reflections: vi.fn(),
   occlusion: vi.fn(),
   canvasDepthIsFloat: vi.fn(),
+  centroidLogDepth: vi.fn(),
+  depthTarget: vi.fn(),
 }));
 
 vi.mock('three', async (importOriginal) => ({
@@ -19,6 +21,10 @@ vi.mock('three', async (importOriginal) => ({
 }));
 
 vi.mock('../src/three/canvas-depth', () => ({ canvasDepthIsFloat: factories.canvasDepthIsFloat }));
+vi.mock('../src/three/log-depth', () => ({ centroidLogDepth: factories.centroidLogDepth }));
+vi.mock('../src/three/depth-target', () => ({
+  FloatDepthTarget: { create: factories.depthTarget },
+}));
 vi.mock('../src/three/webgpu-driver', () => ({ createWebGpuDriver: factories.webgpu }));
 vi.mock('../src/three/sky-reflections', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/three/sky-reflections')>()),
@@ -80,6 +86,8 @@ describe('renderer backend selection', () => {
     factories.webgpu.mockReset();
     factories.reflections.mockReset();
     factories.canvasDepthIsFloat.mockReset();
+    factories.centroidLogDepth.mockReset();
+    factories.depthTarget.mockReset();
     // SwiftShader's canvas depth: floating point, where reversed depth holds.
     factories.canvasDepthIsFloat.mockReturnValue(true);
     webgl = fakeDriver();
@@ -351,6 +359,44 @@ describe('renderer backend selection', () => {
       geometry.dispose();
     }
     expect(webgl.setRenderTarget).toHaveBeenLastCalledWith(null);
+    material.dispose();
+    renderer.dispose();
+  });
+
+  it('prepares a model whose attributes and textures come from another copy of three', async () => {
+    // A dev page can hold two copies of three, when another Vite server rewrote the dependency
+    // cache under its server: a loader's objects then fail the renderer's `instanceof`. A
+    // quantized model's attributes are all interleaved, with no `version` of their own, and its
+    // preparation threw "Cannot read properties of undefined (reading 'promise')".
+    const foreign = <T extends object>(object: T): T => {
+      const prototype = Object.getPrototypeOf(object) as object;
+      const copy = Object.create(
+        Object.getPrototypeOf(prototype),
+        Object.getOwnPropertyDescriptors(prototype),
+      ) as object;
+      return Object.setPrototypeOf(object, copy) as T;
+    };
+    const renderer = await Renderer.create({ backend: 'webgl', admission: { schedule: () => {} } });
+    const buffer = new THREE.InterleavedBuffer(new Float32Array(3 * 4), 4);
+    const position = foreign(new THREE.InterleavedBufferAttribute(buffer, 3, 0));
+    const texture = foreign(new THREE.Texture());
+    expect(position).not.toBeInstanceOf(THREE.InterleavedBufferAttribute);
+    expect(texture).not.toBeInstanceOf(THREE.Texture);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', position);
+    const material = new THREE.MeshStandardMaterial({ map: texture });
+    const ready = renderer.prepareObject(new THREE.Mesh(geometry, material));
+    while (renderer.admission.pending) renderer.admission.flush();
+    await expect(ready).resolves.toBeUndefined();
+    expect(webgl.initTexture).toHaveBeenCalledWith(texture);
+    // The buffer was uploaded with the first model: a second waits on that, not a new upload.
+    const uploads = webgl.render.mock.calls.length;
+    const again = renderer.prepareObject(new THREE.Mesh(geometry, material));
+    while (renderer.admission.pending) renderer.admission.flush();
+    await expect(again).resolves.toBeUndefined();
+    expect(webgl.render.mock.calls.length).toBe(uploads);
+    expect(webgl.initTexture).toHaveBeenCalledTimes(1);
+    geometry.dispose();
     material.dispose();
     renderer.dispose();
   });
@@ -676,13 +722,86 @@ describe('renderer backend selection', () => {
     );
     expect(renderer.three).toBe(webgl);
     expect(webgl.dispose).not.toHaveBeenCalled();
+    expect(factories.centroidLogDepth).not.toHaveBeenCalled();
+    // The canvas has the depth buffer reversed depth needs: no target of the renderer's own.
+    expect(factories.depthTarget).not.toHaveBeenCalled();
     renderer.dispose();
   });
 
-  it('draws with logarithmic depth on the same context where the canvas depth is fixed point', async () => {
+  it('draws into a float depth target where the canvas depth is fixed point', async () => {
     // A 24-bit fixed-point buffer gains nothing from reversing: behind a 5 cm near plane, distant
-    // roads fought the ground beneath them in stripes.
+    // roads fought the ground beneath them in stripes. The frame goes to a target with a float
+    // depth buffer instead, and the renderer stays as it was built.
     factories.canvasDepthIsFloat.mockReturnValue(false);
+    const order: string[] = [];
+    const target = {
+      begin: vi.fn(() => {
+        order.push('begin');
+        return true;
+      }),
+      present: vi.fn(() => {
+        order.push('present');
+        return true;
+      }),
+      cancel: vi.fn(() => order.push('cancel')),
+      dispose: vi.fn(),
+    };
+    factories.depthTarget.mockReturnValue(target);
+    webgl.render.mockImplementation(() => order.push('render'));
+    const canvas = {} as HTMLCanvasElement;
+    const renderer = await Renderer.create({
+      backend: 'webgl',
+      canvas,
+      reverseDepthBuffer: true,
+      antialias: true,
+    });
+    expect(factories.webgl).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ canvas, reversedDepthBuffer: true, logarithmicDepthBuffer: false }),
+    );
+    expect(renderer.three).toBe(webgl);
+    expect(webgl.dispose).not.toHaveBeenCalled();
+    expect(factories.centroidLogDepth).not.toHaveBeenCalled();
+    // Built for this renderer, multisampled as the canvas was asked to be, once depth is reversed
+    // again after the probe's reset.
+    expect(factories.depthTarget).toHaveBeenCalledExactlyOnceWith(webgl, true);
+    expect(webgl.resetState).toHaveBeenCalledOnce();
+    expect(webgl.state.buffers.depth.setReversed).toHaveBeenCalledExactlyOnceWith(true);
+    expect(webgl.state.buffers.depth.setClear).toHaveBeenCalledExactlyOnceWith(1);
+    expect(
+      webgl.state.buffers.depth.setClear.mock.invocationCallOrder[0] ?? Number.NaN,
+    ).toBeLessThan(factories.depthTarget.mock.invocationCallOrder[0] ?? Number.NaN);
+
+    // A frame: begun before anything is drawn, presented after everything is.
+    gl.clear.mockClear();
+    renderer.render();
+    expect(order).toEqual(['begin', 'render', 'present', 'cancel']);
+    // The copy writes the canvas opaque: no second pass over its alpha.
+    expect(gl.clear).not.toHaveBeenCalled();
+
+    // A frame that throws part way is given back to the canvas, not presented.
+    order.length = 0;
+    webgl.render.mockImplementation(() => {
+      throw new Error('draw failed');
+    });
+    expect(() => renderer.render()).toThrow('draw failed');
+    expect(order).toEqual(['begin', 'cancel']);
+
+    // A frame the target cannot take (a lost context) is drawn to the canvas as before.
+    order.length = 0;
+    gl.clear.mockClear();
+    target.begin.mockReturnValue(false);
+    webgl.render.mockImplementation(() => order.push('render'));
+    renderer.render();
+    expect(order).toEqual(['render']);
+    expect(gl.clear).toHaveBeenCalledOnce();
+
+    renderer.dispose();
+    expect(target.dispose).toHaveBeenCalledOnce();
+  });
+
+  it('draws with logarithmic depth on the same context where no float depth target can be built', async () => {
+    factories.canvasDepthIsFloat.mockReturnValue(false);
+    factories.depthTarget.mockReturnValue(undefined);
     const replacement = fakeDriver();
     factories.webgl
       .mockImplementationOnce(function MockWebGlRenderer(options: { canvas: HTMLCanvasElement }) {
@@ -709,14 +828,24 @@ describe('renderer backend selection', () => {
         logarithmicDepthBuffer: true,
       }),
     );
+    expect(factories.depthTarget).toHaveBeenCalledExactlyOnceWith(webgl, false);
     // Reset before disposing: the reset returns clip control to three's default, which the
-    // replacement on the same context assumes.
-    expect(webgl.resetState).toHaveBeenCalledOnce();
-    expect(webgl.resetState.mock.invocationCallOrder[0] ?? Number.NaN).toBeLessThan(
+    // replacement on the same context assumes. Depth was reversed again for the target that
+    // could not be built, so the reset that counts is the one after that.
+    expect(webgl.resetState).toHaveBeenCalledTimes(2);
+    expect(
+      webgl.state.buffers.depth.setReversed.mock.invocationCallOrder[0] ?? Number.NaN,
+    ).toBeLessThan(webgl.resetState.mock.invocationCallOrder[1] ?? Number.NaN);
+    expect(webgl.resetState.mock.invocationCallOrder[1] ?? Number.NaN).toBeLessThan(
       webgl.dispose.mock.invocationCallOrder[0] ?? Number.NaN,
     );
-    expect(webgl.state.buffers.depth.setReversed).not.toHaveBeenCalled();
     expect(webgl.forceContextLoss).not.toHaveBeenCalled();
+    // The centroid depth fallback lands before the replacement builds a program: without it,
+    // surfaces edge-on at eye height drew a line of haze across the horizon.
+    expect(factories.centroidLogDepth).toHaveBeenCalledOnce();
+    expect(factories.centroidLogDepth.mock.invocationCallOrder[0] ?? Number.NaN).toBeLessThan(
+      factories.webgl.mock.invocationCallOrder[1] ?? Number.NaN,
+    );
     expect(renderer.three).toBe(replacement);
     renderer.dispose();
     expect(replacement.dispose).toHaveBeenCalledOnce();
@@ -726,12 +855,27 @@ describe('renderer backend selection', () => {
     webgl.capabilities.reversedDepthBuffer = false;
     const renderer = await Renderer.create({ backend: 'webgl', reverseDepthBuffer: true });
     expect(factories.canvasDepthIsFloat).not.toHaveBeenCalled();
+    // Without clip control depth cannot be reversed, in a target or anywhere.
+    expect(factories.depthTarget).not.toHaveBeenCalled();
     expect(factories.webgl).toHaveBeenLastCalledWith(
       expect.objectContaining({
         context: gl,
         reversedDepthBuffer: false,
         logarithmicDepthBuffer: true,
       }),
+    );
+    expect(factories.centroidLogDepth).toHaveBeenCalledOnce();
+    renderer.dispose();
+  });
+
+  it('adds the centroid depth fallback when a host asks for logarithmic depth directly', async () => {
+    const renderer = await Renderer.create({ backend: 'webgl', logarithmicDepthBuffer: true });
+    expect(factories.webgl).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ logarithmicDepthBuffer: true }),
+    );
+    expect(factories.centroidLogDepth).toHaveBeenCalledOnce();
+    expect(factories.centroidLogDepth.mock.invocationCallOrder[0] ?? Number.NaN).toBeLessThan(
+      factories.webgl.mock.invocationCallOrder[0] ?? Number.NaN,
     );
     renderer.dispose();
   });
@@ -743,6 +887,7 @@ describe('renderer backend selection', () => {
     );
     expect(factories.canvasDepthIsFloat).not.toHaveBeenCalled();
     expect(webgl.resetState).not.toHaveBeenCalled();
+    expect(factories.centroidLogDepth).not.toHaveBeenCalled();
     renderer.dispose();
   });
 
@@ -1349,6 +1494,101 @@ describe('renderer backend selection', () => {
     plain.render();
     expect(seen.every(Boolean)).toBe(true);
     plain.dispose();
+  });
+
+  it('draws a settled WebGL render group in view from its kept draw list instead of walking it', () => {
+    // Three's render list for the scene: what a walk of it lists, and where kept draws go.
+    const list = {
+      opaque: [] as { object: THREE.Object3D; geometry: THREE.BufferGeometry }[],
+      transmissive: [],
+      transparent: [],
+      push: vi.fn(),
+    };
+    Object.assign(webgl, { renderLists: { get: () => list } });
+    const build = (options: RendererOptions = {}) => {
+      const renderer = new Renderer(options);
+      renderer.camera.position.set(0, 10, 0);
+      renderer.camera.lookAt(0, 10, -100);
+      const tiles = new THREE.Group();
+      tiles.matrixAutoUpdate = false;
+      renderer.worldRoot.add(tiles);
+      const group = renderer.createRenderGroup();
+      group.matrixAutoUpdate = false;
+      group.position.set(0, 0, -1000);
+      group.updateMatrix();
+      group.userData.renderBounds = new THREE.Box3(
+        new THREE.Vector3(-50, 0, -1050),
+        new THREE.Vector3(50, 30, -950),
+      );
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), new THREE.MeshBasicMaterial());
+      mesh.matrixAutoUpdate = false;
+      group.add(mesh);
+      tiles.add(group);
+      const walked: boolean[] = [];
+      webgl.render.mockImplementation((scene: THREE.Scene) => {
+        if (scene !== renderer.scene) return;
+        scene.updateMatrixWorld();
+        walked.push(group.visible);
+        list.opaque.length = 0;
+        // Three's walk: the stand-in is reached, and a group on show has its mesh listed.
+        scene.traverseVisible((object) => {
+          if ((object as THREE.LOD).isLOD) (object as THREE.LOD).update(renderer.camera);
+        });
+        if (group.visible) list.opaque.push({ object: mesh, geometry: mesh.geometry });
+      });
+      return { renderer, group, mesh, walked };
+    };
+    const { renderer, group, mesh, walked } = build();
+    // First three walks the group; then the group is out of its walk and its draw is listed.
+    renderer.render();
+    expect(walked).toEqual([true]);
+    expect(list.push).not.toHaveBeenCalled();
+    expect(renderer.drawListInfo).toMatchObject({ groups: 1, listed: 0, kept: 1 });
+    renderer.render();
+    expect(walked).toEqual([true, false]);
+    expect(list.push).toHaveBeenCalledExactlyOnceWith(
+      mesh,
+      mesh.geometry,
+      mesh.material,
+      0,
+      expect.any(Number),
+      null,
+    );
+    expect(renderer.drawListInfo).toMatchObject({ groups: 1, listed: 1, draws: 1 });
+    // Shown again once the frame is drawn, for everything that is not the view's walk.
+    expect(group.visible).toBe(true);
+    // A floating-origin rebase moves every draw: three walks the group again at once.
+    renderer.setWorldOrigin([100, 0, 0]);
+    renderer.render();
+    expect(walked).toEqual([true, false, true]);
+    renderer.render();
+    expect(walked).toEqual([true, false, true, false]);
+    // Taken out of the scene (an evicted tile), then back: nothing of it was kept.
+    const tiles = group.parent as THREE.Group;
+    tiles.remove(group);
+    tiles.add(group);
+    renderer.render();
+    expect(walked.at(-1)).toBe(true);
+    renderer.dispose();
+    expect(renderer.scene.getObjectByName('molen:group-draw-lists')).toBeUndefined();
+
+    // A viewer that makes no render group has nothing of this in its scene.
+    const bare = new Renderer();
+    expect(bare.scene.getObjectByName('molen:group-draw-lists')).toBeUndefined();
+    expect(bare.drawListInfo).toBeUndefined();
+    bare.createRenderGroup();
+    expect(bare.scene.getObjectByName('molen:group-draw-lists')).toBeDefined();
+    bare.dispose();
+
+    // Switched off, three walks the group every frame.
+    list.push.mockClear();
+    const plain = build({ listRenderGroups: false });
+    plain.renderer.render();
+    plain.renderer.render();
+    expect(plain.walked).toEqual([true, true]);
+    expect(list.push).not.toHaveBeenCalled();
+    expect(plain.renderer.drawListInfo).toBeUndefined();
+    plain.renderer.dispose();
   });
 
   it('keeps synchronous construction on WebGL and directs async preferences to the factory', () => {

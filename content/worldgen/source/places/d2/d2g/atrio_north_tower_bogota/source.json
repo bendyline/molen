@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.atrio_north_tower_bogota",
+  "kind": "static-structure",
+  "title": "ATRIO North Tower",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.atrio_north_tower_bogota",
+        "output": "assets/places/d2/d2g/atrio_north_tower_bogota/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d407476d6d89fb3591ebf5bd2990d2c6da6724fdcc939b8a088457c88680ce0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.capilla_de_yurrita_guatemala",
+  "kind": "static-structure",
+  "title": "Capilla de Yurrita",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.capilla_de_yurrita_guatemala",
+        "output": "assets/places/9f/9fx/capilla_de_yurrita_guatemala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c86a4e2f0e98da205270cc9cc742d641ae27070886c8dcea0e05eee856448f8d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/capilla-de-yurrita-guatemala.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

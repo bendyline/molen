@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boston_city_hall",
+  "kind": "static-structure",
+  "title": "Boston City Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boston_city_hall",
+        "output": "assets/places/dr/drt/boston_city_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d7d18090308f299ecf052dc410f02c8cbf1792975b38bd2e35939796077b6cc0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/city-hall.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

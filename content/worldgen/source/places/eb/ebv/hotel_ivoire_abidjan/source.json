@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hotel_ivoire_abidjan",
+  "kind": "static-structure",
+  "title": "Hôtel Ivoire",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hotel_ivoire_abidjan",
+        "output": "assets/places/eb/ebv/hotel_ivoire_abidjan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c4746e253f68a5454a3e0404a920961f68b3e47248ba2bbdb2c1bdf75afe786f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/hotel-ivoire.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

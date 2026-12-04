@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.delhi_signature_bridge",
+  "kind": "static-structure",
+  "title": "Delhi Signature Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.delhi_signature_bridge",
+        "output": "assets/places/tt/ttn/delhi_signature_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aa777c5204310c726f4711bba7cf3fb78fa15f3902d165fbe16105b270506d02"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bundle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/bridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

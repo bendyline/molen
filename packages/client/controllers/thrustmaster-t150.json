@@ -1,0 +1,71 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-t150",
+  "name": "Thrustmaster T150",
+  "maker": "Thrustmaster",
+  "kind": "wheel",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "b677"
+    }
+  ],
+  "controls": [
+    {
+      "id": "steering-wheel",
+      "label": "Steering wheel",
+      "type": "wheel",
+      "usage": "x",
+      "rest": "center",
+      "role": "steer"
+    },
+    {
+      "id": "brake-pedal",
+      "label": "Brake pedal",
+      "type": "pedal",
+      "usage": "y",
+      "role": "brake"
+    },
+    {
+      "id": "accelerator-pedal",
+      "label": "Accelerator pedal",
+      "type": "pedal",
+      "usage": "rz",
+      "role": "accelerator"
+    },
+    {
+      "id": "clutch-pedal",
+      "label": "Clutch pedal",
+      "type": "pedal",
+      "usage": "slider",
+      "role": "clutch"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/berarma/oversteer/issues/131",
+    "https://github.com/berarma/oversteer/blob/master/oversteer/device.py",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-thrustmaster.c",
+    "https://raw.githubusercontent.com/libsdl-org/SDL/main/src/joystick/SDL_joystick.c",
+    "https://github.com/scarburato/t150_driver/issues/13",
+    "https://github.com/scarburato/t150_driver/issues/59",
+    "https://github.com/Kimplul/hid-tmff2/issues/89"
+  ],
+  "notes": "Report descriptor (usbhid-dump of 044f:b677 in oversteer #131): report id 7, X 16-bit, then Y, Rz, Slider 10-bit, 13 buttons, a hat, and a vendor-page output for FFB. This is the same layout as the T300RS in PS3 mode. On Linux this shows as ABS_X, ABS_Y, ABS_RZ and ABS_THROTTLE (the Slider). Pedal roles from Thrustmaster's T-LCM pedal-mode document, quoted in that issue: Rz = accelerator, Y = brake, Slider (ABS_THROTTLE) = clutch. Oversteer's T150 remap agrees. Rest is inferred to be the logical maximum (+1 in the Gamepad API): it was measured on the T300RS, which shares the layout (pedals about 1023 at rest in hid-tmff2 #89), and a T150 user reports a game reading untouched pedals as 100 percent. Mode switch: Thrustmaster wheels first enumerate as the generic 044f:b65d 'Thrustmaster FFB Wheel' and only become b677 after a USB control request. The Thrustmaster Windows driver sends it, and so does Linux hid-thrustmaster (T150RS model code 0x0306, switch value 0x0006). Linux evdev names seen: 'Thrustmaster TRS Racing Wheel' under hid-generic, and 'Thrustmaster T150 steering wheel' when scarburato's hid-t150 driver is loaded (driver-set name). The browser product string is unconfirmed."
+}

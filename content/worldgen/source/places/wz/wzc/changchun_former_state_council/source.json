@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.changchun_former_state_council",
+  "kind": "static-structure",
+  "title": "Former Manchukuo State Council Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.changchun_former_state_council",
+        "output": "assets/places/wz/wzc/changchun_former_state_council/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a5fa515c4eb8fc2c77135384107cf9d0b8c5c2abd3b360ae8d374c1172db179"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/changchun-former-state-council.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

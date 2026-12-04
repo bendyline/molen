@@ -83,6 +83,25 @@ describe('EarthAvatar', () => {
     vehicles.dispose();
   });
 
+  it("sits on a ride's seat by its pelvis, carried with the seat", () => {
+    const { avatar, bones, frame, vehicles } = setup();
+    avatar.setFigure(PERSON);
+    const seat = (y: number): EarthAvatarFrame['seat'] => ({ pos: [4, y, 2], rot: [0, 0, 0, 1] });
+    for (let i = 0; i < 3; i++) frame({ seat: seat(GROUND + 10) });
+    expect(avatar.shown).toBe(true);
+    const top = Math.max(...bones().map((p) => p.y));
+    const bottom = Math.min(...bones().map((p) => p.y));
+    // Seated: the head well under a standing figure's 1.9 m over the seat, the feet hanging below it.
+    expect(top - (GROUND + 10)).toBeGreaterThan(0.5);
+    expect(top - (GROUND + 10)).toBeLessThan(1.2);
+    expect(bottom).toBeLessThan(GROUND + 10);
+    // The seat moved up the wheel: the figure goes with it.
+    for (let i = 0; i < 3; i++) frame({ seat: seat(GROUND + 20) });
+    expect(Math.max(...bones().map((p) => p.y))).toBeCloseTo(top + 10, 1);
+    avatar.dispose();
+    vehicles.dispose();
+  });
+
   it('takes another body, refuses an invalid one, and goes away with its parent group', () => {
     const { root, avatar, body, frame, vehicles } = setup();
     const feet: [number, number, number] = [0, GROUND, 0];

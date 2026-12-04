@@ -345,6 +345,160 @@ describe('facades', () => {
     expect(tight.stats.materialsCollapsed).toBeGreaterThan(0);
     expect(tight.stats.buildingsRendered).toBe(3);
     expect(tight.buildings?.groups.length).toBeLessThanOrEqual(3);
+    // A budget facade (no building here is detailed) keeps its textures too: they cost no
+    // vertex, and a street drawn in flat palette colors is a row of painted boxes.
+    const budget = generateWorldgenBatch({
+      buildings,
+      pack,
+      budgets: { detailedCount: 0, maxMaterialGroups: 12 },
+    });
+    expect(budget.stats.materialsCollapsed).toBe(0);
+    const refs = budget.buildings?.groups.map((group) => group.materialRef) ?? [];
+    expect(refs).toContain('matgraph:test.pack.wall');
+    expect(refs).toContain('matgraph:test.pack.roof');
+    expect(refs).toContain('matgraph:test.pack.window');
+    // Without the groups for them it is drawn flat, vertex for vertex the same building.
+    const flat = generateWorldgenBatch({
+      buildings,
+      pack,
+      budgets: { detailedCount: 0, maxMaterialGroups: 3 },
+    });
+    expect(flat.stats.materialsCollapsed).toBe(3);
+    expect(flat.buildings?.groups.every((group) => group.materialRef === WHITE_REF)).toBe(true);
+    expect(flat.buildings?.groups.length).toBeLessThanOrEqual(3);
+    expect(flat.stats.vertices).toBe(budget.stats.vertices);
+  });
+
+  it('keeps the surfaces a full batch already draws on a building that does not fit', async () => {
+    // One wall and one window for the whole street, and eight roof coverings: more than fit.
+    const roofs = Array.from({ length: 8 }, (_, index) => `test.pack.roof${index}`);
+    const graph = {
+      format: 'molen/matgraph@1',
+      nodes: [{ id: 'n', type: 'const', params: { value: [0.8, 0.8, 0.8, 1] } }],
+      outputs: { baseColor: 'n' },
+    };
+    const root = structuredClone(TEST_PACK_ROOT) as Record<string, unknown>;
+    const docs: Record<string, unknown> = {
+      ...structuredClone(TEST_PACK_DOCS),
+      'house.archstyle.json': testStyle('test.pack.house', {
+        roof: FLAT_ONLY,
+        materials: {
+          ...TEXTURED_MATERIALS,
+          roof: {
+            ...TEXTURED_MATERIALS.roof,
+            choices: roofs.map((id) => ({ ref: `matgraph:${id}`, weight: 1 })),
+          },
+        },
+      }),
+      'materials/graph.json': graph,
+    };
+    root.materials = Object.fromEntries(
+      ['test.pack.wall', 'test.pack.window', ...roofs].map((id) => [id, 'materials/graph.json']),
+    );
+    const pack = await resolveStylePackDocuments(root, async (path) => docs[path]);
+    const buildings = Array.from({ length: 40 }, (_, index) => ({
+      identity: `f:${index}`,
+      labels: ['house'],
+      outline: (SHAPES.box as Vec2[]).map(([x, z]): Vec2 => [x + index * 30, z]),
+      levels: 2,
+    }));
+    const batch = generateWorldgenBatch({
+      buildings,
+      pack,
+      budgets: { detailedCount: 0, maxMaterialGroups: 12 },
+    });
+    const groups = batch.buildings?.groups ?? [];
+    const refs = (slot: string): string[] =>
+      groups.filter((group) => group.slot === slot).map((group) => group.materialRef);
+    expect(groups.length).toBeLessThanOrEqual(12);
+    // The six flat groups are held back and the wall and window are two more: four roofs fit.
+    const textured = refs('roof').filter((ref) => ref !== WHITE_REF);
+    expect(textured).toHaveLength(4);
+    expect(refs('roof')).toContain(WHITE_REF);
+    // A building whose roof is one of the other four has that roof flat, and nothing else.
+    expect(refs('wall')).toEqual(['matgraph:test.pack.wall']);
+    expect(refs('window')).toEqual(['matgraph:test.pack.window']);
+    expect(batch.stats.materialsCollapsed).toBeGreaterThan(0);
+    expect(batch.stats.materialsCollapsed).toBeLessThan(40);
+    expect(batch.stats.buildingsRendered).toBe(40);
+  });
+
+  it('gives its groups to the surfaces covering the most, and to those round a viewer', async () => {
+    // Three kinds of building, nine textured surfaces between them, and room for six.
+    const kinds = ['hall', 'row', 'hut'];
+    const graph = {
+      format: 'molen/matgraph@1',
+      nodes: [{ id: 'n', type: 'const', params: { value: [0.8, 0.8, 0.8, 1] } }],
+      outputs: { baseColor: 'n' },
+    };
+    const root = structuredClone(TEST_PACK_ROOT) as Record<string, unknown>;
+    const docs: Record<string, unknown> = {
+      ...structuredClone(TEST_PACK_DOCS),
+      'materials/graph.json': graph,
+    };
+    const materials: Record<string, string> = {};
+    const styles = root.styles as Record<string, string>;
+    for (const kind of kinds) {
+      const part = (name: 'wall' | 'roof' | 'window') => ({
+        ...TEXTURED_MATERIALS[name],
+        choices: [{ ref: `matgraph:test.pack.${kind}_${name}`, weight: 1 }],
+      });
+      styles[`test.pack.${kind}`] = `${kind}.archstyle.json`;
+      docs[`${kind}.archstyle.json`] = testStyle(`test.pack.${kind}`, {
+        roof: FLAT_ONLY,
+        materials: {
+          ...TEXTURED_MATERIALS,
+          wall: part('wall'),
+          roof: part('roof'),
+          window: part('window'),
+        },
+      });
+      for (const name of ['wall', 'roof', 'window'])
+        materials[`test.pack.${kind}_${name}`] = 'materials/graph.json';
+    }
+    root.materials = materials;
+    const pack = await resolveStylePackDocuments(root, async (path) => docs[path]);
+    const square = (size: number, x: number): Vec2[] => [
+      [x, 0],
+      [x + size, 0],
+      [x + size, size],
+      [x, size],
+    ];
+    // One hall 40 m square, four houses in a row, and a hut the size of one of them.
+    const buildings = [
+      { identity: 'hall', style: 'test.pack.hall', outline: square(40, 0), levels: 2 },
+      ...[0, 1, 2, 3].map((index) => ({
+        identity: `row:${index}`,
+        style: 'test.pack.row',
+        outline: square(10, 60 + index * 20),
+        levels: 2,
+      })),
+      { identity: 'hut', style: 'test.pack.hut', outline: square(10, 200), levels: 2 },
+    ];
+    const budgets = { detailedCount: 0, maxMaterialGroups: 12 };
+    const textures = (output: ReturnType<typeof generateWorldgenBatch>): string[] =>
+      (output.buildings?.groups ?? [])
+        .map((group) => group.materialRef)
+        .filter((ref) => ref !== WHITE_REF)
+        .sort();
+    const refs = (kind: string): string[] =>
+      ['roof', 'wall', 'window'].map((name) => `matgraph:test.pack.${kind}_${name}`);
+    // The hall and the row cover the most between them: the hut is the building drawn flat.
+    const plain = generateWorldgenBatch({ buildings, pack, budgets });
+    expect(textures(plain)).toEqual([...refs('hall'), ...refs('row')].sort());
+    expect(plain.stats.materialsCollapsed).toBe(1);
+    // A viewer standing at the hut sees it in all its surfaces; the row's roof and the windows
+    // further off are what give way.
+    const focused = generateWorldgenBatch({
+      buildings,
+      pack,
+      budgets,
+      focus: { x: 205, z: 5, radius: 30 },
+    });
+    for (const ref of refs('hut')) expect(textures(focused)).toContain(ref);
+    expect(textures(focused)).toHaveLength(6);
+    expect(textures(focused)).toContain('matgraph:test.pack.hall_roof');
+    expect(textures(focused)).not.toContain('matgraph:test.pack.row_roof');
   });
 });
 

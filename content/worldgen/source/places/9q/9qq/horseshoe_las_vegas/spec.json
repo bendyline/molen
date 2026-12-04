@@ -1,0 +1,119 @@
+{
+  "id": "horseshoe_las_vegas",
+  "assetId": "molen.worldgen.structure.horseshoe_las_vegas",
+  "title": "Horseshoe Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.16891,
+    "latitude": 36.11348
+  },
+  "visualBrief": "T-plan Resort Tower with pale concrete frames · Dark paired guestroom facade grids · Beige cornice above regular guestroom grids",
+  "size": [
+    118.16900253295898,
+    85.53699994087219,
+    216.09500122070312
+  ],
+  "actualBounds": {
+    "min": [
+      -96.23300170898438,
+      -3.5369999408721924,
+      -102.20800018310547
+    ],
+    "max": [
+      21.93600082397461,
+      82,
+      113.88700103759766
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.caesars.com/horseshoe-las-vegas",
+    "https://vegasretold.com/casinos/horseshoe-las-vegas",
+    "https://www.sfgate.com/travel/article/deadliest-fire-las-vegas-history-21169149.php",
+    "https://www.openstreetmap.org/way/27897922",
+    "https://www.skyscrapercenter.com/building/horseshoe-las-vegas/14164",
+    "https://www.westernenergyboard.org/wp-content/uploads/2025-NTSF-Conference-Program-5.5-x-8.5-in.pdf-6.pdf"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.16891,
+      36.11348
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Retained T-plan Resort Tower W27897922 with the separate casino and Versailles Tower preserved.",
+    "terrainElevation": 640.01,
+    "terrainBasis": "Standard World Explorer grade from original effective zoom-14 Mapzen elevations.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/horseshoe_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Medium-fi exterior of the original Resort Tower. Glazing, concrete joints and roof details are approximate."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        28,
+        8,
+        180
+      ],
+      "lookAt": [
+        -28,
+        35,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 734,
+    "vertices": 1490,
+    "materials": 5,
+    "bytes": 65656,
+    "sha256": "sha256:d92218af3bb2b3a0290a648bfe001496e64dd7f3093b677360e629c100640472"
+  }
+}

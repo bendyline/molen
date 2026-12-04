@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sanskrit_university_queens_building_varanasi",
+  "kind": "static-structure",
+  "title": "Sampurnanand Sanskrit University Queen’s Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sanskrit_university_queens_building_varanasi",
+        "output": "assets/places/tu/tue/sanskrit_university_queens_building_varanasi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74d5954e50a5aabc0a7c83b2664d09f8e74b2dbef68dd8758202df91a077a337"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

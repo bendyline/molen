@@ -1,0 +1,231 @@
+{
+  "id": "academy_museum_sphere_building",
+  "assetId": "molen.worldgen.structure.academy_museum_sphere_building",
+  "title": "Academy Museum Sphere Building",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -118.36078,
+    "latitude": 34.06382
+  },
+  "visualBrief": "Raised precast concrete theater bowl on four piers, open Dolby terrace under a blue-gray glass dome, and twin glazed walkways toward the Saban Building.",
+  "size": [
+    45.86000061035156,
+    40.22889205813408,
+    57.630001068115234
+  ],
+  "actualBounds": {
+    "min": [
+      -22.93000030517578,
+      -0.4699999988079071,
+      -22.93000030517578
+    ],
+    "max": [
+      22.93000030517578,
+      39.75889205932617,
+      34.70000076293945
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "architect": "Renzo Piano Building Workshop",
+    "concreteDiameterFeet": 150,
+    "supportingConcretePiers": 4,
+    "publishedHeightFeet": 130
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.academymuseum.org/about/the-building",
+    "https://www.pci.org/PCIMidAtlantic/PCI/Project_Resources/Project_Profile/Project_Profile_Details.aspx?ID=235130",
+    "https://aciexcellence.secure-platform.com/a/gallery/rounds/79/details/5042",
+    "https://assets.ctfassets.net/m3qyzuwrf176/1gYoaDZcp4aFn3Gkcay5m2/3848ea19d786a6f96c641af6d1e66664/210507_AMMP_Event_planner_One-sheet_v2.pdf#page=3",
+    "https://mapcarta.com/W1360732450",
+    "https://mapcarta.com/W426357430",
+    "https://whc.unesco.org/en/list/1496/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -118.36078,
+      34.06382
+    ],
+    "heading": -0.091787,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1360732450",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named building point, neighboring building and operator's link description support the draft orientation. Bridge landings, native footprint correspondence, grade and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Includes the Sphere and its glazed link spans. The Saban Building is separate. Bridge landings must be aligned against native geometry before activation.",
+    "Glazing uses opaque tinted material in the portable preview, with open terrace slots."
+  ],
+  "qaCameras": [
+    {
+      "name": "sphere-and-bridges",
+      "position": [
+        58,
+        46,
+        82
+      ],
+      "lookAt": [
+        0,
+        19,
+        6
+      ],
+      "fov": 43
+    },
+    {
+      "name": "piazza-and-piers",
+      "position": [
+        -39,
+        7,
+        62
+      ],
+      "lookAt": [
+        0,
+        15,
+        4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "dolby-terrace",
+      "position": [
+        48,
+        63,
+        -53
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9q5/academy_museum_sphere_building/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.53,
+        "metallic": 0.28
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.78
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Pale museum terrace glazing",
+        "roughness": 0.34,
+        "metallic": 0.18
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.53,
+            "metallic": 0.28
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Pale museum terrace glazing",
+            "roughness": 0.34,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.53,
+            "metallic": 0.28
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Pale museum terrace glazing",
+            "roughness": 0.34,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3738,
+    "vertices": 7628,
+    "materials": 4,
+    "bytes": 322268,
+    "sha256": "sha256:c8a462a2e6671f30882194ad2c8baab64b8f1bbf1bbcdd79bcf80a9624aa95a0"
+  }
+}

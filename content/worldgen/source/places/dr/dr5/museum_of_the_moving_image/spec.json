@@ -1,0 +1,199 @@
+{
+  "id": "museum_of_the_moving_image",
+  "assetId": "molen.worldgen.structure.museum_of_the_moving_image",
+  "title": "Museum of the Moving Image",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -73.92401,
+    "latitude": 40.7562
+  },
+  "visualBrief": "A folded pale-blue aluminum addition faces a rear courtyard behind the warm 1920s studio loft and its mirrored street entrance.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X follows the 35th Avenue frontage toward 37th Street. +Z faces the public sidewalk.",
+    "origin": "World Explorer grade at the 35th Avenue entrance"
+  },
+  "sourceFacts": {
+    "expansionCompleted": 2011,
+    "newAboveGradeStories": 3,
+    "formerBuildingSquareFeet": 50000,
+    "newIndoorSquareFeet": 37330,
+    "courtyardSquareFeet": 10370,
+    "publishedCladdingTriangleEdgeFeet": 5.666666666666667
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://movingimage.org/wp-content/uploads/2021/02/03_Architecture_Fact_Sheet.pdf#page=1",
+    "https://www.leeser.com/moving-image",
+    "https://www.domusweb.it/en/architecture/2011/02/08/museum-of-the-moving-image.html",
+    "https://www.usmodernist.org/AN/AN-2009-18.pdf#page=14",
+    "https://mapcarta.com/25033622",
+    "https://whc.unesco.org/en/statesparties/us/",
+    "https://www.openstreetmap.org/way/280571506",
+    "https://movingimage.org/wp-content/uploads/2021/02/03_Architecture_Fact_Sheet.pdf#page=2",
+    "https://movingimage.org/visit/exploring-astoria/",
+    "https://sciame.com/portfolio/museum-of-the-moving-image/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -73.92401,
+      40.7562
+    ],
+    "heading": -0.5526375417192401,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/280571506",
+    "sourceDocument": "site-reference.json",
+    "note": "The retained Queens museum shell and 35th Avenue address sign the old studio façade. The folded metal addition occupies the rear half.",
+    "elevationMeters": 11.3,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7d02cffc8bfb4c6ded773760d3b75d1f76da661af88ed1474947f4423f958df1"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/dr5/museum_of_the_moving_image/models/astoria-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "plaster": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "aluminum": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.47,
+            "metallic": 0.24
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.2
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The split between studio and addition and the entrance mullions use representative exterior dimensions. The placement uses the retained Mapzen relief at its available source resolution."
+  ],
+  "qaCameras": [
+    {
+      "name": "courtyard-overview",
+      "position": [
+        -46,
+        33,
+        -63
+      ],
+      "lookAt": [
+        0,
+        7,
+        -6
+      ],
+      "fov": 48
+    },
+    {
+      "name": "cladding-close",
+      "position": [
+        15,
+        6,
+        -43
+      ],
+      "lookAt": [
+        6,
+        9,
+        -25
+      ],
+      "fov": 72
+    },
+    {
+      "name": "35th-avenue",
+      "position": [
+        -20,
+        7,
+        68
+      ],
+      "lookAt": [
+        0,
+        8,
+        14
+      ],
+      "fov": 57
+    },
+    {
+      "name": "roof-and-studio",
+      "position": [
+        39,
+        82,
+        23
+      ],
+      "lookAt": [
+        0,
+        7,
+        -1
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    60.40498924255371,
+    20.457298278808594,
+    38.01749801635742
+  ],
+  "actualBounds": {
+    "min": [
+      -29.250442504882812,
+      -0.75,
+      -33.12215042114258
+    ],
+    "max": [
+      31.1545467376709,
+      19.707298278808594,
+      4.895347595214844
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3056,
+    "vertices": 7266,
+    "materials": 4,
+    "bytes": 301032,
+    "sha256": "sha256:94a18c4d9d46912155e53b3e698f7e7203a472fd2fa591d3c1ed3a95d423c3d6"
+  }
+}

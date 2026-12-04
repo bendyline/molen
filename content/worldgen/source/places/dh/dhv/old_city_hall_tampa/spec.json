@@ -1,0 +1,260 @@
+{
+  "id": "old_city_hall_tampa",
+  "assetId": "molen.worldgen.structure.old_city_hall_tampa",
+  "title": "Old Tampa City Hall",
+  "category": "city hall",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -82.457478,
+    "latitude": 27.947227
+  },
+  "visualBrief": "Three-storey terracotta-trimmed square base. Narrower office shaft and upper arched belfry. Four public clock faces and domed copper cupola.",
+  "size": [
+    29.045000076293945,
+    56.76800048351288,
+    29.03499984741211
+  ],
+  "actualBounds": {
+    "min": [
+      -14.449999809265137,
+      -0.3799999952316284,
+      -14.449999809265137
+    ],
+    "max": [
+      14.595000267028809,
+      56.38800048828125,
+      14.585000038146973
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Kennedy Boulevard frontage",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The city identifies a three-storey 93 ft square base, a 49 ft square upper shaft, a 30 ft square clock tower, a copper dome and one flagpole.",
+    "The city renovation criteria distinguish a 158 ft overall building height and a 27 ft flagpole. The historical account separately records a 165.5 ft overall height.",
+    "The primary facade faces Kennedy Boulevard. The eastern secondary facade faces Florida Avenue."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.tampa.gov/sites/default/files/document/2026/city-council-book-16th-edition-january-2026_digital.pdf#page=12",
+    "https://www.tampa.gov/sites/default/files/rfq/attached/migrated/15-c-00017designcriteriapkgu1.pdf#page=3",
+    "https://digitalcommons.unf.edu/historical_architecture_main/457/",
+    "https://whc.unesco.org/en/statesparties/US"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -82.457478,
+      27.947227
+    ],
+    "heading": 3.14159,
+    "groundModelY": 0,
+    "source": "https://digitalcommons.unf.edu/historical_architecture_main/457/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "University of North Florida coordinates locate the historic hall on the southwest corner of Kennedy Boulevard and Florida Avenue. Municipal renovation records establish the north front. Draft requires native footprint and curb verification."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The city renovation criteria set the modeled height and the city history supplies the floor plan widths. Document heights differ and exact elevations should be confirmed natively. Reliefs, pole hardware and interior geometry are simplified. Modern annexes and plaza are outside scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "kennedy-boulevard-approach",
+      "position": [
+        38,
+        39,
+        70
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "clock-dome",
+      "position": [
+        -26,
+        47,
+        52
+      ],
+      "lookAt": [
+        0,
+        38,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rear-and-east-facade",
+      "position": [
+        40,
+        41,
+        -65
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dh/dhv/old_city_hall_tampa/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.89
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86
+      },
+      "terra": {
+        "slot": "trim",
+        "graph": "tile_ceramic",
+        "roughness": 0.8
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.76
+      },
+      "clock": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.78
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#686c63",
+        "name": "Historic window bays",
+        "roughness": 0.7
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.89
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86
+          },
+          "terra": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.8
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.76
+          },
+          "clock": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#686c63",
+            "name": "Historic window bays",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.89
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86
+          },
+          "terra": {
+            "slot": "trim",
+            "graph": "tile_ceramic",
+            "roughness": 0.8
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.76
+          },
+          "clock": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#686c63",
+            "name": "Historic window bays",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5124,
+    "vertices": 11376,
+    "materials": 6,
+    "bytes": 474740,
+    "sha256": "sha256:a0c55fbdd1d8d7d547a2c2c45e413cd67551a1b27233aeefdbb5e34983d78afb"
+  }
+}

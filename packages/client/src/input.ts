@@ -1,4 +1,9 @@
-import type { GamepadAxisBinding, InputDevice, InputProfile } from '@bendyline/molen-schema';
+import type {
+  GamepadAxisBinding,
+  InputDevice,
+  InputHatDirection,
+  InputProfile,
+} from '@bendyline/molen-schema';
 import { inputProfileIssues, inputProfileSchema } from '@bendyline/molen-schema';
 
 type Unsubscribe = () => void;
@@ -47,15 +52,47 @@ function copyProfile(profile: InputProfile): InputProfile {
 function matches(device: InputDevice | undefined, pad: InputGamepad): boolean {
   return (
     (device?.id === undefined || device.id === pad.id) &&
-    (device?.index === undefined || device.index === pad.index)
+    (device?.index === undefined || device.index === pad.index) &&
+    (device?.mapping === undefined || device.mapping === pad.mapping)
   );
 }
 
-/** Calibrate and shape a raw axis. Invalid/non-finite hardware readings are neutral. */
+const HAT_DIRECTIONS: Readonly<Record<InputHatDirection, readonly number[]>> = {
+  up: [7, 0, 1],
+  right: [1, 2, 3],
+  down: [3, 4, 5],
+  left: [5, 6, 7],
+};
+
+/**
+ * The position of a hat switch reported as one axis, as browsers do: eight evenly spaced values
+ * from -1 (up) clockwise to 1 (up-left), so 0 is up, 2 right, 4 down and 6 left. A centred hat
+ * reads outside -1..1 (Chromium reports 1.29, or a huge number when the device's hat has no null
+ * value) and gives undefined.
+ */
+export function inputHatPosition(raw: number): number | undefined {
+  if (!Number.isFinite(raw) || raw < -1.01 || raw > 1.01) return undefined;
+  return Math.min(7, Math.max(0, Math.round((raw + 1) * 3.5)));
+}
+
+/** Whether a hat axis reading points in `direction` (a diagonal points two ways). */
+export function inputHatPoints(raw: number, direction: InputHatDirection): boolean {
+  const position = inputHatPosition(raw);
+  return position !== undefined && HAT_DIRECTIONS[direction].includes(position);
+}
+
+/**
+ * Calibrate and shape a raw axis. Invalid/non-finite hardware readings are neutral, and so is a
+ * reading well outside the calibrated range (more than a tenth of it past either end): no real
+ * axis gets there, but a centred hat switch does.
+ */
 export function normalizeInputAxis(raw: number, binding: GamepadAxisBinding): number {
+  if (binding.hat !== undefined) return inputHatPoints(raw, binding.hat) ? 1 : 0;
   if (!Number.isFinite(raw)) return 0;
   const min = binding.min ?? -1;
   const max = binding.max ?? 1;
+  const slack = (max - min) * 0.1;
+  if (raw < min - slack || raw > max + slack) return 0;
   const center = binding.center ?? 0;
   let value =
     binding.mode === 'unit'
@@ -83,6 +120,10 @@ export class InputMap {
   private readonly keys = new Set<string>();
   private readonly blockedKeys = new Set<string>();
   private readonly blockedButtons = new Set<string>();
+  /** Switches whose released position must change before their `release` action counts. */
+  private readonly blockedReleases = new Set<string>();
+  /** Pads seen in the previous update: a button held on a pad's first sight waits for release. */
+  private seenPads = new Set<string>();
   private baselineButtons = false;
   private values = new Map<string, number>();
   private padValues = new Map<string, number>();
@@ -99,6 +140,8 @@ export class InputMap {
   private readonly changeHandlers = new Set<() => void>();
   private readonly resetHandlers = new Set<() => void>();
   private readonly profileHandlers = new Set<() => void>();
+  private readonly deviceHandlers = new Set<() => void>();
+  private deviceSignature = '';
   private readonly target: EventTargetLike | undefined;
   private readonly provider: () => readonly (InputGamepad | null)[];
   private readonly listeners: Array<[string, (ev: unknown) => void]> = [];
@@ -232,14 +275,39 @@ export class InputMap {
       this.status = 'blocked';
     }
     const down = new Set<string>();
-    for (const pad of this.pads)
+    // Switch positions sitting released, for bindings with a `release` action.
+    const released = new Set<string>();
+    const seen = new Set<string>();
+    // A button held at baseline counts only after it is released and pressed again. A switch
+    // (a binding with a `release` action) also waits for a change when its pad first appears, in
+    // either position, so plugging in a panel does not throw its gear lever or engine switch.
+    const baseline = this.baselineButtons || !this.accepting;
+    for (const pad of this.pads) {
+      const padKey = JSON.stringify([pad.id, pad.index]);
+      seen.add(padKey);
+      const first = !this.seenPads.has(padKey);
       pad.buttons.forEach((button, index) => {
-        if (button.pressed || button.value > 0)
-          down.add(JSON.stringify([pad.id, pad.index, index]));
+        if (!(button.pressed || button.value > 0)) return;
+        const key = JSON.stringify([pad.id, pad.index, index]);
+        down.add(key);
+        if (baseline) this.blockedButtons.add(key);
       });
-    if (this.baselineButtons || !this.accepting)
-      for (const key of down) this.blockedButtons.add(key);
+      for (const binding of this.profile.buttons ?? []) {
+        if (binding.release === undefined || !matches(binding.device, pad)) continue;
+        const key = JSON.stringify([pad.id, pad.index, binding.button]);
+        if (pad.buttons[binding.button] === undefined) continue;
+        if (down.has(key)) {
+          if (first) this.blockedButtons.add(key);
+          continue;
+        }
+        released.add(key);
+        if (baseline || first) this.blockedReleases.add(key);
+      }
+    }
     for (const key of this.blockedButtons) if (!down.has(key)) this.blockedButtons.delete(key);
+    for (const key of this.blockedReleases)
+      if (!released.has(key)) this.blockedReleases.delete(key);
+    this.seenPads = seen;
     this.baselineButtons = false;
     this.padValues.clear();
     if (this.accepting) {
@@ -251,20 +319,28 @@ export class InputMap {
         }
         for (const binding of this.profile.buttons ?? []) {
           const button = pad.buttons[binding.button];
+          if (!matches(binding.device, pad) || !button) continue;
           const key = JSON.stringify([pad.id, pad.index, binding.button]);
-          if (
-            matches(binding.device, pad) &&
-            button &&
-            !this.blockedButtons.has(key) &&
-            (button.value >= (binding.threshold ?? 0.5) ||
-              (binding.threshold === undefined && button.pressed))
-          ) {
+          const pressed =
+            button.value >= (binding.threshold ?? 0.5) ||
+            (binding.threshold === undefined && button.pressed);
+          if (pressed && !this.blockedButtons.has(key))
             this.contribute(this.padValues, binding.action, 1);
-          }
+          if (binding.release !== undefined && released.has(key) && !this.blockedReleases.has(key))
+            this.contribute(this.padValues, binding.release, 1);
         }
       }
     }
     this.recompute();
+    const signature = this.pads
+      .map(
+        (pad) => `${pad.index}|${pad.id}|${pad.mapping}|${pad.axes.length}|${pad.buttons.length}`,
+      )
+      .join(';');
+    if (signature !== this.deviceSignature) {
+      this.deviceSignature = signature;
+      for (const fn of [...this.deviceHandlers]) fn();
+    }
   }
 
   /** Suspend while editing a form/menu; device discovery continues during update(). */
@@ -512,6 +588,16 @@ export class InputMap {
       this.resetHandlers.delete(handler);
     };
   }
+  /**
+   * The connected devices changed (one appeared, left, or reports a different layout), seen in
+   * `update()`. Read them with `devices()`.
+   */
+  onDevicesChanged(handler: () => void): Unsubscribe {
+    this.deviceHandlers.add(handler);
+    return () => {
+      this.deviceHandlers.delete(handler);
+    };
+  }
   /** Profile selection or definitions changed. */
   onProfilesChanged(handler: () => void): Unsubscribe {
     this.profileHandlers.add(handler);
@@ -532,6 +618,7 @@ export class InputMap {
     this.changeHandlers.clear();
     this.resetHandlers.clear();
     this.profileHandlers.clear();
+    this.deviceHandlers.clear();
     this.pads = [];
   }
 }

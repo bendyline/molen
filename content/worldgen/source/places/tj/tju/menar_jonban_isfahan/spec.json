@@ -1,0 +1,223 @@
+{
+  "id": "menar_jonban_isfahan",
+  "assetId": "molen.worldgen.structure.menar_jonban_isfahan",
+  "title": "Menar Jonban",
+  "category": "historic mausoleum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 51.5941116214,
+    "latitude": 32.6504641075
+  },
+  "visualBrief": "Gold brick mausoleum with a single tall pointed portal, smaller side niches and paired slender patterned minarets above the parapet.",
+  "size": [
+    15.220000267028809,
+    19.450000047683716,
+    17.510000228881836
+  ],
+  "actualBounds": {
+    "min": [
+      -7.610000133514404,
+      -1.9500000476837158,
+      -8.270000457763672
+    ],
+    "max": [
+      7.610000133514404,
+      17.5,
+      9.239999771118164
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces southwest, toward the geotagged courtyard camera and the mapped paired minarets.",
+    "origin": "Center of the mapped mausoleum above its expected foundation datum."
+  },
+  "sourceFacts": [
+    "Visit Iran identifies the brick mausoleum porch and later paired minarets. Published travel architectural descriptions put the porch near 10 m and the two minarets around 7–7.5 m higher.",
+    "Architectural views document the deep pointed arch, restrained blue tile accents and slender lantern crowns.",
+    "The named W440476688 appears as a square 16.7 m rotated retained structure enclosing the lower bays and rear."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://visitiran.ir/en/attraction/menar-jonban",
+    "https://www.elajouztravel.com/document/372.pdf/ISFAHAN#page=4",
+    "https://en.wikipedia.org/wiki/Monar_Jonban",
+    "https://www.openstreetmap.org/way/440476688",
+    "https://commons.wikimedia.org/wiki/File:Menarjonban_tower_Isfahan_01.jpg"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      51.5941116214,
+      32.6504641075
+    ],
+    "heading": -0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W440476688",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The paired retained minaret footprints and geotagged southwest courtyard photograph establish the iwan orientation. Two fitted sandstone treads join the southwest court."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The visible brick, tile pattern and upper lantern details represent the monument at medium fidelity. The outside grounds and grade follow standard World Explorer terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "courtyard and minarets",
+      "position": [
+        11,
+        6,
+        28
+      ],
+      "lookAt": [
+        0,
+        7,
+        4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "brick flank",
+      "position": [
+        -24,
+        13,
+        18
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "roof and rear",
+      "position": [
+        20,
+        20,
+        -21
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tj/tju/menar_jonban_isfahan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "graph": "brick",
+        "slot": "wall",
+        "roughness": 0.83
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.87
+      },
+      "decorative": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.81
+      },
+      "crown": {
+        "graph": "brick",
+        "slot": "roof",
+        "roughness": 0.84
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.83
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.87
+          },
+          "decorative": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.81
+          },
+          "crown": {
+            "graph": "brick",
+            "slot": "roof",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.83
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.87
+          },
+          "decorative": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.81
+          },
+          "crown": {
+            "graph": "brick",
+            "slot": "roof",
+            "roughness": 0.84
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2376,
+    "vertices": 4270,
+    "materials": 4,
+    "bytes": 185088,
+    "sha256": "sha256:d540099bc035912237477639193372c3a0f3069d255b872e9ece6433bc2690ac"
+  }
+}

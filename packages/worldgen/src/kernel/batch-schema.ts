@@ -12,13 +12,16 @@ import {
 } from '@bendyline/molen-schema';
 import { z } from 'zod';
 import {
+  boardRequestSchema,
   buildingAppearanceSchema,
+  buildingSignageSchema,
   modelPlacementSchema,
   storefrontSchema,
 } from './identity-schema';
 import { type StyleRule, styleRuleSchema } from './rules';
 import { DOTTED_ID_RE } from './schema-common';
 import {
+  type BoardRequest,
   BUILDING_CROWNS,
   type BuildingRequest,
   type HeightSampler,
@@ -43,6 +46,7 @@ export interface WorldgenBatchDoc {
   buildings: BuildingRequest[];
   scatter?: ScatterRequest;
   props?: ModelPlacementRequest[];
+  boards?: BoardRequest[];
   rules?: StyleRule[];
   fallbackStyle?: string;
   scatterId?: string;
@@ -96,6 +100,7 @@ const buildingRequest = z.strictObject({
   context: z.string().min(1).describe('Surrounding label (e.g. land class).').optional(),
   appearance: buildingAppearanceSchema.optional(),
   storefronts: z.array(storefrontSchema).max(12).optional(),
+  signage: buildingSignageSchema.optional(),
   interiorLabels: z.array(z.string().min(1)).max(32).optional(),
   parking: z
     .strictObject({
@@ -123,6 +128,13 @@ const buildingRequest = z.strictObject({
     .finite()
     .nonnegative()
     .describe('Lowest floor above the base, meters.')
+    .optional(),
+  waterline: z
+    .number()
+    .finite()
+    .describe(
+      'The building floats: height of the water surface it rides on. It stands on a float, not on the ground under its outline.',
+    )
     .optional(),
   clipped: z.boolean().describe('The outline is a cut piece: flat roof and seam walls.').optional(),
   seamEdges: z
@@ -155,6 +167,38 @@ const buildingRequest = z.strictObject({
     .optional(),
 });
 
+const scatterExclusion = z.strictObject({
+  ring: ring.optional(),
+  holes: z.array(ring).optional(),
+  polyline: z.array(point).min(2).optional(),
+  label: z.string().min(1).optional(),
+  width: z.number().nonnegative().describe('Polyline width, meters.').optional(),
+  radius: z.number().nonnegative().describe('Clearance around the shape, meters.'),
+  kind: z.enum(['roads', 'buildings', 'water']).optional(),
+});
+
+const turfRequest = z.strictObject({
+  swards: z.array(
+    z.strictObject({
+      label: z.string().min(1).describe('Ground appearance the tufts are colored by.'),
+      height: z.number().nonnegative().describe('Typical tuft height, meters.'),
+      density: z.number().nonnegative().describe('Tufts per square meter.'),
+    }),
+  ),
+  ground: z
+    .array(
+      z.strictObject({
+        ring,
+        holes: z.array(ring).optional(),
+        sward: z.int().min(0).describe('Index into swards; absent, no grass.').optional(),
+      }),
+    )
+    .describe("The ground's own polygons in paint order, later over earlier."),
+  clear: z
+    .array(scatterExclusion)
+    .describe('What no grass grows on (paving, buildings, water), each cleared by its radius.'),
+});
+
 const scatterRequest = z.strictObject({
   polygons: z.array(
     z.strictObject({
@@ -183,19 +227,7 @@ const scatterRequest = z.strictObject({
         .optional(),
     }),
   ),
-  exclusions: z
-    .array(
-      z.strictObject({
-        ring: ring.optional(),
-        holes: z.array(ring).optional(),
-        polyline: z.array(point).min(2).optional(),
-        label: z.string().min(1).optional(),
-        width: z.number().nonnegative().describe('Polyline width, meters.').optional(),
-        radius: z.number().nonnegative().describe('Clearance around the shape, meters.'),
-        kind: z.enum(['roads', 'buildings', 'water']).optional(),
-      }),
-    )
-    .default([]),
+  exclusions: z.array(scatterExclusion).default([]),
   emitBounds: z
     .array(z.number().finite())
     .length(4)
@@ -206,6 +238,9 @@ const scatterRequest = z.strictObject({
     unitsPerMeter: z.number().positive().default(1),
   }),
   keep: z.number().gt(0).max(1).describe('Detail keep fraction in (0, 1].').default(1),
+  turf: turfRequest
+    .describe('Where the ground grows grass, for the batch turf cover (needs maxTurfCells).')
+    .optional(),
 });
 
 const batchSchema = z.strictObject({
@@ -224,6 +259,11 @@ const batchSchema = z.strictObject({
   buildings: z.array(buildingRequest).default([]),
   scatter: scatterRequest.optional(),
   props: z.array(modelPlacementSchema).optional(),
+  boards: z
+    .array(boardRequestSchema)
+    .max(256)
+    .describe('Free-standing signs, built with a glyph atlas.')
+    .optional(),
   rules: z
     .array(styleRuleSchema)
     .describe('Style rules for this batch (before pack defaults).')
@@ -280,6 +320,25 @@ export function validateWorldgenBatch(data: unknown): ValidationIssue[] {
           path: `/scatter/exclusions/${index}`,
           code: 'exclusion_shape',
           message: 'an exclusion needs a ring or a polyline',
+        });
+      }
+    });
+    const turf = doc.scatter.turf;
+    turf?.clear.forEach((exclusion, index) => {
+      if (exclusion.ring === undefined && exclusion.polyline === undefined) {
+        issues.push({
+          path: `/scatter/turf/clear/${index}`,
+          code: 'exclusion_shape',
+          message: 'an exclusion needs a ring or a polyline',
+        });
+      }
+    });
+    turf?.ground.forEach((polygon, index) => {
+      if (polygon.sward !== undefined && polygon.sward >= turf.swards.length) {
+        issues.push({
+          path: `/scatter/turf/ground/${index}/sward`,
+          code: 'sward_range',
+          message: `sward ${polygon.sward} exceeds the ${turf.swards.length} swards`,
         });
       }
     });

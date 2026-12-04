@@ -1,0 +1,179 @@
+{
+  "id": "attraction_balloon_base",
+  "assetId": "molen.worldgen.structure.attraction_balloon_base",
+  "title": "Tethered balloon ground station",
+  "category": "tethered-balloon",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "A yellow and white landing ring surrounds a rubber deck, a navy winch and a vertical tether. A matching ticket cabin marks the ramp through the white perimeter fence.",
+  "size": [
+    25.75,
+    8.84,
+    25.54
+  ],
+  "actualBounds": {
+    "min": [
+      -12.874808311462402,
+      -0.44999998807907104,
+      -13.005000114440918
+    ],
+    "max": [
+      12.874808311462402,
+      8.390000343322754,
+      12.53728199005127
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Y=0 is grade at the centre of the pad. The concrete footing reaches Y=-0.45 m. The gate and ticket window face +Z."
+  },
+  "scaleBasis": "The 14 m pad stands 0.6 m above grade, with a 6 m gondola outline and a 3 m winch. A 2 m wide ramp rises over 4.8 m. The outer fence spans about 26 m.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "concrete": "#c9c4ba",
+      "yellow": "#f2c230",
+      "white": "#f2f2ee",
+      "rubber": "#3a3f44",
+      "navy": "#1f3f6b",
+      "cable": "#2b2b2b",
+      "steel": "#adb9be",
+      "glass": "#b7e2eb"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "face-tangent"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_board_batten",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.8,
+        2
+      ],
+      "projection": "face-tangent"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_balloon_base",
+    "footprint": [
+      25.75,
+      25.54
+    ],
+    "footprintBounds": [
+      [
+        -12.87,
+        -13.01
+      ],
+      [
+        12.87,
+        12.54
+      ]
+    ],
+    "height": 8.39,
+    "buriedDepth": 0.45,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        25.65,
+        25.91
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.4,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      30,
+      30
+    ],
+    "surface": "grass",
+    "notes": "Centre the ride above the winch at X=Z=0. Keep the grass approach from +Z clear."
+  },
+  "limitations": [
+    "Static ground equipment. The host supplies the gondola, balloon and moving tether above the hook block.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        0,
+        1.7,
+        30
+      ],
+      "lookAt": [
+        0,
+        1.35,
+        0
+      ]
+    },
+    {
+      "name": "gate",
+      "position": [
+        0,
+        2.3,
+        6.92
+      ],
+      "lookAt": [
+        0,
+        1.48,
+        0
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 5844,
+    "vertices": 13806,
+    "materials": 5,
+    "bytes": 570368,
+    "sha256": "sha256:c4349ea97a1eeef7a7450a7fca62aee0af461b9c08033ea3b67a9aab254acd18"
+  }
+}

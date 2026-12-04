@@ -1,0 +1,115 @@
+{
+  "id": "westgate_las_vegas",
+  "assetId": "molen.worldgen.structure.westgate_las_vegas",
+  "title": "Westgate Las Vegas Resort & Casino",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.15162,
+    "latitude": 36.13564
+  },
+  "visualBrief": "Three wings around one core · White slab edges and dense dark window grid · Sprawling low convention and casino base",
+  "size": [
+    390.4630126953125,
+    117.79400300979614,
+    268.45799255371094
+  ],
+  "actualBounds": {
+    "min": [
+      -195.39100646972656,
+      -3.49399995803833,
+      -136.2989959716797
+    ],
+    "max": [
+      195.07200622558594,
+      114.30000305175781,
+      132.15899658203125
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://mapcarta.com/W134691921",
+    "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/faq/floor-count/",
+    "https://www.vegasmeansbusiness.com/listing/westgate-las-vegas-resort-%26-casino/30361/",
+    "https://www.openstreetmap.org/way/134691921",
+    "https://www.openstreetmap.org/way/85402000",
+    "https://www.skyscrapercenter.com/building/las-vegas-hilton/14138",
+    "https://westgatecdn.com/2023/09/PropertyMap_Mini_4x6_June2023_compA_v001.pdf"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.15162,
+      36.13564
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Retained W134691921 podium and W85402000 three-wing tower. Separate monorail and station geometry stays native.",
+    "terrainElevation": 622.2,
+    "terrainBasis": "Standard World Explorer surface grades over retained effective zoom-13 relief.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/westgate_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Exterior windows, podium elevations and roof treatment approximate the visible building. The adjacent station and connector remain separate native geometry."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        58.40995178222656,
+        3,
+        202.44233886718752
+      ],
+      "lookAt": [
+        -0.1595001220703125,
+        22,
+        -2.0699996948242188
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1322,
+    "vertices": 2806,
+    "materials": 4,
+    "bytes": 119660,
+    "sha256": "sha256:4671040e4c5b4e50e3a26a1a3fcedd9cbc70c9a01f83e8ca7f3b1f3169f05bbc"
+  }
+}

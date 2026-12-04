@@ -90,23 +90,26 @@ describe('business names on signs', () => {
       { name: 'Mc Donalds' },
       resolve({ class: 'fast_food', name: 'Mc Donalds' }),
     );
-    // Every branch reads the catalog's display name, whatever spelling the map used.
+    // Every branch reads the catalog's display name, whatever spelling the map used; the
+    // storefront keeps its descriptor's accent, and a chain shows no icon or second line.
     expect(sign).toEqual({
-      text: "McDonald's",
-      plate: '#bc2529',
-      ink: '#ffffff',
-      stripe: '#ffc629',
-      font: 'bold',
+      sign: {
+        text: "McDonald's",
+        plate: '#bc2529',
+        ink: '#ffffff',
+        stripe: '#ffc629',
+        font: 'bold',
+      },
     });
     // A branch matched by a name in another script shows that name, if the faces hold it; the
     // Latin atlas alone does not, so it shows the display name.
     expect(
       namer.sign({ name: 'マクドナルド' }, resolve({ class: 'fast_food', name: 'マクドナルド' }))
-        ?.text,
+        ?.sign.text,
     ).toBe("McDonald's");
     // The looks document overrides a chain's palette: Safeway is white on red.
     expect(
-      namer.sign({ name: 'Safeway' }, resolve({ class: 'supermarket', name: 'Safeway' })),
+      namer.sign({ name: 'Safeway' }, resolve({ class: 'supermarket', name: 'Safeway' }))?.sign,
     ).toMatchObject({ text: 'Safeway', plate: '#bc2530', ink: '#ffffff' });
   });
 
@@ -119,22 +122,38 @@ describe('business names on signs', () => {
       { name: 'PHO BAC #2' },
       resolve({ class: 'restaurant', name: 'PHO BAC #2' }),
     );
-    expect(first?.text.toLowerCase()).toBe('pho bac');
-    expect(second?.plate).toBe(first?.plate);
-    expect(second?.ink).toBe(first?.ink);
-    // Names spread over the family rather than all taking one look.
-    const looks = new Set(
-      ['Rosa', 'Il Bistro', 'The Pink Door', 'Tilikum Place', 'Bakery Nouveau', 'Marination'].map(
-        (name) => namer.sign({ name }, resolve({ class: 'restaurant', name }))?.plate,
-      ),
+    expect(first?.sign.text.toLowerCase()).toBe('pho bac');
+    // Palette, lettering, style and storefront color all follow the name, not its spelling.
+    const look = ({ sign, accent }: NonNullable<typeof first>) => [
+      sign.plate,
+      sign.ink,
+      sign.font,
+      sign.style,
+      accent,
+    ];
+    expect(second && look(second)).toEqual(first && look(first));
+    // Names spread over the family rather than all taking one look: each of palette, lettering
+    // and style is drawn on its own.
+    const names = [
+      'Rosa',
+      'Il Bistro',
+      'The Pink Door',
+      'Tilikum Place',
+      'Bakery Nouveau',
+      'Marination',
+    ];
+    const signs = names.map(
+      (name) => namer.sign({ name }, resolve({ class: 'restaurant', name }))?.sign,
     );
-    expect(looks.size).toBeGreaterThan(2);
+    expect(new Set(signs.map((sign) => sign?.plate)).size).toBeGreaterThan(2);
+    expect(new Set(signs.map((sign) => sign?.font)).size).toBeGreaterThan(2);
+    expect(new Set(signs.map((sign) => sign?.style)).size).toBeGreaterThan(1);
   });
 
   it('falls back to the English name, then to the category sign', () => {
     const business = resolve({ class: 'restaurant', name: '嵐山よしむら' });
     expect(
-      namer.sign({ name: '嵐山よしむら', nameLatin: 'Arashiyama Yoshimura' }, business)?.text,
+      namer.sign({ name: '嵐山よしむら', nameLatin: 'Arashiyama Yoshimura' }, business)?.sign.text,
     ).toMatch(/Arashiyama Yoshimura/i);
     expect(namer.sign({ name: '嵐山よしむら' }, business)).toBeUndefined();
     expect(namer.sign({}, business)).toBeUndefined();

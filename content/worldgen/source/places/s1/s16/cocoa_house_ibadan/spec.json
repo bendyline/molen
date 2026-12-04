@@ -1,0 +1,244 @@
+{
+  "id": "cocoa_house_ibadan",
+  "assetId": "molen.worldgen.structure.cocoa_house_ibadan",
+  "title": "Cocoa House",
+  "category": "office-tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.878877908,
+    "latitude": 7.388052251
+  },
+  "visualBrief": "Dark cocoa-brown concrete slab with dense horizontal window rows, a heavier crown and a compact public entrance volume at the south end.",
+  "size": [
+    43.94000053405762,
+    107.02000141143799,
+    14.519999980926514
+  ],
+  "actualBounds": {
+    "min": [
+      -18.93000030517578,
+      -2.119999885559082,
+      -7.119999885559082
+    ],
+    "max": [
+      25.010000228881836,
+      104.9000015258789,
+      7.400000095367432
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z addresses the southwest approach; +X follows the long facade toward the southeast.",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Property manager Wemabod identifies 26 floors, the approximately 105 m height, commercial use and present chocolate cladding. The tall buildings register gives 104.9 m architectural height and 1965 completion.",
+    "Two independently situated street photographs establish dark corner treatment, a repeating grid of shadowed windows, and a heavier ground and rooftop zone.",
+    "Retained building W1283222827 carries the distinctive 105 m height, a narrow main slab and an attached ground-level return. Nearby separate building ways and the documented 2024 car park remain independent."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://wemabod.com/cocoa-house/",
+    "https://www.skyscrapercenter.com/building/cocoa-house/43384",
+    "https://oduainvestment.com.ng/9500/oicl-renovates-cocoa-house-car-park-and-surroundings-to-enhance-the-central-business-district-commissioned-by-the-oyo-state-governor/",
+    "https://commons.wikimedia.org/wiki/File:Cocoa_House_in_ibadan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cocoa_House.jpg",
+    "https://en.wikipedia.org/wiki/Cocoa_House",
+    "https://www.openstreetmap.org/way/1283222827",
+    "https://openresearch.lsbu.ac.uk/download/e1c23582228f639793f4f86037e7f30ad79a143aff6f4ef2255367f5f6a57e84/2456980/TS2021139BukolaGraceResearchPaper.pdf#page=11"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      3.878877908,
+      7.388052251
+    ],
+    "heading": -0.552961601973558,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1283222827",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Retained W1283222827 is the sole nearby 105 m building. The long facade signs the southwest direction against geotagged photographs, adjacent road context and the compact south-end foundation return. The model excludes other commercial buildings and the public car park."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The occupied shell is photo-scaled in plan and the orientation and forecourt level remain approximate. Detached commercial buildings, adjacent mall and external parking works are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "dugbe-tower-and-podium",
+      "position": [
+        95,
+        57,
+        145
+      ],
+      "lookAt": [
+        0,
+        50,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "glazing-and-corner-band",
+      "position": [
+        47,
+        69,
+        -41
+      ],
+      "lookAt": [
+        0,
+        67,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "street-level-reception",
+      "position": [
+        35,
+        12,
+        46
+      ],
+      "lookAt": [
+        0,
+        11,
+        8
+      ],
+      "fov": 54
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s16/cocoa_house_ibadan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.84
+      },
+      "grid": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.76
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.88
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#4b5350",
+        "name": "Dark office window strips",
+        "roughness": 0.44
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "grid": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4b5350",
+            "name": "Dark office window strips",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "grid": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4b5350",
+            "name": "Dark office window strips",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3456,
+    "vertices": 6912,
+    "materials": 5,
+    "bytes": 293544,
+    "sha256": "sha256:945ed94043e8e290f29e02c33346baa1a096a046f4ecdb619b8d82f6d8765722"
+  }
+}

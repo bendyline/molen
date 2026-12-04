@@ -1,0 +1,170 @@
+{
+  "id": "navalrai_clock_tower_hyderabad_pk",
+  "assetId": "molen.worldgen.structure.navalrai_clock_tower_hyderabad_pk",
+  "title": "Navalrai Clock Tower",
+  "category": "market clock tower",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 68.36927,
+    "latitude": 25.39881
+  },
+  "sourceFacts": {
+    "constructionYear": 1914,
+    "siteMarker": "OSM node 1119767935"
+  },
+  "visualBrief": "Narrow pink clock shaft above a market opening. Cream sill and cornice bands with projecting balconies. Blue inset clock faces and ochre masonry base.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Museum inventory photographs the approach from south and southwest. Local positive Z follows the main street frontage approximately south.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://heritage.eftsindh.com/site/430/hyderabad/navalrai-tower",
+    "https://rio-heritage.org/wp-content/uploads/2016/10/volume-i-inventory-of-cultural-property-in-the-province-of-sindh.pdf#page=304",
+    "https://commons.wikimedia.org/wiki/File:PK_Hyderabad_asv2020-02_img15_Navalrai_Market_tower.jpg",
+    "https://whc.unesco.org/en/statesparties/pk",
+    "https://pk.geoview.info/navalrai_clock_tower%2C1119767935n",
+    "https://whc.unesco.org/en/statesparties/pk"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The tower anchor is the named map node corroborated by the structure-specific 2014 survey. The larger market-area record uses a separate point. Width and height are photograph-derived."
+  ],
+  "qaCameras": [
+    {
+      "name": "main street and tower",
+      "position": [
+        29,
+        24,
+        36
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "opposite clock faces",
+      "position": [
+        -29,
+        22,
+        -31
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "market entrance and clock",
+      "position": [
+        13,
+        9,
+        26
+      ],
+      "lookAt": [
+        0,
+        12,
+        2
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/ts8/navalrai_clock_tower_hyderabad_pk/models/navalrai.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "rose": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "cream": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "brick_longformat",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "green": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.66,
+            "metallic": 0.1
+          },
+          "blue": {
+            "localRef": "palette:#ffffff",
+            "name": "blue clock dial",
+            "slot": "window",
+            "roughness": 0.48,
+            "metallic": 0.09
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    6.980000019073486,
+    21.889999389648438,
+    4.900000095367432
+  ],
+  "actualBounds": {
+    "min": [
+      -3.490000009536743,
+      0,
+      -2.450000047683716
+    ],
+    "max": [
+      3.490000009536743,
+      21.889999389648438,
+      2.450000047683716
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1200,
+    "vertices": 2542,
+    "materials": 5,
+    "bytes": 109152,
+    "sha256": "sha256:d889445fc27862858038b69229b6668ed7d71232418397280cf5169be2ba5a6f"
+  }
+}

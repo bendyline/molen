@@ -12,13 +12,22 @@ import {
   type TerrainSemanticTile,
 } from '@bendyline/molen-terrain/kernel';
 import { describe, expect, it } from 'vitest';
-import { applyMapOverrides, mapOverrideTileKey } from '../src/kernel/map-override-tile';
+import { prepareLandSites } from '../src/kernel/land-sites';
+import { MAP_OVERRIDE_BOARD_CLASS, MAP_OVERRIDE_BOARD_TAG } from '../src/kernel/map-override-tags';
+import {
+  applyMapOverrides,
+  MAP_OVERRIDE_CLEAR_SHARE,
+  mapOverrideClears,
+  mapOverrideCoverage,
+  mapOverrideTileKey,
+} from '../src/kernel/map-override-tile';
 import {
   createMapOverrideSet,
   type MapOverride,
   type ResolvedMapOverride,
   resolveMapOverride,
 } from '../src/kernel/map-overrides';
+import { overrideBoardRequests } from '../src/kernel/mapped-props';
 import { projectWgs84 } from '../src/kernel/projection';
 import type { TileGeometry } from '../src/kernel/semantic-adapter';
 import { PROTOMAPS_TILE_BUFFER } from '../src/kernel/tile-edges';
@@ -113,6 +122,45 @@ describe('map overrides applied to a tile', () => {
     // Buildings stay as mapped when the override keeps them.
     const kept = applyMapOverrides(source, geometry(), [override({ clear: { buildings: false } })]);
     expect(kept.buildings).toBe(source.buildings);
+  });
+
+  it('answers which footprints an override clears by the rule the tile edit drops them by', () => {
+    const buildings = [
+      { id: 'in', polygons: [box(0.52, 0.49, 0.57, 0.51)] }, // 60% inside
+      { id: 'out', polygons: [box(0.53, 0.49, 0.58, 0.51)] }, // 40% inside
+      { id: 'most', polygons: [box(0.43, 0.47, 0.48, 0.49)] }, // 60% inside, across the west edge
+      { id: 'away', polygons: [box(0.1, 0.1, 0.2, 0.2)] },
+    ];
+    const resolved = override();
+    const result = applyMapOverrides(tile({ buildings }), geometry(), [resolved]);
+    const dropped = buildings
+      .map((building) => building.id)
+      .filter((id) => !result.buildings.some((feature) => feature.id === id));
+    expect(dropped).toEqual(['in', 'most']);
+    expect(MAP_OVERRIDE_CLEAR_SHARE).toBe(0.5);
+    // In tile units, as the tile edit measures them.
+    const geom = geometry();
+    const ringUv = resolved.ring.map(([x, z]): [number, number] => [
+      (x - geom.originX) / geom.size,
+      (z - geom.originZ) / geom.size,
+    ]);
+    const clearedIn = (rings: [number, number][][], toPlane = (p: TerrainSemanticPolygon) => p) =>
+      buildings
+        .filter((building) => mapOverrideClears(building.polygons.map(toPlane), rings))
+        .map((building) => building.id);
+    expect(clearedIn([ringUv])).toEqual(dropped);
+    expect(mapOverrideCoverage(buildings[0]?.polygons ?? [], [ringUv])).toBeCloseTo(0.6, 9);
+    expect(mapOverrideCoverage(buildings[3]?.polygons ?? [], [ringUv])).toBe(0);
+    // In Web Mercator meters, as a host asks with `ResolvedMapOverride.ring`: the same answer.
+    const toMercator = (polygon: TerrainSemanticPolygon): TerrainSemanticPolygon => ({
+      outer: polygon.outer.map(([u, v]) => [
+        geom.originX + u * geom.size,
+        geom.originZ + v * geom.size,
+      ]),
+    });
+    expect(
+      clearedIn([resolved.ring.map(([x, z]): [number, number] => [x, z])], toMercator),
+    ).toEqual(dropped);
   });
 
   it('lets a building part go or stay with its outline', () => {
@@ -451,6 +499,198 @@ describe('map overrides applied to a tile', () => {
     expect(applyMapOverrides(tile(), east, [lot]).pois).toBeUndefined();
   });
 
+  it('stands host boards on the finest tiles as signs the semantic adapter builds, ahead of the roadside', () => {
+    const graphic = {
+      aspect: 2,
+      shapes: [
+        {
+          color: '#1f7a7a',
+          points: [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ] as [number, number][],
+        },
+      ],
+    };
+    const lot = override({
+      boards: [
+        {
+          id: 'gate',
+          position: [10, -25],
+          heading: Math.PI,
+          size: [1.6, 1.1],
+          faces: [
+            {
+              plate: '#fbf8f1',
+              ink: '#1f2a44',
+              graphic,
+              foot: { text: 'Harbor Park', plate: '#1f2a44', ink: '#fbf8f1' },
+            },
+          ],
+        },
+      ],
+    });
+    expect(lot.boards).toHaveLength(1);
+    const pois = applyMapOverrides(tile(), geometry(), [lot]).pois ?? [];
+    expect(pois).toHaveLength(1);
+    const [poi] = pois;
+    expect(poi).toMatchObject({
+      id: 'override:lot:board.gate',
+      class: MAP_OVERRIDE_BOARD_CLASS,
+      point: [0.5125, 0.46875],
+      tags: { 'molen:override': 'lot' },
+    });
+    expect(poi?.heading).toBeCloseTo(-Math.PI, 12);
+    const spec = JSON.parse(poi?.tags?.[MAP_OVERRIDE_BOARD_TAG] ?? '{}');
+    expect(spec).toEqual({
+      mount: 'stand',
+      width: 1.6,
+      height: 1.1,
+      clearance: 0.35,
+      frame: '#3a3f45',
+      faces: [
+        {
+          plate: '#fbf8f1',
+          ink: '#1f2a44',
+          graphic,
+          foot: { text: 'Harbor Park', plate: '#1f2a44', ink: '#fbf8f1' },
+        },
+      ],
+    });
+    // Only the finest tiles stand them.
+    expect(
+      applyMapOverrides(tile(), geometry({ level: 14, levelBelowMax: 1 }), [lot]).pois,
+    ).toBeUndefined();
+    // The tile whose square holds the point builds it, where it stands, looking as declared.
+    const edited = applyMapOverrides(tile(), geometry(), [lot]);
+    const requests = overrideBoardRequests(edited, geometry());
+    expect(requests).toHaveLength(1);
+    expect(requests[0]).toMatchObject({ mount: 'stand', width: 1.6, height: 1.1 });
+    expect(requests[0]?.at[0]).toBeCloseTo(410, 6);
+    expect(requests[0]?.at[1]).toBeCloseTo(375, 6);
+    expect(requests[0]?.identity.startsWith('!')).toBe(true);
+    expect(requests[0]?.yaw).toBeCloseTo(-Math.PI, 12);
+    expect(overrideBoardRequests(edited, geometry({ level: 14, levelBelowMax: 1 }))).toEqual([]);
+  });
+
+  it('lays ground patches over the cleared ground, and cuts them from kept cover', () => {
+    const forest = { id: 'forest', class: 'wood', polygons: [box(0, 0, 1, 1)] };
+    const ground = [
+      // 20 m by 10 m at the center: u 0.4875..0.5125, v 0.49375..0.50625.
+      { id: 'sand', surface: 'sand' as const, rect: { size: [20, 10] as [number, number] } },
+      // Overlapping the sand's east half: the later patch lies over it.
+      {
+        id: 'lawn',
+        surface: 'grass' as const,
+        rect: { center: [10, 0] as [number, number], size: [20, 10] as [number, number] },
+      },
+    ];
+    const uv = (squareMeters: number): number => squareMeters / (SIZE * SIZE);
+    const result = applyMapOverrides(tile({ landcover: [forest] }), geometry(), [
+      override({ surface: 'plaza', ground }),
+    ]);
+    const byId = new Map(result.landcover.map((feature) => [feature.id, feature]));
+    expect(area(byId.get('forest')?.polygons ?? [])).toBeCloseTo(1 - uv(4800), 9);
+    expect(byId.get('override:lot:ground')).toMatchObject({
+      class: 'cleared',
+      subclass: 'pedestrian',
+      density: 0,
+    });
+    // The cleared ground less both patches; each patch its own surface, never doubled up.
+    expect(area(byId.get('override:lot:ground')?.polygons ?? [])).toBeCloseTo(uv(4800 - 300), 9);
+    expect(byId.get('override:lot:ground.sand')).toMatchObject({
+      class: 'cleared',
+      subclass: 'sand',
+      density: 0,
+    });
+    expect(area(byId.get('override:lot:ground.sand')?.polygons ?? [])).toBeCloseTo(uv(100), 9);
+    expect(byId.get('override:lot:ground.lawn')?.subclass).toBe('grass');
+    expect(area(byId.get('override:lot:ground.lawn')?.polygons ?? [])).toBeCloseTo(uv(200), 9);
+    // Vegetation kept: the mapped cover stays but for the patches, which are laid on it.
+    const kept = applyMapOverrides(tile({ landcover: [forest] }), geometry(), [
+      override({ clear: { vegetation: false }, ground }),
+    ]);
+    const keptIds = kept.landcover.map((feature) => feature.id);
+    expect(keptIds).toEqual(['forest', 'override:lot:ground.sand', 'override:lot:ground.lawn']);
+    expect(area(kept.landcover[0]?.polygons ?? [])).toBeCloseTo(1 - uv(300), 9);
+    // A tile the rectangle does not reach is untouched.
+    const far = tile({ landcover: [forest] });
+    expect(applyMapOverrides(far, geometry({ originX: CX + 5000 }), [override({ ground })])).toBe(
+      far,
+    );
+  });
+
+  it('injects laid paths, tagged and cut at the rectangle, on the tiles that carry props', () => {
+    const lot = override({
+      clear: { roads: true },
+      paths: [
+        {
+          id: 'walk',
+          kind: 'footway',
+          points: [
+            [-60, 0],
+            [60, 0],
+          ],
+        },
+        {
+          id: 'drive',
+          kind: 'service',
+          width: 4,
+          points: [
+            [0, -20],
+            [0, 20],
+          ],
+        },
+      ],
+    });
+    const result = applyMapOverrides(tile(), geometry(), [lot]);
+    expect(result.transportation).toHaveLength(2);
+    const [walk, drive] = result.transportation;
+    expect(walk).toMatchObject({
+      id: 'override:lot:path.walk',
+      class: 'path',
+      subclass: 'footway',
+      tags: { 'molen:override': 'lot' },
+    });
+    expect(walk?.width).toBeUndefined();
+    // Cut at the rectangle's sides, u 0.45 and 0.55.
+    const line = walk?.lines[0] ?? [];
+    expect(line[0]?.[0]).toBeCloseTo(0.45, 9);
+    expect(line.at(-1)?.[0]).toBeCloseTo(0.55, 9);
+    expect(line[0]?.[1]).toBeCloseTo(0.5, 9);
+    expect(drive).toMatchObject({
+      id: 'override:lot:path.drive',
+      class: 'minor_road',
+      subclass: 'service',
+      width: 4,
+    });
+    // Coarser tiles do not carry them.
+    expect(
+      applyMapOverrides(tile(), geometry({ level: 13, levelBelowMax: 2 }), [lot]).transportation,
+    ).toHaveLength(0);
+    // The rectangle's mapped roads are cut, its own paths are not.
+    const street = {
+      id: 'street',
+      class: 'minor_road',
+      subclass: 'residential',
+      lines: [
+        [
+          [0.5, 0],
+          [0.5, 1],
+        ] as [number, number][],
+      ],
+    };
+    const cut = applyMapOverrides(tile({ transportation: [street] }), geometry(), [lot]);
+    expect(cut.transportation.map((feature) => feature.id)).toEqual([
+      'street',
+      'override:lot:path.walk',
+      'override:lot:path.drive',
+    ]);
+    expect(cut.transportation[0]?.lines).toHaveLength(2);
+  });
+
   it('crosses to a worker as the base packet and an edit, under a hash that names the edit', async () => {
     const source = await decoded(
       tile({
@@ -505,5 +745,33 @@ describe('map overrides applied to a tile', () => {
     set.set(lot(9));
     expect(terrainSemanticTileContentHash(edit())).toBe(hash);
     expect(edit()).toEqual(first);
+  });
+});
+
+describe('map override pitches', () => {
+  it('draws a pitch patch as molen draws a mapped pitch: ground and line markings', () => {
+    const court = override({
+      ground: [
+        {
+          id: 'court',
+          surface: 'pitch',
+          outline: [
+            [-18, -9],
+            [18, -9],
+            [18, 9],
+            [-18, 9],
+          ],
+        },
+      ],
+    });
+    const edited = applyMapOverrides(tile(), geometry(), [court]);
+    const patch = edited.landcover.find((feature) => feature.subclass === 'pitch');
+    expect(patch).toBeDefined();
+    const sites = prepareLandSites(edited, geometry());
+    const classes = sites.landcover.map((feature) => feature.class);
+    // A court 36 m by 18 m: tennis, its court ground and its lines.
+    expect(classes).toContain('sports_court');
+    const lines = sites.landcover.find((feature) => feature.class === 'sports_line');
+    expect(lines?.polygons.length).toBe(10);
   });
 });

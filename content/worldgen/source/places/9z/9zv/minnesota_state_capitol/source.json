@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.minnesota_state_capitol",
+  "kind": "static-structure",
+  "title": "Minnesota State Capitol",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.minnesota_state_capitol",
+        "output": "assets/places/9z/9zv/minnesota_state_capitol/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:abbe5270c8f1b4eea09ce792fb88fb0d1b45311a4f2bf02461ba76463a69ab32"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/minnesota-state-capitol.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

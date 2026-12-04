@@ -1,0 +1,265 @@
+{
+  "id": "manila_metropolitan_theater",
+  "assetId": "molen.worldgen.structure.manila_metropolitan_theater",
+  "title": "Manila Metropolitan Theater",
+  "category": "theater",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.9806,
+    "latitude": 14.594
+  },
+  "visualBrief": "Stepped pale Art Deco auditorium with rounded mosaic surrounds, a broad central stained-glass arch, rose-trimmed side pavilions and layered entry canopies.",
+  "size": [
+    93,
+    27.05000001192093,
+    73.9000015258789
+  ],
+  "actualBounds": {
+    "min": [
+      -46.5,
+      -0.550000011920929,
+      -34.5
+    ],
+    "max": [
+      46.5,
+      26.5,
+      39.400001525878906
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "designer": "Juan M. Arellano",
+    "openedYear": 1931,
+    "reopenedYear": 2021
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://met.ncca.gov.ph/",
+    "https://philhistoricsites.nhcp.gov.ph/registry_database/manila-metropolitan-theater/",
+    "https://commons.wikimedia.org/wiki/File:Manila_Metropolitan_Theaterjwilz.jpg",
+    "https://en.wikipedia.org/wiki/Manila_Metropolitan_Theater",
+    "https://whc.unesco.org/en/list/677/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.9806,
+      14.594
+    ],
+    "heading": -2.374486,
+    "groundModelY": 0,
+    "source": "https://philhistoricsites.nhcp.gov.ph/registry_database/manila-metropolitan-theater/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "NHCP location, published coordinate and the northwest-side geotag support an approximate theater pose. Native footprint correspondence, terrain contact and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior is modeled at medium-fi. Ornament and stained glass use original geometric approximations. Interior sets and nearby Manila landmarks are outside the scope.",
+    "Envelope height and facade intervals are estimated from public photographs."
+  ],
+  "qaCameras": [
+    {
+      "name": "lawton-oblique",
+      "position": [
+        61,
+        44,
+        102
+      ],
+      "lookAt": [
+        0,
+        12,
+        4
+      ],
+      "fov": 45
+    },
+    {
+      "name": "stained-glass-front",
+      "position": [
+        2,
+        9,
+        70
+      ],
+      "lookAt": [
+        0,
+        12,
+        12
+      ],
+      "fov": 55
+    },
+    {
+      "name": "auditorium-roof",
+      "position": [
+        66,
+        54,
+        -57
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wd/wdw/manila_metropolitan_theater/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.75
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.8
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85
+      },
+      "tile": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.66
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.28
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque theater stained glass",
+        "roughness": 0.36
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.75
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.66
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque theater stained glass",
+            "roughness": 0.36
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.75
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.66
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque theater stained glass",
+            "roughness": 0.36
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1887,
+    "vertices": 4013,
+    "materials": 6,
+    "bytes": 170788,
+    "sha256": "sha256:f7bc9f9992e795803da9829efcb1e14b98f550f06cf90cd01bb9b77a0bee9c47"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.the_ribbon_sydney",
+  "kind": "static-structure",
+  "title": "The Ribbon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.the_ribbon_sydney",
+        "output": "assets/places/r3/r3g/the_ribbon_sydney/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fb0021940e7b0272b2613dc795e2348e5ba48365872958d2ffba46a0699a62d1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/ribbon-hotel.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "draft-placement-evidence.json"
+    ]
+  }
+}

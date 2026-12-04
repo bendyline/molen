@@ -1,0 +1,176 @@
+{
+  "id": "cosmopolitan_of_las_vegas",
+  "assetId": "molen.worldgen.structure.cosmopolitan_of_las_vegas",
+  "title": "The Cosmopolitan of Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.17525,
+    "latitude": 36.10994
+  },
+  "visualBrief": "Two tall balcony-striped hotel towers · Bent Chelsea slab and wider stepped Boulevard tower · Long low glazed podium spanning the site",
+  "size": [
+    122.31962203979492,
+    186.5,
+    329.0269317626953
+  ],
+  "actualBounds": {
+    "min": [
+      -62.15962219238281,
+      -2.5,
+      -163.00296020507812
+    ],
+    "max": [
+      60.15999984741211,
+      184,
+      166.0239715576172
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://arquitectonica.com/architecture/project/cosmopolitan/",
+    "https://build.protomaps.com/20261031.pmtiles",
+    "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.17525,
+      36.10994
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": {
+      "outline": [
+        [
+          51,
+          11
+        ],
+        [
+          50,
+          76
+        ],
+        [
+          50,
+          129
+        ],
+        [
+          49,
+          166
+        ],
+        [
+          -62,
+          165
+        ],
+        [
+          -58,
+          107
+        ],
+        [
+          -56,
+          0
+        ],
+        [
+          -53,
+          -162
+        ],
+        [
+          -12,
+          -162
+        ],
+        [
+          12,
+          -163
+        ],
+        [
+          20,
+          -161
+        ],
+        [
+          60,
+          -161
+        ],
+        [
+          60,
+          -89
+        ],
+        [
+          53,
+          -89
+        ]
+      ],
+      "source": "https://build.protomaps.com/20261031.pmtiles",
+      "basis": "Projected, rounded outer ring of Protomaps feature 35185584898543 from the checked-in Bellagio extract. Normalized part outlines 35184399986737, 35184844758576 and 35184506884105 informed the tower plans."
+    },
+    "terrainElevation": 647.08,
+    "terrainBasis": "Bilinear reading of the unmodified standard viewer z14 Terrarium field retained in the Bellagio terrain-grid.json; endpoint grades and urban surface returns are approximate.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/cosmopolitan_of_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        17.348132133483887,
+        3,
+        198.0239715576172
+      ],
+      "lookAt": [
+        -0.9998111724853516,
+        22,
+        1.5105056762695312
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1458,
+    "vertices": 2892,
+    "materials": 5,
+    "bytes": 124816,
+    "sha256": "sha256:d98f6428fe6740a6844d371f7e73bec6fd168ba92b5f0f715d5b810c1c367a3a"
+  }
+}

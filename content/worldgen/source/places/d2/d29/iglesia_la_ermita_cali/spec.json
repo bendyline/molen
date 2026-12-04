@@ -1,0 +1,224 @@
+{
+  "id": "iglesia_la_ermita_cali",
+  "assetId": "molen.worldgen.structure.iglesia_la_ermita_cali",
+  "title": "Iglesia La Ermita",
+  "wikidataId": "Q11682932",
+  "category": "church",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.53202817104939,
+    "latitude": 3.4539841783236547
+  },
+  "sourceFacts": {
+    "designer": "Pablo Emilio Páez",
+    "style": "Neo-Gothic",
+    "naves": 3,
+    "mainTower": 1,
+    "material": "Reinforced concrete with light exterior finish",
+    "modelArchitecturalHeightMeters": 30.57,
+    "heightEstimated": true
+  },
+  "visualBrief": "Miniature pale neo-Gothic church with three naves, needle-like openwork spire, pinnacles and layered lancet portals.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces southwest along the approach from Bulevar del Río and Puente Ortiz.",
+    "origin": "Retained terrain at the front steps."
+  },
+  "geometrySource": "Original meter-scale exterior from the municipal heritage form and retained local building outline.",
+  "referencePages": [
+    "https://idesc.cali.gov.co/download/bic_2014/BICN-19.pdf#page=1",
+    "https://www.cali.gov.co/turismo/publicaciones/172405/restauracion-de-iglesia-la-ermita-icono-representativo-y-turistico-de-la-sucursal-del-cielo/",
+    "https://web1.cali.gov.co/tributaria/publicaciones/centro_historico_arquitectonico_y_cultural_pub",
+    "https://commons.wikimedia.org/wiki/File:Iglesia_La_Ermita_de_Cali.JPG",
+    "https://www.openstreetmap.org/way/208732806",
+    "https://whc.unesco.org/en/statesparties/co/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -76.53202817104939,
+      3.4539841783236547
+    ],
+    "heading": -0.6831619748735898,
+    "datum": "sea-level",
+    "elevation": 998.067,
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/208732806",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d2/d29/iglesia_la_ermita_cali/models/iglesia-la-ermita.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.3,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.8,
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.87
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.34
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.41,
+            "roughness": 0.69
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.87
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.34
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.41,
+            "roughness": 0.69
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Play-scale exterior. The tower height, detail carving and shelter grades are approximate. Artwork, interiors and neighboring infrastructure are outside the model.",
+    "The modeled front steps meet the ordinary World Explorer terrain. The renderer’s broader park and road materials may differ from the actual riverside paving."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard-facade",
+      "position": [
+        3,
+        4,
+        46
+      ],
+      "lookAt": [
+        0,
+        12,
+        10
+      ],
+      "fov": 48
+    },
+    {
+      "name": "apse-and-aisles",
+      "position": [
+        24,
+        13,
+        -33
+      ],
+      "lookAt": [
+        0,
+        9,
+        -1
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    18.399999618530273,
+    32.24999964237213,
+    31.950000762939453
+  ],
+  "actualBounds": {
+    "min": [
+      -9.039999961853027,
+      -1.6799999475479126,
+      -14.430000305175781
+    ],
+    "max": [
+      9.359999656677246,
+      30.56999969482422,
+      17.520000457763672
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4318,
+    "vertices": 9232,
+    "materials": 6,
+    "bytes": 387892,
+    "sha256": "sha256:57c1641bde9193f5a1c681f8d347df1967605b7c8ebd4dffd2b0577ee8546a49"
+  }
+}

@@ -32,11 +32,13 @@ import {
   StructureLodStreamer,
   StructureModelLibrary,
   type StructureModelLibraryOptions,
+  type StructurePinLevel,
   type StructureStreamingOptions,
   type StructureStreamingStats,
   type StructureStreamingView,
   structureStreamingBudget,
   structureStreamingMobile,
+  type TurfOptions,
 } from '@bendyline/molen-worldgen/client';
 import {
   createRegionResolver,
@@ -84,6 +86,16 @@ export interface EarthWorldgen extends WorldgenSemanticRenderers {
   prepareMaterials(): Promise<void>;
   updateStructures(view: StructureStreamingView): void;
   structureStats(): StructureStreamingStats | undefined;
+  /**
+   * Hold a landmark model at `level` or finer while a viewer stands on it (see
+   * `StructureLodStreamer.pin`); returns the release. Models drawn at one level ignore it.
+   */
+  pinStructure(ref: string, level?: StructurePinLevel): () => void;
+  /**
+   * The detail level drawn now for a landmark model: `closeup` for one drawn at a single level,
+   * undefined while a streamed one has not loaded.
+   */
+  structureLevel(ref: string): 'skyline' | 'district' | 'street' | 'closeup' | undefined;
 }
 
 export interface CreateEarthWorldgenOptions {
@@ -142,6 +154,11 @@ export interface CreateEarthWorldgenOptions {
   viewerFocus?: boolean;
   /** Landcover class colors (forest, grass, park, urban_area…) over the style pack's palette. */
   landcoverColors?: Readonly<Record<string, string>>;
+  /** `landcoverColors` for ground in the listed RESOLVE biomes instead (see `EarthViewStyle`). */
+  landcoverColorsByBiome?: ReadonlyArray<{
+    biomes: readonly number[];
+    colors: Readonly<Record<string, string>>;
+  }>;
   /**
    * Material for landcover ground, usually `createTerrainGroundMaterialAsync` from
    * `@bendyline/molen-terrain/client` so flat classes gain world-space variation. Shared with the
@@ -183,6 +200,12 @@ export interface CreateEarthWorldgenOptions {
   buildingDecorator?: BuildingMaterialDecorator;
   /** Distance LOD for street props and landmarks (default true). */
   propLod?: boolean;
+  /**
+   * Tufts of grass stood around the camera on lawns, meadows, verges and airfields at Balanced
+   * and High quality (default on): how far they reach and how thick (`TurfOptions` of
+   * `@bendyline/molen-worldgen/client`), or `false` for none.
+   */
+  turf?: TurfOptions | false;
   /** Per-tile generation telemetry. */
   onTileStats?: (output: WorldgenTileOutput, elapsedMs: number) => void;
   /** Milliseconds each material bake took in a worker. */
@@ -461,6 +484,10 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
         : false,
     ...(options.viewerFocus === false ? { viewerFocus: false } : {}),
     propLod: options.propLod ?? true,
+    ...(options.turf !== undefined ? { turf: options.turf } : {}),
+    ...(options.landcoverColorsByBiome !== undefined
+      ? { landcoverColorsByBiome: options.landcoverColorsByBiome }
+      : {}),
     ...(options.landcoverColors !== undefined ||
     options.groundMaterial !== undefined ||
     options.farLandcover !== undefined
@@ -499,6 +526,14 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     environment,
     prepareMaterials,
     updateStructures: (view) => streamingStructures?.update(view),
+    pinStructure: (ref, level) =>
+      streamingStructures !== undefined && isCatalogModel(ref)
+        ? streamingStructures.pin(ref, level)
+        : () => {},
+    structureLevel: (ref) =>
+      streamingStructures !== undefined && isCatalogModel(ref)
+        ? streamingStructures.levelOf(ref)
+        : 'closeup',
     structureStats: () =>
       streamingStructures
         ? { ...streamingStructures.stats(), sharedTextureBytes: materials.textureBytes ?? 0 }

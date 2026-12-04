@@ -1,0 +1,224 @@
+{
+  "id": "cathedral_basilica_saint_louis",
+  "assetId": "molen.worldgen.structure.cathedral_basilica_saint_louis",
+  "title": "Cathedral Basilica of Saint Louis",
+  "category": "cathedral",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -90.25468,
+    "latitude": 38.64254
+  },
+  "sourceFacts": {
+    "completedExterior": 1914,
+    "publishedSurveyTowerHeightFeet": 157,
+    "publishedSurveyDomeHeightFeet": 227,
+    "modelTopMeters": 69,
+    "baseMinMeters": -1.705,
+    "buildingWay": 477985197
+  },
+  "visualBrief": "Gray granite basilica with round arches, twin hipped bell towers, an ornate rose window and green-tiled domes above the rounded transepts.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z follows the ashlar portal axis south-southwest toward Lindell Boulevard.",
+    "origin": "Native anchor in the retained church shell."
+  },
+  "geometrySource": "Original medium-fi building based on the authorized published architectural record and exact retained exterior map.",
+  "referencePages": [
+    "https://cathedralstl.org/about",
+    "https://cathedralstl.org/art-and-architecture",
+    "https://www.stlouis-mo.gov/government/departments/planning/cultural-resources/city-landmarks/St-Louis-Cathedral.cfm",
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/mo/mo0900/mo0933/data/mo0933data.pdf#page=2",
+    "https://www.hildrethmeiere.org/commissions/cathedral-basilica-of-saint-louis-north-dome",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_Basilica_of_St._Louis,_Lindell_Boulevard_and_Newstead_Avenue,_Central_West_End,_St._Louis,_MO_-_53131993239.jpg",
+    "https://www.openstreetmap.org/way/477985197",
+    "https://whc.unesco.org/en/list/198/maps/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      -90.25468,
+      38.64254
+    ],
+    "heading": -0.2612,
+    "elevation": 150.9136777183677,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/477985197",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9y/9yz/cathedral_basilica_saint_louis/models/basilica.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.28,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.74
+          },
+          "cross": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.57,
+            "metallic": 0.1
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.92
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.89
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.74
+          },
+          "cross": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.57,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original medium-fi exterior of the granite basilica, green ceramic domes, bell towers, Romanesque entrance and rose window. The lower cupolas, window traceries and small roof features are architectural approximations.",
+    "The stairs are fitted to retained terrain. The independent rectory, Angel of Harmony sculpture site and surrounding roads and paths retain ordinary map context."
+  ],
+  "qaCameras": [
+    {
+      "name": "lindell-front",
+      "position": [
+        88,
+        30,
+        136
+      ],
+      "lookAt": [
+        2,
+        27,
+        13
+      ],
+      "fov": 48
+    },
+    {
+      "name": "transept-and-roof",
+      "position": [
+        -93,
+        81,
+        -112
+      ],
+      "lookAt": [
+        2,
+        26,
+        -2
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    62.2611198425293,
+    70.70500004291534,
+    105.03424072265625
+  ],
+  "actualBounds": {
+    "min": [
+      -28.262752532958984,
+      -1.7050000429153442,
+      -54.15523910522461
+    ],
+    "max": [
+      33.99836730957031,
+      69,
+      50.87900161743164
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 21000,
+    "vertices": 40956,
+    "materials": 6,
+    "bytes": 1730160,
+    "sha256": "sha256:a99bb1ea2b3be3dee7e075ee93a74b2ae06c63e274f84cb558260473f67a4f15"
+  }
+}

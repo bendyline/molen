@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.patrika_gate_jaipur",
+  "kind": "static-structure",
+  "title": "Patrika Gate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.patrika_gate_jaipur",
+        "output": "assets/places/ts/tsv/patrika_gate_jaipur/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:93fd90d66cf2476ca55bbabcea28395992607a48eaa14f4c40212be2b01b9a9f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/patrika-gate.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

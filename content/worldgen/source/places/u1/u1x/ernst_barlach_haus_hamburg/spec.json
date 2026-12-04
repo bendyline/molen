@@ -1,0 +1,228 @@
+{
+  "id": "ernst_barlach_haus_hamburg",
+  "assetId": "molen.worldgen.structure.ernst_barlach_haus_hamburg",
+  "title": "Ernst Barlach Haus",
+  "category": "art museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.86776,
+    "latitude": 53.55358
+  },
+  "visualBrief": "Werner Kallmorgen’s low white brick gallery in Jenischpark, with a recessed glazed entrance, flat eaves and a gently curved courtyard skylight.",
+  "size": [
+    47.19132041931152,
+    10.249495506286621,
+    44.03998565673828
+  ],
+  "actualBounds": {
+    "min": [
+      -21.881832122802734,
+      -4.199999809265137,
+      -22.825397491455078
+    ],
+    "max": [
+      25.30948829650879,
+      6.049495697021484,
+      21.214588165283203
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the mapped park stair arrival at the west entrance",
+    "origin": "Published museum map location at reviewed approach ground datum"
+  },
+  "sourceFacts": [
+    "The museum opened in 1962 in an independently mapped building within Jenischpark.",
+    "Kallmorgen designed a closed, single-storey gallery volume around a central court.",
+    "The 1995–96 extension added an exhibition room and covered the central courtyard with a curved glazed roof.",
+    "The retained footprint follows W34630864, and the recessed west entrance faces the park-side approach."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.barlach-haus.de/en/museum/architecture/",
+    "https://www.barlach-haus.de/museum/architektur/",
+    "https://www.architektur-bildarchiv.de/image/Ernst-Barlach-Haus-Hamburg-123008.html",
+    "https://www.langenachtdermuseen-hamburg.de/museen/ernst-barlach-haus/",
+    "https://www.openstreetmap.org/way/34630864",
+    "https://whc.unesco.org/en/list/1467/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      9.86776,
+      53.55358
+    ],
+    "heading": -1.4410937896385778,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/34630864",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The rotated volume uses the retained Jenischpark west wall and its mapped stair approach."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Façade detail, roof heights and the curved glass canopy use representative exterior proportions. Site stairs fit the retained World Explorer terrain. Adjacent Jenisch Haus and park details are independent.",
+  "qaCameras": [
+    {
+      "position": [
+        -36,
+        15,
+        53
+      ],
+      "lookAt": [
+        -3,
+        3,
+        4
+      ],
+      "fov": 45
+    },
+    {
+      "position": [
+        38,
+        23,
+        -43
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u1x/ernst_barlach_haus_hamburg/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "whiteBrick": {
+        "graph": "brick_stack",
+        "slot": "wall",
+        "roughness": 0.9
+      },
+      "paving": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.94
+      },
+      "roof": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.95
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.73,
+        "metallic": 0.22
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.26,
+        "metallic": 0.22
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "whiteBrick": {
+            "graph": "brick_stack",
+            "slot": "wall",
+            "roughness": 0.9
+          },
+          "paving": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.95
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.73,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "whiteBrick": {
+            "graph": "brick_stack",
+            "slot": "wall",
+            "roughness": 0.9
+          },
+          "paving": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.95
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.73,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2096,
+    "vertices": 4232,
+    "materials": 5,
+    "bytes": 180760,
+    "sha256": "sha256:ea8cc3bdbe2425965648ade01212b0710a2b1cc90da17d570c6f5840897caede"
+  }
+}

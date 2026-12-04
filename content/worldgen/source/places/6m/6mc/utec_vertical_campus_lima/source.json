@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.utec_vertical_campus_lima",
+  "kind": "static-structure",
+  "title": "UTEC vertical campus",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.utec_vertical_campus_lima",
+        "output": "assets/places/6m/6mc/utec_vertical_campus_lima/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bb17e60205e2181fd498d6c8e61a7e332919f1a5a458e987c9c7235095ce4615"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/utec-campus.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

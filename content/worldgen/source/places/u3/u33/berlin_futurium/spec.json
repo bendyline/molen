@@ -1,0 +1,208 @@
+{
+  "id": "berlin_futurium",
+  "assetId": "molen.worldgen.structure.berlin_futurium",
+  "title": "Futurium",
+  "category": "science museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.37445,
+    "latitude": 52.52401
+  },
+  "visualBrief": "Faceted low block clad in patterned cast glass. Recessed tall windows facing the Spree and the city. Walkable roof with a raised public terrace.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows Alexanderufer toward the Spree. The north entrance faces the Stadtbahn.",
+    "origin": "Spree-side entrance datum."
+  },
+  "sourceFacts": {
+    "approximateFootprintSquareMeters": 4000,
+    "maximumEntranceCantileverMeters": 18,
+    "glazedViewingFacadeWidthMeters": 28,
+    "glazedViewingFacadeHeightsMeters": [
+      8,
+      11
+    ],
+    "nominalFacadeCassetteEdgeMeters": 0.7
+  },
+  "referencePages": [
+    "https://richtermusikowski.com/en/project/fut-futurium-en/",
+    "https://futurium.de/en/about-us/architecture",
+    "https://www.saint-gobain-glass.com/futurium-exhibition-center-germany",
+    "https://mapcarta.com/W500735910",
+    "https://whc.unesco.org/en/statesparties/de/"
+  ],
+  "geometrySource": "Original procedural mesh based on published facts and architectural appearance.",
+  "fidelityTarget": "medium-fi",
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u3/u33/berlin_futurium/models/futurium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "skin": {
+            "graph": "glass_frit_triangular",
+            "slot": "wall",
+            "roughness": 0.33,
+            "metallic": 0.12
+          },
+          "flashing": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "trim",
+            "roughness": 0.46,
+            "metallic": 0.22
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.77,
+            "metallic": 0
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "large-glazed-walls",
+            "slot": "window",
+            "baseColorFactor": [
+              0.48,
+              0.66,
+              0.72,
+              0.76
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.24,
+            "metallic": 0.06
+          },
+          "solar": {
+            "localRef": "palette:#fefefe",
+            "name": "roof-solar-cells",
+            "slot": "roof",
+            "roughness": 0.28,
+            "metallic": 0.27
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Ground floor enclosure, door spans and roof equipment use representative exterior proportions. The roof outline follows the mapped pentagon."
+  ],
+  "qaCameras": [
+    {
+      "name": "spree-plaza",
+      "position": [
+        -61,
+        29,
+        89
+      ],
+      "lookAt": [
+        -11,
+        9,
+        8
+      ],
+      "fov": 43
+    },
+    {
+      "name": "north-and-roof",
+      "position": [
+        48,
+        57,
+        -77
+      ],
+      "lookAt": [
+        0,
+        10,
+        -8
+      ],
+      "fov": 42
+    },
+    {
+      "name": "north-facade",
+      "position": [
+        -21,
+        5,
+        -50
+      ],
+      "lookAt": [
+        -10,
+        8,
+        -21
+      ],
+      "fov": 48
+    }
+  ],
+  "size": [
+    70.36436462402344,
+    23.454346418380737,
+    85.72259521484375
+  ],
+  "actualBounds": {
+    "min": [
+      -34.761932373046875,
+      -0.7200000286102295,
+      -42.431236267089844
+    ],
+    "max": [
+      35.60243225097656,
+      22.734346389770508,
+      43.291358947753906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.glass_frit_triangular",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5497,
+    "vertices": 13109,
+    "materials": 6,
+    "bytes": 541548,
+    "sha256": "sha256:30e8e107896946278a40a18224f480ec5b0133fa7ea722d8fc0f07a8871af242"
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      13.37445,
+      52.52401
+    ],
+    "heading": 0.0053190987714432465,
+    "groundModelY": 0.0266801,
+    "elevationMeters": 32.144,
+    "source": "https://www.openstreetmap.org/way/500735910",
+    "sourceDocument": "site-reference.json",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:dbd29b025bf310910b3e5cd72a72f123f4b0dd84d1d75aec95b9f9b87ae45b43",
+    "note": "The retained pentagonal building follows Alexanderufer. The north and Spree-side public approaches stay recessed beneath the two cantilevers."
+  },
+  "importOptions": {
+    "optimize": false
+  }
+}

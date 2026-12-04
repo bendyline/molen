@@ -1,0 +1,108 @@
+{
+  "format": "molen/scene@3",
+  "name": "Museo Jumex exterior review",
+  "seed": "museo_jumex",
+  "tickRate": 30,
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.museo_jumex",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.12,
+            0
+          ],
+          "scale": [
+            190,
+            0.2,
+            190
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#c0b7a6",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#d3e4e9",
+            "ground": "#9b9586",
+            "intensity": 1.8
+          },
+          "sun": {
+            "direction": [
+              -6,
+              10,
+              7
+            ],
+            "color": "#fff1d4",
+            "intensity": 2.8,
+            "castShadow": true
+          },
+          "background": "#bfdae4",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    }
+  ],
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      -34,
+      19,
+      48
+    ],
+    "lookAt": [
+      0,
+      10,
+      4
+    ],
+    "fov": 45
+  },
+  "physics": {
+    "engine": "none"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "reviewedOn": "2026-12-01",
+  "status": "draft-hold",
+  "app": "World Explorer WebGL with original on-site elevation",
+  "asset": "molen.worldgen.structure.tokyo_international_forum",
+  "sourceHash": "sha256:10ea28a9d04a52ca7d3d79509a0cc0c6b67595b8b6333a6fd8e6c49c538ad2b8",
+  "runtimeHash": "sha256:30cf1b0721887fe373e212ae23d2ba85a2b9f0597c9bff4b99d208b0e8e871fe",
+  "placementHash": "sha256:3fa780c60a3598e491297251a6d74ac16978854ba61755e702b084f67e04a2af",
+  "runtimeLevels": [
+    {
+      "name": "skyline",
+      "hash": "sha256:62d680318d8efea62aab0d2690ee9d8594b541bffebc06096c4d659c83188b5c",
+      "triangles": 998
+    },
+    {
+      "name": "district",
+      "hash": "sha256:04028261a55a698adbfa817c50ac485639bef9728da4c089bc886449143cfefc",
+      "triangles": 3570
+    },
+    {
+      "name": "street",
+      "hash": "sha256:8bbbcbcf7ddac6a0aed8414832d3e872f338c42072300602941711e547b66595",
+      "triangles": 15248
+    },
+    {
+      "name": "closeup",
+      "hash": "sha256:8bbbcbcf7ddac6a0aed8414832d3e872f338c42072300602941711e547b66595",
+      "triangles": 15248
+    }
+  ],
+  "placement": "content/earth/source/placements/xn/xn7/tokyo.international.forum.glass.hall.json",
+  "terrain": {
+    "originalTile": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29105/12903.png",
+    "tileHash": "sha256:c8aaffda887ce250555a1fbe39469f4f68752ba1eece337437324dce681cab9d",
+    "footprintGradeRangeMeters": [
+      13.859483200197591,
+      41.514632887156566
+    ],
+    "bestUniformHeightResidualMeters": 13.827574843479487,
+    "nativeFootingClearanceRangeMeters": [
+      -0.7458748178618748,
+      26.617187725085728
+    ],
+    "note": "Terrain-only rendering exposes the north plinth float. The available provider surface does not establish the grade of the plaza, railway, or structural footings."
+  },
+  "map": {
+    "sourceOutlineRetained": false,
+    "candidate": {
+      "candidate": "https://mapcarta.com/W144508545",
+      "listedCenter": [
+        139.76363,
+        35.67681
+      ],
+      "listedHeightMeters": 36,
+      "report": "The indexed way is labeled Tokyo International Forum and differs from the 60 m Glass Building identity. It cannot establish a mask for the Glass Hall."
+    },
+    "requiredInputs": [
+      "https://api.openstreetmap.org/api/0.6/map.json?bbox=139.76215,35.67582,139.7664,35.67845",
+      "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/29105/12903.png"
+    ]
+  },
+  "sourceReferences": [
+    "https://www.rvapc.com/works/tokyo-international-forum/",
+    "https://www.t-i-forum.co.jp/en/mt_images/access/floorguide_eng_map.pdf",
+    "https://www.t-i-forum.co.jp/en/mt_images/company/Annual%20Report%202022.pdf#page=14"
+  ],
+  "outstanding": "Need a verified Glass Building polygon distinct from the Hall A and other auditorium polygons, exact plaza and railway geometry, and bare-earth or surveyed site levels. The existing retained tile alone cannot establish those controls.",
+  "captures": [
+    {
+      "name": "plaza-north",
+      "screenshot": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/plaza-north.png",
+      "receipt": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/plaza-north.json",
+      "frameHash": "sha256:3339aa449bca9d9649df5466e45e12c5393ec8bb502a3a5d201a5ad5fe7a3a4f",
+      "lod": "street",
+      "observation": "The plaza and opposite-side street-tier views show the steel roof ribs and frame, transparent glass and inner granite wing clearly. The fixture indicates no material binding or geometry load failure."
+    },
+    {
+      "name": "rail-south",
+      "screenshot": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/rail-south.png",
+      "receipt": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/rail-south.json",
+      "frameHash": "sha256:a5ff3eef439133d4a5d459ab41d54a7300eca2ff7695fb1fd1ebe94f31f0725f",
+      "lod": "street",
+      "observation": "The plaza and opposite-side street-tier views show the steel roof ribs and frame, transparent glass and inner granite wing clearly. The fixture indicates no material binding or geometry load failure."
+    },
+    {
+      "name": "north-footing-low",
+      "screenshot": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/north-footing-low.png",
+      "receipt": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/north-footing-low.json",
+      "frameHash": "sha256:f452674ae71750bf3fed54b0b626871cdfc4af5a27bd068adfe2345440302c0f",
+      "lod": "street",
+      "observation": "The low north footing view isolates the open space below the authored plinth on the retained elevation surface. The elevation-only environment cannot resolve an alternative footprint, rail clearance or pedestrian approaches."
+    }
+  ]
+}

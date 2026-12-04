@@ -1,0 +1,242 @@
+{
+  "id": "qingdao_grand_theater",
+  "assetId": "molen.worldgen.structure.qingdao_grand_theater",
+  "title": "Qingdao Grand Theater",
+  "category": "performing_arts",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.46933,
+    "latitude": 36.09867
+  },
+  "visualBrief": "A thin silver wave canopy links four stone and glass venue volumes on a raised platform facing the Yellow Sea.",
+  "size": [
+    183.60000610351562,
+    39.40380859375,
+    172.2809066772461
+  ],
+  "actualBounds": {
+    "min": [
+      -91.80000305175781,
+      0,
+      -84.2809066772461
+    ],
+    "max": [
+      91.80000305175781,
+      39.40380859375,
+      88
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the southern facade",
+    "front": "+Z south toward the sea and the approached plaza",
+    "origin": "Ground beneath the mapped theater point"
+  },
+  "sourceFacts": {
+    "address": "5 Yunling Road, Laoshan District",
+    "designer": "gmp Architekten",
+    "completionYear": 2010,
+    "reportedMaxHeightMeters": 39.5,
+    "publishedFoundationPlanMeters": [
+      180,
+      165
+    ],
+    "roofCoversFourVolumes": true
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.gmp.de/en/projects/522/qingdao-grand-theater",
+    "https://www.qingdaonews.com/content/2012-06/19/content_9284676.htm",
+    "https://www.zcool.com.cn/work/ZNDY1MzQzNDA%3D.html",
+    "https://www.amap.com/place/B021409I60",
+    "https://lbs.amap.com/faq/advisory/others/39838",
+    "https://mapcarta.com/W550248304",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.46933,
+      36.09867
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W550248304",
+    "note": "OpenStreetMap way 550248304 maps the Grand Theater complex under the alternate English name Qingdao Concert Hall. The inverse-converted Amap point for 5 Yunling Road is within about 15 m. The architect documents arrival from the Yellow Sea south of Hong Kong East Road, so model +Z faces approximately south. Exact native footprint and z15 terrain tile 27349/12856 are absent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original exterior represents the four main roof-covered volumes, terraces and sea-side steps. Actual auditorium spaces and hotel interiors are outside scope.",
+    "The cloud canopy is reconstructed from photos. Plate shape and structure footprint lack measured polygon controls.",
+    "Native approach levels, precise azimuth and footprint contact need review."
+  ],
+  "qaCameras": [
+    {
+      "name": "seaside-stairs-and-cloud-eaves",
+      "position": [
+        9,
+        11,
+        133
+      ],
+      "lookAt": [
+        0,
+        17,
+        26
+      ],
+      "fov": 64
+    },
+    {
+      "name": "four-halls-and-canopy",
+      "position": [
+        -119,
+        29,
+        80
+      ],
+      "lookAt": [
+        0,
+        19,
+        1
+      ],
+      "fov": 58
+    },
+    {
+      "name": "undulating-roof-from-above",
+      "position": [
+        49,
+        169,
+        -108
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 59
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwm/qingdao_grand_theater/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.53,
+        "metallic": 0.22
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.16
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#5b747a",
+        "name": "Sea-view foyer glass",
+        "roughness": 0.3,
+        "metallic": 0.2
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#46504f",
+        "name": "Foyer doors",
+        "roughness": 0.58,
+        "metallic": 0.14
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.53,
+            "metallic": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.16
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5b747a",
+            "name": "Sea-view foyer glass",
+            "roughness": 0.3,
+            "metallic": 0.2
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#46504f",
+            "name": "Foyer doors",
+            "roughness": 0.58,
+            "metallic": 0.14
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9560,
+    "vertices": 19080,
+    "materials": 6,
+    "bytes": 805240,
+    "sha256": "sha256:a0727d6d5aeeebed1b9895fe16cd2ea8df57b97b07f6e8b0a5f79d0f67895fdb"
+  }
+}

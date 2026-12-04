@@ -14,6 +14,13 @@
  * (east, south) = (x cos h + z sin h, -x sin h + z cos h). `--heading` takes degrees, or
  * `edge:<feature id>[+deg]` for that feature's longest outline edge.
  * Options: --region=seattle-bellevue-sammamish --radius=150 --zoom=15.
+ *
+ * A place outside the explorer regions reads another release's archives instead: `--map=` a
+ * Protomaps-schema vector archive with a `buildings` layer, `--ground=` a png16 elevation archive
+ * and `--terrain-package=` the manifest whose `elevation.height` decodes it. Each takes a path
+ * from the repository root or an http(s) URL, read by range requests (the zoom-15 building
+ * archive and the elevation archive of a geohash-layout release are one cell's files, e.g.
+ * `.../g3/9q8.pmtiles`).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -24,7 +31,7 @@ import { biomeJson } from './format-json.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const require = createRequire(resolve(root, 'packages/terrain/package.json'));
 const load = async (name, from = require) => import(pathToFileURL(from.resolve(name)).href);
-const { PMTiles } = await load('pmtiles');
+const { PMTiles, FetchSource } = await load('pmtiles');
 const pbfModule = await load('pbf');
 const Pbf = pbfModule.default ?? pbfModule.Pbf;
 const resolveFrom = (pkg, name) =>
@@ -74,9 +81,18 @@ class FileBytes {
     return { data: view.buffer.slice(view.byteOffset, view.byteOffset + view.byteLength) };
   }
 }
-const world = new PMTiles(new FileBytes(resolve(terrainDir, 'world.pmtiles')));
-const elevation = new PMTiles(new FileBytes(resolve(terrainDir, 'elevation.pmtiles')));
-const terrainPackage = JSON.parse(readFileSync(resolve(terrainDir, 'terrain-package.json')));
+const regionRelative = (name) => relative(root, resolve(terrainDir, name)).replaceAll('\\', '/');
+const isUrl = (where) => /^https?:\/\//.test(where);
+const mapSource = arg('map') ?? regionRelative('world.pmtiles');
+const groundSource = arg('ground') ?? regionRelative('elevation.pmtiles');
+const packageSource = arg('terrain-package') ?? regionRelative('terrain-package.json');
+const archive = (where) =>
+  new PMTiles(isUrl(where) ? new FetchSource(where) : new FileBytes(resolve(root, where)));
+const world = archive(mapSource);
+const elevation = archive(groundSource);
+const terrainPackage = isUrl(packageSource)
+  ? await (await fetch(packageSource)).json()
+  : JSON.parse(readFileSync(resolve(root, packageSource)));
 const heightRange = terrainPackage.elevation.height;
 const zoom = Math.min(Number(arg('zoom') ?? 15), (await world.getHeader()).maxZoom);
 const demZoom = (await elevation.getHeader()).maxZoom;
@@ -289,12 +305,15 @@ for (const id of wanted) {
 }
 const document = {
   source: {
-    map: `examples/world-explorer/public/terrain/${region}/world.pmtiles`,
+    map: mapSource,
     layer: 'buildings',
     zoom,
-    ground: `examples/world-explorer/public/terrain/${region}/elevation.pmtiles`,
+    ground: groundSource,
     groundZoom: demZoom,
-    attribution: 'OpenStreetMap contributors (Protomaps); terrain per the region LICENSES.md',
+    attribution:
+      arg('ground') === undefined
+        ? 'OpenStreetMap contributors (Protomaps); terrain per the region LICENSES.md'
+        : `OpenStreetMap contributors (Protomaps); terrain per ${packageSource}`,
     command: `node ${relative(root, fileURLToPath(import.meta.url)).replaceAll('\\', '/')} ${process.argv
       .slice(2)
       .filter((a) => !a.startsWith('--out='))

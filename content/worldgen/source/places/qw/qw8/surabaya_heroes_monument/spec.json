@@ -1,0 +1,172 @@
+{
+  "id": "surabaya_heroes_monument",
+  "assetId": "molen.worldgen.structure.surabaya_heroes_monument",
+  "title": "Heroes Monument (Tugu Pahlawan)",
+  "category": "monument",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.737823,
+    "latitude": -7.245754
+  },
+  "visualBrief": "Slender pale ten-rib monument tapering like a nail, with low stepped circular plinth.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces approximately south along the monument-to-museum plaza axis, away from the museum."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 41.15,
+    "fluteCount": 10,
+    "publishedMaximumWidthMeters": 3.1,
+    "inaugurated": 1952
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://budaya.data.kemdikbud.go.id/cagarbudaya/objek/KB000947",
+    "https://tiketwisata.surabaya.go.id/destination/msntp-museum-sepuluh-nopember",
+    "https://repository.um-surabaya.ac.id/id/eprint/10273/3/BAB%202.pdf#page=4",
+    "https://mapcarta.com/W35600960",
+    "https://mapcarta.com/N3085721271",
+    "https://whc.unesco.org/en/statesparties/id/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      112.737823,
+      -7.245754
+    ],
+    "heading": -0.24,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/3085721271",
+    "sourceDocument": "site-reference.json",
+    "note": "The 1996 cultural register gives this precise named monument coordinate. The separate OSM monument point is roughly 12 m further south and the museum is roughly 36 m north-northeast. The draft matches the obelisk and its small plinth. The subterranean museum and broad square are distinct."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qw/qw8/surabaya_heroes_monument/models/ten-ribbed-obelisk.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "masonry": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "tip": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.46,
+            "roughness": 0.55
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "tugu-pahlawan",
+      "position": [
+        32,
+        23,
+        56
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "ribbed-shaft-and-plinth",
+      "position": [
+        8,
+        3,
+        21
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "inverted-nail",
+      "position": [
+        -24,
+        43,
+        -49
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    13.4399995803833,
+    41.150001525878906,
+    13.4399995803833
+  ],
+  "actualBounds": {
+    "min": [
+      -6.71999979019165,
+      0,
+      -6.71999979019165
+    ],
+    "max": [
+      6.71999979019165,
+      41.150001525878906,
+      6.71999979019165
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4028,
+    "vertices": 7952,
+    "materials": 3,
+    "bytes": 337044,
+    "sha256": "sha256:c77935eeb8ba9fb8e62ea1226aeedf8fbbd374919883b4189cbd1322468d258a"
+  }
+}

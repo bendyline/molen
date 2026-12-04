@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gold_coast_convention_centre",
+  "kind": "static-structure",
+  "title": "Gold Coast Convention & Exhibition Centre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gold_coast_convention_centre",
+        "output": "assets/places/r7/r7j/gold_coast_convention_centre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1c09b51b79d5cdc59c2af5975952b186ae847c1577b5bd227e353eafed72d2fc"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

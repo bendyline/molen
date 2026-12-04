@@ -7,6 +7,7 @@
 
 import type { DioramaLoader } from '@bendyline/molen-dioramas/client';
 import type { FigureData } from '@bendyline/molen-figures/client';
+import type { JsonObject } from '@bendyline/molen-schema';
 import type {
   TerrainPyramidStream,
   TerrainPyramidTileLayer,
@@ -14,13 +15,18 @@ import type {
 import { wgs84ToWorld } from '@bendyline/molen-terrain/kernel';
 import type { WorldgenSemanticRenderers } from '@bendyline/molen-worldgen-earth/client';
 import {
+  MAP_OVERRIDE_LIMITS,
   type MapOverride,
   type MapOverridePoint,
   type MapOverrideSet,
   mapOverridePoint,
+  type ResolvedMapOverride,
+  resolveMapOverride,
 } from '@bendyline/molen-worldgen-earth/kernel';
 import type { EarthActorSpec } from './actors';
 import type { EarthDioramaSpec } from './dioramas';
+
+export type { EarthBuildingDoor, EarthBuildingHit, EarthBuildingInterior } from './building-hit';
 
 /** A person or animal an override brings: an actor that comes and goes with it. */
 export interface EarthOverrideActor {
@@ -33,15 +39,16 @@ export interface EarthOverrideActor {
   /** Compass heading added to the area's, radians (default 0). */
   heading?: number;
   /**
-   * What it does (default `idle`): stand, stroll the footways within `radius` meters of where it
-   * stands, or walk to another point of the override. Change it later, to any behaviour, with
+   * What it does (default `idle`): stand, stroll the footways (or with `on: 'ground'`, the open
+   * ground; `features.groundWander`) within `radius` meters of where it stands, or walk to another
+   * point of the override. Change it later, to any behaviour, with
    * `view.actors.setBehaviour('<override id>/<id>', …)`.
    */
   behaviour?:
     | { kind: 'idle' }
-    | { kind: 'wander'; radius?: number }
+    | { kind: 'wander'; radius?: number; on?: 'footways' | 'ground' }
     | { kind: 'goTo'; to: MapOverridePoint; arriveWithin?: number };
-  /** Offered to the interact key (E) within reach (default false). */
+  /** Offered to the interact key (R) within reach (default false). */
   interactable?: boolean;
 }
 
@@ -61,18 +68,37 @@ export interface EarthOverrideVehicle {
   livery?: string;
 }
 
-/** A scripted scene an override brings: a diorama standing on its rectangle. */
+/**
+ * A scene an override brings: a diorama standing on its rectangle. Give exactly one of `ref` (a
+ * scene of the open content packs, plain data) and `load` (the host's own loader, a function).
+ */
 export interface EarthOverrideScene {
+  /**
+   * A diorama scene by name: its directory name in the open content packs (`ferris-wheel`,
+   * see `view.dioramas.scenes()`), `<pack id>/<name>`, or a ref the `dioramas.scenes` mount
+   * option answers.
+   */
+  ref?: string;
+  /** The host's settings for the scene (`DioramaDefinition.config`); JSON data. */
+  config?: JsonObject;
   /** Loads the scene manifest and its bounds; called only while the viewer is near. */
-  load: DioramaLoader;
+  load?: DioramaLoader;
   /** Its origin in the override's frame (default the area's center). */
   position?: MapOverridePoint;
   /** Radians about +Y in the override's frame, as a diorama's `yaw` (default 0). */
   yaw?: number;
   /** Half-extents it stands on, meters (default half the override's rectangle). */
   groundFootprint?: [number, number];
+  /**
+   * Meters its origin stands above the highest ground under `groundFootprint` (default 0.15;
+   * `features.sceneGroundLift`). 0 with a model's footprint stands a scene drawn in that model's
+   * frame exactly on it, as the model stands with `ground: { footprint, fit: 'max' }`.
+   */
+  groundLift?: number;
   enterDistance?: number;
   exitDistance?: number;
+  /** Loaded and drawn but paused within this distance, beyond where it plays (see `EarthDioramaSpec`). */
+  holdDistance?: number;
   active?: (timeMs: number) => boolean;
 }
 
@@ -91,8 +117,129 @@ export interface EarthOverride extends MapOverride {
   scene?: EarthOverrideScene;
 }
 
+/**
+ * A solid a preview draws for something the override declares only by reference (a ride a scene
+ * runs, a model the view has not loaded), in the override's frame: see
+ * {@link EarthOverridePreviewOptions.silhouette}.
+ */
+export interface EarthOverridePreviewShape {
+  shape: 'box' | 'cylinder';
+  /** Its middle: `[x, y, z]` meters in the override's frame, `y` up from the ground there. */
+  center: [x: number, y: number, z: number];
+  /** Its extent along the frame's x, the vertical and the frame's z, meters. */
+  size: [x: number, y: number, z: number];
+  /**
+   * A cylinder's axis (default `'y'`, upright): `'x'` lies along the area's width, so a wheel seen
+   * from the front, `'z'` along its depth.
+   */
+  axis?: 'x' | 'y' | 'z';
+  /** Compass heading added to the area's, radians (default 0). */
+  heading?: number;
+}
+
+/** How a preview draws: see {@link EarthOverrides.preview}. */
+export interface EarthOverridePreviewOptions {
+  /** `ok` draws it in a calm green, `blocked` in red, `neutral` in white (default `neutral`). */
+  state?: 'ok' | 'blocked' | 'neutral';
+  /** Mapped building ids drawn as red blocks: what the override would clear (`SiteFit.removes`). */
+  removals?: readonly string[];
+  /** 0 to 1, multiplying every part's own translucency (default 1). */
+  opacity?: number;
+  /**
+   * Solids standing for the override's models and scene, which the preview otherwise draws as
+   * boxes (a model 8 m on a side times its scale, a scene its ground footprint and 6 m tall).
+   * Given, they replace those boxes; buildings and props are drawn either way.
+   */
+  silhouette?: readonly EarthOverridePreviewShape[];
+}
+
+/** A ghost of an override drawn over the map: see {@link EarthOverrides.preview}. */
+export interface EarthOverridePreview {
+  /**
+   * Draw another override, or the same one with other options: `override` undefined keeps the
+   * one drawn, and fields of `options` left out keep theirs. Cheap enough to call a few times a
+   * second while the player turns. Throws, changing nothing, when the override is invalid.
+   */
+  update(override?: EarthOverride, options?: EarthOverridePreviewOptions): void;
+  /** Resolves once the ghost is first on screen (or when it is disposed first). */
+  readonly ready: Promise<void>;
+  /** Take the ghost away and release its geometry. */
+  dispose(): void;
+}
+
+/**
+ * What this version's overrides take beyond the first release's, for a host that composes them
+ * as plain data and must run against older views too: read `view.overrides.features` (or, before
+ * a view exists, `EARTH_OVERRIDE_FEATURES`) and leave out what is not there. A view without the
+ * property takes none of these.
+ */
+export interface EarthOverrideFeatures {
+  /** `scene: { ref, config }` names a diorama scene (see `view.dioramas.scenes()`). */
+  readonly sceneRefs: boolean;
+  /** `ground`: patches of another surface inside the cleared rectangle. */
+  readonly ground: boolean;
+  /** `paths`: footways, paths, cycleways and service roads laid in the rectangle. */
+  readonly paths: boolean;
+  /** A model's `ground`: standing on a footprint's highest, mean or lowest ground. */
+  readonly modelGround: boolean;
+  /** The most `props` one override takes. */
+  readonly maxProps: number;
+  /**
+   * A prop may be a plain box, `{ model: 'builtin:box', scale: [width, height, depth], color }`
+   * (its base on the ground): fences, posts, hoarding, thinner than the 1.5 m a building needs.
+   */
+  readonly boxProps: boolean;
+  /**
+   * `boards`: free-standing signs (`MapOverrideBoard`), lettered like the map's roadside boards.
+   * They are drawn with the view's sign lettering; a view without it draws none.
+   */
+  readonly boards: boolean;
+  /** A board face's `graphic`: a host picture (colored polygons) filling the panel. */
+  readonly boardGraphics: boolean;
+  /** An actor's `wander` may be `on: 'ground'`: strolling the open ground, not only footways. */
+  readonly groundWander: boolean;
+  /** A model's `groundCutout`: openings in the ground under it (a pool, a sunken bowl). */
+  readonly modelGroundCutout: boolean;
+  /**
+   * A model's still water (its glTF materials' `molenWater` extras) is water to the walker: it
+   * wades in the shallows and swims where it is deep enough.
+   */
+  readonly modelWater: boolean;
+  /** A ground patch's surface may be `'pitch'`: a sports pitch with its line markings. */
+  readonly pitches: boolean;
+  /** A scene's `groundLift`: how far above its footprint's highest ground it stands. */
+  readonly sceneGroundLift: boolean;
+}
+
+/** The override features of this version: see {@link EarthOverrideFeatures}. */
+export const EARTH_OVERRIDE_FEATURES: EarthOverrideFeatures = Object.freeze({
+  sceneRefs: true,
+  ground: true,
+  paths: true,
+  modelGround: true,
+  maxProps: MAP_OVERRIDE_LIMITS.props,
+  boxProps: true,
+  boards: true,
+  boardGraphics: true,
+  groundWander: true,
+  modelGroundCutout: true,
+  modelWater: true,
+  pitches: true,
+  sceneGroundLift: true,
+});
+
 /** Host replacements of mapped places: see the "Overrides" section of the Earth view guide. */
 export interface EarthOverrides {
+  /** What these overrides take beyond the first release's (`EARTH_OVERRIDE_FEATURES`). */
+  readonly features: EarthOverrideFeatures;
+  /**
+   * Draw a translucent ghost of an override before setting it: its rectangle draped on the
+   * ground, its buildings, models, props and scene as see-through solids, and the mapped
+   * buildings in `options.removals` in red. Nothing on the map changes, and the ghost is never
+   * solid to a walker or a vehicle. It stays through re-anchors until disposed. Throws when the
+   * override is invalid.
+   */
+  preview(override: EarthOverride, options?: EarthOverridePreviewOptions): EarthOverridePreview;
   /** Add an override, or replace the one with its id. Throws, changing nothing, when it is invalid. */
   set(override: EarthOverride): void;
   /** Remove one, with the actors, vehicles and scene it brought; false when there was none. */
@@ -111,28 +258,103 @@ export interface EarthOverrides {
   whenApplied(options?: { signal?: AbortSignal }): Promise<void>;
 }
 
-/** A mapped building or landmark at a place: see `EarthView.buildingAt`. */
-export interface EarthBuildingHit {
-  /** A footprint of the map (a host's own building included), or a placed landmark model. */
-  kind: 'building' | 'landmark';
-  /** The map feature's id, or the landmark placement's. */
-  id: string;
-  name?: string;
-  /** What the map says it is (`school`, `warehouse`, `building`). */
-  class?: string;
-  /** Outer rings as `[longitude, latitude]` points, one per mapped piece. */
-  outlines: [longitude: number, latitude: number][][];
-  /** WGS84 `[west, south, east, north]`. */
-  bounds: [west: number, south: number, east: number, north: number];
-  /** Meters. */
-  height?: number;
-  levels?: number;
-  /** Meters from the place asked about; 0 inside it. */
-  distance: number;
-  /** For a building an override placed: that override's id. */
-  override?: string;
-  /** For a landmark: where it is anchored, `[longitude, latitude]`. */
-  anchor?: [longitude: number, latitude: number];
+/**
+ * Check an override without setting it: `{ ok: true }` when `view.overrides.set` would take it,
+ * else the message `set` would throw. It checks the declaration alone, not whether its id is
+ * already in use.
+ */
+export function validateEarthOverride(
+  override: EarthOverride,
+): { ok: true } | { ok: false; error: string } {
+  try {
+    checkEarthOverride(override);
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) };
+  }
+}
+
+const SCENE_REF = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?:\/[A-Za-z0-9][A-Za-z0-9._-]{0,127})?$/;
+
+/** Whether a value is JSON data: finite numbers, strings, booleans, null, arrays and objects. */
+function isJson(value: unknown, seen: Set<object>, depth: number): boolean {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return true;
+  if (typeof value === 'number') return Number.isFinite(value);
+  if (typeof value !== 'object' || depth > 32 || seen.has(value)) return false;
+  seen.add(value);
+  const members = Array.isArray(value)
+    ? value
+    : Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null
+      ? Object.values(value)
+      : undefined;
+  const ok = members?.every((member) => isJson(member, seen, depth + 1)) === true;
+  seen.delete(value);
+  return ok;
+}
+
+/** What is wrong with an override's scene, or undefined when it is fine (or absent). */
+function sceneProblem(scene: unknown): string | undefined {
+  if (scene === undefined) return undefined;
+  if (scene === null || typeof scene !== 'object') return 'scene must be an object';
+  const given = scene as Record<string, unknown>;
+  if ((given.ref === undefined) === (given.load === undefined))
+    return 'scene needs a ref or a load, not both';
+  if (given.ref !== undefined && (typeof given.ref !== 'string' || !SCENE_REF.test(given.ref)))
+    return 'scene.ref must name a scene: letters, digits, ".", "_" and "-", or <pack id>/<name>';
+  if (given.load !== undefined && typeof given.load !== 'function')
+    return 'scene.load must be a function';
+  if (
+    given.config !== undefined &&
+    (given.config === null ||
+      typeof given.config !== 'object' ||
+      Array.isArray(given.config) ||
+      !isJson(given.config, new Set(), 0))
+  )
+    return 'scene.config must be an object of JSON data';
+  const finite = (value: unknown): value is number =>
+    typeof value === 'number' && Number.isFinite(value);
+  const pair = (value: unknown): value is [number, number] =>
+    Array.isArray(value) && value.length === 2 && value.every(finite);
+  if (given.position !== undefined && !pair(given.position))
+    return 'scene.position must be [x, z] in meters';
+  if (given.yaw !== undefined && !finite(given.yaw)) return 'scene.yaw must be a number';
+  if (
+    given.groundFootprint !== undefined &&
+    !(pair(given.groundFootprint) && given.groundFootprint.every((half) => half > 0))
+  )
+    return 'scene.groundFootprint must be positive [x, z] half-extents';
+  if (
+    given.groundLift !== undefined &&
+    !(finite(given.groundLift) && given.groundLift >= 0 && given.groundLift <= 10)
+  )
+    return 'scene.groundLift must be 0 to 10 meters';
+  const enter = given.enterDistance ?? 350;
+  if (!finite(enter) || enter < 0) return 'scene.enterDistance must be a distance in meters';
+  if (
+    given.exitDistance !== undefined &&
+    !(finite(given.exitDistance) && given.exitDistance >= enter)
+  )
+    return 'scene.exitDistance must be at least its enterDistance';
+  const exit = (given.exitDistance as number | undefined) ?? enter * 1.2;
+  if (
+    given.holdDistance !== undefined &&
+    !(finite(given.holdDistance) && given.holdDistance >= exit)
+  )
+    return 'scene.holdDistance must be at least its exitDistance';
+  if (given.active !== undefined && typeof given.active !== 'function')
+    return 'scene.active must be a function';
+  return undefined;
+}
+
+/**
+ * Throw, as `view.overrides.set` does, when an override is invalid: its map edit
+ * (`resolveMapOverride`) or its scene. Returns the map edit laid out.
+ */
+export function checkEarthOverride(override: EarthOverride): ResolvedMapOverride {
+  const resolved = resolveMapOverride(override);
+  const problem = sceneProblem(override.scene);
+  if (problem !== undefined) throw new Error(`map override "${resolved.id}": ${problem}`);
+  return resolved;
 }
 
 /** Map tiles within this many world units of a changed override are built again. */
@@ -331,7 +553,7 @@ export function bindMapOverrideEntities<T extends EarthOverride>(
     /** Entity id to the declaration it was added from, per kind. */
     actors: Map<string, string>;
     vehicles: Map<string, string>;
-    dioramas: Map<string, { key: string; load: DioramaLoader }>;
+    dioramas: Map<string, { key: string; load: DioramaLoader | undefined }>;
     /** Bumped by every change: a deferred addition from an older one is dropped. */
     token: number;
   }
@@ -419,6 +641,7 @@ export function bindMapOverrideEntities<T extends EarthOverride>(
                       kind: 'wander',
                       around: here,
                       ...(behaviour.radius !== undefined ? { radius: behaviour.radius } : {}),
+                      ...(behaviour.on !== undefined ? { on: behaviour.on } : {}),
                     },
                   }
                 : {
@@ -497,9 +720,13 @@ export function bindMapOverrideEntities<T extends EarthOverride>(
             // A diorama's yaw turns the other way round from a compass heading.
             yaw: (scene.yaw ?? 0) - resolved.heading,
             groundFootprint: scene.groundFootprint ?? [resolved.half[0], resolved.half[1]],
-            load: scene.load,
+            ...(scene.groundLift !== undefined ? { groundLift: scene.groundLift } : {}),
+            ...(scene.ref !== undefined ? { ref: scene.ref } : {}),
+            ...(scene.load !== undefined ? { load: scene.load } : {}),
+            ...(scene.config !== undefined ? { config: scene.config } : {}),
             ...(scene.enterDistance !== undefined ? { enterDistance: scene.enterDistance } : {}),
             ...(scene.exitDistance !== undefined ? { exitDistance: scene.exitDistance } : {}),
+            ...(scene.holdDistance !== undefined ? { holdDistance: scene.holdDistance } : {}),
             ...(scene.active !== undefined ? { active: scene.active } : {}),
           });
           current.dioramas.set(entity, { key, load: scene.load });

@@ -12,6 +12,7 @@ import type {
   TerrainSemanticTile,
   TerrainTransportationFeature,
 } from './semantic-types';
+import { findSurfaceAlleys, sliceSurfacePath } from './surface-alleys';
 import type { TerrainSurfaceStyle } from './surface-styles';
 import {
   groupTransportationFeatures,
@@ -29,8 +30,18 @@ import {
  * clears the layer under it by 4 mm (a plaza, under a footway's shoulder).
  */
 const STACK_STEP = 0.002;
-/** Levels roads stack on; more overlapping neighbors than this share the least used. */
+/**
+ * Levels roads stack on. With more overlapping neighbors than this, a road shares the level whose
+ * neighbors lie beside the least of its length (see `SurfaceNetwork.stackRoads`).
+ */
 const STACK_LEVELS = 4;
+/**
+ * Least angle, radians, between a way and a deck's edge for the way to join across it
+ * (`SurfaceNetwork.joinsAcross`): a mapped sidewalk beside a bridge runs well inside it.
+ */
+const JOIN_ANGLE = (25 * Math.PI) / 180;
+/** Meters within which a way joining a deck's edge stands at the deck's height. */
+const JOIN_HEIGHT = 0.6;
 
 export interface SurfaceRoad {
   feature: TerrainTransportationFeature;
@@ -38,6 +49,8 @@ export interface SurfaceRoad {
   width: number;
   kind: TransportKind;
   unpaved: boolean;
+  /** A stretch of residential back alley drawn unpaved (`TerrainSurfaceStyle.unpavedAlleys`). */
+  alley?: true;
   elevation: number;
   /** Meters (zero or less) all of this road's paving sits under its nominal heights; see
    * `SurfaceNetwork.stackRoads`. */
@@ -195,6 +208,7 @@ export class SurfaceNetwork {
 
   constructor(tile: TerrainSemanticTile, tileSize: number, style: TerrainSurfaceStyle) {
     this.tileSize = tileSize;
+    const roads: SurfaceRoad[] = [];
     for (const feature of groupTransportationFeatures(tile.transportation)) {
       if (!isPaintedTransport(feature, style)) continue;
       const kind = transportKind(feature);
@@ -203,7 +217,7 @@ export class SurfaceNetwork {
       );
       for (const path of paths) {
         if (path.length <= 0) continue;
-        const road: SurfaceRoad = {
+        roads.push({
           feature,
           path,
           width: transportWidth(feature, kind, style.roadWidthScale),
@@ -215,45 +229,77 @@ export class SurfaceNetwork {
           // paths (and their shoulders, 0.04 lower) clear of the parking sheet.
           elevation: transportSurfaceLift(kind, feature.bridge === true),
           stack: 0,
-        };
-        this.roads.push(road);
-        for (let i = 1; i < path.points.length; i++) {
-          const a = path.points[i - 1] as TerrainSemanticPoint;
-          const b = path.points[i] as TerrainSemanticPoint;
-          const segment: Segment = {
-            road,
-            a,
-            b,
-            start: path.distances[i - 1] ?? 0,
-            length: (path.distances[i] ?? 0) - (path.distances[i - 1] ?? 0),
-          };
-          // Ignore remote buffered segments and cap indexing to the tile neighborhood.
-          const pad = road.width / 2 + 4;
-          const minX = Math.floor(Math.max(-pad, Math.min(a[0], b[0]) - pad) / this.cellSize);
-          const maxX = Math.floor(
-            Math.min(tileSize + pad, Math.max(a[0], b[0]) + pad) / this.cellSize,
-          );
-          const minZ = Math.floor(Math.max(-pad, Math.min(a[1], b[1]) - pad) / this.cellSize);
-          const maxZ = Math.floor(
-            Math.min(tileSize + pad, Math.max(a[1], b[1]) + pad) / this.cellSize,
-          );
-          // Keep only cells near the segment; buffered geometry is bounded above.
-          for (let x = minX; x <= maxX; x++)
-            for (let z = minZ; z <= maxZ; z++) {
-              if (
-                distanceToSegment((x + 0.5) * this.cellSize, (z + 0.5) * this.cellSize, segment) >
-                this.cellSize * 0.72 + pad
-              )
-                continue;
-              const key = `${x}/${z}`;
-              const cell = this.cells.get(key) ?? [];
-              cell.push(segment);
-              this.cells.set(key, cell);
-            }
-        }
+        });
       }
     }
+    // Tiles rarely tag an alley as one, let alone its surface: recognized from where it runs,
+    // and its dirt stretches split from the paved rest (aprons, stretches behind shops), which
+    // `joinContinuations` then miters together again.
+    const alleys =
+      style.unpavedAlleys && !style.unpavedRoads
+        ? findSurfaceAlleys(roads, tile, tileSize)
+        : undefined;
+    for (const road of roads) {
+      const runs = alleys?.get(road);
+      if (!runs) {
+        this.add(road);
+        continue;
+      }
+      let at = 0;
+      for (const [from, to] of runs) {
+        if (from - at > 0.5) this.add({ ...road, path: sliceSurfacePath(road.path, at, from) });
+        this.add({
+          ...road,
+          path: sliceSurfacePath(road.path, from, to),
+          unpaved: true,
+          alley: true,
+        });
+        at = to;
+      }
+      if (road.path.length - at > 0.5)
+        this.add({ ...road, path: sliceSurfacePath(road.path, at, road.path.length) });
+    }
     this.joinContinuations();
+  }
+
+  /** Add a road and index its segments in the cells around them. */
+  private add(road: SurfaceRoad): void {
+    this.roads.push(road);
+    const { path } = road;
+    for (let i = 1; i < path.points.length; i++) {
+      const a = path.points[i - 1] as TerrainSemanticPoint;
+      const b = path.points[i] as TerrainSemanticPoint;
+      const segment: Segment = {
+        road,
+        a,
+        b,
+        start: path.distances[i - 1] ?? 0,
+        length: (path.distances[i] ?? 0) - (path.distances[i - 1] ?? 0),
+      };
+      // Ignore remote buffered segments and cap indexing to the tile neighborhood.
+      const pad = road.width / 2 + 4;
+      const minX = Math.floor(Math.max(-pad, Math.min(a[0], b[0]) - pad) / this.cellSize);
+      const maxX = Math.floor(
+        Math.min(this.tileSize + pad, Math.max(a[0], b[0]) + pad) / this.cellSize,
+      );
+      const minZ = Math.floor(Math.max(-pad, Math.min(a[1], b[1]) - pad) / this.cellSize);
+      const maxZ = Math.floor(
+        Math.min(this.tileSize + pad, Math.max(a[1], b[1]) + pad) / this.cellSize,
+      );
+      // Keep only cells near the segment; buffered geometry is bounded above.
+      for (let x = minX; x <= maxX; x++)
+        for (let z = minZ; z <= maxZ; z++) {
+          if (
+            distanceToSegment((x + 0.5) * this.cellSize, (z + 0.5) * this.cellSize, segment) >
+            this.cellSize * 0.72 + pad
+          )
+            continue;
+          const key = `${x}/${z}`;
+          const cell = this.cells.get(key) ?? [];
+          cell.push(segment);
+          this.cells.set(key, cell);
+        }
+    }
   }
 
   /**
@@ -375,6 +421,57 @@ export class SurfaceNetwork {
     );
   }
 
+  /**
+   * Whether another way meets `road` across its edge at a point (`dx`, `dz`: the road's direction
+   * there), at the height `road` has there: a footpath or stair landing on a footbridge from the
+   * side, a walkway ending on a deck, a street joining one. A deck's barrier opens there. A way
+   * running alongside (a sidewalk mapped beside a bridge, at under JOIN_ANGLE to it) does not
+   * count, nor one passing above or below. `overlappingPavement` leaves footpaths out for those
+   * sidewalks, and so every walkway meeting a footbridge at the Overlook Walk on Seattle's
+   * waterfront ran into a rail.
+   */
+  joinsAcross(
+    x: number,
+    z: number,
+    road: SurfaceRoad,
+    dx: number,
+    dz: number,
+    heightAt: (road: SurfaceRoad, x: number, z: number) => number,
+  ): boolean {
+    const candidates =
+      this.cells.get(`${Math.floor(x / this.cellSize)}/${Math.floor(z / this.cellSize)}`) ?? [];
+    let here: number | undefined;
+    return candidates.some((s) => {
+      if (s.road === road || s.road.kind === 'rail') return false;
+      const away = distanceToSegment(x, z, s);
+      if (away >= s.road.width / 2 + 0.3) return false;
+      const across = ((s.b[0] - s.a[0]) * dz - (s.b[1] - s.a[1]) * dx) / (s.length || 1);
+      // Alongside, only a footway beside a footway whose paving covers the rail: two walkways
+      // mapped side by side are one wide one (the Overlook Walk's plaza is several).
+      if (
+        Math.abs(across) < Math.sin(JOIN_ANGLE) &&
+        !(road.kind === 'path' && s.road.kind === 'path' && away < s.road.width / 2 + 0.15)
+      )
+        return false;
+      here ??= heightAt(road, x, z);
+      return Math.abs(heightAt(s.road, x, z) - here) < JOIN_HEIGHT;
+    });
+  }
+
+  /**
+   * Roads of any kind, decks and rails included, whose line passes within `reach(road)` of a
+   * point. `reach` may be at most the road's half width plus 4 m, the padding its segments are
+   * indexed with.
+   */
+  roadsWithin(x: number, z: number, reach: (road: SurfaceRoad) => number): Set<SurfaceRoad> {
+    const found = new Set<SurfaceRoad>();
+    for (const s of this.cells.get(
+      `${Math.floor(x / this.cellSize)}/${Math.floor(z / this.cellSize)}`,
+    ) ?? [])
+      if (!found.has(s.road) && distanceToSegment(x, z, s) < reach(s.road)) found.add(s.road);
+    return found;
+  }
+
   /** Keep inferred supports out of the usable corridor of a lower road. */
   pavementBelow(
     x: number,
@@ -401,6 +498,12 @@ export class SurfaceNetwork {
    * roads are placed first, each on the highest level no overlapping neighbor holds, so a through
    * road stays on top and a road that overlaps nothing keeps its nominal heights. `reach` is how
    * far a road's paving extends past its carriageway edge.
+   *
+   * Where every level is held, a road takes the one whose neighbors lie beside the fewest meters
+   * of it, not the fewest neighbors: a busway mapped down an avenue's median lane (Belém's BRT)
+   * shares 1.5 km with the avenue and a few meters with each side street. Counted by neighbors,
+   * three side streets on the other levels tied it onto the avenue's, and the lane fought from
+   * end to end.
    */
   stackRoads(reach: (road: SurfaceRoad) => number): void {
     // Paths draw a separate set of heights from streets, rails and their sidewalks, and decks
@@ -408,7 +511,8 @@ export class SurfaceNetwork {
     const family = (road: SurfaceRoad): string =>
       `${road.kind === 'path'}/${road.feature.bridge === true}`;
     const cellSize = 16;
-    const cells = new Map<string, { segment: Segment; extent: number }[]>();
+    const cells = new Map<string, { segment: Segment; extent: number; id: number }[]>();
+    let segments = 0;
     for (const road of this.roads) {
       road.stack = 0;
       const extent = road.width / 2 + reach(road);
@@ -428,40 +532,62 @@ export class SurfaceNetwork {
           start: road.path.distances[i - 1] ?? 0,
           length: (road.path.distances[i] ?? 0) - (road.path.distances[i - 1] ?? 0),
         };
+        const id = segments++;
         for (let x = Math.floor(minX / cellSize); x <= Math.floor(maxX / cellSize); x++)
           for (let z = Math.floor(minZ / cellSize); z <= Math.floor(maxZ / cellSize); z++) {
             const key = `${x}/${z}`;
             const cell = cells.get(key) ?? [];
-            cell.push({ segment, extent });
+            cell.push({ segment, extent, id });
             cells.set(key, cell);
           }
       }
     }
-    const neighbors = new Map<SurfaceRoad, Set<SurfaceRoad>>();
+    // Per segment and neighboring road, the stretches of the segment within reach of that road;
+    // merged below, so a neighbor drawn in many short segments is not counted over and over.
+    const beside = new Map<Segment, Map<SurfaceRoad, [number, number][]>>();
+    const note = (s: Segment, t: Segment, within: number): void => {
+      const stretch = stretchBeside(s, t, within);
+      if (stretch === undefined) return;
+      const byRoad = beside.get(s) ?? new Map<SurfaceRoad, [number, number][]>();
+      beside.set(s, byRoad);
+      const list = byRoad.get(t.road) ?? [];
+      list.push(stretch);
+      byRoad.set(t.road, list);
+    };
+    // Segments meet in every cell both cover; each pair is measured once.
+    const measured = new Set<number>();
     for (const cell of cells.values())
       for (let i = 0; i < cell.length; i++) {
-        const { segment: s, extent: e } = cell[i] as (typeof cell)[number];
-        const near = neighbors.get(s.road) ?? new Set<SurfaceRoad>();
-        neighbors.set(s.road, near);
+        const { segment: s, extent: e, id: m } = cell[i] as (typeof cell)[number];
         for (let j = i + 1; j < cell.length; j++) {
-          const { segment: t, extent: f } = cell[j] as (typeof cell)[number];
-          if (s.road === t.road || near.has(t.road) || family(s.road) !== family(t.road)) continue;
+          const { segment: t, extent: f, id: n } = cell[j] as (typeof cell)[number];
+          if (s.road === t.road || family(s.road) !== family(t.road)) continue;
+          const pair = m < n ? m * segments + n : n * segments + m;
+          if (measured.has(pair)) continue;
+          measured.add(pair);
           if (segmentGap(s, t) >= e + f) continue;
-          near.add(t.road);
-          const other = neighbors.get(t.road) ?? new Set<SurfaceRoad>();
-          other.add(s.road);
-          neighbors.set(t.road, other);
+          note(s, t, e + f);
+          note(t, s, e + f);
         }
       }
+    // Meters of each road within reach of each neighbor (at least a meter for any that touch).
+    const shared = new Map<SurfaceRoad, Map<SurfaceRoad, number>>();
+    for (const [segment, byRoad] of beside) {
+      const near = shared.get(segment.road) ?? new Map<SurfaceRoad, number>();
+      shared.set(segment.road, near);
+      for (const [other, stretches] of byRoad)
+        near.set(other, (near.get(other) ?? 0) + mergedLength(stretches));
+    }
     const levels = new Map<SurfaceRoad, number>();
     const order = this.roads.map((road, i) => ({ road, i }));
     order.sort((p, q) => q.road.width - p.road.width || p.i - q.i);
     for (const { road } of order) {
-      // How many placed neighbors hold each level; a crowded crossing shares the emptiest.
+      // Meters of this road beside the placed neighbors on each level: the first empty level,
+      // else the one it would share least of itself on.
       const held = new Array<number>(STACK_LEVELS).fill(0);
-      for (const other of neighbors.get(road) ?? []) {
+      for (const [other, meters] of shared.get(road) ?? []) {
         const level = levels.get(other);
-        if (level !== undefined) held[level] = (held[level] ?? 0) + 1;
+        if (level !== undefined) held[level] = (held[level] ?? 0) + Math.max(1, meters);
       }
       const level = held.indexOf(Math.min(...held));
       levels.set(road, level);
@@ -848,6 +974,83 @@ function segmentGap(s: Segment, t: Segment): number {
     distanceToSegment(s.a[0], s.a[1], t),
     distanceToSegment(s.b[0], s.b[1], t),
   );
+}
+
+/**
+ * The stretch of `s`, in meters along it, lying within `within` of segment `t`, or undefined where
+ * none does: where its line crosses the capsule around `t` (the band along `t` and the discs round
+ * its ends), clipped to `s`. The capsule is convex, so that is one stretch.
+ */
+function stretchBeside(s: Segment, t: Segment, within: number): [number, number] | undefined {
+  const sx = s.b[0] - s.a[0],
+    sz = s.b[1] - s.a[1];
+  const length = Math.hypot(sx, sz);
+  if (length <= 0) return undefined;
+  const dx = sx / length,
+    dz = sz / length;
+  let low = Infinity,
+    high = -Infinity;
+  const take = (from: number, to: number): void => {
+    if (from > to) return;
+    low = Math.min(low, from);
+    high = Math.max(high, to);
+  };
+  for (const end of [t.a, t.b]) {
+    const wx = s.a[0] - end[0],
+      wz = s.a[1] - end[1];
+    const along = dx * wx + dz * wz;
+    const disc = along * along - (wx * wx + wz * wz - within * within);
+    if (disc >= 0) take(-along - Math.sqrt(disc), -along + Math.sqrt(disc));
+  }
+  const tx = t.b[0] - t.a[0],
+    tz = t.b[1] - t.a[1];
+  const span = Math.hypot(tx, tz);
+  if (span > 0) {
+    const ex = tx / span,
+      ez = tz / span;
+    const ox = s.a[0] - t.a[0],
+      oz = s.a[1] - t.a[1];
+    // In t's frame, s runs from (x0, y0) at a rate (kx, ky) a meter: keep 0 <= x <= span and
+    // |y| <= within.
+    let from = -Infinity,
+      to = Infinity;
+    const keep = (start: number, rate: number, min: number, max: number): void => {
+      if (Math.abs(rate) < 1e-12) {
+        if (start < min || start > max) {
+          from = Infinity;
+          to = -Infinity;
+        }
+        return;
+      }
+      const u = (min - start) / rate,
+        v = (max - start) / rate;
+      from = Math.max(from, Math.min(u, v));
+      to = Math.min(to, Math.max(u, v));
+    };
+    keep(ox * ex + oz * ez, dx * ex + dz * ez, 0, span);
+    keep(oz * ex - ox * ez, dz * ex - dx * ez, -within, within);
+    take(from, to);
+  }
+  low = Math.max(0, low);
+  high = Math.min(length, high);
+  return low < high ? [low, high] : undefined;
+}
+
+/** The length a set of stretches covers, overlaps counted once. */
+function mergedLength(stretches: [number, number][]): number {
+  stretches.sort((p, q) => p[0] - q[0]);
+  let total = 0,
+    start = -Infinity,
+    end = -Infinity;
+  for (const [from, to] of stretches) {
+    if (from > end) {
+      if (end > start) total += end - start;
+      start = from;
+      end = to;
+    } else end = Math.max(end, to);
+  }
+  if (end > start) total += end - start;
+  return total;
 }
 
 function distanceToSegment(x: number, z: number, s: Segment): number {

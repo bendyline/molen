@@ -1,0 +1,70 @@
+{
+  "format": "molen/controller@1",
+  "id": "logitech-g923-ps",
+  "name": "Logitech G923 (PlayStation and PC)",
+  "maker": "Logitech",
+  "kind": "wheel",
+  "match": [
+    {
+      "vendor": "046d",
+      "product": "c266"
+    }
+  ],
+  "controls": [
+    {
+      "id": "steering-wheel",
+      "label": "Steering wheel",
+      "type": "wheel",
+      "usage": "x",
+      "rest": "center",
+      "role": "steer"
+    },
+    {
+      "id": "accelerator-pedal",
+      "label": "Accelerator pedal",
+      "type": "pedal",
+      "usage": "z",
+      "role": "accelerator"
+    },
+    {
+      "id": "brake-pedal",
+      "label": "Brake pedal",
+      "type": "pedal",
+      "usage": "rz",
+      "role": "brake"
+    },
+    {
+      "id": "clutch-pedal",
+      "label": "Clutch pedal",
+      "type": "pedal",
+      "usage": "y",
+      "role": "clutch"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/hifihedgehog/HIDMaestro/blob/master/profiles/logitech/g923-ps.json",
+    "https://github.com/berarma/oversteer/blob/master/oversteer/device.py",
+    "https://github.com/berarma/new-lg4ff",
+    "https://raw.githubusercontent.com/libsdl-org/SDL/main/src/joystick/SDL_joystick.c",
+    "https://github.com/mescon/logitech-trueforce-linux-driver/wiki/G923",
+    "https://github.com/ZRtmWrJqXcjbqBLIMBYMCeUw/Logitech-G923-Linux-Kernel-Driver/issues/2"
+  ],
+  "notes": "The ids are confirmed by SDL ('G923 for PlayStation 4 and PC': c266 PC mode, c267 PS4 mode), new-lg4ff and the trueforce driver wiki. The wiki says 'c267 at boot, c266 after the driver's automatic PC-mode switch'. new-lg4ff sends that switch on Linux, and Logitech software presumably does it on Windows. new-lg4ff can also identify the wheel when it reports the c294 emulation id (bcdDevice 0x38xx). The native c266 descriptor (HIDMaestro, from lgff_wheel_adapter) has the same layout as the G29: hat, 25 buttons, X 16-bit, then Z, Rz, Y 8-bit. Oversteer applies no remap to c266, which matches the G29-style roles Z = accelerator, Rz = brake, Y = clutch. The trueforce wiki says the pedals are sent inverted: 255 when released, 0 when pressed. In c267 (PlayStation) mode the descriptor is DualShock-4-style (usbhid-dump in the G923 driver issue #2): wheel and pedals sit in vendor-defined bytes and pedal bytes are FF when released, so a browser probably sees no usable steering in that mode (inferred). The product string comes from the hid-tools dump header in that issue."
+}

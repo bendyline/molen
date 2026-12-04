@@ -2,6 +2,7 @@ import {
   EarthAvatar,
   type EarthAvatarFrame,
   type EarthAvatarOptions,
+  type EarthClipFigure,
 } from '@bendyline/molen-earth/client';
 import type { FigureDescriptor, FigureLook } from '@bendyline/molen-figures/look';
 import {
@@ -27,12 +28,19 @@ export interface ExplorerFigure {
   readonly enabled: boolean;
   /** Whether the last frame drew it. */
   readonly shown: boolean;
+  /**
+   * The body worn in a seat (no backpack, bag or sun hat), which an ejected pilot keeps under
+   * the parachute; undefined without a figure.
+   */
+  readonly seatedBody: FigureDescriptor | undefined;
   /** `seated` while the viewer rides in something. */
   update(
     dt: number,
     frame: EarthAvatarFrame & { seated: boolean },
     camera: readonly [number, number, number],
   ): void;
+  /** The figure the last frame drew (none, or the viewer's), for the recorder. */
+  drawn(): readonly EarthClipFigure[];
   dispose(): void;
 }
 
@@ -60,7 +68,14 @@ export function createExplorerFigure(options: ExplorerFigureOptions): ExplorerFi
   const controls = document.getElementById('figure-controls') as HTMLFieldSetElement;
   if (!figureWanted(options.params)) {
     controls.hidden = true;
-    return { enabled: false, shown: false, update() {}, dispose() {} };
+    return {
+      enabled: false,
+      shown: false,
+      seatedBody: undefined,
+      update() {},
+      drawn: () => [],
+      dispose() {},
+    };
   }
   const status = document.getElementById('figure-status') as HTMLElement;
   const storage = browserStorage();
@@ -140,6 +155,9 @@ export function createExplorerFigure(options: ExplorerFigureOptions): ExplorerFi
     get shown() {
       return avatar.shown;
     },
+    get seatedBody() {
+      return bodies.seated;
+    },
     update(dt, frame, camera) {
       const body = frame.seated ? bodies.seated : bodies.standing;
       if (body !== worn) {
@@ -148,6 +166,7 @@ export function createExplorerFigure(options: ExplorerFigureOptions): ExplorerFi
       }
       avatar.update(dt, frame, camera);
     },
+    drawn: () => avatar.drawn(),
     dispose() {
       close();
       dialog.remove();

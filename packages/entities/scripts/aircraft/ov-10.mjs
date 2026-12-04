@@ -6,6 +6,23 @@
  * of mass, ahead of the main wheels.
  */
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import { cockpitBulkhead, cockpitLiner } from './cockpit-fit.mjs';
+import {
+  bar,
+  contour,
+  engineMasterGeometry,
+  flapSelectorGeometry,
+  gearHandleGeometry,
+  lathe,
+  loftUp,
+  parkingBrakeGeometry,
+  partPalette,
+  pedalGeometry,
+  place,
+  roundedBox,
+  stickGeometry,
+  switchGeometry,
+} from './cockpit-parts.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -203,6 +220,13 @@ export function buildOV10(s) {
       }
     return stations.at(-1);
   };
+  // Half width of the pod's lower section at station u and height y: the superellipse podRing
+  // draws (the lofted facets lie up to 2 cm inside it).
+  const podHalf = (u, y) => {
+    const [, w, yb, yc] = podAt(u),
+      c = Math.min(1, Math.max(0, (yc - y) / (yc - yb)));
+    return w * Math.pow(1 - Math.pow(c, 2.6), 1 / 2.6);
+  };
 
   // ---- Greenhouse canopy: windshield, front and rear cockpits, bulged side panels.
   const canopyStations = [
@@ -247,6 +271,22 @@ export function buildOV10(s) {
       frame,
       false,
     );
+  // Windshield base frame: the canopy's base arc bulges outboard of the nose's last ring, which
+  // left a crescent opening at each corner of the coaming (sky showed past the panel's top
+  // corners from the front seat). Close it with the frame.
+  {
+    const base = canopyStations[0],
+      ring = rings[4].points;
+    sheet(
+      d,
+      [
+        ...base.arc.map(([x, y]) => [x, y, base.z]),
+        ...[12, 13, 14, 15, 0, 1, 2, 3, 4].map((j) => [ring[j][0], ring[j][1], base.z]),
+      ],
+      frame,
+      [0, 0, 1],
+    );
+  }
   // Door frames of the two side-opening panels, on both sides.
   for (const k of [2, 12])
     for (const [a, b] of [
@@ -274,30 +314,85 @@ export function buildOV10(s) {
   }
 
   // ---- Faired sponsons (stub wings) on the lower fuselage: no guns, racks or stores.
+  const sponson = [
+      [0.45, 1.2, zs(3.25), zs(6.0), 0.085],
+      [1.5, 1.04, zs(3.55), zs(5.85), 0.06],
+      [1.56, 1.035, zs(3.75), zs(5.75), 0.035],
+    ],
+    // The sponson's own section [x, y, front, back, half] at span x of its inner panel, and its
+    // skin there at station z as `wing` draws it: the upper skin at full height a quarter of the
+    // way back and 0.52 of it at three quarters, the lower skin at -0.65 and -0.36.
+    sponsonAt = (x) => {
+      const t = (x - sponson[0][0]) / (sponson[1][0] - sponson[0][0]);
+      return sponson[0].map((v, k) => v + (sponson[1][k] - v) * t);
+    },
+    sponsonSkin = (x, z, lower = false) => {
+      const [, y, front, back, half] = sponsonAt(x),
+        g = Math.min(1, Math.max(0, (front - z) / (front - back))),
+        [fore, aft] = lower ? [-0.65, -0.36] : [1, 0.52];
+      return (
+        y +
+        half *
+          (g < 0.25
+            ? (fore * g) / 0.25
+            : g < 0.75
+              ? fore + ((aft - fore) * (g - 0.25)) / 0.5
+              : (aft * (1 - g)) / 0.25)
+      );
+    },
+    quarter = (x) => {
+      const [, , front, back] = sponsonAt(x);
+      return [x, front - (front - back) * 0.25];
+    };
   for (const side of [-1, 1]) {
     wing(
       d,
-      [
-        [side * 0.45, 1.2, zs(3.25), zs(6.0), 0.085],
-        [side * 1.5, 1.04, zs(3.55), zs(5.85), 0.06],
-        [side * 1.56, 1.035, zs(3.75), zs(5.75), 0.035],
-      ],
+      sponson.map(([x, ...section]) => [side * x, ...section]),
       paint,
     );
-    // Faired-over gun bay doors and a boarding step on the left sponson.
+    // Faired-over gun bay doors: the seam lies on the sponson's upper skin, bent over its
+    // quarter-chord ridge. It was drawn at two fixed heights, 3 to 9 cm above the tapering skin.
     outline(
       d,
       [
-        [side * 0.62, 1.29, zs(3.7)],
-        [side * 1.25, 1.21, zs(3.85)],
-        [side * 1.25, 1.21, zs(4.9)],
-        [side * 0.62, 1.29, zs(5.05)],
-      ],
+        [0.62, zs(3.7)],
+        [1.25, zs(3.85)],
+        quarter(1.25),
+        [1.25, zs(4.9)],
+        [0.62, zs(5.05)],
+        quarter(0.62),
+      ].map(([x, z]) => [side * x, sponsonSkin(x, z) + 0.003, z]),
       0.004,
       frame,
     );
+    // Root fillet over the aft half: both skins run on inboard at their own height, 3 cm into
+    // the pod's side. The pod's belly rises behind the cockpit, so from mid chord back the root
+    // rib stood 3 to 9 cm out from the pod with sky between.
+    const root = sponson[0][0],
+      fillet = [4.9, 5.2, 5.3125, 5.55, 5.8, 6].map((u) =>
+        [false, true].map((lower) => {
+          const y = sponsonSkin(root, zs(u), lower);
+          return [podHalf(u, y) - 0.03, y, zs(u)];
+        }),
+      );
+    for (let i = 0; i < fillet.length - 1; i++)
+      for (const k of [0, 1]) {
+        const [xa, ya, za] = fillet[i][k],
+          [xb, yb, zb] = fillet[i + 1][k];
+        quad(
+          d,
+          [side * root, ya, za],
+          [side * root, yb, zb],
+          [side * xb, yb, zb],
+          [side * xa, ya, za],
+          paint,
+          [0, k ? -1 : 1, 0],
+        );
+      }
   }
-  d.rod([0.6, 1.05, zs(2.3)], [0.6, 0.62, zs(2.3)], 0.02, metal);
+  // Boarding step on the left: its strut leans in to a root 5 cm inside the lower side skin. It
+  // hung straight down 0.2 m outboard of the rounded lower pod, touching nothing.
+  d.rod([podHalf(2.3, 1.32) - 0.05, 1.32, zs(2.3)], [0.6, 0.62, zs(2.3)], 0.02, metal);
   d.box([0.2, 0.025, 0.12], [0.6, 0.62, zs(2.3)], metal);
 
   // ---- Wing: constant 2.22 m chord, no dihedral, 15 % section; rounded tips. Flaps inboard and
@@ -383,11 +478,13 @@ export function buildOV10(s) {
   const boom = [
     [3.0, 0.27, 2.0, 2.56],
     [3.25, 0.33, 1.9, 2.66],
+    // Deep enough over the main-gear bay (u 4.95-7.0) to stow the 0.74 m wheel and its trailing
+    // link; the thinner booms left the tyre shoulders and the link poking out with the gear up.
     [3.9, 0.35, 1.84, 2.7],
-    [5.2, 0.35, 1.84, 2.7],
-    [6.2, 0.33, 1.88, 2.7],
-    [7.0, 0.29, 1.92, 2.68],
-    [7.6, 0.24, 2.08, 2.64],
+    [5.2, 0.36, 1.82, 2.72],
+    [6.2, 0.36, 1.82, 2.74],
+    [7.0, 0.33, 1.86, 2.72],
+    [7.6, 0.25, 2.06, 2.65],
     [8.8, 0.2, 2.2, 2.6],
     [10.4, 0.17, 2.25, 2.6],
     [11.6, 0.15, 2.28, 2.6],
@@ -410,18 +507,43 @@ export function buildOV10(s) {
       boomRings.map((r) => ({ z: r.z, points: r.points.map(([px, py]) => [px + x, py]) })),
       paint,
     );
-    // Main gear bay: a dark slot under the boom, open while the gear is down.
+    // Main gear bay: a dark slot under the boom, open while the gear is down. A pair of doors
+    // hinged on the slot's edges closes it once the gear is up (it stayed an open black slot in
+    // flight).
     sheet(
       d,
       [
-        [x + 0.15, 1.858, zs(4.95)],
-        [x - 0.15, 1.858, zs(4.95)],
-        [x - 0.15, 1.9, zs(7.0)],
-        [x + 0.15, 1.9, zs(7.0)],
+        [x + 0.15, 1.843, zs(4.95)],
+        [x - 0.15, 1.843, zs(4.95)],
+        [x - 0.15, 1.878, zs(7.0)],
+        [x + 0.15, 1.878, zs(7.0)],
       ],
       dark,
       [0, -1, 0],
     );
+    for (const edge of [-1, 1]) {
+      const door = group(root, `Bronco-bay-door-${i + 1}-${edge > 0 ? 'outer' : 'inner'}`, [
+          x + side * edge * 0.15,
+          1.837,
+          zs(4.95),
+        ]),
+        dd = detailKit(door, door.name),
+        w = -side * edge * 0.149;
+      quad(dd, [0, 0, 0], [w, 0, 0], [w, 0.035, -2.05], [0, 0.035, -2.05], paint, [0, -1, 0]);
+      dd.finish();
+      const open = side * edge * 1.45;
+      bindings.push({
+        node: door.name,
+        source: 'gear',
+        property: 'rotation',
+        axis: 'z',
+        keys: [
+          [0, 0],
+          [0.2, open],
+          [1, open],
+        ],
+      });
+    }
     // Exhaust on the outboard side of the nacelle, above the wing's lower surface line.
     const ex = group(root, `Bronco-exhaust-${i}`, [x + side * 0.32, 2.42, zs(4.55)]);
     ex.rotation.y = side * 0.35;
@@ -578,13 +700,14 @@ export function buildOV10(s) {
   // fold aft into the booms. `gear` is 1 when down.
   for (const [index, x, pivot, wheelAt, r, retract] of [
     [0, 0, [1.3, zs(1.75)], [0.28, zs(1.88)], 0.28, -1.72],
-    [1, BOOM, [2.29, zs(4.65)], [0.37, zs(5.35)], 0.37, 1.22],
-    [2, -BOOM, [2.29, zs(4.65)], [0.37, zs(5.35)], 0.37, 1.22],
+    [1, BOOM, [2.29, zs(4.65)], [0.37, zs(5.35)], 0.37, 1.2],
+    [2, -BOOM, [2.29, zs(4.65)], [0.37, zs(5.35)], 0.37, 1.2],
   ]) {
     const g = group(root, `Bronco-gear-${index}`, [x, pivot[0], pivot[1]]),
       gd = detailKit(g, g.name),
       axle = [0, wheelAt[0] - pivot[0], wheelAt[1] - pivot[1]],
-      knee = [0, axle[1] + r * (index ? 0.55 : 0.75), axle[2] + (index ? 0.5 : 0.24)];
+      // Main trailing links are short enough to fold up inside the boom with the wheel.
+      knee = [0, axle[1] + r * (index ? 0.45 : 0.75), axle[2] + (index ? 0.42 : 0.24)];
     gd.rod([0, 0.05, 0], [0, knee[1] + 0.25, knee[2]], index ? 0.075 : 0.05, metal);
     gd.rod([0, knee[1] + 0.3, knee[2]], knee, index ? 0.055 : 0.04, oleo);
     for (const side of [-1, 1]) {
@@ -618,15 +741,32 @@ export function buildOV10(s) {
       offset: retract,
       scale: -retract,
     });
+    if (index)
+      bindings.push({
+        node: g.name,
+        source: 'gear',
+        property: 'position',
+        axis: 'y',
+        keys: [
+          [0, 0.04],
+          [1, 0],
+        ],
+      });
   }
 
   // ---- Small fittings: nose pitot, antennas, step, lights.
   d.rod([0, 1.56, zs(-0.02)], [0, 1.56, zs(-0.32)], 0.011, metal);
   d.rod([0, 1.56, zs(-0.02)], [0, 1.56, zs(0.1)], 0.022, metal);
-  d.rod([0, 2.7, zs(6.6)], [0, 3.35, zs(6.95)], 0.008, dark);
-  d.rod([0, 2.1, zs(7.5)], [0, 2.1, zs(7.5) + 0.1], 0.02, dark);
-  for (const u of [3.8, 5.6]) d.rod([0, 0.99, zs(u)], [0, 0.82, zs(u) - 0.08], 0.01, dark);
-  d.box([0.08, 0.02, 0.18], [0, 0.99, zs(4.6)], d.red);
+  // The whip, the belly blades and the belly beacon are rooted in the pod's own roof and keel
+  // lines. They were drawn at fixed heights: the whip 12 cm above the roof behind the wing, the
+  // aft blade 9 cm and the beacon 3 cm under the rising belly.
+  const whip = podAt(6.6)[4] - 0.03;
+  d.rod([0, whip, zs(6.6)], [0, whip + 0.65, zs(6.95)], 0.008, dark);
+  for (const u of [3.8, 5.6]) {
+    const keel = podAt(u)[2];
+    d.rod([0, keel + 0.03, zs(u)], [0, keel - 0.14, zs(u) - 0.08], 0.01, dark);
+  }
+  d.box([0.08, 0.02, 0.18], [0, podAt(4.6)[2] - 0.005, zs(4.6)], d.red);
   d.finish();
 
   const interior = broncoCockpit(root, { paint, accent, frame, metal, dark }, rings);
@@ -646,18 +786,78 @@ export function buildOV10(s) {
 
 const RATED_SHAFT_W = 533000;
 
+/** A Bronco power lever: a flat lever under a tall, slightly flared grip; the outboard (engine 1)
+ * grip carries the microphone and flap-trim thumb switches on its outboard face. */
+function powerLever(kit, P, height, outboard) {
+  kit.add(place(roundedBox([0.007, height, 0.014], 0.002, 1), [0, height / 2, 0.004]), P.alloy);
+  const g = loftUp([
+    { y: 0, points: contour(0, 0, 0.008, 0.013, 16, 2.4) },
+    { y: 0.012, points: contour(0, -0.002, 0.0105, 0.018, 16, 2.4) },
+    { y: 0.034, points: contour(0, -0.004, 0.011, 0.02, 16, 2.6) },
+    { y: 0.046, points: contour(0, -0.004, 0.0095, 0.017, 16, 2.4) },
+    { y: 0.051, points: contour(0, -0.003, 0.005, 0.009, 16, 2.2) },
+  ]);
+  kit.add(place(g, [0, height, 0]), P.grip);
+  if (outboard) {
+    kit.add(
+      place(roundedBox([0.004, 0.012, 0.01], 0.0015), [0.011, height + 0.032, -0.006]),
+      P.black,
+    );
+    kit.add(
+      place(
+        new T.CylinderGeometry(0.0035, 0.0035, 0.004, 12),
+        [0.011, height + 0.018, -0.01],
+        [0, 0, Math.PI / 2],
+      ),
+      P.red,
+    );
+  }
+}
+/** A condition lever: a thin lever under a slim knob with a grip ring. */
+function conditionLever(kit, P, height, knob) {
+  kit.add(bar([0, 0, 0], [0, height, 0.008], 0.0035, 12), P.alloy);
+  kit.add(
+    place(
+      lathe(
+        [
+          [0, 0],
+          [0.006, 0],
+          [0.0085, 0.006],
+          [0.0085, 0.022],
+          [0.007, 0.027],
+          [0, 0.028],
+        ],
+        16,
+      ),
+      [0, height, 0.008],
+    ),
+    knob,
+  );
+  kit.add(
+    place(
+      new T.TorusGeometry(0.0086, 0.0012, 4, 18),
+      [0, height + 0.015, 0.008],
+      [Math.PI / 2, 0, 0],
+    ),
+    P.black,
+  );
+}
+
 function broncoCockpit(root, m, sections) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'Bronco-cabin'),
     ins = instrumentGeometry(cabin, 'Bronco'),
     pt = panelTools(d),
     { bindings, derived, ink, black } = ins;
-  const face = mat('Bronco-panel', '#2f3538'),
-    consoleMat = mat('Bronco-console', '#3a4144'),
+  // OV-10A tub, consoles and liners are dark gull gray under black panels (CHECO "OV-10
+  // Operation in SEAsia" fig. 10 and the Hermeskeil OV-10B); the old blue-black read as navy.
+  const face = mat('Bronco-panel', '#2a2e30'),
+    consoleMat = mat('Bronco-console', '#5a6064'),
     cushion = mat('Bronco-seat-cushion', '#58604f'),
     seatFrame = mat('Bronco-seat-frame', '#454b4b'),
     yellow = mat('Bronco-ejection-handle', '#d8b432'),
     green = mat('Bronco-cockpit-green', '#5e6b63');
+  const P = partPalette();
   const sources = {};
   for (const [name, component, path] of [
     ['trueAirspeed', 'aircraftState', ['airspeed']],
@@ -744,8 +944,9 @@ function broncoCockpit(root, m, sections) {
     d,
     [0.31, 2.02, PZ],
     [-0.31, 2.02, PZ],
-    [-0.5, 2.03, 3.35],
-    [0.5, 2.03, 3.35],
+    // Outer front corners tucked under the windshield's base arch (at 0.5 they poked out).
+    [-0.47, 2.0, 3.345],
+    [0.47, 2.0, 3.345],
     m.accent,
     [0, 1, 0],
   );
@@ -766,7 +967,9 @@ function broncoCockpit(root, m, sections) {
       responseSeconds: 0.2,
     },
   );
-  ins.altimeter('front-altimeter', [-0.135, 1.86, PZ - 0.006], 0.042, 'feet');
+  // OV-10A flight group (CHECO fig. 10): airspeed over altimeter on the left, the ADI over the
+  // heading card in the middle, vertical speed over the course indicator on the right.
+  ins.altimeter('front-altimeter', [0.135, 1.72, PZ - 0.006], 0.042, 'feet');
   ins.dial(
     'front-heading',
     [0, 1.7, PZ - 0.006],
@@ -782,45 +985,40 @@ function broncoCockpit(root, m, sections) {
   );
   ins.dial(
     'front-VSI',
-    [-0.135, 1.72, PZ - 0.006],
+    [-0.135, 1.86, PZ - 0.006],
     0.038,
     'verticalFpm',
     vsi,
     [-4000, 0, 4000],
     'VSI',
   );
-  pt.gauge(0.135, 1.72, PZ - 0.006, 0.034, black, false);
-  d.text('CLOCK', [0.135, 1.705, PZ - 0.013], 0.006, Math.PI, ink);
-  // Engine instruments on the right of the panel: torque and RPM for each engine, and fuel.
+  pt.gauge(-0.135, 1.72, PZ - 0.006, 0.042, black, false);
+  d.text('COURSE', [-0.135, 1.745, PZ - 0.013], 0.006, Math.PI, ink);
+  pt.gauge(0.232, 1.72, PZ - 0.006, 0.03, black, false);
+  d.text('CLOCK', [0.232, 1.705, PZ - 0.013], 0.006, Math.PI, ink);
+  // Engine instruments right of the flight group, a column per engine: torque over RPM over
+  // turbine temperature. The caution-light grid stands outboard of them, fuel quantity below it.
   for (const [j, x] of [
-    [1, -0.255],
-    [2, -0.335],
+    [1, -0.232],
+    [2, -0.302],
   ]) {
     ins.dial(
       `torque-${j}`,
       [x, 1.9, PZ - 0.006],
-      0.034,
+      0.032,
       `torque${j}`,
       percent,
       [0, 50, 100],
       `TQ ${j}`,
     );
-    ins.dial(
-      `rpm-${j}`,
-      [x, 1.79, PZ - 0.006],
-      0.034,
-      `rpm${j}`,
-      percent,
-      [0, 50, 100],
-      `RPM ${j}`,
-    );
-    pt.gauge(x, 1.68, PZ - 0.006, 0.03, black, false);
-    d.text(`TIT ${j}`, [x, 1.665, PZ - 0.012], 0.005, Math.PI, ink);
+    ins.dial(`rpm-${j}`, [x, 1.8, PZ - 0.006], 0.032, `rpm${j}`, percent, [0, 50, 100], `RPM ${j}`);
+    pt.gauge(x, 1.7, PZ - 0.006, 0.03, black, false);
+    d.text(`TIT ${j}`, [x, 1.685, PZ - 0.012], 0.005, Math.PI, ink);
   }
   ins.dial(
     'fuel',
-    [-0.295, 1.565, PZ - 0.006],
-    0.04,
+    [-0.366, 1.7, PZ - 0.006],
+    0.027,
     'fuelPounds',
     [
       [0, -2.3],
@@ -829,6 +1027,79 @@ function broncoCockpit(root, m, sections) {
     [0, 800, 1600],
     'FUEL LB',
   );
+  // Caution-light grid, unlit capsules in a black frame.
+  d.add(place(roundedBox([0.05, 0.15, 0.006], 0.003), [-0.367, 1.84, PZ - 0.003]), black);
+  for (let row = 0; row < 5; row++)
+    for (const x of [-0.355, -0.379])
+      d.box([0.02, 0.022, 0.004], [x, 1.9 - row * 0.029, PZ - 0.007], P.panel);
+  d.text('CAUTION', [-0.367, 1.925, PZ - 0.007], 0.0045, Math.PI, ink);
+  // Fuel control switches under the engine columns (gauge select, transfer, emergency shutoff).
+  for (const [i, x] of [-0.25, -0.29, -0.33].entries()) {
+    d.add(new T.CylinderGeometry(0.006, 0.006, 0.005, 12).rotateX(Math.PI / 2), black, [
+      x,
+      1.6,
+      PZ - 0.004,
+    ]);
+    d.add(bar([x, 1.6, PZ - 0.006], [x, 1.608, PZ - 0.024], 0.0018, 10), P.alloy);
+    d.text(['GAGE', 'XFER', 'SHUTOFF'][i], [x, 1.622, PZ - 0.006], 0.0042, Math.PI, ink);
+  }
+  d.text('FUEL', [-0.29, 1.575, PZ - 0.006], 0.006, Math.PI, ink);
+  // TACAN control box hanging below the panel's centre, over the pedestal that carries the
+  // emergency and parking-brake handles (fig. 10).
+  d.add(place(roundedBox([0.15, 0.13, 0.09], 0.006), [0, 1.405, PZ + 0.04]), face);
+  pt.knob(0.035, 1.41, PZ - 0.012, 0.016);
+  pt.knob(-0.04, 1.39, PZ - 0.012, 0.011);
+  d.text('TACAN', [0.035, 1.45, PZ - 0.006], 0.006, Math.PI, ink);
+  d.text('VOL', [-0.04, 1.415, PZ - 0.006], 0.005, Math.PI, ink);
+  d.add(place(roundedBox([0.11, 0.24, 0.1], 0.01), [0, 1.22, PZ + 0.03]), consoleMat);
+  d.add(place(roundedBox([0.104, 0.07, 0.003], 0.003), [0, 1.3, PZ - 0.021]), black);
+  // Square instrument cases round the front dials: in CHECO fig. 10 the cases nearly touch,
+  // which is what makes the real panel read as full. The ADI gets a square frame round its hole.
+  const caseMat = mat('Bronco-instrument-case', '#3b4043');
+  for (const [x, y, r] of [
+    [0.135, 1.86, 0.042],
+    [0.135, 1.72, 0.042],
+    [0, 1.7, 0.045],
+    [-0.135, 1.86, 0.038],
+    [-0.135, 1.72, 0.042],
+    [-0.135, 1.962, 0.028],
+    [0.232, 1.72, 0.03],
+    [0.3, 1.9, 0.03],
+    [-0.366, 1.7, 0.027],
+    [-0.232, 1.9, 0.032],
+    [-0.232, 1.8, 0.032],
+    [-0.232, 1.7, 0.03],
+    [-0.302, 1.9, 0.032],
+    [-0.302, 1.8, 0.032],
+    [-0.302, 1.7, 0.03],
+  ])
+    d.add(place(roundedBox([2.15 * r, 2.15 * r, 0.004], 0.004), [x, y, PZ - 0.002]), caseMat);
+  for (const s of [-1, 1]) {
+    d.box([0.124, 0.01, 0.004], [adi[0], adi[1] + s * 0.057, PZ - 0.002], caseMat);
+    d.box([0.01, 0.104, 0.004], [adi[0] + s * 0.057, adi[1], PZ - 0.002], caseMat);
+  }
+  // Turn and slip above the vertical speed indicator, upper right of the ADI (fig. 10): a turn
+  // needle over the slip ball's curved glass.
+  pt.gauge(-0.135, 1.962, PZ - 0.006, 0.028, black, false);
+  d.box([0.003, 0.02, 0.002], [-0.135, 1.97, PZ - 0.011], ink);
+  d.add(new T.TorusGeometry(0.03, 0.0035, 6, 12, 0.9).rotateZ(Math.PI * 1.5 - 0.45), ink, [
+    -0.135,
+    1.975,
+    PZ - 0.011,
+  ]);
+  d.add(new T.SphereGeometry(0.0032, 8, 6), black, [-0.135, 1.945, PZ - 0.014]);
+  d.text('TURN', [-0.135, 1.938, PZ - 0.012], 0.0038, Math.PI, ink);
+  // Switch strip over the ADI (ALT/TCN PWR, FIRE DET, WARN LTS test), fig. 10.
+  d.add(place(roundedBox([0.104, 0.032, 0.006], 0.003), [0, 1.966, PZ - 0.003]), black);
+  for (const [i, x] of [0.034, 0, -0.034].entries()) {
+    d.add(new T.CylinderGeometry(0.005, 0.005, 0.004, 12).rotateX(Math.PI / 2), caseMat, [
+      x,
+      1.96,
+      PZ - 0.007,
+    ]);
+    d.add(bar([x, 1.96, PZ - 0.008], [x, 1.967, PZ - 0.024], 0.0016, 8), P.alloy);
+    d.text(['ALT/TCN', 'FIRE DET', 'WARN LTS'][i], [x, 1.976, PZ - 0.0065], 0.0036, Math.PI, ink);
+  }
   // Flap position and gear lamps on the left of the panel, the wheel-shaped gear handle below.
   ins.dial(
     'flap-position',
@@ -869,16 +1140,16 @@ function broncoCockpit(root, m, sections) {
     missing: 'hide',
   });
   d.text('GEAR', [0.315, 1.815, PZ - 0.006], 0.006, Math.PI, ink);
-  const gearHandle = group(cabin, 'Bronco-gear-handle', [0.32, 1.66, PZ - 0.012]),
-    gh = detailKit(gearHandle, gearHandle.name);
-  gh.box([0.012, 0.02, 0.01], [0, -0.012, 0.004], d.metal);
-  gh.rod([0, 0, 0], [0, -0.03, -0.035], 0.004, d.metal);
-  gh.add(
-    new T.CylinderGeometry(0.016, 0.016, 0.012, 16).rotateX(Math.PI / 2),
-    black,
-    [0, -0.032, -0.04],
-  );
+  const gearHandle = group(cabin, 'Bronco-gear-handle', [0.32, 1.66, PZ - 0.012]);
+  // The wheel-knob gear handle; down (gear down, rest pose) it points down and aft.
+  const gearArm = group(gearHandle, 'Bronco-gear-handle-arm');
+  gearArm.rotation.x = -0.4;
+  const gh = detailKit(gearArm, gearHandle.name);
+  gearHandleGeometry(gh, { style: 'jet', scale: 0.62 });
   gh.finish();
+  // Its slotted escutcheon on the panel face.
+  d.add(place(roundedBox([0.026, 0.07, 0.004], 0.003), [0.32, 1.66, PZ - 0.003]), black);
+  d.add(place(roundedBox([0.007, 0.056, 0.002], 0.001), [0.32, 1.66, PZ - 0.0055]), P.black);
   bindings.push({
     node: gearHandle.name,
     source: 'gear',
@@ -892,9 +1163,21 @@ function broncoCockpit(root, m, sections) {
   d.box([0.06, 0.04, 0.05], [-0.2, 2.055, 3.265], black);
 
   // Floors: the rear cockpit sits 0.2 m higher than the front.
-  fittedFloor(d, sections, m.dark, { y: 1.12, front: 3.3, back: 1.72, width: 1.04 });
+  fittedFloor(d, sections, m.dark, { y: 1.12, front: 3.55, back: 1.72, width: 1.04 });
   fittedFloor(d, sections, m.dark, { y: 1.32, front: 1.72, back: 0.45, width: 1.04 });
-  d.box([0.98, 0.2, 0.03], [0, 1.22, 1.72], m.dark);
+  // Riser between the two floor levels, tapered to the pod's rounded belly (a full-width box's
+  // lower corners stood out of the skin below the sponson roots).
+  sheet(
+    d,
+    [
+      [-0.34, 1.12, 1.72],
+      [0.34, 1.12, 1.72],
+      [0.47, 1.32, 1.72],
+      [-0.47, 1.32, 1.72],
+    ],
+    m.dark,
+    [0, 0, -1],
+  );
   // Aft bulkhead between the rear seat and the cargo bay.
   sheet(
     d,
@@ -905,13 +1188,26 @@ function broncoCockpit(root, m, sections) {
 
   const cockpit = (tag, z, floor, eyeY) => {
     // Stick, pedals and the ejection seat. LW-3B-style seats: tall back, headbox, side rails.
+    // The stick is a straight tube in a rubber boot under the US fighter-style grip (trim hat,
+    // trigger, bomb button), as in the OV-10A flight manual's cockpit figures.
     const stick = group(cabin, `Bronco-stick-${tag}`, [0, floor + 0.04, z + 0.42]),
       sd = detailKit(stick, `${stick.name}-moving`);
-    sd.rod([0, 0, 0], [0, 0.5, -0.05], 0.014, d.metal);
-    sd.add(new T.CylinderGeometry(0.019, 0.022, 0.12, 12), black, [0, 0.56, -0.058]);
-    sd.box([0.016, 0.012, 0.016], [0, 0.625, -0.05], ins.red);
+    stickGeometry(sd, { style: 'b8', height: 0.49, rake: -0.05, shaft: 0.012 });
     sd.finish();
-    d.add(new T.CylinderGeometry(0.06, 0.08, 0.06, 14), black, [0, floor + 0.03, z + 0.42]);
+    // The boot's floor ring, bolted through the cockpit floor.
+    d.add(
+      lathe(
+        [
+          [0.05, 0],
+          [0.07, 0],
+          [0.07, 0.006],
+          [0.052, 0.012],
+        ],
+        20,
+      ),
+      black,
+      [0, floor + 0.016, z + 0.42],
+    );
     bindings.push(
       { node: stick.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.15 },
       { node: stick.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.14 },
@@ -923,10 +1219,9 @@ function broncoCockpit(root, m, sections) {
           z + 0.78,
         ]),
         pd = detailKit(pedal, `${pedal.name}-moving`);
-      pd.box([0.1, 0.16, 0.025], [0, 0, 0], d.metal);
-      for (let j = 0; j < 4; j++)
-        pd.box([0.09, 0.004, 0.006], [0, -0.06 + j * 0.04, -0.015], black);
-      pd.rod([0, -0.08, 0.01], [0, -0.16, 0.1], 0.012, d.metal);
+      // Fighter-type pedal with toe-brake tread and outboard boot guard; its arm runs down and
+      // forward to the rudder bar under the floor line.
+      pedalGeometry(pd, { style: 'fighter', side, drop: 0.07, scale: 1.05 });
       pd.finish();
       bindings.push({
         node: pedal.name,
@@ -976,6 +1271,8 @@ function broncoCockpit(root, m, sections) {
     const top = floor + (floor > 1.2 ? 0.46 : 0.5);
     for (const side of [-1, 1]) {
       beveledBox(d, [0.12, 0.2, 0.95], [side * 0.38, top - 0.1, z + 0.05], consoleMat, 0.02);
+      // Black console panel faces on the gray console bodies.
+      d.box([0.096, 0.002, 0.88], [side * 0.38, top + 0.001, z + 0.05], black);
       d.box(
         [0.02, top - 0.2 - floor, 0.8],
         [side * 0.33, (top - 0.2 + floor) / 2, z + 0.05],
@@ -992,8 +1289,7 @@ function broncoCockpit(root, m, sections) {
   for (const [i, x] of [0.425, 0.4].entries()) {
     const lever = group(cabin, `Bronco-power-lever-${i + 1}`, [x, 1.62, 2.72]),
       ld = detailKit(lever, `${lever.name}-moving`);
-    ld.rod([0, 0, 0], [0, 0.11, 0.01], 0.006, d.metal);
-    beveledBox(ld, [0.026, 0.035, 0.04], [0, 0.125, 0.012], black, 0.008);
+    powerLever(ld, P, 0.1, i === 0);
     ld.finish();
     bindings.push({
       node: lever.name,
@@ -1007,8 +1303,7 @@ function broncoCockpit(root, m, sections) {
   for (const [i, x] of [0.365, 0.343].entries()) {
     const lever = group(cabin, `Bronco-condition-lever-${i + 1}`, [x, 1.62, 2.6]),
       ld = detailKit(lever, `${lever.name}-moving`);
-    ld.rod([0, 0, 0], [0, 0.085, 0.01], 0.005, d.metal);
-    beveledBox(ld, [0.018, 0.026, 0.03], [0, 0.095, 0.012], ins.red, 0.006);
+    conditionLever(ld, P, 0.075, P.red);
     ld.finish();
     lever.userData.aircraftControl = {
       action: 'propeller',
@@ -1017,10 +1312,27 @@ function broncoCockpit(root, m, sections) {
     };
   }
   d.text('PWR COND', [0.38, 1.625, 2.9], 0.008, Math.PI / 2, ink);
+  // The quadrant's black escutcheon on the console top, a slot under each lever, and the flap
+  // lever's gate aft of it with its UP and DN stops.
+  d.add(place(roundedBox([0.112, 0.003, 0.25], 0.004, 1), [0.385, 1.6215, 2.665]), black);
+  for (const [x, z, length] of [
+    [0.425, 2.72, 0.14],
+    [0.4, 2.72, 0.14],
+    [0.365, 2.6, 0.1],
+    [0.343, 2.6, 0.1],
+  ])
+    d.add(new T.BoxGeometry(0.006, 0.001, length).translate(x, 1.6235, z), P.black);
+  d.add(place(roundedBox([0.04, 0.003, 0.11], 0.004, 1), [0.4, 1.6215, 2.36]), black);
+  d.add(new T.BoxGeometry(0.008, 0.001, 0.085).translate(0.4, 1.6235, 2.36), P.black);
+  for (const [label, z] of [
+    ['UP', 2.415],
+    ['DN', 2.305],
+  ])
+    d.text(label, [0.425, 1.6235, z], 0.006, Math.PI / 2, ink);
   const flapLever = group(cabin, 'Bronco-flap-lever', [0.4, 1.62, 2.36]),
     fl = detailKit(flapLever, `${flapLever.name}-moving`);
-  fl.rod([0, 0, 0], [0, 0.07, 0], 0.005, d.metal);
-  fl.box([0.03, 0.012, 0.03], [0, 0.075, 0], ink);
+  // A short lever under a wing-section knob, the shape-coded flap control.
+  flapSelectorGeometry(fl, { style: 'lever', height: 0.06, scale: 0.62 });
   fl.finish();
   bindings.push({
     node: flapLever.name,
@@ -1033,8 +1345,7 @@ function broncoCockpit(root, m, sections) {
   for (const [i, x] of [0.425, 0.4].entries()) {
     const lever = group(cabin, `Bronco-rear-pwr-${i + 1}`, [x, 1.78, 1.48]),
       ld = detailKit(lever, `${lever.name}-moving`);
-    ld.rod([0, 0, 0], [0, 0.1, 0.01], 0.006, d.metal);
-    beveledBox(ld, [0.024, 0.032, 0.036], [0, 0.112, 0.012], black, 0.008);
+    powerLever(ld, P, 0.09, i === 0);
     ld.finish();
     bindings.push({
       node: lever.name,
@@ -1052,10 +1363,15 @@ function broncoCockpit(root, m, sections) {
     ['Bronco-start-2', 'engine-2', 2.64],
   ];
   for (const [name, engine, z] of switches) {
-    const sw = group(cabin, name, [-0.38, 1.627, z]),
-      sd = detailKit(sw, `${name}-moving`);
-    sd.box([0.035, 0.012, 0.03], [0, 0, 0], engine ? black : ins.red);
-    sd.rod([0, 0, 0], [0, 0.03, 0.006], 0.004, d.metal);
+    const sw = group(cabin, name, [-0.38, 1.627, z]);
+    // Each switch lies on the console top (the part frame's -Z turned up): the master under a
+    // red guard, the starters as plain toggles in their bezels.
+    const face = group(sw, `${name}-switch`);
+    face.rotation.x = Math.PI / 2;
+    const sd = detailKit(face, `${name}-moving`);
+    if (engine) switchGeometry(sd, { style: 'toggle', scale: 1.2 });
+    else engineMasterGeometry(sd, { style: 'guarded', scale: 1.2 });
+    sd.add(place(roundedBox([0.03, 0.026, 0.003], 0.002), [0, 0, 0.0005]), P.panel);
     sd.finish();
     sw.userData.aircraftControl = {
       action: 'engine',
@@ -1066,16 +1382,19 @@ function broncoCockpit(root, m, sections) {
   d.text('MASTER START', [-0.38, 1.625, 2.92], 0.007, -Math.PI / 2, ink);
   for (let r = 0; r < 3; r++)
     for (let c = 0; c < 3; c++) pt.knob(-0.41 + c * 0.03, 1.627, 2.45 - r * 0.07, 0.007);
-  const brake = group(cabin, 'Bronco-parking-brake', [-0.25, 1.52, PZ - 0.03]),
+  const brake = group(cabin, 'Bronco-parking-brake', [0.04, 1.3, PZ - 0.024]),
     bk = detailKit(brake, `${brake.name}-moving`);
-  bk.rod([0, 0, 0], [0, 0, -0.05], 0.005, d.metal);
-  bk.box([0.05, 0.016, 0.014], [0, 0, -0.055], black);
+  // The parking brake is a T-handle pulled aft out of the centre pedestal, left of centre under
+  // the TACAN box (CHECO fig. 10), beside the emergency handle.
+  parkingBrakeGeometry(bk, { style: 'tee', scale: 0.9 });
   bk.finish();
   brake.userData.aircraftControl = {
     action: 'brake',
     motion: { property: 'position', axis: 'z', scale: -0.022 },
   };
-  d.text('PARK BRK', [-0.25, 1.545, PZ - 0.004], 0.005, Math.PI, ink);
+  d.text('PARK BRK', [0.032, 1.322, PZ - 0.0235], 0.005, Math.PI, ink);
+  d.add(place(roundedBox([0.012, 0.03, 0.012], 0.003), [-0.03, 1.295, PZ - 0.027]), yellow);
+  d.text('EMER', [-0.03, 1.322, PZ - 0.0235], 0.0045, Math.PI, ink);
 
   // ---- Rear cockpit: two instrument pods either side of the front seat's headbox, each a
   // flat face over a shallow housing. The left pod's attitude card shows through an aperture.
@@ -1147,6 +1466,41 @@ function broncoCockpit(root, m, sections) {
     [0, 800, 1600],
     'FUEL LB',
   );
+  // Fit the tubs to the pod: the painted skin showed between the consoles, the sills and the
+  // floors, and past the panel's sides into the nose. Gray liners follow the skin from each floor
+  // to the sill; a closeout behind the panel fills its sides up to the sill, and a footwell
+  // bulkhead under the coaming ends the front floor ahead of the pedals.
+  cockpitLiner(d, root, {
+    zFrom: 1.72,
+    zTo: 3.55,
+    yFrom: 1.03,
+    yTo: SILL - 0.002,
+    material: consoleMat,
+    inset: 0.005,
+    zSteps: 12,
+    ySteps: 8,
+  });
+  cockpitLiner(d, root, {
+    zFrom: 0.47,
+    zTo: 1.72,
+    yFrom: 1.22,
+    yTo: SILL - 0.002,
+    material: consoleMat,
+    inset: 0.005,
+    zSteps: 8,
+    ySteps: 5,
+  });
+  cockpitBulkhead(d, root, { z: PZ + 0.066, yFrom: 1.46, yTo: SILL - 0.004, material: black });
+  // Under the coaming's outer edges the nose skin ahead of the windshield showed past the
+  // panel's top corners: close the windshield base from the sill to its arch, just aft of the
+  // frame (the coaming hides its middle).
+  sheet(
+    d,
+    canopyArc(0.512, 2.034).map(([x, y]) => [x, Math.max(y, SILL - 0.004), 3.343]),
+    black,
+    [0, 0, -1],
+  );
+  cockpitBulkhead(d, root, { z: 3.55, yFrom: 1.1, yTo: 1.5, material: consoleMat });
   d.finish();
   return { nodes: ['cockpit'], sources, derived, bindings };
 }

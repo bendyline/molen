@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_basilica_koekelberg_brussels",
+  "kind": "static-structure",
+  "title": "National Basilica of the Sacred Heart, Koekelberg",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_basilica_koekelberg_brussels",
+        "output": "assets/places/u1/u15/national_basilica_koekelberg_brussels/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a3dcf2837633aaaee826163e20ac6057b55fb0f5a7095c6d5dde855d2a91ec19"
+      }
+    ],
+    "generators": [
+      {
+        "id": "outline",
+        "path": "models/site-outline.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/koekelberg-basilica.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

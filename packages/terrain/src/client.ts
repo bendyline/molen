@@ -1,6 +1,12 @@
-export { sampleAirportPavement } from './airport-surfaces';
+export {
+  AIRPORT_SHOULDER_GRADE,
+  type AirportShoulder,
+  sampleAirportPavement,
+  sampleAirportSupport,
+} from './airport-surfaces';
 export {
   markTerrainGroundSurface,
+  markTerrainGroundSurfaceKind,
   markTerrainPavementSurface,
   markTerrainWaterSurface,
   setTerrainGroundCutout,
@@ -14,7 +20,9 @@ export {
   type TerrainGroundCutResult,
   type TerrainGroundCutter,
   type TerrainGroundOutline,
+  type TerrainGroundSurfaceKind,
   terrainGroundSourceGeometry,
+  terrainGroundSurfaceKind,
 } from './ground-cutout';
 
 import * as THREE from 'three';
@@ -55,6 +63,7 @@ export {
   type TerrainGroundMaterial,
   type TerrainGroundMaterialOptions,
   type TerrainPavementMaterialOptions,
+  terrainGroundTurfColor,
 } from './ground-material';
 export type { TerrainLandcoverRasterOptions } from './landcover-raster';
 export {
@@ -91,6 +100,7 @@ export { buildChunkGeometry, lodStepForDistance } from './mesh';
 export {
   createProtomapsTerrainMvtDecoder,
   createTerrainMvtSemanticDecoder,
+  PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL,
   type TerrainMvtSemanticDecoder,
   type TerrainMvtSemanticDecoderLimits,
   type TerrainMvtSemanticDecoderOptions,
@@ -175,9 +185,11 @@ export {
   type TerrainPyramidView,
   type TerrainSurfaceColor,
   terrainPyramidBudgetForQuality,
+  terrainPyramidStreamRoot,
 } from './pyramid-stream';
 export { placeTerrainYardCars, type TerrainYardCarInput } from './rail-cars';
 export {
+  isTerrainMonorail,
   TERRAIN_RAIL_HEIGHT,
   TERRAIN_RAILWAY_GROUND,
   type TerrainRailElectrification,
@@ -207,6 +219,7 @@ export {
   type TerrainWaterFeatureStyle,
   type TerrainWaterMaterial,
   type TerrainWaterMaterialOptions,
+  terrainLandcoverColor,
   terrainWaterSurfaceHeight,
 } from './semantic-client';
 export {
@@ -282,12 +295,21 @@ export {
   type TerrainTileLoadState,
   type TerrainTileRetryOptions,
 } from './tile-retry';
+export {
+  setTerrainTunnelNight,
+  TERRAIN_TUNNEL_LINING,
+  TERRAIN_TUNNEL_MESHES,
+} from './tunnel-fittings';
 export type { TerrainTunnelPortal, TerrainTunnelPortalResolver } from './tunnel-portal';
 export {
   createTerrainTunnelObject,
+  isTerrainPlatform,
   sampleTerrainTunnel,
+  sampleTerrainTunnelFloor,
   setTerrainSurfacePassages,
   type TerrainTunnelClearance,
+  type TerrainTunnelObjectOptions,
+  type TerrainTunnelOptions,
   withTerrainTunnels,
 } from './tunnels';
 
@@ -359,6 +381,15 @@ export {
   terrainBuiltUpCovers,
   withTerrainBuiltUp,
 } from './built-up-grid';
+export {
+  CLASSIFIED_COVER_CLASSES,
+  createClassifiedCoverTileEnricher,
+  prepareTerrainClassifiedCover,
+  type TerrainClassifiedCover,
+  type TerrainClassifiedCoverOptions,
+  terrainClassifiedCoverFor,
+  withTerrainClassifiedCover,
+} from './classified-cover';
 export type {
   ElevationStageTiming,
   ElevationWorkerLike,
@@ -421,4 +452,22 @@ export {
   updateTerrainStreetLights,
 } from './surface-lights';
 export type { SurfaceSign } from './surface-sign-mesh';
-export { taggedTerrainObjects, tagTerrainObject } from './tagged-objects';
+export { taggedTerrainObjects, tagTerrainObject, terrainRootOffset } from './tagged-objects';
+export {
+  nearestTerrainWaterShore,
+  setTerrainWaterShores,
+  TERRAIN_WATER_BED,
+  TERRAIN_WATER_BED_LIP,
+  TERRAIN_WATER_BEDS,
+  TERRAIN_WATER_SHORE_BEACH,
+  TERRAIN_WATER_SHORE_REACH,
+  TERRAIN_WATER_SHORE_WET,
+  type TerrainWaterBed,
+  type TerrainWaterBodyInfo,
+  type TerrainWaterShoreHit,
+  type TerrainWaterShores,
+  terrainWaterBed,
+  terrainWaterDepth,
+  terrainWaterShoreDepth,
+  terrainWaterShores,
+} from './water-depth';

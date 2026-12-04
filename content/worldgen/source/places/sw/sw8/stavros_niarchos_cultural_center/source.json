@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stavros_niarchos_cultural_center",
+  "kind": "static-structure",
+  "title": "Stavros Niarchos Foundation Cultural Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stavros_niarchos_cultural_center",
+        "output": "assets/places/sw/sw8/stavros_niarchos_cultural_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d5ee3d75cab885a226c67b0eea010b215a1505288e7819eb1249ded7b06bfe07"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/stavros-niarchos-cultural-center.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

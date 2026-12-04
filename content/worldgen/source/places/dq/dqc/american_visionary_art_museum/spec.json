@@ -1,0 +1,238 @@
+{
+  "id": "american_visionary_art_museum",
+  "assetId": "molen.worldgen.structure.american_visionary_art_museum",
+  "wikidataId": "Q2843060",
+  "title": "American Visionary Art Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -76.60689,
+    "latitude": 39.2804
+  },
+  "visualBrief": "Weathered brick industrial museum wing beside a curved mosaic-and-glass lobby under a broad tilted metal canopy.",
+  "size": [
+    48.80915451049805,
+    15.270000457763672,
+    39
+  ],
+  "actualBounds": {
+    "min": [
+      -22.799999237060547,
+      0,
+      -18.100000381469727
+    ],
+    "max": [
+      26.0091552734375,
+      15.270000457763672,
+      20.899999618530273
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the main building façade",
+    "front": "+Z approximately north-northeast to the Key Highway approach",
+    "origin": "Grade at the mapped main museum building point"
+  },
+  "sourceFacts": {
+    "address": "800 Key Highway, Baltimore",
+    "buildingOpenedYear": 1995,
+    "architects": "Rebecca Swanston and Alex Castro",
+    "historicStructureYear": 1913,
+    "material": "brick, recycled mosaic fragments and mirror, blue tint glass"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.baltimorearchitecturefoundation.org/2021-06-17/the-american-visionary-art-museum-a-beloved-baltimore-institution/",
+    "https://sah-archipedia.org/buildings/MD-01-BC54",
+    "https://www.avam.org/visit",
+    "https://commons.wikimedia.org/wiki/File:American_Museum_of_Visionary_Arts.jpg",
+    "https://mapcarta.com/W138488338",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -76.60689,
+      39.2804
+    ],
+    "heading": 2.86,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W138488338",
+    "note": "OpenStreetMap way 138488338 marks the main museum building. Approximate front follows the Key Highway and Federal Hill Park side shown on the museum visitor map. The adjacent Rouse Visionary Center has a separate footprint. Standard-viewer terrain tile 15/9411/12490 is absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The Main Building keeps copper paint office brick, the curved mosaic entry and deep open canopy. Exact envelope dimensions and masonry bond are interpretive.",
+    "Mosaic geometry uses an original abstract palette and pattern based on the observed range of materials. Museum artworks, sculpture garden and Rouse Visionary Center are outside the asset.",
+    "The native building fit, site levels and exact entry bearing await Earth preview."
+  ],
+  "qaCameras": [
+    {
+      "name": "key-highway-and-mosaic",
+      "position": [
+        -10,
+        3.1,
+        37
+      ],
+      "lookAt": [
+        0,
+        6,
+        11
+      ],
+      "fov": 61
+    },
+    {
+      "name": "brick-and-cobalt-windows",
+      "position": [
+        -31,
+        8,
+        27
+      ],
+      "lookAt": [
+        -9,
+        6,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "canopy-and-roof-mass",
+      "position": [
+        33,
+        31,
+        -30
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dq/dqc/american_visionary_art_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.57,
+        "metallic": 0.17
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63,
+        "metallic": 0.14
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#3a5b74",
+        "name": "cobalt gallery glass",
+        "roughness": 0.29,
+        "metallic": 0.13
+      },
+      "mosaic": {
+        "slot": "wall",
+        "localRef": "palette:#67878d",
+        "name": "reflective tile field",
+        "roughness": 0.54,
+        "metallic": 0.19
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.57,
+            "metallic": 0.17
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.14
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#3a5b74",
+            "name": "cobalt gallery glass",
+            "roughness": 0.29,
+            "metallic": 0.13
+          },
+          "mosaic": {
+            "slot": "wall",
+            "localRef": "palette:#67878d",
+            "name": "reflective tile field",
+            "roughness": 0.54,
+            "metallic": 0.19
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4556,
+    "vertices": 8904,
+    "materials": 6,
+    "bytes": 378844,
+    "sha256": "sha256:afdf592e113bb9afc1bd680cd80c6535a278608ab8008d6960a613d00bedfa02"
+  }
+}

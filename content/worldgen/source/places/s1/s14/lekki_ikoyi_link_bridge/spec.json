@@ -1,0 +1,217 @@
+{
+  "id": "lekki_ikoyi_link_bridge",
+  "assetId": "molen.worldgen.structure.lekki_ikoyi_link_bridge",
+  "title": "Lekki–Ikoyi Link Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 3.4558,
+    "latitude": 6.4502
+  },
+  "visualBrief": "Single tall concrete pylon with flaring legs, mirrored fans of stays and low approach viaducts across Five Cowries Creek.",
+  "size": [
+    1350.0821533203125,
+    97.30000019073486,
+    165.69483947753906
+  ],
+  "actualBounds": {
+    "min": [
+      -619.66455078125,
+      -7.300000190734863,
+      -69.84882354736328
+    ],
+    "max": [
+      730.4176025390625,
+      90,
+      95.84601593017578
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X approximately southeast toward Lekki, +Z southwest across the creek",
+    "origin": "Published center point in Five Cowries Creek at provisional sea-level datum"
+  },
+  "sourceFacts": {
+    "bridgeLengthMeters": 1357,
+    "mainBridgeLengthMeters": 635,
+    "longestSpanMeters": 110,
+    "pylonHeightMeters": 90,
+    "trafficLanes": 4,
+    "opened": 2013
+  },
+  "referencePages": [
+    "https://www.julius-berger.com/references/admiralty-alexander-link-bridge-lagos",
+    "https://www.julius-berger-int.com/en/references/lekki-ikoyi-link-bridge-in-lagos-nigeria",
+    "https://en.wikipedia.org/wiki/Lekki-Ikoyi_Link_Bridge"
+  ],
+  "materialMethod": "Metric shared concrete and metal surfaces with vertex tints. The observation glazing is local color.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      3.4558,
+      6.4502
+    ],
+    "heading": -0.7853981633974483,
+    "elevationMeters": 0,
+    "source": "https://en.wikipedia.org/wiki/Lekki-Ikoyi_Link_Bridge",
+    "note": "The corridor point identifies the crossing. The long axis follows the documented Ikoyi to Lekki relationship approximately. Main span and land-side alignment, pylon foundation and grade await the standard map and terrain."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Overall length and pylon height follow the bridge builder’s documented geometry. The approach curves, pier sections and cable count are reconstructed from pictures.",
+    "Water level, approach joints, clearance and site alignment remain approximate. The portable review uses sea level."
+  ],
+  "qaCameras": [
+    {
+      "name": "creek-crossing",
+      "position": [
+        -170,
+        211,
+        760
+      ],
+      "lookAt": [
+        50,
+        26,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "central-stay-fans",
+      "position": [
+        -152,
+        105,
+        238
+      ],
+      "lookAt": [
+        1,
+        36,
+        2
+      ],
+      "fov": 50
+    },
+    {
+      "name": "over-the-roadway",
+      "position": [
+        -205,
+        29,
+        -13
+      ],
+      "lookAt": [
+        0,
+        46,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "opposite-pylon",
+      "position": [
+        207,
+        83,
+        -180
+      ],
+      "lookAt": [
+        0,
+        41,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s14/lekki_ikoyi_link_bridge/models/bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 17,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "tower": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.2
+          },
+          "stays": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.65,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.08
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 6
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1668,
+    "vertices": 3864,
+    "materials": 5,
+    "bytes": 162488,
+    "sha256": "sha256:844273b47150b12d50314b98c3abd5fdb90968598fdbd20abb5911c631a3c507"
+  }
+}

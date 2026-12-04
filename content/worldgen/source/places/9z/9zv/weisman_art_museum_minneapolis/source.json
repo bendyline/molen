@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.weisman_art_museum_minneapolis",
+  "kind": "static-structure",
+  "title": "Weisman Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.weisman_art_museum_minneapolis",
+        "output": "assets/places/9z/9zv/weisman_art_museum_minneapolis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6309bfb800be9b149ad8af0b3fc84fd5a2090f767cb8aaed063870ef9ba44318"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/weisman-art-museum-minneapolis.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

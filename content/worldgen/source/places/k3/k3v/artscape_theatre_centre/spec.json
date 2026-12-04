@@ -1,0 +1,242 @@
+{
+  "id": "artscape_theatre_centre",
+  "assetId": "molen.worldgen.structure.artscape_theatre_centre",
+  "title": "Artscape Theatre Centre",
+  "category": "theatre",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.4304,
+    "latitude": -33.91969
+  },
+  "visualBrief": "1971 Brutalist opera and theatre complex · Five-level connected opera and theatre wings · Broad southwest plaza stairs under a deeply shaded theatre frontage",
+  "size": [
+    143.5,
+    33.94999980926514,
+    98.70000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -72.5,
+      -5.949999809265137,
+      -42
+    ],
+    "max": [
+      71,
+      28,
+      56.70000076293945
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal southwest toward the public plaza",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Operator History identifies the theatre opened in 1971. Operator tender describes a five-floor opera wing and theatre wing with three venues. The mapped place has a nominal 28 m building height.",
+    "The architectural inventory classifies the exterior as Brutalist and identifies the photographed southwest front and stair."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.artscape.co.za/history/",
+    "https://www.artscape.co.za/wp-content/uploads/2025/10/Bid-Invitation-_ART08-_2025_Restaurant-Bars-Services.pdf#page=13",
+    "https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=11663",
+    "https://mapcarta.com/W423976455",
+    "https://whc.unesco.org/en/list/916/maps/",
+    "https://whc.unesco.org/en/list/1007/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      18.4304,
+      -33.91969
+    ],
+    "heading": -0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W423976455",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named theatre site way identifies the two-wing Artscape estate. Southwest photos sign the public stairs and orientation. A native site-grade and occupied-outline review is still needed."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The extent, fly-tower profile, external stair run positions and forecourt dimensions are visual estimates pending terrain and polygon review.",
+    "Includes exterior Opera and Theatre wings, public steps and upper technical blocks. Arena interior, artwork, signs and the public square remain separate."
+  ],
+  "qaCameras": [
+    {
+      "name": "southwest-facing-steps",
+      "position": [
+        127,
+        69,
+        159
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entrance-and-fins",
+      "position": [
+        -40,
+        18,
+        98
+      ],
+      "lookAt": [
+        -15,
+        8,
+        31
+      ],
+      "fov": 46
+    },
+    {
+      "name": "opera-and-theatre-masses",
+      "position": [
+        -141,
+        83,
+        -120
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/k3/k3v/artscape_theatre_centre/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "walls": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.84
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.64
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#4d656a",
+        "roughness": 0.46,
+        "name": "Recessed foreshore glazing"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "walls": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4d656a",
+            "roughness": 0.46,
+            "name": "Recessed foreshore glazing"
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "walls": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4d656a",
+            "roughness": 0.46,
+            "name": "Recessed foreshore glazing"
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1244,
+    "vertices": 2448,
+    "materials": 5,
+    "bytes": 106244,
+    "sha256": "sha256:dd9edb119464648930c2d2e324c1ca2abad0cbdce67f1018a93060a9c0cd5232"
+  }
+}

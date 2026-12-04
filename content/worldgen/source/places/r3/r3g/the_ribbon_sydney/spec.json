@@ -1,0 +1,170 @@
+{
+  "id": "the_ribbon_sydney",
+  "assetId": "molen.worldgen.structure.the_ribbon_sydney",
+  "title": "The Ribbon",
+  "category": "hotel",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 151.20168,
+    "latitude": -33.8735
+  },
+  "visualBrief": "A broad sculpted hotel rises from the low Darling Harbour podium, its blue curved glazing and stepped roof facing Cockle Bay.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local −Z faces north over Cockle Bay. Local +Y is vertical.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "floors": 25,
+    "mappedReferenceHeightMetres": 77
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.hassellstudio.com/emea/project/icc-darling-harbour-sydney",
+    "https://greaton.com.au/project/the-ribbon/",
+    "https://www.openstreetmap.org/way/614461305",
+    "https://www.environment.nsw.gov.au/topics/parks-reserves-and-protected-areas/protected-areas/world-heritage-listed-areas"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      151.20168,
+      -33.8735
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/614461305",
+    "sourceDocument": "site-reference.json",
+    "note": "The retained building polygon maps the Ribbon envelope between the flyovers. The 5 m AHD archive gives 2.41–3.35 m around the occupied building while the original composite elevation reads 14.85 m at its center. Verify flyover clearance and entry grade in the native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/r3/r3g/the_ribbon_sydney/models/ribbon-hotel.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "podium": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29,
+            "metallic": 0.19
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Only the hotel and the IMAX podium occupy this asset. The Western Distributor carriageways stay retained.",
+    "Floor count and envelope are sourced. Taper and crown shapes are original interpretations of the architect’s exterior references."
+  ],
+  "qaCameras": [
+    {
+      "name": "cockle-bay",
+      "position": [
+        55,
+        55,
+        -155
+      ],
+      "lookAt": [
+        0,
+        35,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "wheat-road",
+      "position": [
+        -133,
+        25,
+        85
+      ],
+      "lookAt": [
+        0,
+        38,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-flyovers",
+      "position": [
+        174,
+        130,
+        72
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    116.10134887695312,
+    78.80000305175781,
+    93.20376968383789
+  ],
+  "actualBounds": {
+    "min": [
+      -60.376277923583984,
+      0,
+      -47.92882537841797
+    ],
+    "max": [
+      55.72507095336914,
+      78.80000305175781,
+      45.27494430541992
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3718,
+    "vertices": 7450,
+    "materials": 4,
+    "bytes": 315604,
+    "sha256": "sha256:fb0021940e7b0272b2613dc795e2348e5ba48365872958d2ffba46a0699a62d1"
+  }
+}

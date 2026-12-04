@@ -1,0 +1,237 @@
+{
+  "id": "varso_tower_warsaw",
+  "assetId": "molen.worldgen.structure.varso_tower_warsaw",
+  "title": "Varso Tower",
+  "category": "office and observation tower",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 21.000237,
+    "latitude": 52.228832
+  },
+  "visualBrief": "Stepped blue-gray glazed tower, 80 m antenna spire, angular public pavilion and planted 205 m terrace.",
+  "size": [
+    73.15414810180664,
+    315.75,
+    48.142534255981445
+  ],
+  "actualBounds": {
+    "min": [
+      -48.24259948730469,
+      -5.75,
+      -29.625396728515625
+    ],
+    "max": [
+      24.911548614501953,
+      310,
+      18.51713752746582
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X follows eastbound Chmielna. The north facade faces local −Z.",
+    "origin": "Retained screened Varso Tower anchor."
+  },
+  "sourceFacts": [
+    "Foster + Partners completed Varso Tower in 2022.",
+    "The paneled 53-storey tower has a 230 m roof and 310 m spire.",
+    "The exterior steps at mapped 177 m and 205 m. The upper public observation platform is at 230 m.",
+    "A glazed public lobby and plaza link Chmielna Street to the adjoining west-side buildings.",
+    "Varso 1, Varso 2 and Warsaw Central Station are independent mapped structures."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://varso.com/en/location/amenities/stories-news/news-list/hb-reavis-completes-its-record-breaking-varso-tower",
+    "https://www.archdaily.com/991139/varso-tower-foster-plus-partners",
+    "https://www.nagroda-architektoniczna.pl/nominations/varso-tower-i-varso-place/",
+    "https://highlinewarsaw.com/en",
+    "https://www.openstreetmap.org/way/693894333",
+    "https://www.openstreetmap.org/way/875519279",
+    "https://www.openstreetmap.org/way/875519280",
+    "https://www.openstreetmap.org/way/875519281",
+    "https://www.openstreetmap.org/way/875519282",
+    "https://www.openstreetmap.org/way/875519277",
+    "https://www.openstreetmap.org/way/912427955"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      21.000237,
+      52.228832
+    ],
+    "heading": 0.3623011057932735,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/693894333",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Approximate exterior follows the exact independently mapped tower outline and retained setback and spire parts."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Facade panel rhythm, entrance insets, roof equipment and terrace vegetation are medium-fi approximations.",
+    "The model covers the independent tower, its glazed frontage and spire."
+  ],
+  "qaCameras": [
+    {
+      "name": "Chmielna and Jana Pawła II corner",
+      "position": [
+        205,
+        157,
+        -225
+      ],
+      "lookAt": [
+        -5,
+        142,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "West plaza and upper setback",
+      "position": [
+        -205,
+        159,
+        213
+      ],
+      "lookAt": [
+        -5,
+        143,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u3/u3q/varso_tower_warsaw/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.82
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.49,
+        "metallic": 0.24
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.89
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.34,
+        "metallic": 0.18
+      },
+      "trees": {
+        "localRef": "palette:#ffffff",
+        "name": "Terrace foliage",
+        "slot": "trim",
+        "roughness": 0.93
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.82
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.49,
+            "metallic": 0.24
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.89
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.34,
+            "metallic": 0.18
+          },
+          "trees": {
+            "localRef": "palette:#ffffff",
+            "name": "Terrace foliage",
+            "slot": "trim",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.82
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.49,
+            "metallic": 0.24
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.89
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.34,
+            "metallic": 0.18
+          },
+          "trees": {
+            "localRef": "palette:#ffffff",
+            "name": "Terrace foliage",
+            "slot": "trim",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6260,
+    "vertices": 17040,
+    "materials": 5,
+    "bytes": 691680,
+    "sha256": "sha256:8f850293fdfeac8a79fd9896f7d5d8d6fb45f1a66e07880fe4acea9ffed6f886"
+  }
+}

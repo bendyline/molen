@@ -7,6 +7,7 @@ import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
 import {
   findTerrainRailCrossings,
   findTerrainRailTurnouts,
+  isTerrainMonorail,
   placeTerrainRailSignals,
   placeTerrainRailSigns,
   TERRAIN_RAILWAY_GROUND,
@@ -433,6 +434,31 @@ describe('railway surfaces', () => {
     disposeTerrainSurfaceObject(object);
   });
 
+  it('leaves monorail guideways to a host that draws them itself', () => {
+    const tile = (): TerrainSemanticTile => ({
+      ...fixture(),
+      transportation: [
+        rail(
+          [
+            [20, 200],
+            [380, 200],
+          ],
+          { subclass: 'monorail', bridge: true },
+        ),
+      ],
+    });
+    const drawn = createTerrainSurfaceObject(tile(), context());
+    expect(drawn.userData.surfaceStats.railTracks).toBe(1);
+    expect(mesh(drawn, 'surfaces:bridges')).toBeDefined();
+    const left = createTerrainSurfaceObject(tile(), context(), { details: { monorails: 'host' } });
+    expect(left.userData.surfaceStats.railTracks).toBe(0);
+    expect(mesh(left, 'surfaces:bridges')).toBeUndefined();
+    expect(isTerrainMonorail({ class: 'rail', subclass: 'monorail' })).toBe(true);
+    expect(isTerrainMonorail({ class: 'rail', subclass: 'light_rail' })).toBe(false);
+    disposeTerrainSurfaceObject(drawn);
+    disposeTerrainSurfaceObject(left);
+  });
+
   it('wires main lines only where electrification is all, and none with none or a minimal style', () => {
     const count = (options: Parameters<typeof createTerrainSurfaceObject>[2]): number => {
       const object = createTerrainSurfaceObject(fixture(), context(), options);
@@ -555,5 +581,46 @@ describe('railway land', () => {
       }
       disposeTerrainSemanticObject(object);
     }
+  });
+});
+
+describe('platforms beside tunnel track', () => {
+  /** Vertices of platform deck (a plaza surface) in the rail bed between x0 and x1. */
+  function deckVertices(object: THREE.Object3D, x0: number, x1: number): number {
+    const bed = object.getObjectByName(TERRAIN_RAIL_MESHES.bed) as THREE.Mesh | undefined;
+    if (!bed) return 0;
+    const position = bed.geometry.getAttribute('position');
+    const detail = bed.geometry.getAttribute('surfaceDetail');
+    let count = 0;
+    for (let i = 0; i < position.count; i++) {
+      const x = position.getX(i);
+      if (x < x0 || x > x1) continue;
+      if (Math.floor(detail.getZ(i) / 128 + 0.001) === TERRAIN_SURFACE_KIND.plaza) count++;
+    }
+    return count;
+  }
+  const station = (tunnel: boolean): TerrainSemanticTile => {
+    const tile = createEmptyTerrainSemanticTile();
+    tile.transportation.push(
+      rail(
+        [
+          [-20, 200],
+          [420, 200],
+        ],
+        tunnel ? { tunnel: true } : {},
+      ),
+    );
+    tile.landcover.push({
+      class: 'platform',
+      polygons: [{ outer: [at(120, 202), at(260, 202), at(260, 205), at(120, 205)] }],
+    });
+    return tile;
+  };
+
+  it('leaves a platform beside track in a tunnel to the bore, and draws one beside open track', () => {
+    const open = createTerrainSurfaceObject(station(false), context());
+    expect(deckVertices(open, 120, 260)).toBeGreaterThan(0);
+    const underground = createTerrainSurfaceObject(station(true), context());
+    expect(deckVertices(underground, 120, 260)).toBe(0);
   });
 });

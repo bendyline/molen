@@ -1,0 +1,243 @@
+{
+  "id": "dadong_arts_center_kaohsiung",
+  "assetId": "molen.worldgen.structure.dadong_arts_center_kaohsiung",
+  "title": "Dadong Arts Center",
+  "category": "arts center",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.36357700824738,
+    "latitude": 22.62440469027915
+  },
+  "sourceFacts": {
+    "architect": "MAYU architects and de Architekten Cie.",
+    "opened": 2012,
+    "publicVolumes": 4,
+    "membraneFunnels": 11,
+    "modelTopMeters": 23.47,
+    "baseMinMeters": -5.717,
+    "venueWay": 204522570,
+    "pavilionWays": [
+      204522557,
+      204522558,
+      204522559
+    ],
+    "canopyWay": 850867264
+  },
+  "visualBrief": "Warm cream tensile roofs dip toward open circular skylights over broad public courtyards. The four buildings have X-pattern concrete frames, cool glass and a silver oval theatre roof form.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces north-northeast toward Guangyuan Road and the shared public approach.",
+    "origin": "Retained arts-centre point within the separately mapped park."
+  },
+  "geometrySource": "Original metre-scale medium-fi model of the four named programmes and eleven funnel roof profiles, following retained pavilion shells and the architect’s published orientation and exterior.",
+  "referencePages": [
+    "https://www.cie.nl/image/2018/9/14/07004_dadong_arts_center_kaohsiung_taiwan_dbl.pdf#page=2",
+    "https://mayuarchitects.com/dadong-art-center",
+    "https://english.khcc.gov.tw/home02.aspx?AP=%244000_HISTORY-0&DATA=3373&EXEC=D&ID=%244000&IDK=2",
+    "https://hsing-ya.com.tw/detail?id=20",
+    "https://khh.travel/en/attractions/detail/414/",
+    "https://www.openstreetmap.org/way/204522570",
+    "https://www.openstreetmap.org/way/850867264",
+    "https://twh.boch.gov.tw/taiwan/index.aspx?lang=en_us"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      120.36357700824738,
+      22.62440469027915
+    ],
+    "heading": 2.9569,
+    "elevation": 15.584461390972137,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/204522570",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsj/dadong_arts_center_kaohsiung/models/dadong-arts-center.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.15,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.26,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.89
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "sheet": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "metallic": 0.11,
+            "roughness": 0.82
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.33,
+            "roughness": 0.65
+          },
+          "planks": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.39
+          },
+          "fabric": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.89
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "sheet": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "metallic": 0.11,
+            "roughness": 0.82
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.33,
+            "roughness": 0.65
+          },
+          "planks": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.39
+          },
+          "fabric": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Approximate medium-fi exterior, including the four primary art programmes and eleven openings in the tensile courtyard membrane.",
+    "Canopy pitch and heights, facade bay ranks and public-landings are architectural estimates registered to the exact retained outlines. The surrounding art park and station remain the native map and terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "guangyuan-roofscape",
+      "position": [
+        -79,
+        32,
+        103
+      ],
+      "lookAt": [
+        17,
+        8,
+        15
+      ],
+      "fov": 50
+    },
+    {
+      "name": "theatre-and-education",
+      "position": [
+        150,
+        42,
+        -71
+      ],
+      "lookAt": [
+        18,
+        8,
+        13
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    177.13253021240234,
+    29.186999320983887,
+    111.86193084716797
+  ],
+  "actualBounds": {
+    "min": [
+      -68.64048767089844,
+      -5.7170000076293945,
+      -53.630863189697266
+    ],
+    "max": [
+      108.4920425415039,
+      23.469999313354492,
+      58.2310676574707
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14403,
+    "vertices": 33217,
+    "materials": 7,
+    "bytes": 1372780,
+    "sha256": "sha256:1f73df8e5a675de92f6d0c829aa13c007e5b5bef91540cdf43e05ec21d6331e5"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.optics_valley_whirlwind_court_wuhan",
+  "kind": "static-structure",
+  "title": "Optics Valley International Tennis Center – Whirlwind Court",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.optics_valley_whirlwind_court_wuhan",
+        "output": "assets/places/wt/wt3/optics_valley_whirlwind_court_wuhan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d02e8c551ca3cd809e006ccceba84239000613a01a619421711b21347e5967e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/whirlwind-crown.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

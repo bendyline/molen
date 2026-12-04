@@ -27,7 +27,7 @@ it('covers every controllable source bundle with an authored layout and honest r
     }
   }
   expect(Object.keys(profiles).sort()).toEqual(ids.sort());
-});
+}, 30_000); // Reads every controllable source bundle (about 200) in turn; past 5 s under parallel load.
 
 // Handlebar-steered road vehicles (an auto-rickshaw) have no steering wheel or enclosed cabin.
 const handlebars = new Set(

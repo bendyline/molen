@@ -1,0 +1,302 @@
+{
+  "id": "fondazione_prada_milan",
+  "assetId": "molen.worldgen.structure.fondazione_prada_milan",
+  "wikidataId": "Q3747208",
+  "title": "Fondazione Prada, Milan",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.20432,
+    "latitude": 45.44394
+  },
+  "visualBrief": "A compact industrial arts compound with nine uneven white tower floors, a gold-leaf distillery house and contrasting low gallery volumes around open courts.",
+  "size": [
+    123,
+    60,
+    153
+  ],
+  "actualBounds": {
+    "min": [
+      -55.5,
+      0,
+      -81.5
+    ],
+    "max": [
+      67.5,
+      60,
+      71.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X north along the former industrial compound",
+    "front": "+Z east toward Largo Isarco",
+    "origin": "Ground below the mapped museum compound center"
+  },
+  "sourceFacts": {
+    "address": "Largo Isarco 2, Milan",
+    "designer": "OMA",
+    "originalSite": "1910s distillery",
+    "openingYear": 2015,
+    "towerOpeningYear": 2018,
+    "towerHeightMeters": 60,
+    "towerGalleryFloors": 9,
+    "compoundAreaSquareMeters": 19000
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.fondazioneprada.org/visit/visit-milan/?lang=en",
+    "https://www.oma.com/projects/fondazione-prada",
+    "https://www.fondazioneprada.org/wp-content/uploads/FondazionePrada_Milano_Map.pdf",
+    "https://eumiesawards.com/heritageobject/fondazione-prada-tower/",
+    "https://www.yesmilano.it/en/see-and-do/venues/fondazione-prada",
+    "https://mapcarta.com/36025030",
+    "https://mapcarta.com/W338798126",
+    "https://whc.unesco.org/en/list/0093/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      9.20432,
+      45.44394
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/36025030",
+    "note": "OSM compound way 425004880 places the model. Way 338798126 identifies the gold Haunted House southeast of the origin and anchors its offset; the architect and EUmies place the white Torre on the northwest corner. +Z faces east toward Largo Isarco. Exact individual footprints and z15 tile 17221/11730 were unavailable locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The original courtyard model captures the most visible retained and added volumes. Exterior artworks, signage, public terraces and interiors are simplified or outside scope.",
+    "The four-story Haunted House uses its own mapped center. The other compound parts are aligned approximately from public site and building descriptions.",
+    "Native court servicing, boundary alignment and finished grade need review."
+  ],
+  "qaCameras": [
+    {
+      "name": "largo-isarco-and-gold-house",
+      "position": [
+        -9,
+        8,
+        90
+      ],
+      "lookAt": [
+        0,
+        12,
+        27
+      ],
+      "fov": 62
+    },
+    {
+      "name": "white-tower-and-courtyard",
+      "position": [
+        -22,
+        22,
+        -52
+      ],
+      "lookAt": [
+        18,
+        29,
+        -36
+      ],
+      "fov": 74
+    },
+    {
+      "name": "three-contrasts-from-above",
+      "position": [
+        109,
+        143,
+        -123
+      ],
+      "lookAt": [
+        4,
+        8,
+        -4
+      ],
+      "fov": 58
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u0/u0n/fondazione_prada_milan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "tower": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0.02
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "gold": {
+        "slot": "wall",
+        "localRef": "palette:#ddae45",
+        "name": "Gold-leaf plaster",
+        "roughness": 0.49,
+        "metallic": 0.27
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.69,
+        "metallic": 0.15
+      },
+      "tile": {
+        "slot": "roof",
+        "localRef": "palette:#9c6954",
+        "name": "Existing clay roofs",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.61,
+        "metallic": 0.18
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#687c7e",
+        "name": "Gallery glazing",
+        "roughness": 0.32,
+        "metallic": 0.18
+      },
+      "mirror": {
+        "slot": "wall",
+        "localRef": "palette:#869798",
+        "name": "Reflective cinema cladding",
+        "roughness": 0.31,
+        "metallic": 0.27
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#454946",
+        "name": "Workshop doorways",
+        "roughness": 0.6,
+        "metallic": 0.1
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "tower": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0.02
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "gold": {
+            "slot": "wall",
+            "localRef": "palette:#ddae45",
+            "name": "Gold-leaf plaster",
+            "roughness": 0.49,
+            "metallic": 0.27
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.69,
+            "metallic": 0.15
+          },
+          "tile": {
+            "slot": "roof",
+            "localRef": "palette:#9c6954",
+            "name": "Existing clay roofs",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#687c7e",
+            "name": "Gallery glazing",
+            "roughness": 0.32,
+            "metallic": 0.18
+          },
+          "mirror": {
+            "slot": "wall",
+            "localRef": "palette:#869798",
+            "name": "Reflective cinema cladding",
+            "roughness": 0.31,
+            "metallic": 0.27
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#454946",
+            "name": "Workshop doorways",
+            "roughness": 0.6,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1486,
+    "vertices": 2876,
+    "materials": 10,
+    "bytes": 126436,
+    "sha256": "sha256:17e2f09e0971feaffdd3c985ab00bb268acfe30a9b1c0ea50520dffdc2fdf352"
+  }
+}

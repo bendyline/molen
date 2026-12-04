@@ -1,0 +1,306 @@
+{
+  "id": "tehran_international_tower",
+  "assetId": "molen.worldgen.structure.tehran_international_tower",
+  "title": "Tehran International Tower",
+  "wikidataId": "Q2037099",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 51.39905,
+    "latitude": 35.74263
+  },
+  "visualBrief": "Three pale concrete residential wings around a central shaft, repetitive recessed balcony bays and a stepped crown over the circular podium.",
+  "sourceFacts": {
+    "heightMeters": 162,
+    "publishedCVUAboveGroundFloors": 54,
+    "operatorFloors": 56,
+    "publishedWingSeparationDegrees": 120,
+    "venueOpeningYear": 2007
+  },
+  "actualBounds": {
+    "min": [
+      -47.5,
+      0,
+      -47.5
+    ],
+    "max": [
+      47.5,
+      162,
+      48.95000076293945
+    ]
+  },
+  "size": [
+    95,
+    162,
+    96.45000076293945
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the eastern radial wing",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the tower’s published dimensions, mapped wing axes and built views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for pale concrete and recessed balcony bays.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.skyscrapercenter.com/building/tehran-international-tower/3180",
+    "https://www.borjetehran.com/en/pages-91.html",
+    "https://i-rep.emu.edu.tr/server/api/core/bitstreams/8cf30e58-01af-4273-b57d-cf485a0e095a/content#page=102",
+    "https://commons.wikimedia.org/wiki/File:IMGAS.jpg",
+    "https://www.hkarchstudio.com/article/famous-towers-of-tehran/4099",
+    "https://www.openstreetmap.org/way/608428442",
+    "https://whc.unesco.org/en/list/1422/maps/",
+    "https://whc.unesco.org/en/list/1372/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      51.39905,
+      35.74263
+    ],
+    "heading": 1.5366474530460676,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/608428442",
+    "note": "The published Y core, mapped way 608428442 and eastern protrusion at node 5764344482 orient the three wings. Local +Z extends toward the east wing at about 92 degrees compass. The other two wings extend northwest and southwest."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tn/tnk/tehran_international_tower/models/international-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "slab": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.81,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.16
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25,
+        "metallic": 0.18
+      },
+      "dark": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.87,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.16
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.18
+          },
+          "dark": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.87,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.16
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.18
+          },
+          "dark": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.87,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "slab": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.16
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25,
+            "metallic": 0.18
+          },
+          "dark": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.87,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The published height and three-wing plan constrain the silhouette. The crown tiers, balcony projections and glazing panel counts are approximated from photos.",
+    "The model covers the main tower and immediate podium. Wider landscaping, nearby highways and access ramps are outside the recipe.",
+    "The mapped wing axis is signed. Native terrain, plot shape and podium clearance await Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-wing",
+      "position": [
+        137,
+        108,
+        202
+      ],
+      "lookAt": [
+        0,
+        77,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "stepped-crown-and-plan",
+      "position": [
+        -128,
+        239,
+        142
+      ],
+      "lookAt": [
+        0,
+        97,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-wings",
+      "position": [
+        -147,
+        116,
+        -185
+      ],
+      "lookAt": [
+        0,
+        76,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "podium-and-balconies",
+      "position": [
+        33,
+        8,
+        107
+      ],
+      "lookAt": [
+        0,
+        32,
+        13
+      ],
+      "fov": 61
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 31812,
+    "vertices": 63224,
+    "materials": 5,
+    "bytes": 2660928,
+    "sha256": "sha256:8865b12d49892e5bedd02f56b95db7770ea9ae7677c65d8f5c7adc5f33938b54"
+  }
+}

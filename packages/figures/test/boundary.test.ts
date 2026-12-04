@@ -28,6 +28,15 @@ describe('kernel-half boundary', () => {
     }
   });
 
+  it('never imports the SES-loading kernel root (data-only dioramas run figures without SES)', () => {
+    for (const file of files) {
+      const text = readFileSync(file, 'utf8');
+      expect(/from '@bendyline\/molen-kernel'/.test(text), `${file} imports the kernel root`).toBe(
+        false,
+      );
+    }
+  });
+
   it('never touches DOM globals', () => {
     for (const file of files) {
       const match = FORBIDDEN_GLOBALS.exec(readFileSync(file, 'utf8'));

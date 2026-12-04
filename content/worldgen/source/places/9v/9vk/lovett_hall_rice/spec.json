@@ -1,0 +1,342 @@
+{
+  "id": "lovett_hall_rice",
+  "assetId": "molen.worldgen.structure.lovett_hall_rice",
+  "title": "Lovett Hall, Rice University",
+  "category": "landmark",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -95.39783,
+    "latitude": 29.71903
+  },
+  "visualBrief": [
+    "Tall central open Sallyport arch",
+    "Rose brick with pale stone borders and hipped roofing",
+    "Long symmetrical wings, lower cloisters and grouped arched openings"
+  ],
+  "sourceFacts": {
+    "heightMeters": 17.7,
+    "heightEstimated": true,
+    "lengthMeters": 91.44,
+    "wingDepthMeters": 15.24,
+    "openedYear": 1912
+  },
+  "actualBounds": {
+    "min": [
+      -46.08155059814453,
+      0,
+      -8.649999618530273
+    ],
+    "max": [
+      45.869998931884766,
+      17.700000762939453,
+      8.649999618530273
+    ]
+  },
+  "size": [
+    91.9515495300293,
+    17.700000762939453,
+    17.299999237060547
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://facilities.rice.edu/construction/the-first-100-years",
+    "https://sah-archipedia.org/buildings/TX-01-HN51.1",
+    "https://homepages.bluffton.edu/~sullivanm/texas/houston/riceadmin/goodhue.html",
+    "https://magazine.rice.edu/fall-2024/quads-new-chapter",
+    "https://mapcarta.com/26761580",
+    "https://mapcarta.com/W543427272",
+    "https://mapcarta.com/W543427273"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -95.39783,
+      29.71903
+    ],
+    "heading": -1.14,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/26761580",
+    "note": "Named Lovett Hall way and the Academic Quadrangle center sign the quadrangle-facing Sallyport side toward west-southwest. The Founder’s Court and Sallyport Field on the opposite side support that same axis."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9v/9vk/lovett_hall_rice/models/lovett.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "metallic": 0,
+        "roughness": 0.83
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "metallic": 0,
+        "roughness": 0.81
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.04,
+        "roughness": 0.51
+      },
+      "ceiling": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.88
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.04,
+            "roughness": 0.51
+          },
+          "ceiling": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.88
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.04,
+            "roughness": 0.51
+          },
+          "ceiling": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.88
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.04,
+            "roughness": 0.51
+          },
+          "ceiling": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.88
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Height, roof detail and decorative geometry are estimated from photographs.",
+    "Exterior and axial passage only, excluding campus landscaping and neighboring buildings.",
+    "Exact footprint fit and grade need standard native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "academic-quad",
+      "position": [
+        43,
+        34,
+        92
+      ],
+      "lookAt": [
+        0,
+        7.5,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "founders-court",
+      "position": [
+        -49,
+        35,
+        -87
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "sallyport-axis",
+      "position": [
+        0,
+        2.25,
+        26
+      ],
+      "lookAt": [
+        0,
+        5.6,
+        0
+      ],
+      "fov": 63
+    },
+    {
+      "name": "cloister-and-portal",
+      "position": [
+        25,
+        6,
+        27
+      ],
+      "lookAt": [
+        11,
+        6,
+        7
+      ],
+      "fov": 60
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8104,
+    "vertices": 16208,
+    "materials": 6,
+    "bytes": 684464,
+    "sha256": "sha256:99e8d418aeabe2bb8d18619d1fc8c116448e9fdd5f613f3cdd06bd9b6754e1d3"
+  }
+}

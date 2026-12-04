@@ -1,0 +1,292 @@
+{
+  "id": "antigua_intendencia_fluvial_barranquilla",
+  "assetId": "molen.worldgen.structure.antigua_intendencia_fluvial_barranquilla",
+  "title": "Antigua Intendencia Fluvial",
+  "category": "historic-building",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.77583259,
+    "latitude": 10.98578333
+  },
+  "visualBrief": "The restored pale-blue Republican-era port office has white trim, tall glazed bays, a four-column canal-facing balcony, and a red clay hipped roof.",
+  "size": [
+    21.27999973297119,
+    9.860000371932983,
+    17.980000495910645
+  ],
+  "actualBounds": {
+    "min": [
+      -10.609999656677246,
+      -0.7200000286102295,
+      -9.0600004196167
+    ],
+    "max": [
+      10.670000076293945,
+      9.140000343322754,
+      8.920000076293945
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Y is up. +Z faces the Caño de las Compañías across the promenade. +X follows the long northwest edge toward the north-northeast.",
+    "origin": "Mapped named feature point at the building center with the model datum near the visual front threshold."
+  },
+  "sourceFacts": {
+    "constructionPeriod": [
+      1926,
+      1928
+    ],
+    "opened": 1935,
+    "restored": 2014,
+    "storeys": 2,
+    "mappedWay": 676847544,
+    "roofHeightBasis": "Approximate two-storey heritage envelope inferred from exterior views and mapped proportions"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://visit.barranquilla.gov.co/planes/intendencia-fluvial",
+    "https://barranquilla.gov.co/cultura/en-sus-81-anos-la-intendencia-fluvial-vive-la-cultura",
+    "https://archivohistoricodelatlantico.com/wp-content/uploads/2019/09/DESARROLLO_URBANO_Por_Juan_Pablo_Mestre.pdf#page=104",
+    "https://commons.wikimedia.org/wiki/File:2019_Barranquilla_(Colombia)_-_Edificio_Intendencia_Fluvial.jpg",
+    "https://www.openstreetmap.org/way/676847544"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -74.77583259,
+      10.98578333
+    ],
+    "heading": 1.1853024599394866,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/676847544",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Exact W676847544 and the same-ID named point locate the independent rectangular shell. The historic broad balcony frontage faces across the retained promenade toward Caño de las Compañías."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior elevations, colored finishes, trim depth and tile pitch are medium-fi estimates based on reference views.",
+    "The site uses the ordinary retained PMTiles ground with effective zoom-13 elevation; the rear terrain is higher than the canal-facing threshold.",
+    "The nearby public promenade, canal, Avenida Carrera 46 and Transmetro corridor remain independent."
+  ],
+  "qaCameras": [
+    {
+      "name": "canal-facing",
+      "position": [
+        18,
+        12,
+        34
+      ],
+      "lookAt": [
+        0,
+        3.8,
+        1
+      ],
+      "fov": 45
+    },
+    {
+      "name": "cornice-and-roof",
+      "position": [
+        -15,
+        23,
+        -28
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "canal-entry",
+      "position": [
+        0,
+        3,
+        20
+      ],
+      "lookAt": [
+        0,
+        3.1,
+        7
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d3/d3f/antigua_intendencia_fluvial_barranquilla/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "shell": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.87
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.88
+      },
+      "sash": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.72
+      },
+      "railing": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.24
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.28,
+        "metallic": 0.05
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "shell": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.87
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88
+          },
+          "sash": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.72
+          },
+          "railing": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.24
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28,
+            "metallic": 0.05
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "shell": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.87
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.88
+          },
+          "sash": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.72
+          },
+          "railing": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.24
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28,
+            "metallic": 0.05
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4680,
+    "vertices": 9362,
+    "materials": 7,
+    "bytes": 397360,
+    "sha256": "sha256:80415c21b163230f0044eeadc53941e9d603892eeda0d6217c26f7420a00e7c3"
+  }
+}

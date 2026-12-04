@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shengjing_grand_theatre",
+  "kind": "static-structure",
+  "title": "Shengjing Grand Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shengjing_grand_theatre",
+        "output": "assets/places/wx/wxr/shengjing_grand_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:23e6a35d1ccf91218c2e24d88860555d1237e29d48e4aef179bbebbce20e0d93"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/theatre.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

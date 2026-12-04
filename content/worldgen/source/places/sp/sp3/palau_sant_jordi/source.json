@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palau_sant_jordi",
+  "kind": "static-structure",
+  "title": "Palau Sant Jordi",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palau_sant_jordi",
+        "output": "assets/places/sp/sp3/palau_sant_jordi/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:95ac61278e294fb87e26f1b9fcec9ea7814b8ab5e55a754e36d0c5ec6f938ad5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/pantadome-arena.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

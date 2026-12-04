@@ -6,6 +6,757 @@ people, animals and the animated diorama structures. It complements the
 this page records what a whole-fleet review found, the rules that came out of it, and the
 tools that make the next review fast.
 
+## The cockpit and cabin review of 2026-11-26
+
+The owner sat in the cockpits and cars and listed five faults. Then every cockpit and every road
+car dashboard was reviewed from the seat against licensed reference photographs.
+
+1. **Fit.** Cockpits did not meet their frames: painted skin showed beside and under panels.
+2. **Overlap.** Panels stood in front of other panels.
+3. **Popped out.** Controls stood proud of their panels.
+4. **Chunky.** Detail was coarse: six-sided rods, box knobs.
+5. **Re-use.** Parts repeated across types: the same pedals, vents, wheels and switch strip.
+
+| Fault | Where | Cause | Fix |
+| --- | --- | --- | --- |
+| A strip of generic switches in front of the panel | About 35 of 54 cockpits | `cockpit-controls.mjs` bolted ENGINE / PWR ALL / SPEEDBRAKE / GEAR / FLAPS / BRAKE switches onto any cockpit that did not model those controls. | **Control stations:** each builder places each missing control where the real aircraft has it, as its own part. Examples: a fighter's gear handle on the left vertical panel, a Cessna's flap switch, a 737's start levers. "All throttles" on twins is now the set of per-engine levers rather than a switch. |
+| Rudder pedals read as floor vents | Nearly every aircraft | Every pedal was a flat box crossed by five dark bars. | Five pedal families from `cockpit-parts.mjs`: fighter, light aircraft, airliner, helicopter, warbird. Each has a lean, a tread, guards and an arm. The console's own pedals lost their bars too. |
+| White skin around the panel and in the footwell | Fighters, light aircraft, transports | Liners stopped short of the panel, and the double-sided exterior paint showed through. | `cockpit-fit.mjs` slices the model's own skin at a station and closes the gap: a bulkhead behind and beside the panel, and liners to the sill. |
+| Chunky, repeated controls | Sticks, throttles, switches across the fleet | Six-sided rods, beveled boxes and one switch shape for everything. | The parts library adds stick grips, yokes, throttle and quadrant knobs, handles and switches, with 12–24-sided round forms and cheap chamfers on switch-sized parts. |
+| One vent, one wheel in every car | All 125 road vehicles | One `vent()` (a silver box of five bars) and one wheel (a ring, a box hub, metal rods). | `cabin-parts.mjs` has eight vent families, six wheel families, hung or floor-hinged pedals, four gear selectors and four knob styles, chosen by profile layout or by explicit profile fields. Wheels now rake like real columns. |
+| Body colour inside the roof and A pillars | All road vehicles | Every car material is double-sided, so the inside of the painted shell showed from the seat. | `addCabinLiner`: painted triangles above the belt inside the cabin are copied, faced in and set 8 mm inboard as a headliner and pillar trim. The profile's `headliner` field overrides its colour. |
+| White canopy bows and sills | Fighters, helicopters, light aircraft | The exterior paint of frames the crew sees directly, with no glass between. | `lineSeatFrames` (in `cockpit-fit.mjs`) lines those triangles in dark cockpit trim. The cockpit finisher runs it from every crew eye, including a tandem rear seat. Rules:<ul><li>A triangle is lined only if the eye can see it: rays are tested against every opaque face in reach, the cockpit's own liners included.</li><li>Seals within 6 mm, a pane set into its frame and culled back faces do not count as hiding it.</li><li>Dark parts, interior nodes and rotors are skipped.</li><li>Each lining is set toward the eye that sees it and parented with its frame, so it opens with the canopy.</li></ul>It costs about 500–1,300 triangles per aircraft. |
+| Car cabins over their triangle budgets | Most road vehicles, after the new parts | The first parts were too fine for a traffic model: about 920 triangles for a slat vent, 2,600 for a turbine vent, 3,000 for a wheel, 820 for a pedal. The median car grew 9,000 triangles and 160 tests failed their 26,000–32,000 caps. | <ul><li>Each vent bezel is one chamfered sweep.</li><li>Vanes and fins are plain boxes.</li><li>Wheel rims use 8×40 sides; the old rim used 5×24.</li><li>Pedals, gauge ticks and speaker bars are boxes.</li><li>Liner slivers under 2 cm² are dropped.</li></ul>Every car is back under its cap; a vent now costs 160–630 triangles. |
+| Stack switchgear stood proud | Every road vehicle with a centre stack | The stack plate's face sat 1 cm behind the fascia line, while knobs, switch rows and vents were drawn 2.5–3.5 cm in front of it. From the seat at an angle they floated 2–4 cm off the stack. | The plate's face meets the backs of the parts it carries; knobs and switches are based on it. A climate bar carries them where a layout has no stack. |
+| Shapes the profile could not express | Mustang, Colorado, F-150, Sierra, Silverado, Tundra, Ford GT, i3, Seagull | No profile field for a joined driver-and-centre display, vents beside the screen in one bezel, a toggle bank, or a smooth shelf. | <ul><li>`panel: 'joined'`: one gloss-black panel carries both displays.</li><li>`centerVents: 'flank'`: tall vents beside the screen in a dark bezel edged in bright trim.</li><li>`centerVents: 'none'`: no vents on the stack.</li><li>The GT's eight-toggle bank and red start button.</li><li>The i3's and Seagull's swept shelf, straight or waved, replaces the stepped blocks.</li></ul> |
+| Digital clusters lost the speed needle | 16 cars given `cluster: digital` | The authored `speed-needle` binding had no node to drive. | A stated digital cluster draws a virtual dial on its screen, with a live needle. |
+| Layout faults in car dashboards | Most road vehicles | Several defects in the dashboard builder: <ul><li>right-hand-drive cabins put the glove box and grab handle on the driver's side;</li><li>centre vents straddled their stack plate or cut into an embedded screen;</li><li>twin dials overlapped at their bezels;</li><li>demister slots were bright;</li><li>wipers parked a fixed run back in z, which put them halfway up upright windscreens;</li><li>floating screens stood on a trim slab;</li><li>push-button selectors lay on the tunnel floor;</li><li>auxiliary gauges stood on posts.</li></ul> | <ul><li>Passenger furniture mirrors to the side opposite the driver.</li><li>The stack plate is sized to frame its vents.</li><li>Dials are spaced by bezel.</li><li>Demister slots are dark.</li><li>Wipers park 3 cm up the glass.</li><li>Floating screens sit on a neck.</li><li>Selectors are a P/R/N/D column on the stack.</li><li>Gauge pods are moulded humps.</li></ul> |
+
+The 54 cockpits were reworked by aircraft family against Commons and US-government photographs.
+Each was checked from every seat, by an exterior poke scan, and by a controls check: every
+supported control is modelled, none is left to the switch-strip fallback, and every control can
+be reached from the eye. Triangle growth was held to the baseline plus 12,000 per aircraft. The
+vehicle console now lifts each aircraft's own stick, pedals, throttle, gear, flaps, engine master
+and parking brake: across the fleet none falls back to the console's generic kit. The interactions
+test fails any aircraft that brings back the bolted switch module. The cockpit finisher drops
+triangles under 0.1 mm across: the import's quantization collapses them, which leaves them with
+no UV frame.
+
+All 125 road vehicles were reviewed against their cited interior photograph, or a newly found
+licensed one: 17 references were added to [the ledger](source/INTERIORS.md). The reviewers
+proposed profile fields: `vents`, `wheel`, `shifter`, `knobs`, `dash`, `stack`, `band`,
+`headliner`, `cluster`, `screen`, `dials` and `centerVents`. They also listed builder faults;
+the recurring ones were fixed in code (see the table above). On 2026-11-27 the 15 cars still
+without a photo were searched again. Six were then matched; for the Model Y, R1T and View the
+photo shows a sister model with the same dashboard. Their profiles and the builder were
+corrected:
+- the Polo's screen is joined to its cluster;
+- the Tesla's wood strip is a band of its own;
+- the Transit's tall vents keep their slats (as do the CTS's chrome ones);
+- the Sprinter's round vents flank its screen.
+
+The other nine have no licensed photo of their generation. They were compared with public press
+imagery instead (GM, Fiat, Ford, Geely, Honda, Renault and Toyota media, and a Revista Carro road
+test), studied only. All nine were corrected:
+- the Traverse's 17.7 in screen and vent rail;
+- the Explorer's free-standing screen;
+- the Kwid's touchscreen in place of the radio;
+- the Element's large centre speedometer;
+- the xB's single speedometer pod;
+- stack colours and vent families on the Onix, Trax, Strada and Monjaro.
+
+The ledger notes each source.
+
+A final per-model pass, also on 2026-11-27, compared every real car's finished dashboard with its
+own photo. Of 108 cars, 55 were fixed and 35 already matched. All 18 that needed a builder change got one. The last was the Saab 9-3's stack: it is now turned
+toward the driver, with a silver outline round one wide grid vent and the radio
+(`stackAngle`, `stackFrame`, `railWidth`). The most common fault was a centre
+stack drawn in the seat-trim colour where the car has a black one. Next came panoramic Hyundai
+and Kia displays drawn as two screens.
+
+Those builder changes added:
+- `dashTop`, `bandHeight`, `clusterHood`, `pod`, `screenBezel`, `selectorSide` and `stackWidth`;
+- the auto-rickshaw's painted dash and headset speedometer pod; the MDX's vents at its lower
+  screen, the Fiat 500's horizontal vent pair, the GT's toggle
+  bank over its radio, the Jimny's twin dial hoods, black dial faces on coloured dashboards, and
+  a passenger grab handle in rugged layouts.
+
+The fleet's own designs, boats, transit and two-wheelers were compared with licensed photos of
+their class, or with their cited photo. Results:
+- 23 fixed, among them sloped merchant-ship consoles, a wooden fishing-boat wheel, tug azimuth
+  heads, a speedboat chartplotter, the bus wheel's rake, and a snowmobile's dash and thumb
+  throttle;
+- the Class A coaches' keypad moved to the driver's side;
+- the car ferry also gained its window-head repeater dials (rudder angle, engine revolutions,
+  speed), as in the Seikan ferry wheelhouse photographs, and a white deckhead where its green
+  roof paint had shown overhead.
+
+Bicycles, skateboards, skis, the snowboard and the kick scooter have no dashboard. The generic
+Bendy cars, the fleet's own designs, have no real counterpart, so they were judged for
+plausibility. After the
+last builder change, every dashboard was rendered again from the driver's seat and at the centre
+stack, and checked sheet by sheet.
+
+Rules that came out of it:
+
+- **Every control has a place.** A control the simulation supports is modelled where the real
+  type has it, as a part of that type. A generic switch strip is a fallback, never a design.
+- **From the seat, nothing is exterior paint.** Bulkheads, liners and frame linings close every
+  view of the skin's inside, including canopy bows and car pillars.
+- **Round things are round.** Near controls use 12–24 sides. Small switches stay cheap, with
+  one chamfer. A row of bars on a box reads as a vent, so don't draw pedals or treads that way.
+- **A car is a traffic model too.** Car parts repeat in every car on the street, so count their
+  triangles. Use one swept bezel, not four rounded bars, and plain boxes for anything thinner
+  than a few millimetres.
+- **Variety comes from the type, not from noise.** Pick the real family (a Hornet grip, a
+  Cessna ram's horn, a Boeing thrust lever, turbine vents in a TT) before adding detail.
+
+Tools (local, `.artifacts/cockpit-pass/`):
+
+- `check-controls.mjs`: the interactions test for one aircraft. Its triangle count includes the
+  runtime's propeller-blur discs.
+- `console-sheet.mjs`: each aircraft's console parts. A red corner marks the console's own kit.
+- `car-cabin.mjs` and `shot.mjs`: driver, dash and centre views of any road vehicle, bus or helm.
+- `parts-sheet.mjs` and `car-parts-sheet.mjs`: every part style on one board.
+- `apply-car-review.mjs`: merges reviewer proposals into the profiles and the reference ledger.
+- `car-cost.mjs` and `car-part-tris.mjs`: a car's triangles by source line, and each part style's
+  cost.
+- `lining-count.mjs`, `lining-tint.mjs` and `lining-rays.mjs`: what the frame lining adds, a magenta
+  render of it, and the bare frame faces a fan of rays from a seat still finds.
+
+Left for later:
+
+- A follow-up on 2026-11-27 checked against licensed photographs the cockpits first laid out
+  from manuals or memory (Commons had rate-limited the review), and fixed what differed. Fixes:
+  - OV-10A: flight group, caution grid, pedestal and parking brake.
+  - Typhoon: panel grey.
+  - F-16B: the U grab handle, and a black auxiliary console.
+  - Bell 206B and 407: the fuel valve moved from the overhead to the panel.
+  - MV-22B: engine control levers on the overhead with the fire panel; gear, flaps and parking
+    brake at the foot of the pedestal.
+  - H125: light grey cabin.
+  - OH-6 and Bell 206: panel hoods.
+  - R44: carpet and seat greys.
+  - G650ER: the PlaneView II overhead, glareshield, gear handle, fuel levers, pedestal and yokes.
+  - Beechcraft: the molded yoke and white gear knob.
+
+  The [ledger](source/interior-references.json) now cites each photo used. Where Commons had no
+  licensed photo, other public imagery was studied, never shipped:
+  - Rafale C: a Flickr photo and The Aviationist. Stick and throttle blocks raised, near-black tub,
+    bare combiner.
+  - H145: a CC Flickr photo and Vertical Magazine. Broad Helionix visor.
+  - G36 and G58: Textron press photos, FLYING and Plane & Pilot. Grey molded yokes, T/P/M quadrant,
+    climate panel, glareshield lip, ivory sidewalls.
+
+  A last pass compared the four remaining areas with real photographs:
+  - **AV-8B:** left display strip, master-arm plate, armament panel and black lower-left panel,
+    from Spanish Navy AV-8B+ photos; the nozzle lever now sits inboard of the throttle.
+  - **Rafale C:** the housing under the head-level display, and the lower strips with jettison,
+    hook, the red gear knob and the engine levers.
+  - **H145:** the moulded overhead with breaker blocks; engine main switches as yellow guarded
+    levers; the rotor brake on the floor; a light grey cabin lining with dark posts, as in the
+    UH-72 and H145M photos.
+  - **G650:** the full aft pedestal, with the fuel control toggles (the red L/R handles are the
+    fire handles), flap gate, speed brake, RAT, park brake and trim.
+
+  The AV-8B consoles, pedestal and throttle and nozzle quadrant were then laid out from the public
+  NATOPS flight manual's cockpit foldout (FO-2) and quadrant figure. The fuel shutoff handle
+  moved to the left wall and the parking brake outboard of the throttle. The Rafale's parking
+  brake is a grooved grip inboard of the canopy switch, from its manual and Rafale B photos. No
+  photograph of the AV-8B's consoles was found, so those follow the manual's drawings. A Harrier
+  II GR9 cockpit photograph (MOD, OGL) shows both consoles' forward ends and matches them; the
+  right sill's TAKEOFF checklist plate, the LANDING plate's seven checks and a white ring fitting
+  on each wall were taken from it. Aft of those stations the photograph shows only the pilot's
+  legs and the canopy frame, so the aft console panels rest on the manual's foldout alone. The
+  H145 pedestal's generic radio stack became the ELT strip and twin audio panels in the
+  Heli-Expo 2019 D3 photograph.
+
+  A final side-by-side sweep set each current render against its reference photographs: all 54
+  aircraft (from the photographers' centreline viewpoint, fighters from the eye), 125 road
+  vehicles, 8 boats and 2 transit cabs. What it changed:
+  - **OV-10:** square instrument cases round every front dial, a turn-and-slip above the VSI and
+    the test-switch strip over the ADI (CHECO fig. 10: the real panel reads full).
+  - **Bell 407:** the wine-red paint showed inside the posts because a colour that dark passes
+    for trim in the frame lining; `material.userData.paint` now marks it as paint to line.
+  - **A320neo:** the panel moved from grey toward the Airbus blue-grey of its reference.
+  - **Fighters:** displays that showed only an amber INOP (F-14D, F-15C, F-16B, F-22A, F-35A,
+    F/A-18C) now show their green format, blank (`mfd-page.mjs`: radar scope frame, threat or
+    tactical rings, stores planform, navigation rose). No contact, threat, range or heading is
+    drawn, so the rule that unsimulated quantities are never invented still holds. Small "NAV
+    INOP" and "SENSORS INOP" sub-labels on otherwise live displays stay.
+  - **Golf GTI:** the stack trim darkened to the Mk7's gloss black.
+  - **Bell 412EP:** the light grey panel face (from the copyright N7506M photograph) became
+    charcoal: both open photographs, the cited INAER EC-IPM and an AB-412 Griffon, show it dark.
+  - **Cars at full size:** every road vehicle's driver, dash and stack renders were checked
+    at full resolution against its photograph (one verdict per car in
+    `.artifacts/cockpit-pass/sweep/car-verdicts/`). The clear mismatches were fixed through
+    profile fields: Acura TL parchment cabin, Chrysler 300 dark framed stack, Fiat 500 tall
+    body-colour fascia, Honda N-Box and Wuling black bezels, Hyundai Casper pale cabin, Camry
+    joined display band, Tacoma dark framed stack, Countryman black switch stack (the Mini
+    switch stack now takes `stack`), Solstice and Smart light dials, Smart dark stack,
+    Sportage tall outer vents, and the Kia Soul's dash-corner speaker pods (new `cornerPods`).
+    Also: i3 grey dash top, Corvette stack turned to the driver. Three recurring notes got
+    fields: `lowerDash` (a light lower fascia under a dark top: Genesis, Odyssey, Palisade,
+    Tucson, Explorer), `railWidth` over 0.5 m running across the fascia (Genesis, Palisade,
+    Tucson, Grand Cherokee) and `grabHandle: false` (Bronco, Hummer EV). The other minor notes
+    stay in the verdicts.
+  - **Aircraft at full size:** every aircraft's compare and seat renders were checked at full
+    resolution against all its reference images (verdicts in
+    `.artifacts/cockpit-pass/sweep/aircraft-verdicts/`). Fixed: the A220 panel to its light grey,
+    the H125 board run on under the hood's left third (clock, radio head, ELT plate), the P-51's
+    coaming checklist card removed (it hid the K-14 sight), the Twin Otter panel to near-black.
+    Two reported faults were capture artefacts: G1000 and King Air speed-tape rows hide by
+    per-row visibility bindings the review harness does not apply, and transport overheads sit
+    above the seats, out of the forward views.
+  - **Aircraft minor notes:** 23 aircraft then had their verdicts' minor differences fixed in
+    their own builders (each change recorded as `applied` in its verdict): glareshields and hoods
+    (F-22A, A400M, Q400, CH-47F, OH-6), panel colours (F-15C, F/A-18C, MiG-29A, An-124, PC-6,
+    PC-12 overhead, C-17A liner, airliner), missing parts (KAP 140 and compass in the 172S/182T,
+    Caravan trim wheel, Beaver MP/RPM dials, F-15C jettison controls, CH-47F fire handles, Q400
+    fuel handles, 737 and airliner trim wheels, C-5M throttle box, 412EP radio heads) and
+    proportions (MV-22B bezels, Typhoon rim and bezels, C-130J tiller). Left: window posts and
+    glareshield heights set in the shared transport kit.
+  - **Window posts:** the shared transport kit's window members were smooth-shaded boxes that
+    read as round tubes from the seats (737, CJ4, Q400, E175, A320neo, A220, G650ER). They are now
+    wider, shallower and flat-faced (creased normals).
+  - **Car minor notes:** 35 more cars took documented profile fields sampled from their photos
+    (lower dashes, vent rails, band heights and colours, stack frames and colours, screen sizes);
+    each is recorded as `applied` in its verdict. The rest need a builder feature the profiles do
+    not have (vents above a screen, twin dial cowls, a stack-less console, wave bands) or are
+    generic class designs.
+  - **Standby compass case:** the shared heading drum (`instrument-geometry.mjs`) had only a
+    flat face over its 45 mm-deep card, so a compass standing clear of the panel (the Bonanza's
+    on the glareshield) showed its card band past the face. It now has a round two-sided case,
+    open at the face and capped behind; 13 aircraft use it.
+  Checked and left alone: AW139 and UH-60M display sizes (real 8x10 and 8x6 inch). A further
+  Openverse search for AV-8B consoles found only exteriors and a display cockpit seen from outside.
+
+  The Beechcraft builders model a 2015 G36 (E-4063–4080) and a 2016 G58 (TH-2453 onward). Their
+  factory G1000 panel is the layout modelled and photographed. The 2022+ optimized NXi panel
+  (autopilot above the audio panel, a GI 275 standby) belongs to later serials, not these
+  variants.
+- The automatic flaps of the F-22, F-35, Gripen, Rafale and Typhoon have toggles only because the
+  simulation has a flaps control.
+- The console's throttle now prefers the common power control's own levers. Before, a
+  per-engine lever nearer the eye (a condition lever, an overhead engine lever) could stand in.
+  With that fixed, the MV-22's engine control levers went back to the forward overhead console.
+- `cockpit-controls.mjs` keeps the switch module as a fallback for a new aircraft, placed by
+  `frame.controlModule`. The 38 old per-aircraft placements were removed.
+- `interior-review.json` still pins October hashes; it was not re-stamped.
+
+## The aircraft fidelity review of 2026-11-25
+
+The owner flew the fleet in the World Explorer and found faults no earlier review had caught.
+
+- **UH-60M:** round engine pods, a boxy fuselage, odd door windows, and a wiper that crossed the pilot's view.
+- **Bonanza G36:** the propeller showed between the panel and the glareshield, and retracted gear showed through the wing.
+- **F/A-18C:** a speed brake that looked half open at rest.
+
+Every one of the 54 aircraft was then reviewed. Each was rendered from outside and from every
+seat (the explorer's 60° vertical field of view, entry pitch -0.18 rad), with gear down and up
+and with brakes, canopies and doors closed and open. The renders were compared with Commons
+photographs of the type.
+
+Each render was also scanned with an ID buffer, which flags three kinds of pixel:
+
+- **From a seat:** a pixel showing sky, a propeller or rotor, gear, or the outside of the skin,
+  with no glass in between. A dark disc stands in where a propeller or rotor spins, so a slot
+  that would show the blur disc in flight is caught.
+- **From outside:** a pixel showing a cockpit part with no glass in between.
+- **With the gear up:** a pixel showing any gear part.
+
+The baseline scan flagged about 40 aircraft. After the pass, every seat view of every type is
+closed:
+
+- No sky or propeller shows from any seat; the transport flight decks used to show over half
+  their view as open sky.
+- Interior parts no longer show from outside, except slivers of a few pixels.
+- Retracted gear is hidden or flush, except where the real aircraft shows it (DC-3, Beech 18 and
+  CJ4 tyres) and the closed strut doors.
+
+| Fault | Where | Cause | Fix |
+| --- | --- | --- | --- |
+| Engine bay seen from the seat | Bonanza, OV-10, P-51, CH-47, H145, UH-1H/412 | The Bonanza's glareshield ended 3 cm under the windscreen base. Behind it the cowl was open all the way to the inlet, so the eye looked through the engine bay at the propeller. Elsewhere, roof quarters stopped short of curved headers, canopy bases bulged past the last nose ring, and one-sided glare shields and nose caps were culled from inside. | A firewall and a glareshield tucked under the cowl skin. Roof quarters follow the header curve. Frames close the coaming corners. Inward faces added where a surface is seen from inside. |
+| No windscreen glass from the flight deck | The seven transport-kit types and the generic airliner | The panes faced outward only, so from the seat the deck looked out through open frames. | An inward glass layer, faint from inside and culled outside, plus lined pillars, sill and header inside the skin (`transport-kit.mjs`). |
+| Retracted gear outside the skin | Bonanza, Baron, DA42, King Air, PC-12, AW139, F-14, F-15, the transport-kit types, the airliner, OV-10 | GA wing roots were 9–12% thick against 14–17% on the real aircraft, so a stowed wheel lay on top of the skin. Drag braces inboard of a leg swung up through the upper skin. Nose wheels stowed below the belly. The generic fallback swung a leg 90° wherever it stood. | Roots thickened to the real airfoils. Hinges re-set so the stowed wheel sits mid-depth. Braces fold in the leg's plane, and strut doors are shaped to lie on the lower skin. The AW139 and the kit types author their own rigs (side stays that fold, nose doors). The F-14 and F-15 have no bay that fits their gear, so it is hidden by `visible`. The Beech 18 mains fold aft as the real ones do. |
+| Interior through the skin | Cessnas, Caravan, Cirrus, Beaver, PC-6, PC-12, Twin Otter, DC-3, Beech 18, F-16, MiG-29, F-22, F-35, Bell 412, R44, ATR 72, MV-22 | Flat floor and liner boxes, seats and tubs were sized to the cabin's widest section. Where the belly rose and the fuselage tapered, they cut through it. | Floors and liners are sampled from the skin rings (`fittedFloor`, builder `ringAt`/`skinHalfWidth` helpers). Tubs stop above the lower fuselage, and seats are clamped inside. |
+| Cabin open to the tail or engines | All the helicopters, AV-8B, UH-1H, Gripen | No aft wall: from the seat the eye looked down the tail boom (9 m on the AW139), into the engine bay, or at a fan disc. From behind, the cabin showed past the Bell 206/407 boom roots (the aft frame was an open octagon) and up the Gripen's hollow fuselage around its nozzle. | Bulkheads and firewalls. An aft closing sheet around each Bell boom; a ring and an aft face around the Gripen nozzle. |
+| Surfaces not flush at rest | F/A-18, Typhoon, Gripen, F-14, F-16, AV-8B | Speed brakes were flat plates at a fixed height on curved or sloping skin. Buried at the hinge and proud aft, they read as half open; some sat inside the fuselage and broke out through the skin when opened. | `conformPanel` lays each panel on the skin from above, from the side (`sideBrakes`: the Gripen's side panels swing outward) or from below (the AV-8B ventral brake). Panel sizes follow photographs. |
+| Canopies and brake mixing | F-22, Typhoon, Rafale, Gripen, F-16, AV-8B, F-35 | The opening was cut 0.4 m ahead of the eye, splitting the glass. Every canopy rotated about a rear hinge. Both F-35 rudders deflected one way for braking (a yaw), and the Rafale's single rudder yawed. | Per-type cut points: the F-22 bubble lifts whole. The Gripen swings to port, the AV-8B slides aft, and the F-16 hood opens about 30°. Paired rudders splay; a centreline rudder stays out of the mix. |
+| Recognizable shape | UH-60, A400M, C-17A, C-5M, An-124, CH-47, UH-1H, Gripen, Rafale, F-16, AV-8B, CJ4, Caravan, Beaver, PC-12, H145, Bell 407, AW139, Baron, King Air | Examples: UH-60 nacelles as free pods overhanging the cabin, a square tail tube, and a wall where the cabin met the tail; a pointed A400M radome with its refuelling probe lying flat; a Gripen canopy a metre too long; a stubby CH-47 forward pylon; window layouts that did not match the type. | Rebuilt against photographs. UH-60: faired nacelles beside the transmission, an oval tail cone and taper, rounded windows, upright pitch links. Also new A400M, C-17A and C-5M windscreens and nose, CJ4/Caravan/Beaver/PC-12 windows, H145 Fenestron, 407 endplates, AW139 exhausts and Baron nacelles. |
+| Oversized or misplaced details | UH-60, UH-1H, C-130J, An-124, MV-22, Cessnas, Caravan, many wipers | Wipers 2–2.4 cm thick: the UH-60's ran inside the glass to eye height and folded into a Z, and the UH-1H's sat inside the cabin. Also sun visors at forehead height, a glareshield that hid the An-124's attitude indicators, and black horizon backing squares standing over panel tops (MV-22, Caravan). | Wipers parked on the outside of the glass at 1 cm or less. Visors stowed. Masks trimmed under the brow. |
+| Markings off the skin | UH-60 stencil, Gripen/Typhoon/Rafale panel lines, Bonanza and Baron wing details | Flat lettering and lines on tapering or curved skin. "UNITED STATES ARMY" read "TATES ARMY". | Text turned with the taper. Panel lines cast onto the actual triangles. Fuel caps, vortex generators and wing walks laid on the surface. |
+
+Rules that came out of it:
+
+- **A seat view must be closed.** From the eye, every ray ends on glass, a cockpit part or the
+  inside of the skin. A slot a few centimetres high under a glareshield shows the whole engine
+  bay. Check with the propeller disc present, because the disc is what shows in flight.
+- **A one-sided surface is invisible from behind.** Anything seen from inside the cabin (glare
+  shields, nose caps, the skin past a lining edge) needs an inward face.
+- **Check stowed gear against the wing section.** Real light-aircraft roots are 14–17% thick; a
+  wheel stowed in a 10% root lies on top of it.
+- **Fit interior parts to the skin.** A box sized to the cabin's widest section cuts through a
+  tapering belly.
+- **Lay moving panels on the surface.** A flat plate on a sloping or curved spine reads as
+  partly open.
+- **Wipers, visors and handles belong outside the line of sight**, or outside the glass, at real
+  thickness.
+
+Left for later:
+
+- 737 main wheels are hidden in flight; real ones show in their wells, which needs well
+  cut-outs.
+- Main-gear doors are not modelled on the A320, A220, E175, G650 and Q400.
+- The A400M side windows sit high (glazePatch cannot bend over the roof shoulder).
+- The UH-1H crew door is about 0.3 m aft of the TM figure.
+- The OH-6 transmission base shows when looking aft.
+- The H145 has a broad opaque band between the windscreen and the front-door window.
+- The Beech 18 nacelles end mid-chord, and its tailwheel shows when stowed.
+- The C-130J's lower cockpit side window is missing.
+- The F-14 mains swing inboard (a test pins it); the real ones retract forward.
+- One spoiler panel per wing (real types have 4–5).
+- `horizon()` in instrument-geometry draws a backing square larger than its aperture. Builders
+  near a panel top trim it locally; a shared `maskTop` option would remove the workarounds.
+
+The renderer, the scan, reference fetching and the per-family evidence stayed local to the
+session, as the see-through scan's did. The scan is the "interior-clearance check" listed under
+"Worth adding next" below, extended to the exterior and to stowed gear.
+
+### Lettering and liveries (same day)
+
+**Real-font lettering.** The detail kit's `text()` lost its hand-built 3x5 dot glyphs. It now
+outlines Overpass, Overpass Mono and Jost through `lettering-outlines.mjs`. Every road vehicle,
+motorhome, cycle, watercraft, rail, transit and aircraft model was regenerated and imported.
+
+**Operator markings moved into liveries.** Builders no longer bake in markings that belong to
+one operator, or that contradict other operators' schemes:
+- national titles: UNITED STATES ARMY on the UH-60, CH-47 and OH-6, and MARINES on the AV-8B;
+- national roundels on the Gripen, Rafale and Typhoon;
+- the P-51's star-and-bar;
+- the MiG-29's nose number;
+- the An-124's blue cheatline and the Bell 412's red stripes;
+- type designations that took the accent color in every scheme: R44, H125, H145, AW139, 206B,
+  407 GX, 412 EP, DHC 2, PC 6, PC-12 NGX, DHC 6, D 18 S, DOUGLAS DC-3, KING AIR 350i, AN-124,
+  MV-22B and ATR 72 600;
+- BENDY on the generic airliner.
+
+Generic stencils (RESCUE, NO STEP, warning arrows) stay in the geometry.
+
+**The liveries.** Every aircraft has 3–7 real operators' liveries, 264 in all, authored as design
+modules in `packages/entities/scripts/liveries/`. Their authoring guide is the README there. The
+civil models' unpainted masters are now plainer than before, since the color now comes from the
+liveries.
+
+### AV-8B nozzles (2026-11-26)
+
+The owner saw the Harrier's nozzles as much larger than the real ones. They were long round pipes
+reaching 0.5 m out from the skin before turning aft, with black discs for exits. Each front pipe
+sat behind a fixed pod 0.6 m wide and 0.86 m tall, and each rear one behind a dark pod of the same
+size. The rear pair stood 3.1 m behind the front pair. In flight, from above and behind, they read
+as four large drums.
+
+Checked against side, head-on and close-up photographs of the AV-8B and Harrier GR.9, and against
+museum Pegasus 11 and 103 engines:
+- **Shape:** each nozzle is now a compact elbow. A round bearing collar eases into a
+  rounded-rectangle outlet: 0.50 by 0.36 m at the front, 0.42 by 0.30 m at the rear. The outlet
+  shows a grey duct and turning vanes (two at the front, one at the rear), and its outer face is
+  about 0.2 m outboard of the intake cowl.
+- **Positions:** the front bearings keep the drawing's station (z 1.13). The rear bearings now sit
+  1.9 m behind them, the spacing of the nozzle rings on the Pegasus. Two side photographs disagree
+  by 0.5 m on the front station, so it was left at the drawing's value.
+- **Fairings:** a fixed pod 1.1 m long and 0.44 m tall sits ahead of each front nozzle; every
+  service's insignia sits on it. The intake cowl now fairs into the body behind the nozzles; the
+  old pods had closed it.
+- **Materials:** the front nozzles take the livery. The rear nozzles and a heat shield on the body
+  behind them are bare metal under every livery.
+- **Insignia:** the livery anchors moved from the intake trunk onto the pods: the US
+  star-and-bar, the Spanish roundel and the Italian anchor badge.
+
+Still open: the same photographs put the intake lip and the pod 0.2–0.5 m further aft than the
+drawing-based layout. That has not been reconciled, and the intakes are unchanged.
+
+### AV-8B wing root, strakes and antennas (2026-11-27)
+
+In flight, seen from below and behind, the owner saw the wing standing off the fuselage, the
+plates under the belly hanging clear of it, and a small rectangle floating over the tail. Each was
+a part placed at a fixed position near a skin it never met:
+
+- **Wing root:** the root rib ended 0.45 m from the centre line, but the body is only 0.27–0.29 m
+  wide at that height, so sky showed along the root from above and below. The one-piece wing now
+  carries through over the body, as on the aircraft. A fixed trailing-edge section stands inboard
+  of each flap, and a root fairing drops from the wing's lower skin into the body side and runs
+  out 0.85 m aft of the trailing edge onto the boom.
+- **Leading-edge root extension:** its root also ended clear of the body, and its trailing edge
+  stood 2–6 cm above the wing's leading edge. It now runs in under the canopy shoulder and ends
+  inside the wing's leading edge.
+- **Strakes:** the lift-improvement strakes (fitted when the gun pods are off; no gun pods or
+  stores are modelled) were flat plates 4.4 m long and 0.5 m deep whose top edge hung 0.1–0.2 m
+  below the belly. They also ran past the main gear to the speed brake. Side and underside
+  photographs show the pods and strakes between the nose-gear bay and the main wheels. They are
+  now thin fences 2.35 m long and about 0.35 m deep, canted a little outboard and rooted inside
+  the belly skin.
+- **Blade antennas:** both were set at fixed heights. The aft one hung 0.2 m above the drooped
+  boom and the forward one was half buried. Both now stand 0.2 m out of the spine.
+- **Wing panel lines:** the dark lines on the upper wing hovered 2–8 cm above the skin and showed
+  as wires at low angles. They now lie on the wing section's two ridges.
+
+The builder now has `bodyRing`, `bodyHalfWidth` and `bodyY`, which sample the lofted body skin at
+any station; the parts above are seated with them. Node names and bindings are unchanged. The
+livery anchors were rebuilt, because the paint slots' bounds changed with the strakes and the
+extension.
+
+Left as built: the bare heat shield behind each rear nozzle is a hard-edged rectangle of five flat
+bands, which can read as a pasted panel.
+
+Later the same day the outrigger pods (3 cm under the wing), the twin main wheels (no axle), the
+gear doors, the spine vents and the fin's foot (up to 10 cm above the drooped spine) were seated
+the same way, found by the checks below.
+
+### Attachment checks and the fleet pass (2026-11-27)
+
+The Harrier's faults were all one kind: a part placed at fixed coordinates beside a skin it never
+met. Nothing measured that, so two checks now do, and every aircraft was put through them.
+
+**The contact scan** (`packages/entities/scripts/model-contact.mjs`) splits a model into surface
+islands, joins the islands whose surfaces cross or come within 2 cm, and reports every cluster of
+6 cm or more that is not joined to the main airframe, with its exact gap. A hovering antenna is
+one cluster; so is a whole wing whose root stops short of the body. It is geometry only, with
+exact triangle distances, and takes about a second per aircraft.
+
+**The daylight scan** (`model-daylight.mjs`) finds what the contact scan cannot: a part that
+touches at one place and stands off elsewhere. It draws the aircraft as a depth image from 42
+directions, posed as it flies (gear up), and reports slits: a run of background up to 25 cm wide
+between two surfaces at about the same depth, at least 40 cm long and somewhere 3 cm wide. The
+notch where two surfaces meet at an open angle is not a slit; a long sliver that closes at one
+end is. It is a software rasteriser, so the answer is the same on every machine.
+
+Both read each bundle's `source.glb`. The imported model is the same shape rounded to the
+millimetre, which is enough to tip a 2 cm gap either way.
+
+**The lists.** `content/entities/source/aircraft-contact.json` and `aircraft-daylight.json` hold
+what each scan still finds, one entry to a line. An entry is `open` (known, not yet fixed or
+reviewed) or `intended` with a note saying why it stays. `test/aircraft-attachment.test.mjs`
+fails when a scan finds something that is not listed, when a listed entry has gone (take it off,
+so a list only shrinks), and when the count of open entries rises above the number pinned in the
+test. To work on one aircraft:
+
+```sh
+node packages/entities/scripts/check-aircraft-contact.mjs --ids=<slug> --report
+node packages/entities/scripts/check-aircraft-daylight.mjs --ids=<slug> --report
+# a candidate from generate-aircraft.mjs --out, before the bundle is written:
+node packages/entities/scripts/check-aircraft-contact.mjs --ids=<slug> --glb=<file>
+# after a fix, or after reviewing a new entry:
+node packages/entities/scripts/check-aircraft-contact.mjs --ids=<slug> --update
+```
+
+The daylight report gives each slit's position and the directions that see it as
+azimuth/elevation (0 from ahead of the nose, 90 from the aircraft's left, positive from above).
+
+**The pass.** Before it the fleet had 677 floating parts and 413 slits. After it:
+
+| | Before | After | Of those after |
+|---|---|---|---|
+| Floating parts | 677 | 307 | 16 intended (cabin and hold liners set in from the skin), 291 open |
+| See-through slits | 413 | 191 | 150 intended (gaps the aircraft has), 41 open |
+
+Every exterior floating part is attached. The 291 open parts are all inside cockpits and cabins
+(pedals, seat fittings, consoles, trim), which were left for the cockpit work. The 41 open slits
+are short ones nobody has looked at closely, a few real gaps that are modelled too wide (the
+F-15 and F-22 stabilator roots, the King Air rudder foot), and the C-17's fan blades, which sit
+level with the intake lip.
+
+The same few causes account for nearly all of it:
+
+| Cause | Examples | Fix |
+|---|---|---|
+| A lifting surface's root rib stops short of a narrower body | ATR 72 wing (0.16 m over the cabin roof), PC-6, Twin Otter, Beaver and C-130 wing roots, G650 and CJ4 engine pylons (0.14–0.24 m off the fuselage), Twin Otter tailplane, F-16 stabilators and ventral fins, Gripen canards | The surface carries through the body, or a root fairing joins it. A moving surface keeps a 1.5 cm clearance and gets a pivot fairing. |
+| The fixed surface stops short of what hangs behind it | ATR 72 (a slit 6.4 m long ahead of the outer flap and aileron), An-124, C-17, C-5, PC-12, Baron tailplane tips, Cherokee and F-14 rudders | The fixed trailing edge follows each hinge line, with a fixed panel inboard of the flap. |
+| A foot at one height on a body that falls away | Fin and rudder feet on the ATR 72, A400M, An-124, C-17, F-16, F-22 and Rafale; blade antennas and beacons on a dozen types | The foot follows the crown, a few centimetres inside it. |
+| Detail drawn on the drawn curve, not the built skin | Door outlines and seams on the ATR 72, C-130, Caravan, UH-60, CH-47 ramp; cheat lines on the Beaver and Twin Otter; stencils on the F-14, F-35, MiG-29 and Typhoon; wing seam lines and rivet rows on the Harrier, ATR 72, F-14, F-16 and the four big transports | Laid on the skin's own facets, with a point at each facet edge. |
+| Accessories of a hinged surface at one height in the hinge frame | Flap track fairings on the ATR 72, A400M and C-17; hinge fairings on the DA42; stiffener beads on the Beaver; static wicks | They follow the surface's dihedral, or ride on the surface itself. |
+| Landing gear joined to nothing | Twin wheels with no axle (AV-8B, A400M), legs short of the wing or belly (Baron, Cherokee, King Air), doors beside the leg (F-15, MiG-29, Gripen, C-5) | Axles, legs run into the structure, doors linked to the leg or hung from the belly. |
+| Rotor and engine parts hanging free | Tail rotor blades short of the hub on five helicopters, swashplate rings round a bare mast, engine cores and exhaust plugs loose inside seven airliner and business-jet nacelles, the A400M's nacelles 0.2 m under the wing | Yokes, plates on the mast, dark closing walls in the nozzles, saddle fairings. |
+
+Changes that alter how an aircraft looks, beyond closing a gap:
+
+- **ATR 72:** the window belt is one facet of the round barrel (it was a flat strip up to 11 cm
+  inside it), and each door shows a complete outline (the uprights used to cut through the body).
+- **CH-47F:** sixteen louvre slats show on the aft pylon's leading face (they had been built
+  inside the pylon), and a small cone fairs the forward rotor head into its pylon.
+- **F-16B:** the aft-body shelf between the wing's trailing edge and the speed-brake housing is
+  modelled, and the stabilators pivot beside it.
+- **Beaver:** the stiffener beads on the flaps and ailerons are visible on top of the surfaces.
+- **An-124:** the red beacon moved from a blade antenna to the wing centre section.
+- **C-17A:** the slot between the two flaps is 3 cm (it was 10 cm).
+- **UH-60M:** the drawn door tops sit at the eave line and the bottoms at the sill line.
+
+Each builder that needed one has a function that answers where its skin is (`bodyY`, `wingTop`,
+`skinX`, `facetPt` and the like); new detail should be placed with it. Node names, materials and
+bindings are unchanged except for a few derived lining meshes. Livery anchors were rebuilt for
+every aircraft.
+
+### F-35A aft body, nozzle and detail (2026-11-26)
+
+The owner saw the F-35A as fat and chunky from behind, more than the real one. The model was
+checked against the public-domain three-view, Komatsu photographs from the rear and low rear, and
+photographs from a tanker boom.
+
+The side profile and the front silhouette already agreed within about 0.15 m. The difference was
+in the aft body:
+- It kept a round belly 2.6 m wide to within 0.65 m of the nozzle, then pinched into it, which
+  read as a bomb shape from behind.
+- The real engine bay is a tube about 1.5 m across that runs almost parallel to the nozzle. Above
+  it a thin shelf carries the fins and the stabilator booms, and under it the belly narrows to a
+  shallow keel.
+
+What changed:
+- **Aft body:** two new sections at z −3.2 and −3.75 build the fin-root shelf, the keel and a
+  collar just outside the nozzle. The booms widen so the fin roots sit on them.
+- **Nozzle:** 1.25 m across at the base, down from 1.36 m, and 0.92 m at the exit. It has 15 flat
+  flaps with dark seams, a hinge band and a saw-toothed exit lip. The body overlaps the nozzle
+  with 24 saw teeth where there used to be a line. Inside are an exhaust cone, spray bars and a
+  flame-holder ring behind the turbine disc.
+- **Detail:**
+  - Gun: the GAU-22/A fairing on the left shoulder, with its port door and gas louvres.
+  - Vents: two louvred grilles on the right shoulder.
+  - Bays: weapons-bay door outlines with saw-toothed ends.
+  - Sensors: six EO-DAS windows (above and below the nose, behind the canopy, under the aft body,
+    and one on each side of the nose).
+  - Lights: formation-light strips on the fins.
+- **Livery:** the RAAF serial anchor moved 0.35 m forward onto the full-depth aft side.
+
+### F-35A nose, intakes and aft body (2026-11-28)
+
+The owner still saw the back as bloated, the nose as oddly upturned and the intakes as wrong. The
+outlines were close, so this pass compared sections. It used per-station profiles measured from
+the same three-view (side, plan and front at equal scale), the Komatsu, RIAT and tanker-boom
+photographs, and a Tindal elephant-walk photograph taken from behind and above. The faults:
+- **Intakes.** The mouth was raked the wrong way: its inner corner was foremost and its outer wall
+  stood vertical, 1.56 m out at the bottom. On the real inlet the outer top corner is the apex,
+  at z 4.86 and 1.46 m out. The top lip sweeps back and inboard to the bump crest (1.0 m out,
+  z 4.45). The outer lip leans in to 1.22 m at the bottom, and the bottom lip runs back to the
+  forebody. A large, smooth bump fills the inner side of the mouth and is widest at the top.
+- **Nose.** Below the chine the section was a round tub as wide as the chine. With the EOTS
+  fairing hanging 12 to 18 cm too low, it read as a chin under an upturned bill.
+- **Back.** Aft of the wing the top was one broad slope from the spine down to the fins, and it
+  closed onto the nozzle in a long cone. The plan view shows an engine tube about 1.3 m wide, as
+  wide as the nozzle base, on flat shelves that carry the fins and booms.
+- **Smaller faults.** The dorsal spine behind the canopy sat 10 to 18 cm low. The leading-edge
+  extension flared 0.3 m past the body edge. The stabilators spanned 3.43 m instead of 3.6 m.
+  The wing-root leading edge sat 0.15 m aft. The belly was a wide flat about 0.1 m too low under
+  the intakes.
+
+What changed (`packages/entities/scripts/aircraft/f-35a.mjs`):
+- **Forebody.** It keeps a broad crown over a crisp chine; the two halves are shaded apart. Below
+  the chine the nose is a rounded V, squaring out under the bumps. The tip is a point and the
+  EOTS fairing hangs 8 to 14 cm.
+- **Bumps, cowls and duct.** These are new skins:
+  - The bump grows out of the forebody from z 6.3 to the crest at the top lip.
+  - The cowl runs from the swept lip back to the body. Its chine flares to the body's parallel
+    edge by z 4.4.
+  - A dark duct and end wall sit inside, and the lip has the edge treatment.
+- **Body.** It is now one set of skins from the lip to the nozzle collar: crown, shoulder deck,
+  flank and belly. They meet on shared crease lines and are shaded together with 40° creases, so
+  the chine and the bump crest stay sharp.
+  - Stations at z 2.9 to −4.15 follow the three-view.
+  - The collar closes radially onto the nozzle and is shaded on its own.
+  - `topPoint` and `bottomPoint` now read this skin, so the bay outlines, gun fairing, grilles
+    and EO-DAS windows sit on it.
+- **Canopy.** It runs back level to a point at z 4.45 on the spine. The windscreen stays 6 cm
+  over the design eye; the three-view has it 5 cm lower, which would put the bow across the
+  pilot's view. The sill rails now follow the canopy at every station, and the sill liner uses
+  finer rows. Together these closed a cockpit-panel slit that the poke scan found under the
+  canopy edge.
+- **Wing and tail.** The inner wing panel starts at the body chine (1.8 m out at z 1.48), and
+  the wing-root leading edge moved 0.15 m forward. The stabilators span 3.6 m, with their leading
+  edge 0.15 to 0.25 m further forward.
+
+Checks:
+- **Three-view.** The side and plan profiles agree within about 6 cm at every station, apart
+  from the windscreen (kept 6 cm high) and the nozzle bottom. The front silhouette matches.
+- **Scans.** Contact and daylight lists are unchanged: the seat lamp, and the two
+  nozzle-to-boom slits. The exterior poke scan is clean except a one-pixel line seen head-on,
+  which was there before.
+- **Livery.** The anchors are unchanged in model coordinates.
+
+### F-14D intake mouth, glove underside and spoilers (2026-11-26)
+
+The owner reported two things on the F-14.
+
+**"Transparency" where the glove meets the wing.** Nothing was open. The raked, tilted intake
+mouth had an all-black duct behind it. Seen from low ahead, the lit outboard intake wall crossed a
+black parallelogram, which read as a hole through the airframe. The fix:
+- The front 40% of the duct and the variable ramp take a light interior paint, as on the real
+  Tomcat, whose intakes are white inside near the mouth.
+- The deep duct stays dark.
+- The ramp no longer uses F14-upper, so the livery module drops the nacelles' F14-upper slots.
+
+The glove also gained its lower skin, from the swept leading edge down into the nacelle side and
+the lower lip. Until then the upper glove overhung an open pocket.
+
+**Slats that looked "all up".** These were the spoilers, not slats. The F-14 model has no slats.
+The spoilers were level slabs floating 4–7 cm above the drooping wing, stepped from panel to
+panel, so they read as deployed at rest. Each is now a flush panel 4 mm above the skin, following
+the wing's surface and its swept hinge line. They still rise with roll input.
+
+The seat and exterior leak scans are unchanged under the baseline's conditions.
+
+### UH-1H shading and nose (2026-11-26)
+
+The owner said the UH-1H looked a little boxy and its nose was not quite right. Against the TM
+fig 2-2 overlay, the outline already matched. The causes were shading and the lower nose.
+
+**Boxy:**
+- The cowling's section had 11 points. The loft smooths normals only from 12, so it rendered as
+  flat chamfers.
+- The cabin's rounded corners had four points each, so the roof and belly corners showed as
+  bands.
+
+The crown now has nine points and each corner seven. A closing sheet beside the corner pane had
+hard-coded the old corner's indices; with the new count it left a gap that showed sky and the
+rotor from the seat. It now derives them from the corner count.
+
+**Nose:** below the tip, the rows fell steadily back, leaving a long sloping chin under the upper
+nose, a duck bill. In the JGSDF 41659 side photograph and the TM side view, the chin face stays
+within about 6 cm of the tip 0.4 m lower, then rounds into a broad underside. The lower rows are
+now fuller and slightly wider.
+
+The chin windows also changed. Their glass is now tinted (70% opacity), because clear glass over
+the dark footwell read as an open mouth. Their frame is slimmer: a 9 mm tube in place of 16 mm.
+
+**Scans:** the seat scans match the baseline, except the chin-window view. It shows more of the
+dark footwell lining through the fuller nose, plus a 2-pixel seam.
+
+### DA42 cockpit fit (2026-11-28)
+
+The owner said the DA42 cockpit did not look right and did not fit the plane. Seen from outside,
+the instrument panel was a thin slab, the photo's 0.98 m outline, standing free about 6 cm short
+of each wall. Nothing lay between it and the windshield, so the canopy showed the empty bay in
+front of the panel. Rails also ran through the canopy glass along the seam between its top and
+side panes. The OY-LHK photograph (Commons, CC BY-SA 2.0) shows the canopy raised: one frameless
+molding with no frame members under it.
+
+The fix, all in `diamond-da42.mjs`:
+- The rails through the glass are gone. The sill, the front frame and the roll bar stay.
+- The panel runs wall to wall. Its ends follow the cabin side from the sill to the shoulders,
+  under the photographed arch, and the padded brow runs down both ends to the sill rails.
+- A black glareshield deck (`glareshield()`) runs from the brow forward to the windshield's base
+  at the canopy's front frame. It is clamped inside the skin and under the glass. From outside it
+  now reads as the black mass under the windshield in the D-GOMH photo. From the seat, the brow
+  hides it.
+- The firewall and molded side panels are trimmed to the belly's curve; the square firewall's
+  lower corners came through the nose skin.
+- The floor runs under the firewall, and the sidewall liner starts below the floor. Each closed
+  a bright slit of bare belly skin beside the pedals.
+- A pedestal carries the parking-brake plate down to the floor. The plate hung 2 cm short of
+  everything (the attachment list's only DA42 entry, now removed; ceiling 291 → 290).
+- The rear seats moved 2 cm inboard; their backs grazed through the flat rear side windows.
+
+**Scans:** outside views show no poke (the rear seats showed 6–92 px before). Bare exterior seen
+from the seats fell from 13–49k px to 85–1,090 px, nearly all of it dark frame lining. The
+contact and daylight checks find nothing on the DA42.
+
+### Helicopter flight displays (2026-11-28)
+
+The owner asked for the speed, altitude, heading and ground on the H145's flight display to work.
+The display was a printed picture: sky and ground that never moved, "100" and "1200" on blank
+tapes, "HDG 000", and a compass rose that never turned. Only a separate amber line turned with
+roll. The same page (`glassDisplay(…, 'attitude')` in `glass-display.mjs`) is on 15 screens: the
+H125, H145, AW139, Bell 407, CH-47F and UH-60M flight displays and their standbys.
+
+The page is now a live flight display. It reads the client's built-in telemetry, so it needs no
+sources:
+- A sky and ground card banks with roll and slides with pitch, stopping at ±15° on the main
+  screens. It carries the pitch ladder and a sky pointer under a fixed bank scale, behind an amber
+  aircraft symbol. The six aircraft's separate amber roll lines are gone.
+- Speed (knots) and altitude (geometric feet) tapes scroll their ticks, every 10 kt and 100 ft,
+  past boxed readouts. A minus shows below sea level.
+- A heading readout, and a compass rose that turns with true heading.
+- A radar-altitude box (RA) over the ground, shown below 2,500 ft, as radio altimeters are.
+
+Bindings cannot clip, so the card can show only where nothing hides it. The card is a stadium
+just big enough to cover the window at any bank. The bezel's face comes forward to the mask in
+front of the card, and every point the card can reach stays inside the bezel. A window too large
+for that shrinks; only the Bell 407's wide screen does (to 0.8). The H125's flight page shares its
+unit with the map 5 mm away, so its frame stops 2 mm short on that side (the `bezel` option).
+
+Digits are one printed glyph per value, lit by visibility keys: one draw call per lit digit.
+Equal glyphs share a geometry. Costs on the H145 (three screens):
+- source GLB: 189 to 726 nodes, 39,780 to 40,227 triangles;
+- runtime GLB: 1,442 to 1,514 KB;
+- `entity.types.json`: 29 to 684 KB, from 481 interior bindings and 79 derived signals. The glyph
+  keys have the 11-entry shape of the G1000 cockpits' readouts, whose files are 550–810 KB.
+
+`types/aircraft.types.json` grew from 14.6 to 16.1 MB. The chase-view instrument panel now finds
+each helicopter's speed and altitude readouts. The Bell 407 shows its flight display there, no
+longer its standby dials.
+
+**Checks:** every screen was rendered in cruise, at 69° of bank and 26° nose down, and inverted.
+No sky or ground showed past a bezel. The readouts gave 120 kt, 1,250 ft, HDG 274 and RA 499 for
+those inputs. The explorer and Earth aircraft tests pass. In the entities suite, three files timed
+out in a run that overlapped another session's browser captures; alone, they pass.
+
+### Fighter HUD combiners (2026-11-28)
+
+The owner asked for working HUDs on the fighters. They said the F-22's combiner looked too small
+and the F/A-18's too tall, and later the F-16's comically narrow, and asked for every frame to be
+checked. The client now draws collimated symbology through each combiner (`aircraft-hud.ts`; see
+the aircraft guide), so a combiner's shape and size as seen from the pilot's eye decide what shows.
+
+The first pass sized combiners by angle alone. That got shapes wrong, so every type was then
+compared with photographs from or near the seat (kept under `.artifacts/hud-pass/refs/`, studied
+only, never shipped). Measured from `pilotEye`, degrees across × high:
+
+| Type | Was | Now | Evidence and change |
+| --- | --- | --- | --- |
+| F-16 | 11 × 17, top below the boresight | 19 × 15 | Marconi's in-flight photograph from the seat (Rochester Avionic Archives): wider than tall, a rounded pillow in a heavy frame on corner brackets. The A/B field is a 20° circle; the reclined seat limits the instantaneous field to 9° by 13.4° |
+| F/A-18C | 12 × 21 | 21.5 × 23.5 | VFA-151 pilot's photograph on the catapult (US Navy): a dual-combiner house shape, chamfers a third of the width each, down to the coaming on heavy black posts with only the camera dome below. The old glass was too narrow rather than too tall |
+| AV-8B | 19 × 27 | 22.5 × 22 | DVIDS canopy-rail video; NATOPS gives the field as +5° to −17°: a square dual combiner on black X-braced truss brackets beside the UFC |
+| MiG-29A | 19 × 24 | 21.5 × 19 | Ukrainian Air Force in-flight frames (CC BY 4.0): a glass a little wider than tall under a wide drooping hood, lattice side frames, the lens below |
+| Rafale C | 32 × 27 | 27 × 24 | EC 1/7 in-flight photograph, scaled by its pitch ladder: about a fifth smaller, a narrow top and heavy black brackets on the lower sides; the refuelling probe now stands outside the glass |
+| Typhoon | 19 × 14 ellipse | 22 × 17 cushion | Walkaround and RAF video frames (no seat photo): a rounded cushion with a clear edge and wire struts clamping at half height, grown downward because its top is at the windscreen arch |
+| F-22A | 16 × 16 trapezoid | 22.5 × 18 arched | Head-on and side photographs (no seat photo): an arched top over near-vertical sides in a heavy frame. A taller arch would show through the canopy from outside |
+| F-15C | 20 × 26 | 20 × 20 | Front views and the bench unit (no seat photo): about square, two plates, bare edges, thin brackets |
+| F-14D | 17.5 × 21 | unchanged | Front and above-seat views: shape right; a thin rim and brackets now, which also seat the glass on the HUD body (it had floated 9 cm in front of it) |
+| Gripen C | 23 × 19 | 23 × 19, new shape | A Czech pilot's calibrated in-flight photograph: a shield with an arched top and tapered foot, gold-edged. It looks about 37° × 29° from the real eye; ours is far smaller (see below) |
+
+**Open: eye position.** The Gripen's glass, its windscreen arch and the Typhoon's suggest our eye
+sits about 0.4 m too far back (glass about 1.0 m away against roughly 0.6 m): the arch also stands
+far higher in the photographs than in our seat view. The F/A-18 and F-15 photographs put the
+glareshield about 6° higher than ours, suggesting a high eye. These are cockpit-layout changes
+(eye, seat and figure), left for the owner.
+
+Every type declares `visual.hud`: its combiner outline in model coordinates (`hudSpec()` in
+`hud-combiner.mjs`), a profile, its total field of view and the field's center. The client places
+its readouts inside what the design eye sees through each combiner. Exterior scans show no HUD
+part poking out (the F-22 and Typhoon tops were trimmed for that); the remaining pixels are
+existing cockpit tub and trim, below the 2026-11-25 baseline. The F-14's seating took its entry
+off the attachment list (ceiling 288 → 287).
+
+### Windscreen floor and frames (2026-12-01)
+
+The owner flew the F/A-18 in the Earth view and asked why the cockpit came to a point ahead of
+the pilot. They expected the instrument panel and glareshield to fill more of the view, with no
+tubing meeting in the middle. All 54 seat views were rendered at the design eye and again with
+the head 6 cm higher. Two had the fault; the photographs (kept under `.artifacts/hud-pass/refs/`,
+studied only) show neither aircraft that way.
+
+| Type | What showed | Evidence | Change |
+| --- | --- | --- | --- |
+| F/A-18C | The FO-5 brow stood 17° below the eye, the windscreen tip 11°. Over the brow showed the sill rails meeting at the tip, the dark nose deck between them, and a pale band where the open cockpit cut-out showed the inside of the fuselage. From the front the same band filled the windscreen floor. | The VFA-151 catapult photograph: a flat glareshield edge with the deck straight beyond it, and only the HUD camera on it. The US Navy head-on photograph: the black hood fills the windscreen to the sill. | A black hood (`windscreenHood` in `cockpit-fit.mjs`) from the brow over the whole windscreen floor to the glass. Its crest, 2.80 m at z 6.85, hides the tip from the eye with 6 cm of head room. A face joins it to the FO-5 brow. The visible glareshield edge is now about 7° higher, the "about 6° higher" noted above. |
+| F-14D | The windscreen posts followed ring points into the windscreen tip, so they crossed in an X behind the HUD. Behind the HUD body the sill rails made a shallow V. | The head-on photograph: the posts stand parallel about 0.22 m either side of the centreline. The VF-33 seat view: an upright aperture, the outside visible down to the HUD unit. | The posts run on the glass at x = ±0.218 from the bow to the sill (z 8.84). A hood like the Hornet's sits on the pilot's panel. |
+
+The AV-8B's sill rails meet in a V behind its HUD body, but only with the head well above the
+design eye; no photograph shows that area, so it is unchanged. The F-15C, F-16B, MiG-29A, Gripen,
+Rafale, Typhoon, F-22A and F-35A seat views show no windscreen floor. The pale shapes ahead of
+some of them are real: the Typhoon's PIRATE IRST, the Rafale's OSF heads, the MiG-29's IRST ball
+and the AV-8B's FLIR hump.
+
+The F/A-18 combiner is unchanged, so its lower 8° now stands in front of the hood. That follows
+from the open eye question above: with this eye and windscreen, no hood that hides the tip can
+also sit at the combiner's base.
+
 ## The human review of 2026-11-23
 
 Seen in the world explorer's designer, the twelve faces looked like one person, braids and locks

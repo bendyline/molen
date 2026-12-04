@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kobe_port_museum",
+  "kind": "static-structure",
+  "title": "Kobe Port Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kobe_port_museum",
+        "output": "assets/places/xn/xn0/kobe_port_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b86357fb33fa85b263b29f2e8ed1b0e4ad6f40cbf0fcaaa890ace7ced44f6ad4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/harbor-strata.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "draft-terrain-evidence.json",
+      "import-report.json"
+    ]
+  }
+}

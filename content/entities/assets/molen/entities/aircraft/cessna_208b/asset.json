@@ -6,52 +6,52 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:3cd0e30cad23afa402ba2c86e03c495b9857aaef300896680189a72ebc3e88f8",
-  "sourceHash": "sha256:d1d97b400b91787613eefef9d76ad450d1aef1877ebc4d5d086193004cfa65c1",
+  "hash": "sha256:6f694d3d96e860871f5ebec190a953db9a449e91ef7664d3a14473392531b1ca",
+  "sourceHash": "sha256:dba2a3ec9cad54477885f0769be6a203fb00f0c57a175531f9c94d8599e99000",
   "bounds": {
     "aabb": {
       "min": [
-        -7.938,
+        -7.928,
         0.0001,
         -7.62
       ],
       "max": [
-        7.938,
-        4.6347,
+        7.928,
+        4.6351,
         5.057
       ]
     },
     "sphere": {
       "center": [
         0,
-        2.3174,
+        2.3176,
         -1.2815
       ],
-      "radius": 8.1701
+      "radius": 8.1435
     }
   },
   "stats": {
-    "triangles": 50994,
-    "vertices": 66355,
-    "meshes": 160,
-    "primitives": 160,
-    "materials": 31,
+    "triangles": 39596,
+    "vertices": 44070,
+    "meshes": 164,
+    "primitives": 164,
+    "materials": 34,
     "textures": 11,
     "animations": 0,
-    "sizeBytes": 2193468
+    "sizeBytes": 1865168
   },
   "nodes": [
     {
       "name": "Caravan-shell-Caravan-white",
-      "triangles": 2052
+      "triangles": 2116
     },
     {
       "name": "Caravan-shell-Caravan-glazing",
-      "triangles": 14
+      "triangles": 26
     },
     {
       "name": "Caravan-shell-Caravan-trim",
-      "triangles": 3408
+      "triangles": 3672
     },
     {
       "name": "Caravan-shell-Caravan-cabin-glass",
@@ -63,7 +63,7 @@
     },
     {
       "name": "Caravan-shell-Caravan-alloy",
-      "triangles": 9580
+      "triangles": 5764
     },
     {
       "name": "Caravan-shell-detail-green",
@@ -76,6 +76,10 @@
     {
       "name": "Caravan-shell-Caravan-tires",
       "triangles": 336
+    },
+    {
+      "name": "Caravan-shell-Caravan-white-lining",
+      "triangles": 160
     },
     {
       "name": "Caravan-flap--1-Caravan-white",
@@ -167,11 +171,11 @@
     },
     {
       "name": "Caravan-cabin-Caravan-panel",
-      "triangles": 70
+      "triangles": 76
     },
     {
       "name": "Caravan-cabin-Caravan-instrument-black",
-      "triangles": 86
+      "triangles": 98
     },
     {
       "name": "Caravan-cabin-detail-alloy",
@@ -183,15 +187,23 @@
     },
     {
       "name": "Caravan-cabin-detail-lettering",
-      "triangles": 1512
+      "triangles": 1356
     },
     {
       "name": "Caravan-cabin-Caravan-alloy",
-      "triangles": 1392
+      "triangles": 1344
     },
     {
       "name": "Caravan-cabin-instrument-display",
       "triangles": 12
+    },
+    {
+      "name": "Caravan-cabin-flight-control-tread",
+      "triangles": 384
+    },
+    {
+      "name": "Caravan-cabin-Caravan-sidewall",
+      "triangles": 44
     },
     {
       "name": "Caravan-cabin-Caravan-seats",
@@ -199,11 +211,11 @@
     },
     {
       "name": "Caravan-cabin-Caravan-liner",
-      "triangles": 432
+      "triangles": 576
     },
     {
       "name": "Caravan-cabin-Caravan-trim",
-      "triangles": 1648
+      "triangles": 2436
     },
     {
       "name": "Caravan-cabin-Caravan-trim-panel-print",
@@ -215,7 +227,7 @@
     },
     {
       "name": "Caravan-cabin-Caravan-instrument-ink-panel-print",
-      "triangles": 118
+      "triangles": 132
     },
     {
       "name": "Caravan-cabin-Caravan-instrument-ink-display-print",
@@ -540,18 +552,6 @@
     {
       "name": "Caravan-PFD-altitude-0-6-Caravan-PFD-instrument-ink",
       "triangles": 12
-    },
-    {
-      "name": "Caravan-PFD-altitude-1-0-Caravan-PFD-instrument-ink",
-      "triangles": 12
-    },
-    {
-      "name": "Caravan-PFD-altitude-1-1-Caravan-PFD-instrument-ink",
-      "triangles": 12
-    },
-    {
-      "name": "Caravan-PFD-altitude-1-2-Caravan-PFD-instrument-ink",
-      "triangles": 12
     }
   ],
   "nodesTruncated": true,
@@ -630,6 +630,14 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "cockpit-frame-lining",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "Caravan-panel-panel",
       "slots": [
         "baseColor",
@@ -688,6 +696,22 @@
     },
     {
       "name": "instrument-display",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-tread",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "Caravan-sidewall",
       "slots": [
         "baseColor"
       ],
@@ -781,13 +805,20 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "Caravan-instrument-black-technical-font",
+      "name": "Caravan-pedestal",
       "slots": [
-        "baseColor",
-        "emissive"
+        "baseColor"
       ],
       "doubleSided": false,
-      "alphaMode": "BLEND"
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-black",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
     },
     {
       "name": "Caravan-prop-blue",
@@ -798,32 +829,17 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "detail-lettering-technical-font",
+      "name": "flight-control-knob",
       "slots": [
-        "baseColor",
-        "emissive"
-      ],
-      "doubleSided": false,
-      "alphaMode": "BLEND"
-    },
-    {
-      "name": "flight-control-alloy-brushed",
-      "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
+        "baseColor"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "flight-control-grip-rubber",
+      "name": "flight-control-steel",
       "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
+        "baseColor"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
@@ -863,58 +879,58 @@
       {
         "node": "Caravan-shell-Caravan-glazing",
         "points": [
-          -0.834,
-          2.0249,
-          1.232,
-          -0.834,
-          2.0249,
-          2.85,
-          -0.834,
+          -0.8364,
+          1.9607,
+          1.2111,
+          -0.8364,
+          1.9607,
+          2.8501,
+          -0.8364,
           2.74,
-          1.232,
-          -0.834,
+          1.2111,
+          -0.8364,
           2.74,
-          2.85,
-          0.834,
-          2.0249,
-          1.232,
-          0.834,
-          2.0249,
-          2.85,
-          0.834,
+          2.8501,
+          0.8364,
+          1.9607,
+          1.2111,
+          0.8364,
+          1.9607,
+          2.8501,
+          0.8364,
           2.74,
-          1.232,
-          0.834,
+          1.2111,
+          0.8364,
           2.74,
-          2.85
+          2.8501
         ]
       },
       {
         "node": "Caravan-shell-Caravan-trim",
         "points": [
           -0.8799,
-          0.6761,
-          -3.9536,
+          0.6764,
+          -3.954,
           -0.8799,
-          0.6761,
+          0.6764,
           4.668,
           -0.8799,
-          2.6537,
-          -3.9536,
+          2.593,
+          -3.954,
           -0.8799,
-          2.6537,
+          2.593,
           4.668,
           0.8799,
-          0.6761,
-          -3.9536,
+          0.6764,
+          -3.954,
           0.8799,
-          0.6761,
+          0.6764,
           4.668,
           0.8799,
-          2.6537,
-          -3.9536,
+          2.593,
+          -3.954,
           0.8799,
-          2.6537,
+          2.593,
           4.668
         ]
       },
@@ -979,88 +995,88 @@
       {
         "node": "Caravan-shell-Caravan-alloy",
         "points": [
-          -7.4524,
-          0.1312,
-          -7.3425,
-          -7.4524,
-          0.1312,
-          4.6781,
-          -7.4524,
-          3.0987,
-          -7.3425,
-          -7.4524,
-          3.0987,
-          4.6781,
-          7.452,
-          0.1312,
-          -7.3425,
-          7.452,
-          0.1312,
-          4.6781,
-          7.452,
-          3.0987,
-          -7.3425,
-          7.452,
-          3.0987,
-          4.6781
+          -7.4528,
+          0.1311,
+          -7.3433,
+          -7.4528,
+          0.1311,
+          4.6783,
+          -7.4528,
+          3.0989,
+          -7.3433,
+          -7.4528,
+          3.0989,
+          4.6783,
+          7.4528,
+          0.1311,
+          -7.3433,
+          7.4528,
+          0.1311,
+          4.6783,
+          7.4528,
+          3.0989,
+          -7.3433,
+          7.4528,
+          3.0989,
+          4.6783
         ]
       },
       {
         "node": "Caravan-shell-detail-green",
         "points": [
-          -7.938,
+          -7.928,
           2.9915,
-          0.4934,
-          -7.938,
+          0.4154,
+          -7.928,
           2.9915,
-          0.5466,
-          -7.938,
+          0.4686,
+          -7.928,
           3.0475,
-          0.4934,
-          -7.938,
+          0.4154,
+          -7.928,
           3.0475,
-          0.5466,
-          -7.882,
+          0.4686,
+          -7.872,
           2.9915,
-          0.4934,
-          -7.882,
+          0.4154,
+          -7.872,
           2.9915,
-          0.5466,
-          -7.882,
+          0.4686,
+          -7.872,
           3.0475,
-          0.4934,
-          -7.882,
+          0.4154,
+          -7.872,
           3.0475,
-          0.5466
+          0.4686
         ]
       },
       {
         "node": "Caravan-shell-detail-red",
         "points": [
           -0.035,
-          2.9918,
-          -6.9533,
+          2.9913,
+          -6.9531,
           -0.035,
-          2.9918,
-          0.5467,
+          2.9913,
+          0.4684,
           -0.035,
-          4.6347,
-          -6.9533,
+          4.6351,
+          -6.9531,
           -0.035,
-          4.6347,
-          0.5467,
-          7.938,
-          2.9918,
-          -6.9533,
-          7.938,
-          2.9918,
-          0.5467,
-          7.938,
-          4.6347,
-          -6.9533,
-          7.938,
-          4.6347,
-          0.5467
+          4.6351,
+          0.4684,
+          7.928,
+          2.9913,
+          -6.9531,
+          7.928,
+          2.9913,
+          0.4684,
+          7.928,
+          4.6351,
+          -6.9531,
+          7.928,
+          4.6351,
+          0.4684
         ]
       },
       {
@@ -1090,6 +1106,35 @@
           1.893,
           0.7199,
           4.3307
+        ]
+      },
+      {
+        "node": "Caravan-shell-Caravan-white-lining",
+        "points": [
+          -0.8741,
+          1.2623,
+          -0.2803,
+          -0.8741,
+          1.2623,
+          2.8599,
+          -0.8741,
+          2.7692,
+          -0.2803,
+          -0.8741,
+          2.7692,
+          2.8599,
+          0.8741,
+          1.2623,
+          -0.2803,
+          0.8741,
+          1.2623,
+          2.8599,
+          0.8741,
+          2.7692,
+          -0.2803,
+          0.8741,
+          2.7692,
+          2.8599
         ]
       },
       {
@@ -1443,30 +1488,30 @@
       {
         "node": "Caravan-exhaust-Caravan-trim",
         "points": [
-          -0.7502,
-          1.0638,
-          3.5258,
-          -0.7502,
-          1.0638,
-          3.7542,
-          -0.7502,
-          1.1791,
-          3.5258,
-          -0.7502,
-          1.1791,
-          3.7542,
-          -0.5488,
-          1.0638,
-          3.5258,
-          -0.5488,
-          1.0638,
-          3.7542,
-          -0.5488,
-          1.1791,
-          3.5258,
-          -0.5488,
-          1.1791,
-          3.7542
+          -0.7683,
+          1.0534,
+          3.501,
+          -0.7683,
+          1.0534,
+          3.779,
+          -0.7683,
+          1.1895,
+          3.501,
+          -0.7683,
+          1.1895,
+          3.779,
+          -0.5307,
+          1.0534,
+          3.501,
+          -0.5307,
+          1.0534,
+          3.779,
+          -0.5307,
+          1.1895,
+          3.501,
+          -0.5307,
+          1.1895,
+          3.779
         ]
       },
       {
@@ -1733,30 +1778,30 @@
       {
         "node": "Caravan-cabin-Caravan-panel",
         "points": [
-          -0.6603,
-          1.9069,
+          -0.6899,
+          1.32,
           2.45,
-          -0.6603,
-          1.9069,
-          2.45,
-          -0.6603,
+          -0.6899,
+          1.32,
+          2.66,
+          -0.6899,
           2.3902,
           2.45,
-          -0.6603,
+          -0.6899,
+          2.3902,
+          2.66,
+          0.6978,
+          1.32,
+          2.45,
+          0.6978,
+          1.32,
+          2.66,
+          0.6978,
           2.3902,
           2.45,
           0.6978,
-          1.9069,
-          2.45,
-          0.6978,
-          1.9069,
-          2.45,
-          0.6978,
           2.3902,
-          2.45,
-          0.6978,
-          2.3902,
-          2.45
+          2.66
         ]
       },
       {
@@ -1878,30 +1923,30 @@
       {
         "node": "Caravan-cabin-Caravan-alloy",
         "points": [
-          -0.6439,
-          1.33,
+          -0.6437,
+          1.3301,
           -3.516,
-          -0.6439,
-          1.33,
-          2.61,
-          -0.6439,
-          2.2872,
+          -0.6437,
+          1.3301,
+          2.4459,
+          -0.6437,
+          2.2871,
           -3.516,
-          -0.6439,
-          2.2872,
-          2.61,
-          0.6439,
-          1.33,
+          -0.6437,
+          2.2871,
+          2.4459,
+          0.6437,
+          1.3301,
           -3.516,
-          0.6439,
-          1.33,
-          2.61,
-          0.6439,
-          2.2872,
+          0.6437,
+          1.3301,
+          2.4459,
+          0.6437,
+          2.2871,
           -3.516,
-          0.6439,
-          2.2872,
-          2.61
+          0.6437,
+          2.2871,
+          2.4459
         ]
       },
       {
@@ -1931,6 +1976,64 @@
           -0.112,
           2.0609,
           2.4385
+        ]
+      },
+      {
+        "node": "Caravan-cabin-flight-control-tread",
+        "points": [
+          -0.3685,
+          2.066,
+          2.408,
+          -0.3685,
+          2.066,
+          2.448,
+          -0.3685,
+          2.138,
+          2.408,
+          -0.3685,
+          2.138,
+          2.448,
+          0.406,
+          2.066,
+          2.408,
+          0.406,
+          2.066,
+          2.448,
+          0.406,
+          2.138,
+          2.408,
+          0.406,
+          2.138,
+          2.448
+        ]
+      },
+      {
+        "node": "Caravan-cabin-Caravan-sidewall",
+        "points": [
+          -0.828,
+          1.32,
+          1.18,
+          -0.828,
+          1.32,
+          2.8,
+          -0.828,
+          2.758,
+          1.18,
+          -0.828,
+          2.758,
+          2.8,
+          0.828,
+          1.32,
+          1.18,
+          0.828,
+          1.32,
+          2.8,
+          0.828,
+          2.758,
+          1.18,
+          0.828,
+          2.758,
+          2.8
         ]
       },
       {
@@ -1965,58 +2068,58 @@
       {
         "node": "Caravan-cabin-Caravan-liner",
         "points": [
-          -0.8325,
+          -0.8319,
           1.4252,
           -3.745,
-          -0.8325,
-          1.4252,
-          1.6929,
-          -0.8325,
-          2.7323,
-          -3.745,
-          -0.8325,
-          2.7323,
-          1.6929,
-          0.8325,
-          1.4252,
-          -3.745,
-          0.8325,
+          -0.8319,
           1.4252,
           1.6929,
-          0.8325,
-          2.7323,
+          -0.8319,
+          2.7071,
           -3.745,
-          0.8325,
-          2.7323,
+          -0.8319,
+          2.7071,
+          1.6929,
+          0.8319,
+          1.4252,
+          -3.745,
+          0.8319,
+          1.4252,
+          1.6929,
+          0.8319,
+          2.7071,
+          -3.745,
+          0.8319,
+          2.7071,
           1.6929
         ]
       },
       {
         "node": "Caravan-cabin-Caravan-trim",
         "points": [
-          -0.8009,
-          1.2799,
+          -0.8396,
+          1.2849,
           -3.675,
-          -0.8009,
-          1.2799,
+          -0.8396,
+          1.2849,
           2.84,
-          -0.8009,
-          2.7091,
+          -0.8396,
+          2.6839,
           -3.675,
-          -0.8009,
-          2.7091,
+          -0.8396,
+          2.6839,
           2.84,
-          0.8009,
-          1.2799,
+          0.8396,
+          1.2849,
           -3.675,
-          0.8009,
-          1.2799,
+          0.8396,
+          1.2849,
           2.84,
-          0.8009,
-          2.7091,
+          0.8396,
+          2.6839,
           -3.675,
-          0.8009,
-          2.7091,
+          0.8396,
+          2.6839,
           2.84
         ]
       },
@@ -2262,10 +2365,10 @@
           2.0956,
           2.461,
           0.2117,
-          2.4121,
+          2.3782,
           2.461,
           0.2117,
-          2.4121,
+          2.3782,
           2.461,
           0.5282,
           2.0956,
@@ -2274,10 +2377,10 @@
           2.0956,
           2.461,
           0.5282,
-          2.4121,
+          2.3782,
           2.461,
           0.5282,
-          2.4121,
+          2.3782,
           2.461
         ]
       },
@@ -4453,93 +4556,6 @@
           2.4536,
           0.3002,
           2.2542,
-          2.4544
-        ]
-      },
-      {
-        "node": "Caravan-PFD-altitude-1-0-Caravan-PFD-instrument-ink",
-        "points": [
-          0.2925,
-          2.2573,
-          2.4536,
-          0.2925,
-          2.2573,
-          2.4544,
-          0.2925,
-          2.2579,
-          2.4536,
-          0.2925,
-          2.2579,
-          2.4544,
-          0.2953,
-          2.2573,
-          2.4536,
-          0.2953,
-          2.2573,
-          2.4544,
-          0.2953,
-          2.2579,
-          2.4536,
-          0.2953,
-          2.2579,
-          2.4544
-        ]
-      },
-      {
-        "node": "Caravan-PFD-altitude-1-1-Caravan-PFD-instrument-ink",
-        "points": [
-          0.2919,
-          2.2544,
-          2.4536,
-          0.2919,
-          2.2544,
-          2.4544,
-          0.2919,
-          2.2571,
-          2.4536,
-          0.2919,
-          2.2571,
-          2.4544,
-          0.2925,
-          2.2544,
-          2.4536,
-          0.2925,
-          2.2544,
-          2.4544,
-          0.2925,
-          2.2571,
-          2.4536,
-          0.2925,
-          2.2571,
-          2.4544
-        ]
-      },
-      {
-        "node": "Caravan-PFD-altitude-1-2-Caravan-PFD-instrument-ink",
-        "points": [
-          0.2919,
-          2.2506,
-          2.4536,
-          0.2919,
-          2.2506,
-          2.4544,
-          0.2919,
-          2.2534,
-          2.4536,
-          0.2919,
-          2.2534,
-          2.4544,
-          0.2925,
-          2.2506,
-          2.4536,
-          0.2925,
-          2.2506,
-          2.4544,
-          0.2925,
-          2.2534,
-          2.4536,
-          0.2925,
-          2.2534,
           2.4544
         ]
       }

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shougang_big_air",
+  "kind": "static-structure",
+  "title": "Big Air Shougang",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shougang_big_air",
+        "output": "assets/places/wx/wx4/shougang_big_air/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7f6ee1feaf33cac7caa1d0c476d034d46d9eba6f0b4c1e386a40e3811631afa4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/big-air.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

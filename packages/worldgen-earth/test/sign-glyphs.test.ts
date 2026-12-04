@@ -31,7 +31,32 @@ describe('sign glyph atlases', () => {
       expect(bytes.byteLength).toBe(page.width * page.height);
       expect(record?.pages[index]?.sha256).toBe(sha256(bytes));
     }
-    expect(Object.keys(doc.roles ?? {}).sort()).toEqual(['bold', 'sans', 'serif']);
+    expect(Object.keys(doc.roles ?? {}).sort()).toEqual([
+      'bold',
+      'brush',
+      'condensed',
+      'display',
+      'geometric',
+      'round',
+      'sans',
+      'script',
+      'serif',
+      'slab',
+    ]);
+    // The pictograms are a face of their own, one private-use character each.
+    const icons = doc.icons;
+    expect(icons?.face).toBe('sign.icons');
+    expect(Object.keys(icons?.glyphs ?? {}).length).toBeGreaterThan(40);
+    for (const char of Object.values(icons?.glyphs ?? {}))
+      expect(/^\p{Co}$/u.test(char), 'icon characters are private use').toBe(true);
+  });
+
+  it('fits one texture a phone takes, with a region pack beside it', async () => {
+    const set = createGlyphAtlasSet([await json(latinPath), await json(kyotoPath)]);
+    expect(set.width).toBeLessThanOrEqual(4096);
+    expect(set.height).toBeLessThanOrEqual(4096);
+    // The Latin pages fill one column and the region's start another beside it.
+    expect(new Set(set.pages.map((page) => page.left)).size).toBe(2);
   });
 
   it("holds every letter of Kyoto's sign names that its font has, for the archive it was read from", async () => {

@@ -1,0 +1,190 @@
+{
+  "id": "shijiazhuang_railway_station",
+  "assetId": "molen.worldgen.structure.shijiazhuang_railway_station",
+  "title": "Shijiazhuang Railway Station",
+  "category": "rail station",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.4784361,
+    "latitude": 38.0097389
+  },
+  "visualBrief": "The modern station hall formed by repeating high arched roof bays and a wide pale framed curtain-wall entrance.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the draft west-side public facade axis. Align the train platform axes and approach plazas against current map and grade data."
+  },
+  "sourceFacts": {
+    "modelScope": "principal modern passenger hall"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201702279389656626",
+    "https://commons.wikimedia.org/wiki/File:Shijiazhuang_Railway_Station.JPG",
+    "https://www.travelchinaguide.com/china-trains/shijiazhuang-station.htm",
+    "https://zh.wikipedia.org/wiki/%E7%9F%B3%E5%AE%B6%E5%BA%84%E7%AB%99",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.4784361,
+      38.0097389
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://zh.wikipedia.org/wiki/%E7%9F%B3%E5%AE%B6%E5%BA%84%E7%AB%99",
+    "sourceDocument": "site-reference.json",
+    "note": "The published coordinates locate the current service hall. They distinguish it from the much older former centre-city station."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwc/shijiazhuang_railway_station/models/shijiazhuang-railway-station.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.79
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "fascia": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.83
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "rail-hall-and-arched-roof",
+      "position": [
+        230,
+        75,
+        282
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "wide-public-front",
+      "position": [
+        64,
+        13,
+        124
+      ],
+      "lookAt": [
+        0,
+        21,
+        29
+      ],
+      "fov": 54
+    },
+    {
+      "name": "repeating-station-roofs",
+      "position": [
+        -217,
+        173,
+        -221
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    304,
+    48.17599868774414,
+    126.44999694824219
+  ],
+  "actualBounds": {
+    "min": [
+      -152,
+      0,
+      -62
+    ],
+    "max": [
+      152,
+      48.17599868774414,
+      64.44999694824219
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14376,
+    "vertices": 31152,
+    "materials": 6,
+    "bytes": 1297684,
+    "sha256": "sha256:acccaf4208ec480ebcd12a7a7d495fabfd870db265a252c093793bac7dba22df"
+  }
+}

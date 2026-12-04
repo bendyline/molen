@@ -155,8 +155,56 @@
                     "source": "gear",
                     "property": "rotation",
                     "axis": "x",
-                    "scale": 1.5,
-                    "offset": -1.5
+                    "scale": 1.6,
+                    "offset": -1.6
+                  },
+                  {
+                    "node": "gear-0-door-right",
+                    "source": "gear",
+                    "property": "rotation",
+                    "axis": "x",
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.15,
+                        1.5
+                      ],
+                      [
+                        0.85,
+                        1.5
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "node": "gear-0-door-left",
+                    "source": "gear",
+                    "property": "rotation",
+                    "axis": "x",
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.15,
+                        -1.5
+                      ],
+                      [
+                        0.85,
+                        -1.5
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
                   },
                   {
                     "node": "gear-1",
@@ -182,54 +230,6 @@
                   "cockpit"
                 ],
                 "bindings": [
-                  {
-                    "node": "horizon-0",
-                    "source": "roll",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": -1
-                  },
-                  {
-                    "node": "horizon-0",
-                    "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.09,
-                    "min": -0.05344062493909858,
-                    "max": 0.05344062493909858
-                  },
-                  {
-                    "node": "horizon-4",
-                    "source": "roll",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": -1
-                  },
-                  {
-                    "node": "horizon-4",
-                    "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.09,
-                    "min": -0.05344062493909858,
-                    "max": 0.05344062493909858
-                  },
-                  {
-                    "node": "needle-standby-0",
-                    "source": "airspeed",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.04,
-                    "offset": 0
-                  },
-                  {
-                    "node": "needle-standby-1",
-                    "source": "altitude",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.02,
-                    "offset": 0
-                  },
                   {
                     "node": "control-0",
                     "source": "pitchInput",
@@ -301,6 +301,54 @@
                     "axis": "x",
                     "scale": 0.6,
                     "offset": -0.3
+                  },
+                  {
+                    "node": "horizon-0",
+                    "source": "roll",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1
+                  },
+                  {
+                    "node": "horizon-0",
+                    "source": "pitch",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": -0.09,
+                    "min": -0.0495,
+                    "max": 0.0495
+                  },
+                  {
+                    "node": "horizon-4",
+                    "source": "roll",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1
+                  },
+                  {
+                    "node": "horizon-4",
+                    "source": "pitch",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": -0.09,
+                    "min": -0.0495,
+                    "max": 0.0495
+                  },
+                  {
+                    "node": "needle-standby-0",
+                    "source": "airspeed",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.04,
+                    "offset": 0
+                  },
+                  {
+                    "node": "needle-standby-1",
+                    "source": "altitude",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.02,
+                    "offset": 0
                   }
                 ]
               }

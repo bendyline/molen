@@ -1,0 +1,215 @@
+{
+  "id": "tianjin_binhai_art_museum",
+  "assetId": "molen.worldgen.structure.tianjin_binhai_art_museum",
+  "title": "Tianjin Binhai Art Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.6804,
+    "latitude": 39.01668
+  },
+  "visualBrief": "A cuboid stone museum with rows of narrow window slots and stepped glass entrances rises next to the covered cultural concourse.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the documented western street approach. The concourse and its canopy lie on the opposite side.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architectPublishedGrossSquareMeters": 26200,
+    "levels": 5,
+    "neighboringConcourseColumnsHeightMeters": 30,
+    "completed": 2017
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.gmp.de/en/projects/3230/tianjin-binhai-cultural-center-and-museum",
+    "https://www.archdaily.com/904290/tianjin-binhai-museum-gmp-architects",
+    "https://www.gooood.cn/the-museum-of-modern-art-of-tianjin-binhai-cultural-center-china-by-gmp.htm",
+    "https://www.bhwhzx.cn/MIntro.aspx",
+    "https://mapcarta.com/W549797468",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      117.6804,
+      39.01668
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.archdaily.com/904290/tianjin-binhai-museum-gmp-architects",
+    "sourceDocument": "site-reference.json",
+    "note": "The architect’s plan locates the art museum in the northwest corner of the mapped Binhai Cultural Center. The draft point uses an approximate northwest offset within that site. The western street entrance supports the heading. The building outline, canopy alignment and grade await native verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwg/tianjin_binhai_art_museum/models/binhai-art-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.54,
+            "metallic": 0.15
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.29,
+            "metallic": 0.13,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.61
+            ]
+          },
+          "dark": {
+            "localRef": "palette:#ffffff",
+            "slot": "wall",
+            "roughness": 0.43,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model depicts the gmp art museum, one immediate concourse canopy bay and the raised connection. The science museum, library and rest of the cultural center are separate structures.",
+    "The stepped glazing, stone-panel courses, slot spacing and stair positions are interpreted from the architect’s photos and section. Gallery interiors and planting are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "western-street",
+      "position": [
+        59,
+        42,
+        109
+      ],
+      "lookAt": [
+        0,
+        14,
+        -5
+      ],
+      "fov": 54
+    },
+    {
+      "name": "recessed-entrance",
+      "position": [
+        -18,
+        8,
+        67
+      ],
+      "lookAt": [
+        0,
+        15,
+        22
+      ],
+      "fov": 66
+    },
+    {
+      "name": "roof-gardens",
+      "position": [
+        42,
+        127,
+        27
+      ],
+      "lookAt": [
+        0,
+        13,
+        -7
+      ],
+      "fov": 60
+    },
+    {
+      "name": "covered-concourse",
+      "position": [
+        73,
+        40,
+        -106
+      ],
+      "lookAt": [
+        0,
+        13,
+        -16
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    76.19999694824219,
+    30.809999465942383,
+    95.95693588256836
+  ],
+  "actualBounds": {
+    "min": [
+      -38.099998474121094,
+      0,
+      -63.15693664550781
+    ],
+    "max": [
+      38.099998474121094,
+      30.809999465942383,
+      32.79999923706055
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4260,
+    "vertices": 8896,
+    "materials": 6,
+    "bytes": 374992,
+    "sha256": "sha256:fea03bdb02c72c02838a5d722baeb162626a7d8f102b1231b8d71c77a00e098b"
+  }
+}

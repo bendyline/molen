@@ -1,0 +1,224 @@
+{
+  "id": "ethiopian_skylight_hotel",
+  "assetId": "molen.worldgen.structure.ethiopian_skylight_hotel",
+  "title": "Ethiopian Skylight Hotel",
+  "category": "hotel",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 38.78912,
+    "latitude": 8.98693
+  },
+  "visualBrief": "Cream and terracotta room wings enclose stepped green terraces above a wide arrivals canopy and circular drive.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the south airport-road side of the Phase II property.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "opening": "2023-05-05",
+    "phase2Rooms": 651,
+    "phase1Rooms": 373,
+    "plannedSiteAreaSquareMeters": 17319,
+    "plannedBuildingAreaSquareMeters": 79081,
+    "plannedAboveGradeAreaSquareMeters": 53127,
+    "designSlabs": 3
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://corporate.ethiopianairlines.com/docs/default-source/annual-performance-reports/et-annual-report-2023-24.pdf#page=33",
+    "https://www.ena.et/web/eng/w/eng_2765290",
+    "https://anyflip.com/ntbkr/avyc/basic",
+    "https://www.scribd.com/document/680854189/EIA-Sky-Light-Five-star-Hotel",
+    "https://dev.ethiopianskylighthotel.com/gallery",
+    "https://mapcarta.com/W963995768",
+    "https://mapcarta.com/W674289542",
+    "https://whc.unesco.org/en/statesparties/et/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      38.78912,
+      8.98693
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W963995768",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap way W963995768 is described as hotel blocks C, D and E. The Phase II hotel factsheet identifies those as the 2023 651-room building. The project assessment locates the airport road on the south side. The draft places the modeled main drive southward. Exact façades, ring-road offset, and grade require native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sc/sce/ethiopian_skylight_hotel/models/skylight-hotel.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "terracotta": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "cream": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.54,
+            "metallic": 0.15
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.33,
+            "metallic": 0.15
+          },
+          "planted": {
+            "localRef": "palette:#ffffff",
+            "slot": "roof",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model represents the 2023 Phase II building and its landscaped entrance drive. The lighter Phase I hotel and Skylight In-Terminal Hotel are separate buildings.",
+    "The Phase II planning documents establish three parallel slabs and a glazed atrium. Exact dimensions, individual room counts per level, courtyard landscape and arrival-curve width are visual estimates."
+  ],
+  "qaCameras": [
+    {
+      "name": "terraced-entrance",
+      "position": [
+        81,
+        66,
+        138
+      ],
+      "lookAt": [
+        0,
+        11,
+        8
+      ],
+      "fov": 52
+    },
+    {
+      "name": "three-hotel-slabs",
+      "position": [
+        -51,
+        138,
+        -69
+      ],
+      "lookAt": [
+        0,
+        16,
+        -5
+      ],
+      "fov": 53
+    },
+    {
+      "name": "arrivals-canopy",
+      "position": [
+        -28,
+        6,
+        81
+      ],
+      "lookAt": [
+        7,
+        10,
+        41
+      ],
+      "fov": 66
+    },
+    {
+      "name": "west-window-rhythm",
+      "position": [
+        -125,
+        42,
+        10
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    147.5999984741211,
+    36.90999984741211,
+    125.44999694824219
+  ],
+  "actualBounds": {
+    "min": [
+      -74,
+      0,
+      -51
+    ],
+    "max": [
+      73.5999984741211,
+      36.90999984741211,
+      74.44999694824219
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6538,
+    "vertices": 13048,
+    "materials": 7,
+    "bytes": 552216,
+    "sha256": "sha256:0c4aed4b7d5f63fb6d268a1f7385c75b6e2eaf8cc0f0bf2125c61980b83f6a46"
+  }
+}

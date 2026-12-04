@@ -1,0 +1,229 @@
+{
+  "id": "freedom_statue_lusaka",
+  "assetId": "molen.worldgen.structure.freedom_statue_lusaka",
+  "title": "Freedom Statue",
+  "category": "sculpture",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.29043,
+    "latitude": -15.42294
+  },
+  "visualBrief": "Bronze Zanco Mpundu Mutembo in a wide forward stance with both arms raised and the broken chain between his hands, on a pale memorial pedestal.",
+  "size": [
+    4.960000038146973,
+    6.078184217214584,
+    4.159999847412109
+  ],
+  "actualBounds": {
+    "min": [
+      -2.4800000190734863,
+      -0.3499999940395355,
+      -2.0799999237060547
+    ],
+    "max": [
+      2.4800000190734863,
+      5.728184223175049,
+      2.0799999237060547
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Independence Avenue forecourt, approximately south-southeast. +X follows the avenue east-northeast.",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Lusaka Provincial Administration identifies Zanco Mpundu Mutembo as the figure and dates the installation’s unveiling to October 23, 1974.",
+    "Two field photographs document the bare bronze torso, raised bent arms, chain and pale forward-facing plinth.",
+    "The mapped memorial node sits separately southwest of the Lusaka National Museum."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.lsk.gov.zm/?p=3635",
+    "https://www.atlasobscura.com/places/freedom-statue",
+    "https://zambia.fes.de/",
+    "https://mapcarta.com/N1150426134"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      28.29043,
+      -15.42294
+    ],
+    "heading": 0.30568646196065163,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/1150426134",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Retained named N1150426134 establishes the memorial point. The nearest Independence Avenue segment gives its approximate street-facing normal, confirmed by the New Government Complex behind the figure in the credited exterior photograph."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The sculpture and pedestal are original photo-scaled exterior approximations. The front bearing follows the retained street axis and visible government complex.",
+    "The independently mapped museum, monument grounds, surrounding roads and site furniture remain separate."
+  ],
+  "qaCameras": [
+    {
+      "name": "raised-hands-and-broken-chain",
+      "position": [
+        6.2,
+        4,
+        10.8
+      ],
+      "lookAt": [
+        0,
+        2.86,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "bronze-torso-and-chain",
+      "position": [
+        -2.9,
+        5.18,
+        5.76
+      ],
+      "lookAt": [
+        0,
+        4.23,
+        0.03
+      ],
+      "fov": 43
+    },
+    {
+      "name": "stance-and-stone-plinth",
+      "position": [
+        -6.25,
+        5.16,
+        -9.87
+      ],
+      "lookAt": [
+        0,
+        2.77,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kt/ktk/freedom_statue_lusaka/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foot": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.84
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.82
+      },
+      "bronze": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.63,
+        "metallic": 0.27
+      },
+      "chain": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.23
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foot": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "bronze": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.27
+          },
+          "chain": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foot": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "bronze": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.27
+          },
+          "chain": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2888,
+    "vertices": 6660,
+    "materials": 4,
+    "bytes": 277320,
+    "sha256": "sha256:e65b052ce78af6db1682676cc64c6b4fb67fe9dcafe5efafb99bb8f77c47ccb2"
+  }
+}

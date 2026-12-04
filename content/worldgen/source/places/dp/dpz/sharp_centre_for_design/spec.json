@@ -1,0 +1,281 @@
+{
+  "id": "sharp_centre_for_design",
+  "assetId": "molen.worldgen.structure.sharp_centre_for_design",
+  "title": "Rosalie Sharp Centre for Design",
+  "wikidataId": "Q111798791",
+  "category": "university building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.39118,
+    "latitude": 43.65296
+  },
+  "visualBrief": "A black-and-white rectangular studio tabletop held above the red-brick campus by twelve brightly colored, angled steel legs.",
+  "sourceFacts": {
+    "heightMeters": 35,
+    "soffitHeightMeters": 26,
+    "tableLengthMeters": 84,
+    "tableDepthMeters": 31,
+    "tableHeightMeters": 9,
+    "legs": 12
+  },
+  "actualBounds": {
+    "min": [
+      -42.02299880981445,
+      -0.6106789708137512,
+      -15.541999816894531
+    ],
+    "max": [
+      42.02299880981445,
+      35,
+      16.020000457763672
+    ]
+  },
+  "size": [
+    84.0459976196289,
+    35.61067897081375,
+    31.562000274658203
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z addresses McCaul Street and +X follows the long tabletop toward Dundas Street",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://torontosocietyofarchitects.ca/buildings/sharp-centre-for-design-ocad/",
+    "https://www.designingbuildings.co.uk/wiki/Sharp_Centre_for_Design",
+    "https://www.architecturalrecord.com/ext/resources/archives/backissues/2004-08.pdf?1091332800=#page=133",
+    "https://mapcarta.com/W27616814",
+    "https://whc.unesco.org/en/statesparties/ca/",
+    "https://openresearch.ocadu.ca/id/eprint/1300/1/Sketch_magazine_Summer2014.pdf#page=11",
+    "https://www.toronto.ca/legdocs/mmis/2012/ed/bgrd/backgroundfile-44700.pdf#page=11"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -79.39118,
+      43.65296
+    ],
+    "heading": 1.8500490071139892,
+    "elevationMeters": 93.019485,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W27616814",
+    "note": "Named university feature 27616814 anchors the raised block. Architect and contemporary coverage establish McCaul Street as the east-facing long elevation and Grange Park as the rear. The signed +Z assignment uses an approximate 74 degree east-northeast downtown grid bearing. Exact building vertices remain to be measured."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dpz/sharp_centre_for_design/models/sharp-centre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "metal": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.81,
+        "metallic": 0.18
+      },
+      "column": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68,
+        "metallic": 0.16
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.36,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.81,
+            "metallic": 0.18
+          },
+          "column": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.13
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.81,
+            "metallic": 0.18
+          },
+          "column": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.13
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "metal": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.81,
+            "metallic": 0.18
+          },
+          "column": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.16
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The tabletop dimensions and support count are published. Column geometry, façade pixel pattern and circulation junctions are representative exterior interpretations. Native World Explorer grade and the retained OCAD campus control the site footings."
+  ],
+  "qaCameras": [
+    {
+      "name": "mccaul-pixels-and-legs",
+      "position": [
+        79,
+        45,
+        130
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "grange-park-overlook",
+      "position": [
+        -71,
+        57,
+        -108
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "slender-columns-and-underside",
+      "position": [
+        18,
+        4,
+        70
+      ],
+      "lookAt": [
+        0,
+        21,
+        3
+      ],
+      "fov": 61
+    },
+    {
+      "name": "roof-and-stacked-campus",
+      "position": [
+        -81,
+        103,
+        37
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3498,
+    "vertices": 6996,
+    "materials": 4,
+    "bytes": 296640,
+    "sha256": "sha256:cadb83fc252cf84d53fbaf8b76ae8edc0399a652a48f9ff44a295f04df017842"
+  }
+}

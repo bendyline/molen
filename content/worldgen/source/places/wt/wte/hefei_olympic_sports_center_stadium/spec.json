@@ -1,0 +1,197 @@
+{
+  "id": "hefei_olympic_sports_center_stadium",
+  "assetId": "molen.worldgen.structure.hefei_olympic_sports_center_stadium",
+  "title": "Hefei Olympic Sports Center Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 117.22261,
+    "latitude": 31.79786
+  },
+  "visualBrief": "Open blue athletics bowl, rising west crescent, shallow east canopy and northwestern torch tower.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +X is east and local +Z south. The tall roof is on the west and its high point and torch are at the northern end."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 56,
+    "reportedCanopyEnvelopeMeters": 278,
+    "reportedWestRoofHighPointMeters": 53,
+    "capacity": 60000
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.ovaltool.com/productinfo/1553587.html",
+    "https://www.renrendoc.com/paper/164242333.html",
+    "https://www.sport.gov.cn/n14471/n14483/n14520/c685235/content.html",
+    "https://id.trip.com/travel-guide/attraction/hefei/city-140549817",
+    "https://mapcarta.com/W290171418",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      117.22261,
+      31.79786
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/290171418",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OSM stadium way and published latitude agree. The construction and architectural sources place the two canopies on the east and west and establish the signed north-end roof rise and torch relationship. The adjacent training venue and independent natatorium are outside the model."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wte/hefei_olympic_sports_center_stadium/models/open-bowl-and-rising-crescent.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.5,
+            "roughness": 0.58
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.47,
+            "roughness": 0.55
+          },
+          "color": {
+            "localRef": "palette:#ffffff",
+            "name": "athletics track, grass and seat colors",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "stadium concourse glazing",
+            "slot": "window",
+            "metallic": 0.17,
+            "roughness": 0.35
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-crescent-and-cauldron",
+      "position": [
+        -195,
+        123,
+        214
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "open-track-and-east-roof",
+      "position": [
+        193,
+        66,
+        118
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "dual-canopies-from-north",
+      "position": [
+        -91,
+        176,
+        -260
+      ],
+      "lookAt": [
+        0,
+        20,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    277.92433166503906,
+    56,
+    285.0414123535156
+  ],
+  "actualBounds": {
+    "min": [
+      -138.97984313964844,
+      0,
+      -147.1999969482422
+    ],
+    "max": [
+      138.94448852539062,
+      56,
+      137.84141540527344
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9974,
+    "vertices": 19600,
+    "materials": 6,
+    "bytes": 828928,
+    "sha256": "sha256:cb41449f30129c1ec4f1b34e6d40b2e6df9058122d37f0c5d025ddf0232c8bab"
+  }
+}

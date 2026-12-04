@@ -1,0 +1,321 @@
+{
+  "id": "fisher_fine_arts_library",
+  "assetId": "molen.worldgen.structure.fisher_fine_arts_library",
+  "title": "Fisher Fine Arts Library",
+  "wikidataId": "Q5454798",
+  "category": "university library",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.1927152,
+    "latitude": 39.9515981
+  },
+  "visualBrief": [
+    "Red sandstone, brick and terra-cotta Romanesque and Gothic masonry",
+    "Square crenellated tower, arched porch and rounded north apse",
+    "Clay cross-gabled roof and low book-stack wing"
+  ],
+  "sourceFacts": {
+    "heightMeters": 33.05,
+    "heightEstimated": true,
+    "originalMainLengthMeters": 42.672,
+    "originalMainDepthMeters": 24.384,
+    "readingRoomInteriorHeightMeters": 18.288,
+    "completedYear": 1891
+  },
+  "actualBounds": {
+    "min": [
+      -36.41527557373047,
+      -3.9000000953674316,
+      -21.069015502929688
+    ],
+    "max": [
+      31.37252426147461,
+      33.04999923706055,
+      27.18000030517578
+    ]
+  },
+  "size": [
+    67.78779983520508,
+    36.94999933242798,
+    48.24901580810547
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.library.upenn.edu/sites/default/files/2025-08/Fisher%20Fine%20Arts%20-%20Floor%20Plans.pdf#page=2",
+    "https://npgallery.nps.gov/GetAsset/7b8c8a8e-2497-4c22-b093-f571c32d6707#page=2",
+    "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa0600/pa0675/data/pa0675cap.pdf#page=1",
+    "https://penntoday.upenn.edu/news/exterior-restoration-landmark-Frank-Furness-fine-arts-library-historic-building",
+    "https://sah-archipedia.org/buildings/PA-02-PH147.3",
+    "https://archives.upenn.edu/collections/finding-aid/upg30f988/",
+    "https://venturiscottbrown.org/pdfs/UniversityofPennsylvaniaFisherFineArtsLibrary01.pdf#page=1",
+    "https://mapcarta.com/N12593090249",
+    "https://www.latlong.net/poi/fisher-fine-arts-library-515098",
+    "https://www.openstreetmap.org/way/51469213",
+    "https://www.openstreetmap.org/node/12593090249",
+    "https://facilities.upenn.edu/sites/default/files/pennaccess/pa0170-fisherfinearts.pdf#page=1"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -75.1927152,
+      39.9515981
+    ],
+    "heading": -1.7307094499180389,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/51469213",
+    "elevationMeters": 16.68,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9e74a2ad0457362972667563a7f54324f761f607f500666e7ff05b671ee43aa7",
+    "note": "+X extends from the north apse toward the southern Duhring Wing. +Z faces the College Green porch and the mapped pedestrian approach."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/dr4/fisher_fine_arts_library/models/fisher.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "metallic": 0,
+        "roughness": 0.91
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "copper": {
+        "slot": "trim",
+        "graph": "metal_copper",
+        "metallic": 0.36,
+        "roughness": 0.68
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.15,
+        "roughness": 0.44
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "metallic": 0.36,
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.44
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "metallic": 0.36,
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.44
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "copper": {
+            "slot": "trim",
+            "graph": "metal_copper",
+            "metallic": 0.36,
+            "roughness": 0.68
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.44
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Masonry ornament, copper trim, roof heights and the exact side-door dimensions use representative exterior detail. The site uses retained Mapzen relief at its available source resolution."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-porch-and-tower",
+      "position": [
+        45,
+        36,
+        57
+      ],
+      "lookAt": [
+        0,
+        13,
+        2
+      ],
+      "fov": 51
+    },
+    {
+      "name": "north-apse-and-roofs",
+      "position": [
+        -51,
+        43,
+        -46
+      ],
+      "lookAt": [
+        -2,
+        12,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "porch-and-tracery",
+      "position": [
+        -1,
+        6,
+        35
+      ],
+      "lookAt": [
+        -4,
+        12,
+        13
+      ],
+      "fov": 58
+    },
+    {
+      "name": "east-stack-and-gable",
+      "position": [
+        42,
+        25,
+        -47
+      ],
+      "lookAt": [
+        8,
+        12,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7594,
+    "vertices": 16440,
+    "materials": 5,
+    "bytes": 686240,
+    "sha256": "sha256:8d29b393cc04115d128961f14113d695c3c3b1c1a95cbe368800d5a76e4c318b"
+  }
+}

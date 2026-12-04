@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.birmingham_town_hall",
+  "kind": "static-structure",
+  "title": "Birmingham Town Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.birmingham_town_hall",
+        "output": "assets/places/gc/gcq/birmingham_town_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:673f5697f33abba84c378c1ed640cfdd0bcb1cae6988754d211c4f17ffa05180"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/birmingham-town-hall.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

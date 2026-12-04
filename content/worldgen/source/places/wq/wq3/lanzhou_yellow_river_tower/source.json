@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lanzhou_yellow_river_tower",
+  "kind": "static-structure",
+  "title": "Lanzhou Yellow River Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lanzhou_yellow_river_tower",
+        "output": "assets/places/wq/wq3/lanzhou_yellow_river_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ca82eea938ebe53ef4d608f941b11fcbfefefd9ac30705424d732b9910ca55b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/lanzhou-yellow-river-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

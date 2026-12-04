@@ -1,0 +1,182 @@
+{
+  "id": "changsha_ifs_twin_towers",
+  "assetId": "molen.worldgen.structure.changsha_ifs_twin_towers",
+  "title": "Changsha IFS Twin Towers",
+  "category": "office towers",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.97352,
+    "latitude": 28.19536
+  },
+  "visualBrief": "The taller highly slender reflective tower and broad lower sister tower, with lightly folded elevations and a shared retail podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "The local origin sits at Tower 1. The second mapped core lies about 115 m east and 83 m north relative to Tower 1. Check the podium outline and both original footprints before activating."
+  },
+  "sourceFacts": {
+    "towerCount": 2,
+    "reportedMainTowerHeightMeters": 452,
+    "secondTowerOsmWay": 527545451
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.wongtung.com/en/projects/changsha-international-finance-square/",
+    "https://www.wongtung.com/wp-content/uploads/2017/03/changsha-ifs-tower-t1_2017-02-27-04-15-49.pdf#page=1",
+    "https://mapcarta.com/W527545451",
+    "https://mapcarta.com/W527545453",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      112.97352,
+      28.19536
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/527545453",
+    "sourceDocument": "site-reference.json",
+    "note": "Tower 1 and Tower 2 are independently mapped and can be registered as separate occupied cores in the one complex."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wt0/changsha_ifs_twin_towers/models/changsha-ifs-twin-towers.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "podium": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.89
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "roofing": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "paired-towers-and-podium",
+      "position": [
+        370,
+        230,
+        530
+      ],
+      "lookAt": [
+        47,
+        200,
+        36
+      ],
+      "fov": 47
+    },
+    {
+      "name": "west-podium-entry",
+      "position": [
+        67,
+        20,
+        138
+      ],
+      "lookAt": [
+        27,
+        26,
+        19
+      ],
+      "fov": 57
+    },
+    {
+      "name": "tall-glass-crowns",
+      "position": [
+        -285,
+        440,
+        -370
+      ],
+      "lookAt": [
+        55,
+        315,
+        37
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    230,
+    452,
+    175
+  ],
+  "actualBounds": {
+    "min": [
+      -57,
+      0,
+      -128
+    ],
+    "max": [
+      173,
+      452,
+      47
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 15144,
+    "vertices": 36480,
+    "materials": 5,
+    "bytes": 1498212,
+    "sha256": "sha256:fd52fd1d2bb9f84fe9e5331e56663e1a1e769890198ee0d5e1b7140a81068d2f"
+  }
+}

@@ -8,7 +8,13 @@ import {
 import { perTickHashes } from '@bendyline/molen-kernel/testing';
 import type { Command, SceneManifest } from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
-import { ambientCapability, installAmbient, TRANSPORT_NETWORK_EXAMPLE } from '../src/kernel';
+import {
+  ambientCapability,
+  ambientOf,
+  installAmbient,
+  occupantLooks,
+  TRANSPORT_NETWORK_EXAMPLE,
+} from '../src/kernel';
 import { gridDocument } from './helpers';
 
 function build(): World {
@@ -70,6 +76,55 @@ describe('ambient determinism', () => {
     a.stepN(300);
     b.stepN(300);
     expect(stateHash(b)).toBe(stateHash(a));
+  });
+
+  it('keeps a pedestrian a host adds in step when the same call is made at the same tick', () => {
+    const streets = (): World => {
+      const world = new World({ tickRate: 30, seed: 'det-alight' });
+      const ambient = installAmbient(world, {
+        classes: ['car', 'pedestrian'],
+        policy: {
+          car: { near: 20, far: 300, keep: 400, perLaneKm: 15, max: 40 },
+          pedestrian: { near: 10, far: 150, keep: 200, perLaneKm: 20, max: 30 },
+        },
+      });
+      ambient.addDocument({ ...gridDocument(4, 90), sidewalks: true });
+      return world;
+    };
+    const alight = (world: World): string | undefined => {
+      const ambient = ambientOf(world);
+      const hit = ambient?.laneAt(6, 4, { class: 'walk', radius: 30 });
+      const figure = occupantLooks('human.adult')[2];
+      return ambient?.addPedestrian({
+        lane: hit?.lane ?? '',
+        s: hit?.s ?? 0,
+        seed: 4242,
+        ...(figure !== undefined ? { figure } : {}),
+      });
+    };
+    const a = streets();
+    const b = streets();
+    for (const world of [a, b]) {
+      world.submitCommand(observer(0, 0));
+      world.stepN(120);
+    }
+    expect(stateHash(b)).toBe(stateHash(a));
+    const id = alight(a);
+    expect(id).toBeDefined();
+    expect(alight(b)).toBe(id);
+    expect(stateHash(b)).toBe(stateHash(a));
+    a.stepN(150);
+    // Restored mid-walk, the added walker carries on as in the world it was saved from.
+    const c = streets();
+    applyKeyframeTo(c, takeKeyframe(a));
+    b.stepN(150);
+    expect(stateHash(b)).toBe(stateHash(a));
+    expect(stateHash(c)).toBe(stateHash(a));
+    a.stepN(150);
+    b.stepN(150);
+    c.stepN(150);
+    expect(stateHash(b)).toBe(stateHash(a));
+    expect(stateHash(c)).toBe(stateHash(a));
   });
 
   it('installs from a scene block and exposes molen.ambient to scripts', () => {

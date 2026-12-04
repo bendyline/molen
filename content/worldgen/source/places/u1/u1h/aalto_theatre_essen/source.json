@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.aalto_theatre_essen",
+  "kind": "static-structure",
+  "title": "Aalto Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.aalto_theatre_essen",
+        "output": "assets/places/u1/u1h/aalto_theatre_essen/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:99ba10623b1a25489326ecfd53b2b4f724edcce3f005a0749a4ed22ee9ac6d7f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/aalto-theatre.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

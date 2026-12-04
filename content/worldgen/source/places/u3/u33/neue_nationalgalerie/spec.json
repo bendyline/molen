@@ -1,0 +1,195 @@
+{
+  "id": "neue_nationalgalerie",
+  "assetId": "molen.worldgen.structure.neue_nationalgalerie",
+  "title": "Neue Nationalgalerie",
+  "category": "museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.36758,
+    "latitude": 52.50698
+  },
+  "visualBrief": "Square black steel roof balanced on eight slender isolated supports over a clear glazed pavilion. Broad raised granite terrace gives way to lower collection space and a planted sculpture court.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the Potsdamer Straße entry side",
+    "origin": "Below the published OSM building-center anchor on the terrace datum"
+  },
+  "sourceFacts": {
+    "roofEdgeMeters": 64.8,
+    "glazedHallEdgeMeters": 50.4,
+    "interiorClearHeightMeters": 8.4,
+    "publishedHallTotalHeightMeters": 10.4,
+    "exteriorColumns": 8,
+    "podiumEdgeMeters": 130,
+    "gardenLengthMeters": 93,
+    "gardenWidthMeters": 20
+  },
+  "geometrySource": "Original procedural model authored from the museum roof module and the restoration architect’s published dimensions.",
+  "referencePages": [
+    "https://www.preussischer-kulturbesitz.de/en/locations/construction-projects/nationalgalerie-at-kulturforum/neue-nationalgalerie.html",
+    "https://blog.smb.museum/optisch-gerade-aber-doch-gebogen-das-dach-der-neuen-nationalgalerie/",
+    "https://cdn.archilovers.com/projects/012301b2-ec38-47d8-9b5f-38aa5927c240.pdf#page=11",
+    "https://mapcarta.com/28168080",
+    "https://whc.unesco.org/en/statesparties/de/"
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u3/u33/neue_nationalgalerie/models/nationalgalerie.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.5,
+        "surfaces": {
+          "granite": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "terrace": {
+            "graph": "stone_granite",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "plate": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.49,
+            "metallic": 0.13
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.47,
+            "metallic": 0.14
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "name": "gallery-glazing",
+            "roughness": 0.2,
+            "metallic": 0.02,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.71,
+              0.85,
+              0.85,
+              0.35
+            ],
+            "doubleSided": true
+          },
+          "core": {
+            "graph": "stone_marble",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "limitations": [
+    "Terrace, stair width, sculpture court and placement of the two structural service cores are visual approximations. Individual works of art are omitted.",
+    "Site heading and terrain seat require independent georeferenced map and elevation review."
+  ],
+  "size": [
+    130,
+    12.199999809265137,
+    130
+  ],
+  "actualBounds": {
+    "min": [
+      -65,
+      0,
+      -82
+    ],
+    "max": [
+      65,
+      12.199999809265137,
+      48
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2032,
+    "vertices": 4064,
+    "materials": 6,
+    "bytes": 174328,
+    "sha256": "sha256:8cec487b2a5ac7aa6be7bbb4a8586e1658cee13b9cd117fca49e25a6af0bcb66"
+  },
+  "qaCameras": [
+    {
+      "name": "street entry",
+      "position": [
+        82,
+        34,
+        132
+      ],
+      "lookAt": [
+        0,
+        4,
+        -3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "west sculpture courtyard",
+      "position": [
+        -87,
+        43,
+        -154
+      ],
+      "lookAt": [
+        0,
+        3,
+        -29
+      ],
+      "fov": 49
+    },
+    {
+      "name": "steel columns and glazing",
+      "position": [
+        38,
+        10,
+        56
+      ],
+      "lookAt": [
+        0,
+        5,
+        10
+      ],
+      "fov": 56
+    }
+  ]
+}

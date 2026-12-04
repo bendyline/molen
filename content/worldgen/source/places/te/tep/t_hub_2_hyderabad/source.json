@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.t_hub_2_hyderabad",
+  "kind": "static-structure",
+  "title": "T-Hub 2.0",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.t_hub_2_hyderabad",
+        "output": "assets/places/te/tep/t_hub_2_hyderabad/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7a956379bbe204e1c3d126636f1e5f1564e71b670a3126743ea0e53f73ec9894"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/thub.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

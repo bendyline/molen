@@ -133,4 +133,42 @@ describe('world parachute', () => {
     expect(chute.active).toBe(false);
     chute.dispose();
   });
+
+  it("hangs the viewer's figure from the risers by its hands, or the stand-in without one", () => {
+    const chute = new WorldParachute(new THREE.Group(), { groundHeight: () => 0 });
+    chute.setFigure({ preset: 'human.adult', height: 1.9 });
+    expect(chute.hasFigure).toBe(true);
+    chute.eject({ position: [0, 600, 0], velocity: [0, 0, 40], rotation: LEVEL });
+    fly(chute, 6);
+    chute.object.updateMatrixWorld(true);
+    const bones = new Map<string, THREE.Vector3>();
+    let lines: THREE.LineSegments | undefined;
+    chute.object.traverseVisible((object) => {
+      if (object instanceof THREE.Bone)
+        bones.set(object.name, object.getWorldPosition(new THREE.Vector3()));
+      else if (object instanceof THREE.LineSegments) lines = object;
+    });
+    const position = lines?.geometry.getAttribute('position');
+    if (!lines || !position) throw new Error('No lines');
+    const ends: THREE.Vector3[] = [];
+    for (let i = 0; i < position.count; i += 2)
+      ends.push(
+        new THREE.Vector3().fromBufferAttribute(position, i).applyMatrix4(lines.matrixWorld),
+      );
+    for (const hand of ['hand.l', 'hand.r']) {
+      const wrist = bones.get(hand);
+      if (!wrist) throw new Error(`No ${hand}`);
+      expect(Math.min(...ends.map((end) => end.distanceTo(wrist)))).toBeLessThan(0.12);
+    }
+    expect((bones.get('foot.l')?.y ?? 0) - chute.position.y).toBeCloseTo(0.08, 1);
+    // An animal cannot hold on: the suited stand-in flies instead.
+    chute.setFigure({ preset: 'horse' });
+    expect(chute.hasFigure).toBe(false);
+    let skinned = 0;
+    chute.object.traverse((object) => {
+      if (object instanceof THREE.SkinnedMesh) skinned++;
+    });
+    expect(skinned).toBe(0);
+    chute.dispose();
+  });
 });

@@ -1,0 +1,191 @@
+{
+  "id": "steinhardt_museum_tel_aviv",
+  "assetId": "molen.worldgen.structure.steinhardt_museum_tel_aviv",
+  "title": "Steinhardt Museum of Natural History",
+  "category": "natural history museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 34.80788,
+    "latitude": 32.11376
+  },
+  "visualBrief": "A projecting warm timber chest overlaps a pale stone base and a taller set-back glazed gallery. The curved timber haunches and roof terrace distinguish the museum from the neighboring university buildings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z represents the approach from Klausner Street, west of the museum, with a provisional street-normal heading.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "completedYear": 2017,
+    "reportedStories": 5,
+    "reportedAreaSquareMeters": 9620
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.kimmel.co.il/project/steinhardt-museum-natural-history",
+    "https://en-campus-development.tau.ac.il/Steinhardt-Museum-english",
+    "https://www.kimmel.co.il/sites/default/files/2021-08/spr-syny.pdf#page=2",
+    "https://repository.library.washu.edu/bcs/372/",
+    "https://whc.unesco.org/en/list/1096/maps/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dil",
+    "https://mapcarta.com/W90167443",
+    "https://www.openstreetmap.org/way/90167443"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      34.80788,
+      32.11376
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/90167443",
+    "sourceDocument": "site-reference.json",
+    "note": "Named building way W90167443 matches Tel Aviv University’s museum opposite its campus. The Klausner Street approach sets the draft west heading. The exact footprint orientation and garden-side levels remain pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/sv8/steinhardt_museum_tel_aviv/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.82
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.43,
+            "metallic": 0.1
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.56,
+            "metallic": 0.2
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior spans and terrace offset are medium-fi estimates. The botanical garden is outside the authored geometry.",
+    "Native orientation, ground contact and neighboring overlaps await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        99,
+        42,
+        106
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -90,
+        55,
+        -95
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        10,
+        11,
+        62
+      ],
+      "lookAt": [
+        0,
+        6,
+        6
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    78.70000076293945,
+    25.179999083280563,
+    50.310001373291016
+  ],
+  "actualBounds": {
+    "min": [
+      -41.29999923706055,
+      -0.2199999988079071,
+      -25.700000762939453
+    ],
+    "max": [
+      37.400001525878906,
+      24.959999084472656,
+      24.610000610351562
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1452,
+    "vertices": 2896,
+    "materials": 5,
+    "bytes": 125048,
+    "sha256": "sha256:0b8a2cfcc9e16aa79a5e32801f0b99e748dbafa86e9b3bfa21e80ce3d181a024"
+  }
+}

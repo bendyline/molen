@@ -1322,7 +1322,7 @@ async function cmdFigure(args: ParsedArgs): Promise<number> {
   }
   if (sub === 'preview') {
     const usage =
-      'usage: molen figure preview [descriptor.figure.json | look.json] [--preset id[,id]] [--lineup humans|bodies|species|looks|all] [--mode idle|walk|run|sit|jump|fall] [--tick N] [--tier 0|1|2] [--angles N|review] [--size WxH] --out <png>';
+      'usage: molen figure preview [descriptor.figure.json | look.json] [--preset id[,id]] [--lineup humans|bodies|species|looks|all] [--mode idle|walk|run|sit|jump|fall|swim] [--tick N] [--tier 0|1|2] [--angles N|review] [--size WxH] --out <png>';
     const outPath = str(args.flags.out);
     if (outPath === undefined) {
       err(usage);
@@ -1334,8 +1334,11 @@ async function cmdFigure(args: ParsedArgs): Promise<number> {
       return 2;
     }
     const mode = str(args.flags.mode);
-    if (mode !== undefined && !['idle', 'walk', 'run', 'sit', 'jump', 'fall'].includes(mode)) {
-      err('--mode must be idle, walk, run, sit, jump or fall');
+    if (
+      mode !== undefined &&
+      !['idle', 'walk', 'run', 'sit', 'jump', 'fall', 'swim'].includes(mode)
+    ) {
+      err('--mode must be idle, walk, run, sit, jump, fall or swim');
       return 2;
     }
     const anglesFlag = str(args.flags.angles);

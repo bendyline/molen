@@ -1,0 +1,164 @@
+{
+  "title": "Oasis 21 – Spaceship-Aqua",
+  "anchor": [
+    136.90972,
+    35.17103
+  ],
+  "heading": 0,
+  "source": "https://mapcarta.com/W230302740",
+  "axes": "Local +Z is the southern end of the 106 m long roof. Local +X points east toward the Aichi Arts Center.",
+  "basis": "Mapped Oasis 21 park and bus complex W230302740 supplies a provisional site center. The municipal plan shows an elongated north-south roof with Hisaya Odori and Central Park to the west and Aichi Arts Center to the east. The surveyed canopy center and signed heading remain pending.",
+  "datum": "WGS84 longitude and latitude",
+  "terrainReference": {
+    "anchor": [
+      136.90972,
+      35.17103
+    ],
+    "modelHeight": 7.8,
+    "basis": "Nagoya's 2025 parks annual report records a 126 m north-south by 36 m east-west park-level opening and a Galaxy Plaza floor 7.8 m below ground. The venue puts the canopy about 22 m above the plaza and about 14 m above ground."
+  },
+  "controls": {
+    "openStreetMapWay": 230302740,
+    "wikidata": "Q5359224",
+    "modelRoofAxis": "+Z south, +X east",
+    "footprintRole": "W230302740 is the complex perimeter. Canopy ellipse is documented by City of Nagoya."
+  },
+  "standardTile": {
+    "z": 15,
+    "x": 28845,
+    "y": 12960
+  },
+  "reviewState": "draft",
+  "terrainProbe": {
+    "source": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/28845/12960.png",
+    "encoding": "https://maps.gsi.go.jp/development/demtile.html",
+    "sha256": "7a739323c8970473f5724952f8707584777eba0a55a960b980a5c1933f022c6a",
+    "observed": "2026-12-01",
+    "tile": [
+      15,
+      28845,
+      12960
+    ],
+    "context": "Samples from a retained GSI DEM5A tile. The WGS84 coordinates project to pixel indices with longitude/latitude Web Mercator and nearest containing pixel. Heights are decoded centimeters above the GSI datum.",
+    "points": [
+      {
+        "name": "anchor",
+        "coordinate": [
+          136.90972,
+          35.17103
+        ],
+        "pixel": [
+          211,
+          79
+        ],
+        "heightMeters": 13.54
+      },
+      {
+        "name": "east perimeter",
+        "coordinate": [
+          136.910077556,
+          35.17103
+        ],
+        "pixel": [
+          220,
+          79
+        ],
+        "heightMeters": 13.48
+      },
+      {
+        "name": "west perimeter",
+        "coordinate": [
+          136.909362444,
+          35.17103
+        ],
+        "pixel": [
+          203,
+          79
+        ],
+        "heightMeters": 13.58
+      },
+      {
+        "name": "north perimeter",
+        "coordinate": [
+          136.90972,
+          35.171596572
+        ],
+        "pixel": [
+          211,
+          63
+        ],
+        "heightMeters": 13.29
+      },
+      {
+        "name": "south perimeter",
+        "coordinate": [
+          136.90972,
+          35.170463428
+        ],
+        "pixel": [
+          211,
+          95
+        ],
+        "heightMeters": 12.95
+      }
+    ]
+  },
+  "sourceCoverage": "Original GSI terrain and named OSM campus perimeter are retained. Building and plant geometry coverage from the exact eastern and southern survey area remains incomplete.",
+  "plazaOpening": {
+    "source": "https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/037/726/20252midorinonenpou.s.pdf#page=42",
+    "depthMeters": 7.8,
+    "lengthMeters": 126,
+    "widthMeters": 36,
+    "reportedAreaSquareMeters": 3600
+  },
+  "sitingCrossCheck": {
+    "checkedOn": "2026-12-01",
+    "basis": "North indicated on the Nagoya rooftop plan. Camera points were projected into the existing level local frame and compared against its 106 × 36 m reference roof ellipse. The coordinates have unknown positional accuracy.",
+    "plan": "https://www.city.nagoya.jp/houdou/_res/projects/project_houdou/_page_/003/006/140/oasis21.pdf#page=1",
+    "measurements": [
+      {
+        "source": "https://www.navitime.co.jp/poi?spot=02301-1300910",
+        "role": "Address marker for the entire complex",
+        "coordinate": [
+          136.909699,
+          35.171042
+        ],
+        "modelXZ": [
+          -1.91,
+          -1.34
+        ],
+        "distanceFromCenterMeters": 2.33,
+        "modeledRoofRadiusFraction": 0.11
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:NHK_Nagoya_Broadcasting_Center_Building_from_the_Roof_of_Oasis_21.jpg",
+        "role": "2018 camera on the roof observatory",
+        "coordinate": [
+          136.909836,
+          35.171467
+        ],
+        "modelXZ": [
+          10.56,
+          -48.65
+        ],
+        "distanceFromCenterMeters": 49.78,
+        "modeledRoofRadiusFraction": 1.09
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/File:NHK_Center_Nagoya_from_Oasis_21_roof.jpg",
+        "role": "2026 camera on the roof",
+        "coordinate": [
+          136.90982,
+          35.170932
+        ],
+        "modelXZ": [
+          9.1,
+          10.91
+        ],
+        "distanceFromCenterMeters": 14.21,
+        "modeledRoofRadiusFraction": 0.55
+      }
+    ],
+    "outcome": "The independently published complex address marker agrees with the draft central region within 2.5 m. The 2018 observatory camera plots marginally beyond the model ellipse. The 2026 roof camera falls inside it. The camera geotags are useful checks on regional fit. Surveyed roof edge coordinates are still needed to fix precise placement and bearing."
+  }
+}

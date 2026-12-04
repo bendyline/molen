@@ -1,0 +1,289 @@
+{
+  "id": "all_saints_cathedral_allahabad",
+  "assetId": "molen.worldgen.structure.all_saints_cathedral_allahabad",
+  "title": "All Saints’ Cathedral",
+  "category": "cathedral",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 81.82658,
+    "latitude": 25.45116
+  },
+  "visualBrief": "Prayagraj’s cream sandstone Gothic cathedral with red dressings, the western rose-window gable and paired low tower bases, long nave, cross arms, polygonal apse and the completed square Victoria lantern tower.",
+  "size": [
+    32.034000396728516,
+    37.329999923706055,
+    73.1208553314209
+  ],
+  "actualBounds": {
+    "min": [
+      -22.236000061035156,
+      -6.25,
+      -26.8708553314209
+    ],
+    "max": [
+      9.79800033569336,
+      31.079999923706055,
+      46.25
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Retained cathedral anchor at 105 m sea level"
+  },
+  "sourceFacts": [
+    "Sir William Emerson designed the cathedral in a 13th-century Gothic idiom. The Diocese of Lucknow describes the consecration in 1887.",
+    "The signed west porch faces the approach from the western side of the grounds.",
+    "The documented scheme has nave and aisles, transepts, ambulatory chancel and a central lantern at the crossing.",
+    "The two planned western spires were never completed. The surviving low west masses remain subordinate to the Victoria Tower.",
+    "The religious grounds and the cathedral shell are mapped as independent OpenStreetMap objects."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.dioceseoflucknowcni.org/Allahabad_Deaneries.aspx",
+    "https://prayagraj.nic.in/top-attractions/",
+    "https://pdfs.semanticscholar.org/6d9a/7055fae230e1aeb8a91188111538e8c54843.pdf#page=6",
+    "https://commons.wikimedia.org/wiki/File:All_Saints_Cathedral,_Prayagraj,_Uttar_Pradesh,_India_(2018)_29_200259.jpg",
+    "https://www.openstreetmap.org/way/28786156",
+    "https://www.openstreetmap.org/way/28786249"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      81.82658,
+      25.45116
+    ],
+    "heading": -1.7318882312964554,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/28786156",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The west rose-window entrance is signed by the retained west end, diocesan descriptions and geotagged public exterior. The footprint joins two tiles and covers only the physical cathedral. Its grounds and surrounding paths stay independent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The tower, roofs, lantern tracery, ornamental profiles and façade heights are representative exterior dimensions.",
+    "Retained level 13 elevation was interpolated for the level 15 view. Park ground, paths and independent buildings remain native.",
+    "The exterior model omits interior liturgical furnishings and individual stained-glass historic scenes."
+  ],
+  "qaCameras": [
+    {
+      "name": "west",
+      "position": [
+        -35,
+        36,
+        87
+      ],
+      "lookAt": [
+        -5,
+        12,
+        9
+      ],
+      "fov": 47
+    },
+    {
+      "name": "east",
+      "position": [
+        35,
+        40,
+        -73
+      ],
+      "lookAt": [
+        -5,
+        13,
+        4
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tud/all_saints_cathedral_allahabad/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "roughness": 0.91
+      },
+      "dress": {
+        "graph": "stone_ashlar",
+        "slot": "trim",
+        "roughness": 0.86
+      },
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.94
+      },
+      "roof": {
+        "graph": "tile_flat",
+        "slot": "roof",
+        "roughness": 0.83
+      },
+      "glass": {
+        "localRef": "palette:#444443",
+        "name": "recessed leaded glazing",
+        "slot": "window",
+        "roughness": 0.5,
+        "metallic": 0.06,
+        "baseColorFactor": [
+          0.22,
+          0.28,
+          0.29,
+          1
+        ]
+      },
+      "door": {
+        "localRef": "palette:#655348",
+        "name": "recessed dark wood",
+        "slot": "door",
+        "roughness": 0.83,
+        "baseColorFactor": [
+          0.34,
+          0.29,
+          0.24,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.91
+          },
+          "dress": {
+            "graph": "stone_ashlar",
+            "slot": "trim",
+            "roughness": 0.86
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.83
+          },
+          "glass": {
+            "localRef": "palette:#444443",
+            "name": "recessed leaded glazing",
+            "slot": "window",
+            "roughness": 0.5,
+            "metallic": 0.06,
+            "baseColorFactor": [
+              0.22,
+              0.28,
+              0.29,
+              1
+            ]
+          },
+          "door": {
+            "localRef": "palette:#655348",
+            "name": "recessed dark wood",
+            "slot": "door",
+            "roughness": 0.83,
+            "baseColorFactor": [
+              0.34,
+              0.29,
+              0.24,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.91
+          },
+          "dress": {
+            "graph": "stone_ashlar",
+            "slot": "trim",
+            "roughness": 0.86
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.83
+          },
+          "glass": {
+            "localRef": "palette:#444443",
+            "name": "recessed leaded glazing",
+            "slot": "window",
+            "roughness": 0.5,
+            "metallic": 0.06,
+            "baseColorFactor": [
+              0.22,
+              0.28,
+              0.29,
+              1
+            ]
+          },
+          "door": {
+            "localRef": "palette:#655348",
+            "name": "recessed dark wood",
+            "slot": "door",
+            "roughness": 0.83,
+            "baseColorFactor": [
+              0.34,
+              0.29,
+              0.24,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9205,
+    "vertices": 18645,
+    "materials": 6,
+    "bytes": 785288,
+    "sha256": "sha256:66bfb75bbd3f35dcb118689f4ceed7190958e51b7f9a25029beb7c81cd106911"
+  }
+}

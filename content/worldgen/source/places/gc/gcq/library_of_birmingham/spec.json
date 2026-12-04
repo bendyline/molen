@@ -1,0 +1,182 @@
+{
+  "id": "library_of_birmingham",
+  "assetId": "molen.worldgen.structure.library_of_birmingham",
+  "title": "Library of Birmingham",
+  "category": "public library",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.9085242152214048,
+    "latitude": 52.47967293550133
+  },
+  "visualBrief": "Overlapping glazed volumes with layered silver and dark metal ring patterns, upper terraces, and the gold Shakespeare Memorial Room above Centenary Square.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the lower body center",
+    "note": "Local +Z faces the public approach on Centenary Square."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 60,
+    "largeFacadeRingDiameterMeters": 5.4,
+    "smallFacadeRingDiameterMeters": 1.8
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.mecanoo.nl/Projects/project/57/Library-of-Birmingham",
+    "https://www.birmingham.gov.uk/download/downloads/id/8836/engineering_the_library_of_birmingham.pdf",
+    "https://www.openstreetmap.org/way/195934961",
+    "https://www.birmingham.gov.uk/directory_record/5126/library_of_birmingham",
+    "https://whc.unesco.org/en/list/371/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.9085242152214048,
+      52.47967293550133
+    ],
+    "heading": 0.4266274930450604,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/195934961",
+    "sourceDocument": "site-reference.json",
+    "note": "Approximate medium-fi exterior in the original retained map frame. The plaza arrival, occupied basement court and Birmingham Repertory Theatre remain in their original locations."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/gc/gcq/library_of_birmingham/models/library-of-birmingham.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.87
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.79
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza-facing-ring-screens",
+      "position": [
+        102,
+        57,
+        116
+      ],
+      "lookAt": [
+        0,
+        23,
+        1
+      ],
+      "fov": 46
+    },
+    {
+      "name": "gold-rotunda-and-terraces",
+      "position": [
+        -103,
+        105,
+        -122
+      ],
+      "lookAt": [
+        0,
+        32,
+        -4
+      ],
+      "fov": 42
+    },
+    {
+      "name": "centenary-square-entrance",
+      "position": [
+        -12,
+        8,
+        48
+      ],
+      "lookAt": [
+        0,
+        6,
+        17
+      ],
+      "fov": 59
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    62.25955009460449,
+    62.200000047683716,
+    64.98457717895508
+  ],
+  "actualBounds": {
+    "min": [
+      -27.796472549438477,
+      -2.200000047683716,
+      -34.61069869995117
+    ],
+    "max": [
+      34.463077545166016,
+      60,
+      30.373878479003906
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 11592,
+    "vertices": 23252,
+    "materials": 5,
+    "bytes": 979448,
+    "sha256": "sha256:ba3015925d822dfcc283d709563c2c56758db6fb59977a80e2563be6ac644137"
+  }
+}

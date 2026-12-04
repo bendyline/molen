@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.qintai_art_museum_wuhan",
+  "kind": "static-structure",
+  "title": "Qintai Art Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.qintai_art_museum_wuhan",
+        "output": "assets/places/wt/wt3/qintai_art_museum_wuhan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:889297115cfa79aa0f097c01a43ab0bed146a82c901616c3cf23a9756b0955dd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/moon-lake-contours.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

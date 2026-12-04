@@ -1,0 +1,197 @@
+{
+  "format": "molen/asset@1",
+  "id": "molen.worldgen.structure.berlin_hauptbahnhof",
+  "kind": "model",
+  "files": {
+    "main": "model.glb",
+    "variants": {
+      "district": "model.district.glb",
+      "street": "model.street.glb",
+      "closeup": "model.closeup.glb",
+      "skyline": "model.skyline.glb"
+    }
+  },
+  "hash": "sha256:75dc276d87cbaf5652c87d8af8d7871822c53b3cbe3318325c3d77eb6d2050dd",
+  "sourceHash": "sha256:41278ac70feef03c1799cc6b8a546295a538806ae2ecaecc98d0bfffc17b1d09",
+  "bounds": {
+    "aabb": {
+      "min": [
+        -160.69,
+        0.0039,
+        -83.7013
+      ],
+      "max": [
+        160.5,
+        45.9961,
+        83.7013
+      ]
+    },
+    "sphere": {
+      "center": [
+        -0.095,
+        23,
+        0
+      ],
+      "radius": 164.815
+    }
+  },
+  "stats": {
+    "triangles": 12372,
+    "vertices": 24383,
+    "meshes": 1,
+    "primitives": 6,
+    "materials": 6,
+    "textures": 0,
+    "animations": 0,
+    "sizeBytes": 749916
+  },
+  "nodes": [
+    {
+      "name": "worldgen",
+      "triangles": 12372
+    }
+  ],
+  "nodesTruncated": false,
+  "animations": [],
+  "materials": [
+    {
+      "name": "membrane",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "metal_painted",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "metal_stainless_beadblasted",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "concrete_panel",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "station-roof-glass",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "office-curtain-wall",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
+      "alphaMode": "BLEND"
+    }
+  ],
+  "collision": {
+    "hulls": [
+      {
+        "node": "worldgen",
+        "points": [
+          -160.69,
+          0.0039,
+          -83.7013,
+          -160.69,
+          0.0039,
+          83.7013,
+          -160.69,
+          45.9961,
+          -83.7013,
+          -160.69,
+          45.9961,
+          83.7013,
+          160.5,
+          0.0039,
+          -83.7013,
+          160.5,
+          0.0039,
+          83.7013,
+          160.5,
+          45.9961,
+          -83.7013,
+          160.5,
+          45.9961,
+          83.7013
+        ]
+      }
+    ]
+  },
+  "extensionsUsed": [
+    "KHR_mesh_quantization"
+  ],
+  "runtimeLods": {
+    "recipe": 1,
+    "recipeHash": "sha256:81eedf6eeac67a60d0b54d8f1e3bef56ad2cec6573f393f10fbcbee4e0d05ae2",
+    "masterHash": "sha256:75dc276d87cbaf5652c87d8af8d7871822c53b3cbe3318325c3d77eb6d2050dd",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:aa4b191b99c3826fdf039709141bbcd163634393334281b9492b40bfe6f891e8",
+        "bytes": 88352,
+        "gzipBytes": 11053,
+        "triangles": 984,
+        "cpuBytes": 86976,
+        "gpuBytes": 86976,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:0729f580663533ca7eb58475e1171dfc0435481cf0b0c8c2603baa0fb16648fd",
+        "bytes": 327784,
+        "gzipBytes": 53381,
+        "triangles": 3952,
+        "cpuBytes": 320604,
+        "gpuBytes": 320604,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:d25b26d11d28a0a83bdcd53ab5221b85207d8f76a41abee44cc09063f8e184d5",
+        "bytes": 751212,
+        "gzipBytes": 175747,
+        "triangles": 12372,
+        "cpuBytes": 744140,
+        "gpuBytes": 744140,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:d25b26d11d28a0a83bdcd53ab5221b85207d8f76a41abee44cc09063f8e184d5",
+        "bytes": 751212,
+        "gzipBytes": 175747,
+        "triangles": 12372,
+        "cpuBytes": 744140,
+        "gpuBytes": 744140,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  }
+}

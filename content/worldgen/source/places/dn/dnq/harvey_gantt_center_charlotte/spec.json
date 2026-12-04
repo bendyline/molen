@@ -1,0 +1,232 @@
+{
+  "id": "harvey_gantt_center_charlotte",
+  "assetId": "molen.worldgen.structure.harvey_gantt_center_charlotte",
+  "title": "Harvey B. Gantt Center for African-American Arts + Culture",
+  "category": "cultural center",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -80.84803,
+    "latitude": 35.22324
+  },
+  "visualBrief": "A narrow dark-glass and stitched-metal gallery with diagonal textile motifs, a high glazed atrium, and an entrance facing the South Tryon sidewalk.",
+  "size": [
+    13.845263004302979,
+    34.59999990463257,
+    96.61134147644043
+  ],
+  "actualBounds": {
+    "min": [
+      -6.797837257385254,
+      -5.599999904632568,
+      -65.53134155273438
+    ],
+    "max": [
+      7.047425746917725,
+      29,
+      31.079999923706055
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces South Tryon Street and the main visitor doors",
+    "origin": "Center of mapped cultural building at local near-entry grade"
+  },
+  "sourceFacts": [
+    "The Freelon Group’s narrow building houses four levels of visual, performing and cultural arts programs.",
+    "The diagonal seams of the cladding evoke the center’s documented quilting and textile inspiration.",
+    "The elevated atrium and stairs recognize the neighborhood’s historic Jacob’s Ladder School.",
+    "The footprint follows the independently mapped W131139722 across two retained vector tiles."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.ganttcenter.org/about-the-center/",
+    "https://www.archdaily.com/140195/harvey-b-gantt-center-for-african-american-arts-culture-the-freelon-group-architects",
+    "https://www.openstreetmap.org/way/131139722",
+    "https://whc.unesco.org/en/list/259/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -80.84803,
+      35.22324
+    ],
+    "heading": -2.4123019081466697,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/131139722",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The lobby faces the first-floor footway and the long exterior follows the narrow published plan."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Perforations, rails, glazing and exterior heights use representative medium-fi detail. The seed rendering uses the regional retained grade and leaves the nearby service network independent.",
+  "qaCameras": [
+    {
+      "position": [
+        39,
+        31,
+        68
+      ],
+      "lookAt": [
+        0,
+        12,
+        2
+      ],
+      "fov": 49
+    },
+    {
+      "position": [
+        -46,
+        47,
+        -91
+      ],
+      "lookAt": [
+        0,
+        13,
+        -20
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dn/dnq/harvey_gantt_center_charlotte/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plinth": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.9
+      },
+      "skin": {
+        "graph": "metal_painted",
+        "slot": "wall",
+        "roughness": 0.7,
+        "metallic": 0.22
+      },
+      "seam": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.5,
+        "metallic": 0.3
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.75,
+        "metallic": 0.24
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.24,
+        "metallic": 0.21
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plinth": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9
+          },
+          "skin": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.7,
+            "metallic": 0.22
+          },
+          "seam": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.3
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.75,
+            "metallic": 0.24
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.21
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plinth": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9
+          },
+          "skin": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.7,
+            "metallic": 0.22
+          },
+          "seam": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.3
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.75,
+            "metallic": 0.24
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.21
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1862,
+    "vertices": 3944,
+    "materials": 5,
+    "bytes": 167628,
+    "sha256": "sha256:a7dd53eb66aa3f336e946ce29169e08a149e5564df8825acd254299f2a09e248"
+  }
+}

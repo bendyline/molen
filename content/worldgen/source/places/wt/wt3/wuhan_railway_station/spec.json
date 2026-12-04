@@ -1,0 +1,192 @@
+{
+  "id": "wuhan_railway_station",
+  "assetId": "molen.worldgen.structure.wuhan_railway_station",
+  "title": "Wuhan Railway Station",
+  "category": "railway_station",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.4186639,
+    "latitude": 30.6101917
+  },
+  "visualBrief": "Symmetrical passenger station with a high blue-glazed central arch and repeating crane-wing roofs over long platforms.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z points to the west entrance approach. Local +X runs approximately south-southwest along the platform alignment."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 58,
+    "mainArchSpanMeters": 116,
+    "projectAreaSquareMeters": 240000,
+    "nineRoofParts": 9,
+    "completed": 2009
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.arep.fr/app/uploads/2025/03/20250225_AREP_BOOK-INTERNATIONAL_AREP_VA_maj.pdf#page=42",
+    "https://architect-atlas.com/buildings/wuhan-railway-station/",
+    "https://commons.wikimedia.org/wiki/File:20240621_West_facade_of_Wuhan_Railway_Station.jpg",
+    "https://commons.wikimedia.org/wiki/File:Station_Tracks_(East_side)_of_Wuhan_Railway_Station.jpg",
+    "https://wikipedia.cvstech.com/content/wikipedia_en_all_maxi_2024-01/A/Wuhan_railway_station",
+    "https://mapcarta.com/29604232",
+    "https://whc.unesco.org/en/statesparties/cn"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.4186639,
+      30.6101917
+    ],
+    "heading": -1.81,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/1863926720",
+    "sourceDocument": "site-reference.json",
+    "note": "The building coordinate matches the high-speed railway station architect listing. The OSM ID names a railway stop roughly 75 m off the building anchor. The west exterior and aligned track-view geotags support the approximate signed frontage. Native platform extents, grade and surrounding road clearances remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wt3/wuhan_railway_station/models/yellow-crane-roofs.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "shell": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.35,
+            "roughness": 0.57
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.24,
+            "roughness": 0.62
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Wuhan blue structural glazing",
+            "slot": "window",
+            "metallic": 0.23,
+            "roughness": 0.27
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "nine-roofs-and-platforms",
+      "position": [
+        355,
+        165,
+        304
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "west-entry-arch",
+      "position": [
+        74,
+        12,
+        143
+      ],
+      "lookAt": [
+        0,
+        25,
+        36
+      ],
+      "fov": 62
+    },
+    {
+      "name": "crane-wings",
+      "position": [
+        -241,
+        197,
+        -302
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    424.20001220703125,
+    58,
+    243
+  ],
+  "actualBounds": {
+    "min": [
+      -212.10000610351562,
+      0,
+      -121.5
+    ],
+    "max": [
+      212.10000610351562,
+      58,
+      121.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14572,
+    "vertices": 29144,
+    "materials": 5,
+    "bytes": 1227284,
+    "sha256": "sha256:67fbeb66e54d335877de915ea4a62fa42a33fa77a8dbacc58a0c9e4ef04a98f0"
+  }
+}

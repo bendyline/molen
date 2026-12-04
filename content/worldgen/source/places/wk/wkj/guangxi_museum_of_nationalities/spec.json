@@ -1,0 +1,183 @@
+{
+  "id": "guangxi_museum_of_nationalities",
+  "assetId": "molen.worldgen.structure.guangxi_museum_of_nationalities",
+  "title": "Guangxi Museum of Nationalities",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 108.39777399999998,
+    "latitude": 22.777209
+  },
+  "visualBrief": "A wide bronze drum-shaped museum, patterned stone cap, curved glazing and an approachable sweep of stairs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z fronts the museum forecourt. The hill and entrance grading await native field checks."
+  },
+  "sourceFacts": {
+    "opened": 2009
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.neac.gov.cn/seac/c103547/201311/1012239.shtml",
+    "https://www.cnto.com.sg/%E5%8D%9A%E7%89%A9%E9%A6%86%E8%AF%B4%EF%BD%9C%E5%B9%BF%E8%A5%BF%E6%B0%91%E6%97%8F%E5%8D%9A%E7%89%A9%E9%A6%86%EF%BC%9A%E4%BB%8E%E9%93%9C%E9%BC%93%E5%A3%B0%E9%87%8C%E7%9C%8B%E8%A7%81%E5%85%AB%E6%A1%82/",
+    "https://www.wikidata.org/wiki/Q48886574",
+    "https://mapcarta.com/W1006681820",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      108.39777399999998,
+      22.777209
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1006681820",
+    "sourceDocument": "site-reference.json",
+    "note": "The named museum grounds and corroborated Wikidata coordinate identify the current Guangxi Museum of Nationalities. The outdoor ethnic architecture exhibit and nearby scenic park remain distinct."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wk/wkj/guangxi_museum_of_nationalities/models/guangxi-nationalities.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "rim": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.7,
+            "metallic": 0.19
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.2
+          },
+          "panes": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.24
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "bronze-drum-entry",
+      "position": [
+        86,
+        36,
+        107
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "drum-band",
+      "position": [
+        31,
+        8,
+        57
+      ],
+      "lookAt": [
+        0,
+        13,
+        10
+      ],
+      "fov": 55
+    },
+    {
+      "name": "drum-and-wing",
+      "position": [
+        -71,
+        81,
+        -97
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    109,
+    24.799999237060547,
+    95.70000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -53,
+      0,
+      -41.70000076293945
+    ],
+    "max": [
+      56,
+      24.799999237060547,
+      54
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3296,
+    "vertices": 7514,
+    "materials": 5,
+    "bytes": 313284,
+    "sha256": "sha256:ffc75146150679a05a704ec6804509031d835a7d8d79b5aecaaf85b7e550a8c0"
+  }
+}

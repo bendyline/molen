@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.putian_guqiao_drum_tower",
+  "kind": "static-structure",
+  "title": "Guqiao Drum Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.putian_guqiao_drum_tower",
+        "output": "assets/places/ws/wss/putian_guqiao_drum_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4138228af8c5a633829acb25e0b0dcaf9c2b3a09634c17ad6bdd95615106fc52"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/putian-guqiao-drum-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

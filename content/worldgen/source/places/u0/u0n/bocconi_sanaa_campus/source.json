@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bocconi_sanaa_campus",
+  "kind": "static-structure",
+  "title": "Bocconi University SANAA campus",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bocconi_sanaa_campus",
+        "output": "assets/places/u0/u0n/bocconi_sanaa_campus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:9f8feb94e05d2813f54b3699cef7dee4e6c6c9bf7c43ad4d6ced03d2d318b82f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

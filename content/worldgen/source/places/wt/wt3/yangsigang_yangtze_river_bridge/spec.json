@@ -1,0 +1,188 @@
+{
+  "id": "yangsigang_yangtze_river_bridge",
+  "assetId": "molen.worldgen.structure.yangsigang_yangtze_river_bridge",
+  "title": "Yangsigang Yangtze River Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.25637,
+    "latitude": 30.51026
+  },
+  "visualBrief": "Long golden two-level Warren truss deck, two H-shaped concrete towers, two uninterrupted suspension cables and vertical hangers.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +X points southeast from Hanyang to Wuchang. Local +Z is the southwesterly side view."
+  },
+  "sourceFacts": {
+    "publicRouteLengthMeters": 4134.377,
+    "mainSpanMeters": 1700,
+    "cableBackspanMeters": 465,
+    "deckWidthMeters": 32.5,
+    "mainCableSpacingMeters": 28,
+    "completed": 2019
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://english.wuhan.gov.cn/bridge/yangsigang/index.shtml",
+    "https://jtte.chd.edu.cn/cn/article/pdf/preview/10.1016/j.jtte.2024.03.002.pdf#page=5",
+    "https://www.xinhuanet.com/english/2018-11/15/c_137609071.htm",
+    "https://www.xinhuanet.com/english/2019-10/08/c_138456400.htm",
+    "https://www.upc.pbs.bridgemeister.com/bridge.php?bid=3371",
+    "https://www.doka.com/ca/references/asia/Yangsigang",
+    "https://mapcarta.com/W1060275316",
+    "https://whc.unesco.org/en/statesparties/cn"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.25637,
+      30.51026
+    ],
+    "heading": -0.638,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1060275316",
+    "sourceDocument": "site-reference.json",
+    "note": "The public OSM bridge center and separate Bridgemeister point lie on the crossing axis about 480 m apart. Placement anchor uses the OSM label center and the signed heading follows their alignment toward Wuchang. Tower bases, bank abutments and river clearance require geographic checks."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wt3/yangsigang_yangtze_river_bridge/models/golden-double-deck.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "tower": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "truss": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.37,
+            "roughness": 0.56
+          },
+          "cable": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.28,
+            "roughness": 0.63
+          },
+          "road": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.89
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-span",
+      "position": [
+        1270,
+        435,
+        2190
+      ],
+      "lookAt": [
+        0,
+        93,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "wuchang-two-decks",
+      "position": [
+        778,
+        69,
+        116
+      ],
+      "lookAt": [
+        839,
+        95,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "tower-and-cateneries",
+      "position": [
+        -974,
+        390,
+        -600
+      ],
+      "lookAt": [
+        -459,
+        98,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    2657,
+    257.45001220703125,
+    49.099998474121094
+  ],
+  "actualBounds": {
+    "min": [
+      -1328.5,
+      0,
+      -24.549999237060547
+    ],
+    "max": [
+      1328.5,
+      257.45001220703125,
+      24.549999237060547
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7724,
+    "vertices": 17996,
+    "materials": 3,
+    "bytes": 742972,
+    "sha256": "sha256:73ceab380c9c5bee3e6762b7b1f18eff807663723145ef0f26ce14e5d1f7d149"
+  }
+}

@@ -15,25 +15,45 @@ boundary was retrieved from https://api.openstreetmap.org/api/0.6/relation/53747
 It is a visualization dataset, not a navigation database. Building heights and untagged
 taxiway widths are interpreted; aircraft traffic is simulated, not live flight tracking.
 
+`layouts/cells/` adds the mapped aprons of the catalog's other large and medium airports, which
+the Protomaps basemap does not carry (it has their runways, taxiways and buildings, and at most
+an apron's label point). Each layout draws its paved aprons and keeps, undrawn, the buildings
+overlapping them and the taxiway runs beside them, as clearance for parked aircraft. An apron
+belongs to the catalog airport with the nearest runway, within 3 km; unpaved aprons are left
+out. Layouts are sharded by Web Mercator tile at `index.json`'s `layoutLevel` (`layoutCells`)
+and read when the view first nears one. `apron-provenance.json` records the OSM snapshot
+times, the input digest and the counts. Same ODbL-1.0 terms as above.
+
 In the engine repository:
 
 ```sh
 node packages/earth/scripts/import-airports.mjs ../qualla-internal/_c/airports
 node packages/earth/scripts/build-airport-layouts.mjs
+node packages/earth/scripts/fetch-airport-aprons.mjs   # Overpass → .artifacts/airports/osm
+node packages/earth/scripts/build-airport-aprons.mjs
 ```
 
-The second command is offline and reproduces the layout from retained OSM inputs. Airport
+The second command is offline and reproduces the Boeing Field layout from retained OSM inputs.
+The third asks the public Overpass servers for each batch of airports (about 450 batches, a
+few hours) into an ignored cache, resuming where it stopped; the fourth builds the apron
+layouts from that cache offline. Run `build-airport-aprons.mjs` after the first two, since the
+catalog and the hand-built layouts decide which airports it covers. Airport
 data ships in `molen.earth`, outside npm packages. Both Earth hosts enrich the same semantic
 tiles before surface workers, buildings, vegetation exclusions and ambient traffic consume them.
 
 The catalog retains OurAirports' small/medium/large classification. Layouts can override the
 operating profile (`general-aviation`, `regional`, `airline`, `mixed`); Boeing Field is mixed.
 `planAirportApron` chooses flyable types from the entities pack, filters by runway length, and
-fits conservative airframe clearance circles inside mapped apron polygons, away from buildings,
-taxiways, runways, other aircraft and the layout's reserved `activityZones`. Parking positions
-and fleet mix are illustrative, not a record of actual based aircraft or marked parking stands.
+fits aircraft inside mapped apron polygons, away from buildings, taxiways, runways, other aircraft
+and the layout's reserved `activityZones`. It tries conservative clearance circles first: the
+fleet in turn, then the space left with the largest airframe that fits. Last it fills by each
+airframe's real footprint on the shared parked heading, which fits terminal aprons between a
+building line and a taxilane that a 737's circle would not. Up to eight aircraft per apron.
+Parking positions and fleet mix are illustrative, not a record of actual based aircraft or
+marked parking stands. Of the 4,248 airports with apron layouts, about 300 still park none: their
+mapped aprons are crossed by taxilanes or too small for the fleet.
 
 `EarthAirportPopulation` admits at most twelve unclaimed aircraft within 1.8 km of the observer.
 It uses the host's normal aircraft world; boarding transfers ownership of the same entity and
-keeps its original stand empty for that session. New automatic apron population currently has
-detailed layout coverage at Boeing Field. Runway-only airport records never invent apron space.
+keeps its original stand empty for that session. Large and medium airports with mapped aprons
+are populated; runway-only airport records never invent apron space.

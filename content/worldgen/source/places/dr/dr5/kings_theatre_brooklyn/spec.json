@@ -1,0 +1,203 @@
+{
+  "id": "kings_theatre_brooklyn",
+  "assetId": "molen.worldgen.structure.kings_theatre_brooklyn",
+  "title": "Kings Theatre",
+  "category": "theater",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "wikidataId": "Q6413028",
+  "referenceCoordinate": {
+    "longitude": -73.95742,
+    "latitude": 40.64602
+  },
+  "visualBrief": "Warm brick theatre mass and narrow glazed-terracotta entrance with three window arches, pilasters, an ornamental parapet and a deep red marquee.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "World Explorer grade at the mapped Flatbush facade",
+    "note": "+Z faces Flatbush Avenue. +X follows the frontage toward Duryea Place."
+  },
+  "sourceFacts": {
+    "constructedYear": 1929,
+    "rehabilitatedYear": 2015,
+    "streetFacade": "Flatbush Avenue",
+    "floors": 3,
+    "historicBuildingHeightMetersApproximately": 25,
+    "stagehouseDesignHeightMeters": 29.568
+  },
+  "referencePages": [
+    "https://edc.nyc/project/kings-theatre",
+    "https://www.nyc.gov/html/oec/downloads/pdf/dme_projects/11DME003K/11DME003K_FEIS.pdf#page=46",
+    "https://mapcarta.com/W250132955",
+    "https://www.openstreetmap.org/way/250132955",
+    "https://www.nyc.gov/html/oec/downloads/pdf/dme_projects/11DME003K/11DME003K_FEIS.pdf#page=33",
+    "https://www.nyc.gov/html/oec/downloads/pdf/dme_projects/11DME003K/11DME003K_FEIS.pdf#page=14"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -73.95742,
+      40.64602
+    ],
+    "heading": -1.522446940137126,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/250132955",
+    "note": "The retained Kings Theatre front wall faces Flatbush Avenue. The building shell follows the diagonal auditorium and stagehouse.",
+    "elevationMeters": 10.811,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:487e02c4678c9566314fee040ce4d4f1e7176ef66eabc63b20a6b257d0aef17d"
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The terracotta ornament, marquee and service doors use representative exterior detail. Stagehouse height follows the city project section. The site uses retained Mapzen relief at its available source resolution."
+  ],
+  "qaCameras": [
+    {
+      "name": "flatbush-marquee",
+      "position": [
+        -34,
+        17,
+        110
+      ],
+      "lookAt": [
+        -2,
+        9,
+        37
+      ],
+      "fov": 52
+    },
+    {
+      "name": "street-frontage",
+      "position": [
+        -9,
+        7,
+        79
+      ],
+      "lookAt": [
+        -2,
+        9,
+        47
+      ],
+      "fov": 60
+    },
+    {
+      "name": "auditorium-roof",
+      "position": [
+        73,
+        70,
+        -89
+      ],
+      "lookAt": [
+        0,
+        13,
+        4
+      ],
+      "fov": 55
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/dr5/kings_theatre_brooklyn/models/flatbush-palace.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.4,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "glazed": {
+            "slot": "wall",
+            "graph": "terracotta_screen",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.9,
+            "metallic": 0.14
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.32
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.06
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    68.96548843383789,
+    30.548000812530518,
+    91.96807861328125
+  ],
+  "actualBounds": {
+    "min": [
+      -33.694801330566406,
+      -0.9800000190734863,
+      -44.33983612060547
+    ],
+    "max": [
+      35.270687103271484,
+      29.56800079345703,
+      47.62824249267578
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.terracotta_screen",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1654,
+    "vertices": 3376,
+    "materials": 6,
+    "bytes": 145104,
+    "sha256": "sha256:0ff8e8e15ef6ed4261d92adeeb1866b4adf595935347a6a69513a7f66c71a006"
+  }
+}

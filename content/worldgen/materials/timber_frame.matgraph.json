@@ -1,0 +1,183 @@
+{
+  "format": "molen/matgraph@1",
+  "size": [256, 256],
+  "seed": 202,
+  "nodes": [
+    {
+      "id": "panels",
+      "type": "bricks",
+      "params": { "rows": 3, "cols": 4, "mortarWidth": 0.07, "offset": 0 }
+    },
+    {
+      "id": "panel",
+      "type": "bricks",
+      "params": { "rows": 3, "cols": 4, "mortarWidth": 0.07, "offset": 0, "output": "random" }
+    },
+    {
+      "id": "u-part",
+      "type": "levels",
+      "input": "u",
+      "params": { "outMin": 0, "outMax": 0.5714285714285714 }
+    },
+    {
+      "id": "v-part",
+      "type": "levels",
+      "input": "v",
+      "params": { "outMin": 0, "outMax": 0.42857142857142855 }
+    },
+    {
+      "id": "diagonal",
+      "type": "blend",
+      "inputs": { "a": "u-part", "b": "v-part" },
+      "params": { "mode": "add", "factor": 1 }
+    },
+    {
+      "id": "bar",
+      "type": "ramp",
+      "input": "diagonal",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#ffffff" },
+          { "t": 0.012142857142857144, "color": "#ffffff" },
+          { "t": 0.014285714285714287, "color": "#000000" },
+          { "t": 0.1285714285714286, "color": "#000000" },
+          { "t": 0.13071428571428573, "color": "#ffffff" },
+          { "t": 0.14285714285714285, "color": "#ffffff" },
+          { "t": 0.14285714285714285, "color": "#ffffff" },
+          { "t": 0.155, "color": "#ffffff" },
+          { "t": 0.15714285714285717, "color": "#000000" },
+          { "t": 0.2714285714285714, "color": "#000000" },
+          { "t": 0.2735714285714286, "color": "#ffffff" },
+          { "t": 0.2857142857142857, "color": "#ffffff" },
+          { "t": 0.2857142857142857, "color": "#ffffff" },
+          { "t": 0.2978571428571429, "color": "#ffffff" },
+          { "t": 0.3, "color": "#000000" },
+          { "t": 0.41428571428571426, "color": "#000000" },
+          { "t": 0.4164285714285714, "color": "#ffffff" },
+          { "t": 0.42857142857142855, "color": "#ffffff" },
+          { "t": 0.42857142857142855, "color": "#ffffff" },
+          { "t": 0.4407142857142857, "color": "#ffffff" },
+          { "t": 0.4428571428571429, "color": "#000000" },
+          { "t": 0.5571428571428572, "color": "#000000" },
+          { "t": 0.5592857142857143, "color": "#ffffff" },
+          { "t": 0.5714285714285714, "color": "#ffffff" },
+          { "t": 0.5714285714285714, "color": "#ffffff" },
+          { "t": 0.5835714285714285, "color": "#ffffff" },
+          { "t": 0.5857142857142856, "color": "#000000" },
+          { "t": 0.7000000000000001, "color": "#000000" },
+          { "t": 0.7021428571428572, "color": "#ffffff" },
+          { "t": 0.7142857142857143, "color": "#ffffff" },
+          { "t": 0.7142857142857143, "color": "#ffffff" },
+          { "t": 0.7264285714285714, "color": "#ffffff" },
+          { "t": 0.7285714285714285, "color": "#000000" },
+          { "t": 0.8428571428571429, "color": "#000000" },
+          { "t": 0.845, "color": "#ffffff" },
+          { "t": 0.8571428571428571, "color": "#ffffff" },
+          { "t": 0.8571428571428571, "color": "#ffffff" },
+          { "t": 0.8692857142857143, "color": "#ffffff" },
+          { "t": 0.8714285714285713, "color": "#000000" },
+          { "t": 0.9857142857142858, "color": "#000000" },
+          { "t": 0.9878571428571429, "color": "#ffffff" },
+          { "t": 1, "color": "#ffffff" }
+        ]
+      }
+    },
+    {
+      "id": "braced",
+      "type": "threshold",
+      "input": "panel",
+      "params": { "edge": 0.74, "smoothness": 0.002 }
+    },
+    {
+      "id": "brace",
+      "type": "blend",
+      "inputs": { "a": "bar", "b": "braced" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    { "id": "unbraced", "type": "invert", "input": "brace" },
+    {
+      "id": "infill",
+      "type": "blend",
+      "inputs": { "a": "panels", "b": "unbraced" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "faces",
+      "type": "ramp",
+      "input": "infill",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#66513f" },
+          { "t": 0.5, "color": "#66513f" },
+          { "t": 0.56, "color": "#f6f1e7" },
+          { "t": 1, "color": "#f6f1e7" }
+        ]
+      }
+    },
+    { "id": "u", "type": "gradient", "params": { "kind": "linear", "angleDeg": 0 } },
+    { "id": "v", "type": "gradient", "params": { "kind": "linear", "angleDeg": 90 } },
+    {
+      "id": "u-fold",
+      "type": "ramp",
+      "input": "u",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#000000" },
+          { "t": 0.5, "color": "#ff0000" },
+          { "t": 1, "color": "#000000" }
+        ]
+      }
+    },
+    {
+      "id": "v-fold",
+      "type": "ramp",
+      "input": "v",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#000000" },
+          { "t": 0.5, "color": "#00ff00" },
+          { "t": 1, "color": "#000000" }
+        ]
+      }
+    },
+    {
+      "id": "fold",
+      "type": "blend",
+      "inputs": { "a": "u-fold", "b": "v-fold" },
+      "params": { "mode": "add", "factor": 1 }
+    },
+    { "id": "stretch", "type": "const", "params": { "value": [1, 1, 0, 1] } },
+    {
+      "id": "fiber-uv",
+      "type": "blend",
+      "inputs": { "a": "fold", "b": "stretch" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "fiber-noise",
+      "type": "noise",
+      "params": { "kind": "simplex", "octaves": 2, "scale": 11, "seedOffset": 31 },
+      "input": "fiber-uv"
+    },
+    {
+      "id": "fiber",
+      "type": "levels",
+      "input": "fiber-noise",
+      "params": { "outMin": 0.93, "outMax": 1 }
+    },
+    {
+      "id": "out",
+      "type": "blend",
+      "inputs": { "a": "faces", "b": "fiber" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    { "id": "rough", "type": "const", "params": { "value": 0.9 } },
+    {
+      "id": "normal",
+      "type": "height-to-normal",
+      "input": "infill",
+      "params": { "strength": 0.009 }
+    }
+  ],
+  "outputs": { "baseColor": "out", "roughness": "rough", "normal": "normal" }
+}

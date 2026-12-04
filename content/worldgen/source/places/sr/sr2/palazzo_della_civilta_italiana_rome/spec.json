@@ -1,0 +1,165 @@
+{
+  "id": "palazzo_della_civilta_italiana_rome",
+  "assetId": "molen.worldgen.structure.palazzo_della_civilta_italiana_rome",
+  "title": "Palazzo della Civiltà Italiana",
+  "category": "exhibition palace",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.4653083,
+    "latitude": 41.8366833
+  },
+  "sourceFacts": {
+    "inaugurated": 1940,
+    "rowsOfArches": 6,
+    "archesPerRow": 9,
+    "squareBaseWidthMeters": 51.6,
+    "publishedTotalHeightMeters": 68
+  },
+  "visualBrief": "Four equal pale travertine elevations. Six rows of nine recessed arches on each face. Raised podium and broad opposing ceremonial stairs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The principal draft axis faces the EUR civic approach toward the east-southeast.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://turismoroma.it/en/node/1269",
+    "https://www.turismoroma.it/en/node/18586",
+    "https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana",
+    "https://www.comunidad.madrid/en/sites/default/files/aud/cultura/matter_hoja_de_sala_single_eng.pdf#page=10",
+    "https://whc.unesco.org/en/list/091/maps/",
+    "https://whc.unesco.org/en/list/1708/maps/",
+    "https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana",
+    "https://whc.unesco.org/en/list/091/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The 68 m figure describes the complete composition. Published height readings vary by base datum. Shell height and ceremonial podium are separately modeled from the visible proportions.",
+    "Survey the finished floor and the opposite stairs before choosing a terrain datum. The crown has an unlettered stone fascia."
+  ],
+  "qaCameras": [
+    {
+      "name": "civic plaza and arcades",
+      "position": [
+        95,
+        88,
+        123
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "opposite stair and facades",
+      "position": [
+        -97,
+        73,
+        -110
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "recessed travertine arches",
+      "position": [
+        40,
+        17,
+        80
+      ],
+      "lookAt": [
+        0,
+        27,
+        7
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sr/sr2/palazzo_della_civilta_italiana_rome/models/palazzo-civilta.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "white": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "step": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "recess": {
+            "localRef": "palette:#ffffff",
+            "name": "shadowed loggia interior",
+            "slot": "window",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    74,
+    54.79999923706055,
+    88.77999877929688
+  ],
+  "actualBounds": {
+    "min": [
+      -37,
+      0,
+      -44.38999938964844
+    ],
+    "max": [
+      37,
+      54.79999923706055,
+      44.38999938964844
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10544,
+    "vertices": 21064,
+    "materials": 4,
+    "bytes": 887612,
+    "sha256": "sha256:01afe96761083dca720ab37ee0b380b77330aad8251acdf7a5bf814e4a05b67f"
+  }
+}

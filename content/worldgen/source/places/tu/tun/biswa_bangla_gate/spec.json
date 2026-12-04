@@ -1,0 +1,187 @@
+{
+  "id": "biswa_bangla_gate",
+  "assetId": "molen.worldgen.structure.biswa_bangla_gate",
+  "title": "Biswa Bangla Gate",
+  "category": "observation-structure",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 88.4716628,
+    "latitude": 22.5788545
+  },
+  "visualBrief": "Two intersecting white steel catenary arches, a circular glazed skywalk, four separated feet and two exterior spiral access stairs.",
+  "size": [
+    60.10112762451172,
+    55,
+    66.27608489990234
+  ],
+  "actualBounds": {
+    "min": [
+      -30.05056381225586,
+      0,
+      -33.13804244995117
+    ],
+    "max": [
+      30.05056381225586,
+      55,
+      33.13804244995117
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z along an approximate street axis for preview",
+    "origin": "Intersection center at ground level"
+  },
+  "sourceFacts": {
+    "archHeightMeters": 55,
+    "galleryDiameterMeters": 60,
+    "walkwayHeightMeters": 25
+  },
+  "geometrySource": "Original deterministic construction from operator dimensions and exterior photographs.",
+  "materialMethod": "Metric shared surfaces for painted steel, trim, concrete and roof membrane. Local grey-green glazing.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.biswabanglagatekolkata.in/gate.php",
+    "https://www.wbhidcoltd.com/gallery/biswa-bangla-gate",
+    "https://commons.wikimedia.org/wiki/File:Biswa_Bangla_Gate_in_Kolkata_01.jpg",
+    "https://www.coordinatesfinder.com/coordinates/2044719-biswa-bangla-gate-kolkata",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      88.4716628,
+      22.5788545
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.coordinatesfinder.com/coordinates/2044719-biswa-bangla-gate-kolkata",
+    "note": "Approximate venue point. Heading and the four traffic-island positions need native verification."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tun/biswa_bangla_gate/models/biswa-bangla-gate.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.51,
+            "metallic": 0.17
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.44,
+            "metallic": 0.38
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23,
+            "metallic": 0.24
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.81,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The published 55 m arch height, 60 m gallery diameter and 25 m walkway height set scale. Arch profile, section widths, foundations, access and finish details are exterior approximations.",
+    "The gate, ring and visible access cores are included. The intersection, interiors and lettering are outside the model scope.",
+    "The reference point is approximate. Heading, street clearance and terrain fit await native placement review."
+  ],
+  "qaCameras": [
+    {
+      "name": "street-approach",
+      "position": [
+        14,
+        8,
+        101
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "opposite-quadrants",
+      "position": [
+        -86,
+        44,
+        -98
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "ring-void",
+      "position": [
+        63,
+        138,
+        -62
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 39
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6348,
+    "vertices": 14940,
+    "materials": 5,
+    "bytes": 617252,
+    "sha256": "sha256:90774dbd67e1c2d0ba3f9ce79ec26416939d666164caec48d04bb70f0202e77a"
+  }
+}

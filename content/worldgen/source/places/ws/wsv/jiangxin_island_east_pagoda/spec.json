@@ -1,0 +1,179 @@
+{
+  "id": "jiangxin_island_east_pagoda",
+  "assetId": "molen.worldgen.structure.jiangxin_island_east_pagoda",
+  "title": "Jiangxin Island East Pagoda",
+  "category": "pagoda",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.6445,
+    "latitude": 28.03046
+  },
+  "visualBrief": "A roofless six-sided seven-tier brick pagoda with narrow arched niches and historic trees growing at the broken crest.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the draft opening axis. Verify the protected hill footing and east tower face rotation at the river site."
+  },
+  "sourceFacts": {
+    "sitePart": "eastern island tower",
+    "masonryHeightMeters": 28,
+    "baseDiameterMeters": 8.4,
+    "faces": 6,
+    "levels": 7
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.lucheng.gov.cn/module/download/downfile.jsp?classid=0&filename=86b7b6300c1b4599b6677b48cdf9047c.pdf#page=47",
+    "https://you.ctrip.com/sight/wenzhou153/16188.html",
+    "https://news.66wz.com/system/2025/02/28/105674334.shtml",
+    "https://mapcarta.com/N1941233415",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.6445,
+      28.03046
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/1941233415",
+    "sourceDocument": "site-reference.json",
+    "note": "Named OSM East Tower node isolates the historic tower from its separately placed West counterpart. Both are on Jiangxin Island."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsv/jiangxin_island_east_pagoda/models/jiangxin-island-east-pagoda.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.95
+          },
+          "ledge": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "trunk": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "leaf": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "brick-island-tower",
+      "position": [
+        32,
+        19,
+        56
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "aged-brick-and-openings",
+      "position": [
+        14,
+        5,
+        31
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "east-tower-crest",
+      "position": [
+        -22,
+        38,
+        -34
+      ],
+      "lookAt": [
+        0,
+        23,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    7.274613380432129,
+    32.359901428222656,
+    8.399999618530273
+  ],
+  "actualBounds": {
+    "min": [
+      -3.6373066902160645,
+      0,
+      -4.199999809265137
+    ],
+    "max": [
+      3.6373066902160645,
+      32.359901428222656,
+      4.199999809265137
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4464,
+    "vertices": 9446,
+    "materials": 4,
+    "bytes": 396404,
+    "sha256": "sha256:f90074340e286032ec5b044c61a25a17a32d83fb13ac1e6ea0a6597a3b550d5b"
+  }
+}

@@ -228,7 +228,8 @@ describe('road separation requests', () => {
     // Points as they were given, way after way.
     expect([...made.points.subarray(0, 4)]).toEqual([0.05, 0.5, 0.3, 0.5]);
     expect([...made.wayEnds.subarray(4, 7)]).toEqual([10, 13, 15]);
-    expect(roadSeparationRequestTransfer(made)).toHaveLength(3);
+    expect(made.portals).toHaveLength(0);
+    expect(roadSeparationRequestTransfer(made)).toHaveLength(4);
     // Without a bridge that takes part there is nothing to grade.
     const plain = new RoadSeparationPacker();
     expect(
@@ -350,6 +351,45 @@ describe('road separation requests', () => {
     expect(roadSeparationCellRange(result, -1e6, -1e6)).toEqual([0, 0]);
     expect(roadSeparationTransfer(result)).toHaveLength(8);
     expect(new Set(roadSeparationTransfer(result)).size).toBe(8);
+  });
+
+  it('carries the portals of tunnels, which take no part, so a deck ending at one lands there', () => {
+    // A bridge from a road on the west to a tunnel's portal at u = 0.6, which the tunnel enters.
+    const road = way([
+      [0.05, 0.5],
+      [0.3, 0.5],
+    ]);
+    const deck = way(
+      [
+        [0.3, 0.5],
+        [0.6, 0.5],
+      ],
+      { bridge: true },
+    );
+    const tunnel = way(
+      [
+        [0.6, 0.5],
+        [0.9, 0.5],
+      ],
+      { tunnel: true },
+    );
+    const end = (portals: boolean): number => {
+      const packer = new RoadSeparationPacker();
+      for (const feature of [road, deck, tunnel])
+        if (!packer.add(feature, feature.lines[0] as TerrainSemanticPoint[]) && portals)
+          packer.addPortals(feature.lines[0] as TerrainSemanticPoint[]);
+      packer.endOwn();
+      const made = request(packer);
+      expect(made.portals).toHaveLength(portals ? 4 : 0);
+      const result = finish(gradeRoadSeparationSteps(made, ORIGIN, SIZE, hillside));
+      const k = [...result.profiled].indexOf(1);
+      return roadSeparationProfile(result, k).at(-1)?.elevation ?? Number.NaN;
+    };
+    const x = ORIGIN[0] + 0.6 * SIZE,
+      z = ORIGIN[1] + 0.5 * SIZE;
+    // Free, the end stood a clearance over the ground; at the portal, on the road's pavement.
+    expect(end(false)).toBeGreaterThan(hillside(x, z) + 5);
+    expect(end(true)).toBeCloseTo(hillside(x, z) + 0.32, 0);
   });
 
   it('grades nothing without a bridge that takes part, and says so with empty arrays', () => {

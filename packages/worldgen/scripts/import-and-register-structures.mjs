@@ -1,4 +1,8 @@
-/** Serialize shared index mutations across concurrent structure-authoring lanes. */
+/**
+ * Serialize shared index mutations across concurrent structure-authoring lanes: import the
+ * selected models, then register their landmark previews. `--import-only` stops after the import,
+ * for reusable category models (attractions) that have no landmark preview.
+ */
 import { spawn } from 'node:child_process';
 import { mkdir, open, readFile, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -7,6 +11,7 @@ import { structureImportArgs } from './structure-collections.mjs';
 import { root } from './structure-model-files.mjs';
 
 const args = structureImportArgs(process.argv.slice(2));
+const importOnly = process.argv.includes('--import-only');
 const path = resolve(root, '.artifacts/structure-model-registration.lock');
 await mkdir(resolve(root, '.artifacts'), { recursive: true });
 let lock;
@@ -49,7 +54,7 @@ try {
     JSON.stringify({ pid: process.pid, ids: args[0].slice(6), started: new Date().toISOString() }),
   );
   await run('packages/worldgen/scripts/import-structure-models.mjs');
-  await run('packages/worldgen-earth/scripts/register-landmark-previews.mjs');
+  if (!importOnly) await run('packages/worldgen-earth/scripts/register-landmark-previews.mjs');
 } finally {
   await lock.close();
   await unlink(path);

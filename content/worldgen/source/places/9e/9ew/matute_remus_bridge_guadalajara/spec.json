@@ -1,0 +1,241 @@
+{
+  "id": "matute_remus_bridge_guadalajara",
+  "assetId": "molen.worldgen.structure.matute_remus_bridge_guadalajara",
+  "title": "Puente Matute Remus",
+  "category": "bridge",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -103.39377,
+    "latitude": 20.66485
+  },
+  "visualBrief": "Cable-stayed road crossing · Slender pair of steel pylons joined by transverse framing · Long divided road approaches",
+  "size": [
+    31.15999984741211,
+    42.71983480453491,
+    347.3999938964844
+  ],
+  "actualBounds": {
+    "min": [
+      -15.579999923706055,
+      -2.5999999046325684,
+      -173.6999969482422
+    ],
+    "max": [
+      15.579999923706055,
+      40.119834899902344,
+      173.6999969482422
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows Lázaro Cárdenas toward the southeast",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Design team records a 165 m joined cable-stayed length, 40 m pair of pylons, 96 stays, 5 m separation of ordinary approach decks and nearby 45 m box-girder spans.",
+    "Municipality describes a central pylon group and gives the alternative rounded figures 170 and 930 m. The model uses the design-team clear span and excludes the more distant ramps."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://archinect.com/echaurimoralesarquitectos/project/puente-matute-remus",
+    "https://tequiero.guadalajara.gob.mx/lugares/puente-matute-remus",
+    "https://mapcarta.com/W623839145",
+    "https://mapcarta.com/W1380345765",
+    "https://mapcarta.com/N8401067819",
+    "https://whc.unesco.org/en/list/815/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -103.39377,
+      20.66485
+    ],
+    "heading": 1.0165616340812567,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N8401067819",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The map point is the named central bridge attraction. The 165 m cable-stayed structure and two immediate box-girder spans per side are modeled. The remaining ramp connections stay host roads."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Bridge elevations and fan anchor coordinates are approximations. Includes central joined deck and four nearby 45 m spans. Far approaches, park, road markings below bridge and foundations beyond visible footing volumes remain separate."
+  ],
+  "qaCameras": [
+    {
+      "name": "divided-deck-and-stay-fans",
+      "position": [
+        237,
+        116,
+        248
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "paired-pylons-and-joined-span",
+      "position": [
+        46,
+        23,
+        48
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "west-approaches-and-piers",
+      "position": [
+        -116,
+        56,
+        -197
+      ],
+      "lookAt": [
+        0,
+        10,
+        -48
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9e/9ew/matute_remus_bridge_guadalajara/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91
+      },
+      "girders": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.87
+      },
+      "stripe": {
+        "slot": "trim",
+        "localRef": "palette:#c4bf9a",
+        "name": "Muted roadway striping",
+        "roughness": 0.76
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "girders": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#c4bf9a",
+            "name": "Muted roadway striping",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "girders": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87
+          },
+          "stripe": {
+            "slot": "trim",
+            "localRef": "palette:#c4bf9a",
+            "name": "Muted roadway striping",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3172,
+    "vertices": 6344,
+    "materials": 5,
+    "bytes": 269696,
+    "sha256": "sha256:2005cfd0c5199ff717c770df4b756136e4c956903e883993a1bf8adb8c1058db"
+  }
+}

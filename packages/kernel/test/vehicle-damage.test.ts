@@ -101,6 +101,44 @@ it('rolls over paint and creases low on the tire, and still stops at a wall high
   expect(drive(touch((p) => p.center[1] ?? 0))).toBeLessThan(5);
 });
 
+it('slides a panel over a surface it lies on without being thrown sideways by it', () => {
+  // Rolling down a 10% grade, the doors brush a road that leans a few degrees across: the
+  // plane the car is solved in comes down onto it at 0.4 m/s. That is the road's to carry, not
+  // a push. Answered with the horizontal part of the normal alone, it took that approach
+  // divided by the lean's tiny sideways share, as sideways speed: tens of meters a second.
+  const lean = Math.hypot(0.05, 1);
+  const downhill: VehicleEnvironment = {
+    groundHeight: (_x, z) => -0.1 * z,
+    contacts: (probes) =>
+      probes
+        .filter((p) => p.part.startsWith('door'))
+        .map((p) => ({
+          part: p.part,
+          point: [
+            p.center[0] - (0.05 / lean) * p.radius,
+            p.center[1] - p.radius / lean,
+            p.center[2],
+          ],
+          normal: [0.05 / lean, 1 / lean, 0],
+          depth: 0.01,
+        })),
+  };
+  let result = {
+    transform: {
+      pos: [0, 0, 0],
+      rot: [Math.sin(Math.atan(0.1) / 2), 0, 0, Math.cos(Math.atan(0.1) / 2)],
+    } as TransformData,
+    state: { ...initialVehicleState(), speed: 4, pitch: Math.atan(0.1) },
+  };
+  for (let i = 0; i < 60; i++) {
+    result = stepVehicle(result.transform, result.state, input, spec, 1 / 60, downhill);
+    expect(Math.abs(result.state.lateralSpeed ?? 0)).toBeLessThan(0.2);
+    expect(Math.abs(result.state.yawRate ?? 0)).toBeLessThan(0.1);
+    expect(result.state.speed).toBeLessThan(6);
+  }
+  expect(result.state.speed).toBeGreaterThan(3.5);
+});
+
 it('a gentle bump does not detach panels and losing driven wheels reduces acceleration and steering', () => {
   const gentle = stepVehicle(
     pose,

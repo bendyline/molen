@@ -1,0 +1,190 @@
+{
+  "id": "hebei_art_center",
+  "assetId": "molen.worldgen.structure.hebei_art_center",
+  "title": "Hebei Art Center",
+  "category": "theatre",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.47543,
+    "latitude": 38.03572
+  },
+  "visualBrief": "A short, curving theatre building with staggered white roof eaves and cool blue glazed frontage.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the public culture plaza. Confirm east-west heading and canopy extent separate from neighboring commercial towers."
+  },
+  "sourceFacts": {
+    "opened": 1999,
+    "modelScope": "theatre building"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://whly.hebei.gov.cn/c/2026-02-05/584153.html",
+    "https://m.baike.com/wikiid/5374367786239280278",
+    "https://mapcarta.com/W593853646",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.47543,
+      38.03572
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/593853646",
+    "sourceDocument": "site-reference.json",
+    "note": "Map feature identifies the provincial theatre building on Yuhua West Road. The adjoining hotel is independent."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwc/hebei_art_center/models/hebei-art-center.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.79
+          },
+          "fair": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.81
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.92
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "white-theatre-canopies",
+      "position": [
+        94,
+        29,
+        126
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "glazed-entrance",
+      "position": [
+        34,
+        8,
+        65
+      ],
+      "lookAt": [
+        0,
+        12,
+        12
+      ],
+      "fov": 55
+    },
+    {
+      "name": "theatre-roof-sequence",
+      "position": [
+        -81,
+        77,
+        -110
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    164,
+    25.237443923950195,
+    112.29000091552734
+  ],
+  "actualBounds": {
+    "min": [
+      -82,
+      0,
+      -58.150001525878906
+    ],
+    "max": [
+      82,
+      25.237443923950195,
+      54.13999938964844
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5686,
+    "vertices": 13380,
+    "materials": 6,
+    "bytes": 553608,
+    "sha256": "sha256:251aec310a04384def41c273b9b467be10fa2a619a3b1a4a0426c6b1fbbc22c4"
+  }
+}

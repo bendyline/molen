@@ -1,0 +1,154 @@
+{
+  "id": "attraction_sculpture_ribbon",
+  "assetId": "molen.worldgen.structure.attraction_sculpture_ribbon",
+  "title": "Loop",
+  "category": "sculpture",
+  "quality": "medium-fi-exterior",
+  "visualBrief": "A glossy red ribbon rises from a dark disk, turns edge-on at one shoulder and rolls its broad face over the crown in a single half-twist.",
+  "size": [
+    3.28,
+    4.57,
+    2.14
+  ],
+  "actualBounds": {
+    "min": [
+      -1.5254617929458618,
+      -0.4000000059604645,
+      -0.7931559085845947
+    ],
+    "max": [
+      1.754603385925293,
+      4.16799259185791,
+      1.3453235626220703
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Y=0 is the center of the round pad at garden grade. The footing reaches -0.4 m and the crown leans toward the +Z approach."
+  },
+  "scaleBasis": "The loop is about 4.2 m tall and 3.2 m across, formed from a 0.70 m wide, 0.05 m thick band. The 1.2 m steel plate stands 0.04 m above a 1.6 m concrete pad with 0.08 m of exposed height.",
+  "referencePages": [],
+  "geometrySource": "Original deterministic Molen mesh from common construction vocabulary for the type; no reference picture, third-party mesh or image is used or embedded.",
+  "sourceLicense": "Original geometry under repository license.",
+  "appearance": {
+    "standard": "docs-src/guide/medium-fi.md",
+    "colorEncoding": "sRGB palette decoded to linear COLOR_0",
+    "palette": {
+      "ribbon": "#c8262c",
+      "plate": "#3b3f44",
+      "concrete": "#bdb8ae"
+    }
+  },
+  "materialMethod": "Shared material-graph references in GLB material extras with metric repeat UVs; original vertex colors supply tints. Water is a local smooth PBR material. The standalone GLB keeps portable PBR fallback materials; no texture is copied into it.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        2
+      ],
+      "projection": "cylindrical"
+    }
+  ],
+  "animation": "Static; no animation clips.",
+  "hostPlacement": {
+    "assetId": "molen.worldgen.structure.attraction_sculpture_ribbon",
+    "footprint": [
+      3.28,
+      2.14
+    ],
+    "footprintBounds": [
+      [
+        -1.53,
+        -0.79
+      ],
+      [
+        1.75,
+        1.35
+      ]
+    ],
+    "height": 4.17,
+    "buriedDepth": 0.4,
+    "scale": 1,
+    "ground": {
+      "footprint": [
+        3.41,
+        2.59
+      ],
+      "fit": "max"
+    },
+    "maxRelief": 0.4,
+    "minLevel": "The override’s own minLevel (tile level 11 by default), as for any catalogued structure.",
+    "overrideSize": [
+      7,
+      7
+    ],
+    "surface": "grass",
+    "notes": "Set the pad at lawn level and leave room to circle the work. The opening faces the +Z approach."
+  },
+  "limitations": [
+    "Static garden sculpture. The weld is represented by the band entering the plate.",
+    "A generic type study, not a measured replica. Collision is the importer’s convex hull of the whole model."
+  ],
+  "reviewStatus": "medium-fi review in medium-fi-report.json; see README",
+  "importOptions": {
+    "optimize": false
+  },
+  "importReason": "Preserve the shared-surface UVs, vertex tints and slender ironwork; the registered runtime LOD job derives the detail levels.",
+  "qaCameras": [
+    {
+      "name": "eye-30m",
+      "position": [
+        0,
+        1.7,
+        30
+      ],
+      "lookAt": [
+        0,
+        2.15,
+        0.5
+      ]
+    },
+    {
+      "name": "under-the-loop",
+      "position": [
+        -1.8,
+        1.7,
+        2.4
+      ],
+      "lookAt": [
+        0,
+        2.85,
+        0.55
+      ]
+    },
+    {
+      "name": "aerial-300m",
+      "position": [
+        150,
+        120,
+        230
+      ],
+      "lookAt": [
+        0,
+        2.1,
+        0.5
+      ],
+      "reviewLod": "skyline"
+    }
+  ],
+  "mediumFiContext": {
+    "scale": 0.35,
+    "neighborStyle": "molen.worldgen.generic.house"
+  },
+  "mesh": {
+    "triangles": 2592,
+    "vertices": 5232,
+    "materials": 2,
+    "bytes": 221360,
+    "sha256": "sha256:273b3a01bee25affea3618e0f5699461e9663813a1aa7ba0597e3a13091d29e9"
+  }
+}

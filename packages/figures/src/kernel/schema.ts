@@ -29,13 +29,14 @@ export const FIGURE_MODES: readonly FigureMode[] = [
   'jump',
   'fall',
   'sit',
+  'swim',
   'custom',
 ];
 
 const num = z.number();
 const vec3 = z.array(num).length(3);
 const quat = z.array(num).length(4);
-const modeEnum = z.enum(['idle', 'walk', 'run', 'jump', 'fall', 'sit', 'custom']);
+const modeEnum = z.enum(['idle', 'walk', 'run', 'jump', 'fall', 'sit', 'swim', 'custom']);
 
 const figureSchema = z.strictObject({
   ...figureDescriptorFields,

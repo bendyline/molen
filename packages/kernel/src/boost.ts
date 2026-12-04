@@ -1,4 +1,4 @@
-import type { JsonObject } from '@bendyline/molen-schema';
+import type { EntityId, JsonObject } from '@bendyline/molen-schema';
 import { type ComponentType, defineComponent } from './component';
 import type { World } from './world';
 
@@ -6,17 +6,19 @@ export interface BoostModeData extends JsonObject {
   enabled: boolean;
 }
 
-/** World-wide travel assist. Author one on a scene's settings entity. */
+/**
+ * 4× travel assist for one traveller, usually the player. It sits on the traveller's own entity
+ * and boosts that entity's movement and any vehicle it drives. Everyone else keeps normal speed.
+ */
 export const BoostMode: ComponentType<BoostModeData> = defineComponent<BoostModeData>('boostMode');
 
-export function isBoostMode(world: World): boolean {
-  return world.query(BoostMode).first()?.[1].enabled ?? false;
+/** Whether this entity travels boosted. */
+export function isBoostMode(world: World, entity: EntityId): boolean {
+  return world.get(entity, BoostMode)?.enabled ?? false;
 }
 
-/** Stored in ECS state so checkpoints and replay preserve the mode. */
-export function setBoostMode(world: World, enabled: boolean): void {
-  const existing = world.query(BoostMode).first();
-  if (existing) {
-    if (existing[1].enabled !== enabled) world.set(existing[0], BoostMode, { enabled });
-  } else if (enabled) world.spawnRaw({ boostMode: { enabled } });
+/** Stored in ECS state so checkpoints and replay preserve the mode. The entity must exist. */
+export function setBoostMode(world: World, entity: EntityId, enabled: boolean): void {
+  const existing = world.get(entity, BoostMode);
+  if (existing ? existing.enabled !== enabled : enabled) world.set(entity, BoostMode, { enabled });
 }

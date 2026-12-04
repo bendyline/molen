@@ -81,6 +81,12 @@ export interface WorldOptions {
   /** Late-command policy (command.tick <= currentTick). Default 'rewrite'. */
   lateCommands?: LateCommandPolicy;
   /**
+   * Keep emitted events for the next `takeDelta` (default true). A host that never takes deltas,
+   * such as a main-thread view that draws the live world, sets false: otherwise every event the
+   * world emits is kept for its whole life. Handlers registered with `on` hear events either way.
+   */
+  retainEvents?: boolean;
+  /**
    * Which content the world is built from (see ContentIdentity). Recorded in keyframes next to
    * the state hash, never in it; loading a keyframe with different content fails by name.
    */
@@ -124,6 +130,7 @@ export class World {
   readonly dt: number;
   private readonly devFreeze: boolean;
   private readonly validateSpawn: boolean;
+  private readonly retainEvents: boolean;
   private readonly componentDefaultFactories = new Map(snapshotComponentDefaults());
 
   private _tick = 0;
@@ -184,6 +191,7 @@ export class World {
     this.seed = opts?.seed ?? 0;
     this.devFreeze = opts?.devFreeze ?? true;
     this.validateSpawn = opts?.validateSpawn ?? this.devFreeze;
+    this.retainEvents = opts?.retainEvents ?? true;
     this.rng = createRng(this.seed);
     for (const [name, value] of Object.entries(opts?.defaults ?? {})) {
       const data = deepFreeze(cloneJson(value));
@@ -603,7 +611,7 @@ export class World {
 
   emit(type: string, payload: JsonValue): void {
     const event: EngineEvent = { type, payload: cloneJson(payload) };
-    this.tickEvents.push(event);
+    if (this.retainEvents) this.tickEvents.push(event);
     const ctx = this.ctx();
     for (const handler of this.eventHandlers.get(type) ?? []) handler(event, ctx);
     for (const handler of this.eventHandlers.get('*') ?? []) handler(event, ctx);

@@ -1,0 +1,40 @@
+{
+  "format": "molen/controller@1",
+  "id": "standard-gamepad",
+  "name": "Gamepad",
+  "kind": "gamepad",
+  "match": [{ "mapping": "standard" }],
+  "controls": [
+    { "id": "left-x", "label": "Left stick left / right", "type": "stick", "rest": "center" },
+    { "id": "left-y", "label": "Left stick up / down", "type": "stick", "rest": "center" },
+    { "id": "right-x", "label": "Right stick left / right", "type": "stick", "rest": "center" },
+    { "id": "right-y", "label": "Right stick up / down", "type": "stick", "rest": "center" },
+    { "id": "south", "label": "Bottom button (A, Cross)", "type": "button", "button": 0 },
+    { "id": "east", "label": "Right button (B, Circle)", "type": "button", "button": 1 },
+    { "id": "west", "label": "Left button (X, Square)", "type": "button", "button": 2 },
+    { "id": "north", "label": "Top button (Y, Triangle)", "type": "button", "button": 3 },
+    { "id": "left-bumper", "label": "Left bumper", "type": "button", "button": 4 },
+    { "id": "right-bumper", "label": "Right bumper", "type": "button", "button": 5 },
+    { "id": "left-trigger", "label": "Left trigger", "type": "button", "button": 6 },
+    { "id": "right-trigger", "label": "Right trigger", "type": "button", "button": 7 },
+    { "id": "back", "label": "Back, Select or Share", "type": "button", "button": 8 },
+    { "id": "start", "label": "Start, Menu or Options", "type": "button", "button": 9 },
+    { "id": "left-stick", "label": "Left stick press", "type": "button", "button": 10 },
+    { "id": "right-stick", "label": "Right stick press", "type": "button", "button": 11 },
+    { "id": "dpad-up", "label": "D-pad up", "type": "button", "button": 12 },
+    { "id": "dpad-down", "label": "D-pad down", "type": "button", "button": 13 },
+    { "id": "dpad-left", "label": "D-pad left", "type": "button", "button": 14 },
+    { "id": "dpad-right", "label": "D-pad right", "type": "button", "button": 15 },
+    { "id": "home", "label": "Home or Guide", "type": "button", "button": 16 }
+  ],
+  "layouts": [
+    {
+      "numbering": "explicit",
+      "axes": { "left-x": 0, "left-y": 1, "right-x": 2, "right-y": 3 }
+    }
+  ],
+  "status": "verified",
+  "recommended": "defaults",
+  "sources": ["https://www.w3.org/TR/gamepad/#remapping"],
+  "notes": "Any device the browser lays out as the standard gamepad (Xbox, PlayStation, Switch Pro and most modern pads). Molen's default bindings are written for this layout, so it keeps them; the description only names the controls."
+}

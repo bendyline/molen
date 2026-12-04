@@ -1,0 +1,253 @@
+{
+  "id": "qingdao_citizen_fitness_stadium",
+  "assetId": "molen.worldgen.structure.qingdao_citizen_fitness_stadium",
+  "title": "Qingdao Citizen Fitness Center stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.2147278,
+    "latitude": 36.2319904
+  },
+  "visualBrief": "The Haizhisha stadium's silver spiralling skin and saddle-shaped roof surround an open bowl of blue and yellow seats and a blue track.",
+  "size": [
+    288.3999938964844,
+    50.26023483276367,
+    308.79998779296875
+  ],
+  "actualBounds": {
+    "min": [
+      -144.1999969482422,
+      0,
+      -154.39999389648438
+    ],
+    "max": [
+      144.1999969482422,
+      50.26023483276367,
+      154.39999389648438
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+Z roughly south along the playing field",
+    "front": "+Z south toward the adjoining sea-view platform",
+    "origin": "Ground beneath the stadium-specific mapped point"
+  },
+  "sourceFacts": {
+    "address": "318 Huoju Road, Shangma, Chengyang District",
+    "designer": "Architecture & Engineers of Southeast University",
+    "completionYear": 2018,
+    "stadiumCapacity": 60000,
+    "stadiumGrossAreaSquareMeters": 140000,
+    "trackColor": "blue"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.archdaily.com/953874/qingdao-citizen-fitness-center-architecture-and-engineers-of-southeast-university",
+    "https://sciencepublishinggroup.com/article/10.11648/j.eas.20190405.12",
+    "https://deco.cscec.com/xwzx/jtkx/201810/2890501.html",
+    "https://epaper.qingdaonews.com/html/qdzb/20180919/qdzb1219738.html",
+    "https://www.amap.com/place/B0FFHCWRBW",
+    "https://mapcarta.com/W966627394",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.2147278,
+      36.2319904
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.amap.com/place/B0FFHCWRBW",
+    "note": "Amap stadium-specific point [120.219808,36.232149] was converted from GCJ-02 to approximate WGS84 within the OSM campus way 966627394. Model +Z is approximately south toward the adjacent campus platform, with the field axis interpreted from the campus plan. Exact stadium polygon, surveyed bearing and z15 tile 27326/12841 are absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original geometry depicts the open stadium only. The separate shell-like gymnasium and training grounds are outside scope.",
+    "Exterior spiral panels, seat block dimensions and elevations are estimated from architecture and aerial views.",
+    "Native field axis and raised-platform contact remain unverified."
+  ],
+  "qaCameras": [
+    {
+      "name": "spiraling-shell-and-plaza",
+      "position": [
+        131,
+        15,
+        163
+      ],
+      "lookAt": [
+        0,
+        22,
+        85
+      ],
+      "fov": 67
+    },
+    {
+      "name": "blue-track-and-stands",
+      "position": [
+        -82,
+        46,
+        72
+      ],
+      "lookAt": [
+        0,
+        12,
+        -4
+      ],
+      "fov": 76
+    },
+    {
+      "name": "saddle-roof-and-bowl",
+      "position": [
+        29,
+        275,
+        99
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 61
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwm/qingdao_citizen_fitness_stadium/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.57,
+        "metallic": 0.17
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.18
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#5d7173",
+        "name": "Entry glazing",
+        "roughness": 0.4,
+        "metallic": 0.14
+      },
+      "seat": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "Blue and yellow stand sectors",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "turf": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "name": "Field and track surfaces",
+        "roughness": 0.92,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.57,
+            "metallic": 0.17
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5d7173",
+            "name": "Entry glazing",
+            "roughness": 0.4,
+            "metallic": 0.14
+          },
+          "seat": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Blue and yellow stand sectors",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Field and track surfaces",
+            "roughness": 0.92,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 11148,
+    "vertices": 21744,
+    "materials": 7,
+    "bytes": 920588,
+    "sha256": "sha256:c11fac47f21693fd4e22d3b60b91e72242dc1b64732c4c1058a263a8858af083"
+  }
+}

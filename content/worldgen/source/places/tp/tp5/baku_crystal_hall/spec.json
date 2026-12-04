@@ -1,0 +1,240 @@
+{
+  "id": "baku_crystal_hall",
+  "assetId": "molen.worldgen.structure.baku_crystal_hall",
+  "title": "Baku Crystal Hall",
+  "category": "indoor arena",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 49.85023,
+    "latitude": 40.34417
+  },
+  "visualBrief": "Low wide arena with a folded crystalline membrane. Irregular triangular envelope wrapping a broad center roof. Angular lit edges and a darker recessed glass entry band.",
+  "size": [
+    204.11032104492188,
+    25.572026669979095,
+    168.24555206298828
+  ],
+  "actualBounds": {
+    "min": [
+      -102.0182113647461,
+      -0.4399999976158142,
+      -83.66909790039062
+    ],
+    "max": [
+      102.09210968017578,
+      25.13202667236328,
+      84.57645416259766
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal arrival side",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "gmp specifies 206 m overall length, 168 m width and 25 m height.",
+    "SSF distinguishes an exterior folded textile facade from the grandstand ring and central roof."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.gmp.de/en/projects/7489/crystal-hall",
+    "https://www.ssf-ing.de/en/project/baku-crystal-hall/",
+    "https://mapcarta.com/W249204041",
+    "https://whc.unesco.org/en/list/958/maps",
+    "https://whc.unesco.org/en/statesparties/az"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      49.85023,
+      40.34417
+    ],
+    "heading": 3.1,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W249204041",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OSM building way 249204041. Fit the asymmetrical outline to the peninsula, verify the main arrival side and confirm clearance from the adjoining plaza and seawall."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The fold rhythm is a geometric approximation of daylight viewing conditions. Event illumination, interiors and neighbouring National Flag Square are outside scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        123.6,
+        23.75,
+        201.88
+      ],
+      "lookAt": [
+        0,
+        10.75,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -76.22,
+        16.25,
+        156.56
+      ],
+      "lookAt": [
+        0,
+        10.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -146.26,
+        32.5,
+        -212.18
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tp/tp5/baku_crystal_hall/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.8
+      },
+      "skin": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "edge": {
+        "slot": "trim",
+        "graph": "metal_standing_seam",
+        "roughness": 0.71
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#626e71",
+        "name": "Recessed arena glazing",
+        "roughness": 0.55
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.8
+          },
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#626e71",
+            "name": "Recessed arena glazing",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.8
+          },
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_standing_seam",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#626e71",
+            "name": "Recessed arena glazing",
+            "roughness": 0.55
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1908,
+    "vertices": 3760,
+    "materials": 5,
+    "bytes": 161508,
+    "sha256": "sha256:0e1d0744e6d6dbaed72f7ed20af52fe4c8aa74b8b98227942c1aa8baf7764f40"
+  }
+}

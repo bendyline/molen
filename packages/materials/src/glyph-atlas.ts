@@ -2,9 +2,10 @@
  * Glyph atlases: letters drawn from one shared distance-field texture, two triangles each,
  * instead of triangulated outlines. A `molen/glyph-atlas@1` document carries the metrics (small,
  * plain data a worker can lay text out with) and names its pages, raw 8-bit images the renderer
- * uploads once. Documents from several packs combine into one set, pages stacked top to bottom in
- * one texture, so a region pack can add the letters its place names use. No DOM, canvas, GPU
- * state or system font is involved, and layout is plain arithmetic, identical in every runtime.
+ * uploads once. Documents from several packs combine into one set, their pages packed into one
+ * texture, so a region pack can add the letters its place names use. A document may also hold
+ * icons: drawings in a face of their own, asked for by name. No DOM, canvas, GPU state or system
+ * font is involved, and layout is plain arithmetic, identical in every runtime.
  */
 import { z } from 'zod';
 
@@ -52,6 +53,11 @@ export interface GlyphAtlasDoc {
   faces: Record<string, GlyphAtlasFace>;
   /** Semantic names (`sans`, `bold`, `serif`) for face ids. */
   roles?: Record<string, string>;
+  /**
+   * Named drawings (a burger, a cup): each a glyph of `face` filling its em box, under a
+   * character no name is written with (the private use area).
+   */
+  icons?: { face: string; glyphs: Record<string, string> };
 }
 
 const finite = z.number().finite();
@@ -98,11 +104,29 @@ const atlasSchema = z
     defaultFace: z.string().min(1),
     faces: z.record(z.string().min(1).max(100), faceSchema),
     roles: z.record(z.string().min(1), z.string().min(1)).optional(),
+    icons: z
+      .strictObject({
+        face: z.string().min(1),
+        glyphs: z.record(
+          z.string().regex(/^[a-z0-9][a-z0-9_-]*$/),
+          z.string().refine((char) => Array.from(char).length === 1),
+        ),
+      })
+      .optional(),
   })
   .superRefine((doc, ctx) => {
-    for (const id of [doc.defaultFace, ...Object.values(doc.roles ?? {})])
+    for (const id of [
+      doc.defaultFace,
+      ...Object.values(doc.roles ?? {}),
+      ...(doc.icons ? [doc.icons.face] : []),
+    ])
       if (!Object.hasOwn(doc.faces, id))
         ctx.addIssue({ code: 'custom', message: `glyph atlas names missing face ${id}` });
+    for (const [name, char] of Object.entries(doc.icons?.glyphs ?? {})) {
+      const glyph = doc.faces[doc.icons?.face ?? '']?.glyphs[char];
+      if (glyph === undefined || glyph.length === 1)
+        ctx.addIssue({ code: 'custom', message: `icon ${name} has no drawing` });
+    }
     for (const [faceId, face] of Object.entries(doc.faces)) {
       if (!Object.hasOwn(face.glyphs, ' '))
         ctx.addIssue({ code: 'custom', message: `face ${faceId} has no space` });
@@ -137,7 +161,8 @@ export interface GlyphAtlasSetPage {
   /** The document's page index and path. */
   page: number;
   path: string;
-  /** First row of the page in the combined texture; pages start at column 0. */
+  /** First column and row of the page in the combined texture. */
+  left: number;
   top: number;
   width: number;
   height: number;
@@ -176,11 +201,28 @@ export interface AtlasTextLayout {
   quads: Float32Array;
 }
 
+/** One icon's quad: where its drawing sits round its unit em box, and where in the texture. */
+export interface AtlasIcon {
+  /**
+   * The quad's lower-left and upper-right corners in em, Y up, the em box being (0,0)..(1,1): a
+   * little larger than the box, by the distance field's padding.
+   */
+  box: [number, number, number, number];
+  /** The combined texture's coordinates at those same corners: `u0, v0, u1, v1`. */
+  uv: [number, number, number, number];
+}
+
+/**
+ * Tallest column of a set's combined texture, texels. Pages past it start another column, so the
+ * texture stays within the 4096 a phone's GPU may limit a side to.
+ */
+export const GLYPH_ATLAS_SET_HEIGHT = 4096;
+
 export interface GlyphAtlasSet {
   /** Content hash of the documents, for cache keys. */
   readonly hash: string;
   readonly docs: readonly GlyphAtlasDoc[];
-  /** Combined texture size: the widest page, and every page's height stacked. */
+  /** Combined texture size: pages in columns, none taller than {@link GLYPH_ATLAS_SET_HEIGHT}. */
   readonly width: number;
   readonly height: number;
   readonly distanceRange: number;
@@ -189,6 +231,8 @@ export interface GlyphAtlasSet {
   faceFor(text: string, font?: string): string | undefined;
   /** Lay out `text`; undefined when no face holds every character. */
   layout(text: string, options: AtlasTextOptions): AtlasTextLayout | undefined;
+  /** A named icon's quad, from the first document that draws it; undefined when none does. */
+  icon(name: string): AtlasIcon | undefined;
 }
 
 /** cyrb53: a small, fast 53-bit string hash; stable across runtimes. */
@@ -242,24 +286,34 @@ export function createGlyphAtlasSet(input: readonly unknown[]): GlyphAtlasSet {
     if (ids.has(doc.id)) throw new Error(`glyph atlas ${doc.id} listed twice`);
     ids.add(doc.id);
   }
+  // Pages fill columns top to bottom, each into the first column with room for it.
   const pages: GlyphAtlasSetPage[] = [];
-  let width = 0,
-    height = 0;
+  const columns: { width: number; height: number }[] = [];
   for (const [d, doc] of docs.entries())
     for (const [p, page] of doc.pages.entries()) {
+      let column = columns.findIndex(
+        (c) => c.height + page.height <= GLYPH_ATLAS_SET_HEIGHT && page.width <= c.width,
+      );
+      if (column < 0) {
+        column = columns.length;
+        columns.push({ width: page.width, height: 0 });
+      }
+      const into = columns[column] as { width: number; height: number };
       pages.push({
         doc: d,
         page: p,
         path: page.path,
-        top: height,
+        left: columns.slice(0, column).reduce((sum, c) => sum + c.width, 0),
+        top: into.height,
         width: page.width,
         height: page.height,
       });
-      width = Math.max(width, page.width);
-      height += page.height;
+      into.height += page.height;
     }
-  const pageTop = (doc: number, page: number): number =>
-    (pages.find((p) => p.doc === doc && p.page === page) as GlyphAtlasSetPage).top;
+  const width = columns.reduce((sum, c) => sum + c.width, 0);
+  const height = Math.max(...columns.map((c) => c.height));
+  const pageAt = (doc: number, page: number): GlyphAtlasSetPage =>
+    pages.find((p) => p.doc === doc && p.page === page) as GlyphAtlasSetPage;
   const faces = new Map<string, Face>();
   docs.forEach((doc, d) => {
     for (const [id, face] of Object.entries(doc.faces)) {
@@ -408,16 +462,16 @@ export function createGlyphAtlasSet(input: readonly unknown[]): GlyphAtlasSet {
           if (i > 0) x += spacing + (face.face.kerning?.[(line[i - 1] as string) + char] ?? 0);
           const g = face.face.glyphs[char] as GlyphAtlasGlyph;
           if (g.length > 1) {
-            const top0 = pageTop(face.doc, g[5] as number);
+            const at = pageAt(face.doc, g[5] as number);
             quads.push(
               (x + (g[1] as number)) * scale,
               (baseline + (g[2] as number)) * scale,
               (x + (g[3] as number)) * scale,
               (baseline + (g[4] as number)) * scale,
-              (g[6] as number) / width,
-              (top0 + (g[9] as number)) / height,
-              (g[8] as number) / width,
-              (top0 + (g[7] as number)) / height,
+              (at.left + (g[6] as number)) / width,
+              (at.top + (g[9] as number)) / height,
+              (at.left + (g[8] as number)) / width,
+              (at.top + (g[7] as number)) / height,
             );
           }
           x += g[0] as number;
@@ -432,6 +486,25 @@ export function createGlyphAtlasSet(input: readonly unknown[]): GlyphAtlasSet {
         capHeight: face.face.capHeight * scale,
         quads: new Float32Array(quads),
       };
+    },
+    icon(name) {
+      for (const [d, doc] of docs.entries()) {
+        const icons = doc.icons;
+        if (icons === undefined || !Object.hasOwn(icons.glyphs, name)) continue;
+        const g = doc.faces[icons.face]?.glyphs[icons.glyphs[name] as string];
+        if (g === undefined || g.length === 1) continue;
+        const at = pageAt(d, g[5] as number);
+        return {
+          box: [g[1] as number, g[2] as number, g[3] as number, g[4] as number],
+          uv: [
+            (at.left + (g[6] as number)) / width,
+            (at.top + (g[9] as number)) / height,
+            (at.left + (g[8] as number)) / width,
+            (at.top + (g[7] as number)) / height,
+          ],
+        };
+      }
+      return undefined;
     },
   };
 }
@@ -456,7 +529,7 @@ export async function assembleGlyphAtlasPixels(
       for (let row = 0; row < page.height; row++)
         data.set(
           bytes.subarray(row * page.width, (row + 1) * page.width),
-          (page.top + row) * set.width,
+          (page.top + row) * set.width + page.left,
         );
     }),
   );

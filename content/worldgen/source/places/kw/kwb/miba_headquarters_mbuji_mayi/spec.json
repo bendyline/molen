@@ -1,0 +1,233 @@
+{
+  "id": "miba_headquarters_mbuji_mayi",
+  "assetId": "molen.worldgen.structure.miba_headquarters_mbuji_mayi",
+  "title": "Direction Générale de la MIBA",
+  "category": "office",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 23.58783,
+    "latitude": -6.12235
+  },
+  "visualBrief": "Preserve the horizontally layered, low cream and brick entrance building with a stepped roof profile, central dark glazed doors and a pale cantilevered roof with the narrow sign band above. Use actual photos from the office and published reports. Exterior width and depth are proportional estimates.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z is the photographed entry facing Place de la Coopération. The mapped office node lies by the building. Its exact outline and signed approach bearing need native registration."
+  },
+  "sourceFacts": {
+    "officialAddress": "4 Place de la Coopération, Kanshi, Mbuji-Mayi",
+    "observedFront": "Low white pavilion, central large glass entry and lettering band"
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://mibardc.net/contacts/",
+    "https://mapcarta.com/N4688848853",
+    "https://mibardc.net/wp-content/uploads/2025/03/CHAHIER_DE_CHARGE_MIBA_SA.pdf#page=1",
+    "https://administration.ouragan.cd/wp-content/uploads/2023/10/JOURNAL-OURAGAN-_-109-du-Mercredi-6_12_2023.pdf#page=9"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      23.58783,
+      -6.12235
+    ],
+    "heading": -0.38,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N4688848853",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z is the photographed entry facing Place de la Coopération. The mapped office node lies by the building. Its exact outline and signed approach bearing need native registration. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kw/kwb/miba_headquarters_mbuji_mayi/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "brick": {
+        "graph": "brick_longformat",
+        "slot": "wall",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "plaster": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_corrugated",
+        "slot": "roof",
+        "roughness": 0.87,
+        "metallic": 0.08
+      },
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.75,
+        "metallic": 0.12
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.52,
+        "metallic": 0.1,
+        "name": "Dark glazed administrative entry"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.87,
+            "metallic": 0.08
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.75,
+            "metallic": 0.12
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.52,
+            "metallic": 0.1,
+            "name": "Dark glazed administrative entry"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        53,
+        24,
+        64
+      ],
+      "lookAt": [
+        0,
+        4.7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -56,
+        27,
+        -62
+      ],
+      "lookAt": [
+        0,
+        4.7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        11,
+        9,
+        47
+      ],
+      "lookAt": [
+        0,
+        4,
+        12
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    56.79999923706055,
+    7.659999847412109,
+    33.19999980926514
+  ],
+  "actualBounds": {
+    "min": [
+      -28.399999618530273,
+      0,
+      -15.300000190734863
+    ],
+    "max": [
+      28.399999618530273,
+      7.659999847412109,
+      17.899999618530273
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1732,
+    "vertices": 3464,
+    "materials": 6,
+    "bytes": 149224,
+    "sha256": "sha256:4a8c460aba8eafdd78766a767d983e048eddde0bda5f6c57f9c510a7cc4dca08"
+  }
+}

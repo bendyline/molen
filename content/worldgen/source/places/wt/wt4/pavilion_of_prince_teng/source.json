@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pavilion_of_prince_teng",
+  "kind": "static-structure",
+  "title": "Pavilion of Prince Teng",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pavilion_of_prince_teng",
+        "output": "assets/places/wt/wt4/pavilion_of_prince_teng/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b946a941a25bdcb287968d8f5218c7a3d0138e2b7c5f2b49d49360e802e9f474"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/pavilion-of-prince-teng.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

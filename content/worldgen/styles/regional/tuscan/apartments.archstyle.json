@@ -39,7 +39,7 @@
         "min": 0.3,
         "max": 0.4
       },
-      "exposeOnSlope": true
+      "exposeOnSlope": false
     },
     "wings": {
       "split": "rectangles",
@@ -163,30 +163,30 @@
     "wall": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-          "weight": 5,
-          "palette": "wall_stone_sandstone",
+          "ref": "matgraph:molen.worldgen.material.masonry_rubble",
+          "weight": 4,
+          "palette": "wall_masonry_rubble",
           "uvScale": [
             1.8,
-            1.5
-          ]
-        },
-        {
-          "ref": "matgraph:molen.worldgen.material.brick",
-          "weight": 2,
-          "palette": "wall_brick",
-          "uvScale": [
-            1.92,
-            0.9
+            1.4
           ]
         },
         {
           "ref": "matgraph:molen.worldgen.material.stucco",
-          "weight": 3,
+          "weight": 5,
           "palette": "wall_stucco",
           "uvScale": [
             3,
             2.5
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.brick",
+          "weight": 1.5,
+          "palette": "wall_brick",
+          "uvScale": [
+            1.92,
+            0.9
           ]
         }
       ],
@@ -203,11 +203,11 @@
     "roof": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+          "ref": "matgraph:molen.worldgen.material.tile_barrel",
           "weight": 1,
-          "palette": "roof_tile_ceramic",
+          "palette": "roof_tile_barrel",
           "uvScale": [
-            2.4,
+            2,
             2.4
           ]
         }
@@ -242,7 +242,7 @@
     "foundation": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.stone",
+          "ref": "matgraph:molen.worldgen.material.concrete_plain",
           "weight": 1
         }
       ],
@@ -259,7 +259,7 @@
     "window": {
       "choices": [
         {
-          "ref": "matgraph:molen.worldgen.material.window_punched",
+          "ref": "matgraph:molen.worldgen.material.window_casement",
           "weight": 1
         }
       ],
@@ -392,47 +392,30 @@
         "lightness": 0.025
       }
     },
-    "wall_stone_sandstone": {
+    "wall_masonry_rubble": {
       "entries": [
         {
-          "color": "#dcc49a",
+          "color": "#d9d3c7",
           "weight": 1
         },
         {
-          "color": "#d2b88e",
+          "color": "#cdc7ba",
           "weight": 1
         },
         {
-          "color": "#e3cfa6",
+          "color": "#c4beb2",
           "weight": 1
         },
         {
-          "color": "#c9ad84",
+          "color": "#dfd8ca",
           "weight": 1
         },
         {
-          "color": "#d8bc92",
-          "weight": 1
-        }
-      ],
-      "jitter": {
-        "hue": 0.005,
-        "saturation": 0.015,
-        "lightness": 0.025
-      }
-    },
-    "wall_brick": {
-      "entries": [
-        {
-          "color": "#b98263",
+          "color": "#bdb7ab",
           "weight": 1
         },
         {
-          "color": "#ad7558",
-          "weight": 1
-        },
-        {
-          "color": "#c29074",
+          "color": "#d6cdbd",
           "weight": 1
         }
       ],
@@ -445,19 +428,52 @@
     "wall_stucco": {
       "entries": [
         {
-          "color": "#e3cba0",
+          "color": "#ead6a6",
           "weight": 1
         },
         {
-          "color": "#dcc08f",
+          "color": "#e6c98f",
           "weight": 1
         },
         {
-          "color": "#e6dcc3",
+          "color": "#efe3c6",
           "weight": 1
         },
         {
-          "color": "#d9ab8f",
+          "color": "#e2bd9c",
+          "weight": 1
+        },
+        {
+          "color": "#f0e8d4",
+          "weight": 1
+        },
+        {
+          "color": "#dfb586",
+          "weight": 1
+        },
+        {
+          "color": "#e9d9b4",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_brick": {
+      "entries": [
+        {
+          "color": "#cf9c7c",
+          "weight": 1
+        },
+        {
+          "color": "#c58f6e",
+          "weight": 1
+        },
+        {
+          "color": "#d6a888",
           "weight": 1
         }
       ],
@@ -470,52 +486,68 @@
     "regional_wall": {
       "entries": [
         {
-          "color": "#dcc49a",
-          "weight": 10
+          "color": "#d9d3c7",
+          "weight": 6.3
         },
         {
-          "color": "#d2b88e",
-          "weight": 10
+          "color": "#cdc7ba",
+          "weight": 6.3
         },
         {
-          "color": "#e3cfa6",
-          "weight": 10
+          "color": "#c4beb2",
+          "weight": 6.3
         },
         {
-          "color": "#c9ad84",
-          "weight": 10
+          "color": "#dfd8ca",
+          "weight": 6.3
         },
         {
-          "color": "#d8bc92",
-          "weight": 10
+          "color": "#bdb7ab",
+          "weight": 6.3
         },
         {
-          "color": "#b98263",
-          "weight": 6.7
+          "color": "#d6cdbd",
+          "weight": 6.3
         },
         {
-          "color": "#ad7558",
-          "weight": 6.7
+          "color": "#ead6a6",
+          "weight": 6.8
         },
         {
-          "color": "#c29074",
-          "weight": 6.7
+          "color": "#e6c98f",
+          "weight": 6.8
         },
         {
-          "color": "#e3cba0",
-          "weight": 7.5
+          "color": "#efe3c6",
+          "weight": 6.8
         },
         {
-          "color": "#dcc08f",
-          "weight": 7.5
+          "color": "#e2bd9c",
+          "weight": 6.8
         },
         {
-          "color": "#e6dcc3",
-          "weight": 7.5
+          "color": "#f0e8d4",
+          "weight": 6.8
         },
         {
-          "color": "#d9ab8f",
-          "weight": 7.5
+          "color": "#dfb586",
+          "weight": 6.8
+        },
+        {
+          "color": "#e9d9b4",
+          "weight": 6.8
+        },
+        {
+          "color": "#cf9c7c",
+          "weight": 4.8
+        },
+        {
+          "color": "#c58f6e",
+          "weight": 4.8
+        },
+        {
+          "color": "#d6a888",
+          "weight": 4.8
         }
       ],
       "jitter": {
@@ -524,7 +556,7 @@
         "lightness": 0.025
       }
     },
-    "roof_tile_ceramic": {
+    "roof_tile_barrel": {
       "entries": [
         {
           "color": "#c9774f",

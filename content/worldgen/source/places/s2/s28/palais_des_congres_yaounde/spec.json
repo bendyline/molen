@@ -1,0 +1,260 @@
+{
+  "id": "palais_des_congres_yaounde",
+  "assetId": "molen.worldgen.structure.palais_des_congres_yaounde",
+  "title": "Palais des Congrès de Yaoundé",
+  "category": "convention center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.5007,
+    "latitude": 3.89115
+  },
+  "visualBrief": "Three connected pavilions with wide ribbed facades. Large central auditorium beneath shallow flat roof levels. Stone-colored hilltop arrival terrace and front steps.",
+  "size": [
+    150.3000030517578,
+    25.209999233484268,
+    118.19590759277344
+  ],
+  "actualBounds": {
+    "min": [
+      -75.1500015258789,
+      -0.4099999964237213,
+      -55.04999923706055
+    ],
+    "max": [
+      75.1500015258789,
+      24.799999237060547,
+      63.14590835571289
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal public approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The conference operator identifies three pavilions, the principal auditorium and two additional large halls. It dates inauguration to 1982.",
+    "The AidData construction and rehabilitation record independently identifies the complex at the Nkol-Nyada summit. Published aerial views show the flat terraced pavilion roofs."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://palaisdescongres.cm/en/about-us/",
+    "https://china.aiddata.org/projects/30251/",
+    "https://osidimbea-ministeres.jimdofree.com/chine/",
+    "https://mapcarta.com/W37757299",
+    "https://whc.unesco.org/en/statesparties/cm/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      11.5007,
+      3.89115
+    ],
+    "heading": 0.7,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W37757299",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OpenStreetMap way 37757299 identifies the conference venue way. Recover actual building perimeters inside the named venue, confirm north-south grade, terrace entrances and clearance from summit paths."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Building dimensions and level changes are visual estimates. Terrace extensions and surrounding hillside require a native profile."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        83.22,
+        23.311999999999998,
+        135.78
+      ],
+      "lookAt": [
+        0,
+        10.664,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -45.26,
+        15.376,
+        106.58
+      ],
+      "lookAt": [
+        0,
+        10.168,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -100.74,
+        37.2,
+        -137.23999999999998
+      ],
+      "lookAt": [
+        0,
+        10.168,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s2/s28/palais_des_congres_yaounde/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.82
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.76
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6e8580",
+        "name": "Conference pavilion glazing and roof panels",
+        "roughness": 0.56
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6e8580",
+            "name": "Conference pavilion glazing and roof panels",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6e8580",
+            "name": "Conference pavilion glazing and roof panels",
+            "roughness": 0.56
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2336,
+    "vertices": 4664,
+    "materials": 6,
+    "bytes": 199672,
+    "sha256": "sha256:e49c56d5ee8d3666b7462fa93d6020f876350e002b69731898542a5e690d367b"
+  }
+}

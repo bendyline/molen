@@ -7,28 +7,12 @@
  * (leads, then their cars) → vessels → aircraft → write changed agents and transforms.
  */
 
-import { dmath, lookRotation, type Quat } from '@bendyline/molen-kernel/determinism';
-import {
-  isBoostMode,
-  Transform,
-  type TransformData,
-  type World,
-} from '@bendyline/molen-kernel/world';
-import {
-  boostSpeedMultiplier,
-  type SnowCoverData,
-  snowCoverAt,
-  snowWalkingPace,
-} from '@bendyline/molen-schema';
+import { dmath } from '@bendyline/molen-kernel/determinism';
+import { Transform, type TransformData, type World } from '@bendyline/molen-kernel/world';
+import { type SnowCoverData, snowCoverAt, snowWalkingPace } from '@bendyline/molen-schema';
 import { AmbientAgent, type AmbientAgentData } from '../components';
 import type { TransportNetwork } from '../graph/network';
-import {
-  laneCoordinate,
-  laneEdgeDistance,
-  laneSample,
-  sampleConnector,
-  sampleLaneBody,
-} from '../graph/sample';
+import { laneCoordinate, laneEdgeDistance, laneSample } from '../graph/sample';
 import type {
   LaneMovement,
   LaneSample,
@@ -39,7 +23,18 @@ import type {
 import { fnv1a, q4, unit01 } from '../ids';
 import type { AmbientPolicy } from '../spawn/policy';
 import { idmAcceleration, stoppingDistance } from './idm';
+import {
+  agentPose,
+  agentRotation,
+  agentSample,
+  chooseNext,
+  chooseVesselNext,
+  consistOffset,
+  routeSample,
+} from './pose';
 import { allRed, type SignalTiming, signalColor, signalTiming } from './signals';
+
+export { agentRotation, agentSample, chooseNext, chooseVesselNext } from './pose';
 
 /** A solid thing agents must not drive into (the player's car, a parked aircraft). */
 export interface AmbientSolid {
@@ -49,8 +44,6 @@ export interface AmbientSolid {
 }
 
 export interface AgentEnv {
-  /** Internal scale resolved from the world's boost setting by stepAgents. */
-  speedScale?: number;
   net: TransportNetwork;
   policy: AmbientPolicy;
   tick: number;
@@ -69,7 +62,6 @@ type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 
 interface Ref {
   id: string;
-  original: Readonly<AmbientAgentData>;
   a: Readonly<AmbientAgentData>;
   w: Mutable<AmbientAgentData>;
   lane: TransportLane | undefined;
@@ -77,6 +69,9 @@ interface Ref {
   slot: number;
   teleport: boolean;
 }
+
+/** Lanes behind it a road vehicle remembers: enough for a long bus across a run of short ones. */
+const CAR_TRAIL = 3;
 
 const TURN_SPEED: Readonly<Record<string, number>> = {
   left: 7,
@@ -96,121 +91,14 @@ function timingOf(junction: TransportJunction, tickRate: number): SignalTiming {
   return timing;
 }
 
-/** Pick the next lane at a lane's end (seeded by the agent and its hop count). */
-export function chooseNext(lane: TransportLane, seed: number, hops: number): string | undefined {
-  const moves = lane.next;
-  if (moves.length === 0) return undefined;
-  if (moves.length === 1) return (moves[0] as LaneMovement).to;
-  let total = 0;
-  for (const move of moves) total += move.weight;
-  let target = unit01(seed, 1000 + hops) * total;
-  for (const move of moves) {
-    target -= move.weight;
-    if (target < 0) return move.to;
-  }
-  return (moves[moves.length - 1] as LaneMovement).to;
-}
-
-/** Reject branches narrower/shorter than a vessel before choosing a seeded turn. */
-export function chooseVesselNext(
-  net: TransportNetwork,
-  lane: TransportLane,
-  seed: number,
-  hops: number,
-  width: number,
-  length: number,
-): string | undefined {
-  const next = lane.next.filter((move) => {
-    const target = net.lane(move.to);
-    const edge = target !== undefined ? net.edge(target.edge) : undefined;
-    return (
-      edge !== undefined &&
-      target !== undefined &&
-      width <= edge.width / (edge.oneway ? 1 : 2) &&
-      length + 2 < target.length
-    );
-  });
-  return chooseNext({ ...lane, next }, seed, hops);
-}
-
-/** Where an agent is: its lane body, or the connector curve into its lane. */
-export function agentSample(
-  net: TransportNetwork,
-  agent: Readonly<AmbientAgentData>,
-  out: LaneSample,
-): LaneSample | undefined {
-  if (agent.air !== undefined) {
-    const air = agent.air;
-    const t = air.length > 0 ? dmath.clamp(agent.s / air.length, 0, 1) : 0;
-    out.x = air.x + air.dx * agent.s;
-    out.z = air.z + air.dz * agent.s;
-    out.y = air.y0 + (air.y1 - air.y0) * t;
-    out.dx = air.dx;
-    out.dz = air.dz;
-    out.grade = air.length > 0 ? (air.y1 - air.y0) / air.length : 0;
-    return out;
-  }
-  const lane = net.lane(agent.lane);
-  if (lane === undefined) return undefined;
-  const edge = net.edge(lane.edge);
-  if (edge === undefined) return undefined;
-  if (agent.s < 0) {
-    const move = net.movement(agent.prev, agent.lane);
-    if (move !== undefined && move.length > 0)
-      return sampleConnector(move, (agent.s + move.length) / move.length, out);
-    return sampleLaneBody(lane, edge, 0, out);
-  }
-  return sampleLaneBody(lane, edge, agent.s, out);
-}
-
-/** Rotation for an agent facing along a sample (with pitch unless flat). */
-export function agentRotation(sample: LaneSample, pitch: boolean): Quat {
-  return lookRotation([sample.dx, pitch ? sample.grade : 0, sample.dz]);
-}
-
 /** Advance every ambient agent one tick. */
-export function stepAgents(world: World, environment: AgentEnv): void {
-  const boosted = isBoostMode(world);
-  const scale = boostSpeedMultiplier(boosted);
-  const policy = environment.policy;
-  const env = {
-    ...environment,
-    speedScale: scale,
-    policy:
-      scale === 1
-        ? policy
-        : {
-            ...policy,
-            driver: {
-              ...policy.driver,
-              accel: policy.driver.accel * scale,
-              brake: policy.driver.brake * scale,
-            },
-            rail: {
-              ...policy.rail,
-              accel: policy.rail.accel * scale,
-              brake: policy.rail.brake * scale,
-            },
-            marine: {
-              ...policy.marine,
-              accel: policy.marine.accel * scale,
-              brake: policy.marine.brake * scale,
-            },
-          },
-  };
+export function stepAgents(world: World, env: AgentEnv): void {
   const { net } = env;
   const refs: Ref[] = [];
-  for (const [id, original] of world.query(AmbientAgent)) {
-    const a = {
-      ...original,
-      speed: (original.speed * scale) / boostSpeedMultiplier(original.boosted),
-    };
-    if (boosted) a.boosted = true;
-    else delete a.boosted;
+  for (const [id, a] of world.query(AmbientAgent)) {
     const lane = a.air === undefined ? net.lane(a.lane) : undefined;
     refs.push({
       id,
-      original,
       a,
       w: { ...a },
       lane,
@@ -289,13 +177,13 @@ export function stepAgents(world: World, environment: AgentEnv): void {
   // Write back what changed.
   const sample = laneSample();
   for (const ref of refs) {
-    const { w } = ref;
+    const { a, w } = ref;
     w.s = q4(w.s);
     w.speed = q4(w.speed);
-    if (!agentChanged(ref.original, w) && ref.original.boosted === w.boosted && !ref.teleport)
-      continue;
+    if (!agentChanged(a, w) && !ref.teleport) continue;
     world.set(ref.id, AmbientAgent, w);
-    if (agentSample(net, w, sample) === undefined) continue;
+    const lead = w.consist !== undefined ? byId.get(w.consist)?.w : undefined;
+    if (agentPose(net, w, sample, lead) === undefined) continue;
     const current = world.get(ref.id, Transform);
     const pos: [number, number, number] = [q4(sample.x), q4(sample.y), q4(sample.z)];
     const rot = agentRotation(sample, w.kind !== 'pedestrian');
@@ -354,8 +242,10 @@ function advanceLanes(ref: Ref, env: AgentEnv): void {
       return;
     }
     w.s = w.s - lane.length - move.length;
-    if (w.kind === 'train' && w.consist === undefined)
-      w.trail = [lane.id, ...(w.trail ?? [])].slice(0, 6);
+    // The lanes behind: a train's cars ride them, and a road vehicle's rear axle does where the
+    // lane it has just left is shorter than its wheelbase (the gap in a dual carriageway).
+    if (w.kind === 'train' ? w.consist === undefined : w.kind === 'car')
+      w.trail = [lane.id, ...(w.trail ?? [])].slice(0, w.kind === 'train' ? 6 : CAR_TRAIL);
     w.prev = lane.id;
     w.lane = nextLane.id;
     w.hops += 1;
@@ -370,7 +260,7 @@ function advanceLanes(ref: Ref, env: AgentEnv): void {
     ref.lane = nextLane;
     ref.edge = net.edge(nextLane.edge);
     if (ref.edge !== undefined) {
-      if (ref.edge.tunnel) w.hidden = true;
+      if (ref.edge.tunnel && ref.edge.bored !== true) w.hidden = true;
       else delete w.hidden;
     }
   }
@@ -395,7 +285,7 @@ function junctionGrants(
   for (const ref of refs) {
     const { a, lane } = ref;
     if (a.kind !== 'car' || lane === undefined) continue;
-    if (a.s < 0 || ((env.speedScale ?? 1) > 1 && a.s < a.length / 2)) {
+    if (a.s < 0) {
       const inMove = net.movement(a.prev, a.lane);
       if (inMove?.junction !== undefined) {
         const list = occupied.get(inMove.junction);
@@ -451,10 +341,7 @@ function junctionGrants(
       const key = entry.move.key;
       const inArm = dmath.floor(key / n);
       const outArm = key % n;
-      // Boost admits one movement at a time, holding it until the last car's rear clears.
-      // Near-touching turns that are safe at normal pace need that margin at 4× speed.
-      const boostConflict = (env.speedScale ?? 1) > 1 && taken.some((other) => other !== key);
-      if (entry.committed && !boostConflict) {
+      if (entry.committed) {
         granted.add(entry.ref.id);
         taken.push(key);
         continue;
@@ -467,14 +354,13 @@ function junctionGrants(
           signalColor(junction, arm.group, env.tick, env.tickRate, timing) === 'green';
       }
       const blocked = walkers !== undefined && (walkers.has(outArm) || walkers.has(inArm));
-      let ok = signalOk && !blocked && !boostConflict && !conflictsWith(taken, key);
+      let ok = signalOk && !blocked && !conflictsWith(taken, key);
       if (
         !ok &&
         signalOk &&
         !blocked &&
         entry.ref.a.state === 'wait' &&
         env.tick - entry.ref.a.since > deadlockTicks &&
-        !boostConflict &&
         !conflictsWith(inside, key)
       )
         ok = true;
@@ -497,6 +383,11 @@ function firstOnLane(laneId: string, occupancy: ReadonlyMap<string, Ref[]>): Ref
   return occupancy.get(laneId)?.[0];
 }
 
+/** Whether a movement is the road simply continuing: no junction to cross, no turning back. */
+function carriesOn(move: LaneMovement | undefined): boolean {
+  return move !== undefined && move.junction === undefined && move.turn !== 'uturn';
+}
+
 function stepRoad(
   ref: Ref,
   occupancy: ReadonlyMap<string, Ref[]>,
@@ -515,21 +406,22 @@ function stepRoad(
   const move = a.next !== undefined ? net.movement(a.lane, a.next) : undefined;
   if (move !== undefined && remaining < 35)
     v0 = dmath.min(v0, (TURN_SPEED[move.turn] ?? 99) + dmath.max(0, remaining - 8) * 0.3);
-  if (a.s < 0) {
-    const inMove = net.movement(a.prev, a.lane);
-    if (inMove !== undefined) v0 = dmath.min(v0, TURN_SPEED[inMove.turn] ?? 99);
-  }
-  // Curvature ahead on the lane body.
-  if (a.s >= 0 && remaining > 4) {
-    const here = sampleLaneBody(lane, edge, a.s, scratchA);
-    const hx = here.dx;
-    const hz = here.dz;
-    const ahead = sampleLaneBody(lane, edge, dmath.min(lane.length, a.s + 12), scratchB);
-    const dot = dmath.clamp(hx * ahead.dx + hz * ahead.dz, -1, 1);
-    if (dot < 0.995) {
-      const angle = dmath.acos(dot);
-      const radius = 12 / dmath.max(angle, 1e-3);
-      v0 = dmath.min(v0, dmath.sqrt(2.5 * radius));
+  const inMove = a.s < 0 ? net.movement(a.prev, a.lane) : undefined;
+  if (inMove !== undefined) v0 = dmath.min(v0, TURN_SPEED[inMove.turn] ?? 99);
+  // Curvature ahead: along the lane body and, where the road carries on into another edge with
+  // no junction between them, round the bend the two meet at. Junction turns have their own speeds.
+  const onward = carriesOn(move);
+  if (a.s >= 0 ? remaining > 4 || onward : carriesOn(inMove)) {
+    const here = routeSample(net, a, a.s, scratchA, 'plan');
+    const reach = onward ? 12 : dmath.min(12, remaining);
+    const ahead = routeSample(net, a, a.s + reach, scratchB, 'plan');
+    if (here !== undefined && ahead !== undefined) {
+      const dot = dmath.clamp(here.dx * ahead.dx + here.dz * ahead.dz, -1, 1);
+      if (dot < 0.995) {
+        const angle = dmath.acos(dot);
+        const radius = 12 / dmath.max(angle, 1e-3);
+        v0 = dmath.min(v0, dmath.sqrt(2.5 * radius));
+      }
     }
   }
 
@@ -574,7 +466,7 @@ function stepRoad(
         const rx = solid.x - here.x;
         const rz = solid.z - here.z;
         const forward = rx * here.dx + rz * here.dz;
-        if (forward <= 0 || forward > 40 * (env.speedScale ?? 1)) continue;
+        if (forward <= 0 || forward > 40) continue;
         const lateral = dmath.abs(rx * here.dz - rz * here.dx);
         if (lateral > a.width / 2 + solid.radius + 0.3) continue;
         const g = forward - a.length / 2 - solid.radius;
@@ -585,7 +477,7 @@ function stepRoad(
       }
   }
 
-  const accel = idmAcceleration(a.speed, v0 * (env.speedScale ?? 1), gap, a.speed - leaderSpeed, p);
+  const accel = idmAcceleration(a.speed, v0, gap, a.speed - leaderSpeed, p);
   let v = dmath.max(0, a.speed + accel * dt);
   let s = a.s + v * dt;
   if (s > hardLimit) {
@@ -672,7 +564,7 @@ function stepWalker(ref: Ref, occupancy: ReadonlyMap<string, Ref[]>, env: AgentE
     env.snowCover === undefined
       ? 1
       : snowWalkingPace(snowCoverAt(env.snowCover, edge.ys[0] ?? 0).depth * FOOTWAY_SNOW);
-  const pace = (1.15 + 0.5 * unit01(a.seed, 2)) * (env.speedScale ?? 1) * snow;
+  const pace = (1.15 + 0.5 * unit01(a.seed, 2)) * snow;
   if (a.state === 'idle') {
     const idleTicks = (3 + 15 * unit01(a.seed, 3000 + a.hops)) * tickRate;
     if (tick - a.since < idleTicks) {
@@ -751,7 +643,7 @@ function stepTrainLead(
       return;
     }
   }
-  const v0 = edge.speed * (0.92 + 0.08 * unit01(a.seed, 1)) * (env.speedScale ?? 1);
+  const v0 = edge.speed * (0.92 + 0.08 * unit01(a.seed, 1));
   const remaining = lane.length - a.s;
   let gap = Number.POSITIVE_INFINITY;
   let leaderSpeed = 0;
@@ -863,14 +755,13 @@ export function walkBack(
 
 function placeTrainCar(ref: Ref, lead: Ref, env: AgentEnv): void {
   const { w } = ref;
-  const spacing = (ref.a.length + lead.w.length) / 2 + 1;
   const back = walkBack(
     env.net,
     lead.w.lane,
     lead.w.s,
     lead.w.prev,
     lead.w.trail ?? [],
-    ref.a.offset ?? spacing * (ref.a.carIndex ?? 1),
+    consistOffset(ref.a, lead.w),
   );
   w.lane = back.lane;
   w.s = back.s;
@@ -882,7 +773,7 @@ function placeTrainCar(ref: Ref, lead: Ref, env: AgentEnv): void {
   if (lead.teleport) ref.teleport = true;
   const lane = env.net.lane(back.lane);
   const edge = lane !== undefined ? env.net.edge(lane.edge) : undefined;
-  if (edge?.tunnel === true) w.hidden = true;
+  if (edge?.tunnel === true && edge.bored !== true) w.hidden = true;
   else delete w.hidden;
 }
 
@@ -982,7 +873,7 @@ function stepVessel(ref: Ref, occupancy: ReadonlyMap<string, Ref[]>, env: AgentE
     leaderSpeed = 0;
     limit = dmath.min(limit, dock.at);
   }
-  const accel = idmAcceleration(a.speed, v0 * (env.speedScale ?? 1), gap, a.speed - leaderSpeed, p);
+  const accel = idmAcceleration(a.speed, v0, gap, a.speed - leaderSpeed, p);
   w.speed = dmath.max(0, a.speed + accel * dt);
   w.s = dmath.min(a.s + w.speed * dt, dmath.max(a.s, limit));
   if (w.s >= limit) w.speed = dmath.min(w.speed, leaderSpeed);

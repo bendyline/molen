@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nanchang_bayi_uprising_monument",
+  "kind": "static-structure",
+  "title": "Monument to the August 1st Nanchang Uprising",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nanchang_bayi_uprising_monument",
+        "output": "assets/places/wt/wt4/nanchang_bayi_uprising_monument/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e8f37271baa6a1152e761406259d6d07ddbfefd73cfc44bde7b1a8e64fd7d907"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/nanchang-bayi-monument.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

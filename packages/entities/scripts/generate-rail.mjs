@@ -59,6 +59,8 @@ const RAIL_PROFILES = {
   autorack: 'autorack',
   gondola: 'gondola',
   centerbeam: 'flat',
+  'alweg-cab': 'coach',
+  'alweg-car': 'coach',
 };
 
 /** The entity type document for one recipe and its built geometry. */
@@ -106,6 +108,8 @@ export function railTypeDocument(recipe, info) {
       gauge: 1.435,
       profile: RAIL_PROFILES[recipe.model] ?? 'box',
     },
+    // Headlamp lens centres when the builder places them (an empty list: none on this car).
+    ...(info.headlamps ? { headlamps: info.headlamps.map(round) } : {}),
   };
   const visual = {
     wheelNodes: axles,

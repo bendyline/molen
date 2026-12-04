@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stade_des_martyrs_kinshasa",
+  "kind": "static-structure",
+  "title": "Stade des Martyrs de la Pentecôte",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stade_des_martyrs_kinshasa",
+        "output": "assets/places/kr/kr4/stade_des_martyrs_kinshasa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b7bfc4007c24bb225ca9ad79efbe34c452c78d51c0a6cecaf91f3da8f820d6c6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/stade-des-martyrs.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

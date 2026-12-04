@@ -1,0 +1,231 @@
+{
+  "id": "museo_internacional_del_barroco_puebla",
+  "assetId": "molen.worldgen.structure.museo_internacional_del_barroco_puebla",
+  "title": "Museo Internacional del Barroco",
+  "category": "architecture and art museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -98.24602514505386,
+    "latitude": 19.018736135621666
+  },
+  "visualBrief": "White curved concrete wings at different heights form a sculptural silhouette beside open water and surround a deeply cut court. A long white canopy shelters the southeast entrance.",
+  "size": [
+    125.66877365112305,
+    24.22000026702881,
+    136.53836822509766
+  ],
+  "actualBounds": {
+    "min": [
+      -93.61580657958984,
+      -4.699999809265137,
+      -78.14836883544922
+    ],
+    "max": [
+      32.0529670715332,
+      19.520000457763672,
+      58.38999938964844
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the southeast arrival plaza.",
+    "origin": "The retained named museum point."
+  },
+  "sourceFacts": [
+    "Toyo Ito’s 2016 museum has two above-ground levels and a documented exterior height of 19.52 metres.",
+    "The exterior is an ensemble of inclined and pleated white concrete walls around the roughly 1,800 square metre open court.",
+    "The southeast public approach reaches a glass entrance under a white canopy. The original rocky terrain and adjacent water remain visible in the outdoor setting.",
+    "The interior courtyard fountain and the adjacent larger reflecting pools are kept open to the sky."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.toyo-ito.co.jp/WWW/Project_Descript/2015-/2015-p_03/2015-p_03_en.html",
+    "https://www.archdaily.com/786104/museo-internacional-del-barroco-toyo-ito-and-associates-architects",
+    "https://www.archdaily.com/es/804947/materiales-innovadores-museo-internacional-del-barroco-de-toyo-ito",
+    "https://tesiunamdocumentos.dgb.unam.mx/ptd2025/ene_mar/0865350/0865350_A9.pdf#page=7",
+    "https://commons.wikimedia.org/wiki/File:Museo_Internacional_del_Barroco.jpg",
+    "https://commons.wikimedia.org/wiki/File:Acceso_principal_del_Museo_Internacional_del_Barroco_01.jpg",
+    "https://www.openstreetmap.org/way/524277395"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -98.24602514505386,
+      19.018736135621666
+    ],
+    "heading": 0.5123894602950737,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/524277395",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The exact exterior follows W524277395 with 1.029 square metres trimmed at the mapped water edge. The open courtyard and native reflecting pools stay open."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior folds, glazing divisions and parapet heights are medium-fi approximations of the published building.",
+    "The mapped museum shell and immediate entrance are modeled. The ponds, public paths and terrain are drawn by World Explorer."
+  ],
+  "qaCameras": [
+    {
+      "name": "Southeast museum approach",
+      "position": [
+        70,
+        38,
+        137
+      ],
+      "lookAt": [
+        -27,
+        7,
+        -5
+      ],
+      "fov": 44
+    },
+    {
+      "name": "Western terraces and water court",
+      "position": [
+        -154,
+        57,
+        -25
+      ],
+      "lookAt": [
+        -37,
+        7,
+        -10
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9g/9g6/museo_internacional_del_barroco_puebla/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.84
+      },
+      "plinth": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.91
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.89
+      },
+      "steel": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.71,
+        "metallic": 0.12
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.37
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.84
+          },
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.89
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.71,
+            "metallic": 0.12
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.37
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.84
+          },
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.89
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.71,
+            "metallic": 0.12
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.37
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7764,
+    "vertices": 17428,
+    "materials": 5,
+    "bytes": 723852,
+    "sha256": "sha256:1ca808dc8d9edd4747ed1c5231849771073cc4dd6379180bea99af4c1714474f"
+  }
+}

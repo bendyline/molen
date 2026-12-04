@@ -1,0 +1,77 @@
+{
+  "format": "molen/controller@1",
+  "id": "logitech-pro-flight-yoke",
+  "name": "Logitech G Saitek Pro Flight Yoke",
+  "maker": "Logitech",
+  "kind": "yoke",
+  "match": [
+    {
+      "vendor": "06a3",
+      "product": "0bac"
+    }
+  ],
+  "controls": [
+    {
+      "id": "yoke-turn",
+      "label": "Yoke turn",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "yoke-push-pull",
+      "label": "Yoke push / pull",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "left-throttle",
+      "label": "Left throttle",
+      "type": "lever",
+      "usage": "z",
+      "role": "power"
+    },
+    {
+      "id": "propeller-lever",
+      "label": "Propeller lever",
+      "type": "lever",
+      "usage": "rx",
+      "role": "propeller"
+    },
+    {
+      "id": "mixture-lever",
+      "label": "Mixture lever",
+      "type": "lever",
+      "usage": "ry",
+      "role": "mixture"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://support.logi.com/hc/en-ch/articles/360023462873-Flight-Yoke-System-Technical-Specifications",
+    "https://github.com/ivaradi/jsprog/blob/master/data/devices/usbV06a3P0bac/type.xml",
+    "https://github.com/ivaradi/jsprog/blob/master/misc/joysticks.txt",
+    "https://gitlab.com/flightgear/fgdata/-/blob/next/Input/Joysticks/Saitek/Pro-Flight-Yoke.xml",
+    "https://linux-hardware.org/?id=usb:06a3-0bac"
+  ],
+  "notes": "The yoke system's throttle quadrant connects to the yoke over PS/2 (Logitech spec page), so its three levers and nine buttons arrive inside the yoke's USB device as Z / Rx / Ry and buttons 15-23; a quadrant on its own USB cable is a separate device (06a3:0c2d). Linux evdev: ABS_X, ABS_Y, ABS_Z, ABS_RX, ABS_RY, ABS_HAT0X/Y, all axes 0-255 (jsprog); FlightGear's Linux axis numbers 0-4 plus hat 5/6 agree. Button numbers are 1-based HID usages derived from jsprog's evdev codes (BTN_TRIGGER = 1 ... BTN_DEAD = 16, BTN_TRIGGER_HAPPY1 = 17); FlightGear's 0-based T1 = 14 and thrust reverse = 20 agree. Logitech's spec page counts 5 axes, 1 hat, 17 buttons (physical buttons; the mode positions and lever detents are extra reported buttons). That one mode button (9-11) is always held is inferred, not confirmed. Lever roles are defaults only; which end of lever travel is the minimum is not confirmed. Manufacturer 'Saitek', product 'Saitek Pro Flight Yoke' (linux-hardware dmesg, bcdDevice 3.03). The Mad Catz Pro Flight Cessna Yoke is a different product id."
+}

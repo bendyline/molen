@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nakanoshima_museum_of_art",
+  "kind": "static-structure",
+  "title": "Nakanoshima Museum of Art",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nakanoshima_museum_of_art",
+        "output": "assets/places/xn/xn0/nakanoshima_museum_of_art/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eef7e16f190a2e8f57c66377390590e7f90b8c3609025d60546d5ca14707dc66"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/black-passage.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-diagnostic.json",
+      "native-placement-review.json"
+    ]
+  }
+}

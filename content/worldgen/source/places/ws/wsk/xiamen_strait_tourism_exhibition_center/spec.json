@@ -1,0 +1,223 @@
+{
+  "id": "xiamen_strait_tourism_exhibition_center",
+  "assetId": "molen.worldgen.structure.xiamen_strait_tourism_exhibition_center",
+  "title": "Xiamen Strait Tourism and Exhibition Center",
+  "category": "convention-center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.18735,
+    "latitude": 24.52915
+  },
+  "visualBrief": "Low rounded white exhibition shell with horizontal wave bands, deep dark glass portals and curved roof inserts.",
+  "size": [
+    225,
+    24.30454871058464,
+    145.29999542236328
+  ],
+  "actualBounds": {
+    "min": [
+      -112.5,
+      -0.40454909205436707,
+      -70.69999694824219
+    ],
+    "max": [
+      112.5,
+      23.899999618530273,
+      74.5999984741211
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal west toward the city-facing Island Ring Road forecourt",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Fujian housing department gives 23.9 m, 89,529.49 m², completion February 2019 and published aerial roof shape. SCUT Tao Zhi Studio photographs show layered white ribbons and broad street recesses.",
+    "Operator Fliport records the same approximate floor area and 2480 Island Ring East address. It labels a separate adjacent Tourism Expo building on complex maps."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://zjt.fujian.gov.cn/ztzl/fjsjzygzlfzzl/dbxmzs/202410/P020241008400342588146.pdf#page=1",
+    "https://www.gooood.cn/xiamen-strait-tourism-service-center-tao-zhi-studio-architectural-design-and-research-institute-of-scut.htm",
+    "https://www.fliport-cec.com/cn/about.aspx",
+    "https://www.amap.com/place/B0FFK59WEE",
+    "https://mapcarta.com/W905682726",
+    "https://whc.unesco.org/en/list/1541/maps/",
+    "https://whc.unesco.org/en/list/1113/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.18735,
+      24.52915
+    ],
+    "heading": -1.570796,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W905682726",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Use the 89,529 m² Fliport venue building mapped at Island Ring East Road 2480. The official award source and architect depict the same white stepped 2019 venue. Nominal west-facing draft. Exact grounding and signed façade orientation require native data."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exact roof shell sections, building widths, ribbon pattern and glazing hole positions are visual estimates.",
+    "Includes the named Fliport building only. Excludes outlet mall, nearby tower, hotel and ferry terminal. The provincial brief uses Siming for the project, while current venue address sources label Huli."
+  ],
+  "qaCameras": [
+    {
+      "name": "white-ribbons-and-roof-glass",
+      "position": [
+        151,
+        103,
+        182
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "scalloped-entry-and-layers",
+      "position": [
+        28,
+        10,
+        114
+      ],
+      "lookAt": [
+        0,
+        12,
+        54
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rooflight-and-rounded-massing",
+      "position": [
+        -153,
+        112,
+        -169
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsk/xiamen_strait_tourism_exhibition_center/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.72
+      },
+      "band": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6e8b91",
+        "name": "Dark recessed rooflights and entries",
+        "roughness": 0.44
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "band": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6e8b91",
+            "name": "Dark recessed rooflights and entries",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "band": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6e8b91",
+            "name": "Dark recessed rooflights and entries",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5288,
+    "vertices": 10408,
+    "materials": 4,
+    "bytes": 440968,
+    "sha256": "sha256:2b783f701873f028a4cbe33fa7e9e8ffde4e43bc4b44865c3aa8c96c762d3e65"
+  }
+}

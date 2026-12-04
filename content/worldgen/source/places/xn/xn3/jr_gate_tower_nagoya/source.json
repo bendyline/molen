@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jr_gate_tower_nagoya",
+  "kind": "static-structure",
+  "title": "JR Gate Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jr_gate_tower_nagoya",
+        "output": "assets/places/xn/xn3/jr_gate_tower_nagoya/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:18f1a3924b042a57542b2f0729649e9baf14a73399472cb2f668013ea07306e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/jr-gate-tower.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

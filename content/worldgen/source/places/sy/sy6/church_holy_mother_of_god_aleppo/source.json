@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_holy_mother_of_god_aleppo",
+  "kind": "static-structure",
+  "title": "Church of the Holy Mother of God",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_holy_mother_of_god_aleppo",
+        "output": "assets/places/sy/sy6/church_holy_mother_of_god_aleppo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6120a6f00503b70f9b5920520f90b02afc7535c9da43e5e4aadfd8d1f1c1fc46"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/holy-mother-church.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

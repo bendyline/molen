@@ -49,6 +49,8 @@ export {
   strideRateFor,
 } from './kernel/gait';
 export { FIGURE_HEAD_PARAMS, FIGURE_HEAD_PRESETS, resolveFigureHead } from './kernel/head-presets';
+export type { FigureHusk, FigureHuskOptions } from './kernel/husk';
+export { figureHusk } from './kernel/husk';
 export type { TwoBoneSolution } from './kernel/ik';
 export { solveTwoBoneIk } from './kernel/ik';
 export type { FiguresHandle, FiguresOptions } from './kernel/install';
@@ -101,6 +103,7 @@ export type {
   SkinnedMeshBuffers,
 } from './kernel/skinned-mesh-builder';
 export { FIGURE_REGIONS, SkinnedMeshBuilder } from './kernel/skinned-mesh-builder';
+export { FIGURE_STROKE_LENGTH, figureStrokeRate } from './kernel/swim';
 export type {
   FigureAge,
   FigureArchetype,

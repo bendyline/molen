@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shanghai_museum_east",
+  "kind": "static-structure",
+  "title": "Shanghai Museum East",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shanghai_museum_east",
+        "output": "assets/places/wt/wtw/shanghai_museum_east/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ad72136b8759f3434d1654a61ef6e90fba6f8fe086fd59dfeed49979ee61893d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/east-museum.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

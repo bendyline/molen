@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.melbourne_shrine_of_remembrance",
+  "kind": "static-structure",
+  "title": "Shrine of Remembrance, Melbourne",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.melbourne_shrine_of_remembrance",
+        "output": "assets/places/r1/r1r/melbourne_shrine_of_remembrance/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:efdd55451530abc7fadcac2d5a04a00d20112ad9d22cb24dd72990fba0a8ffe9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/shrine-terraces.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

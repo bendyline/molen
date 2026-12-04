@@ -22,6 +22,17 @@ describe('wind field', () => {
     expect(sampleWind({}, [0, 0, 0], 5)).toEqual([0, 0, 0]);
   });
 
+  it('gives the steady wind a pilot trims for, without the bumps', () => {
+    const field = windField(weatherProfile('partly-cloudy'));
+    const steady = field.steady([0, 300, 0], 0);
+    // The mean wind, strengthened with height by the shear profile, and nothing else.
+    expect(steady[1]).toBe(0);
+    expect(Math.hypot(steady[0], steady[2])).toBeGreaterThan(Math.hypot(5, 2));
+    expect(field.steady([0, 300, 0], 0)).toEqual(steady);
+    const rough = [0, 1, 2, 3, 4].map((t) => field.at([0, 300, 0], t));
+    expect(rough.some((w) => Math.abs(w[0] - steady[0]) > 0.05)).toBe(true);
+  });
+
   it('is a pure function of weather, place and time', () => {
     const rain = weatherProfile('rain');
     const a = sampleWind(rain, [120, 400, -60], 12.5);

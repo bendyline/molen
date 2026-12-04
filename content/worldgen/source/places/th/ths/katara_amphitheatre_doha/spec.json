@@ -1,0 +1,270 @@
+{
+  "id": "katara_amphitheatre_doha",
+  "assetId": "molen.worldgen.structure.katara_amphitheatre_doha",
+  "title": "Katara Amphitheatre",
+  "category": "open-air theatre",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 51.52642071247101,
+    "latitude": 25.36014008558425
+  },
+  "visualBrief": "An outdoor Gulf-facing amphitheatre with a horseshoe of pale stone seating, a round stage, high rear parapets and repeated arched entrances.",
+  "size": [
+    108.95520782470703,
+    21.44999998807907,
+    107.0935173034668
+  ],
+  "actualBounds": {
+    "min": [
+      -51.66448211669922,
+      -0.949999988079071,
+      -50.041072845458984
+    ],
+    "max": [
+      57.29072570800781,
+      20.5,
+      57.05244445800781
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Gulf from the stone stage. +X runs north along the waterfront.",
+    "origin": "Local stone deck datum above sea level."
+  },
+  "sourceFacts": {
+    "opened": 2011,
+    "capacity": 5000,
+    "seatRows": 30,
+    "reportedVenueAreaSquareMetres": 3275,
+    "stageBackdrop": "Arabian Gulf"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.openstreetmap.org/relation/10668598",
+    "https://info.qacreates.com/hubfs/QC%20Pocket%20Guidebook%20English.pdf#page=28",
+    "https://qna.org.qa/en/news/news-details?date=5%2F11%2F2022&id=0036-qatar-2022-katara-cultural-village%2C-innovation-and-cultures-forum-on-land-of-qatar",
+    "https://visitqatar.com/content/dam/visitqatar/qatar-now-guidebook-assets/qatar-now-2023.pdf#page=18",
+    "https://theexplorers.com/photo/un-amphitheatre-en-plein-air-de-5-000-places/fr",
+    "https://arabic.cnn.com/travel/video/2023/03/22/v135253-60-second-vacation-qatar-katara-cultural-village",
+    "https://whc.unesco.org/en/list/1402/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      51.52642071247101,
+      25.36014008558425
+    ],
+    "heading": 1.5617056681264139,
+    "groundModelY": 0,
+    "elevationMeters": 0.45,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:8fb73ba1a97670c9b8d8cc52e13235ed3adb58b11f23bf13a77c1082d3abdcb7",
+    "source": "https://www.openstreetmap.org/relation/10668598",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The open-air amphitheatre’s curved pale stone rows slope toward its circular stage on the Gulf-facing side. The separately mapped Katara Opera House, fountain and public promenade remain independent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The landmark uses the mapped site envelope. Stage diameter, arch profiles and seat levels are representative exterior geometry."
+  ],
+  "qaCameras": [
+    {
+      "name": "seat-bowl-and-stage",
+      "position": [
+        -45,
+        31,
+        86
+      ],
+      "lookAt": [
+        0,
+        7,
+        -10
+      ],
+      "fov": 43
+    },
+    {
+      "name": "rear-arched-promenade",
+      "position": [
+        -51,
+        13,
+        -90
+      ],
+      "lookAt": [
+        0,
+        8,
+        -38
+      ],
+      "fov": 46
+    },
+    {
+      "name": "stone-stage-and-aisles",
+      "position": [
+        12,
+        8,
+        33
+      ],
+      "lookAt": [
+        -8,
+        8,
+        -21
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/ths/katara_amphitheatre_doha/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93
+      },
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.83
+      },
+      "steps": {
+        "slot": "foundation",
+        "graph": "stone_travertine",
+        "roughness": 0.87
+      },
+      "stage": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.84
+      },
+      "detail": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.86
+      },
+      "rail": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.77
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.83
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.87
+          },
+          "stage": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.84
+          },
+          "detail": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.86
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93
+          },
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.83
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_travertine",
+            "roughness": 0.87
+          },
+          "stage": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.84
+          },
+          "detail": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.86
+          },
+          "rail": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 18042,
+    "vertices": 36220,
+    "materials": 6,
+    "bytes": 1524272,
+    "sha256": "sha256:b9d52215ea158538ee60b6874588d76e6f3a6e9c9eba6ea860640c9fa03c0953"
+  }
+}

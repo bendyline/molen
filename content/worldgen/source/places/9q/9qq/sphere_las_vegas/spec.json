@@ -1,0 +1,119 @@
+{
+  "id": "sphere_las_vegas",
+  "assetId": "molen.worldgen.structure.sphere_las_vegas",
+  "title": "Sphere",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.16207,
+    "latitude": 36.12124
+  },
+  "visualBrief": "A broad, low-cut spherical Exosphere measuring roughly 157 m across and 112 m high · Dark steel and subdued triangular facets with the display switched off · Low glazed entrance projecting from the globe with a raised pedestrian connection",
+  "size": [
+    157.18492126464844,
+    113.72699761390686,
+    157.2994613647461
+  ],
+  "actualBounds": {
+    "min": [
+      -78.59246063232422,
+      -2.1670000553131104,
+      -78.59246063232422
+    ],
+    "max": [
+      78.59246063232422,
+      111.55999755859375,
+      78.70700073242188
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://populous.com/showcases/sphere",
+    "https://mapcarta.com/W976405284",
+    "https://commons.wikimedia.org/wiki/File:View_of_Sphere_from_High_Roller_on_Jan_31_2024.jpg",
+    "https://www.openstreetmap.org/way/976405284",
+    "https://www.openstreetmap.org/way/111380640",
+    "https://www.thesphere.com/plan-your-visit/transportation-and-parking"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.16207,
+      36.12124
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Independent W976405284 venue envelope with the northwest connection aligned to W111380640. The bridge, parking structure and perimeter access stay native.",
+    "terrainElevation": 632.37,
+    "terrainBasis": "Standard World Explorer grade uses original effective zoom-13 Mapzen relief under the venue. The wider fixture includes original zoom-14 relief south of the venue.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/sphere_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The Exosphere has a dark static finish. The upper bridge sleeve heights and glazing approximate the exterior."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        23.577738189697264,
+        3,
+        110.70700073242188
+      ],
+      "lookAt": [
+        0,
+        22,
+        0.057270050048828125
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2048,
+    "vertices": 5704,
+    "materials": 5,
+    "bytes": 233144,
+    "sha256": "sha256:8b733f78ea60baf153d4b677989a7f369269789b5103a81bd2d4c67013a4227c"
+  }
+}

@@ -60,6 +60,13 @@ export interface AmbientTileInput {
   pois?: readonly TerrainPoiFeature[];
   /** Ground height at a world X/Z (default: the network's ground sampler). */
   heightAt?: (x: number, z: number) => number;
+  /**
+   * The floor of the bore the host draws for the tunnel way through a world X/Z (the pavement
+   * or the ballast there), or undefined where it draws none. A tunnel way whose floor is known
+   * runs on it and its agents show (`TransportEdge.bored`); without this, or where it answers
+   * nothing, a tunnel's agents stay hidden as before.
+   */
+  tunnelFloorAt?: (x: number, z: number) => number | undefined;
   /** Infer sidewalks along streets without mapped footways (default true). */
   sidewalks?: boolean;
   /**
@@ -330,6 +337,7 @@ export class TransportNetwork implements GraphStore {
       input.heightAt ?? this.ground,
       input.sidewalks !== false,
       rect,
+      input.tunnelFloorAt,
     );
   }
 
@@ -429,6 +437,7 @@ export class TransportNetwork implements GraphStore {
     heightAt: (x: number, z: number) => number,
     sidewalksWanted: boolean,
     rect: [number, number, number, number] | undefined,
+    tunnelFloorAt?: (x: number, z: number) => number | undefined,
   ): void {
     // Sidewalks and crossings ride on road edges, so walkers need the road graph too.
     const drafts = allDrafts.filter(
@@ -515,7 +524,14 @@ export class TransportNetwork implements GraphStore {
       // The sampled surface (with its lift), when heights are not given: lanes beside the
       // centreline read it at their own offsets.
       let surface: ((x: number, z: number) => number) | undefined;
-      if (dense.heights !== undefined) {
+      // A tunnel the host draws a bore for runs on the bore's floor, level across it.
+      const floors =
+        draft.tunnel && tunnelFloorAt !== undefined && dense.heights === undefined
+          ? boreFloors(path.points, tunnelFloorAt)
+          : undefined;
+      if (floors !== undefined) {
+        ys.set(floors);
+      } else if (dense.heights !== undefined) {
         dense.heights.forEach((h, i) => {
           ys[i] = h;
         });
@@ -564,6 +580,7 @@ export class TransportNetwork implements GraphStore {
         layer: draft.layer,
         bridge: draft.bridge,
         tunnel: draft.tunnel,
+        ...(floors !== undefined ? { bored: true } : {}),
         link: draft.link,
         oneway: draft.oneway,
         drivingSide: draft.drivingSide ?? this.traffic,
@@ -929,6 +946,39 @@ function borderGroup(node: TransportNode): string {
 /** A rounded border position as one number: exact for metres within 33,000 km of the origin. */
 function borderCell(x: number, z: number): number {
   return (x + 2 ** 25) * 2 ** 26 + (z + 2 ** 25);
+}
+
+/**
+ * The floor of the host's bore at each point of a tunnel way, or undefined when the host draws
+ * none along it. A point the host does not answer for (the bore of the tile beyond this one, not
+ * yet in) takes the floor of the nearest that it does, so the way does not leap to the ground
+ * there; fewer than half answered is no bore.
+ */
+function boreFloors(
+  points: readonly (readonly [number, number])[],
+  floorAt: (x: number, z: number) => number | undefined,
+): Float64Array | undefined {
+  const floors = new Float64Array(points.length);
+  const known: number[] = [];
+  points.forEach((p, i) => {
+    const floor = floorAt(p[0], p[1]);
+    if (floor === undefined || !Number.isFinite(floor)) return;
+    floors[i] = floor;
+    known.push(i);
+  });
+  if (known.length === 0 || known.length * 2 < points.length) return undefined;
+  if (known.length < points.length) {
+    let at = 0;
+    for (let i = 0; i < points.length; i++) {
+      while (
+        at + 1 < known.length &&
+        dmath.abs((known[at + 1] as number) - i) <= dmath.abs((known[at] as number) - i)
+      )
+        at++;
+      floors[i] = floors[known[at] as number] as number;
+    }
+  }
+  return floors;
 }
 
 function linePath(points: Point2[]): TerrainLinePath {

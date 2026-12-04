@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ho_guom_opera_house",
+  "kind": "static-structure",
+  "title": "Hồ Gươm Opera",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ho_guom_opera_house",
+        "output": "assets/places/w7/w7e/ho_guom_opera_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5499ad1054e4236405dc6bd65cc120d25b7ee585c2134d3d00b5cdf1648700b1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/ho-guom-opera.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "plan",
+        "path": "models/plan.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

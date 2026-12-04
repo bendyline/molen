@@ -1,0 +1,83 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_pavilion",
+  "reviewedOn": "2026-11-29",
+  "inputHash": "sha256:9379827ba52ec9aa12f070a00edf546231d9741044e0e9258663aba179402161",
+  "sourceHash": "sha256:f0648c3a8da6a34bd4a294c2a3a8a56d6ce2a5027921512ee806170f4d95cc65",
+  "runtimeHash": "sha256:2cc0ab34b8b09689ceadfc360fe9651e98e57638ec761e820ae755b729c19636",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/benches-and-rafters.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Inspected every Earth-rig medium-fi frame (street, block and skyline at noon and late afternoon in Economy and High, the untextured skyline silhouette, the four level transitions at one pose) and the three model cameras: eye-30m, benches-and-rafters (interior) and aerial-300m on the skyline level, plus local portable turntables. At 30 m it reads as a square park pavilion: concrete plinth and front step, stained timber posts with knee braces under the wall plate, sage boarded half walls with a cream cap rail, open front bay, cream fascia and a green shingled pyramidal roof with dark hip caps and a turned finial. Inside, the boarded soffit, exposed hip rafters, pendant and two-plank benches read correctly. At 300 m it is a green pyramid roof on posts over a pale plinth. The 1,552-triangle master is its own single-draw skyline, so every level holds the same values.",
+    "captureReportHash": "sha256:b8561386ece3ea610003e912b48dc0bc04236483822870189c74a5f029784937",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_pavilion"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 1552,
+      "drawCalls": 1,
+      "bytes": 29840,
+      "errorMeters": 0.0153338
+    },
+    {
+      "name": "district",
+      "triangles": 1552,
+      "drawCalls": 4,
+      "bytes": 136884,
+      "errorMeters": 0
+    },
+    {
+      "name": "street",
+      "triangles": 1552,
+      "drawCalls": 4,
+      "bytes": 136884,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 1552,
+      "drawCalls": 4,
+      "bytes": 136884,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "molen asset inspect molen.worldgen.structure.attraction_pavilion --verify: file hashes verified",
+      "check-landmark-lods.mjs --ids=attraction_pavilion: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_pavilion --strict: no level-budget, material, draw-call or palette findings",
+      "validate-structure-materials.mjs and validate-structure-asset-paths.mjs: pass"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Generic type study, not a measured replica; authored from common construction vocabulary without reference pictures.",
+    "The benches are not seats an actor can use, and walkers meet the importer's convex hull of the whole pavilion rather than its posts and half walls.",
+    "No lighting, signage or bins.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review was made."
+  ]
+}

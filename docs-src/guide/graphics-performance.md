@@ -166,6 +166,29 @@ half of the tiles on show lay outside the view of a low flight, and leaving them
 main thread's time in a frame's render from 17-22 ms to 12-13 ms with the same draws.
 `cullRenderGroups: false` turns it off (`?cull=0` in World Explorer).
 
+A group in view is not walked every frame either, once it has settled. Three's walk of a tile
+finds the same draws frame after frame, so on WebGL the renderer keeps what a walk found (every
+drawable on show in the group, with its bounds in the world) and on later frames lists those
+draws again itself: the group is hidden from three for the view's walks, as a group out of view
+is, and the kept draws are culled against the frame's own view and sorted by three with
+everything else. Three walks the group again at least every half second, sooner as the camera
+moves (after 3% of its distance to the group, well inside the hysteresis levels of detail keep),
+and every frame within 250 m, where detail follows the camera. It walks it at once when the
+group's owner adds or resizes content, when the world origin moves, when the view's lens changes,
+when a geometry it draws is disposed, and while a buffer it draws from has been rewritten
+(`needsUpdate`) and not yet uploaded. A group holding a part that updates its own transform
+(`matrixAutoUpdate`, so anything marked `userData.dynamicTransform`), a skinned or morphed mesh, a
+sprite or a light is walked every frame as before. So tile content should say what moves, as it
+already must: a change inside a distant tile that none of the above catches (a mesh shown or
+hidden by hand, say) shows at the next walk, up to half a second later. Over Bellevue from 900 m
+at Balanced, three's walks of a settled frame took 1.6 to 1.8 ms of main thread with every tile
+walked and 0.4 ms with 33 of the 35 tiles in view drawn from their lists; low over downtown at
+High, 4.4 to 6.3 ms against 1.6 to 1.8 ms with 50 of 56. The frame's whole main-thread work went
+from 4.6 to 3.8 ms and from 10.9 to 8.8 ms, and circling at 250 m/s from 5.0 to 4.6 ms and from
+16.6 to 15.0 ms (switched off and on every two seconds within one flight), the frames the same
+to the last pixel. `renderer.drawListInfo` counts both kinds for the last frame, and
+`listRenderGroups: false` turns it off (`?drawLists=0` in World Explorer).
+
 The sun's focused shadow map is a second walk and a second set of draws, and from high up or at
 night it need not be made every frame: see [sky](sky.md) for when it stands instead
 (`holdShadows`, `?shadowHold=0` in World Explorer). Held over Osaka from 1,400 m at High, a
@@ -173,12 +196,30 @@ frame's render took 24 ms of main thread instead of 48 ms and about half the GPU
 drawn in one frame of eight.
 
 Work that follows a city's size rather than the view is kept off the frame. At night the Earth
-hosts' street lights (sixteen real lights on the nearest lamps) are chosen four times a second
-and whenever the camera has moved 8 m, from the tiles within reach, not from every lamp on show
-every frame: `TerrainSurfaceRenderer.visitStreetLights` takes a second callback that refuses a
-tile's lamps whole. Traffic signal lenses are advanced ten times a second of signal time, and
+hosts' lit street lamps (every lamp within about 300 m, in the renderer's lamp field) are chosen
+four times a second and whenever the camera has moved 8 m, from the tiles within reach, not from
+every lamp on show every frame: `TerrainSurfaceRenderer.visitStreetLights` takes a second
+callback that refuses a tile's lamps whole. Traffic signal lenses are advanced ten times a second of signal time, and
 only on tiles whose lenses are within their draw distance (`updateSignals`). Over Osaka at night
 those two were 51 and 17 ms of each second of a flight.
+
+Night lighting adds no three lights. Three's forward renderer lights every lit fragment with
+every light in the scene through the full physical model, and re-sends each light's uniforms to
+every program it switches to. Sixteen street lamps and eight headlight beams as point and spot
+lights made a residential street in Seattle (1440x900, High, 1,900 draws) cost 36 ms of GPU a
+frame at night against 22 ms at noon, and 5 ms more of the main thread's render; at a 2880-pixel
+display that was most of a 26 fps frame. Since only the nearest sixteen lamps could be lit,
+lamps also switched on one at a time ahead of a driver. The renderer's lamp field
+(`Renderer.lampField`, `three/lamp-field.ts`; see [night lighting](night-lighting.md)) carries
+every lamp within 300 m, and the beams, in one float texture and a short uniform array that every
+lit shader reads: a fragment adds only the few lamps its grid cell lists, diffuse only. In one
+page, the same view measured 33 ms of GPU with the old lights and 27 ms with the field (minimums
+30 and 23), and 21 ms at noon; the field's own cost was under the noise of a shared machine.
+Nightfall compiles nothing, since every shader carries the field from the start. Its 12 beams
+(car headlights, and a flown aircraft's landing, taxi and logo lights and strobe flashes) cost a
+few instructions in each fragment within their reach and nothing past the first empty slot.
+Aircraft lamps themselves are one additive mesh per aircraft, a draw each, rewritten on the CPU
+like the afterburner flame, with no light of their own.
 
 An instanced detail switch (the level-of-detail batch for plants and props) chooses its level
 again only once the camera could have reached a handover: each choice keeps how far the
@@ -382,6 +423,10 @@ to the same material. Transparent group order is preserved.
 
 World props (trees, ground cover, rocks, rooftop and street props) keep one batch per model per
 coarse terrain tile, and four per finest tile, so near detail stays around the camera's own quarter.
+A model whose near levels draw leaf cards chooses them by 160 m cells while the camera is within
+their reach, and a closed canopy gives its cards up sooner than open ground (see
+[World generation](worldgen.md), `detailCells`): over dense forest the cards, not the tree count,
+were most of the GPU's frame.
 On WebGPU, three.js keys an `InstancedMesh`'s node state by the mesh (about 11 ms of main thread
 for a plant batch, per draw target and material) and declared its matrices as a uniform array sized
 to the batch and named after its node, so every batch also compiled a GPU pipeline of its own; when a
@@ -409,6 +454,15 @@ of retrying complete traversals with progressively relaxed thresholds. A 15% coa
 hysteresis band retains detail near boundaries. Pass `previousTiles` when using the standalone
 selector; the stream supplies its previous selection automatically. Pitched views use a
 conservative field of view to retain ground beneath the camera.
+
+A view that wants more tiles than `maxSelectedTiles` spends all of them, and what the nearest
+ground needs changes by a refinement or two as the camera moves. Those tiles then come out of
+whatever ranks last and go back to it seconds later, which reads as ground on screen stepping
+between levels. Two selection options steady it: a larger `hysteresis`, and `refinementReserve`,
+a share of the budget that tiles the previous selection had not refined leave free (refinements
+already made keep the whole budget). The Earth view sets 0.3 and 0.1. In a 90 second circling
+flight at Balanced that took ground in view stepping down a level from 29 times to 2, with the
+finest ground arriving 100 to 200 m later.
 
 Terrain requests establish coarse coverage first, then prioritize nearby visible ground before
 distant refinement and the 12-degree turn margin. Ancestors precede equally distant descendants.

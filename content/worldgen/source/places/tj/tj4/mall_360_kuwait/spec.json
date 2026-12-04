@@ -1,0 +1,217 @@
+{
+  "id": "mall_360_kuwait",
+  "assetId": "molen.worldgen.structure.mall_360_kuwait",
+  "title": "360 Mall",
+  "category": "shopping center",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 47.99306,
+    "latitude": 29.26833
+  },
+  "visualBrief": "The original low circular shopping centre wraps in ochre masonry with large arched glass entry galleries and a prominent cylindrical entry corner. Broad layered roof curves distinguish the 2009 building.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The public complex reference point anchors the original circular mall, a separate site from W1290838253, a 6 m service building about 225 m northwest. W930568057 identifies the 2020 eastern extension. The axis faces the highway-side arrival provisionally."
+  },
+  "sourceFacts": {
+    "originalOpeningYear": 2009,
+    "developerReportedOriginalLeasableSquareMeters": 60000
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.tamdeen.com/news/360deg-kuwait-ground-breaking",
+    "https://content.aia.org/sites/default/files/2019-08/FAIA_2019_Gunning_Jeffery.pdf#page=30",
+    "https://en.wikipedia.org/wiki/360_Mall",
+    "https://mapcarta.com/W1290838253",
+    "https://mapcarta.com/W930568057"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      47.99306,
+      29.26833
+    ],
+    "heading": 0.25,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/360_Mall",
+    "sourceDocument": "site-reference.json",
+    "note": "The public complex reference point anchors the original circular mall, a separate site from W1290838253, a 6 m service building about 225 m northwest. W930568057 identifies the 2020 eastern extension. The axis faces the highway-side arrival provisionally. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tj/tj4/mall_360_kuwait/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "stone_limestone_weathered",
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.89
+      },
+      "base": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.92
+      },
+      "trim": {
+        "graph": "metal_bronze_cast",
+        "slot": "trim",
+        "metallic": 0.31,
+        "roughness": 0.63
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "metallic": 0.25,
+        "roughness": 0.62
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "low-reflective blue mall glazing",
+        "slot": "window",
+        "metallic": 0.13,
+        "roughness": 0.29
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone_weathered",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "base": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.92
+          },
+          "trim": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "metallic": 0.31,
+            "roughness": 0.63
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "metallic": 0.25,
+            "roughness": 0.62
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "low-reflective blue mall glazing",
+            "slot": "window",
+            "metallic": 0.13,
+            "roughness": 0.29
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        240,
+        145,
+        330
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -255,
+        167,
+        -280
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        56,
+        12,
+        140
+      ],
+      "lookAt": [
+        0,
+        12,
+        81
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    223.1999969482422,
+    30.75,
+    204.04999542236328
+  ],
+  "actualBounds": {
+    "min": [
+      -111.5999984741211,
+      0,
+      -94.8499984741211
+    ],
+    "max": [
+      111.5999984741211,
+      30.75,
+      109.19999694824219
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2876,
+    "vertices": 5576,
+    "materials": 5,
+    "bytes": 238532,
+    "sha256": "sha256:99f517516af1575d72fcd1c95e2f9e8775267f1c5081d2761693e615ea700976"
+  }
+}

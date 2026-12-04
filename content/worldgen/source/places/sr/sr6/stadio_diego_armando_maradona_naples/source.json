@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.stadio_diego_armando_maradona_naples",
+  "kind": "static-structure",
+  "title": "Stadio Diego Armando Maradona",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.stadio_diego_armando_maradona_naples",
+        "output": "assets/places/sr/sr6/stadio_diego_armando_maradona_naples/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:74fc21e37db21ffd0cef479b069ec01864a5d15db78ca20f90468e273c7271b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/maradona-stadium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

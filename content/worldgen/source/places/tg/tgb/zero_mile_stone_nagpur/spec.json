@@ -1,0 +1,178 @@
+{
+  "id": "zero_mile_stone_nagpur",
+  "assetId": "molen.worldgen.structure.zero_mile_stone_nagpur",
+  "title": "Zero Mile Stone",
+  "category": "survey monument",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 79.08069,
+    "latitude": 21.14979
+  },
+  "visualBrief": "A slender warm sandstone surveying column, a short benchmark block and a grouped set of four terracotta-colored rearing horses on a low court.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the modeled group of horses. Exact signed bearing is pending.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "benchmarkYear": 1907,
+    "stuccoHorseCount": 4
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.incredibleindia.gov.in/en/maharashtra/nagpur/zero-mile-maker",
+    "https://irc.nic.in/WriteReadData/LINKS/79th%20Annual%20Session%20Booklet8b9e01f3-1c35-43c0-a79e-5aa386c312f3.pdf#page=7",
+    "https://mapcarta.com/N2533218217"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      79.08069,
+      21.14979
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/2533218217",
+    "sourceDocument": "site-reference.json",
+    "note": "The draft uses the OSM survey monument point. A secondary general reference point is approximately 12 m away. An exact pillar center and entrance bearing matter at this scale."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tg/tgb/zero_mile_stone_nagpur/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "cream": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.83
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.79
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.46,
+            "metallic": 0.12
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.72
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Pillar height and the horses’ scale and positions are reconstructed from photographs. Published 1020.171-foot survey height describes the top’s sea-level elevation rather than pillar length. The surrounding park shelter is outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        10.5,
+        5.5,
+        16
+      ],
+      "lookAt": [
+        0,
+        2.3,
+        0
+      ],
+      "fov": 39
+    },
+    {
+      "name": "Opposite elevation",
+      "position": [
+        -11,
+        10,
+        11
+      ],
+      "lookAt": [
+        0,
+        2,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "Entrance and foundation",
+      "position": [
+        5,
+        2.3,
+        9
+      ],
+      "lookAt": [
+        0,
+        1.6,
+        1
+      ],
+      "fov": 43
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    9.5,
+    5.769999861717224,
+    7.099999904632568
+  ],
+  "actualBounds": {
+    "min": [
+      -5.25,
+      -0.12999999523162842,
+      -2.9000000953674316
+    ],
+    "max": [
+      4.25,
+      5.639999866485596,
+      4.199999809265137
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1384,
+    "vertices": 2664,
+    "materials": 3,
+    "bytes": 114932,
+    "sha256": "sha256:9eaa28c8b8e21b3fe8850c40833a40eba7d6d04698e4d45dd623bf6522748156"
+  }
+}

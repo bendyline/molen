@@ -12,6 +12,11 @@
  * The heavy part of each is done off the main thread where the height source can: the ground by
  * `gradeEarthworks`, a tile's bridges by `gradeSeparations` (see road-separation.ts). What stays
  * here is gathering the roads, cutting them to their tiles, and the blend along tile edges.
+ *
+ * The earthworks also cut the approaches to tunnel portals down to them (tunnel-portals.ts):
+ * the portals around a tile are found in its neighborhood's roads, each approach graded below its
+ * profile along the way, and the depth reached at each portal is what `tunnelPortalGround` tells
+ * the bores, so a bore starts where its road comes down.
  */
 import type { Heightfield } from './heightfield';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayerContext } from './pyramid-stream';
@@ -23,15 +28,21 @@ import {
   terrainPyramidTileOrigin,
   terrainPyramidTileSize,
 } from './pyramid-types';
+import { isTerrainMonorail } from './rail-features';
 import {
   beginRoadEarthworks,
   clipRoadLine,
+  ROAD_CARRIAGEWAY_REACH,
   ROAD_PROFILE_WINDOW,
   type RoadEarthworkLine,
+  roadCarriagewayKey,
   roadEarthworkLineReaches,
   roadEarthworkLines,
   roadEarthworkWater,
+  roadGradedHalfWidth,
+  roadOpenEnds,
   roadProfileHeight,
+  roadProfiles,
   roadReferenceGround,
 } from './road-earthworks';
 import {
@@ -56,6 +67,20 @@ import type {
   TerrainWaterFeature,
 } from './semantic-types';
 import { PATH_SURFACE_LIFT, ROAD_SURFACE_LIFT, transportKind } from './transport-features';
+import {
+  findTerrainTunnelPortals,
+  isInferredTerrainTunnel,
+  TERRAIN_TUNNEL_CUTTING_REACH,
+  TERRAIN_TUNNEL_INWARD_REACH,
+  type TerrainTunnelCutting,
+  type TerrainTunnelPortalSource,
+  terrainTunnelCutting,
+  terrainTunnelCuttingDepths,
+  terrainTunnelCuttingLines,
+  terrainTunnelTroughEnd,
+  terrainTunnelWays,
+  withTerrainTunnelApproaches,
+} from './tunnel-portals';
 
 type ReferenceBounds = readonly [number, number, number, number];
 type ElevationCorrection = (x: number, z: number, elevation: number) => number;
@@ -82,12 +107,20 @@ export interface TerrainRoadGradingOptions {
   earthworks?: boolean;
   /** Coarsest rendered grid (meters between vertices) whose ground is leveled (default 28). */
   maxSpacing?: number;
+  /**
+   * `host` when the host draws monorail guideways itself (the surface detail `monorails: 'host'`):
+   * monorail ways are then neither graded as bridges nor leveled, so no embankment rises where a
+   * guideway meets its station. Default `bridge`, graded like any railway.
+   */
+  monorails?: 'bridge' | 'host';
 }
 
-export interface TerrainRoadGrading {
+export interface TerrainRoadGrading extends TerrainTunnelPortalSource {
   /**
    * Level the ground under and beside a tile's roads: the stream's `transformHeightfield`.
-   * Compose it before any transform that must win (an airport's leveling).
+   * Compose it before any transform that must win (an airport's leveling). Approaches to tunnel
+   * portals are cut down to them; `tunnelPortalGround` answers, for a level this has graded, the
+   * ground a portal's road reaches it at.
    */
   transformHeightfield(
     context: TerrainPyramidTileLayerContext,
@@ -110,6 +143,8 @@ interface TileRoads {
   water: readonly TerrainWaterFeature[];
   /** The tile's ways to grade the ground for, with the profiles read for them so far. */
   lines?: RoadEarthworkLine[];
+  /** The ends of the tile's bridges, which carry its ways on (`roadOpenEnds`). */
+  open?: Float64Array;
 }
 
 /** One graded way of a solve: what kind of road it is, and its stations (see `SOLVED_STRIDE`). */
@@ -207,6 +242,11 @@ const SEPARATION_SPACING = ROAD_SEPARATION_SPACING;
 const NEVER = new AbortController().signal;
 /** Main-thread time (ms) one tile's grading takes before letting a frame through. */
 const SLICE_MS = 2;
+/**
+ * Meters beyond a tile within which a tunnel portal's cutting can still reach its ground: as far
+ * as an approach is cut, and as far as the tile's grading reaches past its edge (see `reach`).
+ */
+const PORTAL_REACH = TERRAIN_TUNNEL_CUTTING_REACH + 150;
 
 function remember<T>(cache: Map<string, T>, key: string, value: T, limit: number): T {
   cache.delete(key);
@@ -237,6 +277,8 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
   const gradedTiles = new WeakMap<TerrainSemanticTile, Promise<TerrainSemanticTile>>();
 
   /** One tile's roads, kept for the tiles around it; failures and gaps are asked for again. */
+  /** Monorails the host draws as guideways take no part in grading. */
+  const guideways = options.monorails === 'host';
   const roadsOf = (address: TerrainPyramidTileAddress): Promise<TileRoads | undefined> => {
     const count = terrainPyramidTileCount(address.level);
     if (address.x < 0 || address.z < 0 || address.x >= count || address.z >= count)
@@ -248,7 +290,17 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     const pending = options.features
       .load(address, NEVER)
       .then((tile) =>
-        tile ? { transportation: tile.transportation, water: tile.water } : undefined,
+        tile
+          ? {
+              // A tile with a guideway is graded on its own, the guideway skipped in place
+              // (see `gradeTile`: its roads differ from these); the rest keep shared solves.
+              transportation:
+                guideways && tile.transportation.some(isTerrainMonorail)
+                  ? tile.transportation.filter((feature) => !isTerrainMonorail(feature))
+                  : tile.transportation,
+              water: tile.water,
+            }
+          : undefined,
       )
       .catch(() => undefined);
     void pending.then((value) => {
@@ -314,6 +366,118 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
   ): ReferenceBounds => [x - reach, z - reach, x + size + reach, z + size + reach];
   const referenceLevel = (pyramid: TerrainPyramidDescriptor, level: number): number =>
     Math.max(pyramid.minLevel, Math.min(level, pyramid.maxLevel - 2));
+  /** The levels whose ground this has graded, and so whose portals' approaches it has cut. */
+  const cutLevels = new Set<number>();
+  /** The pyramid the stream grades, as the first tile handed over told it. */
+  let gradedPyramid: TerrainPyramidDescriptor | undefined;
+  const cuttings = new Map<string, Promise<TerrainTunnelCutting[] | undefined>>();
+  /**
+   * The cuttings of the tunnel portals that can reach a tile's ground: those within
+   * `PORTAL_REACH` of it, found in the roads of the tile and the eight around it. Every answer
+   * reads only what lies near its portal (see tunnel-portals.ts), so tiles that share a portal
+   * cut it alike. Undefined when the ground could not be read: asked again by the next caller.
+   */
+  const cuttingsOf = (
+    address: TerrainPyramidTileAddress,
+    pyramid: TerrainPyramidDescriptor,
+    source: TerrainPyramidHeightSource,
+  ): Promise<TerrainTunnelCutting[] | undefined> => {
+    const key = terrainPyramidTileKey(address);
+    const known = cuttings.get(key);
+    if (known) return remember(cuttings, key, known, 64);
+    const work = (async (): Promise<TerrainTunnelCutting[] | undefined> => {
+      const around = await neighborhood(address);
+      if (!around.some(({ roads: tile }) => tile.transportation.some(isInferredTerrainTunnel)))
+        return [];
+      const tileSize = terrainPyramidTileSize(pyramid, address.level);
+      const origin = terrainPyramidTileOrigin(pyramid, address);
+      const ways = terrainTunnelWays(
+        around.map(({ dx, dz, roads: tile }) => ({
+          dx,
+          dz,
+          transportation: tile.transportation,
+        })),
+        origin,
+        tileSize,
+      );
+      const seeds = findTerrainTunnelPortals(ways, [
+        origin[0] - PORTAL_REACH,
+        origin[1] - PORTAL_REACH,
+        origin[0] + tileSize + PORTAL_REACH,
+        origin[1] + tileSize + PORTAL_REACH,
+      ]);
+      if (seeds.length === 0) return [];
+      // The ground along each approach's profile and over each bore's first stretch, and along
+      // the other carriageway's where the approach is one of a divided road's.
+      const margin =
+        PORTAL_REACH +
+        TERRAIN_TUNNEL_INWARD_REACH +
+        ROAD_PROFILE_WINDOW +
+        ROAD_CARRIAGEWAY_REACH +
+        10;
+      // Corrected like the ground the approaches are graded into, so a bore starts where its
+      // road comes down.
+      const bounds = referenceBounds(origin, tileSize, margin);
+      const ground = await reference(
+        pyramid,
+        source,
+        bounds,
+        referenceLevel(pyramid, address.level),
+        options.correctReferenceGround?.(pyramid, bounds),
+      );
+      if (!ground) return undefined;
+      // An approach is graded as the ways around it read their profiles together (where it
+      // ends, the divided road it is part of or runs into: `roadProfiles`), and its bore begins
+      // at that height.
+      const open: number[] = [];
+      const profiles = roadProfiles(
+        ground,
+        around.flatMap(({ dx, dz, roads: tile }) => {
+          const corner: [number, number] = [origin[0] + dx * tileSize, origin[1] + dz * tileSize];
+          tile.lines ??= roadEarthworkLines(tile.transportation, corner, tileSize);
+          tile.open ??= roadOpenEnds(tile.transportation, corner, tileSize);
+          for (const value of tile.open) open.push(value);
+          return tile.lines;
+        }),
+        Float64Array.from(open),
+      );
+      return seeds.map((seed) => {
+        const road = roadCarriagewayKey(seed.approach);
+        const halfWidth = roadGradedHalfWidth(seed.approach);
+        return terrainTunnelCutting(seed, ground, (x, z, dx, dz, behind) =>
+          profiles.at(road, halfWidth, x, z, dx, dz, behind),
+        );
+      });
+    })().catch(() => undefined);
+    void work.then((value) => {
+      if (value === undefined && cuttings.get(key) === work) cuttings.delete(key);
+    });
+    return remember(cuttings, key, work, 64);
+  };
+  /**
+   * A tile's ways with the approaches to portals cut down, and graded lines for the approaches
+   * the ground is not otherwise graded for (paths). Lines are copied, never changed: the same
+   * line is graded into each tile around its own.
+   */
+  const withCuttings = (
+    lines: readonly RoadEarthworkLine[],
+    cut: readonly TerrainTunnelCutting[],
+    /** Meters between vertices of the ground being graded: each cutting stops a trough short. */
+    spacing: number,
+  ): RoadEarthworkLine[] => {
+    const result = lines.map((line) => {
+      const depths = terrainTunnelCuttingDepths(line.points, line.bounds, cut, spacing);
+      return depths ? { ...line, depths } : line;
+    });
+    for (const line of terrainTunnelCuttingLines(cut, spacing)) result.push(line);
+    return result;
+  };
+  /** Meters between vertices of the ground each graded level draws, as its tiles came. */
+  const spacings = new Map<number, number>();
+  const approached = new WeakMap<
+    TerrainSemanticTile,
+    { spacing: number; tile: Promise<TerrainSemanticTile> }
+  >();
   /**
    * Grade one tile's bridges with the roads around it (see `Solve`). Undefined when a tile or
    * the ground it needs could not be read: asked again by the next caller.
@@ -357,7 +521,9 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     const sent: number[] = [];
     let bridges = false;
     own.transportation.forEach((feature, f) => {
-      if (feature.tunnel) return;
+      // A tunnel takes no part, but a deck that ends at its portal lands there.
+      if (feature.tunnel) for (const line of feature.lines) packer.addPortals(line);
+      if (feature.tunnel || (guideways && isTerrainMonorail(feature))) return;
       feature.lines.forEach((line, l) => {
         for (const [u, v] of line) buffer = Math.max(buffer, -u, u - 1, -v, v - 1);
         for (const piece of clipRoadLine(line, square)) {
@@ -375,7 +541,10 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     for (const { dx, dz, roads: neighbor } of around) {
       if (dx === 0 && dz === 0) continue;
       for (const feature of neighbor.transportation) {
-        if (feature.tunnel) continue;
+        if (feature.tunnel) {
+          for (const line of feature.lines) packer.addPortals(line, dx, dz);
+          continue;
+        }
         for (const line of feature.lines)
           for (const piece of clipRoadLine(line, square))
             for (const near of clipRoadLine(
@@ -826,6 +995,78 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
   };
 
   return {
+    async tunnelPortalGround(level, x, z, spacing = spacings.get(level)) {
+      const pyramid = gradedPyramid;
+      const source = streamSource ?? heights;
+      if (disposed || !pyramid || !source || !cutLevels.has(level)) return undefined;
+      const size = terrainPyramidTileSize(pyramid, level);
+      const address = {
+        level,
+        x: Math.floor((x - pyramid.origin[0]) / size),
+        z: Math.floor((z - pyramid.origin[1]) / size),
+      };
+      // A portal's own cutting first. The outer end of another cutting's trough can lie on a
+      // portal (the far end of a stretch between two tunnels), and the trough comes to the floor
+      // the tunnel there begins at, not to where its own cutting would have risen to.
+      let ground: number | undefined, end: number | undefined;
+      let best = 1.5,
+        bestEnd = 1.5;
+      for (const cutting of (await cuttingsOf(address, pyramid, source)) ?? []) {
+        const distance = Math.hypot(cutting.x - x, cutting.z - z);
+        if (distance < best) {
+          best = distance;
+          ground = cutting.ground;
+        }
+        // And where its trough begins: the bore that is the trough starts there.
+        const outer = spacing === undefined ? undefined : terrainTunnelTroughEnd(cutting, spacing);
+        if (outer && Math.hypot(outer.x - x, outer.z - z) < bestEnd) {
+          bestEnd = Math.hypot(outer.x - x, outer.z - z);
+          end = outer.ground;
+        }
+      }
+      return ground ?? end;
+    },
+    async tunnelApproaches(tile, address, spacing) {
+      const pyramid = gradedPyramid;
+      const source = streamSource ?? heights;
+      // Only where the ground is graded: there the cuttings stop short of their portals.
+      if (
+        disposed ||
+        !pyramid ||
+        !source ||
+        options.earthworks === false ||
+        address.level < (options.minLevel ?? pyramid.minLevel) ||
+        spacing > (options.maxSpacing ?? 28)
+      )
+        return tile;
+      const known = approached.get(tile);
+      if (known && known.spacing === spacing) return known.tile;
+      // The ground could not be read: asked again by the next caller, as the cuttings are.
+      let unread = false;
+      const work = (async (): Promise<TerrainSemanticTile> => {
+        const found = await cuttingsOf(address, pyramid, source);
+        unread = found === undefined;
+        const cut = found?.filter((c) => c.depth > 0);
+        if (!cut?.length) return tile;
+        return withTerrainTunnelApproaches(
+          tile,
+          terrainPyramidTileOrigin(pyramid, address),
+          terrainPyramidTileSize(pyramid, address.level),
+          cut,
+          spacing,
+        );
+      })();
+      approached.set(tile, { spacing, tile: work });
+      void work.then(
+        () => {
+          if (unread && approached.get(tile)?.tile === work) approached.delete(tile);
+        },
+        () => {
+          if (approached.get(tile)?.tile === work) approached.delete(tile);
+        },
+      );
+      return work;
+    },
     async transformHeightfield(context, source) {
       heights ??= source;
       streamSource ??= source;
@@ -836,21 +1077,30 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       const spacing = tileSize / Math.max(1, side - 1);
       const maxSpacing = options.maxSpacing ?? 28;
       if (spacing > maxSpacing) return heightfield;
+      // This level's ground is graded, and its portals' approaches cut: the bores ask.
+      cutLevels.add(address.level);
+      spacings.set(address.level, spacing);
+      gradedPyramid ??= pyramid;
       const around = await neighborhood(address);
       if (signal.aborted || around.length === 0) return heightfield;
-      const lines: RoadEarthworkLine[] = [];
+      let lines: RoadEarthworkLine[] = [];
+      const open: number[] = [];
       for (const { dx, dz, roads: tile } of around) {
         // Built once for a tile, then graded into it and each tile around it.
-        tile.lines ??= roadEarthworkLines(
-          tile.transportation,
-          [origin[0] + dx * tileSize, origin[1] + dz * tileSize],
-          tileSize,
-        );
+        const corner: [number, number] = [origin[0] + dx * tileSize, origin[1] + dz * tileSize];
+        tile.lines ??= roadEarthworkLines(tile.transportation, corner, tileSize);
         for (const line of tile.lines) lines.push(line);
+        tile.open ??= roadOpenEnds(tile.transportation, corner, tileSize);
+        for (const value of tile.open) open.push(value);
       }
+      // Approaches to tunnel portals go down their cuttings.
+      const cut = (await cuttingsOf(address, pyramid, source))?.filter((c) => c.depth > 0) ?? [];
+      if (signal.aborted) return heightfield;
+      if (cut.length > 0) lines = withCuttings(lines, cut, spacing);
       if (lines.length === 0) return heightfield;
-      // As far as a bench and its blend reach past the tile, and a profile's window past that.
-      const reach = 16 + spacing * 2.7 + ROAD_PROFILE_WINDOW + 12;
+      // As far as a bench and its blend reach past the tile, a profile's window past that, and
+      // the other carriageway of a divided road past that.
+      const reach = 16 + spacing * 2.7 + ROAD_PROFILE_WINDOW + ROAD_CARRIAGEWAY_REACH + 12;
       const bounds = referenceBounds(origin, tileSize, reach);
       const correction = options.correctReferenceGround?.(pyramid, bounds);
       const lakes = (
@@ -873,6 +1123,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
             water: lakes,
             referenceLevel: referenceLevel(pyramid, address.level),
             reach,
+            open: Float64Array.from(open),
           },
           signal,
         );
@@ -891,6 +1142,14 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         surfaceResolution: side,
         maxSpacing,
         ...(water ? { water } : {}),
+        // Read together, the ways near enough to move a profile the tile reads.
+        profiles: roadProfiles(
+          ground,
+          lines.filter((line) =>
+            roadEarthworkLineReaches(line, origin, [tileSize, tileSize], spacing),
+          ),
+          Float64Array.from(open),
+        ),
       });
       if (!pass) return heightfield;
       // A town tile is thousands of stations: a few milliseconds of work, taken a slice at a
@@ -971,6 +1230,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       roads.clear();
       solves.clear();
       fields.clear();
+      cuttings.clear();
     },
   };
 }

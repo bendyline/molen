@@ -1,0 +1,240 @@
+{
+  "id": "bourguiba_clock_tower_tunis",
+  "assetId": "molen.worldgen.structure.bourguiba_clock_tower_tunis",
+  "title": "Bourguiba Avenue Clock Tower",
+  "category": "monument",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 10.1862,
+    "latitude": 36.80025
+  },
+  "visualBrief": "Tall bronze obelisk shaft with geometric lattice. Four near-crown clock faces beneath a gold pyramid. Low stepped fountain rim and shallow basin.",
+  "size": [
+    30.479999542236328,
+    37.349999994039536,
+    30.479999542236328
+  ],
+  "actualBounds": {
+    "min": [
+      -15.239999771118164,
+      -0.3499999940395355,
+      -15.239999771118164
+    ],
+    "max": [
+      15.239999771118164,
+      37,
+      15.239999771118164
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal public approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The published urban-history study dates the 37 m clock tower and fountain to 2001 and identifies the patterned bronze mesh and gold cap.",
+    "The tower occupies the east end of Avenue Habib Bourguiba in the Place du 14 Janvier 2011."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.academia.edu/26268082/_Re_branding_a_Post_colonial_Streetscape_Tunis_s_Avenue_Bourguiba_and_the_Road_Ahead",
+    "https://commons.wikimedia.org/wiki/Category:Clock_tower_of_Tunis",
+    "https://mapcarta.com/N5533914655",
+    "https://mapcarta.com/N5533914655",
+    "https://whc.unesco.org/document/105433"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      10.1862,
+      36.80025
+    ],
+    "heading": 0.07,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N5533914655",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named point N5533914655 at the avenue square. Confirm tower and basin alignment, plaza levels, and clearance from the road and separate statue."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The perforation pattern is a simplified geometric reconstruction and excludes the fountain mechanics. Clock time and detailed numerals are illustrative."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach",
+      "position": [
+        42.73500000000001,
+        34.410000000000004,
+        75.369
+      ],
+      "lookAt": [
+        0,
+        15.54,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -24.864,
+        22.57,
+        59.829
+      ],
+      "lookAt": [
+        0,
+        15.54,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -52.836000000000006,
+        49.21,
+        -74.592
+      ],
+      "lookAt": [
+        0,
+        15.17,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sn/snx/bourguiba_clock_tower_tunis/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "bronze": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.77
+      },
+      "gold": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "clock": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82
+      },
+      "water": {
+        "slot": "foundation",
+        "localRef": "palette:#7e9491",
+        "name": "Fountain basin",
+        "roughness": 0.58
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "bronze": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "clock": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#7e9491",
+            "name": "Fountain basin",
+            "roughness": 0.58
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "bronze": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "gold": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "clock": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#7e9491",
+            "name": "Fountain basin",
+            "roughness": 0.58
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7660,
+    "vertices": 21008,
+    "materials": 5,
+    "bytes": 851476,
+    "sha256": "sha256:7532f4be39700c8290ff3179b5101a34bb61bca00d6055c860aed22d9b8b1b0b"
+  }
+}

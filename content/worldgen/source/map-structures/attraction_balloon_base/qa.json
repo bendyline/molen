@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_balloon_base",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:6b2bb3bf113d70ea76dbdb37296c5bffe60fd9bca709edb14991ea7739931515",
+  "sourceHash": "sha256:c4349ea97a1eeef7a7450a7fca62aee0af461b9c08033ea3b67a9aab254acd18",
+  "runtimeHash": "sha256:def9da5170830b0cc19fe6edf05dc64f12d5e85789c5f574e3caa6c301aa9951",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/gate.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/balloon-base.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and gate. A round landing pad 14 m across and 0.6 m high (the deck molen's tethered-balloon diorama lands its gondola on) with a yellow-and-white ring, a dark rubber centre marked with the gondola's circle, a navy winch drum with its sheave and a tether rising 6 m to a hook block, railings with a gate toward +Z reached by a ramp, mooring bollards, a navy ticket booth and a low white fence round the base.",
+    "captureReportHash": "sha256:cb50112685e0727805d9cd265c3de4ad1d572311558042554709809559c189c5",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_balloon_base,attraction_water_park"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 940,
+      "drawCalls": 1,
+      "bytes": 25112,
+      "errorMeters": 0.24174900529882382
+    },
+    {
+      "name": "district",
+      "triangles": 4044,
+      "drawCalls": 5,
+      "bytes": 395456,
+      "errorMeters": 0.04792716398363578
+    },
+    {
+      "name": "street",
+      "triangles": 5844,
+      "drawCalls": 5,
+      "bytes": 570180,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 5844,
+      "drawCalls": 5,
+      "bytes": 570180,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_balloon_base: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_balloon_base --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "The balloon and gondola are molen's tethered-balloon scene, drawn in this model's frame.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

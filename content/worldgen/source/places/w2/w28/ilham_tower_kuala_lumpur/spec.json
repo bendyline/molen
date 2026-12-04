@@ -1,0 +1,228 @@
+{
+  "id": "ilham_tower_kuala_lumpur",
+  "assetId": "molen.worldgen.structure.ilham_tower_kuala_lumpur",
+  "title": "Ilham Tower",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 101.71884,
+    "latitude": 3.15888
+  },
+  "visualBrief": "Faceted blue-grey tower with broad exposed diagonal structural braces, inward cuts at the base and a trim crown around the core.",
+  "size": [
+    73.79999923706055,
+    274.43000000715256,
+    72.10000228881836
+  ],
+  "actualBounds": {
+    "min": [
+      -36.29999923706055,
+      -0.4300000071525574,
+      -34.70000076293945
+    ],
+    "max": [
+      37.5,
+      274,
+      37.400001525878906
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the northern office drop-off; -Z toward the south hotel drop-off",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The Skyscraper Center measures 274 m. The published architectural plan and elevation show the structural diamond rhythm, retained cores and the sharply sloping base transitions."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.fosterandpartners.com/projects/ilham-tower",
+    "https://www.ilhamtower.com/am29.pdf#page=8",
+    "https://www.ilhamtower.com/about",
+    "https://www.skyscrapercenter.com/building/ilham-tower/9344",
+    "https://mapcarta.com/W370519334",
+    "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N03/N03E101.hgt.gz",
+    "https://whc.unesco.org/en/statesparties/my/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      101.71884,
+      3.15888
+    ],
+    "heading": 3.141593,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W370519334",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Mapped tower center and published site plan sign the north and south arrivals. Exact diamond grid axis and grade support remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Tower cross-section, brace spacing, exposed truss details and underside profile are visual approximations.",
+    "Ground landscaping, art displays and adjacent towers are outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "diamond-grid",
+      "position": [
+        228,
+        205,
+        326
+      ],
+      "lookAt": [
+        0,
+        133,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-office-arrival",
+      "position": [
+        30,
+        7,
+        104
+      ],
+      "lookAt": [
+        0,
+        36,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "south-cuts",
+      "position": [
+        -151,
+        83,
+        -186
+      ],
+      "lookAt": [
+        0,
+        54,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w2/w28/ilham_tower_kuala_lumpur/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.39,
+        "roughness": 0.48
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Blue-grey high performance curtain wall",
+        "roughness": 0.36,
+        "metallic": 0.27
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.78
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.39,
+            "roughness": 0.48
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-grey high performance curtain wall",
+            "roughness": 0.36,
+            "metallic": 0.27
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.39,
+            "roughness": 0.48
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-grey high performance curtain wall",
+            "roughness": 0.36,
+            "metallic": 0.27
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.78
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6860,
+    "vertices": 17784,
+    "materials": 4,
+    "bytes": 725320,
+    "sha256": "sha256:5f023e1d8a84e137a36c5d569a97afa6a2fc0940861b235a9e162095f1bfd36f"
+  }
+}

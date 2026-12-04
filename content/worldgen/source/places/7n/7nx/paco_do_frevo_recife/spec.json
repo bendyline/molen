@@ -1,0 +1,218 @@
+{
+  "id": "paco_do_frevo_recife",
+  "assetId": "molen.worldgen.structure.paco_do_frevo_recife",
+  "title": "Paço do Frevo",
+  "category": "historic corner museum",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -34.8716,
+    "latitude": -8.06147
+  },
+  "visualBrief": "Four-level ivory eclectic corner facade with tall repeated window bays, shallow classical moldings, deep cornices and a decorated parapet along the public square.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z addresses the public Praça do Arsenal frontage approximately eastward. The OSM way supplies the named building identity and center. Exact parcel walls and extent remain draft."
+  },
+  "sourceFacts": {
+    "museumOpened": 2014,
+    "reportedFloors": 4,
+    "reportedFloorAreaSquareMeters": 2262
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www2.recife.pe.gov.br/node/2617",
+    "https://visite.museus.gov.br/instituicoes/paco-do-frevo-2/",
+    "https://www2.recife.pe.gov.br/servico/paco-do-frevo?op=NTIxOQ%3D%3D",
+    "https://jc.uol.com.br/cultura/2025/10/01/paco-do-frevo-abre-outubro-com-concerto-internacional-e-debates-sobre-a-cultura-digital.html",
+    "https://mapcarta.com/W371960119"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -34.8716,
+      -8.06147
+    ],
+    "heading": 1.5,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W371960119",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z addresses the public Praça do Arsenal frontage approximately eastward. The OSM way supplies the named building identity and center. Exact parcel walls and extent remain draft. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7n/7nx/paco_do_frevo_recife/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_ashlar",
+        "slot": "trim",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "tile_flat",
+        "slot": "roof",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "deep blue-green historic glazing",
+        "slot": "window",
+        "roughness": 0.37,
+        "metallic": 0.1
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_ashlar",
+            "slot": "trim",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "deep blue-green historic glazing",
+            "slot": "window",
+            "roughness": 0.37,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        35,
+        25,
+        54
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -35,
+        34,
+        -47
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        19,
+        7.2,
+        31
+      ],
+      "lookAt": [
+        1,
+        8,
+        11
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    32.628414154052734,
+    22.28999972343445,
+    21.18520450592041
+  ],
+  "actualBounds": {
+    "min": [
+      -15.460613250732422,
+      -1.7999999523162842,
+      -10.199904441833496
+    ],
+    "max": [
+      17.167800903320312,
+      20.489999771118164,
+      10.985300064086914
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1255,
+    "vertices": 2615,
+    "materials": 5,
+    "bytes": 112448,
+    "sha256": "sha256:0974c7ad662ef4f2cb752b951cf8e8b900ec8fe6fbe20df230fec8448632efe8"
+  }
+}

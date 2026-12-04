@@ -3,12 +3,25 @@
  * The model-building plan contains legacy four-blade callouts; the NGX POH wins.
  */
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import { cockpitBulkhead, cockpitLiner } from './cockpit-fit.mjs';
+import {
+  bar,
+  contour,
+  flapSelectorGeometry,
+  lathe,
+  loftUp,
+  partPalette,
+  place,
+  roundedBox,
+  tube,
+} from './cockpit-parts.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
   cleanGeometry,
   detailKit,
   ellipsoid,
+  fittedFloor,
   group,
   loft,
   mat,
@@ -90,6 +103,27 @@ function spinner(d, at, r, l, material) {
   );
 }
 /** Front and back z of a side-view outline [[z, y], ...] at height y (0 width outside it). */
+/** The lofted skin's ring at station z (linear between the authored rings). */
+function ringAt(rings, z) {
+  let i = rings.findIndex((r, n) => n < rings.length - 1 && z <= r.z && z >= rings[n + 1].z);
+  if (i < 0) i = z > rings[0].z ? 0 : rings.length - 2;
+  const a = rings[i].points,
+    b = rings[i + 1].points,
+    u = Math.min(1, Math.max(0, (z - rings[i].z) / (rings[i + 1].z - rings[i].z)));
+  return a.map((q, j) => [q[0] + (b[j][0] - q[0]) * u, q[1] + (b[j][1] - q[1]) * u]);
+}
+/** Skin half width at station z and height y; cabin trim is kept inside it. */
+function skinHalfWidth(rings, z, y) {
+  const q = ringAt(rings, z);
+  let x = 0;
+  for (let j = 0; j < q.length; j++) {
+    const [ax, ay] = q[j],
+      [bx, by] = q[(j + 1) % q.length];
+    if ((ay - y) * (by - y) <= 0 && ay !== by)
+      x = Math.max(x, Math.abs(ax + ((bx - ax) * (y - ay)) / (by - ay)));
+  }
+  return x;
+}
 function chordAt(outline, y) {
   const zs = [];
   for (let n = 0; n < outline.length; n++) {
@@ -134,6 +168,163 @@ function foil(d, ribs, material) {
   sheet(d, rings.at(-1), material, [0, 1, 0]);
 }
 
+/** A kit proxy that places a library part at `at` / `rotation` inside an existing kit. */
+const placed = (d, at, rotation = [0, 0, 0]) => ({
+  add: (geometry, material) => d.add(place(geometry, at, rotation), material),
+});
+/** The PC-12's control wheel (NG and NGX cockpit photographs): a deep U whose tall horns rise
+ * beside a trapezoid checklist plate, the left horn capped by the trim and autopilot switch box,
+ * the right by a rounded head. Hub at the origin, horns facing -Z, the column forward (+Z). */
+function pc12Yoke(d, P, { plate }) {
+  const y0 = -0.09;
+  d.add(
+    tube(
+      [
+        [0.14, 0.0, -0.05],
+        [0.138, -0.05, -0.052],
+        [0.115, -0.083, -0.055],
+        [0.06, y0, -0.058],
+        [0, y0 + 0.004, -0.06],
+        [-0.06, y0, -0.058],
+        [-0.115, -0.083, -0.055],
+        [-0.138, -0.05, -0.052],
+        [-0.14, 0.0, -0.05],
+      ],
+      0.0165,
+      14,
+    ),
+    P.grip,
+  );
+  for (const s of [-1, 1]) {
+    // Horn: an oval grip, thickest under the hand, curving in a little at the top.
+    d.add(
+      place(
+        loftUp([
+          { y: -0.004, points: contour(0, 0, 0.016, 0.0175, 12, 2.2) },
+          { y: 0.05, points: contour(-s * 0.002, 0.001, 0.0175, 0.019, 12, 2.2) },
+          { y: 0.1, points: contour(-s * 0.006, 0.002, 0.016, 0.018, 12, 2.2) },
+          { y: 0.125, points: contour(-s * 0.01, 0, 0.015, 0.017, 12, 2.2) },
+        ]),
+        [s * 0.14, 0, -0.05],
+        [-0.12, 0, 0],
+      ),
+      P.grip,
+    );
+  }
+  // Left horn head: the switch box (trim rocker, red autopilot disconnect); right: a round cap.
+  const head = [0.13, 0.135, -0.068];
+  d.add(place(roundedBox([0.05, 0.03, 0.036], 0.009), head, [-0.12, 0, 0]), P.grip);
+  d.add(
+    place(
+      roundedBox([0.012, 0.007, 0.016], 0.002),
+      [head[0] + 0.01, head[1] + 0.017, head[2]],
+      [-0.12, 0, 0],
+    ),
+    P.black,
+  );
+  d.add(
+    place(new T.CylinderGeometry(0.0055, 0.0055, 0.006, 14).rotateX(Math.PI / 2), [
+      head[0] - 0.012,
+      head[1] + 0.002,
+      head[2] - 0.019,
+    ]),
+    P.red,
+  );
+  d.add(
+    place(
+      lathe(
+        [
+          [0, 0],
+          [0.019, 0],
+          [0.02, 0.008],
+          [0.014, 0.018],
+          [0, 0.021],
+        ],
+        14,
+      ),
+      [-0.134, 0.122, -0.065],
+      [-0.12, 0, 0],
+    ),
+    P.grip,
+  );
+  // Checklist plate: a trapezoid narrowing downward, its alloy face lettered.
+  d.add(
+    loftUp([
+      { y: -0.075, points: contour(0, 0, 0.028, 0.012, 14, 3.5) },
+      { y: 0.03, points: contour(0, 0, 0.042, 0.013, 14, 3.5) },
+      { y: 0.07, points: contour(0, 0, 0.046, 0.012, 14, 3.5) },
+      { y: 0.078, points: contour(0, 0, 0.04, 0.008, 14, 3) },
+    ]).translate(0, 0, -0.072),
+    P.grip,
+  );
+  d.add(
+    loftUp([
+      { y: -0.064, points: contour(0, 0, 0.022, 0.002, 8, 8) },
+      { y: 0.066, points: contour(0, 0, 0.038, 0.002, 8, 8) },
+    ]).translate(0, 0, -0.085),
+    plate,
+  );
+  d.add(bar([0, 0, 0.21], [0, 0, -0.06], 0.017, 18), P.black);
+}
+/** The PC-12's rudder pedal: a tall rubber-faced pad on an alloy back plate, hung on an arm from
+ * the pedal shaft at the footwell's forward wall. Origin at the pad centre, facing -Z. */
+function pc12Pedal(d, P) {
+  const lean = [0.28, 0, 0];
+  d.add(place(roundedBox([0.09, 0.13, 0.012], 0.012), [0, 0, 0.004], lean), P.alloy);
+  d.add(place(roundedBox([0.074, 0.108, 0.005], 0.01), [0, 0, -0.004], lean), P.tread);
+  for (const y of [-0.036, -0.012, 0.012, 0.036])
+    d.add(place(roundedBox([0.066, 0.004, 0.002], 0.0008), [0, y, -0.0068], lean), P.black);
+  d.add(
+    tube(
+      [
+        [0, 0.05, 0.022],
+        [0, 0.12, 0.12],
+        [0, 0.2, 0.3],
+      ],
+      0.0075,
+      12,
+    ),
+    P.steel,
+  );
+  d.add(bar([-0.022, 0.2, 0.3], [0.022, 0.2, 0.3], 0.012, 14), P.black);
+}
+/** A light bat-handle toggle: a hex bushing and a tapered lever tipped up toward the pilot.
+ * Panel face at `at`, facing -Z. */
+function panelToggle(d, P, at) {
+  d.add(
+    place(new T.CylinderGeometry(0.0052, 0.0052, 0.0035, 6, 1, true).rotateX(Math.PI / 2), [
+      at[0],
+      at[1],
+      at[2] - 0.0017,
+    ]),
+    P.alloy,
+  );
+  d.add(
+    place(new T.CircleGeometry(0.0052, 6).rotateY(Math.PI), [at[0], at[1], at[2] - 0.0035]),
+    P.alloy,
+  );
+  d.add(
+    bar([at[0], at[1], at[2] - 0.003], [at[0], at[1] + 0.005, at[2] - 0.017], 0.0013, 8, 0.0021),
+    P.alloy,
+  );
+}
+/** The PC-12 power control lever's grip: a broad rounded handle canted toward the pilot, with a
+ * thumb switch on its left. Built about +Y from y=0. */
+function pc12PowerGrip(P) {
+  return [
+    [
+      P.grip,
+      loftUp([
+        { y: 0, points: contour(0, 0, 0.014, 0.016, 16, 2.4) },
+        { y: 0.018, points: contour(0, -0.004, 0.026, 0.022, 16, 2.6) },
+        { y: 0.042, points: contour(0, -0.008, 0.033, 0.026, 16, 2.8) },
+        { y: 0.056, points: contour(0, -0.009, 0.03, 0.023, 16, 2.6) },
+        { y: 0.062, points: contour(0, -0.009, 0.02, 0.014, 16, 2.4) },
+      ]),
+    ],
+    [P.black, place(roundedBox([0.008, 0.012, 0.01], 0.002), [0.033, 0.04, -0.012])],
+  ];
+}
 export const pc12Frame = () => ({
   heli: false,
   fighter: false,
@@ -271,6 +462,7 @@ export function buildPC12(s) {
     paint,
     [0, 0, -1],
   );
+  const cockpitLining = [];
   for (const j of [0, 1, 12, 13])
     quad(d, p(2, j), p(3, j), p(3, (j + 1) % 14), p(2, (j + 1) % 14), glass, [0, 1, 1]);
   for (const j of [3, 10])
@@ -284,8 +476,16 @@ export function buildPC12(s) {
           ((1 - t) * q + t * p(3, upper)[i]) * (1 - v) +
           ((1 - t) * p(2, lower)[i] + t * p(3, lower)[i]) * v,
       );
-    const opening = [at(0.35, 0.1), at(0.95, 0.08), at(0.95, 0.92)];
-    sheet(d, [p(2, upper), p(3, upper), p(3, lower), p(2, lower)], paint, [side, 0, 0], [opening]);
+    // Forward part of the one large crew side window (EI-NGX photo): it runs aft to the header
+    // ring, where the rest of the pane continues in the window band (a broad post split them).
+    const opening = [at(0.35, 0.1), at(0.99, 0.05), at(0.99, 0.84)];
+    const forward = [p(2, upper), p(3, upper), p(3, lower), p(2, lower)];
+    sheet(d, forward, paint, [side, 0, 0], [opening]);
+    // The flight deck lines this sheet from inside (pc12Cockpit), 8 mm inboard.
+    const inboard = (q) => [q[0] - side * 0.008, q[1], q[2]];
+    cockpitLining.push((kit, material) =>
+      sheet(kit, forward.map(inboard), material, [-side, 0, 0], [opening.map(inboard)]),
+    );
     sheet(d, opening, glass, [side, 0, 0]);
     outline(d, opening, 0.012, dark);
   }
@@ -322,9 +522,15 @@ export function buildPC12(s) {
   // The leaning window band (points 2-3, header ring to the tail cone) around convex (z, v)
   // apertures, by vertical decomposition: every sub-column between window corners and stations
   // leaves quads bounded by the band edges or window edges, all on the loft's own facet.
-  const windowBand = (side, windows) => {
+  // With `inset` it draws the cockpit's lining of the same band instead (kit, material, rings).
+  const windowBand = (side, windows, { kit = d, material = paint, inset = 0, last = 8 } = {}) => {
     const edges = windows.flatMap((w) => w.map((a, n) => [a, w[(n + 1) % w.length]]));
-    for (let i = 3; i <= 8; i++) {
+    const at = (z, v) => {
+      const q = onBand(side, z, v);
+      q[0] -= side * inset;
+      return q;
+    };
+    for (let i = 3; i <= last; i++) {
       const z0 = rings[i + 1].z,
         z1 = rings[i].z,
         cuts = [z0, z1];
@@ -352,15 +558,11 @@ export function buildPC12(s) {
         let low = () => 2;
         for (const [f, g] of [...spans, [() => 3, () => 3]]) {
           if (f(sm) > low(sm) + 1e-9)
-            quad(
-              d,
-              onBand(side, sa, low(sa)),
-              onBand(side, sb, low(sb)),
-              onBand(side, sb, f(sb)),
-              onBand(side, sa, f(sa)),
-              paint,
-              [side, 0, 0],
-            );
+            quad(kit, at(sa, low(sa)), at(sb, low(sb)), at(sb, f(sb)), at(sa, f(sa)), material, [
+              inset ? -side : side,
+              0,
+              0,
+            ]);
           low = g;
         }
       }
@@ -398,15 +600,19 @@ export function buildPC12(s) {
       side === 1 ? [0.77, 0.175, -0.59, -1.58] : [1.44, 0.77, 0.175, -0.59, -1.58]
     ).map((z) => rounded(z, 2.27, 0.3, 0.39, 0.105));
     windows.unshift([
-      [2.38, 2.56],
+      [2.39, 2.56],
       [2.28, 2.6],
       [2.04, 2.58],
-      [1.98, 2.26],
-      [2.16, 2.18],
-      [2.38, 2.23],
+      [1.97, 2.48],
+      [1.97, 2.2],
+      [2.05, 2.12],
+      [2.39, 2.07],
     ]);
     const apertures = windows.map((w) => w.map(([z, y]) => [z, toV(z, y)]));
     windowBand(side, apertures);
+    cockpitLining.push((kit, material) =>
+      windowBand(side, apertures, { kit, material, inset: 0.008, last: 4 }),
+    );
     for (const [n, w] of apertures.entries()) {
       const h = aperture(side, w);
       sheet(d, h, n ? tinted : glass, [side, 0, 0]);
@@ -427,12 +633,15 @@ export function buildPC12(s) {
           ]
         : [[0.77, 2.2, 0.49, 0.68]];
     for (const [z, y, w, h] of doors) {
-      const corners = [
-        [z - w / 2, y - h / 2],
-        [z + w / 2, y - h / 2],
-        [z + w / 2, y + h / 2],
-        [z - w / 2, y + h / 2],
-      ];
+      // A door's lower seam stops on the belly's corner facet, 4 cm over the keel line (the
+      // airstair's ran 5 cm under the belly, where the skin sampler put it on the centreline).
+      const low = Math.max(y - h / 2, 1.06),
+        corners = [
+          [z - w / 2, low],
+          [z + w / 2, low],
+          [z + w / 2, y + h / 2],
+          [z - w / 2, y + h / 2],
+        ];
       // Seams are subdivided so they stay on the curved upper skin.
       const edge = corners.flatMap(([za, ya], n) => {
         const [zb, yb] = corners[(n + 1) % 4],
@@ -466,7 +675,7 @@ export function buildPC12(s) {
     // Twin exhaust outlets behind the spinner, with open dark mouths.
     d.rod([side * 0.36, 1.74, 4.92], [side * 0.56, 1.73, 4.69], 0.09, metal);
     d.add(new T.CircleGeometry(0.073, 16).rotateY(side * 0.8), dark, [side * 0.565, 1.73, 4.68]);
-    d.text('PC-12 NGX', [side * 0.847, 1.88, -2.15], 0.075, (side * Math.PI) / 2, blue);
+    // Registrations and titles are livery markings (scripts/liveries/aircraft/pilatus-pc12.mjs).
   }
   for (const i of [1, 2, 4, 8, 9, 10, 11])
     outline(
@@ -486,22 +695,46 @@ export function buildPC12(s) {
   outline(d, mouth, 0.016, metal);
   // Low wing: forward edge nearly unswept, tapered trailing edge, upturned swept tips.
   for (const side of [-1, 1]) {
-    const full = [
-      [0.7, 1.11, 0.91, -1.29, 0.17],
-      [2.265, 1.25, 0.83, -1.1, 0.14],
-      [5.75, 1.55, 0.65, -0.72, 0.1],
-      [7.55, 1.71, 0.57, -0.55, 0.07],
-      [7.7, 1.728, 0.555, -0.54, 0.055],
-    ];
+    // Root about 17 % thick (it was 12 %), deep enough to house the stowed main wheels.
+    // Stations are [x, y, leading edge, back, half thickness]. The fixed wing ends 12 mm inside
+    // the nose of what hangs behind it: the flap, whose leading edge runs straight from the
+    // root to its end rib at 5.7 m, then the aileron from 5.78 to 7.55 m, and outboard of that
+    // it runs to the trailing edge. It used to stop a flap or aileron chord ahead of each
+    // station's trailing edge, which left daylight along the whole flap (up to 3 cm), a wedge up
+    // to 19 cm wide ahead of the inboard aileron and a notch outboard of the aileron.
+    const flapLead = (x) => -0.86 + ((x - 0.86) * 0.55) / 4.84,
+      aileronLead = (x) => -0.48 + ((x - 5.78) * 0.17) / 1.77,
+      full = [
+        [0.7, 1.11, 0.91, flapLead(0.7) - 0.012, 0.23],
+        [2.265, 1.25, 0.83, flapLead(2.265) - 0.012, 0.19],
+        [5.71, 1.5466, 0.6521, flapLead(5.71) - 0.012, 0.106],
+        [5.77, 1.5518, 0.6491, aileronLead(5.77) - 0.012, 0.1046],
+        [7.55, 1.71, 0.57, aileronLead(7.55) - 0.012, 0.07],
+        [7.57, 1.7124, 0.568, -0.5487, 0.068],
+        [7.7, 1.728, 0.555, -0.54, 0.055],
+      ];
     wing(
       d,
-      full.map(([x, y, le, te, h]) => [side * x, y, le, te + (x < 5.76 ? 0.43 : 0.24), h]),
+      full.map(([x, y, le, back, h]) => [side * x, y, le, back, h]),
       paint,
     );
     wing(
       d,
       full.map(([x, y, le, , h]) => [side * x, y + 0.005, le + 0.005, le - 0.105, h * 0.31]),
       dark,
+    );
+    // Fixed trailing edge between the body and the flap's end rib, in the flap's section: the
+    // flap starts 16 cm out from the body side and nothing stood behind the wing root there.
+    wing(
+      d,
+      [0.55, 0.85].map((x) => [
+        side * x,
+        1.125 + ((x - 0.86) * 0.415) / 4.84,
+        flapLead(x),
+        flapLead(x) - 0.43,
+        0.035,
+      ]),
+      paint,
     );
     const fg = group(root, `PC12-flap-${side}`, [side * 0.86, 1.125, -0.86]),
       fd = detailKit(fg, fg.name);
@@ -536,6 +769,17 @@ export function buildPC12(s) {
       ],
       paint,
     );
+    // Static wicks trail from the aileron's trailing edge and move with it (they hung at one
+    // height beside it: 4 cm over the edge inboard, 6 cm under and 7 cm behind it outboard).
+    for (const x of [0.42, 1.52]) {
+      const t = x / 1.77;
+      ad.rod(
+        [side * x, 0.16 * t, -0.21 + 0.17 * t],
+        [side * x, 0.16 * t, -0.4 + 0.17 * t],
+        0.002,
+        dark,
+      );
+    }
     ad.finish();
     ailerons.push({ node: ag.name, axis: 'x', multiplier: -side * 0.35 });
     wing(
@@ -563,13 +807,32 @@ export function buildPC12(s) {
         te = -1.29 + (x - 0.7) * 0.106;
       d.add(new T.SphereGeometry(0.0025, 5, 3), metal, [side * x, y + 0.045, te + 0.5]);
     }
+    // Fuel filler rings lie in the upper skin, tilted to its facet (at a fixed height over the
+    // dihedral line the inboard one was buried 4 cm inside the thickened root and the outboard
+    // one hung 4 cm over the wing). The facet is one of the two triangles wing() builds between
+    // the 25 % and 75 % ridges of neighbouring stations.
     for (const x of [2.4, 6.1]) {
       const z = 0.2,
-        y = 1.11 + (x - 0.7) * 0.088 + 0.12;
-      d.ring(0.065, 0.002, [side * x, y, z], metal, 'y');
+        i = full.findIndex((s) => s[0] > x),
+        ridge = ([sx, sy, le, back, h], aft) => {
+          const quarter = (le - back) * 0.25;
+          return new T.Vector3(sx, sy + h * (aft ? 0.52 : 1), aft ? back + quarter : le - quarter);
+        },
+        a = ridge(full[i - 1], false),
+        c = ridge(full[i], true),
+        third =
+          z > a.z + ((c.z - a.z) * (x - a.x)) / (c.x - a.x)
+            ? ridge(full[i], false)
+            : ridge(full[i - 1], true),
+        normal = c.clone().sub(a).cross(third.sub(a)).normalize();
+      if (normal.y < 0) normal.negate();
+      const y = a.y - (normal.x * (x - a.x) + normal.z * (z - a.z)) / normal.y;
+      normal.x *= side;
+      d.ring(0.065, 0.002, [side * x, y + 0.001, z], metal).quaternion.setFromUnitVectors(
+        new T.Vector3(0, 0, 1),
+        normal,
+      );
     }
-    for (const x of [6.2, 7.3])
-      d.rod([side * x, 1.63, -0.64], [side * x, 1.63, -0.83], 0.002, dark);
     ellipsoid(d, [side * 7.7, 1.732, 0.58], [0.04, 0.04, 0.05], side === 1 ? d.red : d.green, 10);
     ellipsoid(d, [side * 1.54, 1.02, -0.45], [0.09, 0.045, 0.035], d.light, 12);
     // Swept T-tail with real elevator separation.
@@ -608,11 +871,13 @@ export function buildPC12(s) {
       axis: 'x',
       scale: 0.3,
     });
+    // Ventral strake: its whole root edge lies inside the tail cone (the aft end of the root sat
+    // at y 1.81, 11 cm under the rising belly, so the strake's aft half hung clear of the cone).
     sheet(
       d,
       [
         [side * 0.22, 1.55, -4.25],
-        [side * 0.13, 1.81, -6.8],
+        [side * 0.13, 1.93, -6.8],
         [side * 0.32, 1.43, -6.5],
       ],
       blue,
@@ -717,21 +982,39 @@ export function buildPC12(s) {
     dd.finish();
   }
   pd.finish();
-  // Single wheels, main legs fold inward; nose leg folds aft (POH 7-4-1).
+  // Single wheels, main legs fold inward; nose leg folds aft (POH 7-4-1). Stowed, every tyre lies
+  // inside the skin: the main pivots sit on the thickened root's mid-plane, and the nose wheel
+  // turns flat on its leg as it folds so it fits under the cockpit floor (it hung below the belly).
   for (const [i, x, z, top, r] of [
-    [0, 0, 3.48, 1.08, 0.27],
-    [1, 2.265, 0, 1.25, 0.31],
-    [2, -2.265, 0, 1.25, 0.31],
+    [0, 0, 3.48, 1.14, 0.27],
+    [1, 2.265, 0, 1.19, 0.31],
+    [2, -2.265, 0, 1.19, 0.31],
   ]) {
     const g = group(root, `PC12-gear-${i}`, [x, top, z]),
       dd = detailKit(g, g.name),
       h = top - r;
     dd.rod([0, 0, 0], [0, -h + 0.18, 0.1], 0.043, metal);
     dd.rod([0, -h + 0.18, 0.1], [0, -h, 0], 0.035, metal);
-    dd.rod([0, -0.1, 0.2], [0, -h + 0.13, -0.12], 0.018, dark);
-    wheel(dd, [0, -h, 0], r, 0.19, rubber, paint, metal);
-    if (i) dd.box([0.018, 0.53, 0.22], [Math.sign(x) * 0.07, -0.22, 0.015], paint);
-    else dd.box([0.16, 0.36, 0.018], [0, -0.24, 0.13], paint);
+    dd.rod([0, -0.1, i ? 0.2 : 0.05], [0, -h + 0.13, -0.12], 0.018, dark);
+    if (i) {
+      wheel(dd, [0, -h, 0], r, 0.18, rubber, paint, metal);
+      dd.box([0.018, 0.53, 0.22], [Math.sign(x) * 0.07, -0.22, 0.015], paint);
+    } else {
+      const turn = group(g, 'PC12-gear-0-wheel', [0, -h, 0]),
+        wd = detailKit(turn, turn.name);
+      // Alloy hub: this turning node has no livery slot, so it carries no painted material.
+      wheel(wd, [0, 0, 0], r, 0.19, rubber, metal, metal);
+      wd.finish();
+      bindings.push({
+        node: turn.name,
+        source: 'gear',
+        property: 'rotation',
+        axis: 'y',
+        offset: Math.PI / 2,
+        scale: -Math.PI / 2,
+      });
+      dd.box([0.16, 0.36, 0.018], [0, -0.24, 0.13], paint);
+    }
     dd.finish();
     bindings.push({
       node: g.name,
@@ -743,11 +1026,18 @@ export function buildPC12(s) {
     });
   }
   d.finish();
-  const interior = pc12Cockpit(root, { paint, blue, metal, dark });
+  const { stations: controlStations, ...interior } = pc12Cockpit(root, {
+    paint,
+    blue,
+    metal,
+    dark,
+    rings,
+    cockpitLining,
+  });
   cleanGeometry(root);
   return {
     root,
-    frame: pc12Frame(),
+    frame: { ...pc12Frame(), controlStations },
     enginePoints: [{ id: 'engine-1', position: [0, 1.69, 5.29] }],
     visual: {
       rotors: [{ node: prop.name, axis: 'z', multiplier: 1, engine: 'engine-1' }],
@@ -1081,15 +1371,35 @@ function pc12Cockpit(root, m) {
       for (let n = 0; n < 5; n++)
         pt.knob(side * 0.24 + (n - 2) * 0.022, 2.11 - row * 0.028, z - 0.02, 0.004);
   }
+  // The gear lever: a short alloy arm out of its slot to a white wheel knob standing on edge,
+  // hanging a little down at rest (gear down).
+  const P = partPalette();
   const gear = group(cabin, 'PC12-gear-handle', at(552, 442, -0.04)),
     gd = detailKit(gear, gear.name);
-  gd.rod([0, 0, 0], [0, -0.022, -0.025], 0.005, m.metal);
-  gd.add(
-    new T.CylinderGeometry(0.013, 0.013, 0.012, 16).rotateX(Math.PI / 2),
-    black,
-    [0, -0.025, -0.028],
-  );
+  {
+    const handle = placed(gd, [0, 0, 0.038], [-0.2, 0, 0]);
+    handle.add(bar([0, 0, 0], [0, 0, -0.05], 0.0045, 12), P.alloy);
+    handle.add(
+      lathe(
+        [
+          [0, -0.009],
+          [0.014, -0.0092],
+          [0.0195, -0.007],
+          [0.0205, 0],
+          [0.0195, 0.007],
+          [0.014, 0.0092],
+          [0, 0.009],
+        ],
+        22,
+      )
+        .rotateZ(Math.PI / 2)
+        .translate(0, 0, -0.064),
+      P.white,
+    );
+  }
   gd.finish();
+  d.box([0.012, 0.07, 0.003], [px(552), py(442), z - 0.0015], black);
+  d.text('LDG GEAR', at(552, 402, -0.002), 0.0042, Math.PI, ink);
   bindings.push({
     node: gear.name,
     source: 'gear',
@@ -1098,50 +1408,13 @@ function pc12Cockpit(root, m) {
     offset: -0.7,
     scale: 0.7,
   });
-  // Distinct silver-center U yokes. Positive roll is right-bank, toward local -X.
+  // The PC-12's U yokes (pc12Yoke) with the silver checklist plate. Positive roll is right-bank,
+  // toward local -X.
   for (const u of [375, 997]) {
     const g = group(cabin, `PC12-yoke-${u}`, at(u, 414, -0.2)),
       dd = detailKit(g, g.name);
-    dd.rod([0, 0, 0.2], [0, 0, -0.03], 0.023, m.metal);
-    const path = [
-      [-0.132, 0.096, -0.045],
-      [-0.145, 0.02, -0.045],
-      [-0.126, -0.028, -0.045],
-      [-0.052, -0.036, -0.045],
-      [0, -0.014, -0.045],
-      [0.052, -0.036, -0.045],
-      [0.126, -0.028, -0.045],
-      [0.145, 0.02, -0.045],
-      [0.132, 0.096, -0.045],
-    ].map((p) => new T.Vector3(...p));
-    dd.add(new T.TubeGeometry(new T.CatmullRomCurve3(path), 48, 0.017, 8, false), black);
-    const hub = new T.Shape();
-    [
-      [-0.025, 0.075],
-      [0.025, 0.075],
-      [0.045, 0.012],
-      [0.028, -0.07],
-      [-0.028, -0.07],
-      [-0.045, 0.012],
-    ].forEach(([x, y], i) => {
-      if (i) hub.lineTo(x, y);
-      else hub.moveTo(x, y);
-    });
-    hub.closePath();
-    const hg = new T.ExtrudeGeometry(hub, {
-      depth: 0.022,
-      bevelEnabled: true,
-      bevelSize: 0.005,
-      bevelThickness: 0.005,
-      bevelSegments: 1,
-      steps: 1,
-    });
-    dd.add(hg, m.metal, [0, 0, -0.07]);
-    dd.text('PILATUS', [0, 0, -0.078], 0.007, Math.PI, ink);
-    for (const side of [-1, 1]) {
-      beveledBox(dd, [0.046, 0.035, 0.043], [side * 0.13, 0.097, -0.045], black, 0.008);
-      dd.box([0.012, 0.006, 0.013], [side * 0.13, 0.116, -0.045], d.red);
-    }
+    pc12Yoke(dd, P, { plate: m.metal });
+    dd.text('PILATUS', [0, 0.045, -0.0875], 0.0065, Math.PI, black);
     dd.finish();
     bindings.push(
       { node: g.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.65 },
@@ -1167,8 +1440,19 @@ function pc12Cockpit(root, m) {
   dd.finish();
   const power = group(pedestal, 'PC12-power', [0.055, 0.2, 0.06]),
     powerD = detailKit(power, power.name);
-  powerD.rod([0, 0, 0], [0, 0.14, -0.055], 0.009, m.metal);
-  beveledBox(powerD, [0.085, 0.043, 0.06], [0, 0.14, -0.055], black, 0.012);
+  {
+    const tilt = Math.atan2(-0.055, 0.14);
+    powerD.add(
+      place(
+        roundedBox([0.012, Math.hypot(0.14, 0.055), 0.02], 0.003, 1),
+        [0, 0.07, -0.0275],
+        [tilt, 0, 0],
+      ),
+      P.alloy,
+    );
+    for (const [material, geometry] of pc12PowerGrip(P))
+      powerD.add(place(geometry, [0, 0.14, -0.055], [tilt, 0, 0]), material);
+  }
   powerD.finish();
   bindings.push({
     node: power.name,
@@ -1180,9 +1464,11 @@ function pc12Cockpit(root, m) {
   });
   const flapLever = group(pedestal, 'PC12-flap-handle', [-0.09, 0.22, 0.2]),
     flapD = detailKit(flapLever, flapLever.name);
-  flapD.rod([0, 0, 0], [0, 0.03, 0], 0.005, m.metal);
-  flapD.box([0.034, 0.018, 0.03], [0, 0.035, 0], black);
+  // Flap selector: an airfoil knob on a short blade out of its slot.
+  flapSelectorGeometry(placed(flapD, [0, -0.04, 0]), { style: 'lever', height: 0.05, scale: 0.85 });
   flapD.finish();
+  pd.box([0.01, 0.002, 0.16], [-0.09, 0.1905, 0.13], black);
+  pd.box([0.014, 0.002, 0.2], [0.055, 0.1905, 0.03], black);
   bindings.push({
     node: flapLever.name,
     source: 'flapPosition',
@@ -1217,9 +1503,7 @@ function pc12Cockpit(root, m) {
     for (const j of [-1, 1]) {
       const g = group(cabin, `PC12-pedal-${side}-${j}`, [side * 0.35 + j * 0.09, 1.37, 2.76]),
         dd = detailKit(g, g.name);
-      dd.box([0.14, 0.09, 0.04], [0, 0, 0], m.metal);
-      for (let n = 0; n < 4; n++)
-        dd.box([0.006, 0.06, 0.006], [-0.05 + n * 0.033, 0, -0.023], black);
+      pc12Pedal(dd, P);
       dd.finish();
       bindings.push({
         node: g.name,
@@ -1230,7 +1514,14 @@ function pc12Cockpit(root, m) {
       });
     }
   }
-  d.box([1.3, 0.03, 6.7], [0, 1.25, -0.3], m.dark);
+  // Cabin floor trimmed to the skin (the flat slab stood out of the tapering aft cabin).
+  fittedFloor(d, m.rings, m.dark, {
+    y: 1.265,
+    front: 3.05,
+    back: -3.65,
+    width: 1.3,
+    thickness: 0.03,
+  });
   d.box([1.3, 0.78, 0.025], [0, 1.64, 3.1], face);
   for (const side of [-1, 1]) {
     beveledBox(d, [0.45, 0.68, 0.03], [side * 0.37, 1.61, 3.075], black, 0.025);
@@ -1250,13 +1541,26 @@ function pc12Cockpit(root, m) {
         );
     }
   }
-  const oh = group(cabin, 'PC12-overhead', [0, 2.75, 2.25]);
+  const oh = group(cabin, 'PC12-overhead', [0, 2.72, 2.25]);
   oh.rotation.x = -1.1;
   const od = detailKit(oh, oh.name);
-  beveledBox(od, [0.26, 0.3, 0.02], [0, 0, 0], face, 0.01);
-  for (let row = 0; row < 4; row++)
-    for (let col = 0; col < 4; col++)
-      od.box([0.035, 0.024, 0.008], [-0.09 + col * 0.06, -0.1 + row * 0.065, -0.02], black);
+  // A medium grey panel in the cream headliner (Apex photograph a.jpg), not the dark main-panel
+  // paint.
+  beveledBox(od, [0.26, 0.3, 0.02], [0, 0, 0], mat('PC12-overhead', '#73777a'), 0.01);
+  // Electrical power management panel (NG/NGX photographs): rows of bat-handle toggles on a
+  // bus diagram, and the red-guarded MASTER POWER switch in its red field at the top right as
+  // the pilot looks up (local +y is aft, -x is the right side).
+  for (let row = 0; row < 3; row++)
+    for (let col = 0; col < 5; col++) {
+      if (row === 0 && col === 4) continue;
+      panelToggle(od, P, [0.1 - col * 0.05, 0.1 - row * 0.075, -0.0105]);
+    }
+  od.box([0.22, 0.0015, 0.001], [0, 0.07, -0.0105], ink);
+  od.box([0.0015, 0.15, 0.001], [-0.01, 0.0, -0.0105], ink);
+  od.box([0.05, 0.045, 0.002], [-0.095, 0.1, -0.011], d.red);
+  panelToggle(od, P, [-0.095, 0.1, -0.012]);
+  od.box([0.022, 0.004, 0.028], [-0.095, 0.115, -0.026], d.red);
+  od.text('MASTER POWER', [-0.095, 0.128, -0.0125], 0.004, Math.PI, ink);
   od.finish();
   // Two crew and six executive seats, with broad tapered backs and a center aisle.
   for (const [row, zz, facing] of [
@@ -1318,7 +1622,33 @@ function pc12Cockpit(root, m) {
       dd.finish();
     }
   for (const side of [-1, 1]) {
-    d.box([0.04, 0.43, 4.8], [side * 0.72, 1.57, -1.15], liner);
+    // Sidewall liner follows the skin as the cabin narrows aft (it cut through the last frame).
+    const inside = (zz) =>
+      Math.min(
+        0.7,
+        skinHalfWidth(m.rings, zz, 1.355) - 0.025,
+        skinHalfWidth(m.rings, zz, 1.785) - 0.025,
+      );
+    for (let zz = 1.25; zz > -3.5; zz -= 0.4) {
+      const za = zz,
+        zb = Math.max(-3.55, zz - 0.4),
+        xa = side * inside(za),
+        xb = side * inside(zb);
+      quad(d, [xa, 1.355, za], [xb, 1.355, zb], [xb, 1.785, zb], [xa, 1.785, za], liner, [
+        -side,
+        0,
+        0,
+      ]);
+      quad(
+        d,
+        [xa, 1.785, za],
+        [xb, 1.785, zb],
+        [xb + side * 0.015, 1.785, zb],
+        [xa + side * 0.015, 1.785, za],
+        liner,
+        [0, 1, 0],
+      );
+    }
     d.box([0.09, 0.025, 4.8], [side * 0.685, 1.8, -1.15], wood);
     for (const zz of [-0.5, -2.4]) {
       beveledBox(d, [0.018, 0.36, 0.7], [side * 0.68, 1.57, zz], wood, 0.006);
@@ -1343,7 +1673,7 @@ function pc12Cockpit(root, m) {
     liner,
     [0, -1, 0],
   );
-  d.box([0.4, 1.2, 0.4], [-0.39, 1.87, -3.45], wood);
+  d.box([0.38, 1.15, 0.4], [-0.37, 1.85, -3.45], wood);
   sheet(
     d,
     [
@@ -1355,14 +1685,58 @@ function pc12Cockpit(root, m) {
       [0.5, 2.53, -3.72],
       [0.61, 2.2, -3.72],
       [0.61, 1.27, -3.72],
-    ],
+    ].map(([x, y, zz]) => [
+      Math.sign(x) * Math.min(Math.abs(x), skinHalfWidth(m.rings, zz, y) - 0.02),
+      y,
+      zz,
+    ]),
     liner,
     [0, 0, 1],
   );
   beveledBox(d, [0.4, 1.2, 0.025], [0.22, 1.9, -3.7], wood, 0.01);
   d.rod([0.08, 1.85, -3.68], [0.08, 1.94, -3.68], 0.009, m.metal);
   d.box([0.025, 1.38, 0.62], [0.55, 1.94, 0.95], liner);
+  // Fit the flight deck to the airframe, so no painted skin shows from the seats: a bulkhead
+  // beside and behind the panel out to the walls, the panel's blue-grey down the sidewalls to
+  // the window band and cream trim over the band (its own apertures) and the crown, from the
+  // cabin partition to the footwell wall.
+  cockpitBulkhead(d, root, { z: 2.936, yFrom: 1.97, yTo: 2.34, material: face });
+  // Behind the footwell wall, out to the skin beside it and down past the floor's front edge.
+  cockpitBulkhead(d, root, { z: 3.114, yFrom: 1.2, yTo: 2.06, material: face });
+  // Carpet strip closing the floor's front edge against the footwell wall.
+  d.box([1.3, 0.03, 0.075], [0, 1.25, 3.075], m.dark);
+  const trim = mat('PC12-trim', '#cbc7b8', { roughness: 0.8 });
+  const lining = (yFrom, yTo, ySteps, material) =>
+    cockpitLiner(d, root, { zFrom: 1.25, zTo: 3.11, yFrom, yTo, material, zSteps: 20, ySteps });
+  lining(1.268, 1.965, 8, face);
+  lining(2.6, 2.8, 4, trim);
+  lining(1.15, 1.268, 1, m.dark);
+  // The window band and the forward side sheet, windows and all, lined in cream.
+  for (const line of m.cockpitLining) line(d, trim);
+  // The parking brake handle's bracket under the pilot's panel.
+  beveledBox(d, [0.1, 0.05, 0.02], [0.5, 1.955, 2.85], face, 0.004);
   d.finish();
+  // Where the NGX's remaining controls are: the parking brake T-handle under the pilot's panel
+  // and the condition lever (cut-off / ground idle / flight idle) right of the power lever,
+  // which runs and stops the engine.
+  const stations = [
+    {
+      action: 'brake',
+      style: 'tee',
+      at: [0.5, 1.958, 2.8395],
+      label: 'PARK BRAKE',
+      labelAt: [0, -0.018, -0.001],
+      labelHeight: 0.004,
+    },
+    {
+      action: 'engine',
+      style: 'condition',
+      at: [-0.03, 1.821, 2.25],
+      height: 0.1,
+      rake: -0.03,
+      shaft: 'round',
+    },
+  ];
   // Identical crew displays share calculations, while retaining independent physical nodes.
   for (const [name, value] of Object.entries(derived)) {
     if (!name.includes('PFD-R')) continue;
@@ -1383,5 +1757,5 @@ function pc12Cockpit(root, m) {
         expression.args = expression.args.map((v) => (v === name ? shared : v));
     delete derived[name];
   }
-  return { nodes: ['cockpit'], sources, derived, bindings };
+  return { nodes: ['cockpit'], sources, derived, bindings, stations };
 }

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.natural_history_museum_of_utah",
+  "kind": "static-structure",
+  "title": "Natural History Museum of Utah",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.natural_history_museum_of_utah",
+        "output": "assets/places/9x/9x0/natural_history_museum_of_utah/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:65a7e8dc685377f1c279e93cc2f31bc25e31f9cc974926f92e4ce9d9d79ee2fd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

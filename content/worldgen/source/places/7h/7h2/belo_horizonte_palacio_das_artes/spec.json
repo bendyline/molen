@@ -1,0 +1,241 @@
+{
+  "id": "belo_horizonte_palacio_das_artes",
+  "assetId": "molen.worldgen.structure.belo_horizonte_palacio_das_artes",
+  "title": "Palácio das Artes",
+  "category": "performing-arts",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -43.93376,
+    "latitude": -19.92585
+  },
+  "visualBrief": "A long modernist arts center with a straight pale canopy, sculptural repeating white fins, an inset glass frontage and a park-side stepped wing.",
+  "size": [
+    101.5999984741211,
+    18.719999998807907,
+    81.2300033569336
+  ],
+  "actualBounds": {
+    "min": [
+      -50.79999923706055,
+      -0.2199999988079071,
+      -38.2400016784668
+    ],
+    "max": [
+      50.79999923706055,
+      18.5,
+      42.9900016784668
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the southern Avenida Afonso Pena approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The state records a 1971 public opening after Hélio Ferreira Pinto adapted Oscar Niemeyer’s initial plan. It identifies rectangular volumes, extensive glazing and white vertical brises facing Afonso Pena.",
+    "Operator and municipal photos show entry glazing below a long white eave and repeated shadowed blades. The 18,000 m² figure describes the site, not the main volume alone."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://mapcarta.com/W8601205",
+    "https://fcs.mg.gov.br/palacio-das-artes/",
+    "https://portalbelohorizonte.com.br/o-que-fazer/arte-e-cultura/centros-culturais/palacio-das-artes-fundacao-clovis-salgado",
+    "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_das_Artes_-_panoramio.jpg",
+    "https://www.openstreetmap.org/way/8601205",
+    "https://whc.unesco.org/en/list/1493/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -43.93376,
+      -19.92585
+    ],
+    "heading": -0.03743,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/pt/26954026",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named arts-center way W8601205 supplies the draft center. A separately geotagged street view gives the Avenida Afonso Pena side. Park paths and independent theater buildings fall outside this scope."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The main public front and connected rear theater mass are represented. Heights, rear grouping, stair positions and brise counts are approximate. The park, detached spaces and named sculpture collection are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "brises-and-low-arts-center",
+      "position": [
+        72,
+        45,
+        108
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "avenue-entrance-under-white-eaves",
+      "position": [
+        10,
+        5,
+        57
+      ],
+      "lookAt": [
+        0,
+        7,
+        24
+      ],
+      "fov": 47
+    },
+    {
+      "name": "park-side-and-theater-volume",
+      "position": [
+        -80,
+        61,
+        -83
+      ],
+      "lookAt": [
+        0,
+        9,
+        -5
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7h/7h2/belo_horizonte_palacio_das_artes/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.73
+      },
+      "blade": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.71
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#607478",
+        "name": "Recessed lobby glazing",
+        "roughness": 0.46
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.73
+          },
+          "blade": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#607478",
+            "name": "Recessed lobby glazing",
+            "roughness": 0.46
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.73
+          },
+          "blade": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#607478",
+            "name": "Recessed lobby glazing",
+            "roughness": 0.46
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5288,
+    "vertices": 10576,
+    "materials": 5,
+    "bytes": 447448,
+    "sha256": "sha256:ed7416155eb37756d7b91d0532593fb6cb404d6a8d8b8f8c5c1cf66a30b60a25"
+  }
+}

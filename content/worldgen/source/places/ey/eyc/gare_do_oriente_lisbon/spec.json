@@ -1,0 +1,191 @@
+{
+  "id": "gare_do_oriente_lisbon",
+  "assetId": "molen.worldgen.structure.gare_do_oriente_lisbon",
+  "title": "Gare do Oriente",
+  "category": "intermodal railway station",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -9.09905,
+    "latitude": 38.76782
+  },
+  "sourceFacts": {
+    "opened": 1998,
+    "canopyLengthMeters": 238,
+    "canopyWidthMeters": 68,
+    "structuralHeightMeters": 28,
+    "canopyUnits": 60,
+    "tracks": 8
+  },
+  "visualBrief": "Four longitudinal rows of steel tree canopies. Translucent roof tiles over elevated passenger platforms. Pale bridge deck and supports visible at street level.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local long axis represents the mapped railway alignment approximately north-northeast. The major modern concourse faces the former Expo site to the east.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://calatrava.com/projects/oriente-station-lisboa.html?view_mode=overview",
+    "https://www.secil-group.com/en/secil/what-we-do/reference-works%20/gare-do-oriente",
+    "https://cdnmedia.mapei.com/docs/projects-documents/en-14e543b6-64e9-4710-9c0b-f0ba6dc43c91.pdf.pdf?sfvrsn=d2531c5b_8#page=2",
+    "https://www.ippatrimonio.pt/sites/default/files/Anexos%20Procedimento%20PRQ%20Gare%20Oriente_0.pdf#page=97",
+    "https://whc.unesco.org/en/list/263/maps/",
+    "https://whc.unesco.org/en/statesparties/pt",
+    "https://mapcarta.com/26238926",
+    "https://whc.unesco.org/en/list/263/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The supplier dimensions describe the canopy and elevated platform structure. The draft represents that bounded element and immediate supports, leaving bus wings, extraneous tracks and underground passages to a later site model."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza and elevated canopy",
+      "position": [
+        122,
+        102,
+        182
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "longitudinal rows and track deck",
+      "position": [
+        -146,
+        112,
+        -167
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "steel ribs and glazed squares",
+      "position": [
+        54,
+        16,
+        48
+      ],
+      "lookAt": [
+        0,
+        18,
+        18
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ey/eyc/gare_do_oriente_lisbon/models/oriente.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "pale": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.09
+          },
+          "windows": {
+            "localRef": "palette:#c2d5d5",
+            "name": "translucent canopy glass",
+            "slot": "roof",
+            "roughness": 0.29,
+            "metallic": 0.07,
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              0.76,
+              0.87,
+              0.89,
+              0.37
+            ]
+          },
+          "opaqueRoof": {
+            "localRef": "palette:#ffffff",
+            "name": "distant canopy glass tone",
+            "slot": "roof",
+            "roughness": 0.57,
+            "metallic": 0.08
+          },
+          "rail": {
+            "graph": "metal_painted",
+            "slot": "foundation",
+            "roughness": 0.72,
+            "metallic": 0.14
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    68.12145233154297,
+    27.989999771118164,
+    238.130126953125
+  ],
+  "actualBounds": {
+    "min": [
+      -34.060726165771484,
+      0,
+      -119.0650634765625
+    ],
+    "max": [
+      34.060726165771484,
+      27.989999771118164,
+      119.0650634765625
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9732,
+    "vertices": 19704,
+    "materials": 5,
+    "bytes": 829404,
+    "sha256": "sha256:23af095e9d5daf04a9a923c638950979fa6cd6ab67dd4618e36c29ef98518a6e"
+  }
+}

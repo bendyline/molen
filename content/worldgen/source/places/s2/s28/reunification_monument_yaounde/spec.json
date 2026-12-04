@@ -1,0 +1,168 @@
+{
+  "id": "reunification_monument_yaounde",
+  "assetId": "molen.worldgen.structure.reunification_monument_yaounde",
+  "title": "Reunification Monument",
+  "category": "monument",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.5134,
+    "latitude": 3.85249
+  },
+  "visualBrief": "Two sculpted concrete spirals converge above an open stair landing and a broad stepped plinth in Yaoundé.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points down the main stair in the study.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "inaugurationYear": 1974,
+    "spiralCount": 2,
+    "approximateStudyHeightMeters": 19.4
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.prc.cm/files/f6/9e/cd/9e544bcc6412dfd56317bb59a4623fb6.pdf#page=25",
+    "https://commons.wikimedia.org/wiki/File:Monument_Reunification_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Monument_Reunification_spirale_%26_spirale.jpg",
+    "https://www.openstreetmap.org/way/188121375"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      11.5134,
+      3.85249
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/188121375",
+    "sourceDocument": "site-reference.json",
+    "note": "The named mapped monument establishes its draft center. Heading is a model convention until matched to the physical stairs and formal garden approach."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s2/s28/reunification_monument_yaounde/models/double-spiral.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "rail": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.62,
+            "metallic": 0.2
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exterior uses approximate heights and radii from photography until drawings or surveyed measurements are available.",
+    "The separate figure group, engraved text and interior exhibition are outside the tower study. Native terrace grade, stairs and geographical orientation remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "stair-and-crown",
+      "position": [
+        28,
+        15,
+        42
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "open-spirals",
+      "position": [
+        -21,
+        17,
+        -35
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "concrete-from-the-terrace",
+      "position": [
+        6,
+        2.2,
+        22
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    16.70233917236328,
+    19.399999618530273,
+    19.77999973297119
+  ],
+  "actualBounds": {
+    "min": [
+      -8.35116958618164,
+      0,
+      -8.479999542236328
+    ],
+    "max": [
+      8.35116958618164,
+      19.399999618530273,
+      11.300000190734863
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1552,
+    "vertices": 3386,
+    "materials": 3,
+    "bytes": 142948,
+    "sha256": "sha256:d82feeff2ab9e2247f858a946b89472520d8895033f20814c697febf4d8477d3"
+  }
+}

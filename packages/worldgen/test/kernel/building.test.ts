@@ -422,4 +422,34 @@ describe('building generation', () => {
     expect(minY).toBeCloseTo(4, 6);
     expect(buffers.groups.some((group) => group.slot === 'foundation')).toBe(false);
   });
+
+  it('stands a cross gable on a house of one wing, and on none that has a cross wing', () => {
+    const gabled = (crossGable: boolean) => ({
+      ...house,
+      roof: {
+        ...house.roof,
+        choices: [{ type: 'gable' as const, weight: 1, pitchDeg: { min: 35, max: 35 } }],
+        ...(crossGable
+          ? { features: { crossGable: { probability: 1, width: { min: 0.4, max: 0.4 } } } }
+          : {}),
+      },
+    });
+    const roofTriangles = (outline: Vec2[], crossGable: boolean): number => {
+      const buffers = build({
+        style: gabled(crossGable),
+        request: { identity: 'f:9', labels: ['house'], outline, levels: 2 },
+      }).out.finalize();
+      return (
+        buffers.groups
+          .filter((group) => group.slot === 'roof')
+          .reduce((sum, group) => sum + group.count, 0) / 3
+      );
+    };
+    // Its two slopes, a quad each, on the 12 m wall of a rectangle.
+    expect(roofTriangles(SHAPES.box as Vec2[], true)).toBe(
+      roofTriangles(SHAPES.box as Vec2[], false) + 4,
+    );
+    // An L's long walls are where its other wing joins: its roof is left as it was.
+    expect(roofTriangles(SHAPES.L as Vec2[], true)).toBe(roofTriangles(SHAPES.L as Vec2[], false));
+  });
 });

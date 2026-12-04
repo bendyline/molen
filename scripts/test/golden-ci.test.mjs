@@ -40,8 +40,12 @@ test('builds shared packs once, discovers golden examples and preserves custom b
     }
     await mkdir(join(repo, 'examples', 'notes'));
     const plan = await goldenBuildPlan(repo);
-    assert.deepEqual(plan[0].args, ['-r', '--filter', './packages/**', 'build']);
-    assert.equal(plan.filter((step) => step.command === process.execPath).length, 1);
+    assert.deepEqual(plan[0], {
+      command: process.execPath,
+      args: ['scripts/workspace-run.mjs', '--filter', './packages/**', 'build'],
+    });
+    const packBuilds = plan.filter((step) => step.args[0]?.endsWith('build-content-packs.mjs'));
+    assert.equal(packBuilds.length, 1);
     assert.deepEqual(
       plan.slice(2).map((step) => step.args),
       [

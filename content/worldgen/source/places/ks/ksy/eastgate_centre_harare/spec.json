@@ -1,0 +1,221 @@
+{
+  "id": "eastgate_centre_harare",
+  "assetId": "molen.worldgen.structure.eastgate_centre_harare",
+  "title": "Eastgate Centre",
+  "category": "office-and-shopping-centre",
+  "collectionName": "Urban areas 201–400",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.05259895,
+    "latitude": -17.83149598
+  },
+  "visualBrief": "Twin reddish masonry office wings with projecting concrete window shades and 48 rooftop exhaust stacks. A raised glazed atrium spans the former mid-block pedestrian street.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the west public opening toward Sam Nujoma Street, formerly Second Street. Local Z follows the mapped long axes of both wings.",
+    "origin": "Western covered pavement threshold"
+  },
+  "sourceFacts": {
+    "buildingWays": [
+      136596487,
+      136596499,
+      136596501
+    ],
+    "architect": "Mick Pearce and Pearce Partnership",
+    "engineer": "Ove Arup & Partners",
+    "opened": 1996,
+    "storeysPerWing": 9,
+    "exhaustStacks": 48,
+    "coveredPavementRoofHeightMeters": 35
+  },
+  "geometrySource": "Original deterministic medium-fi exterior from exact retained map geometry and published visual/architectural records.",
+  "referencePages": [
+    "https://mickpearce.com/works/eastgate-centre",
+    "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1997-issue-1.pdf#page=3",
+    "https://facademap.cbe.berkeley.edu/building/eastgate-centre/",
+    "https://unhabitat.org/sites/default/files/download-manager-files/Sustainable%20Building%20Design%20for%20Tropical%20Climates_1.pdf#page=371",
+    "https://www.openstreetmap.org/way/136596487",
+    "https://www.openstreetmap.org/way/136596499",
+    "https://www.openstreetmap.org/way/136596501"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      31.05259895,
+      -17.83149598
+    ],
+    "heading": -1.32695,
+    "elevationMeters": 1486.32205,
+    "note": "Both masonry wings and the glazed pedestrian atrium align to the three exact retained ways. The two public atrium entries follow the grades of Sam Nujoma and Patrice Lumumba streets.",
+    "source": "https://www.openstreetmap.org/way/136596487",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ks/ksy/eastgate_centre_harare/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "masonry": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_boardformed",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "clay_fired",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.63,
+            "metallic": 0.13
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.19
+          },
+          "atrium": {
+            "name": "glazed-atrium-canopy",
+            "localRef": "palette:#feffff",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.75,
+              0.89,
+              0.83,
+              0.64
+            ],
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "qaCameras": [
+    {
+      "name": "west-quarter",
+      "position": [
+        82,
+        45,
+        154
+      ],
+      "lookAt": [
+        0,
+        16,
+        3
+      ],
+      "fov": 47
+    },
+    {
+      "name": "roof-and-atrium",
+      "position": [
+        73,
+        120,
+        87
+      ],
+      "lookAt": [
+        0,
+        15,
+        1
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west-entrance",
+      "position": [
+        17,
+        18,
+        106
+      ],
+      "lookAt": [
+        0,
+        15,
+        63
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "limitations": [
+    "The external heights and façade controls are representative. Interiors are limited to exterior-visible public atrium volumes."
+  ],
+  "size": [
+    54.854915618896484,
+    36.96489882469177,
+    144.81867218017578
+  ],
+  "actualBounds": {
+    "min": [
+      -27.11713218688965,
+      -1.1849000453948975,
+      -71.81636047363281
+    ],
+    "max": [
+      27.737783432006836,
+      35.779998779296875,
+      73.00231170654297
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 12710,
+    "vertices": 25046,
+    "materials": 7,
+    "bytes": 1058276,
+    "sha256": "sha256:e070cfc4ee42a6a1327b109207cba7135bf4c38157d5e4c71cce10d254026096"
+  }
+}

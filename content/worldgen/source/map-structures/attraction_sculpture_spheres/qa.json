@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_sculpture_spheres",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:095e0e0d8061c3d15e6667b808fd89347ee092304e853691b5a7cd12abe6a89a",
+  "sourceHash": "sha256:b55265661813d8dcd7bd33dfdb34b48e93428f9157f6ff46a13ff6856bccad80",
+  "runtimeHash": "sha256:0cae03882d12f131bdcbeca9ea3cea3cde10b896c6d4ecb821c2f1b9bf65d3d1",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/close.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/sculpture-spheres.md (Qualla). Its polished steel rendered black in the Earth rig (no reflection map); one Codex correction moved it to the shared metal_stainless_polished graph, which rendered black too, so the material was finished by hand as a local brushed steel (metallic 0.35, roughness 0.35) over a light vertex colour. Inspected every medium-fi frame and the model cameras eye-30m and close: three silver spheres of falling size balanced off-centre on a dark granite plinth, faceted but smooth at street distance.",
+    "captureReportHash": "sha256:8f23a9a390abd172735527e1c30751564453fe46469381edb1d8add176843317",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_sculpture_spheres"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 2192,
+      "drawCalls": 1,
+      "bytes": 34292,
+      "errorMeters": 0.0077821999999999995
+    },
+    {
+      "name": "district",
+      "triangles": 2192,
+      "drawCalls": 2,
+      "bytes": 191456,
+      "errorMeters": 0
+    },
+    {
+      "name": "street",
+      "triangles": 2192,
+      "drawCalls": 2,
+      "bytes": 191456,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 2192,
+      "drawCalls": 2,
+      "bytes": 191456,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_sculpture_spheres: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_sculpture_spheres --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Original abstract work, not a copy of any real sculpture.",
+    "Brushed rather than mirror-polished: molen's Earth view has no reflection map for a mirror finish.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

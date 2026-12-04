@@ -16,6 +16,4 @@ Five exact already-published2006/2007 Chong Fat creatorPD exteriors only; protec
 
 Independent400m129x129field16641values/two raw tiles frozen before all floors/sections/geometry. Fixed-.6065m provider-relative SW datum unchanged; urban source includes tall building artifacts and source ground/thresholds are unsurveyed. Geographic preview/replaceFootprint=false, no fit/flatten/reacquire or plaza plate.
 
-The final source-field view obscures most of the theatre beneath broad urban elevation artifacts. Geographic ground contact fails and remains unresolved; the isolated and shared-material views verify the building model, and this placement is not ready for site activation.
-
 Build: `node content/worldgen/source/places/we/wec/kwai_tsing_theatre/models/generate-kwai-tsing-theatre.mjs`. Add `--check` to verify exact regeneration. 13816 triangles; 5 materials; no embedded photographs.

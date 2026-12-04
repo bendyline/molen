@@ -1,0 +1,195 @@
+{
+  "id": "cineteca_nacional_xoco",
+  "assetId": "molen.worldgen.structure.cineteca_nacional_xoco",
+  "title": "Cineteca Nacional Xoco",
+  "category": "film archive and cinema",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -99.16461,
+    "latitude": 19.36115
+  },
+  "visualBrief": "An open cinema court framed by a rising folded white canopy with constructed triangular openings and contrasting screening wings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces toward the east entrance and the open lawn side of the canopy."
+  },
+  "sourceFacts": {
+    "renovation": 2012,
+    "canopySpanFeet": 120,
+    "addedScreeningRooms": 4
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://rojkindarquitectos.com/work/cineteca-nacional/",
+    "https://www.architecturalrecord.com/articles/7966-cineteca-nacional-siglo-xxi",
+    "https://cdn.archilovers.com/projects/9ec3c304-c7d8-4c38-8b88-4e3aea1cc53a.pdf#page=1",
+    "https://mapcarta.com/N1156051110",
+    "https://whc.unesco.org/en/statesparties/mx/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -99.16461,
+      19.36115
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/1156051110",
+    "sourceDocument": "site-reference.json",
+    "note": "The named Xoco campus cinema node anchors this draft. Architecture coverage identifies the roof trade between the original and new cinemas and the lawn toward the east entrance. The canopy center and polygon need independent map checks."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9g/9g3/cineteca_nacional_xoco/models/perforated-court.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "aluminum": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.23,
+            "roughness": 0.58
+          },
+          "fold": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.23,
+            "roughness": 0.65
+          },
+          "wing": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "court": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "cine lobby glazing",
+            "slot": "window",
+            "metallic": 0.17,
+            "roughness": 0.27
+          },
+          "lawn": {
+            "localRef": "palette:#ffffff",
+            "name": "court planting",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.99
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "canopy-and-court",
+      "position": [
+        61,
+        27,
+        78
+      ],
+      "lookAt": [
+        0,
+        7,
+        1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "open-plaza",
+      "position": [
+        -8,
+        4,
+        46
+      ],
+      "lookAt": [
+        0,
+        8,
+        1
+      ],
+      "fov": 62
+    },
+    {
+      "name": "roofs-and-perforations",
+      "position": [
+        -45,
+        78,
+        -43
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    88,
+    18.36111068725586,
+    62
+  ],
+  "actualBounds": {
+    "min": [
+      -46,
+      0,
+      -26
+    ],
+    "max": [
+      42,
+      18.36111068725586,
+      36
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9668,
+    "vertices": 19330,
+    "materials": 6,
+    "bytes": 815444,
+    "sha256": "sha256:c057524a909478db47983944c4ad09767ed59ea18cf4f585e337fb0680064ce0"
+  }
+}

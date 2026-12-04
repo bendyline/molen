@@ -1,0 +1,331 @@
+{
+  "id": "selfridges_birmingham",
+  "assetId": "molen.worldgen.structure.selfridges_birmingham",
+  "title": "Selfridges Birmingham",
+  "category": "department store",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.8921884894371033,
+    "latitude": 52.47785995081162
+  },
+  "visualBrief": "Future Systems’ curved Bullring store with a silver disc skin on blue render, a retained attached mall wing and the elevated Moor Street link.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X",
+    "origin": "Registered named store point at the retained native grade",
+    "note": "The curved bridge line aligns approximately along local +X toward Moor Street Car Park. Local +Z fronts the broader St Martin’s side."
+  },
+  "sourceFacts": {
+    "mappedHeightMeters": 28,
+    "footbridgeSpanMeters": 37,
+    "facadeDiscDiameterMeters": 0.6,
+    "reportedFacadeDiscs": 15000,
+    "architect": "Future Systems"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.ala.uk.com/selected-projects/selfridges/",
+    "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2005-issue-1.pdf#page=3",
+    "https://www.bam.co.uk/how-we-do-it/case-study/selfridges-birmingham",
+    "https://www.inca-ltd.org.uk/project/selfridges-building-birmingham/",
+    "https://www.selfridges.com/GB/en/stores/birmingham/",
+    "https://www.openstreetmap.org/way/17273169",
+    "https://www.openstreetmap.org/way/28292466",
+    "https://whc.unesco.org/en/list/371/maps"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.8921884894371033,
+      52.47785995081162
+    ],
+    "heading": -0.5394514464385475,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/relation/6102172",
+    "sourceDocument": "site-reference.json",
+    "note": "Signed cladding and bridge following the retained exact Bullring building and raised footway. The independent car park, ordinary Park Street/Moor Street and other baseline routes are retained."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/gc/gcq/selfridges_birmingham/models/selfridges-birmingham.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.86
+          },
+          "wing": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.78
+          },
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "disc": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.48
+          },
+          "button": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "satin aluminium cladding",
+            "roughness": 0.5,
+            "metallic": 0.37
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
+          },
+          "darkglass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29
+          },
+          "canopy": {
+            "slot": "window",
+            "localRef": "palette:#d2ebf7",
+            "name": "translucent canopy",
+            "roughness": 0.39,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.71,
+              0.86,
+              0.94,
+              0.48
+            ],
+            "doubleSided": true
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.46,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.86
+          },
+          "wing": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.78
+          },
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "disc": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.48
+          },
+          "button": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "satin aluminium cladding",
+            "roughness": 0.5,
+            "metallic": 0.37
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
+          },
+          "darkglass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29
+          },
+          "canopy": {
+            "slot": "window",
+            "localRef": "palette:#d2ebf7",
+            "name": "translucent canopy",
+            "roughness": 0.39,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.71,
+              0.86,
+              0.94,
+              0.48
+            ],
+            "doubleSided": true
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildMaster",
+        "errorMeters": 0,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.86
+          },
+          "wing": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.78
+          },
+          "skin": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.78
+          },
+          "disc": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.48
+          },
+          "button": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "satin aluminium cladding",
+            "roughness": 0.5,
+            "metallic": 0.37
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
+          },
+          "darkglass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29
+          },
+          "canopy": {
+            "slot": "window",
+            "localRef": "palette:#d2ebf7",
+            "name": "translucent canopy",
+            "roughness": 0.39,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.71,
+              0.86,
+              0.94,
+              0.48
+            ],
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative exterior. Disc spacing is simplified with distance. Bridge elevation follows the exterior design and retains the surveyed map curve. No interior layout reconstructed."
+  ],
+  "qaCameras": [
+    {
+      "name": "raised-approach-and-cladding",
+      "position": [
+        168,
+        78,
+        -141
+      ],
+      "lookAt": [
+        -39,
+        14,
+        10
+      ],
+      "fov": 44
+    },
+    {
+      "name": "bullring-southern-curve",
+      "position": [
+        107,
+        55,
+        139
+      ],
+      "lookAt": [
+        -35,
+        13,
+        26
+      ],
+      "fov": 46
+    },
+    {
+      "name": "under-the-link",
+      "position": [
+        26,
+        5,
+        -41
+      ],
+      "lookAt": [
+        15,
+        14,
+        -23
+      ],
+      "fov": 56
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    205.07435607910156,
+    32.55000042915344,
+    118.2933349609375
+  ],
+  "actualBounds": {
+    "min": [
+      -164.7958984375,
+      -3.200000047683716,
+      -30.346084594726562
+    ],
+    "max": [
+      40.27845764160156,
+      29.350000381469727,
+      87.94725036621094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 50930,
+    "vertices": 77832,
+    "materials": 8,
+    "bytes": 3417600,
+    "sha256": "sha256:521348e6aadf2213970e98cd80e072b107065bee57ace9c6ef1f1dc7319b06be"
+  }
+}

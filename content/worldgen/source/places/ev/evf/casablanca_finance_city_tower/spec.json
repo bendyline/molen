@@ -1,0 +1,200 @@
+{
+  "id": "casablanca_finance_city_tower",
+  "assetId": "molen.worldgen.structure.casablanca_finance_city_tower",
+  "title": "Casablanca Finance City Tower",
+  "category": "office tower",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.661,
+    "latitude": 33.56355
+  },
+  "visualBrief": "A tall glass shaft encased by a pale diagonal exoskeleton, with a fractured base and sharp asymmetrical roof shoulders.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z shows the tower's split chevron face above the formal entrance. Yaw is provisional until the parcel and facade are matched in Earth."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 122,
+    "storeys": 28,
+    "completed": 2019
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.morphosis-architects.com/projects/cfc-tower",
+    "https://bouygues-batiment-grand-ouest.fr/en/sectors/tertiary-sector/offices/cfc-tower",
+    "https://www.international-highrise-award.com/en/best-high-rises/20202021/",
+    "https://www.wikidata.org/wiki/Q60851364"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -7.661,
+      33.56355
+    ],
+    "heading": 0.43,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q60851364",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z shows the tower's split chevron face above the formal entrance. Yaw is provisional until the parcel and facade are matched in Earth. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ev/evf/casablanca_finance_city_tower/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.81,
+        "metallic": 0
+      },
+      "lattice": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.65,
+        "metallic": 0.16
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "petrol blue window joints",
+        "slot": "window",
+        "roughness": 0.25,
+        "metallic": 0.2
+      },
+      "roof": {
+        "graph": "metal_stainless_beadblasted",
+        "slot": "roof",
+        "roughness": 0.76,
+        "metallic": 0.16
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "lattice": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.16
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "petrol blue window joints",
+            "slot": "window",
+            "roughness": 0.25,
+            "metallic": 0.2
+          },
+          "roof": {
+            "graph": "metal_stainless_beadblasted",
+            "slot": "roof",
+            "roughness": 0.76,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        95,
+        85,
+        185
+      ],
+      "lookAt": [
+        0,
+        59,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -105,
+        91,
+        -184
+      ],
+      "lookAt": [
+        0,
+        59,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        33,
+        55,
+        78
+      ],
+      "lookAt": [
+        0,
+        62,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    49,
+    122,
+    37
+  ],
+  "actualBounds": {
+    "min": [
+      -25,
+      0,
+      -18
+    ],
+    "max": [
+      24,
+      122,
+      19
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2824,
+    "vertices": 5646,
+    "materials": 4,
+    "bytes": 239892,
+    "sha256": "sha256:b2441b0273df45148bc65552eccdd34d3783d6f0ac1089840a27b3e16ac6915d"
+  }
+}

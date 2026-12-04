@@ -1,0 +1,191 @@
+{
+  "id": "museum_of_the_future_dubai",
+  "assetId": "molen.worldgen.structure.museum_of_the_future_dubai",
+  "title": "Museum of the Future",
+  "category": "museum",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 55.2818,
+    "latitude": 25.21911
+  },
+  "visualBrief": "A vertically tilted, rounded silver torus around a skewed elliptical void, lifted on a low green mound. Narrow dark glazed strokes mark the stainless shell.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z shows the principal torus face toward Sheikh Zayed Road. Bearing and mound extent remain approximate."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 77,
+    "façadePanels": 1024,
+    "opened": 2022
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://museumofthefuture.ae/en/the-building",
+    "https://www.difccourts.ae/rules-decisions/judgments-orders/court-first-instance/bam-higgs-hill-llc-v-1-affan-innovative-structures-llc-2-amer-affan-2021-difc-cfi-106",
+    "https://mapcarta.com/W1054289435"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      55.2818,
+      25.21911
+    ],
+    "heading": -0.88,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1054289435",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z shows the principal torus face toward Sheikh Zayed Road. Bearing and mound extent remain approximate. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/thr/museum_of_the_future_dubai/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "shell": {
+        "graph": "metal_stainless_polished",
+        "slot": "wall",
+        "roughness": 0.39,
+        "metallic": 0.68
+      },
+      "earth": {
+        "localRef": "palette:#ffffff",
+        "name": "planted mound",
+        "slot": "foundation",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "dark glazed openings",
+        "slot": "window",
+        "roughness": 0.27,
+        "metallic": 0.14
+      },
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "trim",
+        "roughness": 0.9,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "shell": {
+            "graph": "metal_stainless_polished",
+            "slot": "wall",
+            "roughness": 0.39,
+            "metallic": 0.68
+          },
+          "earth": {
+            "localRef": "palette:#ffffff",
+            "name": "planted mound",
+            "slot": "foundation",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark glazed openings",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.14
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        83,
+        49,
+        118
+      ],
+      "lookAt": [
+        0,
+        39,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -88,
+        58,
+        -104
+      ],
+      "lookAt": [
+        0,
+        39,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        31,
+        15,
+        67
+      ],
+      "lookAt": [
+        0,
+        24,
+        10
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    106,
+    77,
+    72
+  ],
+  "actualBounds": {
+    "min": [
+      -53,
+      0,
+      -36
+    ],
+    "max": [
+      53,
+      77,
+      36
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_polished",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6652,
+    "vertices": 13232,
+    "materials": 3,
+    "bytes": 558336,
+    "sha256": "sha256:8dfd12f87e1a0cf728b13d796fdab79eddece919fefe20d4d8ea588f563f5919"
+  }
+}

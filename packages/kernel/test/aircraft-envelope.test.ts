@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  aircraftEngineRpm,
   aircraftEngineThrust,
   IDLE_AIRCRAFT_INPUT,
   initialAircraftState,
@@ -9,6 +10,7 @@ import {
   aircraftDragCoefficient,
   engineThrottle,
   freeRotationRates,
+  jetIdleThrust,
 } from '../src/flight-aerodynamics';
 import { vehicleRotation } from '../src/vehicles';
 import { sampleAtmosphere } from '../src/weather';
@@ -104,6 +106,79 @@ describe('physical flight envelope', () => {
     expect(
       aircraftEngineThrust(jet, wing, sampleAtmosphere({ atmosphere: { pressurePa: 0 } }), 100),
     ).toBe(0);
+  });
+  it('idles a jet as a push when slow and a brake when fast, as the F-16 engine tables do', () => {
+    const jet = f16.engines?.[0],
+      wing = f16.airplane;
+    if (!jet || !wing) throw Error('Missing fleet fixture');
+    const lbf = 4.4482;
+    const idle = (mach: number) => jetIdleThrust(jet, sea, mach * sea.speedOfSound) / lbf;
+    // Stevens and Lewis's F100 idle at sea level (from NASA TP-1538), lbf by Mach number.
+    for (const [mach, table] of [
+      [0, 1060],
+      [0.2, 635],
+      [0.4, 60],
+      [0.6, -1020],
+      [0.8, -2700],
+    ] as const)
+      expect(Math.abs(idle(mach) - table)).toBeLessThan(200);
+    // The closed lever is the idle line; the ground idle runs lower.
+    expect(aircraftEngineThrust(jet, wing, sea, 50, 0)).toBe(jetIdleThrust(jet, sea, 50));
+    expect(jetIdleThrust(jet, sea, 0, true)).toBeCloseTo(jetIdleThrust(jet, sea, 0) / 2, 6);
+    // A big fan idles at a smaller share of its thrust and is near neutral in cruise.
+    const fan = molenAircraft('molen.entities.aircraft.boeing_737_800').spec.engines?.[0];
+    if (!fan) throw Error('Missing fleet fixture');
+    const cruise = sampleAtmosphere({}, 10668);
+    expect(jetIdleThrust(fan, sea, 0) / (fan.dryThrust ?? 1)).toBeLessThan(0.04);
+    expect(
+      Math.abs(jetIdleThrust(fan, cruise, 0.78 * cruise.speedOfSound) / (fan.dryThrust ?? 1)),
+    ).toBeLessThan(0.01);
+  });
+  it('winds a jet down over about a second when the throttle is closed', () => {
+    const jet = f16.engines?.[0];
+    if (!jet) throw Error('Missing fleet fixture');
+    const military = jet.afterburnerDetent ?? 0.85;
+    let pose = {
+      transform: {
+        pos: [0, 3000, 0] as [number, number, number],
+        rot: vehicleRotation(0, -0.03, 0),
+      },
+      state: {
+        ...initialAircraftState(),
+        grounded: false,
+        rpm: 1,
+        velocity: [0, 0, 200] as [number, number, number],
+        gearPosition: 0,
+        engines: {
+          [jet.id]: {
+            rpm: aircraftEngineRpm(jet, military),
+            rotorAngle: 0,
+            failed: false,
+            thrust: 0,
+          },
+        },
+      },
+    };
+    const thrust = (seconds: number) => {
+      for (let i = 0; i < seconds * 60; i++)
+        pose = stepAircraft(
+          pose.transform,
+          pose.state,
+          { ...IDLE_AIRCRAFT_INPUT, engine: true, brake: false, gear: false, power: 0 },
+          f16,
+          1 / 60,
+          { groundHeight: () => 0 },
+        );
+      return pose.state.engines?.[jet.id]?.thrust ?? 0;
+    };
+    const idle = jetIdleThrust(jet, sampleAtmosphere({}, 3000), 200);
+    const half = thrust(0.5);
+    expect(half).toBeGreaterThan(0.4 * (jet.dryThrust ?? 0));
+    expect(half).toBeLessThan(0.9 * (jet.dryThrust ?? 0));
+    thrust(2.5);
+    expect(pose.state.engines?.[jet.id]?.rpm).toBeCloseTo(jet.idleRpm, 6);
+    expect(pose.state.engines?.[jet.id]?.thrust ?? 0).toBeLessThan(0);
+    expect(Math.abs((pose.state.engines?.[jet.id]?.thrust ?? 0) - idle)).toBeLessThan(500);
   });
   it('spools reheat and removes augmented thrust on a failed engine', () => {
     let state = {

@@ -58,6 +58,12 @@ import {
   shaftLevels,
   withDistrictLevels,
 } from './district-heights';
+import {
+  associateFloatingHomes,
+  FLOATING_HOME_LABEL,
+  FLOATING_HOME_STYLE,
+  type FloatingHomeWater,
+} from './floating-homes';
 import { batchGroundCrowns } from './ground-crowns';
 import { corridor } from './infill-geometry';
 import {
@@ -73,7 +79,12 @@ import {
   MAP_OVERRIDE_TRIM_TAG,
   MAP_OVERRIDE_WALL_TAG,
 } from './map-override-tags';
-import { mappedPropExclusions, mappedPropRequests, overridePropRequests } from './mapped-props';
+import {
+  mappedPropExclusions,
+  mappedPropRequests,
+  overrideBoardRequests,
+  overridePropRequests,
+} from './mapped-props';
 import { applyParkingStructure, associateParkingStructures } from './parking-structures';
 import { associatePartyWalls, isAttached, type PartyWalls } from './party-walls';
 import type { PlacesContent } from './places';
@@ -81,12 +92,14 @@ import { type RegionResolver, regionScatterId, regionStyleRules } from './region
 import type { AtlasRegion, RegionAtlasDoc } from './region-atlas-types';
 import type { RegionalEnvironment } from './regional-environment';
 import { residentialTreePolygons } from './residential-trees';
+import { roadsideBoards } from './roadside-boards';
 import {
   analyzeTileEdge,
   analyzeWholeFootprint,
   buildingClipBuffer,
   PROTOMAPS_TILE_BUFFER,
 } from './tile-edges';
+import { turfRequestFromTile } from './turf';
 import { worshipCrowns } from './worship';
 
 export interface TileGeometry {
@@ -133,6 +146,11 @@ export interface SemanticAdapterOptions {
    * not recognized and street furniture is not placed.
    */
   places?: PlacesContent;
+  /**
+   * How the host draws its water (offset above the ground samples, sea level), so floating homes
+   * ride on the surface a viewer sees. Defaults to the Earth view's.
+   */
+  water?: FloatingHomeWater;
 }
 
 export interface SemanticBatch extends WorldgenBatchInput {
@@ -580,6 +598,16 @@ export function semanticTileToBatch(
     geom.originZ + size,
   ];
   const centreRegion = options.regions?.resolve(geom.originX + size / 2, geom.originZ + size / 2);
+  // How the place signs: one profile for the tile, by its middle (areas, then its region).
+  const signageAt =
+    options.places?.signage !== undefined && options.places.signs !== undefined
+      ? options.places.signage.at(
+          centreRegion?.id,
+          geom.originX + size / 2,
+          geom.originZ + size / 2,
+          geom.metersPerUnit,
+        )
+      : undefined;
   const straddles = (options.regions?.intersecting(tileBounds).length ?? 0) > 1;
   const atlas = options.atlas;
   const tileRules: StyleRule[] = atlas !== undefined ? regionStyleRules(atlas, centreRegion) : [];
@@ -630,6 +658,11 @@ export function semanticTileToBatch(
     const partyWalls: ReadonlyMap<BuildingPiece, PartyWalls> = tile.buildingsGeneralized
       ? new Map()
       : associatePartyWalls(mapped, size);
+    // Houses moored out on the water, read before any use or tenant: a floating home with an
+    // office or a shop on it is still a houseboat.
+    const floatingHomes = associateFloatingHomes(tile, mapped, size, ground, options.water);
+    const floatingStyle =
+      options.pack.archstyles[FLOATING_HOME_STYLE] !== undefined ? FLOATING_HOME_STYLE : undefined;
     for (const piece of pieces) {
       const { feature, labels, polygon: source, polygonIndex } = piece;
       const host = isMapOverrideFeature(feature);
@@ -712,6 +745,14 @@ export function semanticTileToBatch(
         request.partyEdges = walls.edges;
         if (attached) request.labels = [...request.labels, ATTACHED_LABEL];
       }
+      const floating = floatingHomes.get(piece);
+      if (floating !== undefined) {
+        request.waterline = floating.waterline;
+        request.labels = [FLOATING_HOME_LABEL, ...request.labels];
+        if (floatingStyle !== undefined) request.style = floatingStyle;
+        buildings.push(request);
+        continue;
+      }
       const use = buildingUses.get(piece);
       const parkingStructure = parkingStructures.get(piece);
       // Named before the rules run, so a region's own place of worship can be chosen.
@@ -765,6 +806,7 @@ export function semanticTileToBatch(
                 retailLand: context === 'commercial' || context === 'retail',
                 areaM2,
               },
+          signageAt?.profile.storefront,
         );
       if (parkingStructure !== undefined)
         applyParkingStructure(request, parkingStructure, size, options.pack.archstyles);
@@ -829,10 +871,41 @@ export function semanticTileToBatch(
         scatter.exclusions.push({ polyline: segment, width: 0.2, radius: 0.6, kind: 'buildings' });
     }
     scatter.polygons.push(...residentialTreePolygons(tile, geom, options));
+    // Grass stands only round a camera, and a camera near enough to see a tuft is over one of
+    // the finest tiles.
+    if (geom.levelBelowMax === 0) {
+      const turf = turfRequestFromTile(
+        tile,
+        size,
+        { open_ground: scatterDoc.surface.default, ...scatterDoc.surface.colors },
+        scatter.exclusions,
+        options.environment?.hasEcology === true,
+      );
+      if (turf !== undefined) scatter.turf = turf;
+    }
   }
+  // Free-standing signs by the road, with the buildings, at the finest level; a host's own boards
+  // (map overrides) whatever the region's signage, ahead of them.
+  const roadside =
+    signageAt !== undefined &&
+    options.places?.signage !== undefined &&
+    options.places.signs !== undefined &&
+    options.features?.buildings !== false
+      ? roadsideBoards({
+          tile,
+          geom,
+          buildings,
+          signage: options.places.signage,
+          at: signageAt,
+          glyphs: options.places.signs.glyphs,
+        })
+      : [];
+  const hostBoards = overrideBoardRequests(tile, geom);
+  const boards = hostBoards.length > 0 ? [...hostBoards, ...roadside] : roadside;
   return {
     buildings,
     ...(standIns.length > 0 ? { standIns } : {}),
+    ...(boards.length > 0 ? { boards } : {}),
     props: [
       ...mappedPropRequests(
         tile,

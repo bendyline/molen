@@ -1,0 +1,196 @@
+{
+  "id": "zahir_raihan_auditorium_savar",
+  "assetId": "molen.worldgen.structure.zahir_raihan_auditorium_savar",
+  "title": "Zahir Raihan Auditorium",
+  "category": "performance venue",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 90.2694,
+    "latitude": 23.87885
+  },
+  "sourceFacts": {
+    "reportedCampusGISFootprintAcres": 0.7,
+    "publicPerformanceHall": true,
+    "photographedCurrentEntry": "Pale concrete projecting entrance with broad stairs before recessed glass"
+  },
+  "visualBrief": "Layered pale-concrete performance hall. Projecting sheltered entrance above broad exterior stairs. Offset lower seminar-hall wing.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z shows the photographed entrance. The draft southerly orientation is a preview placeholder pending a georeferenced entrance and wall-axis survey.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.development.juniv.edu/facility/4156",
+    "https://www.bdbotsociety.org/public/notice/annual_botanical_conference_2024.pdf#page=2",
+    "https://www.undp.org/bangladesh/press-releases/futurenations-employability-masterclass-nurturing-tomorrows-workforce",
+    "https://mail.greenwatchbd.com/campus/101800",
+    "https://whc.unesco.org/en/tentativelists/6674/",
+    "https://whc.unesco.org/en/statesparties/bd",
+    "https://visually-ju.vercel.app/places/zahir-raihan-auditorium",
+    "https://whc.unesco.org/en/tentativelists/6674/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The model uses public oblique and entry photographs. Widths, roof heights, rear elevation and roof layout remain estimates.",
+    "The surveyed campus point and approximate area identify the venue. Exact polygon, entrance azimuth, contact and adjacent footprint review remain pending.",
+    "The university’s UNESCO Tentative List component boundary requires a specific eligibility decision before installation."
+  ],
+  "qaCameras": [
+    {
+      "name": "arrival",
+      "position": [
+        73,
+        29,
+        88
+      ],
+      "lookAt": [
+        0,
+        5,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "rear massing",
+      "position": [
+        -70,
+        28,
+        -82
+      ],
+      "lookAt": [
+        0,
+        6,
+        -4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "entry steps",
+      "position": [
+        5,
+        6,
+        64
+      ],
+      "lookAt": [
+        0,
+        6,
+        13
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wh/wh0/zahir_raihan_auditorium_savar/models/zahir-raihan-auditorium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.59,
+            "metallic": 0.22
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.29,
+            "metallic": 0.2
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    65.4000015258789,
+    12.960000038146973,
+    53.43000030517578
+  ],
+  "actualBounds": {
+    "min": [
+      -26.200000762939453,
+      0,
+      -22.950000762939453
+    ],
+    "max": [
+      39.20000076293945,
+      12.960000038146973,
+      30.479999542236328
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1128,
+    "vertices": 2256,
+    "materials": 7,
+    "bytes": 98924,
+    "sha256": "sha256:71641bb6d4ab5210cea8545a1f336d242f59c6e97adf6c770578e2132a2e8aae"
+  }
+}

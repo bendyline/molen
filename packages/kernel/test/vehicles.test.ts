@@ -202,6 +202,40 @@ describe('mountable vehicle foundation', () => {
     expect(w.has('player', Mounted)).toBe(false);
     expect(w.get('player', Transform)?.pos[0]).toBeGreaterThan(1.4);
   });
+  it('climbs out where there is room when both doors are blocked, never where the host forbids', () => {
+    const w = setup();
+    expect(mountEntity(w, 'player', 'car')).toBe(true);
+    const car = w.get('car', Transform) as TransformData;
+    // Walls close along both sides: the doors open into them, the ends are clear.
+    const walls = {
+      ...flat,
+      canExit: (pos: [number, number, number]) => Math.abs(pos[0] - car.pos[0]) < 1.1,
+    };
+    expect(unmountEntity(w, 'player', walls)).toBe(true);
+    const out = w.get('player', Transform)?.pos ?? [9, 9, 9];
+    expect(Math.abs(out[0] - car.pos[0])).toBeLessThan(1.1);
+    // Off an end of the car, not under it.
+    expect(Math.abs(out[2] - car.pos[2])).toBeGreaterThan(SEDAN.length / 2);
+    expect(out[1]).toBeCloseTo(0.02, 6);
+    // Standing on its wheels it can be driven out instead: nowhere clear keeps the driver in.
+    w.set('player', Mounted, { vehicle: 'car', seat: 'driver' });
+    expect(unmountEntity(w, 'player', { ...flat, canExit: () => false })).toBe(false);
+  });
+  it('lets a host leave a road vehicle it has judged a wreck, whatever speed it reports', () => {
+    const w = setup();
+    expect(mountEntity(w, 'player', 'car')).toBe(true);
+    // Caught in something: it reports speed while going nowhere.
+    w.patch('car', VehicleState, { speed: 6 });
+    expect(unmountEntity(w, 'player', flat)).toBe(false);
+    expect(unmountEntity(w, 'player', flat, { wreck: true })).toBe(true);
+    expect(w.has('player', Mounted)).toBe(false);
+    // And with nowhere the host calls clear, beside it all the same.
+    w.set('player', Mounted, { vehicle: 'car', seat: 'driver' });
+    expect(unmountEntity(w, 'player', { ...flat, canExit: () => false }, { wreck: true })).toBe(
+      true,
+    );
+    expect(w.get('player', Transform)?.pos[1]).toBeCloseTo(0.02, 6);
+  });
   it('steers in the appropriate direction in both forward and reverse and never turns in place', () => {
     const w = setup();
     mountEntity(w, 'player', 'car');
@@ -313,7 +347,7 @@ describe('mountable vehicle foundation', () => {
   });
   it.each([false, true])('restores driving, mounts and boost state (boost=%s)', (boosted) => {
     const a = setup();
-    setBoostMode(a, boosted);
+    setBoostMode(a, 'player', boosted);
     mountEntity(a, 'player', 'car');
     driveVehicle(a, 'player', { throttle: 1, steering: 0.35, brake: false });
     a.stepN(80);
@@ -325,6 +359,47 @@ describe('mountable vehicle foundation', () => {
     b.stepN(120);
     expect(stateHash(a)).toBe(stateHash(b));
     expect(Object.isFrozen(a.get('car', VehicleState))).toBe(true);
+  });
+  it('boosts only the vehicle its boosted traveller drives', () => {
+    const w = setup();
+    const car = w.get('car', Mountable);
+    if (car === undefined) throw new Error('Missing test car');
+    for (const id of ['other', 'ride']) {
+      const x = id === 'other' ? 10 : 20;
+      w.spawnRaw(
+        {
+          transform: { pos: [x, 0, 0], rot: [0, 0, 0, 1] },
+          vehicle: { kind: 'test.vehicle.sedan', color: '#566d82', spec: SEDAN },
+          vehicleState: initialVehicleState(),
+          mountable: {
+            ...car,
+            seats: [
+              ...car.seats,
+              { id: 'passenger', role: 'passenger', position: [-0.4, 1.14, 0.25] },
+            ],
+          },
+        },
+        id,
+      );
+      w.spawnRaw({ transform: { pos: [x - 1.8, 0, 0], rot: [0, 0, 0, 1] } }, `${id}-driver`);
+      expect(mountEntity(w, `${id}-driver`, id)).toBe(true);
+    }
+    expect(mountEntity(w, 'player', 'car')).toBe(true);
+    // A second boosted traveller riding as a passenger does not boost someone else's car.
+    w.spawnRaw({ transform: { pos: [18, 0, 0], rot: [0, 0, 0, 1] } }, 'passenger');
+    expect(mountEntity(w, 'passenger', 'ride', 'passenger')).toBe(true);
+    setBoostMode(w, 'player', true);
+    setBoostMode(w, 'passenger', true);
+    for (const id of ['player', 'other-driver', 'ride-driver'])
+      driveVehicle(w, id, { throttle: 1, steering: 0, brake: false });
+    w.stepN(60);
+    const speed = (id: string): number => w.get(id, VehicleState)?.speed ?? 0;
+    expect(speed('other')).toBeGreaterThan(1);
+    expect(speed('ride')).toBe(speed('other'));
+    expect(speed('car') / speed('other')).toBeCloseTo(4, 2);
+    expect(w.get('car', VehicleState)?.boosted).toBe(true);
+    expect(w.get('other', VehicleState)?.boosted).toBeUndefined();
+    expect(w.get('ride', VehicleState)?.boosted).toBeUndefined();
   });
   it('suspends character motion while mounted and cleans up destroyed mounts', () => {
     const w = setup();

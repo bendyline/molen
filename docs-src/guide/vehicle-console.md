@@ -5,7 +5,8 @@ a P-51, the stick under your left thumb is the P-51's stick, copied out of its c
 tilting as you push; its rudder pedals sit beside it, its throttle at the right edge with a gear
 handle and a flap lever beside that, and its own airspeed and altitude dials between. A car shows
 its steering wheel and pedals, a motorcycle its handlebars, a boat its helm, each with a
-speedometer between. On foot the console is the plain two-circle stick with jump and use buttons.
+speedometer between. On foot the console is the plain two-circle stick with jump and use buttons;
+pushed more than 70% of the way up, the stick runs, as Shift does.
 
 Every part is drawn see-through at rest so the view stays clear, and goes solid under a thumb. The
 controls work through the same navigation actions as keys and gamepads, and through the aircraft's
@@ -62,7 +63,11 @@ The subject is an aircraft (`visual`, `spec`, a `session` that applies `applyAir
 vehicle (`visual` from `createVehicleVisual` and the vehicle's or boat's data; `gauges: true` shows
 its speedometer, in `speedUnit`), `{ kind: 'walk' }`
 or `{ kind: 'free' }` (a free camera with up and down buttons), or `undefined` to hide it. Calling
-`setSubject` every frame is cheap: the same vehicle keeps its parts.
+`setSubject` every frame is cheap: the same vehicle keeps its parts. On foot, `use` names the Use
+button after what the interact key would do (`{ kind: 'walk', use: 'Departures' }`; "Use" without
+it): a change relabels the button in place. The Earth view passes a host offer's title this way.
+`water: 'swimming'` relabels the stick ("Drag to swim, push to the top to swim fast") and the Jump
+button ("Climb out") in place too; `'wading'` keeps them as on land.
 
 ## What each vehicle shows
 
@@ -76,7 +81,8 @@ Each control is drawn from the best source the vehicle has:
 2. **A kit part.** Where the model has no part of its own, or only a placeholder from the bolted-on
    control module, the console draws a generic one: a gear handle with a wheel for a knob and
    gear lamps, a flap lever with a wing-shaped knob and notches, a throttle lever, an engine
-   switch, a parking brake, car pedals and a handbrake, and a speedometer for every driven
+   switch, a parking brake, an airplane's toe brakes (the tops of a pair of rudder pedals,
+   tipping forward while held), car pedals and a handbrake, and a speedometer for every driven
    vehicle: a car's dashboard dial has no numerals, and a cycle or boat has none. Its face is
    numbered in the host's units a little past the vehicle's top speed (`speedometerScale`), with
    the speed in digits under the hub; `createSpeedometerView` in
@@ -90,7 +96,7 @@ Each control is drawn from the best source the vehicle has:
 | Car | steering wheel, pedals | handbrake | speedometer |
 | Motorcycle, bicycle, snowmobile | handlebars | brake | speedometer |
 | Boat | helm | anchor | speedometer (knots) |
-| On foot | plain stick | jump, use | |
+| On foot | plain stick (to the top to run, or swim fast) | jump (climb out, afloat), use | |
 
 Mounted, two buttons at the top corner change the view and leave the vehicle; on foot, one changes
 the view.
@@ -99,7 +105,8 @@ the view.
 
 A page with a toolbar of its own can offer those buttons there instead. Pass
 `cornerButtons: false` (in `console` for an Earth view), then draw `view.console.buttons` (each has
-a `label`, an SVG `icon` for a 24 x 24 view box and an `action`) and call `tap(action)` when one is
+a `label`, an SVG `icon` for a 24 x 24 view box and an `action`, and some a `hint` for a tooltip;
+`buttonTip(button)` gathers them) and call `tap(action)` when one is
 pressed, which presses and releases the action as the corner button would. The list follows the
 subject, so read it again when the mode changes. A landscape phone's "more controls" button stays
 in the corner.
@@ -122,11 +129,24 @@ for (const button of view.console?.buttons ?? []) {
 - **Flaps** settle on up, half and full.
 - **Rudder pedals** slide sideways and center when the thumb lifts (`nav-yaw-left`,
   `nav-yaw-right`).
-- **Switches** (engine, parking brake) toggle on a tap. **Brakes**, the car's pedals, the
-  handbrake and the anchor work while held (`nav-jump`, `nav-sprint`).
+- **Switches** (engine, parking brake) toggle on a tap. An airplane's toe brakes, the car's
+  pedals, the handbrake and the anchor work while held (`nav-jump`, `nav-sprint`).
 
 Each control captures its own pointer, so the stick and the throttle work at the same time. The
 zones refocus the canvas when touched, so keys keep working on a device with both.
+
+## Tooltips
+
+A mouse or pen resting on a control shows its name, how to work it, and the keys that do the same
+("Throttle: drag up for more power", Z C), after a short pause, or at once when moving on from one
+control to the next. The keys are read from the input map's active profile each time, so they
+follow the mode and any remapping; pass an `input` without `getProfile` to leave them out. The
+dials show their names too, when the host passed `focusTarget`: a dial lets touches through to the
+world, so the console finds the one under a mouse over that element. A thumb has no hover, so a
+phone never shows them.
+
+Each deck item's `tip` (`label`, `hint`, `actions`) says what its tooltip shows; a button's comes
+from the button. `itemTip(item)` reads either.
 
 ## Layout
 

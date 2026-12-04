@@ -1,0 +1,185 @@
+{
+  "id": "stadio_diego_armando_maradona_naples",
+  "assetId": "molen.worldgen.structure.stadio_diego_armando_maradona_naples",
+  "title": "Stadio Diego Armando Maradona",
+  "category": "football and athletics stadium",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 14.19289,
+    "latitude": 40.82797
+  },
+  "sourceFacts": {
+    "pitchMeters": [
+      105,
+      68
+    ],
+    "publishedCapacity": 54726,
+    "opened": 1959,
+    "roofCompleted": 1990
+  },
+  "visualBrief": "Oval two-tier concrete bowl and inset athletics track. Segmented continuous metal roof and outside frame. Exposed access ramps and radial roof supports.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z covers the south end toward Piazzale Vincenzo Tecchio. Align the final elliptical bowl axis to the mapped pitch before activation.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.e-periodica.ch/cntmng?pid=bse-pe-002%3A1990%3A14%3A%3A27#page=2",
+    "https://assets-eu-01.kc-usercontent.com/1293c890-579f-01b7-8480-902cca7de55e/1f1739b3-d795-4072-ba47-8630d4b1c0c5/Fan%20guide%20NAPOLI.pdf#page=3",
+    "https://mapcarta.com/32909142",
+    "https://mapcarta.com/32909142",
+    "https://whc.unesco.org/en/list/726/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Individual seat rows and 1990 steel member profiles are represented at medium-fi. Capacity is source metadata rather than a model count.",
+    "The current athletics oval, gates and roof are modeled with approximate outer dimensions pending the actual project footprint."
+  ],
+  "qaCameras": [
+    {
+      "name": "oval roof and concrete exterior",
+      "position": [
+        187,
+        111,
+        194
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "open bowl and athletics track",
+      "position": [
+        -160,
+        175,
+        -155
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "outer roof bracing and entry",
+      "position": [
+        67,
+        24,
+        136
+      ],
+      "lookAt": [
+        0,
+        10,
+        22
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sr/sr6/stadio_diego_armando_maradona_naples/models/maradona-stadium.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_boardformed",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "brackets": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.22
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.68,
+            "metallic": 0.16
+          },
+          "line": {
+            "localRef": "palette:#ffffff",
+            "name": "sports lines",
+            "slot": "trim",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "turf": {
+            "localRef": "palette:#ffffff",
+            "name": "pitch turf",
+            "slot": "foundation",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "track": {
+            "localRef": "palette:#ffffff",
+            "name": "rubber athletics track",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "seats": {
+            "localRef": "palette:#ffffff",
+            "name": "blue stadium stands",
+            "slot": "trim",
+            "roughness": 0.79,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    229.313232421875,
+    36.261199951171875,
+    266.9757080078125
+  ],
+  "actualBounds": {
+    "min": [
+      -114.6566162109375,
+      0,
+      -133.48785400390625
+    ],
+    "max": [
+      114.6566162109375,
+      36.261199951171875,
+      133.48785400390625
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5316,
+    "vertices": 10632,
+    "materials": 5,
+    "bytes": 449720,
+    "sha256": "sha256:74fc21e37db21ffd0cef479b069ec01864a5d15db78ca20f90468e273c7271b2"
+  }
+}

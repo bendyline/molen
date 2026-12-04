@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cineteca_nacional_xoco",
+  "kind": "static-structure",
+  "title": "Cineteca Nacional Xoco",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cineteca_nacional_xoco",
+        "output": "assets/places/9g/9g3/cineteca_nacional_xoco/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c057524a909478db47983944c4ad09767ed59ea18cf4f585e337fb0680064ce0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/perforated-court.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

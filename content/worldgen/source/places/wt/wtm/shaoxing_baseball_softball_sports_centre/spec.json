@@ -1,0 +1,198 @@
+{
+  "id": "shaoxing_baseball_softball_sports_centre",
+  "assetId": "molen.worldgen.structure.shaoxing_baseball_softball_sports_centre",
+  "title": "Shaoxing Baseball & Softball Sports Centre",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.521596,
+    "latitude": 30.081308
+  },
+  "visualBrief": "Baseball and softball field pairs with cloud-like white grandstand roofs, gold woven screens and elevated linking paths.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the field-side end of the larger stadium. Field bearings and site axis remain open."
+  },
+  "sourceFacts": {
+    "completed": 2022,
+    "fieldCount": 4,
+    "baseballLots": 1,
+    "softballLots": 1,
+    "grossSquareMeters": 136000
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.hangzhou2022.cn/sssg/sscg/202203/t20220330_46255.shtml",
+    "https://www.hangzhou2022.cn/sqzc/sxsq/202203/t20220317_45354.shtml",
+    "https://www.chi-athenaeum.org/international-architecture-award-winners-2024/2024/08/16/the-hangzhou-asian-games-baseball-and-softball-sports-cultural-center-shaoxing-china-2022/",
+    "https://www.zju.edu.cn/english/_t874/2023/0924/c19573a2806110/page.htm",
+    "https://ditu.amap.com/place/B0G1LH7L90",
+    "https://lbs.amap.com/faq/advisory/others/39838",
+    "https://arcfly.net/the-hangzhou-asian-games-baseball-and-softball-sports-cultural-center-by-uad/",
+    "https://en.wikipedia.org/wiki/Venues_of_the_2022_Asian_Games",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.521596,
+      30.081308
+    ],
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/Venues_of_the_2022_Asian_Games",
+    "sourceDocument": "site-reference.json",
+    "note": "The published Games venue list provides this draft point near the Jinghu interchange. The official Games site locates the compound east of Jingshui Road and north of Xingyue Road, and Amap lists the property at 916 Xingyue Road in its separate GCJ-02 datum. The draft uses the venue-list WGS84 point. Exact fields, footprint, raised circulation and bearing remain open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wtm/shaoxing_baseball_softball_sports_centre/models/cloud-diamonds.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "membrane": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.03,
+            "roughness": 0.76
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.24,
+            "roughness": 0.68
+          },
+          "screen": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.36,
+            "roughness": 0.66
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "turf": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.97
+          },
+          "clay": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.95
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "four-fields-and-canopies",
+      "position": [
+        323,
+        236,
+        339
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "main-woven-grandstand",
+      "position": [
+        -83,
+        12,
+        -216
+      ],
+      "lookAt": [
+        -130,
+        16,
+        -156
+      ],
+      "fov": 64
+    },
+    {
+      "name": "raised-circulation",
+      "position": [
+        -302,
+        151,
+        -207
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    433,
+    24.620994567871094,
+    354.5974884033203
+  ],
+  "actualBounds": {
+    "min": [
+      -220,
+      0,
+      -176.5974884033203
+    ],
+    "max": [
+      213,
+      24.620994567871094,
+      178
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 13172,
+    "vertices": 26400,
+    "materials": 4,
+    "bytes": 1111348,
+    "sha256": "sha256:9e417b438bb0998014912b5fbd854f4d1a035d14d9ff9596ce78d10bf537ce28"
+  }
+}

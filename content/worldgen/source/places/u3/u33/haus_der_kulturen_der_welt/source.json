@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.haus_der_kulturen_der_welt",
+  "kind": "static-structure",
+  "title": "Haus der Kulturen der Welt",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.haus_der_kulturen_der_welt",
+        "output": "assets/places/u3/u33/haus_der_kulturen_der_welt/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8f8549dd518d443ab60e64ad3c211b290c9fb15c3630b525461f74891eb7619d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/kongresshalle.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

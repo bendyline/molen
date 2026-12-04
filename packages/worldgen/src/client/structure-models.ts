@@ -20,6 +20,7 @@ function settleSnow(scene: THREE.Object3D): void {
         standard.transparent ||
         (standard.transmission ?? 0) > 0 ||
         standard.userData.molenNightLight !== undefined ||
+        standard.userData.molenWater === true ||
         snowCoverAmount(standard) > 0
       )
         continue;
@@ -122,6 +123,26 @@ function disposeScene(scene: THREE.Object3D, borrowed = new Set<THREE.Material>(
   for (const geometry of geometries) geometry.dispose();
   disposeMaterials(materials, borrowed);
   for (const skeleton of skeletons) skeleton.dispose();
+}
+
+/**
+ * Mark a model's still water (glTF material extras `molenWater`, e.g. an attraction's pool) as water
+ * rather than ground: walkers pass through its surface (as they do the terrain's water,
+ * `terrainWaterMaterial`) and the mesh carries `userData.modelWater`, which a terrain host tags so
+ * its walker swims there. Returns whether the model has any.
+ */
+export function markModelWater(scene: THREE.Object3D): boolean {
+  let found = false;
+  scene.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    if (!materials.every((material) => material.userData.molenWater === true)) return;
+    for (const material of materials) material.userData.terrainWaterMaterial = true;
+    mesh.userData.modelWater = true;
+    found = true;
+  });
+  return found;
 }
 
 /** On-demand static landmark assets. The loader transfers ownership of each returned scene to this
@@ -282,6 +303,7 @@ export class StructureModelLibrary {
               }
               this.bindSurfaces(scene);
               settleSnow(scene);
+              markModelWater(scene);
             } catch (error) {
               this.disposeOwnedScene(scene);
               throw error;

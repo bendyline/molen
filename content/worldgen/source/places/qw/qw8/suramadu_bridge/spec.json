@@ -1,0 +1,178 @@
+{
+  "id": "suramadu_bridge",
+  "assetId": "molen.worldgen.structure.suramadu_bridge",
+  "title": "Suramadu Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.78035,
+    "latitude": -7.18408
+  },
+  "visualBrief": "Long concrete crossing with twin pale cable-stayed pylons and repeated low approaches across Madura Strait.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +X points north-northeast from Surabaya to Madura."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 146,
+    "spanMeters": 434,
+    "bridgeLengthMeters": 5438,
+    "deckWidthMeters": 30,
+    "completed": 2009
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://binakonstruksi.pu.go.id/storage/Buku-Konstruksi-Indonesia-2011.pdf#page=112",
+    "https://tecnoscientifica.com/journal/csue/article/download/911/407#page=6",
+    "https://en.wikipedia.org/wiki/Suramadu_Bridge",
+    "https://mapcarta.com/33146856",
+    "https://whc.unesco.org/en/statesparties/id/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      112.78035,
+      -7.18408
+    ],
+    "heading": 1.509,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1238465061",
+    "sourceDocument": "site-reference.json",
+    "note": "The named bridge way fixes the central crossing. A georeferenced Madura access-road survey supplies an approximate signed alignment north-northeast. The bridge is modeled to the operator’s total structural length, with shore connectors and exact landings still open."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qw/qw8/suramadu_bridge/models/madura-strait-crossing.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "pier": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "lane": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.94
+          },
+          "edge": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.29,
+            "roughness": 0.62
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "strait-crossing",
+      "position": [
+        754,
+        854,
+        4180
+      ],
+      "lookAt": [
+        180,
+        40,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "main-pylons-and-stays",
+      "position": [
+        79,
+        40,
+        502
+      ],
+      "lookAt": [
+        0,
+        80,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "piers-and-navigation-span",
+      "position": [
+        -817,
+        366,
+        -989
+      ],
+      "lookAt": [
+        -232,
+        53,
+        0
+      ],
+      "fov": 54
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    5444.259765625,
+    146,
+    38.560001373291016
+  ],
+  "actualBounds": {
+    "min": [
+      -2542.1298828125,
+      0,
+      -19.280000686645508
+    ],
+    "max": [
+      2902.1298828125,
+      146,
+      19.280000686645508
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 8190,
+    "vertices": 15836,
+    "materials": 3,
+    "bytes": 670792,
+    "sha256": "sha256:89b6269b1b96aef6de4969135d1bf42908eee5ab1571707405e227fd58c5f752"
+  }
+}

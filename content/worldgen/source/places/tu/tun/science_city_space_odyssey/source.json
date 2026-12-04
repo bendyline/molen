@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.science_city_space_odyssey",
+  "kind": "static-structure",
+  "title": "Science City Space Odyssey",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.science_city_space_odyssey",
+        "output": "assets/places/tu/tun/science_city_space_odyssey/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:43e4fd45f08601bb823e575b3deec501e7f9f0cb622198da5cb0ec47ebaffe99"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/space-theatre.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

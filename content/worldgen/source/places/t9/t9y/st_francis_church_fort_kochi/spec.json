@@ -1,0 +1,259 @@
+{
+  "id": "st_francis_church_fort_kochi",
+  "assetId": "molen.worldgen.structure.st_francis_church_fort_kochi",
+  "title": "St. Francis Church, Fort Kochi",
+  "category": "church",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.2410643696785,
+    "latitude": 9.96594735296813
+  },
+  "visualBrief": "Whitewashed laterite church with a red clay-tile nave roof, a scalloped western bell gable, stepped pinnacles and brown shutters.",
+  "size": [
+    23.91330051422119,
+    18.52999997138977,
+    53.791799545288086
+  ],
+  "actualBounds": {
+    "min": [
+      -8.628000259399414,
+      -2.950000047683716,
+      -26.231800079345703
+    ],
+    "max": [
+      15.285300254821777,
+      15.579999923706055,
+      27.559999465942383
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the photographed west bell facade.",
+    "origin": "Church public west approach grade"
+  },
+  "sourceFacts": [
+    "National Monuments Authority documents the white arched west facade, oculus, three arched shutters, stepped pinnacles and central bell turret.",
+    "The retained building way gives a 52.5 m church axis and two south side additions.",
+    "Plastered masonry, clay tiles and timber shutter accents follow the published exterior references."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/ebfortkochi.pdf#page=9",
+    "https://www.nma.gov.in/showfile.php?lang=2&level=2&lid=1780&ls_id=1449&nma_type=0#page=3",
+    "https://www.nma.gov.in/showfile.php?lang=1&level=1&lid=1780&ls_id=1445&nma_type=0#page=10",
+    "https://commons.wikimedia.org/wiki/File:Front_view_of_St._Francis_Church,_Kochi,_Ernakulam.jpg",
+    "https://www.openstreetmap.org/way/411229869",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      76.2410643696785,
+      9.96594735296813
+    ],
+    "heading": -1.944,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/411229869",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The same retained feature supplies the named worship point and the 52.5 m masonry footprint. The courtyard and adjacent paths stay native."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Bell gable and roof heights are approximate readings of photographs. The grave markers, forecourt monument, boundary fencing and interiors are outside the modeled church footprint."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-door",
+      "position": [
+        11,
+        8.8,
+        63
+      ],
+      "lookAt": [
+        -0.9,
+        6.7,
+        19
+      ],
+      "fov": 50
+    },
+    {
+      "name": "gable-and-south-annexes",
+      "position": [
+        48,
+        25,
+        62
+      ],
+      "lookAt": [
+        0,
+        6.5,
+        7
+      ],
+      "fov": 53
+    },
+    {
+      "name": "nave-roof-and-sacristy",
+      "position": [
+        42,
+        23,
+        -56
+      ],
+      "lookAt": [
+        0,
+        6,
+        -3
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t9/t9y/st_francis_church_fort_kochi/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.91
+      },
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.86
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.84
+      },
+      "recess": {
+        "slot": "window",
+        "localRef": "palette:#443f35",
+        "roughness": 0.92
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.91
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#443f35",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.91
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#443f35",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2181,
+    "vertices": 5155,
+    "materials": 6,
+    "bytes": 215476,
+    "sha256": "sha256:85dc6a416302072d218bace8b880096fb24849cbad3808ddbf275746bec04bbf"
+  }
+}

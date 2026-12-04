@@ -1,5 +1,6 @@
 import type { TerrainDescriptor } from './descriptor-types';
 import type { Heightfield } from './heightfield';
+import { terrainCellSplitNwSe } from './rendered-ground';
 import { compileTerrainPalette } from './splat';
 
 // Chunked terrain geometry with skirts and per-vertex splat color. Pure (returns typed arrays),
@@ -10,7 +11,10 @@ export interface ChunkGeometry {
   positions: Float32Array; // xyz per vertex, world space
   normals: Float32Array;
   colors: Float32Array; // rgb per vertex
-  /** Immutable shared topology. Copy before mutation or transfer to another thread. */
+  /**
+   * Triangles, each cell split as `terrainCellSplitNwSe` decides: the immutable shared topology
+   * where no cell turns. Copy before mutation or transfer to another thread.
+   */
   indices: Uint16Array | Uint32Array;
   vertexCount: number;
 }
@@ -234,9 +238,53 @@ export function buildChunkGeometry(
     positions: positions.subarray(0, vp),
     normals: normals.subarray(0, vp),
     colors: colors.subarray(0, vp),
-    indices: terrainTopology(verts, skirt),
+    indices: terrainSurfaceTopology(verts, skirt, positions),
     vertexCount: vp / 3,
   };
+}
+
+/**
+ * The triangles of a grid of `verts` x `verts` vertices whose heights are `positions` (xyz per
+ * vertex, rows from north), each cell split along the diagonal `terrainCellSplitNwSe` picks: the
+ * shared `terrainTopology` when no cell turns, else an array of its own.
+ */
+export function terrainSurfaceTopology(
+  verts: number,
+  skirt: boolean,
+  positions: ArrayLike<number>,
+): Uint16Array | Uint32Array {
+  const shared = terrainTopology(verts, skirt);
+  let turned: Uint16Array | Uint32Array | undefined;
+  for (let r = 0; r < verts - 1; r++)
+    for (let c = 0; c < verts - 1; c++) {
+      const a = r * verts + c;
+      if (
+        !terrainCellSplitNwSe(
+          positions[a * 3 + 1] as number,
+          positions[(a + 1) * 3 + 1] as number,
+          positions[(a + verts) * 3 + 1] as number,
+          positions[(a + verts + 1) * 3 + 1] as number,
+        )
+      )
+        continue;
+      turned ??= shared.slice();
+      // (NW, SE, NE) and (NW, SW, SE), wound like (NW, SW, NE).
+      turned.set([a, a + verts + 1, a + 1, a, a + verts, a + verts + 1], (r * (verts - 1) + c) * 6);
+    }
+  return turned ?? shared;
+}
+
+/**
+ * Whether cell (`row`, `column`) of a grid of `verts` vertices a side is split NW-SE in `index`
+ * (as `terrainSurfaceTopology` wrote it): for a reader of a mesh whose heights are moving.
+ */
+export function terrainCellIndexedNwSe(
+  index: ArrayLike<number>,
+  verts: number,
+  row: number,
+  column: number,
+): boolean {
+  return index[(row * (verts - 1) + column) * 6 + 1] === (row + 1) * verts + column + 1;
 }
 
 // Bounded cache; arbitrary API callers cannot grow it indefinitely. Never transfer these arrays.

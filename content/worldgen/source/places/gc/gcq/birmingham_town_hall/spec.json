@@ -1,0 +1,190 @@
+{
+  "id": "birmingham_town_hall",
+  "assetId": "molen.worldgen.structure.birmingham_town_hall",
+  "title": "Birmingham Town Hall",
+  "category": "concert hall",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.9036716967821121,
+    "latitude": 52.479540533624615
+  },
+  "visualBrief": "An Anglesey marble classical temple with rows of Corinthian columns, double gables and weathered rustication around the tall podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the exterior centre",
+    "note": "Local +Z faces Victoria Square, on the long side of the venue. The north and south short ends carry the gabled roof."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 25,
+    "architects": [
+      "Joseph Aloysius Hansom",
+      "Edward Welch",
+      "Charles Edge"
+    ],
+    "listedBays": [
+      8,
+      15
+    ],
+    "porticoStyle": "Peripteral Corinthian"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://historicengland.org.uk/listing/the-list/list-entry/1343161",
+    "https://bmusic.co.uk/accessibility-information-town-hall",
+    "https://structurae.net/en/structures/birmingham-town-hall",
+    "https://gb.britishlistedbuildings.co.uk/101343161-town-hall-ward/maps",
+    "https://whc.unesco.org/en/list/371/maps",
+    "https://www.openstreetmap.org/way/37716925"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.9036716967821121,
+      52.479540533624615
+    ],
+    "heading": 2.1234227487154724,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/37716925",
+    "sourceDocument": "site-reference.json",
+    "note": "Exterior reconstructed in the signed Victoria Square orientation, with the retained main public entrance on the east plaza side. The plaza, tram and pedestrian context remain."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/gc/gcq/birmingham_town_hall/models/birmingham-town-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.81
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.29
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative medium-fi exterior. Glazing and entrances use selected architectural detail."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-exterior",
+      "position": [
+        92,
+        35,
+        98
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "reverse-context",
+      "position": [
+        -97,
+        43,
+        -104
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "public-approach",
+      "position": [
+        -22,
+        6,
+        65
+      ],
+      "lookAt": [
+        0,
+        5,
+        26
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    61.6076545715332,
+    28.450000047683716,
+    36.82615089416504
+  ],
+  "actualBounds": {
+    "min": [
+      -30.799999237060547,
+      -3.450000047683716,
+      -17.93000030517578
+    ],
+    "max": [
+      30.807655334472656,
+      25,
+      18.896150588989258
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 15324,
+    "vertices": 30386,
+    "materials": 5,
+    "bytes": 1281060,
+    "sha256": "sha256:673f5697f33abba84c378c1ed640cfdd0bcb1cae6988754d211c4f17ffa05180"
+  }
+}

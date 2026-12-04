@@ -1,0 +1,228 @@
+{
+  "id": "ankara_cso_concert_hall",
+  "assetId": "molen.worldgen.structure.ankara_cso_concert_hall",
+  "title": "CSO Ada Ankara main concert hall",
+  "category": "performing-arts",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.85062,
+    "latitude": 39.93298
+  },
+  "visualBrief": "Two ivory concert shells, a larger egg-shaped hall and a smaller spherical Blue Hall, joined by a steeply tapered glass foyer.",
+  "size": [
+    103.59416580200195,
+    18.26925614476204,
+    87.27499771118164
+  ],
+  "actualBounds": {
+    "min": [
+      -38.09707260131836,
+      -0.27000001072883606,
+      -44.17499923706055
+    ],
+    "max": [
+      65.4970932006836,
+      17.999256134033203,
+      43.099998474121094
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z along the foyer’s northeast citadel sightline",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The dome fabricator gives 57 by 43 m plan axes and 31 m structural height, including 13 m below grade, for the main hall. It gives 29 m across at floor and 24 m total height for the smaller shell.",
+    "The government operator identifies the 2,023-seat modern main hall, 512-seat Blue Hall and a separate historical hall. The engineer identifies the triangular glass prism as their public link."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://mapcarta.com/W879793992",
+    "https://www.openstreetmap.org/way/879793989",
+    "https://www.openstreetmap.org/way/879793990",
+    "https://www.openstreetmap.org/way/879793991",
+    "https://www.openstreetmap.org/way/1272362463",
+    "https://mapcarta.com/N3058034430",
+    "https://mapcarta.com/W880861580",
+    "https://cso.ktb.gov.tr/EN-340039/campus.html",
+    "https://www.uygurarchitects.com/site/en/projects/cso",
+    "https://monolithicdome.com/presidential-symphony-orchestra-concert-hall",
+    "https://www.aa.com.tr/tr/kultur/baskentin-kultur-adasi-fpv-dronla-goruntulendi/2879895",
+    "https://mapcarta.com/W472903884",
+    "https://whc.unesco.org/en/documents/195248"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.85062,
+      39.93298
+    ],
+    "heading": 2.151721,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W879793992",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named foyer way W879793992 anchors the connected contemporary halls. Adjacent shell ways W879793989 and W879793990 give their approximate scale and signed sides. Mapped bridge thresholds establish the foyer’s northeast front. The separately mapped historic hall is outside this draft."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The apparent smaller dome height above grade, glazing rhythms and foyer sections are exterior approximations. Only the current connected arts building is represented. The older hall, landscaping and side pools remain outside the mesh."
+  ],
+  "qaCameras": [
+    {
+      "name": "large-shell-and-glass-prism",
+      "position": [
+        103,
+        48,
+        111
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "glazed-foyer-approach",
+      "position": [
+        14,
+        5.2,
+        67
+      ],
+      "lookAt": [
+        0,
+        7,
+        11
+      ],
+      "fov": 47
+    },
+    {
+      "name": "blue-hall-and-opposite-forecourt",
+      "position": [
+        -111,
+        53,
+        -96
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sx/sxp/ankara_cso_concert_hall/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "shell": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.78
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.68
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.69
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#687d82",
+        "name": "Angled lobby glass and circular windows",
+        "roughness": 0.45
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "shell": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#687d82",
+            "name": "Angled lobby glass and circular windows",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "shell": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.78
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#687d82",
+            "name": "Angled lobby glass and circular windows",
+            "roughness": 0.45
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7286,
+    "vertices": 14420,
+    "materials": 4,
+    "bytes": 609396,
+    "sha256": "sha256:becfc41d0d00db15cae0be974fbf623aff558e0384d25a45bb8338d5cb7c010c"
+  }
+}

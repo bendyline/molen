@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.dr_phillips_center_orlando",
+  "kind": "static-structure",
+  "title": "Dr. Phillips Center for the Performing Arts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.dr_phillips_center_orlando",
+        "output": "assets/places/dj/djn/dr_phillips_center_orlando/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b9e9d341221af1fd833e0277212b85e0b8ec96eeed4c625d701aa9d309907e39"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/dr-phillips-center-orlando.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

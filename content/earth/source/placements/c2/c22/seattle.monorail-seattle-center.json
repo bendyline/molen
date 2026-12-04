@@ -1,0 +1,60 @@
+{
+  "id": "seattle.monorail-seattle-center",
+  "title": "Seattle Center Monorail Station",
+  "asset": "molen.worldgen.structure.seattle_center_monorail_station",
+  "anchor": [-122.3499964, 47.6212345],
+  "heading": 0.023711,
+  "datum": "sea-level",
+  "elevation": 40.13,
+  "replaceFootprint": true,
+  "minLevel": 12,
+  "status": "preview",
+  "portals": [
+    {
+      "id": "elevator",
+      "kind": "elevator",
+      "title": "Elevator",
+      "stops": [
+        {
+          "id": "street",
+          "title": "Street",
+          "position": [-4.4, 0, -6.6],
+          "facing": [0, 1],
+          "snap": "ground"
+        },
+        {
+          "id": "platform",
+          "title": "Monorail platform",
+          "position": [-1.6, 6.62, -9.4],
+          "facing": [1, 0],
+          "area": {
+            "outline": [
+              [-2.8, -11],
+              [52.5, -11],
+              [52.5, -6.994],
+              [44.38, -6.931],
+              [4.6, -6.827],
+              [4.6, -3.625],
+              [44.38, -3.729],
+              [52.5, -3.793],
+              [52.5, -0.534],
+              [44.62, 0.114],
+              [4.6, 3.207],
+              [4.6, 6.418],
+              [44.62, 3.325],
+              [52.5, 2.678],
+              [52.5, 6.691],
+              [44.62, 7.337],
+              [-6, 11.248],
+              [-6, -7.8],
+              [-2.8, -7.8]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "guideways": [{ "top": 5.67, "outline": [[4, -7.22], [57.5, -7.43], [57.5, 2.66], [4, 6.86]] }],
+  "source": "https://www.openstreetmap.org/way/161609433",
+  "note": "Anchor and heading are the model frame in the bundle's footprint.json: the mapped Seattle Monorail Concourse (OSM 637649471) inside the mapped station 35184533698265 (OSM way 161609433), +X along its long side. Sea-level datum: the origin stands at the region DEM there (40.13 m), so the beams' running surface (guideway top 5.67) is world 45.80 m and the platforms (6.62) are world 46.75 m. The guideway outline holds both mapped tracks (OSM 394955906 and 394955955, beam ends at x = 6.13 and 6.70) level from 2 m past their buffer stops to 5 m beyond the platforms' east ends; the model's bents carry the beams there. The lift runs from the plaza outside its south door under the concourse (snapped to the ground; the ground west of the lift is a mapped wood strip) to the concourse outside its east door; the platform stop's area is the whole platform level (concourse and the three platforms) less the lift shaft, open along every track for boarding. The broad stair from the plaza on the station axis is walked, not a portal."
+}

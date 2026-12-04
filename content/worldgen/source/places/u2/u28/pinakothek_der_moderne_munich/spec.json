@@ -1,0 +1,229 @@
+{
+  "id": "pinakothek_der_moderne_munich",
+  "assetId": "molen.worldgen.structure.pinakothek_der_moderne_munich",
+  "title": "Pinakothek der Moderne",
+  "category": "art museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.57223,
+    "latitude": 48.14716
+  },
+  "visualBrief": "Stephan Braunfels’s exposed-concrete museum with a colonnaded entrance hall, a glazed winter garden and a circular glass roof over the rotunda.",
+  "size": [
+    67.07638168334961,
+    29.800000190734863,
+    153.6999969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -33.47615432739258,
+      -4.800000190734863,
+      -77.69999694824219
+    ],
+    "max": [
+      33.60022735595703,
+      25,
+      76
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the northwest pillared entrance",
+    "origin": "Inside the signed building footprint at representative site datum"
+  },
+  "sourceFacts": [
+    "The museum opened in 2002 and houses art, graphic works, architecture and design collections under one roof.",
+    "The building has two public approaches, a northwest entrance hall and a southeast winter garden loggia.",
+    "The exterior combines exposed concrete, glass and steel. The central rotunda is over 30 metres in diameter.",
+    "The footprint follows the independently mapped W10053440 in Munich’s Kunstareal.",
+    "Retained map attributes set the gallery roof at 18 metres and the rotunda at 25 metres. The concentric mapped outlines set the rotunda position and radii."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.pinakothek-der-moderne.de/en/architecture-of-the-building/",
+    "https://www.pinakothek-der-moderne.de/wp-content/uploads/2023/03/Orientierungsplan-Pinakothek-der-Moderne.pdf#page=2",
+    "https://kunstareal.de/en/walks",
+    "https://www.muenchenarchitektur.com/architektur-highlights/21-kultur-und-bildungsbauten/14904-pinakothek-der-moderne",
+    "https://www.tz.de/muenchen/stadt/hoch-ueber-muenchen-schoensten-luftbilder-stadt-zr-655153.html",
+    "https://www.openstreetmap.org/way/10053440"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      11.57223,
+      48.14716
+    ],
+    "heading": -1.9718706438919127,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/10053440",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Published opposite museum entrances establish the long northwest to southeast axis."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": "Roof and façade details use representative medium-fi proportions. Approach levels describe the retained World Explorer terrain. Neighboring buildings and works remain independent.",
+  "qaCameras": [
+    {
+      "position": [
+        -106,
+        58,
+        158
+      ],
+      "lookAt": [
+        0,
+        10,
+        18
+      ],
+      "fov": 48
+    },
+    {
+      "position": [
+        106,
+        72,
+        -145
+      ],
+      "lookAt": [
+        0,
+        12,
+        -10
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u2/u28/pinakothek_der_moderne_munich/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.92
+      },
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.9
+      },
+      "roof": {
+        "graph": "concrete_panel",
+        "slot": "roof",
+        "roughness": 0.91
+      },
+      "steel": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.64,
+        "metallic": 0.24
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.26,
+        "metallic": 0.24
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.9
+          },
+          "roof": {
+            "graph": "concrete_panel",
+            "slot": "roof",
+            "roughness": 0.91
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.64,
+            "metallic": 0.24
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.24
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.92
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.9
+          },
+          "roof": {
+            "graph": "concrete_panel",
+            "slot": "roof",
+            "roughness": 0.91
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.64,
+            "metallic": 0.24
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.24
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3660,
+    "vertices": 7364,
+    "materials": 5,
+    "bytes": 312260,
+    "sha256": "sha256:4fb7cd3d774218de9fcf04e0fb8d1f4023c0216ecb9712bbf15a868239d79d57"
+  }
+}

@@ -50,7 +50,13 @@ export async function goldenBuildPlan(repo = root) {
     if (pkg.scripts?.['test:golden']) examples.push({ ...pkg, dir: `examples/${entry.name}` });
   }
   examples.sort((a, b) => a.name.localeCompare(b.name, 'en'));
-  const plan = [{ command: 'pnpm', args: ['-r', '--filter', './packages/**', 'build'] }];
+  // The library build goes through workspace-run, which prints a failed package's output again last.
+  const plan = [
+    {
+      command: process.execPath,
+      args: ['scripts/workspace-run.mjs', '--filter', './packages/**', 'build'],
+    },
+  ];
   // Both Earth View and World Explorer use these packs. Build them once before either Vite
   // build, then invoke Vite directly rather than repeating their identical prebuild hooks.
   if (examples.some((pkg) => packHooks.has(pkg.scripts.prebuild))) {

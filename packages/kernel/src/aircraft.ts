@@ -33,13 +33,13 @@ import {
   aircraftGear,
   type GearState,
   type GearStep,
+  hangingGear,
   initialGearState,
   stepGear,
 } from './aircraft-gear';
 
 export { aircraftGear, type GearGeometry, type GearLeg } from './aircraft-gear';
 
-import { isBoostMode } from './boost';
 import { type ComponentType, defineComponent, Transform, type TransformData } from './component';
 import { dmath as m } from './dmath';
 import {
@@ -79,6 +79,7 @@ export {
   aircraftMixtureEfficiency,
   bestPowerMixture,
   engineThrottle,
+  jetIdleThrust,
   propellerThrust,
   turbofanLapse,
   waveDragCoefficient,
@@ -99,6 +100,7 @@ export {
 import { approach, quatNormalize, quatRotateVec3 } from './math3d';
 import { groundFieldOf } from './terrain';
 import {
+  boostedVehicles,
   installMountedSeats,
   Mountable,
   type MountableData,
@@ -164,7 +166,10 @@ export function aircraftMounts(spec: AircraftSpec): MountableData {
   };
 }
 export interface AircraftEnvironment extends AircraftContactEnvironment {
-  /** Override the world's 4× travel assist. Aerodynamics retain normal handling speeds. */
+  /**
+   * Boost every aircraft this steps. Unset, an installed system boosts only an aircraft flown by
+   * a boosted traveller. Aerodynamics retain normal handling speeds.
+   */
   boostMode?: boolean;
   groundHeight(x: number, z: number, y?: number): number | undefined;
   /** Uniform wind override in m/s; replaces the weather's wind field, turbulence included. */
@@ -261,6 +266,26 @@ export function setAircraftEngineFailed(
   return true;
 }
 /**
+ * Fuel the aircraft is burning, kg/s, summed over its burning engines exactly as the flight step
+ * burns it: by thrust for a jet (several times more per newton with the afterburner lit), by shaft
+ * power for propeller and rotor engines. `power` is the throttle or collective, 0..1; a governed
+ * helicopter rotor burns by it. For a host's fuel-flow readout; 0 for an aircraft with no engines
+ * running.
+ */
+export function aircraftTotalFuelFlow(
+  spec: AircraftSpec,
+  state: AircraftStateData,
+  power: number,
+): number {
+  const load = spec.model === 'helicopter' ? 0.3 + 0.7 * m.clamp(power, 0, 1) : 1;
+  let flow = 0;
+  for (const engine of aircraftEngines(spec)) {
+    const e = state.engines?.[engine.id];
+    if (e && (e.combustion ?? 0) > 0) flow += aircraftFuelFlow(engine, e, load);
+  }
+  return flow;
+}
+/**
  * Fill the tanks of an aircraft standing on the ground with every engine stopped, as a ground
  * crew would before the next flight. Returns false, changing nothing, in flight, with an engine
  * turning, or for an aircraft that declares no `fuel`.
@@ -280,6 +305,14 @@ export function refuelAircraft(world: World, aircraft: string): boolean {
 }
 type Vec3 = [number, number, number];
 type Quat = [number, number, number, number];
+/**
+ * How much faster a running jet winds down than up. Its fuel control cuts fuel at once and the
+ * spool coasts down; winding up it is held back to keep the compressor from stalling. The
+ * Stevens and Lewis F-16 engine model gives the deceleration a 1 s time constant, and the
+ * acceleration from idle up to 10 s: with `spoolRate` setting the wind-up, this leaves about one
+ * second of full thrust in the wind-down from military power to idle, as that model does.
+ */
+const JET_SPOOL_DOWN = 1.75;
 /** Rudder the assist adds per radian of sideslip, as a share of full travel. */
 const TURN_COORDINATION = 3;
 /** Rudder the assist adds per rad/s of yaw rate beyond the turn's own. */
@@ -307,6 +340,14 @@ const GROUND_TRACK_HOLD = 3;
  * still holding down, or presses a tail down onto its wheel.
  */
 const GROUND_PITCH_WIND = 5;
+/**
+ * How far past `hardLandingSpeed` a touchdown on locked-down gear can sink before the legs give
+ * way and wreck the airframe. Short of it the struts take a hard landing and the airplane rolls
+ * on. Real gear is certified for about 3 m/s with a fifth more in reserve, and the authored
+ * speeds already sit past that; players land with less care than pilots, so the legs fold only
+ * at half again the authored speed (6 m/s, about 1,200 ft/min, for most airplanes).
+ */
+const GEAR_COLLAPSE = 1.5;
 type Axes = { forward: Vec3; up: Vec3; left: Vec3 };
 
 function cross(a: readonly number[], b: readonly number[]): Vec3 {
@@ -532,7 +573,14 @@ export function stepAircraft(
         (s.actuators?.eject ?? 0) <= 0
       )
         autorotating = true;
-      else e.rpm = approach(e.rpm, running ? targetRpm : 0, h * engine.spoolRate);
+      else
+        e.rpm = approach(
+          e.rpm,
+          running ? targetRpm : 0,
+          h *
+            engine.spoolRate *
+            (running && engine.propulsion === 'jet' && e.rpm > targetRpm ? JET_SPOOL_DOWN : 1),
+        );
       e.rotorAngle = (e.rotorAngle + e.rpm * engine.rotorAngularSpeed * h) % m.TAU;
       e.thrust = 0;
       e.shaftPower = running
@@ -656,6 +704,23 @@ export function stepAircraft(
       s.stalled = !s.grounded && wing.speed > 1 && m.abs(alpha) > airplane.stallAngle;
       const sideslip = m.asin(m.clamp(lateral / m.max(0.01, s.airspeed), -1, 1));
       s.sideslip = sideslip;
+      // The sideslip the airplane makes itself, against the steady wind: what the assist's feet
+      // answer. A gust's slip is the airframe's to weathervane out: chased with the rudder, it
+      // wags the airplane at about a second in rough air.
+      const steadyWind = env.wind
+        ? windAt(com)
+        : field
+          ? (field.steady(com, ground).map((v) => v / travelScale) as Vec3)
+          : wind;
+      const steadyAir = s.velocity.map((v, i) => v - (steadyWind[i] ?? 0));
+      const ownSlip = m.asin(
+        m.clamp(
+          dot(steadyAir as Vec3, left) /
+            m.max(0.01, m.hypot(steadyAir[0] ?? 0, steadyAir[1] ?? 0, steadyAir[2] ?? 0)),
+          -1,
+          1,
+        ),
+      );
       // An airplane with surfaces flies on them once it is off the wheels: its wing as four
       // panels, each in its own airflow, in place of one force at the center of mass.
       const surfaces = poweredLift ? undefined : airplane.surfaces;
@@ -782,17 +847,26 @@ export function stepAircraft(
             running && e.rpm > 0.8 ? engineThrottle(engine, control.power).afterburner : 0;
           e.afterburner = running ? approach(e.afterburner ?? 0, reheat, h / 0.6) : 0;
         }
+        // A jet's thrust is where its spool has got to, winding up and winding down alike:
+        // closing the throttle from full power leaves seconds of thrust while the engine slows.
+        // Lighting up from a standstill, it reaches idle thrust as it reaches idle.
+        const jet = engine.propulsion === 'jet' && engine.idleRpm < 1;
+        const lever =
+          jet && e.rpm !== commandedRpm
+            ? m.clamp((e.rpm - engine.idleRpm) / (1 - engine.idleRpm), 0, 1)
+            : control.power;
         e.thrust = running
           ? aircraftEngineThrust(
               engine,
               airplane,
               atmosphere,
               propellerSpeed,
-              control.power,
+              lever,
               e.afterburner ?? 0,
               control.mixture,
               control.propeller,
-            ) * spooled
+              s.grounded,
+            ) * (jet ? m.clamp(e.rpm / engine.idleRpm, 0, 1) : spooled)
           : 0;
         for (let i = 0; i < 3; i++)
           force[i] = (force[i] ?? 0) + ((thrustAxis[i] ?? 0) / axisLength) * e.thrust;
@@ -855,11 +929,16 @@ export function stepAircraft(
       let held = false;
       if (gearOut >= 1 && aircraftSectionAuthority(spec, s, 'gear') > 0) {
         const standing: GearState = s.wheels
-          ? { spin: [...s.wheels.spin], load: [...s.wheels.load] }
+          ? {
+              spin: [...s.wheels.spin],
+              load: [...s.wheels.load],
+              travel: s.wheels.travel ? [...s.wheels.travel] : legs.legs.map(() => 0),
+            }
           : initialGearState(legs);
         if (t.pos[1] - ground > 1.5 + m.abs(s.velocity[1]) * h * travelScale) {
-          // Well clear of the ground: nothing to ask it.
+          // Well clear of the ground: nothing to ask it, and every strut hangs at its reach.
           standing.load = standing.load.map(() => 0);
+          standing.travel = hangingGear(legs);
         } else {
           const carried = standing.load.reduce((total, load) => total + load, 0);
           const grip = legs.friction * weatherGrip(env.weather) * carried;
@@ -1081,7 +1160,7 @@ export function stepAircraft(
             ? feet * held
             : m.clamp(
                 pedal * held -
-                  TURN_COORDINATION * sideslip +
+                  TURN_COORDINATION * ownSlip +
                   YAW_DAMPER * ((s.yawRate ?? 0) - pathYaw),
                 -1,
                 1,
@@ -1689,9 +1768,15 @@ export function stepAircraft(
         const touchdown = attitude(bodyAxes(rot));
         const hard =
           (!previous.grounded &&
-            (s.velocity[1] < -spec.hardLandingSpeed ||
-              m.abs(touchdown.roll) > spec.hardLandingRoll ||
-              m.abs(touchdown.pitch) > spec.hardLandingPitch)) ||
+            (onWheels
+              ? // On its gear the struts take the arrival. Its attitude is the airframe's own
+                // probes' to judge: a wingtip, tail or propeller that meets the runway is damaged
+                // there by its contact, and a banked or flared touchdown that clears them is a
+                // landing. Only a sink well past the hard-landing speed folds the legs.
+                s.velocity[1] < -GEAR_COLLAPSE * spec.hardLandingSpeed
+              : s.velocity[1] < -spec.hardLandingSpeed ||
+                m.abs(touchdown.roll) > spec.hardLandingRoll ||
+                m.abs(touchdown.pitch) > spec.hardLandingPitch)) ||
           // Only a locked-down gear carries the airplane: anything less is a belly landing.
           (s.gearPosition ?? 1) < 1 ||
           support - t.pos[1] > spec.maxSupportStep;
@@ -1840,10 +1925,13 @@ export function installAircraft(world: World, environment?: AircraftEnvironment)
       const time = ctx.tick * ctx.dt;
       const currentEnvironment = {
         ...env,
-        boostMode: env.boostMode ?? isBoostMode(w),
+        boostMode: env.boostMode ?? false,
         time,
         ...(weather ? { weather } : {}),
       };
+      // Only the boosted traveller's own aircraft travels boosted; traffic keeps its pace.
+      const boosted = env.boostMode === undefined ? boostedVehicles(w) : undefined;
+      const boostedEnvironment = { ...currentEnvironment, boostMode: true };
       for (const [id, t, aircraft, state] of w.query(Transform, Aircraft, AircraftState)) {
         const input = w.get(id, AircraftInput) ?? IDLE_AIRCRAFT_INPUT;
         // A parked airplane still steps until its flaps reach the selection; the gear cannot
@@ -1867,7 +1955,8 @@ export function installAircraft(world: World, environment?: AircraftEnvironment)
           actuatorsSettled(aircraft.spec.actuators, state.actuators, input.actuators)
         )
           continue;
-        const result = stepAircraft(t, state, input, aircraft.spec, ctx.dt, currentEnvironment, id);
+        const here = boosted?.has(id) === true ? boostedEnvironment : currentEnvironment;
+        const result = stepAircraft(t, state, input, aircraft.spec, ctx.dt, here, id);
         w.set(id, Transform, result.transform);
         w.set(id, AircraftState, result.state);
       }

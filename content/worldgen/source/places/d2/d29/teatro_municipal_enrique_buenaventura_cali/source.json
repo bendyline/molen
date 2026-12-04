@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.teatro_municipal_enrique_buenaventura_cali",
+  "kind": "static-structure",
+  "title": "Teatro Municipal Enrique Buenaventura",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.teatro_municipal_enrique_buenaventura_cali",
+        "output": "assets/places/d2/d29/teatro_municipal_enrique_buenaventura_cali/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0dd9c07d3b0e5677d61c2b600f84229157833beff6a7750600a296df1a5a7026"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/teatro-municipal.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

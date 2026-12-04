@@ -468,7 +468,7 @@ describe('surface styles', () => {
     });
     const cars = object.userData.vehicles as unknown[];
     const digest = createHash('sha256').update(JSON.stringify(cars)).digest('hex').slice(0, 16);
-    expect({ count: cars.length, digest }).toEqual({ count: 26, digest: 'bdba4ac6b4e07343' });
+    expect({ count: cars.length, digest }).toEqual({ count: 26, digest: 'cd89955da86ba8ea' });
   });
 
   it('draws parked cars from an injected vehicle list', () => {
@@ -481,7 +481,7 @@ describe('surface styles', () => {
     };
     const same = place(fromLibrary).cars;
     const digest = createHash('sha256').update(JSON.stringify(same)).digest('hex').slice(0, 16);
-    expect(digest).toBe('bdba4ac6b4e07343');
+    expect(digest).toBe('cd89955da86ba8ea');
     const van = fromLibrary.find((vehicle) => vehicle.id === 'molen.entities.vehicle.van');
     expect(van).toBeDefined();
     const vans = place([van as TerrainParkedVehicle]).cars;
@@ -615,6 +615,42 @@ describe('surface styles', () => {
     expect(near(raised)).toEqual([]);
   });
 
+  it('stands no lamp up through a deck passing low over its street', () => {
+    // An overpass crossing the fixture's lit primary (along z = 60) at x = 140.
+    const { heightfield, origin } = context();
+    const ground = heightfield.sampleHeight(origin[0] + 140, origin[1] + 60);
+    const crossed = (deckElevation: number) => {
+      const tile = builtUp(fixture());
+      tile.transportation.push({
+        class: 'minor_road',
+        subclass: 'residential',
+        width: 8,
+        bridge: true,
+        deckElevation,
+        lines: [
+          [
+            [0.7, -0.1],
+            [0.7, 1.1],
+          ],
+        ],
+      });
+      return createTerrainSurfaceObject(tile, context());
+    };
+    // Lamps whose pole or lens lies under the deck (8 m wide, its shoulders and barriers).
+    const under = (object: THREE.Object3D) =>
+      (object.userData.streetLights as TerrainStreetLight[]).filter(
+        (light) => Math.abs(light.x - 140) < 5 && Math.abs(light.z - 60) < 10,
+      );
+    // Twenty meters up, the street's lamps stand under the deck as before.
+    const high = crossed(ground + 20);
+    expect(under(high).length).toBeGreaterThan(0);
+    // Six and a half meters up, its slab runs through a mast-arm lamp's 7.4 m pole.
+    const low = crossed(ground + 6.5);
+    expect(under(low)).toEqual([]);
+    expect(stats(low).streetlights).toBe(stats(high).streetlights - under(high).length);
+    for (const object of [high, low]) disposeTerrainSurfaceObject(object);
+  });
+
   it('gives arterials mast arms over the road and other streets post-top lamps', () => {
     // The fixture's four-lane primary runs along z = 60, its residential street along x = 60.
     const object = createTerrainSurfaceObject(builtUp(fixture()), context());
@@ -656,6 +692,67 @@ describe('surface styles', () => {
     expect(stats(object).parkingBays).toBeGreaterThan(30);
     for (const name of ['semantic:transportation', 'surface:edges', 'surface:markings'])
       expect(coplanarOverlaps(object, name), name).toBe(0);
+  });
+
+  it('keeps a busway down an avenue median lane off the avenue level, however crowded its crossings', () => {
+    // Belém's Avenida Almirante Barroso: a 12 m carriageway with the BRT mapped down its median
+    // lane, 5 m off its centerline, and side streets across both. Here three streets cross at one
+    // point, so they hold levels 1-3 by the time the narrower busway is placed: each level then
+    // has one neighbor, and counting neighbors tied the busway onto the avenue's level 0, where
+    // the shared lane fought the whole way along.
+    const tile = createEmptyTerrainSemanticTile();
+    const across = (degrees: number): [number, number][] => {
+      const angle = (degrees * Math.PI) / 180;
+      return [
+        [0.5 - Math.cos(angle) * 0.1, 0.5 - Math.sin(angle) * 0.1],
+        [0.5 + Math.cos(angle) * 0.1, 0.5 + Math.sin(angle) * 0.1],
+      ];
+    };
+    tile.transportation = [
+      {
+        class: 'major_road',
+        subclass: 'trunk',
+        name: 'Avenida',
+        oneway: true,
+        width: 12,
+        lines: [
+          [
+            [0.05, 0.5],
+            [0.95, 0.5],
+          ],
+        ],
+      },
+      {
+        class: 'other',
+        subclass: 'busway',
+        name: 'BRT',
+        oneway: true,
+        width: 6,
+        lines: [
+          [
+            [0.05, 0.5125],
+            [0.95, 0.5125],
+          ],
+        ],
+      },
+      ...[60, 90, 120].map((degrees) => ({
+        class: 'major_road',
+        subclass: 'secondary',
+        name: `Travessa ${degrees}`,
+        width: 8,
+        lines: [across(degrees)],
+      })),
+    ];
+    const network = new SurfaceNetwork(tile, 400, resolveTerrainSurfaceStyle());
+    network.stackRoads(() => 2);
+    const avenue = network.roads.find((road) => road.feature.name === 'Avenida');
+    const busway = network.roads.find((road) => road.feature.name === 'BRT');
+    const crossings = network.roads.filter((road) => road.feature.name?.startsWith('Travessa'));
+    expect(avenue?.stack).toBeCloseTo(0, 6);
+    expect(new Set(crossings.map((road) => road.stack)).size).toBe(3);
+    expect(crossings.every((road) => road.stack !== 0)).toBe(true);
+    // Every level is held, so the busway shares one with a side street, at a crossing only.
+    expect(busway?.stack).not.toBe(avenue?.stack);
   });
 
   it('splits roads that would lie on themselves: hairpin carriageways and a looped cul-de-sac', () => {
@@ -821,6 +918,61 @@ describe('surface styles', () => {
     const coarse = createTerrainSurfaceObject(tile, ctx);
     expect(coarse.getObjectByName('surface:markings')).toBeUndefined();
     expect(coarse.getObjectByName('surface:areas')).toBeDefined();
+  });
+
+  it('measures street detail where a tile stands, and again once it is placed in a scene', () => {
+    const renderer = createTerrainSurfaceRenderer({
+      details: { maxFixturesPerTile: 30, parkedVehicles: PARKED_VEHICLES },
+    });
+    const root = renderer.createTile(builtUp(fixture()), context());
+    const markings = root.getObjectByName('surface:markings') as THREE.Object3D;
+    const cars = root.getObjectByName('surface:parked-cars') as THREE.Object3D;
+    const camera = new THREE.Vector3(100, 50, 100);
+    // Built and not yet published: it has no place but its own.
+    renderer.updateDetail(camera);
+    expect(markings.visible).toBe(true);
+    expect(cars.visible).toBe(true);
+    // Published 5 km off: chosen again at once, though the camera has not moved.
+    const scene = new THREE.Scene();
+    const world = new THREE.Group();
+    world.position.set(0, 0, 5_000);
+    scene.add(world);
+    world.add(root);
+    renderer.updateDetail(camera);
+    expect(markings.visible).toBe(false);
+    expect(cars.visible).toBe(false);
+    // The world moves under a tile nothing walks (a floating-origin rebase, with the tile out of
+    // the scene's matrix walks): the next pass measures it where it now is.
+    world.position.set(0, 0, 0);
+    renderer.updateDetail(camera.set(100, 50, 140));
+    expect(markings.visible).toBe(true);
+    expect(cars.visible).toBe(true);
+    renderer.dispose();
+  });
+
+  it('measures parked cars to the coarser tile that draws them too', () => {
+    const renderer = createTerrainSurfaceRenderer({
+      details: { maxFixturesPerTile: 30, parkedVehicles: PARKED_VEHICLES },
+    });
+    // The far child of its parent, whose footprint reaches 200 m nearer the camera on each axis.
+    const ctx = context();
+    ctx.address = { level: 3, x: 1, z: 1 };
+    const root = renderer.createTile(builtUp(fixture()), ctx);
+    const markings = root.getObjectByName('surface:markings') as THREE.Object3D;
+    const cars = root.getObjectByName('surface:parked-cars') as THREE.Object3D;
+    expect(cars.userData.detailDistance).toBe(1500);
+    expect(markings.userData.detailDistance).toBe(1500);
+    // 1,650 m from the tile and 1,450 m from its parent: the parent would draw its yard cars, so
+    // the tile that replaces it draws its cars; paint, which only the finest tiles have, waits.
+    renderer.updateDetail(new THREE.Vector3(-1_650, 50, 100));
+    expect(cars.visible).toBe(true);
+    expect(markings.visible).toBe(false);
+    renderer.updateDetail(new THREE.Vector3(-1_750, 50, 100));
+    expect(cars.visible).toBe(false);
+    renderer.updateDetail(new THREE.Vector3(-1_450, 50, 100));
+    expect(cars.visible).toBe(true);
+    expect(markings.visible).toBe(true);
+    renderer.dispose();
   });
 
   it('keeps the newest live style, releases old GPU buffers, and unregisters disposed tiles', async () => {

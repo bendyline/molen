@@ -1,0 +1,221 @@
+{
+  "id": "bogyoke_aung_san_market",
+  "assetId": "molen.worldgen.structure.bogyoke_aung_san_market",
+  "title": "Bogyoke Aung San Market",
+  "category": "market-hall",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 96.15559,
+    "latitude": 16.78034
+  },
+  "visualBrief": "Elongated cream market arcade with a red-edged arched entrance, stepped pitched roof and rear market-hall fingers around narrow alleys.",
+  "size": [
+    100.80000305175781,
+    18.940000385046005,
+    64.29999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -50.400001525878906,
+      -0.3400000035762787,
+      -31.799999237060547
+    ],
+    "max": [
+      50.400001525878906,
+      18.600000381469727,
+      32.5
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward Bogyoke Aung San Road on the south side",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Regional tourism identifies the 1926 Scott Market, covered walkways and a central dome. The ISEAS photographic report documents cream street elevations, red roof and trim, arches, and an upper arcade.",
+    "Photographs distinguish the historic frontage from the New Bogyoke market and adjacent cathedral."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://travelyangon.com/heritage-buildings-and-historical-legacy-of-yangon/",
+    "https://media.rdiglobal.org/uploads/2023/08/Sustainable-Transformation-in-ASEAN.pdf#page=40",
+    "https://www.earguide.app/en/audio-guide-yangon/audio-guide-bogyoke-aung-san-market-yangon/",
+    "https://mapcarta.com/W23395611",
+    "https://whc.unesco.org/en/statesparties/mm/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      96.15559,
+      16.78034
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W23395611",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Use the named Scott Market way as a provisional site anchor. The historic entrance frontage is on Bogyoke Aung San Road, establishing the nominal south front. The heritage halls, exact bearing and grade require native verification."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Frontage dimensions, rear halls, dome curvature and spans are visually estimated. No commercial signage, interiors or neighbouring building is included.",
+    "The mapped retail way describes the heritage complex. It is a site reference and does not establish the exact building centroid."
+  ],
+  "qaCameras": [
+    {
+      "name": "street-arcade-and-roofs",
+      "position": [
+        104,
+        63,
+        128
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "red-arch-and-loggias",
+      "position": [
+        11,
+        7,
+        68
+      ],
+      "lookAt": [
+        0,
+        9,
+        24
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-market-alleys",
+      "position": [
+        -85,
+        68,
+        -101
+      ],
+      "lookAt": [
+        0,
+        7,
+        -10
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w4/w4u/bogyoke_aung_san_market/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.69
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63
+      },
+      "shade": {
+        "slot": "trim",
+        "localRef": "palette:#554f48",
+        "name": "Covered shop recess",
+        "roughness": 0.82
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "shade": {
+            "slot": "trim",
+            "localRef": "palette:#554f48",
+            "name": "Covered shop recess",
+            "roughness": 0.82
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "shade": {
+            "slot": "trim",
+            "localRef": "palette:#554f48",
+            "name": "Covered shop recess",
+            "roughness": 0.82
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5591,
+    "vertices": 11117,
+    "materials": 4,
+    "bytes": 470096,
+    "sha256": "sha256:e21bdb4a8ae64bf6dc1a4bdd1e3514258a7dab4f2f1e4567443e5d3dfdea686e"
+  }
+}

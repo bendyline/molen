@@ -1,0 +1,240 @@
+{
+  "id": "atakule",
+  "assetId": "molen.worldgen.structure.atakule",
+  "title": "Atakule",
+  "category": "observation-tower",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.85614,
+    "latitude": 39.88614
+  },
+  "visualBrief": "Slender faceted pale shaft, a blue-grey circular restaurant wrapped with metal bands, open viewing rim and a slim orange-trimmed antenna.",
+  "size": [
+    23.1200008392334,
+    125.31999999284744,
+    23.1200008392334
+  ],
+  "actualBounds": {
+    "min": [
+      -11.5600004196167,
+      -0.3199999928474426,
+      -11.5600004196167
+    ],
+    "max": [
+      11.5600004196167,
+      125,
+      11.5600004196167
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the northwestern public viewpoint at Cinnah Avenue",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Provincial culture directorate dates Ragıp Buluç’s tower to 1989 and reports 125 m overall and a rotating restaurant at 111.8 m.",
+    "Recent exterior photographs show a slim pale shaft, small dark vertical inset, layered glazed pod and industrial guardrail."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://ankara.ktb.gov.tr/TR-396152/atakule.html",
+    "https://atakule.com.tr/en/contact/",
+    "https://mapcarta.com/W72079962",
+    "https://commons.wikimedia.org/wiki/File:Ankara_asv2021-10_img15_Atakule.jpg",
+    "https://whc.unesco.org/en/documents/195248"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.85614,
+      39.88614
+    ],
+    "heading": -2.319046,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W72079962",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named tower way W72079962 establishes the draft center. Yaw faces the west-northwest streetside camera position. Only the tower and immediate tower-base connection are included."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Pod diameter, ledge tiers, rails and small ground base are estimated from exterior references. The newer shopping center shell is outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "shaft-restaurant-and-crown",
+      "position": [
+        104,
+        89,
+        129
+      ],
+      "lookAt": [
+        0,
+        63,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "tower-to-street",
+      "position": [
+        67,
+        8,
+        124
+      ],
+      "lookAt": [
+        0,
+        61,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "restaurant-and-viewing-rim",
+      "position": [
+        28,
+        121,
+        39
+      ],
+      "lookAt": [
+        0,
+        111,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sx/sxp/atakule/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.71
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.69
+      },
+      "accent": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.67
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#607782",
+        "name": "Glazed observation crown",
+        "roughness": 0.43
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.71
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "accent": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.67
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#607782",
+            "name": "Glazed observation crown",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.71
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69
+          },
+          "accent": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.67
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#607782",
+            "name": "Glazed observation crown",
+            "roughness": 0.43
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6248,
+    "vertices": 11660,
+    "materials": 5,
+    "bytes": 497988,
+    "sha256": "sha256:051cec9358c6c82fa5fdc0fbde5bb5eca2eb9bd027695cd03c00b4482091c245"
+  }
+}

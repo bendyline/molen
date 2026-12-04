@@ -1,0 +1,308 @@
+{
+  "id": "cibc_square_toronto",
+  "assetId": "molen.worldgen.structure.cibc_square_toronto",
+  "title": "CIBC Square",
+  "category": "office complex",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -79.37725,
+    "latitude": 43.64412
+  },
+  "visualBrief": "Two blue-grey glass towers with shallow three-dimensional diamond folds, large glazed lobbies and an elevated park joining them across the railway.",
+  "sourceFacts": {
+    "heightMeters": 241,
+    "southTowerHeightMeters": 236,
+    "northTowerHeightMeters": 241,
+    "storeys": [
+      49,
+      50
+    ],
+    "foldRepeatStoreys": 10,
+    "skyParkAboveRailMeters": 25,
+    "skyParkAcres": 1
+  },
+  "actualBounds": {
+    "min": [
+      -61.900001525878906,
+      0,
+      -57
+    ],
+    "max": [
+      80.69999694824219,
+      241,
+      186.10000610351562
+    ]
+  },
+  "size": [
+    142.5999984741211,
+    241,
+    243.10000610351562
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows Bay Street from 81 Bay to 141 Bay, across the Union Station rail corridor",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://wilkinsoneyre.com/projects/cibc-square-toronto",
+    "https://www.wilkinsoneyre.com/projects/cibc-square-toronto",
+    "https://cibcsquare.com/visit/",
+    "https://commons.wikimedia.org/wiki/File:CIBC_Square_North_Tower,_January_26_2026.jpg",
+    "https://mapcarta.com/W40542510",
+    "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/9158/11959.png",
+    "https://whc.unesco.org/en/statesparties/ca/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -79.37725,
+      43.64412
+    ],
+    "heading": -2.871188792578312,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W40542510",
+    "note": "Mapped OSM way 40542510 fixes the 81 Bay anchor. The operator and architect name 141 Bay north of the rail corridor. The 344.507-degree signed heading is a downtown grid estimate from the retained nearby city geometry. The 141 Bay model station is estimated using the architect plan and geotagged approach views. The retained OSM extract ends to the west of this site."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dpz/cibc_square_toronto/models/cibc-square.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.34,
+        "metallic": 0.14
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.73,
+        "metallic": 0.16
+      },
+      "decks": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "green": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 1,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.14
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.16
+          },
+          "decks": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "green": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.14
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.16
+          },
+          "decks": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "green": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.14
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.16
+          },
+          "decks": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "green": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The heights use the architect's individual dimension table. The source overview rounds the towers to 250 m. Tower and podium plans, north tower geographic offset, landscape arrangement and rail clearances are simplified working estimates.",
+    "The structure represents the completed exterior and retains a clear space under the elevated park. Rails, trains and the existing Union Station belong to other geography."
+  ],
+  "qaCameras": [
+    {
+      "name": "twin-diamond-glass-towers",
+      "position": [
+        375,
+        189,
+        -233
+      ],
+      "lookAt": [
+        9,
+        109,
+        71
+      ],
+      "fov": 47
+    },
+    {
+      "name": "union-station-rail-corridor",
+      "position": [
+        -324,
+        144,
+        175
+      ],
+      "lookAt": [
+        7,
+        100,
+        72
+      ],
+      "fov": 50
+    },
+    {
+      "name": "park-between-podiums",
+      "position": [
+        117,
+        66,
+        86
+      ],
+      "lookAt": [
+        9,
+        22,
+        68
+      ],
+      "fov": 57
+    },
+    {
+      "name": "diagonal-glass-fold",
+      "position": [
+        -76,
+        158,
+        286
+      ],
+      "lookAt": [
+        32,
+        151,
+        145
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14840,
+    "vertices": 41680,
+    "materials": 5,
+    "bytes": 1681688,
+    "sha256": "sha256:e8a7e890cfebce9c9e82e79554375f0890c2b71a4c10fd0799ae26d7296134f9"
+  }
+}

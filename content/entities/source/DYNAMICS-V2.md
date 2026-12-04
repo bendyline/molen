@@ -40,7 +40,9 @@ All seven phases were worked through on 2026-11-23. Phases 0 to 3 did what the p
 solvers it described. On 2026-11-24 the owner asked for the four largest of those gaps, and
 the [follow-up](#follow-up-2026-11-24) built them: a free body for cars, landing gear on the
 wheel element, a rotor element with tail rotor torque, and a contact impulse shared by
-aircraft and vehicles. [What is left](#what-is-left) gathers what remains. Nothing here has
+aircraft and vehicles. On 2026-11-26 each wheel was put on
+[its own road](#each-wheel-on-its-own-road-and-gear-on-its-struts-2026-11-26) and the travel of
+struts drawn, on cars and on landing gear. [What is left](#what-is-left) gathers what remains. Nothing here has
 been flown, driven or ridden by a person yet: it is held by headless trials and tests, and the
 feel in the hosts is the owner's to judge.
 
@@ -474,10 +476,365 @@ hence the hold above, which also keeps the hover in a wind, where v1 was blown a
 any landing with forward speed nosed over, because the skids gripped like tires at 0.7;
 at 0.4 a run-on landing slides to a stop from 50 knots.
 
+**Forward speed (2026-11-24, later).** Held nose down under power, the AW139 pitched up by
+itself at about 130 knots, slowed, nosed over and did it again; the UH-60M and H125 did too,
+and the OH-6, 206B and R44 sat on the stop. Two causes, neither in a real helicopter. The
+swashplate had the same 11.5° forward as aft and sideways, for every type, which nothing
+published supports (AW139: 16° forward and 10° aft, and R44: 13.9° both ways, their type
+certificate data sheets; UH-60A: 16.5° and 12.3°, Howlett, NASA CR-166309, figure 6.3.1); the
+kernel now gives 1.4 times `cyclic` forward. And the fuselage had no pitching moment of its own, so the stabilizer held the nose up
+against the stick alone; the UH-60A's measured moment (the same report, table 2.5.9), scaled by
+mass, takes about a third of that back on the UH-60M and half on the AW139. With both, all ten
+hold the nose down at full power, steady and with swashplate in hand, and the collective the
+AW139 needs at 160 knots comes out where calibration put it (flown 9.7°, `rotorTrim` 9.7°; 8.7°
+before). The trial cards had not seen it because they fly the cruise at cruise power, where 10°
+was just enough; with more power the rotor pulls more and needs more.
+`helicopter-rotor.test.ts` now flies all ten at full power. The flown cruise cards moved by 1.5
+knots or less, but for the UH-60M, which the stop had held to 147.5: 153.9 against a published
+151.
+
+**Past the limit speed (2026-11-25).** With the nose able to go down, the AW139 dived to 230
+knots with the blades' stall only reported. Now:
+
+- *The limit.* What the retreating blades carry falls in a straight line with advance ratio, as
+  McHugh measured (NASA CR 145217, in Yeo, NTRS 20030068988, figure 1), from the type's own
+  `maxLift` in the hover to 1.2 times its weight at 1.11 times its never-exceed speed. The AW139's
+  line passes 0.095 at an advance ratio of 0.45, where the measured rotor's is 0.092 to 0.098.
+- *What it does.* Sized on a blade-element rotor with stalling sections (40 by 72 elements,
+  static stall, uniform inflow, trimmed at four advance ratios): the disc tilts back 0.14 rad per
+  unit of loading over 0.9 of the limit, 0.36 of that toward the retreating side; thrust stops at
+  0.95 of the limit; profile drag rises; `buffet` shakes the view. In direct control, pulling up
+  the lever at 150 knots has the AW139 25° nose up in a second, against 11° for the same rotor
+  when it cannot stall.
+- *The assist* does what a pilot does: holds the type's limit speed, and keeps the lever to what
+  the blades carry. Full forward stick takes the AW139 to 174 knots, where the nose comes up by
+  itself and stays, at any lever. The bare helicopter has no such hand, and unloaded in a dive it
+  still goes fast; the stall waits for the pull-out, as it should.
+- *The fuselage's download* was four times its drag area per radian, 3.4 times a UH-60's measured
+  figure, so a nose-low helicopter flew at 1.2 g. It is now the UH-60A's lift and drag from the
+  report above, by mass.
+- *Limit speeds* are published for six types (`neverExceedKt`, with sources) and 1.13 times the
+  cruise for the rest. The UH-60M's published 193 knots was not used: no source could be found
+  for it, and it keeps 171.
+
+**Turning (2026-11-25).** The assist's feet held the body's yaw rate at zero, so under way they
+fought the nose following a turn: banked at 60 knots for ten seconds, the AW139's path turned 71°
+and its nose 40°, and it flew on crabbed 60° to its path after levelling. They now keep the ball
+in the middle under way (the turn rate the bank makes, plus the sideslip over half a second),
+fading in from 15 m/s of air ahead to 25, with a held pedal left to have its way; in the hover
+and slow flight they hold the heading as before.
+
+Then the owner asked for the pedals' "snap back" to go: 40° of pedal at cruise, and the fin swung
+the nose back 30° or more on letting go. So when the stick is not banking, the feet now hold the
+heading against the fin as well, and the hands bank (up to 0.45 rad, the sideslip over three
+seconds) to bring the path round to the nose: 33° of pedal at 120 knots is kept, the path joins
+it in about five seconds. They leave the slip alone while the stick is pushed or pulled: in a
+flare at 17° nose up a roll turns the heading, and chasing that rolled the H145 27°. This is the
+assisted pedal turn at speed the owner declined on 2026-11-19, asked for now in other words.
+
+**Airplanes wagging in rough air (2026-11-28).** The owner saw most airplanes shimmy in
+Seattle. In the default weather's turbulence the assist's turn coordinator (rudder against
+sideslip, gain 3) answered every gust's slip, which stiffened the airplane in yaw and drove a
+wag at about one second: yaw rate twice the bare airframe's (PA-28 2.8°/s RMS against 1.5 in the
+partly-cloudy preset). Slowing the coordinator down destabilized the Dutch roll; lower gains
+let a twin with an engine out roll past 100°. It now answers only the slip against the steady
+wind (`WindField.steady`: the mean wind and its shear profile, no turbulence, gusts or slope
+flow), so turns and engine-outs are unchanged in still and steady air, and the one-second energy
+falls below the bare airframe's (0.6 to 1 Hz: 0.68/0.82/0.62 to 0.19/0.13/0.06 °/s). The gusts
+still rock the airplane, more slowly. Probes: `.artifacts/dynamics-v2/shimmy.mjs`,
+`shimmy-matrix.mjs`, `coordination.mjs`.
+
+**Tail rotors at full power.** Above 2,000 m the AW139 and the 407 ran out of tail rotor, and the
+H145 spun at full power at sea level. The 407's tail rotor turns at 2,500 rpm (the class figure
+was slower), the H145's fan shares its thrust with its duct and its blades turn further, and the
+AW139's blades, whose chord is not published, are sized to hold full torque where the engines
+start to fade, at the loading published tail rotors have there. Ten types hold their heading at
+full power from sea level to 5,000 m.
+
+Open: the limit speed is one number, with no weight in it; advancing-tip compressibility is not
+modelled; and `steady()` in the trials does not ask whether the pedals suffice (`rotorTrim`
+reports it).
+
 Not built: the tandem CH-47 on rotors, pitch-roll cross-coupling beyond flapping, the tail
 rotor and fin in the main rotor's wake, loss of tail rotor effectiveness, mast bumping, and
 separate engines on the twins. `aircraftInertia` in collisions still uses the airplane
 formulas for a helicopter.
+
+### Each wheel on its own road, and gear on its struts (2026-11-26)
+
+The owner asked for independent suspension: wheels that compress over bumpy roads as real ones
+do, and the same in landing gear for the aircraft whose models can show it. The struts were
+already there, from Phase 4 and the follow-up. Two things were missing.
+
+**On the road, no strut ever met the road.** The planar solver put the car at the mean of the
+road under its four wheels, every substep, and turned it toward the plane through them at
+`terrainAlignRate`. The body went where the road went, at once, and the only thing that ever
+moved a strut was the body's own acceleration and a synthetic ripple on rough surfaces. A bump
+under one wheel lifted the whole car a quarter of its height in a hundred-and-twentieth of a
+second.
+
+Now each strut stands on the road under its own wheel. The plane the car is solved in still
+lies through the road under all four, but the body no longer rides on it: when the plane
+moves, the body's heave and lean are restated against its new place, so the body is where it
+was and each strut is closed or opened by what the road under its own wheel did. What the
+body does then is what its springs and dampers make it do. Three things that needed care:
+
+- *The dampers work against the road's rate too.* Without it a car climbing a 10% grade at
+  20 m/s rode 5 cm low, its dampers holding it back from a road rising at 2 m/s. The road's
+  rate under each wheel is carried from one substep (and one tick) to the next.
+- *A tire.* A wheel follows the road on its tire, at about 12 Hz, and exactly where the road
+  rises steadily. Without it a square 12 cm step put four times the car's weight on one
+  wheel for a substep, and washboard at 70 km/h pumped the car 5 cm up on its springs, since
+  a damper can push a body up harder than a wheel can pull it down.
+- *The end of the travel.* A strut closes to one and a half times `wheels.travel` and no
+  further: from there the road carries that corner directly. A strut that was closed solid
+  opens again against six times its damping. The kernel's own test, a 17° ramp met at
+  134 km/h, is why. With honest springs alone the front struts went 46 cm through a 9 cm
+  travel and the car tumbled; stopped solid but left to rebound, it was thrown nose-up and
+  came down on its tail. It now leaves that ramp at the ramp's slope, its nose dropping a
+  little in the air, and lands on its wheels.
+
+What the body feels, a sedan over three kinds of rough road (the body's vertical acceleration
+and how far the wheels work, `.artifacts/suspension/ride.mjs`):
+
+| Road, at 54 km/h | Body, before | Body, now | Wheel travel, now |
+|---|---:|---:|---:|
+| Washboard, 2.5 cm every 0.9 m | 5.7 g RMS, 15.9 g peak | 0.37 g, 0.52 g | 2.8 cm |
+| Setts, a few cm, different under each wheel | 1.45 g, 5.9 g | 0.21 g, 0.42 g | 6.1 cm |
+| A 3 cm seam across the road every 12 m | 3.3 g, 23 g | 0.14 g, 0.65 g | 6.6 cm |
+
+Before, those accelerations went straight to the cockpit view. And single events, at 29 km/h:
+
+| | Struts | Body |
+|---|---|---|
+| 6 cm hump, 1.2 m long, under the left wheels | left close 4.6 and 5.8 cm, right 1.2 and 1.7 | rises 1.4 cm, leans 1.1° |
+| Speed bump, 8 cm by 2 m | front 4.4 cm, then rear 6.2 | rises 4.3 cm, pitches 2° |
+| Pothole, 8 cm deep, under the right wheels | right open 7.2 and 7.8 cm | 2.1 cm, 1.5° |
+| Off a 12 cm curb | all four hang, then close 11.8 cm | lands on its springs |
+
+On a level road nothing changed, to the bit: 369 drives (every road vehicle on struts, a
+launch, a slalom, a handbrake turn and a stop, on pavement, on gravel and at altitude) compare
+equal with the committed kernel in every field it wrote (`flat-ab.mjs`), so the fitted
+figures stand, the calibration checks pass untouched and the road scorecard is as it was.
+The ground is asked as often as before, four times a substep; a tick costs 12.9 µs against
+11.8.
+
+New state, cars: `wheelTravel` (how far the road holds each wheel up its strut, at its full
+reach below rest where it hangs), `wheelRoad` and `wheelRoadRate` (the road under each wheel
+against the plane, and its rate: absent on a level road), `wheelSpent` (a strut opening again
+from solid). The free body reports `wheelTravel` too.
+
+**Nothing drew the travel.** The car visual held every wheel on the plane; an aircraft's gear
+was rigid, so a closed strut put its tire into the runway and a hanging one hung short.
+
+- *Cars.* Each wheel node is moved up or down its strut by its own travel
+  (`wheelTravelSignals`), a wheel between the corners by that of the struts beside it. In the
+  air the wheels hang at the end of their struts.
+- *Aircraft.* `aircraftState.wheels.travel` is each leg's strut: zero standing, the full reach
+  below rest in flight (13 cm at 1.4 Hz), to the stop at touchdown. Braking a Cessna from
+  15 m/s closes its nose leg 12 cm; rotating, the nose leg runs out while the mains still carry
+  the airplane. The visual finds the gear legs in the model (the outermost nodes named as gear
+  or wheels that stand on the ground) and slides each along the airframe's up axis. The
+  flight model's legs are class rules and are rarely where the model's wheels are (an A220's
+  nose wheel stands 4.5 m ahead of the flight model's), so each leg moves by what the plane
+  through the reported travel gives at its own tire. That plane's geometry is now the schema's
+  (`aircraftGearLayout`), read by the kernel and the client alike; the kernel's legs came out
+  bit for bit as before for all 54 aircraft.
+
+Checked in the World Explorer itself, headless (`explorer-probe.mjs`). A sedan driven at
+29 km/h over 5 cm humps laid alternately under its left and right wheels works each strut
+through about 8 cm, its body moves 4 mm, and every drawn tire stays within 4 mm of the road
+the kernel stood it on, where rigid wheels would have been up to 4.6 cm off it. A 737 braked
+from 31 knots closes its nose leg 11.5 cm; the model's nose leg, four meters further forward,
+slides 15 cm and its tire stays within 3 mm of where it stood, where it had gone 15 cm into
+the runway. An F-16's does the same over 12 cm.
+
+Thirty-nine of the 54 models have legs to move. The rest have their gear in the shell's own
+mesh (Cessna 172, 182 and 208B, SR22, PA-28, UH-60M, CH-47F) or stand on skids (H125, H145,
+206B, 407, 412, R44, UH-1H, OH-6).
+
+Departures and limits:
+
+- **The whole leg slides**, strut and wheel together, its top going into the well or the
+  wing. The models' gear is split by material, not into a cylinder and a piston, so there is
+  no oleo to telescope.
+- **Strut travel is the class rule's.** Every airplane's legs hang 13 cm below rest and close
+  7.6 cm above it to their stops. An airliner's real stroke is two or three times that. Per-type gear figures are still
+  item 3 of what is left, and would give the drawing more to show.
+- **A taildragger's tail squat is not strut travel.** The soft give below the tailwheel that
+  stands in for the missing wing datum reads as up to a meter of travel; the drawing stops at
+  twice the strut's.
+- **Ambient traffic is not on struts.** Its cars and aircraft are simple agents with no strut
+  state, and are drawn as before.
+- **Skids and shell-mounted gear do not move.**
+- **A hard step still hits hard.** A square 12 cm curb at 29 km/h puts nearly twice the
+  car's weight on one wheel and can hop the car. The Earth view's ground query already rounds
+  edges by a tire's radius; a host that reports raw steps gets them.
+- **Not measured against anything.** No ride or wheel-travel figures were sourced; the
+  suspension's frequency and damping are the per-type values the handling was fitted with.
+
+Probes: `.artifacts/suspension/` (`car-bumps.mjs`, `ride.mjs`, `ramp.mjs`, `hillside.mjs`,
+`travel-survey.mjs`, `gear-travel.mjs`, `gear-legs.mjs`, `flat-ab.mjs`, `gear-ab.mjs`;
+`bundle.mjs` builds the kernel from source for them without touching `dist`).
+
+### How fast speed bleeds off: jet idle and spool-down (2026-11-27)
+
+Asked after an F-16 landing roll at idle with the speed brake out lost only about 1 kt/s. The
+airframe drag was already close to physics (the F-16's polar matches the Stevens and Lewis trim
+at Mach 0.45, the 737's idle deceleration matches the airline "10 kt per mile" rule), and 1 to
+1.6 kt/s is what drag and rolling resistance give a fighter at 87 kt without wheel brakes. Two
+things about jets were wrong:
+
+- **No idle thrust.** A closed lever gave every jet exactly zero thrust at every speed. A real
+  jet idles at a push when slow and is a brake when fast: Stevens and Lewis's F100 tables (from
+  NASA TP-1538) give 1,060 lbf static at sea level, about 60 lbf at Mach 0.4 and -2,700 lbf at
+  Mach 0.8. `jetIdleThrust` (`flight-aerodynamics.ts`): 7% of `dryThrust` × σ^0.25 less the same
+  share × q / 12,700 Pa, divided by 1 + 0.2 × bypass ratio (a 737's is about 3.5% static and near
+  zero at cruise, as its 3:1 idle descent has it). Half the push on the ground (ground idle; an
+  estimate). The lever runs from idle to dry thrust, so full-power thrust is unchanged.
+- **Instant spool-down.** Thrust followed the throttle down at once (only the RPM readout
+  lagged). A jet's thrust now follows its spool both ways, winding down 1.75 times faster than
+  up (`JET_SPOOL_DOWN`): about a second of military thrust after a chop, as Stevens and Lewis's
+  1 s deceleration lag gives.
+
+Measured with `.artifacts/speed-bleed/decel.mjs` (idle, holding altitude at 1,000 m, kt/s):
+
+| Case | Before | After |
+| --- | --- | --- |
+| F-16 rolling at 87 kt, speed brake out, no wheel brakes | 1.6 | 1.3 |
+| F-16 rolling at 130 kt, stick back (aerodynamic braking) | 4.5 | 4.3 |
+| F-16 rolling at 87 kt, wheel brakes | 8.5 | 8.1 |
+| F-16 450 kt clean / speed brake | 2.9 / 11.6 | 3.9 / 12.1 |
+| F-16 250 kt clean | 1.9 | 1.65 |
+| F-15C 400 kt clean | 2.85 | 3.5 |
+| 737-800 200 kt clean / speed brake | 1.05 / 2.65 | 0.9 / 2.5 |
+| F-16 standing at idle, brakes off, 30 s | stands | creeps to 1 kt |
+
+The cruise anchors of the eleven airliners, transports and business jets are flown at 85-90%
+throttle, so their fitted `densityExponent` moved by 0.1-0.6%. Fighter anchors are at full
+throttle and did not move. The glide card for a jet is now flown with its engines shut down (it
+is the airframe's lift over drag); propellers still glide at idle. Trials 363/403 (360 before):
+the MiG-29A, C-5M and 737 phugoid-damping cards now pass, because thrust that falls as speed
+rises damps the phugoid. Keyboard-pilot landings on wheel brakes (`player-landing.mjs`) stop
+4-7% further: F-16 520 m (488 before), 737-800 643 m (617), CJ4 355 m (339).
+
+Left as found, each the owner's call:
+
+- **Speed brake drag is one guess, `speedBrakeDrag` 0.08, for every type** (set in
+  `aircraft-articulation.mjs`, a generator input). For a fighter it is the right order (an F-16
+  with boards out at 450 kt loses about 12 kt/s). For an airliner's flight spoilers it is likely
+  three to five times too much: it more than triples the 737's deceleration, where pilots quote
+  something like a third more. One actuator stands for both flight spoilers and ground
+  spoilers.
+- **No ground spoilers (lift dump), thrust reversers or autobrakes** on the airliners: a landing
+  roll stops only on the pilot's wheel brakes.
+- **Turboprop flight-idle drag** is the generic `windmillDrag` 0.04 wherever no glide ratio was
+  published to fit it.
+- The idle line is the F100's for every engine without a bypass ratio, and its quadratic drag
+  overshoots the table past Mach 0.8 (-24 kN against -16 kN at Mach 1).
+
+### Curbs at low speed (2026-11-28)
+
+Asked after a RAV4 that hit a curb at low speed flew off at 135 km/h, and because curbs stopped
+cars dead or played as crashes. Measured on the collision triangles of a University Way block
+captured from the World Explorer and replayed through the Earth host's own support and contact
+code (`.artifacts/curb/`: `capture.mjs`, `bundle-host.mjs`, `fuzz.mjs`, `curb-drive.mjs`,
+`step-probe.mjs`). Three causes:
+
+- **An energy pump in the planar contact.** A part contact on a car on its wheels was answered by
+  the horizontal part of its normal alone, sized to stop the whole approach, vertical included.
+  A door probe brushing the road as the body rolled (normal 0.04 off vertical) turned the plane's
+  sinking onto it into sideways speed divided by that 0.04: 3, 13, 46, 166 m/s in four substeps.
+  Now the horizontal motion's approach is answered by the horizontal share of the whole impulse
+  (`applyPlanarContactImpulse`, `resolveVehiclePartContacts`): a wall as before, a 45° face takes
+  half, a surface the panel lies on next to nothing. Landing and joint loads still read the whole
+  approach.
+- **Wheels climbed an edge in a set time.** `TIRE_FOLLOW` (75 rad/s) lagged the road under a wheel
+  in time, not distance, so at 1 m/s a 15 cm curb rose under the wheel at about 3 m/s, the strut
+  closed solid and the car left the road heaving up at 1.9 m/s. Below about 10 m/s a wheel now
+  follows at `TIRE_SETTLE` + speed / `TIRE_CLIMB` (3 rad/s + speed / 0.14 m).
+- **A thrown car stopped dead against the curb that threw it.** Off its plane, wheel contacts low
+  on the tire were dropped only with three wheels down; a car hopping on one or two met the curb
+  edge as a wall. Now whenever the body is upright (cosine over 0.9).
+
+Results. Flat ground is bit-identical (`.artifacts/suspension/flat-ab.mjs`, 369 drives), so no
+fit moved. A raw 15 cm step: before, free body at every speed from 1 m/s; after, on its wheels up
+to 4 m/s square on and at 30° (heave rate 0.6-1.0 m/s), free above. On the captured block, 200
+random drives at 0.5-4 m/s: 18 launches to 0, 29 free-body runs to 11; 120 drives at 1-6 m/s:
+15 launches to 1 (a 21 cm step at 6 m/s), no energy gain (one before, at 166 m/s). Stops there
+are walls, low walls and buildings (`canOccupy`, 0.8-20 m tall), unchanged. Tests:
+`vehicle-damage.test.ts` "slides a panel over a surface it lies on", `vehicle-wheels.test.ts`
+"rolls up a curb at walking pace".
+
+Left as found:
+
+- The solid-stop blow (`restOnStops`) gives a corner the road's rise rate without taking any
+  forward speed, so a curb climbed fast adds energy. A 21 cm step at 22 km/h still hops the car
+  about 0.4 m.
+- The drawn wheel follows the slower climb: at walking pace it sits into the curb's lip for a
+  moment, up to about 0.4 m past the edge.
+- An edge above 0.6 of the wheel's radius is a wall. The captured block has steps of about
+  21 cm (one beyond a sidewalk, one the 6 m/s hop above) where the generator draws 15 cm curbs;
+  which surfaces make them was not traced. (Answered the same day, below.)
+
+### Edges taller than the step limit (2026-11-28)
+
+Asked after a Silverado stood stuck at a curb in Sammamish (47.6311, -122.0645) at any throttle.
+A capture of that street (`.artifacts/curb/sammamish-t3.json`) shows where the tall edges come
+from. The street is graded above the ground beside it:
+
+- road 0.47 m, curb top 0.67 m, sidewalk 0.64 m (as drawn);
+- the planting strip between curb and sidewalk at 0.38 m, the lawns at 0.31 to 0.42 m.
+
+So the curb's top stands 29 cm above the strip, and a sidewalk's outer edge 27 cm above the
+lawn. The terrain under a graded street is graded on a grid meters apart, so edges like these
+are everywhere a road is cut or filled. Of 75 up-steps the host's support shows within 20 m,
+about half are 20 to 33 cm.
+
+A tire met any edge above `maxStepHeight` (18 cm for the pickup, 16 to 18 for most cars) as a
+wall. Now:
+
+- **A car on struts climbs an edge up to `WHEEL_CLIMB`** (0.75) of its wheel probe's radius above
+  the bottom of the tire, whatever its `maxStepHeight` (`withoutClimbableWheelContacts`). That is
+  about 30 cm for the pickup, 27 for a RAV4, 24 for a sedan. Cycles and cars without struts keep
+  min(`maxStepHeight`, 0.6 r). `maxStepHeight` still caps the mean rise of the ground under all
+  four wheels in one step.
+- **The solid-stop blow takes forward speed** (`restOnStops`' `slope`, its return value). The edge
+  that lifts a corner pushes the car back by the blow times the road's rise per meter there. A
+  28 cm edge at 6 m/s leaves the pickup at 4 m/s instead of 5.2.
+
+Results. Flat ground is bit-identical (369 drives). On the kernel test's edge (sphere-vs-corner
+contacts, `.artifacts/curb/edge-sweep.mjs`):
+
+- **The pickup climbs 25 and 28 cm at 1 to 8 m/s.** Before, it stopped dead at every speed. At
+  1 to 2 m/s it stays on its wheels. From 3 m/s it hops, the body 0.1 to 0.3 m over the step at
+  3 to 4 m/s and up to 0.8 m at 8 m/s.
+- **32 cm is still a wall.**
+- **The sedan is unchanged.** Its sills sit 15 cm up and meet a 21 cm edge as a panel.
+
+On the captured street, from a standstill square to each found step and at 35° (`climb.mjs`,
+throttle 0.3 and 1):
+
+| Vehicle | Steps of 22 cm and more, climbed | All steps, climbed |
+| --- | --- | --- |
+| Pickup | 8 → 12 of 16 | 51 → 55 of 68 |
+| RAV4 | 8 → 16 of 26 | 126 → 135 of 152 |
+
+There were no launches. What still stops them is `canOccupy` (poles, walls and fences beyond the
+step) and, for the RAV4, a 28 cm edge 26 cm up its rear tire. The owner's pose (front wheels in
+the planting strip, curb top 23 cm up the tire) climbs out at both throttles, where before it was
+stuck at 0.3. Random slow drives, 160 per car on each capture: no launches or energy gain either
+way. The pickup's stops in Sammamish went 80 → 73; the others are within two of before. Test: `vehicle-wheels.test.ts` "pulls up an edge from a
+standstill on its tires, taller than its step limit, but not a wall".
+
+Left as found:
+
+- A tall edge taken at a run still hops the car: the blow gives the corner the road's rise rate,
+  and only its forward share is now paid for.
+- The drawn wheel goes on sinking into a tall edge: the host's support (`TIRE_RINGS`, a fixed
+  0.33 m tire) sees the edge 0.15 m ahead of the axle, a large wheel's probe 0.34 m.
+- The world's edges themselves. Planting strips and lawns 13 to 30 cm below a graded street are
+  the terrain grid's, not the curb generator's.
 
 ## Where v1 stood
 

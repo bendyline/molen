@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uap_old_mutual_tower",
+  "kind": "static-structure",
+  "title": "UAP Old Mutual Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uap_old_mutual_tower",
+        "output": "assets/places/kz/kzf/uap_old_mutual_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:54c0df01b3fc54af3682a1fc61c0fe294df5ed6c1ab208cdd0b1396c1c2a68e9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/old-mutual-piers.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

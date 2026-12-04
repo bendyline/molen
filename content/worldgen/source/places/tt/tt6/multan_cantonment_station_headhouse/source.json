@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.multan_cantonment_station_headhouse",
+  "kind": "static-structure",
+  "title": "Multan Cantonment Station Headhouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.multan_cantonment_station_headhouse",
+        "output": "assets/places/tt/tt6/multan_cantonment_station_headhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:dd0ba8084db6358a61e8548075a2f918a8bd92decebf6107663eb90225b6cc1a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

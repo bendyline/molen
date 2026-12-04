@@ -1,0 +1,287 @@
+{
+  "id": "catedral_maria_reina_barranquilla",
+  "assetId": "molen.worldgen.structure.catedral_maria_reina_barranquilla",
+  "title": "Catedral Metropolitana María Reina",
+  "category": "modernist cathedral",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.79056865,
+    "latitude": 10.98850063
+  },
+  "visualBrief": "Tapered concrete nave, folded roof, seven triangular stained-glass bays, and the long columned balcony overlooking the eastern atrium.",
+  "size": [
+    55.81182289123535,
+    41.7063775062561,
+    97.74485778808594
+  ],
+  "actualBounds": {
+    "min": [
+      -34.45942306518555,
+      -3.6500000953674316,
+      -28.511566162109375
+    ],
+    "max": [
+      21.352399826049805,
+      38.05637741088867,
+      69.23329162597656
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the east atrium and Plaza de la Paz. +X follows the east frontage toward its north end.",
+    "origin": "Model-local datum near the eastern atrium"
+  },
+  "sourceFacts": {
+    "publishedLengthMeters": 92,
+    "publishedHeightMeters": 38,
+    "anteriorGlazedBays": 7,
+    "porticoColumns": 10,
+    "doorOpenings": 3,
+    "constructionBegan": 1955,
+    "consecration": 1982
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.openstreetmap.org/way/111067420",
+    "https://babel.banrepcultural.org/digital/collection/hernan-diaz/id/300",
+    "https://www.visitatlantico.com/docs/guia-turismo.pdf#page=104",
+    "https://es.wikipedia.org/wiki/Catedral_metropolitana_de_Barranquilla",
+    "https://commons.wikimedia.org/wiki/File:Plaza_de_la_Paz_y_catedral_Barranquilla.jpg",
+    "https://www.barranquilla.gov.co/wp-content/uploads/2025/02/plazas-y-parques.pdf#page=2"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -74.79056865,
+      10.98850063
+    ],
+    "heading": 1.3105322300419062,
+    "groundModelY": 0,
+    "elevationMeters": 35.25,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6e5c66fa80970b2f5673c712290e82c638b6d21db8f1337cd10bcccc3fefb69f",
+    "source": "https://www.openstreetmap.org/way/111067420",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The long tapered nave and east porch follow the retained cathedral polygon. The independent atrium, annexes and Plaza de la Paz stay in the native scene."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exact retained building polygon controls the exterior envelope. Roof folds, window divisions, balcony dimensions, and steps use representative exterior proportions. Stained-glass colors evoke the documented panels with original geometric designs."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-portico",
+      "position": [
+        41,
+        20,
+        128
+      ],
+      "lookAt": [
+        -7,
+        15,
+        34
+      ],
+      "fov": 42
+    },
+    {
+      "name": "tapered-roof-and-apse",
+      "position": [
+        -133,
+        104,
+        4
+      ],
+      "lookAt": [
+        -8,
+        13,
+        21
+      ],
+      "fov": 43
+    },
+    {
+      "name": "triangular-windows",
+      "position": [
+        -9,
+        19,
+        91
+      ],
+      "lookAt": [
+        -7,
+        17,
+        52
+      ],
+      "fov": 40
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d3/d3f/catedral_maria_reina_barranquilla/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.81,
+        "metallic": 0
+      },
+      "footing": {
+        "slot": "foundation",
+        "graph": "concrete_boardformed",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.61,
+        "metallic": 0.24
+      },
+      "doors": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.75,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#d7e3df",
+        "name": "Abstract colored cathedral glass",
+        "roughness": 0.27,
+        "metallic": 0.12
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.24
+          },
+          "doors": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#d7e3df",
+            "name": "Abstract colored cathedral glass",
+            "roughness": 0.27,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.24
+          },
+          "doors": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.75,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#d7e3df",
+            "name": "Abstract colored cathedral glass",
+            "roughness": 0.27,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8054,
+    "vertices": 17142,
+    "materials": 6,
+    "bytes": 717536,
+    "sha256": "sha256:5e1c5167be34160a09a64d90b90d8988eae548261ef0bbcab38a4cb3d6cb5120"
+  }
+}

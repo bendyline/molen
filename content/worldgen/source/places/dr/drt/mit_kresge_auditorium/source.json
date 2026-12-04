@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mit_kresge_auditorium",
+  "kind": "static-structure",
+  "title": "Kresge Auditorium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mit_kresge_auditorium",
+        "output": "assets/places/dr/drt/mit_kresge_auditorium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ddd17e3d89d9860409650f586592fcbbd50ac75d977b4ada45549d3619722248"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/kresge.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

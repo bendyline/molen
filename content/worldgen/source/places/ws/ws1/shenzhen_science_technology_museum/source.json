@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.shenzhen_science_technology_museum",
+  "kind": "static-structure",
+  "title": "Shenzhen Science & Technology Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.shenzhen_science_technology_museum",
+        "output": "assets/places/ws/ws1/shenzhen_science_technology_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c571da8f4c48eafd516e2d7644a40e15dd3797a5f550907b79d3568c7011fd1f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/science-museum.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json"
+    ]
+  }
+}

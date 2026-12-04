@@ -39,7 +39,9 @@ it('sets a bounded stage on a shared river feature across tiles', async () => {
     coordinateSpace: { kind: 'geospatial' },
     features: { profile: 'protomaps-basemap@1' },
   } as TerrainPackageDescriptor;
-  const options = earthWaterMeshOptions(stages, descriptor);
+  // Shore ground level with the default stage (15 m + 0.65 m), so only stages set the heights
+  // sampled here: water otherwise drops at its edge to meet lower ground.
+  const options = { ...earthWaterMeshOptions(stages, descriptor), shorelineGroundOffset: 0.65 };
   const renderer = withEarthWaterShorelines(
     createDefaultTerrainSemanticRenderer(options),
     stages,
@@ -262,7 +264,12 @@ it('renders separate mapped stages for one relation and omits a dry spillway', (
   const renderedStages = new Set<number>();
   for (let i = 0; i < position.count; i++) renderedStages.add(Number(position.getY(i).toFixed(2)));
   expect(renderedStages).toEqual(new Set([315.43, 370.65]));
-  expect(position.count).toBe(8);
+  // Nothing over the dry spillway (x and z 40-60 m in the tile).
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i),
+      z = position.getZ(i);
+    expect(x > 40 + 1e-6 && x < 60 - 1e-6 && z > 40 + 1e-6 && z < 60 - 1e-6).toBe(false);
+  }
   disposeTerrainSemanticObject(group);
 });
 
@@ -389,7 +396,18 @@ it('joins a supplemental shoreline to the matching stage without drawing an inte
   );
   const waterStages = Array.from({ length: water.count }, (_, i) => water.getY(i));
   expect(new Set(waterStages)).toEqual(new Set([48, 23]));
-  expect(waterStages.filter((height) => height === 23)).toHaveLength(8);
+  // The southern polygon (40 x 20 m) and the part of the joined shoreline outside it (20 x 16 m)
+  // draw as one stage-23 surface.
+  let joinedArea = 0;
+  for (let i = 0; i < water.count; i += 3) {
+    if (water.getY(i) !== 23) continue;
+    const ux = water.getX(i + 1) - water.getX(i),
+      uz = water.getZ(i + 1) - water.getZ(i),
+      vx = water.getX(i + 2) - water.getX(i),
+      vz = water.getZ(i + 2) - water.getZ(i);
+    joinedArea += Math.abs(ux * vz - uz * vx) / 2;
+  }
+  expect(joinedArea).toBeCloseTo(1120, 0);
   const banks = (group?.getObjectByName('semantic:water-banks') as Mesh).geometry.getAttribute(
     'position',
   );

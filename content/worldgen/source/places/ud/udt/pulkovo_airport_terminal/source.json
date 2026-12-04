@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pulkovo_airport_terminal",
+  "kind": "static-structure",
+  "title": "Pulkovo Airport main terminal",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pulkovo_airport_terminal",
+        "output": "assets/places/ud/udt/pulkovo_airport_terminal/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8fe3454b5e6f8cd335fcd0014089a3de123861f1ce539256c846849d47580ffb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

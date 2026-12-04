@@ -1,0 +1,190 @@
+{
+  "id": "jiangxi_provincial_art_museum",
+  "assetId": "molen.worldgen.structure.jiangxi_provincial_art_museum",
+  "title": "Jiangxi Provincial Art Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 115.89781,
+    "latitude": 28.67723
+  },
+  "visualBrief": "A pale formal exhibition hall with a high stepped center, a broad stone portico and long symmetrical wings at Bayi Square.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the public forecourt. Confirm square-side heading, wing footprints and the curb-to-entrance slope."
+  },
+  "sourceFacts": {
+    "previousUse": "provincial exhibition hall"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.mct.gov.cn/whzx/qgwhxxlb/jx/201204/t20120405_787206.htm",
+    "https://www.cdn.cc/Solutions/info_itemid_112105_lcid_5.html",
+    "https://gs.ctrip.com/html5/you/sight/nanchang175/3999798.html",
+    "https://mapcarta.com/W972106298",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      115.89781,
+      28.67723
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/972106298",
+    "sourceDocument": "site-reference.json",
+    "note": "The named arts-center way marks the reused exhibition building across from Bayi Square, independent of the uprising monument and the provincial historical museum."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wt4/jiangxi_provincial_art_museum/models/jiangxi-art-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.77
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "exhibition-hall-front",
+      "position": [
+        100,
+        39,
+        140
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "public-portico",
+      "position": [
+        33,
+        9,
+        65
+      ],
+      "lookAt": [
+        0,
+        12,
+        12
+      ],
+      "fov": 52
+    },
+    {
+      "name": "symmetrical-wings",
+      "position": [
+        -101,
+        92,
+        -111
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    141.39999389648438,
+    29.260000228881836,
+    54.39999961853027
+  ],
+  "actualBounds": {
+    "min": [
+      -70.69999694824219,
+      0,
+      -26.100000381469727
+    ],
+    "max": [
+      70.69999694824219,
+      29.260000228881836,
+      28.299999237060547
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5020,
+    "vertices": 10554,
+    "materials": 6,
+    "bytes": 443916,
+    "sha256": "sha256:1538cf6e7acbe901342a79563657754f3c37b27f6096704ce71bfbe6329dae4b"
+  }
+}

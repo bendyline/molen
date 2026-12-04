@@ -1,0 +1,302 @@
+{
+  "id": "hokkaido_jingu_tongu",
+  "assetId": "molen.worldgen.structure.hokkaido_jingu_tongu",
+  "title": "Hokkaido Jingu Tongu",
+  "category": "Shinto shrine pavilion",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 141.36142456531525,
+    "latitude": 43.05997748706564
+  },
+  "visualBrief": "Dark timber Shinmei-style shrine, shallow connected gables, gilt ends and light fabric above the public stone steps.",
+  "size": [
+    44.71274471282959,
+    12.02447760105133,
+    46.192477226257324
+  ],
+  "actualBounds": {
+    "min": [
+      -7.928980827331543,
+      -1.350000023841858,
+      -10.607466697692871
+    ],
+    "max": [
+      36.78376388549805,
+      10.674477577209473,
+      35.58501052856445
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the western entry side toward Higashi 3-chome. +X runs along the facade toward the southern connected wing.",
+    "origin": "Local terrain near the worship hall"
+  },
+  "sourceFacts": {
+    "founded": 1878,
+    "presentPavilion": 1910,
+    "forms": [
+      "worship hall",
+      "offering hall",
+      "main sanctuary"
+    ]
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.openstreetmap.org/way/214851322",
+    "https://tongusan.jp/en/",
+    "https://tongusan.jp/precincts/",
+    "https://www.city.sapporo.jp/documents/2658/04_hokkaido-jingu.pdf#page=1",
+    "https://www.visit-hokkaido.jp/en/spot/detail_13047.html",
+    "https://whc.unesco.org/en/list/1632/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      141.36142456531525,
+      43.05997748706564
+    ],
+    "heading": -1.3734007671678792,
+    "groundModelY": 0,
+    "elevationMeters": 23.78,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:84e6fa3653b152111a8e30f9bb78804846b27cc1307efe803b16e863b9d1fdf7",
+    "source": "https://www.openstreetmap.org/way/214851322",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Connected Hokkaido Jingu Tongu shaden. The west-facing entrance aligns toward Higashi 3-chome. The separate water pavilion, precinct trees, streets and statues are outside the model."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior envelope follows the exact retained mapped polygon. Individual roof heights, connected side volumes, joinery, and fabric folds use representative exterior proportions."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach-and-porch",
+      "position": [
+        -18,
+        8,
+        43
+      ],
+      "lookAt": [
+        1,
+        4,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "connected-shrine-roofs",
+      "position": [
+        45,
+        32,
+        32
+      ],
+      "lookAt": [
+        11,
+        3,
+        9
+      ],
+      "fov": 43
+    },
+    {
+      "name": "timber-entry",
+      "position": [
+        -0.9,
+        3.7,
+        21
+      ],
+      "lookAt": [
+        -0.9,
+        4.4,
+        6
+      ],
+      "fov": 40
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/xp/xps/hokkaido_jingu_tongu/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "timber": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_painted_lap",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.62,
+        "metallic": 0.29
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "fitting": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.45,
+        "metallic": 0.55
+      },
+      "curtain": {
+        "slot": "door",
+        "localRef": "palette:#fffff5",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.34,
+        "metallic": 0.06
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62,
+            "metallic": 0.29
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "fitting": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.45,
+            "metallic": 0.55
+          },
+          "curtain": {
+            "slot": "door",
+            "localRef": "palette:#fffff5",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.06
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62,
+            "metallic": 0.29
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "fitting": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.45,
+            "metallic": 0.55
+          },
+          "curtain": {
+            "slot": "door",
+            "localRef": "palette:#fffff5",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.34,
+            "metallic": 0.06
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3004,
+    "vertices": 6194,
+    "materials": 7,
+    "bytes": 263140,
+    "sha256": "sha256:f0af18a4dff8528b7d6700d17fefc2764f45613bb0f60b8703ac873c2f73f882"
+  }
+}

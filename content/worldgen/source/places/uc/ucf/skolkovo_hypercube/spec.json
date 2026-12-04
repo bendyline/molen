@@ -1,0 +1,283 @@
+{
+  "id": "skolkovo_hypercube",
+  "assetId": "molen.worldgen.structure.skolkovo_hypercube",
+  "title": "Skolkovo Hypercube",
+  "category": "office",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 37.355872,
+    "latitude": 55.696569
+  },
+  "visualBrief": "A seven-storey cube of glass and concrete inside a fine outer media veil. The exposed staircase and softly iridescent entrance panels distinguish the public level.",
+  "size": [
+    31.799999237060547,
+    28.799999237060547,
+    31.799999237060547
+  ],
+  "actualBounds": {
+    "min": [
+      -15.899999618530273,
+      0,
+      -15.899999618530273
+    ],
+    "max": [
+      15.899999618530273,
+      28.799999237060547,
+      15.899999618530273
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the entrance face",
+    "front": "+Z toward the modeled entrance and visible staircase",
+    "origin": "Ground at center of the broad cubic frame"
+  },
+  "sourceFacts": {
+    "floors": 7,
+    "supplierBuildingAreaSquareMeters": 6630,
+    "meshAreaSquareMetersApprox": 3200,
+    "mediaAreaSquareMeters": 415,
+    "completionYear": 2012
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://oh.haverboecker.com/portfolio/hypercube-moscow/",
+    "https://rgc.ru/ru/objects/innovacionnyy-centr-skolkovo-giperkub",
+    "https://archi.ru/tech/99829/giperkub",
+    "https://www.worldconstructionnetwork.com/contractors/data//pressreleases/pressmedia-facade-hypercube-moscow/",
+    "https://archi.ru/projects/russia/9137/giperkub-skolkovo",
+    "https://whc.unesco.org/en/statesparties/RU/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      37.355872,
+      55.696569
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://archi.ru/projects/russia/9137/giperkub-skolkovo",
+    "note": "Architecture project pin identifies the cube. Provisional south-facing entrance and square outer frame are for visual fitting; measured courtyard orientation remains pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Floor count and material hierarchy follow the supplier and architect references. Width, height, stair flights, external bay sizes and hardware are exterior approximations.",
+    "Model uses blended surface plus patterned frame for metal mesh. Animated screen content, furniture, interior offices and neighboring pavilions are outside the model.",
+    "The standard-viewer terrain tile 15/19784/10252 is absent from the local cache. Native footprint, facing and grade remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "open-stair",
+      "position": [
+        -14,
+        4,
+        35
+      ],
+      "lookAt": [
+        -2,
+        10,
+        3
+      ],
+      "fov": 51
+    },
+    {
+      "name": "mesh-and-roof",
+      "position": [
+        36,
+        53,
+        -31
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "dichroic-entry",
+      "position": [
+        21,
+        5,
+        35
+      ],
+      "lookAt": [
+        1,
+        8,
+        11
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/uc/ucf/skolkovo_hypercube/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.55,
+        "metallic": 0.24
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#566e71",
+        "name": "smoky service glazing",
+        "roughness": 0.25,
+        "metallic": 0.16
+      },
+      "veiling": {
+        "slot": "window",
+        "localRef": "palette:#bbc8c5",
+        "name": "semi-transparent wire mesh fields",
+        "roughness": 0.61,
+        "metallic": 0.16,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.25
+        ],
+        "doubleSided": true
+      },
+      "dichroic": {
+        "slot": "window",
+        "localRef": "palette:#8fb09f",
+        "name": "muted dichroic entry glass",
+        "roughness": 0.25,
+        "metallic": 0.21,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.7
+        ],
+        "doubleSided": true
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.55,
+            "metallic": 0.24
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#566e71",
+            "name": "smoky service glazing",
+            "roughness": 0.25,
+            "metallic": 0.16
+          },
+          "veiling": {
+            "slot": "window",
+            "localRef": "palette:#bbc8c5",
+            "name": "semi-transparent wire mesh fields",
+            "roughness": 0.61,
+            "metallic": 0.16,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.25
+            ],
+            "doubleSided": true
+          },
+          "dichroic": {
+            "slot": "window",
+            "localRef": "palette:#8fb09f",
+            "name": "muted dichroic entry glass",
+            "roughness": 0.25,
+            "metallic": 0.21,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.7
+            ],
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2538,
+    "vertices": 5076,
+    "materials": 7,
+    "bytes": 217192,
+    "sha256": "sha256:d15d819a13f765a304b8df64a5b32577842accb2b562f820a438effaf1025f42"
+  }
+}

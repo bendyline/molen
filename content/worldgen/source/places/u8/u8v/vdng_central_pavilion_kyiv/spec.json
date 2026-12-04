@@ -1,0 +1,178 @@
+{
+  "id": "vdng_central_pavilion_kyiv",
+  "assetId": "molen.worldgen.structure.vdng_central_pavilion_kyiv",
+  "title": "VDNG Central Pavilion",
+  "category": "central exhibition pavilion",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.478961,
+    "latitude": 50.378422
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 75,
+    "opened": 1958
+  },
+  "visualBrief": "Tall tapering spire on successive stone upper stages. Pale rectangular entrance portico with tall columns. Wide ceremonial steps and quiet path-facing lower wings.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Provisional northwest approach along the central exhibition axis.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://mincult.gov.ua/wp-content/uploads/2026/05/m.-kyyiv-stanom-na-20.04.2026.pdf#page=37",
+    "https://www.kashtan.news/u-nas-na-rayoni-vdnh/",
+    "https://commons.wikimedia.org/wiki/Category:Main_exhibition_hall_of_National_Expocenter",
+    "https://whc.unesco.org/en/list/527/maps/",
+    "https://whc.unesco.org/en/decisions/7977",
+    "https://commons.wikimedia.org/wiki/Category:Main_exhibition_hall_of_National_Expocenter",
+    "https://whc.unesco.org/en/list/527/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The landmark covers only the main pavilion. Other exposition buildings, plaza statues and ornamental details are outside this exterior model."
+  ],
+  "qaCameras": [
+    {
+      "name": "ceremonial approach and spire",
+      "position": [
+        101,
+        87,
+        131
+      ],
+      "lookAt": [
+        0,
+        33,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "stepped crown and lower pavilion",
+      "position": [
+        -93,
+        78,
+        -108
+      ],
+      "lookAt": [
+        0,
+        32,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "stone portico and glazing",
+      "position": [
+        27,
+        14,
+        71
+      ],
+      "lookAt": [
+        0,
+        24,
+        8
+      ],
+      "fov": 49
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u8/u8v/vdng_central_pavilion_kyiv/models/vdng-central.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.73,
+            "metallic": 0.11
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed pavilion glazing",
+            "slot": "window",
+            "roughness": 0.48,
+            "metallic": 0.05
+          },
+          "finial": {
+            "localRef": "palette:#ffffff",
+            "name": "weathered gilded spire",
+            "slot": "trim",
+            "roughness": 0.56,
+            "metallic": 0.37
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    63.63999938964844,
+    75,
+    56.1200008392334
+  ],
+  "actualBounds": {
+    "min": [
+      -31.81999969482422,
+      0,
+      -24.440000534057617
+    ],
+    "max": [
+      31.81999969482422,
+      75,
+      31.68000030517578
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1304,
+    "vertices": 2444,
+    "materials": 6,
+    "bytes": 107224,
+    "sha256": "sha256:53e5d26eb96dc4b5c5b7b3be745c46b772f0cc5943b3121fc4bbbf8f712eca11"
+  }
+}

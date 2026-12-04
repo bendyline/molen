@@ -1,0 +1,162 @@
+{
+  "id": "jahangirnagar_shaheed_minar_savar",
+  "assetId": "molen.worldgen.structure.jahangirnagar_shaheed_minar_savar",
+  "title": "Jahangirnagar University Shaheed Minar",
+  "category": "language movement memorial",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 90.26831,
+    "latitude": 23.87981
+  },
+  "visualBrief": "Three tall ceramic-brick piers arranged in a triangle above a circular platform with eight flights of broad shallow steps.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z is a provisional radial approach through the circular terrace.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "publishedPierHeightMeters": 21.6408,
+    "publishedBaseDiameterMeters": 15.8496,
+    "authoredPlinthRiseMeters": 1.12,
+    "architecturalHeightMeters": 22.7608,
+    "pierCount": 3,
+    "stepCount": 8,
+    "architect": "Rabiul Husain",
+    "inaugurationYear": 2008
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.thedailystar.net/news-detail-23221",
+    "https://bdnews24.com/bangladesh/ju-plays-host-to-country-s-tallest-shaheed-minar",
+    "https://commons.wikimedia.org/wiki/File:Shaheed_Minar_of_Jahangirnagar_University.jpg",
+    "https://mapcarta.com/W686183756",
+    "https://whc.unesco.org/en/statesparties/bd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      90.26831,
+      23.87981
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W686183756",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM named perimeter W686183756 and node N2521558619 agree on the campus memorial. Draft heading is nominal and needs the Arts Building approach and actual steps verified."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wh/wh0/jahangirnagar_shaheed_minar_savar/models/shaheed-minar.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "edge": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Pier section, arch shoulders and each stair riser are photo-supported approximations. The 71-foot figure sets the pier height and the separate plinth rise is a model estimate. The surrounding campus ground and native orientation need review."
+  ],
+  "qaCameras": [
+    {
+      "name": "approach and three stems",
+      "position": [
+        25,
+        17,
+        36
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "court and ring steps",
+      "position": [
+        -24,
+        17,
+        -30
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "pier junction",
+      "position": [
+        13,
+        11,
+        20
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    15.849599838256836,
+    22.760799407958984,
+    15.849599838256836
+  ],
+  "actualBounds": {
+    "min": [
+      -7.924799919128418,
+      0,
+      -7.924799919128418
+    ],
+    "max": [
+      7.924799919128418,
+      22.760799407958984,
+      7.924799919128418
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1386,
+    "vertices": 2208,
+    "materials": 2,
+    "bytes": 98080,
+    "sha256": "sha256:37b83b8102f382cbd7e9d587a13d5eb0809886483f5e7f448ed52f40dca7b464"
+  }
+}

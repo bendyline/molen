@@ -1,0 +1,192 @@
+{
+  "id": "arfa_software_technology_park",
+  "assetId": "molen.worldgen.structure.arfa_software_technology_park",
+  "title": "Arfa Software Technology Park",
+  "category": "office",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 74.34257,
+    "latitude": 31.47573
+  },
+  "visualBrief": "A blue glass cylinder with pale horizontal bands and an open crown sits above a rounded, glazed podium and a lower parking wing.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the approximate east-northeast Ferozepur Road frontage.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 106,
+    "towerStoreys": 17,
+    "parkingStoreys": 6
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://pitb.gov.pk/astp",
+    "https://pitb.gov.pk/system/files/Ad_EOI-PQ-ASTP-26-Jun-15.pdf#page=6",
+    "https://pitb.gov.pk/system/files/Press%20Release-%20ASTP%20turns%20Pink.pdf#page=1",
+    "https://www.readgroup.com.pk/project/electrification-of-arfa-tower/",
+    "https://khaleejmag.com/news/10-stunning-aerial-pictures-of-lahore/",
+    "https://mapcarta.com/W841016571",
+    "https://pitb.gov.pk/system/files/EOI-Provision_of_Wi-Fi%20Hotspots%20in%20Major%20Cities%20of%20Punjab-121012020-1.pdf#page=20",
+    "https://whc.unesco.org/en/list/171/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      74.34257,
+      31.47573
+    ],
+    "heading": 1.91,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W841016571",
+    "sourceDocument": "site-reference.json",
+    "note": "The named 17-level Arfa Karim Tower commercial way supplies the draft origin. The project study and aerial photograph show the road-facing podium. The road bearing is estimated from published Ferozepur Road station positions and the tower point. Exact tower and parking outlines and grade remain pending."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tts/arfa_software_technology_park/models/arfa-technology-park.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "aluminum": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.47,
+            "metallic": 0.15
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.28,
+            "metallic": 0.14
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The stocky circular base, glazing divisions, open crown and parking wing positions follow published photographs and are approximate.",
+    "The model depicts the existing Arfa Karim Tower and its garage. Other Lahore technology projects and surrounding grounds are outside its scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "ferozepur-overview",
+      "position": [
+        106,
+        76,
+        153
+      ],
+      "lookAt": [
+        -12,
+        53,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "open-crown",
+      "position": [
+        64,
+        135,
+        68
+      ],
+      "lookAt": [
+        0,
+        93,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "curved-entry",
+      "position": [
+        31,
+        7,
+        74
+      ],
+      "lookAt": [
+        -13,
+        13,
+        11
+      ],
+      "fov": 64
+    },
+    {
+      "name": "garage-and-tower",
+      "position": [
+        -127,
+        83,
+        -139
+      ],
+      "lookAt": [
+        -17,
+        53,
+        -1
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    92.79999732971191,
+    106,
+    50.119998931884766
+  ],
+  "actualBounds": {
+    "min": [
+      -65.19999694824219,
+      0,
+      -22.299999237060547
+    ],
+    "max": [
+      27.600000381469727,
+      106,
+      27.81999969482422
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4644,
+    "vertices": 9104,
+    "materials": 4,
+    "bytes": 386252,
+    "sha256": "sha256:234ccd297bdf6d47d6eeb0cdea3ce42ac718fc860607d1c7b21e6c5020f97bea"
+  }
+}

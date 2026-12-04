@@ -252,6 +252,173 @@ export function sampleAirportPavement(
   return top;
 }
 
+/** How the ground beside airport pavement meets it, for {@link sampleAirportSupport}. */
+export interface AirportShoulder {
+  /** Rise over run at which the ground beside the pavement rises to its edge. */
+  grade: number;
+  /** Terrain height at a point in the root's frame, for the ground's slope under the wheel. */
+  ground(x: number, z: number): number | undefined;
+}
+
+/**
+ * Rise over run of an airport pavement's shoulders for aircraft: its 0.48 m lift is met over
+ * about 6 m. An airliner taxiing off a taxiway and back at 10 to 20 kt keeps its wheels on the
+ * ground; met as a ledge at 10 kt, the edge threw it a meter into the air.
+ */
+export const AIRPORT_SHOULDER_GRADE = 0.08;
+
+/** The point of a plan triangle nearest (px, pz): barycentric weights of a and b, and its distance. */
+function nearestOnTriangle(
+  ax: number,
+  az: number,
+  bx: number,
+  bz: number,
+  cx: number,
+  cz: number,
+  px: number,
+  pz: number,
+  out: { u: number; v: number; x: number; z: number; d: number },
+): boolean {
+  const det = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+  if (Math.abs(det) < 1e-9) return false;
+  let x = px,
+    z = pz;
+  let u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / det;
+  let v = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / det;
+  if (u < 0 || v < 0 || u + v > 1) {
+    let best = Infinity;
+    const side = (sx: number, sz: number, ex: number, ez: number): void => {
+      const dx = ex - sx,
+        dz = ez - sz;
+      const length = dx * dx + dz * dz;
+      const s =
+        length > 0 ? Math.max(0, Math.min(1, ((px - sx) * dx + (pz - sz) * dz) / length)) : 0;
+      const qx = sx + dx * s,
+        qz = sz + dz * s;
+      const d = (qx - px) * (qx - px) + (qz - pz) * (qz - pz);
+      if (d < best) {
+        best = d;
+        x = qx;
+        z = qz;
+      }
+    };
+    side(ax, az, bx, bz);
+    side(bx, bz, cx, cz);
+    side(cx, cz, ax, az);
+    u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / det;
+    v = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / det;
+  }
+  out.u = u;
+  out.v = v;
+  out.x = x;
+  out.z = z;
+  out.d = Math.hypot(x - px, z - pz);
+  return true;
+}
+
+const nearest = { u: 0, v: 0, x: 0, z: 0, d: 0 };
+
+/**
+ * What a wheel stands on at an airport at (x, z) in `root`'s frame, over terrain at `ground`: the
+ * pavement where it is drawn ({@link sampleAirportPavement}), and beside it the ground rising to
+ * the pavement's edge at `shoulder.grade`. Undefined clear of the pavement and its shoulders,
+ * where the terrain is what the wheel stands on.
+ *
+ * Pavement is draped half a metre above the terrain to stay clear of it in the depth buffer, not
+ * because it stands there: built, a taxiway's edge meets the grass flush. Read as solid, the edge
+ * was a ledge with nothing under it, and an aircraft rolling back onto it at taxiing speed was
+ * thrown into the air. The pavement itself is not lowered, so an aircraft on it stands where it
+ * is drawn; beside it a wheel rides up to the lift above the grass for the last meters.
+ */
+export function sampleAirportSupport(
+  root: THREE.Object3D,
+  x: number,
+  z: number,
+  ground: number,
+  shoulder: AirportShoulder,
+): number | undefined {
+  const on = sampleAirportPavement(root, x, z, ground);
+  if (on !== undefined || !(shoulder.grade > 0)) return on;
+  const reach = PAVEMENT_REACH / shoulder.grade;
+  let slope: [number, number] | undefined;
+  let best: number | undefined;
+  for (const placed of pavementIndex(root).placed) {
+    if (
+      x < placed.minX - reach ||
+      x > placed.maxX + reach ||
+      z < placed.minZ - reach ||
+      z > placed.maxZ + reach
+    )
+      continue;
+    const mesh = placed.mesh.deref();
+    if (mesh === undefined) continue;
+    let shown = false;
+    for (let p: THREE.Object3D | null = mesh; p; p = p.parent) {
+      if (!p.visible) break;
+      if (p === root) {
+        shown = true;
+        break;
+      }
+    }
+    if (!shown) continue;
+    const offset = placed.offset;
+    const lx = x - offset.x,
+      lz = z - offset.z;
+    const geometry = mesh.geometry;
+    if (geometry.boundingBox === null) geometry.computeBoundingBox();
+    const grid = pavementGrid(geometry, geometry.boundingBox as THREE.Box3);
+    const cellOf = (value: number, from: number): number =>
+      Math.max(0, Math.min(grid.side - 1, Math.floor((value - from) / grid.cell)));
+    const p = geometry.getAttribute('position').array;
+    const index = corners(geometry);
+    for (let row = cellOf(lz - reach, grid.minZ); row <= cellOf(lz + reach, grid.minZ); row++)
+      for (let col = cellOf(lx - reach, grid.minX); col <= cellOf(lx + reach, grid.minX); col++) {
+        const cell = row * grid.side + col;
+        for (let i = grid.starts[cell] as number; i < (grid.starts[cell + 1] as number); i++) {
+          const t = grid.triangles[i] as number;
+          const a = (index?.[t * 3] ?? t * 3) * 3,
+            b = (index?.[t * 3 + 1] ?? t * 3 + 1) * 3,
+            c = (index?.[t * 3 + 2] ?? t * 3 + 2) * 3;
+          if (
+            !nearestOnTriangle(
+              p[a] as number,
+              p[a + 2] as number,
+              p[b] as number,
+              p[b + 2] as number,
+              p[c] as number,
+              p[c + 2] as number,
+              lx,
+              lz,
+              nearest,
+            ) ||
+            nearest.d > reach
+          )
+            continue;
+          const { u, v } = nearest;
+          const y =
+            offset.y +
+            u * (p[a + 1] as number) +
+            v * (p[b + 1] as number) +
+            (1 - u - v) * (p[c + 1] as number);
+          if (slope === undefined) {
+            const east = shoulder.ground(x + 1, z);
+            const south = shoulder.ground(x, z + 1);
+            slope = [
+              east === undefined ? 0 : east - ground,
+              south === undefined ? 0 : south - ground,
+            ];
+          }
+          // How far the pavement stands above the terrain under its edge.
+          const lift = y - (ground + slope[0] * (nearest.x - lx) + slope[1] * (nearest.z - lz));
+          if (!(lift > 0) || lift > PAVEMENT_REACH) continue;
+          const height = ground + lift - nearest.d * shoulder.grade;
+          if (height > ground && (best === undefined || height > best)) best = height;
+        }
+      }
+  }
+  return best;
+}
+
 /** No road wheel tracks, gutters, curbs, street lamps or car bays on airport pavement. */
 export function appendAirportSurfaces(
   group: THREE.Group,

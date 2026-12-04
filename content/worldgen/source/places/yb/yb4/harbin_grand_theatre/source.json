@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.harbin_grand_theatre",
+  "kind": "static-structure",
+  "title": "Harbin Grand Theatre",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.harbin_grand_theatre",
+        "output": "assets/places/yb/yb4/harbin_grand_theatre/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1423d999c2264c4b2948dd4cea64efcc61cb2c2a18771f3fb97bb983beebf6c6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/harbin-theatre.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

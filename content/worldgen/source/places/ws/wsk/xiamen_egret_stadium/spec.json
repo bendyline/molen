@@ -1,0 +1,240 @@
+{
+  "id": "xiamen_egret_stadium",
+  "assetId": "molen.worldgen.structure.xiamen_egret_stadium",
+  "title": "Xiamen Egret Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.19512,
+    "latitude": 24.56681
+  },
+  "visualBrief": "White asymmetric wing roofs, open athletics bowl, tall transverse glazed slots and the raised western rim.",
+  "size": [
+    290,
+    86.59999999403954,
+    360.34999084472656
+  ],
+  "actualBounds": {
+    "min": [
+      -145,
+      -0.3499999940395355,
+      -180.1699981689453
+    ],
+    "max": [
+      145,
+      86.25,
+      180.17999267578125
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal south toward the large waterfront opening",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "2023 local reporting measures maximum height at 86.25 m and identifies the west roof crest about 8 m higher than the east. The 350 m north–south arch and nominal 80 m southwest/facing-south viewing slot are documented.",
+    "The architects’ aerial and event views record an open oval, stretched PTFE/ETFE shell, sculpted envelope and convertible seats."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://news.xmnn.cn/xmxw/202308/t20230814_96149.html",
+    "https://xm.fjsen.com/wap/2023-08/26/content_31395227_0.htm",
+    "https://www.gooood.cn/xiamen-new-sports-center-egret-stadium-by-china-architecture-design-and-research-group.htm",
+    "https://mapcarta.com/W1233039694",
+    "https://whc.unesco.org/en/list/1541/maps/",
+    "https://whc.unesco.org/en/list/1113/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.19512,
+      24.56681
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1233039694",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named OSM stadium outline anchors the isolated venue. The sourced higher west roof and south waterfront slot establish the signed cardinal frame. Exact native polygon and terrain require verification."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Rendered body uses a representative athletics layout with visually estimated seat sections, cladding pattern and roof transitions.",
+    "Includes the stadium and its attached stairs only. Excludes nearby arena, natatorium, unrelated precinct buildings, controlled traffic surfaces and coast."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-wing-and-open-bowl",
+      "position": [
+        -262,
+        191,
+        289
+      ],
+      "lookAt": [
+        0,
+        39,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "south-slot-and-concourse",
+      "position": [
+        40,
+        31,
+        290
+      ],
+      "lookAt": [
+        0,
+        41,
+        88
+      ],
+      "fov": 47
+    },
+    {
+      "name": "east-roof-and-track",
+      "position": [
+        186,
+        194,
+        -225
+      ],
+      "lookAt": [
+        0,
+        21,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsk/xiamen_egret_stadium/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.81
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.66
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.63
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#849eaa",
+        "name": "Blue-green stadium glazing",
+        "roughness": 0.44
+      },
+      "field": {
+        "slot": "trim",
+        "localRef": "palette:#7c9073",
+        "name": "Athletics surface and infield",
+        "roughness": 0.9
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.66
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#849eaa",
+            "name": "Blue-green stadium glazing",
+            "roughness": 0.44
+          },
+          "field": {
+            "slot": "trim",
+            "localRef": "palette:#7c9073",
+            "name": "Athletics surface and infield",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.66
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#849eaa",
+            "name": "Blue-green stadium glazing",
+            "roughness": 0.44
+          },
+          "field": {
+            "slot": "trim",
+            "localRef": "palette:#7c9073",
+            "name": "Athletics surface and infield",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8886,
+    "vertices": 17780,
+    "materials": 5,
+    "bytes": 749836,
+    "sha256": "sha256:d5606f55c82b955ea9253c44cd33453a7b7c130ed13a283a6530cc050a7a0378"
+  }
+}

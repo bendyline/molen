@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.takht_sri_patna_sahib",
+  "kind": "static-structure",
+  "title": "Takht Sri Patna Sahib",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.takht_sri_patna_sahib",
+        "output": "assets/places/tu/tus/takht_sri_patna_sahib/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2428e5cf59ebed73f0e19e19f39bf6f66e1dff240f5335434e8374383a294ab0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

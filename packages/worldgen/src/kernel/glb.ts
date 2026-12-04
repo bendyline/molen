@@ -26,6 +26,12 @@ export interface GlbMaterialMeta {
   /** Thin glass panels may need both sides; defaults to false. */
   doubleSided?: boolean;
   sharedSurface?: GlbSharedSurface;
+  /**
+   * Further material extras the runtime reads (three's loader copies them to `userData`), merged
+   * beside `molenSurface`: `molenNightLight` for a lamp's glow at night (see the night-lighting
+   * guide), `molenWater` for a still water surface a walker swims in.
+   */
+  extras?: Record<string, unknown>;
 }
 
 const GLB_MAGIC = 0x46546c67;
@@ -147,7 +153,14 @@ export function encodeGlb(
       ...(meta?.alphaMode === 'MASK' && meta.alphaCutoff !== undefined
         ? { alphaCutoff: meta.alphaCutoff }
         : {}),
-      ...(meta?.sharedSurface ? { extras: { molenSurface: meta.sharedSurface } } : {}),
+      ...(meta?.sharedSurface || meta?.extras
+        ? {
+            extras: {
+              ...(meta.extras ?? {}),
+              ...(meta.sharedSurface ? { molenSurface: meta.sharedSurface } : {}),
+            },
+          }
+        : {}),
     };
   });
   const json = {

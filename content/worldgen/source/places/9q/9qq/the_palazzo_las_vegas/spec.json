@@ -1,0 +1,120 @@
+{
+  "id": "the_palazzo_las_vegas",
+  "assetId": "molen.worldgen.structure.the_palazzo_las_vegas",
+  "title": "The Palazzo at The Venetian Resort",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.167875,
+    "latitude": 36.124081
+  },
+  "visualBrief": "Pale tan tower with three independently fitted wings · Heavy uninterrupted vertical ribs along the blue-gray glass · Stepped crown and continuous pale tower ribs",
+  "size": [
+    154.81900024414062,
+    197.5579969882965,
+    135.2349967956543
+  ],
+  "actualBounds": {
+    "min": [
+      -74.48799896240234,
+      -1.8580000400543213,
+      -71.947998046875
+    ],
+    "max": [
+      80.33100128173828,
+      195.6999969482422,
+      63.2869987487793
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.hkexnews.hk/listedco/listconews/sehk/2010/0317/ltn20100317008_c.pdf#page=134",
+    "https://www.visitlasvegas.com/listing/the-palazzo-at-the-venetian-resort-las-vegas/35465/",
+    "https://www.openstreetmap.org/way/30424125",
+    "https://www.openstreetmap.org/way/180584269",
+    "https://www.skyscrapercenter.com/building/the-palazzo/1827",
+    "https://www.venetianlasvegas.com/resort/las-vegas-hotels.html"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.167875,
+      36.124081
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Retained Palazzo tower W30424125 only. The separately mapped casino W180584269, arrival structures and the adjacent Venetian remain native.",
+    "terrainElevation": 633.51,
+    "terrainBasis": "Standard World Explorer grade from retained original effective zoom-13 elevation.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/the_palazzo_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Stone ribs, rooftop enclosure positions and glazing approximate the exterior. The low casino and neighboring Venetian structures retain native geometry."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        26.144351196289062,
+        3,
+        95.2869987487793
+      ],
+      "lookAt": [
+        2.9215011596679688,
+        22,
+        -4.330499649047852
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2117,
+    "vertices": 4249,
+    "materials": 5,
+    "bytes": 181616,
+    "sha256": "sha256:4935e9c271945843dd85383b03c58c815dc016f1f7fe828e6d66b6a67943b9e4"
+  }
+}

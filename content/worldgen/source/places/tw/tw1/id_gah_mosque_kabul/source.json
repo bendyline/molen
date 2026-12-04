@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.id_gah_mosque_kabul",
+  "kind": "static-structure",
+  "title": "Id Gah Mosque",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.id_gah_mosque_kabul",
+        "output": "assets/places/tw/tw1/id_gah_mosque_kabul/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f570c40e9cfe1a94ce4eeb6ab602f4140f4487e4a550dcb06ed8c094c982e4b2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

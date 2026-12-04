@@ -1,0 +1,187 @@
+{
+  "id": "hangzhou_olympic_aquatics_and_gymnasium",
+  "assetId": "molen.worldgen.structure.hangzhou_olympic_aquatics_and_gymnasium",
+  "title": "Hangzhou Olympic Sports Centre Aquatics Arena and Gymnasium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.2278,
+    "latitude": 30.23557
+  },
+  "visualBrief": "Twin low butterfly-wing halls, layered silver roofs and a shared recessed glazed connector on a continuous podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +X links the individual arena and pool masses. The exact signed relationship is open."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 45,
+    "gymnasiumSeats": 18000,
+    "aquaticSeats": 6000
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://en.cscec.com/Auxiliary_column/The40th/jpgc/wlty/202206/3533950.html",
+    "https://www.hangzhou2022.cn/En/competitions/venues/hangzhou/202203/t20220330_46447.shtml",
+    "https://www.ehangzhou.gov.cn/2022-04/01/c_280015.htm",
+    "https://mapcarta.com/W385665186",
+    "https://whc.unesco.org/en/list/1443/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.2278,
+      30.23557
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/385665186",
+    "sourceDocument": "site-reference.json",
+    "note": "The named combined sports venue way fixes an approximate location north of the main stadium. Evidence separates the butterfly-shaped twin halls from the large lotus athletics stadium and the small lotus tennis arena. Signed orientation and roof footprints need independent plan controls."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wtm/hangzhou_olympic_aquatics_and_gymnasium/models/butterfly-roofs.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.31,
+            "roughness": 0.6
+          },
+          "hem": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.29,
+            "roughness": 0.61
+          },
+          "footing": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "soffit": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.22,
+            "roughness": 0.68
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "twin arena curtain wall",
+            "slot": "window",
+            "metallic": 0.19,
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "paired-silver-shells",
+      "position": [
+        182,
+        75,
+        232
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "under-wing-edge",
+      "position": [
+        37,
+        10,
+        132
+      ],
+      "lookAt": [
+        0,
+        18,
+        19
+      ],
+      "fov": 58
+    },
+    {
+      "name": "roof-and-connector",
+      "position": [
+        -147,
+        150,
+        -169
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    270.5730743408203,
+    45,
+    165.8540267944336
+  ],
+  "actualBounds": {
+    "min": [
+      -140.9134063720703,
+      0,
+      -79.7540283203125
+    ],
+    "max": [
+      129.65966796875,
+      45,
+      86.0999984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10380,
+    "vertices": 20924,
+    "materials": 5,
+    "bytes": 881108,
+    "sha256": "sha256:3c1edf6797012edcc4dc1c2834308e2b37ca23e42d85dbf4e227f14ee31a69b2"
+  }
+}

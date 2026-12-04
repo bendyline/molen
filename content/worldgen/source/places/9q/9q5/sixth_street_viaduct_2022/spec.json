@@ -1,0 +1,215 @@
+{
+  "id": "sixth_street_viaduct_2022",
+  "assetId": "molen.worldgen.structure.sixth_street_viaduct_2022",
+  "title": "Sixth Street Viaduct (2022)",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -118.228517,
+    "latitude": 34.038676
+  },
+  "visualBrief": "Ten pairs of outward-leaning tied concrete arches, slender hangers, forked supports, a continuous deck and a helical pedestrian ramp.",
+  "size": [
+    1071.6000366210938,
+    40.34688949584961,
+    68.85646438598633
+  ],
+  "actualBounds": {
+    "min": [
+      -566.4000244140625,
+      -7,
+      -18.86811065673828
+    ],
+    "max": [
+      505.20001220703125,
+      33.34688949584961,
+      49.98835372924805
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X approximately east toward Boyle Heights, +Z approximately south",
+    "origin": "California Water Board project reference, near the river crossing at provisional local terrain datum"
+  },
+  "sourceFacts": {
+    "bridgeLengthMeters": 1066.8,
+    "nominalDeckWidthMeters": 30.48,
+    "pairsOfArches": 10,
+    "opened": 2022
+  },
+  "referencePages": [
+    "https://www.hntb.com/projects/sixth-street-viaduct-replacement/",
+    "https://www.hntb.com/press_release/project-fact-sheet-sixth-street-viaduct-replacement/",
+    "https://waterboards.ca.gov/losangeles/water_issues/programs/401_water_quality_certification/final_letters/Documents/2015/15-0166thStreetViaductReplacement.pdf#page=3"
+  ],
+  "materialMethod": "Metric shared concrete and metal surfaces with vertex tints. The observation glazing is local color.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -118.228517,
+      34.038676
+    ],
+    "heading": -0.068,
+    "elevationMeters": 0,
+    "source": "https://waterboards.ca.gov/losangeles/water_issues/programs/401_water_quality_certification/final_letters/Documents/2015/15-0166thStreetViaductReplacement.pdf#page=3",
+    "note": "The state project coordinate anchors the draft and the engineer’s west Arts District to east Boyle Heights description signs the deck. Actual bridge axis, span locations, grades, freeway clearance, ramp point and footings await the native standard map."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The overall bridge dimensions and ten arch pairs are documented. The individual stations, arch profiles, site-grade differences and ramp placement are estimated.",
+    "The bridge lighting ribbons, traffic, surrounding park program and other roadways are outside the model. Individual pier and road elevations await native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "paired-ribbon-arches",
+      "position": [
+        -110,
+        190,
+        770
+      ],
+      "lookAt": [
+        -24,
+        14,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "concrete-ties",
+      "position": [
+        -130,
+        51,
+        -124
+      ],
+      "lookAt": [
+        -25,
+        15,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "spiral-ramp",
+      "position": [
+        190,
+        39,
+        105
+      ],
+      "lookAt": [
+        190,
+        13,
+        6
+      ],
+      "fov": 47
+    },
+    {
+      "name": "arts-district-route",
+      "position": [
+        -435,
+        46,
+        58
+      ],
+      "lookAt": [
+        -40,
+        20,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9q5/sixth_street_viaduct_2022/models/bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 16,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_boardformed",
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "tower": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "deck": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.2
+          },
+          "stays": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.65,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35,
+            "metallic": 0.08
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 3.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8632,
+    "vertices": 22392,
+    "materials": 5,
+    "bytes": 913080,
+    "sha256": "sha256:26b784c8e5aa0d12511292fa4199daf160563f91c63c3633a5b96ca1eca42c2b"
+  }
+}

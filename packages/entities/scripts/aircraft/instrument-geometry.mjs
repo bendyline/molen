@@ -240,6 +240,17 @@ export function instrumentGeometry(parent, prefix) {
       [-0.75, 0.27],
     ].map(([x, y]) => [x * radius, y * radius, -0.002]);
     sheet(d, circle, black, [0, 0, -1], [hole]);
+    // The case round the drum: open at the face, capped behind. Without it a compass standing
+    // clear of a panel (the Bonanza's on the glareshield) showed its card band past the face.
+    // Two-sided: through the window the case's inside shows beside the card.
+    const caseDepth = 2 * r + 0.006,
+      caseMat = mat(`${prefix}-instrument-case`, '#101719', { side: T.DoubleSide });
+    d.add(
+      new T.CylinderGeometry(radius, radius, caseDepth, 32, 1, true).rotateX(Math.PI / 2),
+      caseMat,
+      [0, 0, caseDepth / 2 - 0.001],
+    );
+    d.add(new T.CircleGeometry(radius, 32), caseMat, [0, 0, caseDepth - 0.001]);
     d.ring(radius * 0.97, radius * 0.045, [0, 0, -0.004], d.metal);
     d.rod([0, radius * 0.27, -0.004], [0, radius * 0.1, -0.004], 0.0007, amber);
     d.text('TRUE', [0, -radius * 0.52, -0.004], radius * 0.14, Math.PI, ink, 'dial');

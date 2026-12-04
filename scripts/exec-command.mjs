@@ -4,7 +4,7 @@
 // On Windows this finds the file the command names, the way cmd.exe does, and runs a batch file
 // through cmd.exe with every argument quoted and caret-escaped (the scheme cross-spawn uses). An
 // .exe, and every command elsewhere, goes straight to Node.
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { delimiter, extname, join, resolve } from 'node:path';
 
@@ -61,4 +61,9 @@ export function execCommand(command, args = [], options = {}) {
 /** `spawnSync(command, args, options)`, including a Windows .cmd shim. */
 export function spawnCommand(command, args = [], options = {}) {
   return spawnSync(...invocation(command, args, options));
+}
+
+/** `spawn(command, args, options)`, including a Windows .cmd shim: the child, still running. */
+export function startCommand(command, args = [], options = {}) {
+  return spawn(...invocation(command, args, options));
 }

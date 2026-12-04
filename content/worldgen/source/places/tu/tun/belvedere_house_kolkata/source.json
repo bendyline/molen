@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.belvedere_house_kolkata",
+  "kind": "static-structure",
+  "title": "Belvedere House",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.belvedere_house_kolkata",
+        "output": "assets/places/tu/tun/belvedere_house_kolkata/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:10dff09ea07ca744b4353b47fbe7e34ce98fb09c2a971b4f7eea0e67383cd9d2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/belvedere-house.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "id": "kurilpa_bridge_brisbane",
+  "assetId": "molen.worldgen.structure.kurilpa_bridge_brisbane",
+  "title": "Kurilpa Bridge",
+  "category": "footbridge",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 153.0182517534,
+    "latitude": -27.4691856284
+  },
+  "visualBrief": "Slim pedestrian and cycling deck curving into its south-bank approach. Alternating white inclined masts, intersecting flying steel spars and cables, and deck canopy.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X follows the river crossing from the South Brisbane hairpin toward North Quay. +Z is the southeast side.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "osmWay": 47346485,
+    "bridgeAreaWay": 507447690,
+    "openedYear": 2009,
+    "documentedDeckWidthMeters": 6.5,
+    "documentedMainSpanMeters": 128,
+    "reportedProjectLengthMeters": 470,
+    "mappedCenterlineLengthMeters": 429.48
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://www.coxarchitecture.com.au/project/kurilpa-pedestrian-bridge/",
+    "https://www.openstreetmap.org/way/47346485",
+    "https://whc.unesco.org/en/statesparties/AU/",
+    "https://www.rcp.net.au/projects/kurilpa-bridge/",
+    "https://www.openstreetmap.org/way/507447690",
+    "https://www.tmr.qld.gov.au/-/media/busind/techstdpubs/Bridges-marine-and-other-structures/Options-for-Designers-of-Pedestrian-Cyclist-Bridges/Option_Design_Ped_Cyc_Bridges.pdf?la=en#page=36"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      153.0182517534,
+      -27.4691856284
+    ],
+    "heading": 0.33419548328633714,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/way/47346485",
+    "terrainReference": {
+      "anchor": [
+        153.0182517534,
+        -27.4691856284
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "Forty ordered OSM cycleway nodes retain the plan alignment and southern hairpin. Main crossing bearing derives from the long centerline segment. The route measures approximately 429 m within the way. The engineer’s approximately 470 m is the project length and includes approach details. Abutment and deck elevations remain provisional."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/r7/r7h/kurilpa_bridge_brisbane/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "support": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "cable": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.32
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.65,
+            "metallic": 0.28
+          },
+          "shade": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.81,
+            "metallic": 0.21
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Bridge structure and visible deck where the named centerline runs. Canopy details and mast y values are visual estimates. Ground contact at piers, riverside road clearance and where the ramps meet the adjoining cycleways remain draft."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        182,
+        133,
+        257
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        42,
+        436
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -191,
+        96,
+        -247
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        16,
+        450,
+        27
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    354.88287353515625,
+    40.653228759765625,
+    46.833879470825195
+  ],
+  "actualBounds": {
+    "min": [
+      -178.24554443359375,
+      0,
+      -21.218425750732422
+    ],
+    "max": [
+      176.6373291015625,
+      40.653228759765625,
+      25.615453720092773
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7376,
+    "vertices": 16552,
+    "materials": 5,
+    "bytes": 687752,
+    "sha256": "sha256:b669d778797453ee4f951cfb9e877d1d98ac562fefe4df05331a65967792c0a7"
+  }
+}

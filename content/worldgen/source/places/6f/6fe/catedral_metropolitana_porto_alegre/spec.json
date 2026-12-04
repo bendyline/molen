@@ -1,0 +1,288 @@
+{
+  "id": "catedral_metropolitana_porto_alegre",
+  "assetId": "molen.worldgen.structure.catedral_metropolitana_porto_alegre",
+  "title": "Catedral Metropolitana de Porto Alegre",
+  "category": "cathedral",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -51.23004195,
+    "latitude": -30.0339692
+  },
+  "sourceFacts": {
+    "municipalLengthMeters": 80,
+    "overallHeightMeters": 65,
+    "completed": 1986,
+    "mapBuildingRelation": 6229597
+  },
+  "visualBrief": "Tall central ribbed dome and lantern. Paired square towers framing the pediment and main entrance. Renaissance nave and broad transepts.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z points toward the Praça da Matriz plaza opening between the twin front towers. The exact pose follows retained map evidence.",
+    "origin": "Center of the retained dome outline, with a 45.35 m absolute World Explorer foundation datum."
+  },
+  "referencePages": [
+    "https://www.catedralpoa.com.br/arquitetura",
+    "https://www.catedralpoa.com.br/visitasmediadas",
+    "https://www.openstreetmap.org/way/419053911",
+    "https://www.openstreetmap.org/relation/6229597",
+    "https://www.openstreetmap.org/way/444048516"
+  ],
+  "geometrySource": "Original medium-fi cathedral body and an exterior plinth and approach fit to retained OpenStreetMap and native Mapzen relief.",
+  "limitations": [
+    "Visual exterior proportions and step heights approximate the references.",
+    "Native ground interpolation controls the open approach and outer walls."
+  ],
+  "qaCameras": [
+    {
+      "name": "principal façade and central dome",
+      "position": [
+        47,
+        43,
+        154
+      ],
+      "lookAt": [
+        0,
+        30,
+        20
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear plinth and transepts",
+      "position": [
+        -64,
+        43,
+        -137
+      ],
+      "lookAt": [
+        0,
+        28,
+        -4
+      ],
+      "fov": 46
+    },
+    {
+      "name": "front steps and entrance",
+      "position": [
+        0,
+        4.6,
+        70
+      ],
+      "lookAt": [
+        0,
+        4.9,
+        51
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6f/6fe/catedral_metropolitana_porto_alegre/models/catedral-metropolitana.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.1,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_granite",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_copper",
+            "slot": "roof",
+            "roughness": 0.77,
+            "metallic": 0.12
+          },
+          "tile": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "door": {
+            "graph": "wood_vertical",
+            "slot": "door",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark arched cathedral glazing",
+            "slot": "window",
+            "roughness": 0.43,
+            "metallic": 0.025
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.38,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_granite",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_copper",
+            "slot": "roof",
+            "roughness": 0.77,
+            "metallic": 0.12
+          },
+          "tile": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "door": {
+            "graph": "wood_vertical",
+            "slot": "door",
+            "roughness": 0.76,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark arched cathedral glazing",
+            "slot": "window",
+            "roughness": 0.43,
+            "metallic": 0.025
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "wall": {
+        "graph": "stone_granite",
+        "slot": "wall",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.81,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_copper",
+        "slot": "roof",
+        "roughness": 0.77,
+        "metallic": 0.12
+      },
+      "tile": {
+        "graph": "tile_ceramic",
+        "slot": "roof",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "door": {
+        "graph": "wood_vertical",
+        "slot": "door",
+        "roughness": 0.76,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "dark arched cathedral glazing",
+        "slot": "window",
+        "roughness": 0.43,
+        "metallic": 0.025
+      }
+    }
+  },
+  "size": [
+    49.08699989318848,
+    68.95823001861572,
+    83.60785102844238
+  ],
+  "actualBounds": {
+    "min": [
+      -24.756669998168945,
+      -3.9582300186157227,
+      -30.56785011291504
+    ],
+    "max": [
+      24.33032989501953,
+      65,
+      53.040000915527344
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2540,
+    "vertices": 5456,
+    "materials": 7,
+    "bytes": 231088,
+    "sha256": "sha256:a225e90ed0067bf7c12db88ec63a53d706c3885f8ec0d98722d6c80f51d90bd1"
+  }
+}

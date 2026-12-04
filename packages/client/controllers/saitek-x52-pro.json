@@ -1,0 +1,93 @@
+{
+  "format": "molen/controller@1",
+  "id": "saitek-x52-pro",
+  "name": "Saitek X52 Pro Flight Control System",
+  "maker": "Saitek",
+  "kind": "hotas",
+  "match": [
+    {
+      "vendor": "06a3",
+      "product": "0762"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "twist-rudder",
+      "label": "Twist rudder",
+      "type": "axis",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    },
+    {
+      "id": "throttle",
+      "label": "Throttle",
+      "type": "lever",
+      "usage": "z",
+      "role": "power"
+    },
+    {
+      "id": "rotary",
+      "label": "Rotary",
+      "type": "axis",
+      "usage": "rx"
+    },
+    {
+      "id": "rotary-2",
+      "label": "Rotary",
+      "type": "axis",
+      "usage": "ry"
+    },
+    {
+      "id": "slider",
+      "label": "Slider",
+      "type": "axis",
+      "usage": "slider"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/torvalds/linux/blob/master/drivers/hid/hid-ids.h",
+    "https://github.com/torvalds/linux/commit/77df710ba633dfb6c65c65cf99ea9e084a1c9933",
+    "https://github.com/nirenjan/libx52/blob/master/docs/specs/x52pro_hid_report.txt",
+    "https://github.com/nirenjan/libx52/blob/master/docs/specs/x52pro_controller_map.md",
+    "https://github.com/nirenjan/libx52/blob/master/kernel_module/hid-saitek-x52.c",
+    "https://linux-hardware.org/?id=usb:06a3-0762",
+    "https://support.logi.com/hc/en-ca/articles/360023177354",
+    "https://github.com/ankurkotwal/metarefcard/blob/main/resources-source/edrefcard/bindingsData.py",
+    "https://chromium.googlesource.com/chromium/src/+/main/device/gamepad/public/cpp/gamepad.h"
+  ],
+  "notes": "Stick and throttle are one USB HID device. Raw descriptor (libx52, 125 bytes): X, Y 10-bit (not 11-bit as on the X52), 2-bit pad, Rz 10-bit, Z / Rx / Ry / Slider 8-bit, Button 1-39, 5-bit pad, Hat switch (1-8, null), Game Controls Move Right/Left and Move Up/Down 4-bit for the mouse nub. The first 15 buttons match the X52; from 16 on the order differs from the X52 (libx52 kernel module remaps them). Manufacturer 'Saitek', product 'Saitek X52 Pro Flight Control System', bcdDevice 1.20 (linux-hardware dmesg); linux-hardware's name field shows 'X52 Professional H.O.T.A.S.', which may be the string on later Logitech-era units (unconfirmed). Same Linux quirk as the X52 for the nub axes. One mode button is presumably always held (inferred). Chrome caps a gamepad at 32 buttons (Gamepad::kButtonsLengthCap = 32), so HID buttons above 32 are not visible in Chrome. Chromium reports at most 32 buttons; buttons 33-39 are not available in a browser."
+}

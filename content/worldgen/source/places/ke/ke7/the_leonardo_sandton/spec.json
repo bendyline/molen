@@ -1,0 +1,196 @@
+{
+  "id": "the_leonardo_sandton",
+  "assetId": "molen.worldgen.structure.the_leonardo_sandton",
+  "title": "The Leonardo",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 28.05554,
+    "latitude": -26.1042
+  },
+  "visualBrief": "Tall rectangular glass-and-stone tower with a vertically framed lower shaft, pronounced upper setbacks and a glazed street podium.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X follows the Maude Street facade. +Z faces the public recessed lobby and Maude Street.",
+    "origin": "Native grade near the public lobby and the center of the mapped podium.",
+    "note": "Local +Z faces the modeled Maude Street lobby. The exact building axis remains open."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 227.9,
+    "completed": 2019,
+    "architectStoreys": 55,
+    "supplierReportedHeightMeters": 234
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.co-arc.com/the-leonardo/",
+    "https://www.skyscrapercenter.com/building/the-leonardo/22606",
+    "https://www.saint-gobain-africa.com/en/case-study/saint-gobains-innovative-solutions-transform-leonardo-sandton",
+    "https://static1.squarespace.com/static/5d5565a412cb0d0001034fbe/t/68ca9218725f441f6891ecda/1758106136913/Leonardo_digital.pdf#page=1",
+    "https://wa-uploads.profitroom.com/theleonardo/17254377941164_Leonardo_artworks.pdf#page=1",
+    "https://mapcarta.com/W851854196",
+    "https://whc.unesco.org/en/list/1676/maps/",
+    "https://www.openstreetmap.org/way/851854196",
+    "https://www.openstreetmap.org/way/851854197",
+    "https://www.openstreetmap.org/way/851854195"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      28.05554,
+      -26.1042
+    ],
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/851854196",
+    "sourceDocument": "site-reference.json",
+    "note": "The stepped tower and podium follow the two retained Leonardo building records. The recessed public-facing lobby looks toward Maude Street, while the adjacent complex and paths retain their viewer geometry.",
+    "heading": 0.429399763233967,
+    "elevationMeters": 1622.093301,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:0d2c54838459d93cf7d43598aaa74a403b93826dfd474eab7501e5a8e1fb6288"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ke/ke7/the_leonardo_sandton/models/stepped-leonardo.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "frame": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "plinth": {
+            "graph": "stone_travertine",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "reveal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.28,
+            "roughness": 0.6
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "tower glazing",
+            "slot": "window",
+            "metallic": 0.16,
+            "roughness": 0.25
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The facade, glazing and stair proportions use medium-fi exterior detail. The model uses the 227.9 m architectural height listed by the Skyscraper Center. The operator and glazing supplier also report 234 m."
+  ],
+  "qaCameras": [
+    {
+      "name": "full-tower",
+      "position": [
+        165,
+        121,
+        251
+      ],
+      "lookAt": [
+        0,
+        114,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "setback-crown",
+      "position": [
+        41,
+        206,
+        76
+      ],
+      "lookAt": [
+        0,
+        195,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "maude-lobby",
+      "position": [
+        31,
+        8,
+        69
+      ],
+      "lookAt": [
+        0,
+        22,
+        12
+      ],
+      "fov": 58
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    67.26049041748047,
+    228.60905891656876,
+    83.40194320678711
+  ],
+  "actualBounds": {
+    "min": [
+      -33.61423110961914,
+      -0.7090650200843811,
+      -37.701942443847656
+    ],
+    "max": [
+      33.64625930786133,
+      227.89999389648438,
+      45.70000076293945
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10058,
+    "vertices": 20116,
+    "materials": 5,
+    "bytes": 848128,
+    "sha256": "sha256:ff74201c4ac9c616ab5356ab956ec47e8e99e302fab2edd63967ab50a761dcd4"
+  }
+}

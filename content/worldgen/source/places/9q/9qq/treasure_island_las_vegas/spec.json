@@ -1,0 +1,129 @@
+{
+  "id": "treasure_island_las_vegas",
+  "assetId": "molen.worldgen.structure.treasure_island_las_vegas",
+  "title": "Treasure Island Hotel & Casino",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.171944,
+    "latitude": 36.125
+  },
+  "visualBrief": "Rose-terracotta hotel tower with an embracing curve and a plainer rear wing · Pale vertical window framing and taller central crown · Low waterfront frontage with the masted ship in Sirens’ Cove",
+  "size": [
+    179.93025588989258,
+    118.45000004768372,
+    268.18675231933594
+  ],
+  "actualBounds": {
+    "min": [
+      -137.2088623046875,
+      -3.450000047683716,
+      -92.87091064453125
+    ],
+    "max": [
+      42.72139358520508,
+      115,
+      175.3158416748047
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.openstreetmap.org/way/33959894",
+    "https://www.openstreetmap.org/way/27727145",
+    "https://www.openstreetmap.org/way/34009342",
+    "https://treasureisland.com/hotel/property-map",
+    "https://cdn.craft.cloud/e5c2b9ea-b8f1-4463-86d9-face683786c7/assets/102025_Ceremonies.pdf#page=1",
+    "https://www.pexels.com/photo/treasure-island-hotel-and-pirate-ship-in-las-vegas-36567833/",
+    "https://www.skyscrapercenter.com/building/treasure-island-hotel-casino/14139",
+    "https://commons.wikimedia.org/wiki/Category:Exterior_of_Treasure_Island_Hotel_and_Casino",
+    "https://www.cityfeet.com/cont/listing/3300-s-las-vegas-blvd-las-vegas-nv-89109/cs33842513"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.171944,
+      36.125
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "W33959894 casino and W27727145 guest tower, retained Sirens’ Cove water polygon and its independently mapped pedestrian bridge.",
+    "terrainElevation": 633.2,
+    "terrainBasis": "Standard World Explorer grade from retained original effective zoom-13 elevation.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/treasure_island_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 1.5,
+        "prune": true
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The waterfront ship is represented within the retained shoreline. Façade bays, dock scenery and the arrival canopy are medium-fi exterior approximations."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        -20.254195976257325,
+        3,
+        207.70328773498534
+      ],
+      "lookAt": [
+        -47.24373435974121,
+        22,
+        41.22246551513672
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14445,
+    "vertices": 29033,
+    "materials": 5,
+    "bytes": 1221764,
+    "sha256": "sha256:7ffed25298021d1acbaa07c62d952ac5bc696efe1f0624bac6a10817de2b0073"
+  }
+}

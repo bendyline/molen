@@ -106,7 +106,11 @@ near, 1,900 at medium distance and 950 for the rigid distant tier; the most deta
 1,200, and with every accessory worn at once within 9,700, 3,000 and 1,300. The six animal
 presets use about 4,100–6,500 near,
 2,100–2,900 medium and 1,100–1,500 distant triangles. The client
-picks a tier by camera distance unless `lod` pins one. Near humans include separate fingers
+picks a tier by camera distance unless `lod` pins one. For someone only ever seen from the chest
+up, `figureHusk(descriptor)` returns a husk: the rigid distant body cut off at the hip, 400 to 500
+triangles, with its origin at the eye (the point a vehicle seat names) and no skeleton, so a host
+can draw many of one look as instances. Ambient traffic draws the
+[people in its cars](ambient-life.md#people-in-cars) this way. Near humans include separate fingers
 with the default `hands: "fingers"`; `hands: "mitten"` keeps a joined finger silhouette. Medium
 and distant hands merge the fingers while retaining the thumb. Facial details and clothing
 use the canonical joint hierarchy, so gait, IK and attachment APIs are unchanged. The biped
@@ -266,9 +270,21 @@ Standing, a person shifts their weight onto one leg every few seconds with the f
 put, breathes, glances and nods, each from the figure's seed so a crowd is not in step. Seated,
 the hands rest on the thighs.
 
+Swimming (`swim`, only ever a forced mode or a host's choice) is at the surface: the figure's
+origin is a point on the water, with the collarbones just under it and the head above, the neck a
+little ahead of the origin and the legs trailing behind. Still, a person treads water, upright
+with the hands sculling and the legs eggbeating; at a swimming pace they swim a head-up
+breaststroke (glide, pull, kick), and past about 1.5 m/s a head-up front crawl, rolling toward
+the arm that pulls. The three blend by speed, and a stroke cycle covers `FIGURE_STROKE_LENGTH`
+(1.15) statures of water (`figureStrokeRate(rig, speed)` gives cycles a second, for a state's
+`strideRate`). A quadruped paddles low in the water with its head up. A host easing a figure
+between standing and swimming passes `water: { swim }` (0..1) to `evaluatePose`, and
+`water: { depth }` for a figure standing in deep water: from about mid-thigh it leans into it, and
+from the waist it holds its hands just clear of the surface.
+
 State is written only when something changes: speed is quantized to 0.05 m/s, the gait phase is
 anchored to a tick, so a steadily walking figure sends no deltas. `figureIntent.mode` forces a
-mode; `lookAt` aims the head at a point or an entity.
+mode (`swim` among them); `lookAt` aims the head at a point or an entity.
 
 Pedestrians in [ambient life](ambient-life.md) are figures moved this way: the ambient kernel
 writes their transform along footways and `speedSource: 'transform'` animates the gait. The Earth

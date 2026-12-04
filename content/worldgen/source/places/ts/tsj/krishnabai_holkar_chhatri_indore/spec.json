@@ -1,0 +1,242 @@
+{
+  "id": "krishnabai_holkar_chhatri_indore",
+  "assetId": "molen.worldgen.structure.krishnabai_holkar_chhatri_indore",
+  "title": "Krishnabai Holkar’s Chhatri",
+  "category": "cenotaph",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 75.85802,
+    "latitude": 22.71878
+  },
+  "visualBrief": "Raised riverside Holkar memorial, carved red sandstone arches and slender pillars around a lighter inner shrine and tiered dome.",
+  "size": [
+    15.199999809265137,
+    15.199999988079071,
+    14.362221717834473
+  ],
+  "actualBounds": {
+    "min": [
+      -7.599999904632568,
+      -0.44999998807907104,
+      -6.199999809265137
+    ],
+    "max": [
+      7.599999904632568,
+      14.75,
+      8.162221908569336
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominally faces the Khan River and Gangor Ghat",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Sahapedia’s documentation identifies the specific Krishnabai memorial and independently distinguishes its neighboring Holkar chhatris. Its captioned photo shows the raised pavilion and carved arches overlooking the Khan River.",
+    "The protected-monument record names Krishnabai’s chhatri separately. The image set shows red sandstone outer columns, decorative arch ribs, and the lighter shrine door.",
+    "Smart Cities conservation for the neighboring Hari Rao precinct documents that Gangor Ghat and the river are on the east side of that riverside precinct."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.sahapedia.org/sites/default/files/pdf/my-city-my-heritage/MCMH_Indore.pdf#page=13",
+    "https://commons.wikimedia.org/wiki/File:Chhatri_Of_Krishnabai_Holkar.jpg",
+    "https://smartnet.niua.org/content/6a2f0cce-9b39-4d4b-a0fc-966b7c0dd8c4",
+    "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Madhya_Pradesh/_Central_%26_West_Zone"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      75.85802,
+      22.71878
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Madhya_Pradesh/_Central_%26_West_Zone",
+    "orientationPolicy": "approximate-visualization",
+    "note": "State protected item S-MP-109 identifies Krishnabai’s specific pavilion. The river context supplies the documented east-facing direction. Exact pavilion shell, terrace grade and neighboring chhatri spacing still require the map geometry."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Pavilion height and sculpture are approximations of the visible exterior. The neighboring memorials, river masonry, ghats and interior fittings are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "sandstone-chhatri-and-domed-roof",
+      "position": [
+        24,
+        18,
+        30
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "carved-arcade-and-inner-shrine",
+      "position": [
+        -7,
+        4.9,
+        15
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        2
+      ],
+      "fov": 60
+    },
+    {
+      "name": "roof-and-riverside-base",
+      "position": [
+        -21,
+        22,
+        -29
+      ],
+      "lookAt": [
+        0,
+        6,
+        -2
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/tsj/krishnabai_holkar_chhatri_indore/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.9
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.89
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.83
+      },
+      "pale": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.76
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.83
+          },
+          "pale": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.89
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.83
+          },
+          "pale": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.76
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 7644,
+    "vertices": 15520,
+    "materials": 5,
+    "bytes": 653808,
+    "sha256": "sha256:3b59e861933deb2532866e7bd951487ba8bc5098b4fc0cb32f775515da655f51"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "id": "neuer_zollhof",
+  "assetId": "molen.worldgen.structure.neuer_zollhof",
+  "title": "Neuer Zollhof",
+  "category": "landmark",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.757708,
+    "latitude": 51.216197
+  },
+  "visualBrief": "Three nearby waterfront buildings lean in different directions, with dark brick at the west, polished steel in the center and white plaster at the east.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +X follows the west-to-east site across the three houses. Local -Z faces the harbour and local +Z the inland plaza.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Frank Gehry",
+    "realizationArchitect": "Beucker Maschlanka + Partner",
+    "inauguration": 1999,
+    "publishedEnsembleFloorAreaSquareMeters": 29000,
+    "publishedSiteAreaSquareMeters": 12500,
+    "publishedHeightRangeMeters": [
+      26,
+      50
+    ],
+    "sourceConstructionStoreyCounts": {
+      "westBrick": 12,
+      "centralSteel": 7,
+      "eastPlaster": 14
+    },
+    "materials": [
+      "Red brick",
+      "Stainless steel",
+      "White plaster"
+    ]
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.visitduesseldorf.de/en/attractions/gehry-bauten-gehry-buildings-c85302baba",
+    "https://www.baukunst-nrw.de/objekte/126-neuer-zollhof-am-medienhafen-gehry-bauten",
+    "https://www.projectadvance.de/files/downloads/1998%20beton%20Der%20neue%20Zollhof.pdf#page=2",
+    "https://architecture-history.org/books/Frank%20Gehry%20by%20Jason%20Miller.pdf#page=106",
+    "https://www.skyscrapercenter.com/complex/5696",
+    "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Neuer_Zollhof_--_2025_--_2547-8.jpg",
+    "https://architect-atlas.com/buildings/neuer-zollhof-dusseldorf/",
+    "https://www.acron.ch/fileadmin/downloads/press-releases/ACRON_Press-release_Purchase_Red_Gehry_Duesseldorf.pdf#page=1",
+    "https://whc.unesco.org/en/list/975/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      6.757708,
+      51.216197
+    ],
+    "heading": 0.139,
+    "groundModelY": 0,
+    "source": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Neuer_Zollhof_--_2025_--_2547-8.jpg",
+    "sourceDocument": "site-reference.json",
+    "note": "Dietmar Rabich’s named ensemble object point is within roughly 12 m of Architect Atlas. The contractor’s account and completion photographs distinguish the brick, steel and white groups and their connecting passages. The draft rotation faces the harbour from the ensemble point toward the geotagged 2025 panorama, with the building order fixed independently. Verify each individual native footprint and the plaza edge before activation."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u1h/neuer_zollhof/models/gehry-zollhof.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_flemish",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "stucco": {
+            "graph": "stucco",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.28,
+            "metallic": 0.46
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.49,
+            "metallic": 0.22
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.72,
+            "metallic": 0.04
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.21,
+            "metallic": 0.19
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers all three completed houses with their public gaps and immediate ground slabs. The river and Rhein promenade belong to the surrounding world.",
+    "The source heights differ between the construction and tall building catalogues. The route, tier proportions and placement follow the completion photographs and the construction account. Individual freeform elevations and window counts are approximations."
+  ],
+  "qaCameras": [
+    {
+      "name": "harbourfront-ensemble",
+      "position": [
+        -16,
+        41,
+        -112
+      ],
+      "lookAt": [
+        2,
+        15,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "inland-plaza",
+      "position": [
+        55,
+        11,
+        85
+      ],
+      "lookAt": [
+        2,
+        16,
+        1
+      ],
+      "fov": 68
+    },
+    {
+      "name": "polished-steel-casing",
+      "position": [
+        -24,
+        4.7,
+        -43
+      ],
+      "lookAt": [
+        1,
+        9,
+        -3
+      ],
+      "fov": 57
+    },
+    {
+      "name": "three-roof-profiles",
+      "position": [
+        -52,
+        105,
+        72
+      ],
+      "lookAt": [
+        0,
+        23,
+        -1
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    135.18479919433594,
+    49.75862121582031,
+    56.163705825805664
+  ],
+  "actualBounds": {
+    "min": [
+      -65,
+      0,
+      -28.163705825805664
+    ],
+    "max": [
+      70.18479919433594,
+      49.75862121582031,
+      28
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14006,
+    "vertices": 27928,
+    "materials": 7,
+    "bytes": 1177616,
+    "sha256": "sha256:42d59f0623e197133e13a41566b37cf691dac572431e405dc05ceb0d65ba2f9d"
+  }
+}

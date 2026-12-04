@@ -255,6 +255,70 @@ describe('terrain package semantic layer wiring', () => {
     expect(admitted.length).toBeGreaterThan(0);
     expect(new Set(admitted)).toEqual(new Set(['semantic-decode']));
   });
+  it('carries the coarse imagery classification beneath classification tiles only', async () => {
+    const square = {
+      outer: [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+      ] as [number, number][],
+    };
+    const localArchive: TerrainTileArchive = {
+      ...archive,
+      async getZxy() {
+        return { data: new Uint8Array([1]).buffer };
+      },
+    };
+    const decoded: number[] = [];
+    const decoder = {
+      decode(_data: Uint8Array, context: { content: string; address: { level: number } }) {
+        decoded.push(context.address.level);
+        const tile = createEmptyTerrainSemanticTile();
+        if (context.content === 'features') return tile;
+        // Zoom 7 classifies the ground; zoom 8 has one mapped park and nothing else.
+        tile.landcover =
+          context.address.level <= 7
+            ? [
+                { class: 'scrub', evidence: 'classified' as const, polygons: [square] },
+                { class: 'urban_area', evidence: 'classified' as const, polygons: [square] },
+              ]
+            : [{ class: 'park', polygons: [square] }];
+        return tile;
+      },
+    };
+    const run = async (classifiedCover?: false) => {
+      const seen: Record<string, string[]> = {};
+      const watch = (name: string) => ({
+        createTile(tile: ReturnType<typeof createEmptyTerrainSemanticTile>) {
+          seen[name] = tile.landcover.map((f) => f.class);
+          return undefined;
+        },
+      });
+      const opened = await createTerrainPackageSemanticLayers(descriptor(), {
+        landcoverArchive: localArchive,
+        featuresArchive: { ...localArchive },
+        decoder,
+        landcoverLayer: { renderer: watch('classification') },
+        featuresLayer: { renderer: watch('human-feature') },
+        ...(classifiedCover === false ? { classifiedCover } : {}),
+      });
+      for (const category of ['classification', 'human-feature'])
+        await opened.layers
+          .find((layer) => layer.category === category)
+          ?.createTile({
+            address: { level: 8, x: 1, z: 1 },
+            signal: new AbortController().signal,
+          } as TerrainPyramidTileLayerContext);
+      return seen;
+    };
+    expect(await run()).toEqual({
+      classification: ['scrub', 'park'],
+      'human-feature': ['park'],
+    });
+    expect(decoded).toContain(7);
+    expect(await run(false)).toEqual({ classification: ['park'], 'human-feature': ['park'] });
+  });
   it('keeps hydrology at every available level while bounding optional decoration', async () => {
     const opened = await createTerrainPackageSemanticLayers(descriptor(), {
       decoder: { decode: () => createEmptyTerrainSemanticTile() },
@@ -403,6 +467,71 @@ describe('terrain package semantic layer wiring', () => {
     ]);
   });
 
+  it('leaves a bridge outline out of the land both visual layers read, sidecars joined', async () => {
+    const pkg = descriptor();
+    if (pkg.landcover) pkg.landcover.source = { kind: 'pmtiles', path: 'land.pmtiles' };
+    const tiles: TerrainTileArchive = {
+      ...archive,
+      async getZxy() {
+        return { data: new Uint8Array([1]).buffer };
+      },
+    };
+    const seen: Record<string, string[]> = {};
+    const record = (name: string) => ({
+      createTile(tile: ReturnType<typeof createEmptyTerrainSemanticTile>) {
+        seen[name] = tile.landcover.map((feature) => feature.class);
+        return undefined;
+      },
+    });
+    const opened = await createTerrainPackageSemanticLayers(pkg, {
+      landcoverArchive: tiles,
+      featuresArchive: { ...tiles },
+      decoder: {
+        decode: (_data, context) => {
+          const tile = createEmptyTerrainSemanticTile();
+          // Level 8 tiles are 4 m across: a bridge across the middle, its outline along it (the
+          // basemap's pedestrian area) and a parking lot on the same ring beneath it, from
+          // separate sidecars.
+          const strip = {
+            outer: [
+              [0.05, 0.45],
+              [0.95, 0.45],
+              [0.95, 0.55],
+              [0.05, 0.55],
+            ] as [number, number][],
+          };
+          if (context.content === 'landcover')
+            tile.landcover.push(
+              { class: 'pedestrian', polygons: [strip] },
+              { class: 'parking', polygons: [strip] },
+            );
+          else
+            tile.transportation.push({
+              class: 'minor_road',
+              bridge: true,
+              lines: [
+                [
+                  [0, 0.5],
+                  [1, 0.5],
+                ],
+              ],
+            });
+          return tile;
+        },
+      },
+      landcoverLayer: { renderer: record('classification') },
+      featuresLayer: { renderer: record('human-feature') },
+    });
+    for (const category of ['classification', 'human-feature'])
+      await opened.layers
+        .find((layer) => layer.category === category)
+        ?.createTile({
+          address: { level: 8, x: 0, z: 0 },
+          signal: new AbortController().signal,
+        } as TerrainPyramidTileLayerContext);
+    expect(seen).toEqual({ classification: ['parking'], 'human-feature': ['parking'] });
+  });
+
   it('extends distant coverage through the available map levels and preserves explicit bounds', async () => {
     const opened = await createTerrainPackageSemanticLayers(descriptor(), {
       decoder: { decode: () => createEmptyTerrainSemanticTile() },
@@ -488,5 +617,71 @@ describe('terrain package semantic layer wiring', () => {
         featuresArchive: archive,
       }),
     ).rejects.toThrow(/supported profile or an explicit decoder/);
+  });
+  it('fits streets between their walls for the human features, unless told not to', async () => {
+    // Level 10 tiles are 256 m across: a trunk road through the middle, house fronts 4.5 m off
+    // its line on both sides.
+    const SIZE = 256;
+    const at = (east: number, south: number): [number, number] => [
+      0.5 + east / SIZE,
+      0.5 + south / SIZE,
+    ];
+    const decode = () => {
+      const tile = createEmptyTerrainSemanticTile();
+      tile.transportation.push({
+        class: 'major_road',
+        subclass: 'trunk',
+        lines: [[at(-120, 0), at(120, 0)]],
+      });
+      for (let x = -110; x + 8 <= 110; x += 9)
+        for (const [near, far] of [
+          [4.5, 14.5],
+          [-14.5, -4.5],
+        ] as const)
+          tile.buildings.push({
+            class: 'building',
+            polygons: [{ outer: [at(x, near), at(x + 8, near), at(x + 8, far), at(x, far)] }],
+          });
+      return tile;
+    };
+    const widths = async (streetFit: boolean | undefined) => {
+      let rendered: ReturnType<typeof createEmptyTerrainSemanticTile> | undefined;
+      const opened = await createTerrainPackageSemanticLayers(
+        {
+          ...descriptor(),
+          coordinateSpace: { kind: 'local', units: 'meters', bounds: [0, 0, 262144, 262144] },
+        },
+        {
+          decoder: { decode },
+          landcoverArchive: archive,
+          featuresArchive: {
+            async getHeader() {
+              return { minZoom: 2, maxZoom: 10, tileType: 1 };
+            },
+            async getZxy() {
+              return { data: new Uint8Array([1]).buffer };
+            },
+          },
+          ...(streetFit !== undefined ? { streetFit } : {}),
+          featuresLayer: {
+            renderer: {
+              createTile(tile) {
+                rendered = tile;
+                return undefined;
+              },
+            },
+          },
+        },
+      );
+      await opened.layers
+        .find((layer) => layer.category === 'human-feature')
+        ?.createTile({
+          address: { level: 10, x: 1, z: 0 },
+          signal: new AbortController().signal,
+        } as TerrainPyramidTileLayerContext);
+      return rendered?.transportation.map((feature) => [feature.subclass, feature.width]);
+    };
+    expect(await widths(undefined)).toEqual([['trunk', 7]]);
+    expect(await widths(false)).toEqual([['trunk', undefined]]);
   });
 });

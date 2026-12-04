@@ -1,0 +1,342 @@
+{
+  "id": "jakarta_international_velodrome",
+  "assetId": "molen.worldgen.structure.jakarta_international_velodrome",
+  "title": "Jakarta International Velodrome",
+  "wikidataId": "Q48732944",
+  "category": "velodrome",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 106.890078,
+    "latitude": -6.190972
+  },
+  "visualBrief": "Paired pale half-oval membrane shells with transverse seams over a luminous ribbed facade, red terracotta podium and raised concourse between planted earth berms.",
+  "sourceFacts": {
+    "heightMeters": 23,
+    "roofLengthMeters": 160,
+    "roofWidthMeters": 87,
+    "roofPanelsPublished": 20,
+    "membraneAreaSquareMetersPublished": 10000,
+    "cyclingTrackMetersPublished": 250
+  },
+  "actualBounds": {
+    "min": [
+      -80.17337799072266,
+      0,
+      -43.669986724853516
+    ],
+    "max": [
+      80.17337799072266,
+      23.03248405456543,
+      64
+    ]
+  },
+  "size": [
+    160.3467559814453,
+    23.03248405456543,
+    107.66998672485352
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the roof supplier measurements and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and membrane panels.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.coxarchitecture.com.au/project/jakarta-international-velodrome/",
+    "https://www.architen.com/projects/international-velodrome/",
+    "https://www.jakarta.go.id/jakarta-international-velodrome",
+    "https://poiesis.id/project/j-i-velodrome",
+    "https://sinar.big.go.id/Pencarian/Detail/129256",
+    "https://mapcarta.com/W29483769",
+    "https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2019PERGUB003194.pdf#page=7",
+    "https://wamsb-indonesia.org/wp-content/uploads/2024/12/INVITATION-2025-WAMSB-WORLD-CHAMPIONSHIPS-V03.pdf#page=5",
+    "https://whc.unesco.org/en/statesparties/id/",
+    "https://whc.unesco.org/en/tentativelists/6010/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      106.890078,
+      -6.190972
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/29483769",
+    "note": "The Jakarta land plan's north arrow and the event site plan's Jalan Pemuda entrance place the public approach south of the velodrome. Local +Z faces approximately south and +X follows the roof's roughly east–west long axis."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qq/qqu/jakarta_international_velodrome/models/velodrome.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "membrane": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.08
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "podium": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "polycarbonate": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.08,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.9
+            ],
+            "doubleSided": true
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.23
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "membrane": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.08
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "podium": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "polycarbonate": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.08,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.9
+            ],
+            "doubleSided": true
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.23
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "membrane": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.08
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "podium": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "polycarbonate": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.08,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.9
+            ],
+            "doubleSided": true
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.23
+          },
+          "lawn": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 160 by 87 by 23 m modeled envelope is estimated from the roof supplier's panel count, typical panel width and roof area together with credited aerial and approach photos.",
+    "The site plan and mapped point establish the approximate approach. The exact roof bearing, computed footprint overlap and terrain height require native map data.",
+    "The exterior includes the immediate raised approach. The track and spectator seating, site signage and the wider sports compound are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "pemuda-approach",
+      "position": [
+        94,
+        48,
+        116
+      ],
+      "lookAt": [
+        0,
+        9,
+        8
+      ],
+      "fov": 49
+    },
+    {
+      "name": "paired-roof-shells",
+      "position": [
+        -121,
+        125,
+        -90
+      ],
+      "lookAt": [
+        1,
+        10,
+        3
+      ],
+      "fov": 46
+    },
+    {
+      "name": "opposite-facade",
+      "position": [
+        112,
+        35,
+        -116
+      ],
+      "lookAt": [
+        0,
+        9,
+        -4
+      ],
+      "fov": 52
+    },
+    {
+      "name": "public-concourse",
+      "position": [
+        18,
+        6.7,
+        87
+      ],
+      "lookAt": [
+        0,
+        10,
+        39
+      ],
+      "fov": 70
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10676,
+    "vertices": 23340,
+    "materials": 7,
+    "bytes": 972332,
+    "sha256": "sha256:3f42c06881b3598e5c7d2eae7f56dc4c5904a32ff0ae7affb4e9c8541e0da98d"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-tfrp",
+  "name": "Thrustmaster T.Flight Rudder Pedals",
+  "maker": "Thrustmaster",
+  "kind": "pedals",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "b679"
+    }
+  ],
+  "controls": [
+    {
+      "id": "right-toe-brake",
+      "label": "Right toe brake",
+      "type": "pedal",
+      "usage": "x",
+      "role": "brake-right"
+    },
+    {
+      "id": "left-toe-brake",
+      "label": "Left toe brake",
+      "type": "pedal",
+      "usage": "y",
+      "role": "brake-left"
+    },
+    {
+      "id": "rudder-pedals",
+      "label": "Rudder pedals",
+      "type": "pedal",
+      "usage": "z",
+      "rest": "center",
+      "role": "yaw"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://ts.thrustmaster.com/download/accessories/manuals/TFRP/TFRP_User_Manual.pdf",
+    "https://ts.thrustmaster.com/download/accessories/pc/Utilities/ReleaseNotes-TRJ12-TRP_CalibrationTools-V2.12.pdf",
+    "https://github.com/walterschell/tflight4/issues/7",
+    "https://github.com/aboutflash/StarCitizen-WarthogScript/blob/master/script/tm/defines.tmh",
+    "https://github.com/aboutflash/StarCitizen-WarthogScript/blob/master/script/tm/target.tmh",
+    "https://forum.falcon-bms.com/post/9840",
+    "https://gitlab.com/flightgear/fgdata/-/blob/next/Input/Joysticks/ThrustMaster/T-Rudder.xml",
+    "https://github.com/ValveSoftware/Proton/issues/5126",
+    "https://github.com/ValveSoftware/steam-for-linux/issues/7800",
+    "https://github.com/libsdl-org/SDL/issues/7500",
+    "https://linux-hardware.org/?id=usb:044f-b679",
+    "https://linux-hardware.org/?id=usb:044f-b678",
+    "https://forums.flightsimulator.com/t/thrustmaster-tfrp-t-flight-rudder-axis-v-slider/619518"
+  ],
+  "notes": "USB dump: Vendor=044f ProdID=b679 Rev 1.10, Manufacturer 'Thrustmaster', Product 'T-Rudder'. Thrustmaster's adapter notes say that in AIRPLANE mode Windows names it T-Rudder. evtest on that device shows ABS_X, ABS_Y and ABS_Z only, each 0-1023, with no buttons. Both toe brakes rest at 1023 (released) and fall towards 0 when pressed, so a browser would read about +1 at rest. The rudder rests near 500, and pushing the left pedal lowers the value. TARGET agrees (TRPRIGHT = X, TRPLEFT = Y, TRUDDER = Z), and so do FlightGear's binding and the TARGET logs. EDRefCard labels X as the left pedal, which the dump contradicts. With 3 axes and no buttons, older udev/SDL on Linux classified it as an accelerometer (its by-id link ended '-event', not '-event-joystick'). When the pedals plug into other devices over RJ12: on the TWCS they appear as Rx (right brake), Ry (left brake) and the first Slider (rudder). On the TCA Quadrant they appear as Rx (right), Ry (left) and Slider1 (rudder). On the T.Flight Hotas 4/One the rudder is 'Slider 1' in 5/8-axis mode and is folded into Rz in 4/6-axis mode; the brake usages there are unconfirmed. One MSFS user with pedals on a throttle's RJ12 port saw the rudder as 'Slider 1' in joy.cpl (throttle model not stated). usb.ids and linux-hardware also list 044f:b678 'T.Flight Rudder Pedals'. No dump of it was found, so it may be another adapter mode or firmware (unconfirmed). The product id of CAR mode ('T-Pedals') was not found. TARGET can merge the pedals into the 'Thrustmaster Combined' virtual device."
+}

@@ -209,6 +209,10 @@ describe('map override declarations', () => {
         warehouse({ props: [{ id: 'p', model: 'builtin:box.gable', position: [0, 0] }] }),
       ],
       [
+        'builtin:box needs its size',
+        warehouse({ props: [{ id: 'p', model: 'builtin:box', position: [0, 0], scale: 2 }] }),
+      ],
+      [
         'kind must be',
         warehouse({ props: [{ id: 'p', kind: 'statue' as never, position: [0, 0] }] }),
       ],
@@ -223,6 +227,26 @@ describe('map override declarations', () => {
     expect(() => resolveMapOverride(warehouse({ minLevel: 30 }))).toThrow('"needle-warehouse"');
   });
 
+  it('takes a sized plain box as a prop: a fence panel or a post thinner than a building', () => {
+    const resolved = resolveMapOverride(
+      warehouse({
+        props: [
+          {
+            id: 'panel',
+            model: 'builtin:box',
+            position: [0, 10],
+            scale: [4, 2.4, 0.12],
+            color: '#D8C27A',
+          },
+        ],
+      }),
+    );
+    const panel = resolved.props.find((prop) => prop.featureId.endsWith('panel'));
+    expect(panel?.model).toBe('builtin:box');
+    expect(panel?.scale).toBe('4,2.4,0.12');
+    expect(panel?.color).toBe('#d8c27a');
+  });
+
   it('hashes what the map edit reads, and nothing a host adds beside it', () => {
     const base = resolveMapOverride(warehouse());
     const bundled = { ...warehouse(), actors: [{ id: 'guard' }], scene: { load: () => undefined } };
@@ -234,6 +258,291 @@ describe('map override declarations', () => {
     ).toBe(base.hash);
     expect(resolveMapOverride(warehouse({ clear: { roads: true } })).hash).not.toBe(base.hash);
     expect(resolveMapOverride(warehouse({ surface: 'paved' })).hash).not.toBe(base.hash);
+    // Ground patches, paths and a model's ground fit are part of the edit.
+    const patch = { id: 'g', surface: 'sand' as const, rect: { size: [5, 5] as [number, number] } };
+    expect(resolveMapOverride(warehouse({ ground: [patch] })).hash).not.toBe(base.hash);
+    const walk = {
+      id: 'p',
+      kind: 'footway' as const,
+      points: [
+        [0, 0],
+        [5, 5],
+      ] as [number, number][],
+    };
+    expect(resolveMapOverride(warehouse({ paths: [walk] })).hash).not.toBe(base.hash);
+    const model = { id: 'm', asset: 'a', position: [0, 0] as [number, number] };
+    expect(resolveMapOverride(warehouse({ models: [model] })).hash).not.toBe(
+      resolveMapOverride(
+        warehouse({ models: [{ ...model, ground: { footprint: [4, 4], fit: 'mean' } }] }),
+      ).hash,
+    );
+    // A scene by ref rides along as data, like the other bundles.
+    expect(
+      resolveMapOverride({ ...warehouse(), scene: { ref: 'ferris-wheel' } } as MapOverride).hash,
+    ).toBe(base.hash);
+    // Boards are part of the edit; a warehouse without any hashes as it did.
+    const sign = {
+      id: 's',
+      position: [0, 0] as [number, number],
+      size: [2, 1] as [number, number],
+      faces: [{ plate: '#ffffff', ink: '#000000', text: 'OPEN' }] as [
+        { plate: string; ink: string; text: string },
+      ],
+    };
+    expect(resolveMapOverride(warehouse({ boards: [] })).hash).toBe(base.hash);
+    expect(resolveMapOverride(warehouse({ boards: [sign] })).hash).not.toBe(base.hash);
+  });
+
+  it('resolves free-standing boards with their defaults, and rejects ones it cannot draw', () => {
+    const face = { plate: '#fbf8f1', ink: '#1f2a44', text: 'Harbor Park' };
+    const resolved = resolveMapOverride(
+      warehouse({
+        boards: [
+          { id: 'gate', position: [5, -20], size: [1.6, 1.1], faces: [face] },
+          {
+            id: 'mast',
+            position: [-5, -20],
+            heading: 0.5,
+            mount: 'pole',
+            size: [6, 3],
+            clearance: 5,
+            frame: '#AABBCC',
+            faces: [face, { ...face, text: 'This way' }],
+          },
+        ],
+      }),
+    );
+    expect(resolved.boards.map((b) => b.featureId)).toEqual([
+      'override:needle-warehouse:board.gate',
+      'override:needle-warehouse:board.mast',
+    ]);
+    expect(JSON.parse(resolved.boards[0]?.spec ?? '{}')).toEqual({
+      mount: 'stand',
+      width: 1.6,
+      height: 1.1,
+      clearance: 0.35,
+      frame: '#3a3f45',
+      faces: [face],
+    });
+    expect(JSON.parse(resolved.boards[1]?.spec ?? '{}')).toMatchObject({
+      mount: 'pole',
+      clearance: 5,
+      frame: '#aabbcc',
+    });
+    const board = (extra: object) =>
+      warehouse({
+        boards: [{ id: 'b', position: [0, 0], size: [2, 1], faces: [face], ...extra }] as never,
+      });
+    const cases: Array<[string, MapOverride]> = [
+      ['mount must be', board({ mount: 'kiosk' })],
+      ['size must be', board({ size: [20, 1] })],
+      ['clearance must be', board({ clearance: 12 })],
+      ['#rrggbb', board({ frame: 'grey' })],
+      ['one or two faces', board({ faces: [] })],
+      ['face 1', board({ faces: [{ plate: 'white', ink: '#000000' }] })],
+      [
+        'face 1',
+        board({
+          faces: [
+            {
+              ...face,
+              graphic: {
+                aspect: 1,
+                shapes: [
+                  {
+                    color: '#000000',
+                    points: [
+                      [0, 0],
+                      [2, 0],
+                      [1, 1],
+                    ],
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      ],
+      [
+        'at most 16 boards',
+        warehouse({
+          boards: Array.from({ length: 17 }, (_, i) => ({
+            id: `b${i}`,
+            position: [0, 0] as [number, number],
+            size: [1, 1] as [number, number],
+            faces: [face] as [typeof face],
+          })),
+        }),
+      ],
+    ];
+    for (const [message, override] of cases)
+      expect(() => resolveMapOverride(override), message).toThrow(message);
+  });
+
+  it('resolves ground patches, paths, a model ground fit and up to 1024 props', () => {
+    const resolved = resolveMapOverride(
+      warehouse({
+        ground: [
+          { id: 'sand', surface: 'sand', rect: { size: [20, 10] } },
+          // Half of it past the rectangle's east edge (x 40): cut there.
+          { id: 'lawn', surface: 'grass', rect: { center: [40, 0], size: [20, 10] } },
+        ],
+        paths: [
+          {
+            id: 'walk',
+            kind: 'footway',
+            points: [
+              [-60, 0],
+              [60, 0],
+            ],
+          },
+          {
+            id: 'drive',
+            kind: 'service',
+            points: [
+              [0, -20],
+              [0, 20],
+            ],
+            width: 4,
+          },
+        ],
+        models: [
+          {
+            id: 'wheel',
+            asset: 'host.wheel',
+            position: [0, 0],
+            ground: { footprint: [24, 12], fit: 'max' },
+          },
+          { id: 'kiosk', asset: 'host.kiosk', position: [5, 5], ground: 'origin' },
+        ],
+        props: Array.from({ length: 1024 }, (_, i) => ({
+          id: `p${i}`,
+          kind: 'bench' as const,
+          position: [(i % 32) - 16, Math.floor(i / 32) - 16] as [number, number],
+        })),
+      }),
+    );
+    expect(resolved.ground.map((patch) => [patch.featureId, patch.cover])).toEqual([
+      ['override:needle-warehouse:ground.sand', 'sand'],
+      ['override:needle-warehouse:ground.lawn', 'grass'],
+    ]);
+    // Mercator meters per frame meter at the Needle.
+    const k = 1 / Math.cos((NEEDLE[1] * Math.PI) / 180);
+    const planArea = (rings: readonly (readonly (readonly [number, number])[])[]): number =>
+      rings.reduce((sum, ring) => {
+        let twice = 0;
+        for (let i = 0; i < ring.length; i++) {
+          const a = ring[i] as readonly [number, number];
+          const b = ring[(i + 1) % ring.length] as readonly [number, number];
+          twice += a[0] * b[1] - b[0] * a[1];
+        }
+        return sum + Math.abs(twice / 2) / (k * k);
+      }, 0);
+    expect(planArea(resolved.ground[0]?.footprint ?? [])).toBeCloseTo(200, 1);
+    expect(planArea(resolved.ground[1]?.footprint ?? [])).toBeCloseTo(100, 1);
+    const cleared = resolved.clearedCover ?? [];
+    expect(cleared).toHaveLength(1);
+    // The rectangle less both patches: a hole for the sand, a notch for the lawn.
+    expect(planArea([cleared[0]?.outer ?? []]) - planArea(cleared[0]?.holes ?? [])).toBeCloseTo(
+      4800 - 300,
+      1,
+    );
+    expect(resolved.paths.map((path) => [path.featureId, path.class, path.subclass])).toEqual([
+      ['override:needle-warehouse:path.walk', 'path', 'footway'],
+      ['override:needle-warehouse:path.drive', 'minor_road', 'service'],
+    ]);
+    // Cut at the rectangle: 80 m of the 120 m walk.
+    const line = resolved.paths[0]?.lines[0] ?? [];
+    const first = line[0] as readonly [number, number];
+    const last = line.at(-1) as readonly [number, number];
+    expect(Math.hypot(last[0] - first[0], last[1] - first[1]) / k).toBeCloseTo(80, 6);
+    expect(resolved.paths[1]?.width).toBe(4);
+    expect(resolved.models[0]?.ground).toEqual({ footprint: [24, 12], fit: 'max' });
+    expect(resolved.models[1]?.ground).toBeUndefined();
+    expect(resolved.props).toHaveLength(1024);
+    // Without patches there is no separate cleared cover: the rectangle is it.
+    expect(resolveMapOverride(warehouse()).clearedCover).toBeUndefined();
+    expect(resolveMapOverride(warehouse()).ground).toEqual([]);
+    expect(resolveMapOverride(warehouse()).paths).toEqual([]);
+  });
+
+  it('rejects ground patches, paths and ground fits it cannot lay out', () => {
+    const two: [number, number][] = [
+      [0, 0],
+      [1, 1],
+    ];
+    const cases: Array<[string, Partial<MapOverride>]> = [
+      [
+        'at most 1024 props',
+        {
+          props: Array.from({ length: 1025 }, (_, i) => ({
+            id: `p${i}`,
+            kind: 'bench' as const,
+            position: [0, 0] as [number, number],
+          })),
+        },
+      ],
+      [
+        'unknown surface',
+        { ground: [{ id: 'g', surface: 'lava' as never, rect: { size: [5, 5] } }] },
+      ],
+      ['outline or a rect', { ground: [{ id: 'g', surface: 'sand' }] }],
+      ['rect.size', { ground: [{ id: 'g', surface: 'sand', rect: { size: [0, 5] } }] }],
+      [
+        'lies outside the area',
+        { ground: [{ id: 'g', surface: 'sand', rect: { center: [500, 0], size: [5, 5] } }] },
+      ],
+      [
+        'duplicate id "g"',
+        {
+          ground: [
+            { id: 'g', surface: 'sand', rect: { size: [5, 5] } },
+            { id: 'g', surface: 'grass', rect: { size: [6, 6] } },
+          ],
+        },
+      ],
+      ['kind must be', { paths: [{ id: 'p', kind: 'motorway' as never, points: two }] }],
+      ['2 to 256 points', { paths: [{ id: 'p', kind: 'footway', points: [[0, 0]] }] }],
+      ['width must be', { paths: [{ id: 'p', kind: 'footway', points: two, width: 0 }] }],
+      [
+        'lies outside the area',
+        {
+          paths: [
+            {
+              id: 'p',
+              kind: 'path',
+              points: [
+                [100, 100],
+                [120, 100],
+              ],
+            },
+          ],
+        },
+      ],
+      [
+        'ground must be',
+        {
+          models: [
+            { id: 'm', asset: 'a', position: [0, 0], ground: { footprint: [0, 4], fit: 'max' } },
+          ],
+        },
+      ],
+      [
+        'ground must be',
+        {
+          models: [
+            {
+              id: 'm',
+              asset: 'a',
+              position: [0, 0],
+              ground: { footprint: [4, 4], fit: 'highest' as never },
+            },
+          ],
+        },
+      ],
+    ];
+    for (const [message, extra] of cases)
+      expect(() => resolveMapOverride(warehouse(extra)), message).toThrow(message);
   });
 
   it('accepts the same documents the schema does, and rejects the same', () => {
@@ -244,10 +553,74 @@ describe('map override declarations', () => {
       validate('map-overrides', doc([{ ...warehouse(), actors: [{ id: 'guard', figure: {} }] }]))
         .ok,
     ).toBe(true);
+    // Ground patches, paths, a model's ground fit and a scene by ref are data too.
+    const placed = {
+      ...warehouse({
+        ground: [{ id: 'sand', surface: 'sand', rect: { center: [10, 10], size: [8, 6] } }],
+        paths: [
+          {
+            id: 'walk',
+            kind: 'footway',
+            points: [
+              [-30, 0],
+              [30, 0],
+            ],
+            width: 2,
+          },
+        ],
+        models: [
+          { id: 'm', asset: 'a', position: [0, 0], ground: { footprint: [24, 12], fit: 'max' } },
+        ],
+      }),
+      scene: {
+        ref: 'molen.dioramas/ferris-wheel',
+        config: { speed: 2, palette: { top: '#ffffff' } },
+        position: [12, -4],
+        yaw: 0.5,
+        groundFootprint: [12, 6],
+        enterDistance: 300,
+        exitDistance: 400,
+        holdDistance: 1200,
+      },
+    };
+    expect(validate('map-overrides', doc([placed])).ok).toBe(true);
     for (const bad of [
       doc([{ ...warehouse(), color: 'red' }]),
       doc([warehouse({ buildings: [{ id: 'x' }] })]),
       doc([warehouse(), warehouse()]),
+      // What the map edit refuses, the schema refuses.
+      doc([
+        {
+          ...placed,
+          paths: [
+            {
+              id: 'p',
+              kind: 'path',
+              points: [
+                [500, 0],
+                [600, 0],
+              ],
+            },
+          ],
+        },
+      ]),
+      doc([{ ...placed, ground: [{ id: 'g', surface: 'lava', rect: { size: [4, 4] } }] }]),
+      // A scene is a ref and its placement, nothing else: a loader cannot be written down.
+      doc([{ ...placed, scene: { ...placed.scene, load: 'scene.json' } }]),
+      doc([{ ...placed, scene: { ...placed.scene, ref: 'Ferris Wheel' } }]),
+      doc([{ ...placed, scene: { ...placed.scene, exitDistance: 200 } }]),
+      doc([{ ...placed, scene: { ...placed.scene, holdDistance: 300 } }]),
+      doc([{ ...placed, scene: { position: [0, 0] } }]),
+      doc([
+        {
+          ...placed,
+          props: Array.from({ length: 1025 }, (_, i) => ({
+            id: `p${i}`,
+            kind: 'bench',
+            position: [0, 0],
+          })),
+        },
+      ]),
     ])
       expect(validate('map-overrides', bad).ok).toBe(false);
   });

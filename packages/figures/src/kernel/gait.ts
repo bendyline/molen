@@ -114,7 +114,8 @@ function j(rig: FigureRig, name: string): number {
   return rig.index[name] ?? -1;
 }
 
-function turnForearm(rig: FigureRig, buf: PoseBuffer, side: string, angle: number): void {
+/** Roll a forearm about its own length (see `forearmRoll`): the palm turns, the wrist stays. */
+export function turnForearm(rig: FigureRig, buf: PoseBuffer, side: string, angle: number): void {
   const hand = rig.joints[j(rig, `hand.${side}`)];
   if (!hand) return;
   rotateJoint(
@@ -256,7 +257,7 @@ function placeLeg(
 }
 
 /** Set the trunk from figure-space rotations of the pelvis, spine, chest, neck and head. */
-function placeTrunk(
+export function placeTrunk(
   rig: FigureRig,
   buf: PoseBuffer,
   hips: Quat,
@@ -987,7 +988,11 @@ export function fallPose(rig: FigureRig, buf: PoseBuffer, seconds = 0, seed = 0)
 }
 
 /** A joint's figure-space position and rotation under a pose buffer (the root translation left out). */
-function jointFrame(rig: FigureRig, buf: PoseBuffer, index: number): { pos: Vec3; rot: Quat } {
+export function jointFrame(
+  rig: FigureRig,
+  buf: PoseBuffer,
+  index: number,
+): { pos: Vec3; rot: Quat } {
   const chain: number[] = [];
   for (let k = index; k >= 0; k = rig.joints[k]?.parent ?? -1) chain.push(k);
   let pos: Vec3 = [0, 0, 0];

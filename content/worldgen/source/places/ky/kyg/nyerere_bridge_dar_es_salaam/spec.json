@@ -1,0 +1,186 @@
+{
+  "id": "nyerere_bridge_dar_es_salaam",
+  "assetId": "molen.worldgen.structure.nyerere_bridge_dar_es_salaam",
+  "title": "Mwalimu Nyerere Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 39.29952,
+    "latitude": -6.85923
+  },
+  "visualBrief": "Long creek crossing with pale twin tapering centerline pylons, narrow cable fans and the pair of elevated road approaches.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +X points approximately east toward Kigamboni across Kurasini Creek."
+  },
+  "sourceFacts": {
+    "bridgeLengthMeters": 680,
+    "mainSpanMeters": 200,
+    "deckWidthMeters": 32,
+    "principalTowers": 2,
+    "openingYear": 2016
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.nssf.go.tz/pages/daraja-la-nyerere",
+    "https://www.crecg.com/zgztywz/core_business/overseas_business/2025021110100884387/index.html",
+    "https://www.ikulu.go.tz/documents/press-releases?page=34",
+    "https://www.thecitizen.co.tz/tanzania/news/national/kigamboni-bridge-collects-sh66-8-billion-in-six-years-3851544",
+    "https://commons.wikimedia.org/wiki/File:Nyerere_Bridge_detail,_Kigamboni_MC.jpg",
+    "https://mapcarta.com/W531717143",
+    "https://whc.unesco.org/en/statesparties/tz/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      39.29952,
+      -6.85923
+    ],
+    "heading": -0.062,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/531717143",
+    "sourceDocument": "site-reference.json",
+    "note": "The named crossing way identifies the Kurasini–Vijibweni structure. NSSF documents the Kurasini and Kigamboni approach sequence. The current near-east draft axis follows that published sequence and a geotagged view from the Kigamboni approach. Confirm pier centers, heading and both abutments against native linework before enabling replacement."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ky/kyg/nyerere_bridge_dar_es_salaam/models/kurasini-twin-stays.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "pier": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "tower": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "stay": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.37,
+            "roughness": 0.59
+          },
+          "rail": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.28,
+            "roughness": 0.61
+          },
+          "road": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.92
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "crossing-and-approaches",
+      "position": [
+        192,
+        100,
+        466
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "single-plane-stays",
+      "position": [
+        31,
+        15,
+        107
+      ],
+      "lookAt": [
+        73,
+        33,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "kurasini-pale-towers",
+      "position": [
+        -193,
+        99,
+        -263
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    680,
+    76.52456665039062,
+    32
+  ],
+  "actualBounds": {
+    "min": [
+      -340,
+      0,
+      -16
+    ],
+    "max": [
+      340,
+      76.52456665039062,
+      16
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3876,
+    "vertices": 7608,
+    "materials": 3,
+    "bytes": 322772,
+    "sha256": "sha256:5831c454fe1a854d6070730d9c454d85cff12449976746e1ea0624b57d583374"
+  }
+}

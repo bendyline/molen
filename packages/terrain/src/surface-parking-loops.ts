@@ -11,6 +11,7 @@ export function parkingRoad(road: SurfaceRoad): boolean {
   const f = road.feature;
   return (
     road.kind === 'service' &&
+    !road.alley &&
     !f.bridge &&
     !f.tunnel &&
     (f.layer ?? 0) === 0 &&

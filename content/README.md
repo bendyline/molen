@@ -107,8 +107,8 @@ molen pack verify dist-packs/molen.worldgen.default-<hash>.zip
 
 The world explorer stages the content libraries into `examples/world-explorer/public/packs/`
 (with an `index.json`) during production `build` or the explicit `pnpm dev:content` command.
-Normal development reuses those packs; `pnpm dev:prepare` restores the repository assets and
-packages content for first-time setup. It and the docs site use a small worldgen core plus
+`pnpm dev` repackages only the packs whose files here changed since they were built;
+`pnpm dev:prepare` restores the repository assets and packages content for first-time setup. It and the docs site use a small worldgen core plus
 bounded geographic model archives. The core retains sidecars and style metadata; archive routes
 load a model's archive on demand through the host's fetch function. Hosts need HTTP Range
 support for selective network reads; a server returning a full-file response still works but
@@ -138,7 +138,9 @@ MOLEN_PACKS=content/worldgen:content/earth molen worldgen preview --out preview.
 - `node content/sounds/tools/fetch.mjs` then `node content/sounds/tools/build.mjs` rebuild
   `sounds/audio/`, `sounds.soundbank.json` and `NOTICE.md` from `sounds/sources.json` (needs ffmpeg);
   see [sounds/README.md](sounds/README.md).
-- `node scripts/build-fonts.mjs` writes `earth/fonts/` (vector fonts and the sign glyph atlas) and
+- `node scripts/build-fonts.mjs` writes `earth/fonts/` (vector fonts and the sign glyph atlas,
+  with its display faces and the pictograms of `scripts/sign-icons.mjs`) and
   each `glyphs-*/glyphs/` region atlas; `node scripts/build-glyph-charset.mjs kyoto
   content/glyphs-kyoto/source/charset.json` first refreshes Kyoto's character set from its map
-  extract. Both take `--check`.
+  extract. Both take `--check`. `node scripts/sign-sheet.mjs --icons` and `--signs` draw review
+  sheets of the pictograms and of sample storefront signs into `.artifacts/signs/`.

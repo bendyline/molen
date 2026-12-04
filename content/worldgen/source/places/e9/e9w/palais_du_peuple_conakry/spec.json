@@ -1,0 +1,218 @@
+{
+  "id": "palais_du_peuple_conakry",
+  "assetId": "molen.worldgen.structure.palais_du_peuple_conakry",
+  "title": "Palais du Peuple",
+  "category": "civic building",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -13.69233,
+    "latitude": 9.51997
+  },
+  "visualBrief": "Use the photographed deep four-post portico and raised terrace with paired stairs. Off-white roof and structural tiers, darker recessed glazing, repeated precast breeze-block panels, hall wings and shallow rooftop pavilion. Omit the nearby esplanade memorial from this mesh.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The broad model +Z portico faces the esplanade to the northeast on the draft. Published map points give a central anchor. Native review must confirm the actual corner controls and stairs clear the approaching plaza."
+  },
+  "sourceFacts": {
+    "constructionYear": 1967,
+    "layout": "Raised entrance with twin stairs and pierced concrete screens",
+    "architect": "Chen Dengao"
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://documents1.worldbank.org/curated/en/411921610623937270/pdf/Cadre-de-Gestion-Environnementale-et-Sociale-Actualise.pdf#page=28",
+    "https://aroundus.com/p/7643369-palais-du-peuple",
+    "https://commons.wikimedia.org/wiki/File:Entre_principal_du_palais_du_peuple_conakry.jpg",
+    "https://commons.wikimedia.org/wiki/File:Conakry-palaisdupeuple.JPG",
+    "https://mapcarta.com/fr/W750297730"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -13.69233,
+      9.51997
+    ],
+    "heading": 2.45,
+    "groundModelY": 0,
+    "source": "https://aroundus.com/p/7643369-palais-du-peuple",
+    "sourceDocument": "site-reference.json",
+    "note": "The broad model +Z portico faces the esplanade to the northeast on the draft. Published map points give a central anchor. Native review must confirm the actual corner controls and stairs clear the approaching plaza. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/e9/e9w/palais_du_peuple_conakry/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "concrete_panel",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "concrete_plain",
+        "slot": "trim",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "rail": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.76,
+        "metallic": 0.15
+      },
+      "paving": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.52,
+        "metallic": 0.12,
+        "name": "Blue green recessed glazing"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "rail": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.76,
+            "metallic": 0.15
+          },
+          "paving": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.52,
+            "metallic": 0.12,
+            "name": "Blue green recessed glazing"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        93,
+        49,
+        126
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -103,
+        58,
+        -126
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        22,
+        14,
+        53
+      ],
+      "lookAt": [
+        0,
+        10,
+        23
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    108.80000305175781,
+    22.790000915527344,
+    73.64999771118164
+  ],
+  "actualBounds": {
+    "min": [
+      -54.400001525878906,
+      0,
+      -36.79999923706055
+    ],
+    "max": [
+      54.400001525878906,
+      22.790000915527344,
+      36.849998474121094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2282,
+    "vertices": 4564,
+    "materials": 5,
+    "bytes": 194944,
+    "sha256": "sha256:2d618c977f53f82ce8f34c85b56fc3095e0bde059c937a5f90a689c4c74c163f"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "id": "maison_du_peuple_ouagadougou",
+  "assetId": "molen.worldgen.structure.maison_du_peuple_ouagadougou",
+  "title": "Maison du Peuple",
+  "category": "theatre",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -1.5236,
+    "latitude": 12.37219
+  },
+  "visualBrief": "A rounded low auditorium with a warm patterned brick entrance, two small stone elephants, and rows of pale ventilation pyramids over the concrete roof.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the modeled entry. Its actual compass bearing remains provisional.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "openingYear": 1965,
+    "areaSquareMeters": 2300,
+    "publishedCapacity": 2500,
+    "minimumPublishedVentilators": 40
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://whc.unesco.org/en/tentativelists/6939/",
+    "https://globe-reporters.org/Manger-avec-les-mains-n-est-pas-malpoli-au-Burkina-Faso.html",
+    "https://mapcarta.com/W312542369"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -1.5236,
+      12.37219
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/312542369",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W312542369 identifies the separately named auditorium shell. Verify the photographed facade orientation against current native mapping."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ef/efn/maison_du_peuple_ouagadougou/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.85
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.76
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56,
+            "metallic": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model uses forty roof lanterns. Perimeter dimensions, porch heights, sculpture geometry and distribution of lanterns are interpreted from visible proportions."
+  ],
+  "qaCameras": [
+    {
+      "name": "Front and characteristic silhouette",
+      "position": [
+        56,
+        27,
+        72
+      ],
+      "lookAt": [
+        0,
+        8,
+        2
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite elevated view",
+      "position": [
+        -45,
+        57,
+        48
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "Entrance detail",
+      "position": [
+        0,
+        8.5,
+        63
+      ],
+      "lookAt": [
+        0,
+        5.3,
+        18
+      ],
+      "fov": 43
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    55.2599983215332,
+    13.15000019222498,
+    60.75545692443848
+  ],
+  "actualBounds": {
+    "min": [
+      -27.6299991607666,
+      -0.10000000149011612,
+      -27.6299991607666
+    ],
+    "max": [
+      27.6299991607666,
+      13.050000190734863,
+      33.125457763671875
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3476,
+    "vertices": 6632,
+    "materials": 5,
+    "bytes": 283796,
+    "sha256": "sha256:ee20f3ac0deb9c781e1911f8129a27105e42ee9d877be271b3668a25052b967e"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sharp_centre_for_design",
+  "kind": "static-structure",
+  "title": "Rosalie Sharp Centre for Design",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sharp_centre_for_design",
+        "output": "assets/places/dp/dpz/sharp_centre_for_design/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cadb83fc252cf84d53fbaf8b76ae8edc0399a652a48f9ff44a295f04df017842"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/sharp-centre.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

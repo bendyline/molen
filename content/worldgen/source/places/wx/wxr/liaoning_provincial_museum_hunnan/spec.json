@@ -1,0 +1,313 @@
+{
+  "id": "liaoning_provincial_museum_hunnan",
+  "assetId": "molen.worldgen.structure.liaoning_provincial_museum_hunnan",
+  "title": "Liaoning Provincial Museum, Hunnan building",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 123.454444,
+    "latitude": 41.675833
+  },
+  "visualBrief": [
+    "Wide overhanging horizontal roof tiers",
+    "Long shaded glass bands and pale stone walls",
+    "Low stone forecourt, shallow stairs and central roof court"
+  ],
+  "sourceFacts": {
+    "heightMeters": 24,
+    "aboveGroundFloors": 3,
+    "totalBuiltAreaSquareMeters": 100013,
+    "courtyard": true,
+    "ageIdentity": "2015–2018 Hunnan complex"
+  },
+  "actualBounds": {
+    "min": [
+      -106.5999984741211,
+      0,
+      -73.5999984741211
+    ],
+    "max": [
+      106.5999984741211,
+      24,
+      84
+    ]
+  },
+  "size": [
+    213.1999969482422,
+    24,
+    157.5999984741211
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.mct.gov.cn/whzx/qgwhxxlb/ln/201505/t20150518_780389.htm",
+    "https://www.jshngj.com/article-6660-8684.html",
+    "https://www.bw10000.com/article/443",
+    "https://you.ctrip.com/sight/shenyang155/9238.html",
+    "https://fr.wikipedia.org/wiki/Mus%C3%A9e_provincial_du_Liaoning",
+    "https://zh.wikipedia.org/wiki/%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86%E7%AB%99",
+    "https://www.amap.com/place/B00181CCPS"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      123.454444,
+      41.675833
+    ],
+    "heading": -0.77,
+    "groundModelY": 0,
+    "source": "https://fr.wikipedia.org/wiki/Mus%C3%A9e_provincial_du_Liaoning",
+    "note": "The government places the new museum on the northeast of Hunnan Central Square. Draft +Z southwest toward that public forecourt. The anchor uses the Hunnan building point near the named metro station with its museum exit, and excludes an inconsistent separate general pin."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wx/wxr/liaoning_provincial_museum_hunnan/models/museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.89
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.16,
+        "roughness": 0.36
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.24,
+        "roughness": 0.57
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.84
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.36
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.24,
+            "roughness": 0.57
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.36
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.24,
+            "roughness": 0.57
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.16,
+            "roughness": 0.36
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.24,
+            "roughness": 0.57
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Contractor roof height and count were used. The lateral scale, roof recess and entry elevations are photo-based estimates.",
+    "Original downtown museum sites and neighboring Hunnan public buildings are outside the model.",
+    "Native footprint and terrain require in-world review."
+  ],
+  "qaCameras": [
+    {
+      "name": "public-court",
+      "position": [
+        113,
+        94,
+        246
+      ],
+      "lookAt": [
+        0,
+        12,
+        8
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roof-court",
+      "position": [
+        -160,
+        205,
+        -167
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "stepped-entry",
+      "position": [
+        39,
+        10,
+        101
+      ],
+      "lookAt": [
+        0,
+        9,
+        55
+      ],
+      "fov": 50
+    },
+    {
+      "name": "glazing-and-eaves",
+      "position": [
+        129,
+        21,
+        -77
+      ],
+      "lookAt": [
+        86,
+        13,
+        -51
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3492,
+    "vertices": 6984,
+    "materials": 5,
+    "bytes": 296556,
+    "sha256": "sha256:9d0cec5d5ad3f9e82aca63db1b5916d52cfc33a0f18df4bbf2cf9ba33d9964e3"
+  }
+}

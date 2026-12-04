@@ -47,6 +47,8 @@ export const TERRAIN_GRADE_SEPARATION: Readonly<Record<TerrainGradeFamily, numbe
 const FREE_CLEARANCE: Readonly<Record<TerrainGradeFamily, number>> = { road: 6, rail: 6, path: 3 };
 /** A clipped or dangling end is taken to carry on as structure for this many meters. */
 const FREE_END_DEPTH = 120;
+/** Meters between a deck's end and a tunnel's within which the deck lands at the portal. */
+const PORTAL_JOIN = 0.5;
 /** No inferred deck stands higher than this above the profile its ends give it. */
 const MAX_RISE = 30;
 /** Meters a deck may rise above where it would stand alone to stay level with one beside it. */
@@ -79,6 +81,12 @@ const JUNCTION_REACH = 8;
 const LIFT_EPSILON = 0.02;
 /** Lift (m) at which a climbing road's cross-section has left the ground's crossfall behind. */
 const FLAT_LIFT = 0.6;
+/**
+ * Share of its class's grade by which a deck may fall steeper than the line between the ends of
+ * its span, where that line is steep: what brings it back to the line after a crossing or the
+ * ground has lifted it. A span less steep than the rest of its class's grade keeps that grade.
+ */
+const STEEP_SPAN_MARGIN = 0.5;
 
 export interface GradeSeparationOptions {
   /**
@@ -105,6 +113,14 @@ export interface GradeSeparationOptions {
    * `TerrainBridgeProfileSample.anchor`.
    */
   anchored?: boolean;
+  /**
+   * Where tunnels open, in the frame of `features` (tile-normalized): a deck that ends at one
+   * lands on the ground there, as a bore's floor begins at the ground at its portal
+   * (tunnel-portals.ts). Tunnels take no part in the grading, so such an end was free and held a
+   * clearance over the ground, a wall over the tunnel's mouth. Default: the ends of the tunnels
+   * among `features` and `context`.
+   */
+  portals?: readonly TerrainSemanticPoint[];
   /**
    * Called with the profile of every way that was given one, the context's ways among them
    * (which are not returned): what this pass made of the roads around `features` as well as
@@ -264,9 +280,11 @@ class Heap {
  * - Decks whose paving overlaps (carriageways mapped closer than they are wide, a ramp where
  *   it merges) are one surface, level with each other; decks a little apart are level as far
  *   as a few meters' difference goes.
- * - A deck falls away from that height no faster than its class allows, and where it reaches
- *   its end still raised, the roads joined to it there carry the rest of the descent, each at
- *   its own grade. Such a road fits beneath every deck that passes over it: it never lifts one.
+ * - A deck falls away from that height no faster than its class allows, or, between ends that
+ *   stand farther apart than that grade covers, as steeply as the line between them and a margin
+ *   more. Where it reaches its end still raised, the roads joined to it there carry the rest of
+ *   the descent, each at its own grade. Such a road fits beneath every deck that passes over
+ *   it: it never lifts one.
  * - Decks that no heights can satisfy (each must clear the other, or is tied to it, before it
  *   has the length to fall a story) are given another arrangement: a crossing turned over,
  *   two decks no longer held level, or at the last a crossing on the level.
@@ -607,6 +625,40 @@ export function* gradeTransportSeparationSteps(
     for (const other of links[node] ?? []) visit(other, 0);
   };
 
+  // --- Where tunnels open: a deck that ends at a portal lands on the ground there. ---
+  const portalCells = new Map<number, [number, number][]>();
+  const addPortal = (u: number, v: number): void => {
+    const x = u * tileSize,
+      z = v * tileSize;
+    const key = (Math.floor(x) + 0x2000000) * 0x4000000 + Math.floor(z) + 0x2000000;
+    const list = portalCells.get(key);
+    if (list) list.push([x, z]);
+    else portalCells.set(key, [[x, z]]);
+  };
+  if (options.portals) for (const [u, v] of options.portals) addPortal(u, v);
+  else
+    for (const list of [features, context])
+      for (const feature of list) {
+        if (!feature.tunnel) continue;
+        for (const line of feature.lines) {
+          const first = line[0],
+            last = line.at(-1);
+          if (first) addPortal(first[0], first[1]);
+          if (last && line.length > 1) addPortal(last[0], last[1]);
+        }
+      }
+  /** Whether a tunnel opens within half a meter of a node (a shared map node, or nearly). */
+  const atPortal = (node: number): boolean => {
+    if (portalCells.size === 0) return false;
+    const x = xs[node] as number,
+      z = zs[node] as number;
+    for (let i = Math.floor(x) - 1; i <= Math.floor(x) + 1; i++)
+      for (let j = Math.floor(z) - 1; j <= Math.floor(z) + 1; j++)
+        for (const [px, pz] of portalCells.get((i + 0x2000000) * 0x4000000 + j + 0x2000000) ?? [])
+          if (Math.hypot(px - x, pz - z) <= PORTAL_JOIN) return true;
+    return false;
+  };
+
   // --- Decks: spans between the roads at their ends. ---
   const depth = new Float64Array(nodeCount).fill(Number.POSITIVE_INFINITY);
   /**
@@ -614,8 +666,19 @@ export function* gradeTransportSeparationSteps(
    * at the landing itself (see `sampleOf`): that of the landing nearest along the structure.
    */
   const seat = new Float64Array(nodeCount);
+  /**
+   * For each deck node, whether the landing nearest along the structure is a tunnel's portal.
+   * The bore's floor begins at the ground graded here, not at the ground a tile draws: a deck
+   * moved onto the drawn ground there (see `sampleOf`) stood a step below the tunnel's mouth.
+   */
+  const portalSide = new Uint8Array(nodeCount);
   /** The ground at a node itself, not leveled along its way. */
   const spot = (node: number): number => groundAt(xs[node] as number, zs[node] as number, 0, 0);
+  /**
+   * Grade (m/m) at which a deck falls from each station to the next, where that is steeper than
+   * its class allows (see `STEEP_SPAN_MARGIN`); zero elsewhere.
+   */
+  const steeper = new Float64Array(nodeCount);
   const component = new Int32Array(nodeCount).fill(-1);
   let components = 0;
   for (const seed of ways) {
@@ -645,7 +708,7 @@ export function* gradeTransportSeparationSteps(
       return root;
     };
     const fixed = new Map<number, number>();
-    const sources: { node: number; start: number; seat: number }[] = [];
+    const sources: { node: number; start: number; seat: number; portal: boolean }[] = [];
     for (const node of members) {
       const joined = links[node];
       if (!joined && !isEnd(node)) continue;
@@ -664,6 +727,10 @@ export function* gradeTransportSeparationSteps(
         landing = floorOf(other);
         on = other;
       }
+      // An end at a tunnel's portal lands on the ground there, where the bore's road begins: the
+      // ground at the portal itself, since the ground leveled along the way reads the hill.
+      const portal = landing === Number.NEGATIVE_INFINITY && isEnd(node) && atPortal(node);
+      if (portal) landing = spot(node) + wayAt(node).lift;
       const free = landing === Number.NEGATIVE_INFINITY && !links[node];
       if (free) landing = groundOf(node) + FREE_CLEARANCE[wayAt(node).family];
       if (landing === Number.NEGATIVE_INFINITY) continue;
@@ -673,6 +740,7 @@ export function* gradeTransportSeparationSteps(
         node,
         start: free ? FREE_END_DEPTH : 0,
         seat: on >= 0 && options.anchored ? groundOf(on) - spot(node) : 0,
+        portal,
       });
     }
     // How far along the structure each point is from the ground.
@@ -681,6 +749,7 @@ export function* gradeTransportSeparationSteps(
       if (source.start >= (depth[source.node] as number)) continue;
       depth[source.node] = source.start;
       seat[source.node] = source.seat;
+      portalSide[source.node] = source.portal ? 1 : 0;
       heap.push(source.node, -source.start);
     }
     while (heap.size) {
@@ -692,6 +761,7 @@ export function* gradeTransportSeparationSteps(
         if (next >= (depth[other] as number)) return;
         depth[other] = next;
         seat[other] = seat[node] as number;
+        portalSide[other] = portalSide[node] as number;
         heap.push(other, -next);
       });
     }
@@ -753,6 +823,16 @@ export function* gradeTransportSeparationSteps(
           from +
             ((to - from) * ((along[node] as number) - (along[span.from] as number))) / span.length,
         );
+      // Where its ends lie so far apart that its class's grade would hardly bring it back to the
+      // line between them (a viaduct down a hillside), the deck is as steep as that line, and
+      // steeper by a margin to come back to it after whatever lifted it. Held to its class, it
+      // could not come down: it reached its lower end stories up, and the streets there climbed
+      // to meet it.
+      const grade = wayAt(span.from).grade;
+      const rate = Math.abs(to - from) / span.length + grade * STEEP_SPAN_MARGIN;
+      if (rate > grade)
+        for (let node = span.from; node < span.to; node++)
+          steeper[node] = Math.max(steeper[node] as number, rate);
     }
     for (const node of members) {
       const way = wayAt(node);
@@ -1294,6 +1374,18 @@ export function* gradeTransportSeparationSteps(
     crossing.queued = true;
     waiting.push(crossing);
   };
+  /** Grade at which a deck falls from `node` to `other`, the next station along its way. */
+  const fallBetween = (node: number, other: number): number =>
+    Math.max(wayAt(node).grade, steeper[Math.min(node, other)] as number);
+  /** Steepest grade at which a deck falls to either side of `node`. */
+  const fallAt = (node: number): number => {
+    const way = wayAt(node);
+    return Math.max(
+      way.grade,
+      steeper[node] as number,
+      node > way.first ? (steeper[node - 1] as number) : 0,
+    );
+  };
   /** Deck heights before decks side by side are leveled with each other. */
   let alone: Float64Array | undefined;
   // What last raised each node: the node it took its height from, how (0 along its way or
@@ -1360,11 +1452,11 @@ export function* gradeTransportSeparationSteps(
     for (let head = 0; head < queue.length; head++) {
       const node = queue[head] as number;
       queued[node] = 0;
-      const way = wayAt(node);
       const value = heightOf(node);
+      const fall = fallAt(node);
       neighbors(node, (other, length) => {
         if (!wayAt(other).bridge) return;
-        raise(other, length === 0 ? value : value - way.grade * length, node, 0);
+        raise(other, length === 0 ? value : value - fallBetween(node, other) * length, node, 0);
       });
       // One surface with the deck abreast of it. The two stations are seldom square across
       // from each other: a deck gives the other what it would give its own station that far
@@ -1375,7 +1467,7 @@ export function* gradeTransportSeparationSteps(
           const other = level[i] as number;
           if (parted.size > 0 && parted.has(pairKey(wayOf[node] as number, wayOf[other] as number)))
             continue;
-          raise(other, value - way.grade * (level[i + 1] as number), node, 1);
+          raise(other, value - fall * (level[i + 1] as number), node, 1);
         }
       // Level with the deck beside it, but only so far above where it stood alone: twins
       // differ by decimeters, while a ramp's switchback legs run side by side a story apart.
@@ -1386,7 +1478,7 @@ export function* gradeTransportSeparationSteps(
           raise(
             other,
             Math.min(
-              value - way.grade * (near[i + 1] as number),
+              value - fall * (near[i + 1] as number),
               (alone[other] as number) + BESIDE_ALLOWANCE,
             ),
             node,
@@ -1558,7 +1650,7 @@ export function* gradeTransportSeparationSteps(
       const upper = ways[crossing.upper] as Way;
       let raised = false;
       held(upper, crossing.at, crossing.hold + rounding, (node, beyond) => {
-        if (raise(node, need - upper.grade * beyond, by, 3, crossing.meeting)) raised = true;
+        if (raise(node, need - fallAt(node) * beyond, by, 3, crossing.meeting)) raised = true;
       });
       if (raised && rearranging) {
         const cycle = chasing(crossing, by);
@@ -1970,7 +2062,7 @@ export function* gradeTransportSeparationSteps(
     const need = below + crossing.separation;
     const upper = ways[crossing.upper] as Way;
     held(upper, crossing.at, crossing.hold, (node, beyond) => {
-      raise(node, need - upper.grade * beyond, by, 3, crossing.meeting);
+      raise(node, need - fallAt(node) * beyond, by, 3, crossing.meeting);
     });
   }
   clear(false);
@@ -1984,7 +2076,7 @@ export function* gradeTransportSeparationSteps(
       for (let i = 0; i < level.length; i += 2) {
         const other = level[i] as number;
         if (parted.has(pairKey(wayOf[node] as number, wayOf[other] as number))) continue;
-        const least = heightOf(node) - wayAt(node).grade * (level[i + 1] as number);
+        const least = heightOf(node) - fallAt(node) * (level[i + 1] as number);
         if (heightOf(other) < least - 1e-6) height[other] = least;
       }
     }
@@ -2024,7 +2116,8 @@ export function* gradeTransportSeparationSteps(
       ...(options.anchored
         ? {
             ground: way.bridge ? spot(node) + (seat[node] as number) : groundOf(node),
-            anchor: way.bridge ? 1 - reach * reach * (3 - 2 * reach) : 1,
+            // Not where it lands at a portal: the bore's floor is not moved either.
+            anchor: way.bridge ? (portalSide[node] ? 0 : 1 - reach * reach * (3 - 2 * reach)) : 1,
           }
         : {}),
     };

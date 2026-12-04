@@ -32,6 +32,10 @@
       "types": "./dist/client.d.mts",
       "default": "./dist/client.mjs"
     },
+    "./sites": {
+      "types": "./dist/sites.d.mts",
+      "default": "./dist/sites.mjs"
+    },
     "./workers/elevation": {
       "types": "./dist/workers/elevation.d.mts",
       "default": "./dist/workers/elevation.mjs"
@@ -76,7 +80,8 @@
     "@bendyline/molen-terrain": "workspace:*",
     "@bendyline/molen-worldgen": "workspace:*",
     "@bendyline/molen-worldgen-earth": "workspace:*",
-    "@bendyline/molen-dioramas": "workspace:*"
+    "@bendyline/molen-dioramas": "workspace:*",
+    "zod": "catalog:"
   },
   "peerDependencies": {
     "@bendyline/molen-client": "workspace:*",

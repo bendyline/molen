@@ -84,9 +84,9 @@ describe('ordinary regional architecture', () => {
       levelBelowMax: 0,
     };
     for (const [regionId, family, wall, roof] of [
-      ['us.southwest', 'southwestern', 'stucco', 'tile_ceramic'],
+      ['us.southwest', 'southwestern', 'stucco', 'tile_barrel'],
       ['us.pnw', 'north_american', 'siding', 'shingle_asphalt'],
-      ['jp', 'east_asian', 'stucco', 'tile_ceramic'],
+      ['jp', 'east_asian', 'stucco', 'tile_pantile'],
     ]) {
       const region = atlas.regions.find((r) => r.id === regionId);
       if (!region) throw new Error(`Missing ${regionId}`);
@@ -174,9 +174,9 @@ describe('ordinary regional architecture', () => {
   });
 
   it('covers every architectural atlas region, with a conservative worldwide fallback', () => {
-    // Thirty-two profiles, each repeating the explicit precedents ahead of its own rules;
-    // still a bounded shared metadata payload.
-    expect(gzipSync(bytes).length).toBeLessThan(70_000);
+    // Thirty-nine profiles, each repeating the explicit precedents ahead of its own rules;
+    // still a bounded shared metadata payload (84 KB: about 2.2 KB a family).
+    expect(gzipSync(bytes).length).toBeLessThan(90_000);
     for (const region of atlas.regions) {
       const profile = library.select({ regionId: region.id }).architectureProfile;
       expect(profile, region.id).toBeDefined();
@@ -219,6 +219,15 @@ describe('ordinary regional architecture', () => {
         /\.commercial$/,
       );
       expect(selected(region, ['place_of_worship', 'building'])).toMatch(/\.worship$/);
+      // A park's buildings are its pavilions, cafes and museums at any size, not houses.
+      expect(selected(region, ['building'], { context: 'park' })).toMatch(/\.civic$/);
+      expect(selected(region, ['yes'], { context: 'theme_park', areaM2: 30 })).toMatch(/\.civic$/);
+      expect(selected(region, ['building'], { context: 'zoo', areaM2: 2000 })).toMatch(/\.civic$/);
+      expect(selected(region, ['building', 'attached'], { context: 'recreation_ground' })).toMatch(
+        /\.civic$/,
+      );
+      // A park keeper's lodge the map types as a house stays one.
+      expect(selected(region, ['house'], { context: 'park' })).toMatch(/\.detached$/);
       expect(selected(region, ['yes'], { context: 'industrial' })).toMatch(/\.industrial$/);
       expect(selected(region, ['yes'], { context: 'farmyard' })).toMatch(/\.farm$/);
       expect(selected(region, ['cowshed'])).toMatch(/\.farm$/);
@@ -280,8 +289,8 @@ describe('ordinary regional architecture', () => {
     const styles = Object.values(pack.archstyles).filter((style) =>
       style.id.startsWith('molen.worldgen.regional.'),
     );
-    // 32 families: five uses in three facade rhythms, four in one.
-    expect(styles).toHaveLength(32 * (5 * 3 + 4));
+    // 39 families: five uses in three facade rhythms, four in one.
+    expect(styles).toHaveLength(39 * (5 * 3 + 4));
     for (const style of styles) {
       const build = () => {
         const builder = new MeshBufferBuilder();

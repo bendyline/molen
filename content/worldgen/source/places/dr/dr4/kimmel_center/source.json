@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kimmel_center",
+  "kind": "static-structure",
+  "title": "Kimmel Center for the Performing Arts",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kimmel_center",
+        "output": "assets/places/dr/dr4/kimmel_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46ad6d88b117c400a0fa46894293f169e845f78f251018066cf640b10b8a0179"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/kimmel.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

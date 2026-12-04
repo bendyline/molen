@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.pandit_dindayal_upadhyay_indoor_stadium",
+  "kind": "static-structure",
+  "title": "Pandit Dindayal Upadhyay Indoor Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.pandit_dindayal_upadhyay_indoor_stadium",
+        "output": "assets/places/te/teg/pandit_dindayal_upadhyay_indoor_stadium/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2f34307e72864efdaf311dbb1ac1850b92267e377d220a4de0c6dd307f176d9b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/athwalines-bronze-arena.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

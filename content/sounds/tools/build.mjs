@@ -73,6 +73,17 @@ function shape(sound, clip) {
   if (clip.duration !== undefined) input.push('-t', String(clip.duration + x));
   const filters = [];
   if (clip.highpass !== undefined) filters.push(`highpass=f=${clip.highpass}`);
+  // Rolls off a recording's top (12 dB per octave above `lowpass` Hz): a close turbine's whine
+  // and hiss, which over an engine's drone read as a jet.
+  if (clip.lowpass !== undefined) filters.push(`lowpass=f=${clip.lowpass}`);
+  if (clip.evenLevel !== undefined) {
+    // A slow automatic gain (Gaussian over about `evenLevel` seconds) takes out a pass-by's rise
+    // or fall before the loop is joined, so it does not swell and drop back at every repeat.
+    // Pitch is untouched: pick a window that holds its pitch (tools/drift.mjs).
+    const frameMs = 200;
+    const gauss = 2 * Math.round((clip.evenLevel * 1000) / frameMs / 2) + 1;
+    filters.push(`dynaudnorm=f=${frameMs}:g=${gauss}:p=0.95:m=30:r=0.2:b=1`);
+  }
   if (sound.kind === 'loop' && x > 0) {
     filters.push(
       `asplit=2[s1][s2];[s1]atrim=start=${x},asetpts=PTS-STARTPTS[a];[s2]atrim=end=${x},asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=${x}:c1=qsin:c2=qsin`,
@@ -89,8 +100,9 @@ function encode(sound, clip, src, dest) {
   const bitrate = channels === 1 ? '64k' : '96k';
   const { input, filters } = shape(sound, clip);
   const padding = clip.loopPadding ?? 0;
-  if (padding && (sound.kind !== 'loop' || !clip.crossfade || !clip.duration))
-    throw new Error('loopPadding requires a crossfaded loop with an explicit duration');
+  // A periodic clip (tools/synth.mjs) loops without a crossfade: it already joins seamlessly.
+  if (padding && (sound.kind !== 'loop' || !(clip.crossfade || clip.periodic) || !clip.duration))
+    throw new Error('loopPadding requires a crossfaded or periodic loop with an explicit duration');
   const pre = filters.length > 0 ? `${filters.join(',')},` : '';
   const base = [...input, '-i', src];
   let norm;
@@ -201,7 +213,10 @@ for (const [id, sound] of Object.entries(sources.sounds)) {
   if (first.clip.start !== undefined || first.clip.duration !== undefined)
     edits.push(`trimmed from ${first.clip.start ?? 0}s`);
   if (first.clip.crossfade) edits.push(`${first.clip.crossfade}s crossfade loop`);
+  if (first.clip.periodic) edits.push('periodic loop');
   if (first.clip.highpass) edits.push(`${first.clip.highpass} Hz high-pass`);
+  if (first.clip.lowpass) edits.push(`${first.clip.lowpass} Hz low-pass`);
+  if (first.clip.evenLevel) edits.push(`level evened over ${first.clip.evenLevel}s`);
   edits.push(
     sound.kind === 'oneshot'
       ? 'peak-normalized'
@@ -238,6 +253,7 @@ for (const [id, sound] of Object.entries(sources.sounds)) {
       url: origin.page,
       author: origin.author,
       title: origin.title,
+      ...(origin.synth ? { generator: `tools/synth.mjs ${origin.synth}` } : {}),
       notes: edits.join(', '),
     },
   };

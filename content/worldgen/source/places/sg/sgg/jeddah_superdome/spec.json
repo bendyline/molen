@@ -1,0 +1,191 @@
+{
+  "id": "jeddah_superdome",
+  "assetId": "molen.worldgen.structure.jeddah_superdome",
+  "title": "Jeddah Superdome",
+  "category": "events arena",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 39.149086889,
+    "latitude": 21.748542194
+  },
+  "visualBrief": "Low, pale freestanding geodesic dome with fine triangular roof seams and low perimeter access additions.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local X is east–west to the operator's west and east docks. Local +Z faces south."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 46,
+    "outerDiameterMeters": 220,
+    "insideDiameterMeters": 210,
+    "opened": 2021
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://jeddahsuperdome.com/",
+    "https://jeddahsuperdome.com/accessibility/",
+    "https://www.guinnessworldrecords.com/world-records/632532-largest-geodesic-dome",
+    "https://www.losbergerdeboer.com/global/cases/event-space/jeddah-superdome-saudi-arabia/",
+    "https://en.wikipedia.org/wiki/Jeddah_Super_Dome",
+    "https://whc.unesco.org/en/list/1361/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      39.149086889,
+      21.748542194
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "datum": "terrain",
+    "source": "https://en.wikipedia.org/wiki/Jeddah_Super_Dome",
+    "sourceDocument": "site-reference.json",
+    "note": "The published center identifies the freestanding dome west of King Abdullah Sports City, distinct from the main stadium. The operator confirms paired west and east docks. Their exact facade positions, the remaining bays and the native footprint require survey."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sg/sgg/jeddah_superdome/models/shallow-geodesic-roof.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.8
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.14,
+            "roughness": 0.61
+          },
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.42,
+            "roughness": 0.56
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed dome entrance glazing",
+            "slot": "window",
+            "metallic": 0.24,
+            "roughness": 0.3
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "shallow-dome-and-annexes",
+      "position": [
+        146,
+        74,
+        176
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "triangular-roof-and-perimeter",
+      "position": [
+        77,
+        14,
+        123
+      ],
+      "lookAt": [
+        0,
+        15,
+        22
+      ],
+      "fov": 58
+    },
+    {
+      "name": "geodesic-cap-from-above",
+      "position": [
+        -115,
+        185,
+        -168
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    248.83999633789062,
+    46,
+    219.9753875732422
+  ],
+  "actualBounds": {
+    "min": [
+      -124.41999816894531,
+      0,
+      -109.9876937866211
+    ],
+    "max": [
+      124.41999816894531,
+      46,
+      109.9876937866211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7912,
+    "vertices": 21558,
+    "materials": 5,
+    "bytes": 874280,
+    "sha256": "sha256:1e80ee9d0a9fa570d07c2efb1c61c0c98f91f601b4771544d951fd11ef114a43"
+  }
+}

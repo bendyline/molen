@@ -136,6 +136,12 @@ certify road continuity, terrain contact or completed visual review.
 Two separate [reusable map models](../map-structures/) provide a traditional smock windmill
 and modern wind turbine. The Earth pack contains explicit rules for supported map tags and
 classes. These generic models are additional assets, not replacements for named candidates.
+Three park attractions live beside them for hosts that build their own places:
+[a Victorian bandstand](../map-structures/attraction_bandstand/README.md),
+[a tiered fountain](../map-structures/attraction_fountain/README.md) and
+[a square pavilion](../map-structures/attraction_pavilion/README.md), all from
+`packages/worldgen/scripts/generate-attraction-structures.mjs`. No map rule selects them; a host
+places one by asset id, for example as a map override's model.
 
 ## Examples of distinctive landmark geometry
 

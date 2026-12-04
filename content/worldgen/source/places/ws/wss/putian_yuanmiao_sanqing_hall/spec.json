@@ -1,0 +1,190 @@
+{
+  "id": "putian_yuanmiao_sanqing_hall",
+  "assetId": "molen.worldgen.structure.putian_yuanmiao_sanqing_hall",
+  "title": "Yuanmiao Temple Sanqing Hall",
+  "category": "temple",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 119.01316,
+    "latitude": 25.43822
+  },
+  "visualBrief": "A low historic Taoist hall with deep flared dark tile eaves, carved roof ridges, red-timber post rhythm and a pale stone entrance terrace.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the hall terrace. Confirm the principal hall outline, public entry order and main courtyard grade."
+  },
+  "sourceFacts": {
+    "modelScope": "principal Sanqing Hall only"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202605/t20260519_7149311.htm",
+    "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202305/t20230506_6163597.htm",
+    "https://www.fjdaily.com/app/content/2021-04/08/content_986766.html",
+    "https://mapcarta.com/W891176492",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      119.01316,
+      25.43822
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/891176492",
+    "sourceDocument": "site-reference.json",
+    "note": "Published coordinates and arch evidence identify the Licheng District of Putian, independent of Quanzhou's same-name district. The Way covers the temple site and the main hall requires a final placement fit."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wss/putian_yuanmiao_sanqing_hall/models/putian-yuanmiao-sanqing-hall.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "base": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.93
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.89
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "deep-temple-roof",
+      "position": [
+        50,
+        25,
+        74
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "hall-portico",
+      "position": [
+        18,
+        6,
+        37
+      ],
+      "lookAt": [
+        0,
+        6,
+        5
+      ],
+      "fov": 55
+    },
+    {
+      "name": "roof-ridges-and-terrace",
+      "position": [
+        -40,
+        51,
+        -59
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    38.400001525878906,
+    17.248035430908203,
+    32.19999980926514
+  ],
+  "actualBounds": {
+    "min": [
+      -19.200000762939453,
+      0,
+      -13.199999809265137
+    ],
+    "max": [
+      19.200000762939453,
+      17.248035430908203,
+      19
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4002,
+    "vertices": 10124,
+    "materials": 6,
+    "bytes": 416196,
+    "sha256": "sha256:a27bbe814ee29b5e173c6edee9ca412d2e68ed443cba6d20e682354b6752cf89"
+  }
+}

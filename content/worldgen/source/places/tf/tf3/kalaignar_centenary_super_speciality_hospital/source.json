@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kalaignar_centenary_super_speciality_hospital",
+  "kind": "static-structure",
+  "title": "Kalaignar Centenary Super Speciality Hospital",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kalaignar_centenary_super_speciality_hospital",
+        "output": "assets/places/tf/tf3/kalaignar_centenary_super_speciality_hospital/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e172a3650903b2331e74a723abe029e26432486d18693759e4584482cd1f9fa4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

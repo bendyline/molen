@@ -1,0 +1,335 @@
+{
+  "id": "kohan_ceram_central_office",
+  "assetId": "molen.worldgen.structure.kohan_ceram_central_office",
+  "title": "Kohan Ceram Central Office",
+  "category": "office",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 51.3147,
+    "latitude": 35.74429
+  },
+  "visualBrief": "A compact terracotta office with two continuous perforated elevations, deep staggered window and planted voids, and a recessed showroom entrance.",
+  "sourceFacts": {
+    "heightMeters": 24.76,
+    "publishedAboveGroundFloors": 5,
+    "publishedPlotSquareMeters": 213,
+    "publishedGrossAreaSquareMeters": 1050,
+    "publishedScreenSetbackMeters": 0.6,
+    "completionYear": 2019
+  },
+  "actualBounds": {
+    "min": [
+      -7.269999980926514,
+      0,
+      -7.650000095367432
+    ],
+    "max": [
+      7.349999904632568,
+      24.760000228881836,
+      8.359999656677246
+    ]
+  },
+  "size": [
+    14.619999885559082,
+    24.760000228881836,
+    16.009999752044678
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the screened west facade and +X faces the screened south facade",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the architect-published envelope, photographed window recesses and brick screen.",
+  "materialMethod": "Metric UVs for shared fired-clay and concrete surfaces, modeled screen perforations and local tinted glazing.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_stack",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://worldarchitecture.org/architecture-projects/hvvne/kohan-ceram-central-office-building-project-pages.html",
+    "https://www.archdaily.com/943931/kohan-ceram-building-hooba-design",
+    "https://caoi.ir/en/projects/item/1472-kohan-ceram-central-office-building-tehran-hooba-design-hooman-balazadeh.html",
+    "https://deedstudio.com/projects/kohan-ceram-central-office/",
+    "https://kohanceram.com/contact/",
+    "https://nshn.ir/?lat=35.74429&lng=51.3147",
+    "https://whc.unesco.org/en/list/1422/maps/",
+    "https://whc.unesco.org/en/list/1372/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      51.3147,
+      35.74429
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://nshn.ir/?lat=35.74429&lng=51.3147",
+    "note": "The owner pin identifies the office at Shaghayegh 8th Street and North Sattari Expressway. Hooba Design identifies the screened west and south facades. Local +Z points west and local +X points south at an approximate cardinal bearing."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tn/tnk/kohan_ceram_central_office/models/kohan-ceram.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "clay_fired",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "masonry": {
+        "slot": "wall",
+        "graph": "brick_stack",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.61,
+        "metallic": 0.22
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.24,
+        "metallic": 0.22
+      },
+      "leaf": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.95,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "clay_fired",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.22
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "clay_fired",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.22
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "clay_fired",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "masonry": {
+            "slot": "wall",
+            "graph": "brick_stack",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.22
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.22
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.95,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The published height and lot area constrain the envelope. The side lengths, west-south screen turns, glazing panels and void dimensions are exterior estimates.",
+    "The modular openings are sampled at medium fidelity. Kitchen, showrooms and office interiors are outside the asset.",
+    "The operator pin and architect's directional names support the placement, and its plot centering and exact yaw await Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "southwest-corner",
+      "position": [
+        34,
+        19,
+        38
+      ],
+      "lookAt": [
+        0,
+        11.5,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "west-screen",
+      "position": [
+        -9,
+        15,
+        40
+      ],
+      "lookAt": [
+        0,
+        12,
+        3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "south-screen-and-roof",
+      "position": [
+        27,
+        38,
+        -16
+      ],
+      "lookAt": [
+        1,
+        12.5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "recessed-showroom-entry",
+      "position": [
+        13,
+        3.2,
+        18
+      ],
+      "lookAt": [
+        1.8,
+        6.5,
+        5.6
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 42954,
+    "vertices": 85908,
+    "materials": 6,
+    "bytes": 3611768,
+    "sha256": "sha256:aed76e1fd5db19a0fd61d232600a3d095267cacb5b20972d150df9590248cd2c"
+  }
+}

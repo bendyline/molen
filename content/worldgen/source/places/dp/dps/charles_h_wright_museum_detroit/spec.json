@@ -1,0 +1,186 @@
+{
+  "id": "charles_h_wright_museum_detroit",
+  "assetId": "molen.worldgen.structure.charles_h_wright_museum_detroit",
+  "title": "Charles H. Wright Museum of African American History",
+  "category": "museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -83.06089,
+    "latitude": 42.35912
+  },
+  "sourceFacts": {
+    "opened": 1997,
+    "publishedFacilityGrossFloorAreaSquareFeet": 125000
+  },
+  "visualBrief": "Dominant circular central rotunda. Low stone exhibition wings. Prominent glazed entrance treatment.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "East Warren Avenue public approach on the rotunda side.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.thewright.org/about/wrights-60th-anniversary",
+    "https://historicdetroit.org/buildings/charles-h-wright-museum-of-african-american-history",
+    "https://www.thewright.org/visit",
+    "https://mapcarta.com/W68957303",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Rotunda diameter, roof profile, entrance and low exhibition wings approximate exterior photographs. The public art and internal atrium treatments are omitted.",
+    "No dimensions are asserted for the mapped rotunda or street approach pending a full site source."
+  ],
+  "qaCameras": [
+    {
+      "name": "Warren Avenue rotunda",
+      "position": [
+        103,
+        45,
+        97
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "museum wings and glazed crown",
+      "position": [
+        -92,
+        68,
+        -81
+      ],
+      "lookAt": [
+        0,
+        8,
+        -10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "entrance canopy and rotunda glass",
+      "position": [
+        11,
+        13,
+        59
+      ],
+      "lookAt": [
+        0,
+        7,
+        12
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dp/dps/charles_h_wright_museum_detroit/models/wright-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.17
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "rotunda blue-green glass",
+            "slot": "window",
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              0.48,
+              0.67,
+              0.7,
+              0.77
+            ],
+            "roughness": 0.26,
+            "metallic": 0.08
+          },
+          "dome": {
+            "localRef": "palette:#fefefe",
+            "name": "dome glazing",
+            "slot": "roof",
+            "doubleSided": true,
+            "roughness": 0.24,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    96.75,
+    24.06793212890625,
+    87.47999954223633
+  ],
+  "actualBounds": {
+    "min": [
+      -40.11000061035156,
+      0,
+      -48.22999954223633
+    ],
+    "max": [
+      56.63999938964844,
+      24.06793212890625,
+      39.25
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5084,
+    "vertices": 13260,
+    "materials": 6,
+    "bytes": 541988,
+    "sha256": "sha256:f2cd99cf16f1b953c803820db13b348464a030f8c2b6aace114cb9a30735f475"
+  }
+}

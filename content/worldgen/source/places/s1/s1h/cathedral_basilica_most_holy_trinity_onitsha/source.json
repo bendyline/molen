@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cathedral_basilica_most_holy_trinity_onitsha",
+  "kind": "static-structure",
+  "title": "Cathedral Basilica of the Most Holy Trinity",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cathedral_basilica_most_holy_trinity_onitsha",
+        "output": "assets/places/s1/s1h/cathedral_basilica_most_holy_trinity_onitsha/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:3446ec63c720a4dac7fa19ce0f7e4e8c691d5db0b6e4036c233c58c7a637c34e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/holy-trinity-basilica.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

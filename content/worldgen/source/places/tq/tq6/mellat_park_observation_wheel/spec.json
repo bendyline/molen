@@ -1,0 +1,237 @@
+{
+  "id": "mellat_park_observation_wheel",
+  "assetId": "molen.worldgen.structure.mellat_park_observation_wheel",
+  "title": "Mellat Park observation wheel",
+  "category": "observation_wheel",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 59.5348263,
+    "latitude": 36.3202774
+  },
+  "visualBrief": "An 80-meter open wheel with thin spokes and rim lattice, colorful passenger gondolas and tall paired steel supports.",
+  "size": [
+    76.33000183105469,
+    79.95508575439453,
+    32.579999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -38.165000915527344,
+      0,
+      -13.5
+    ],
+    "max": [
+      38.165000915527344,
+      79.95508575439453,
+      19.079999923706055
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the wheel diameter",
+    "front": "+Z toward the provisional south-facing viewing side",
+    "origin": "Grade beneath the published wheel center"
+  },
+  "sourceFacts": {
+    "locality": "Mellat Amusement Park, Mashhad",
+    "openedYear": 2005,
+    "publishedHeightMeters": 80,
+    "publishedCabins": 56
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.elajouztravel.com/app/webroot/files/original/373.pdf#page=5",
+    "https://www.observationwheeldirectory.com/wheels/mashhad-ferris-wheel/",
+    "https://www.visitingmashhad.ir/what-to-do/entertainment/",
+    "https://en.wikipedia.org/wiki/List_of_Ferris_wheels",
+    "https://virtualglobetrotting.com/map/mashhad-ferris-wheel-tallest-ferris-wheel-in-iran/",
+    "https://mapcarta.com/W52831240",
+    "https://whc.unesco.org/en/statesparties/ir/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      59.5348263,
+      36.3202774
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/List_of_Ferris_wheels",
+    "note": "The ride-specific published coordinate is inside the mapped Mellat amusement area. A public satellite listing shows a second candidate about 43 m north. +Z south is a provisional viewing heading while the surveyed wheel plane and boarding side remain unresolved. Exact retained terrain z15 21802/12831 is absent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Metal color, support dimensions and gondola details are an original representative exterior. Motion, park improvements and adjacent rides are outside scope.",
+    "The published size and 56-cabin count are maintained in the master. Outer rim and cabin details are simplified at distance.",
+    "Wheel location, actual plane and footings need native visual confirmation."
+  ],
+  "qaCameras": [
+    {
+      "name": "wheel-rim-and-cabins",
+      "position": [
+        -24,
+        27,
+        81
+      ],
+      "lookAt": [
+        0,
+        40,
+        0
+      ],
+      "fov": 64
+    },
+    {
+      "name": "boarding-and-frame",
+      "position": [
+        25,
+        7,
+        43
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 63
+    },
+    {
+      "name": "rim-lattice-and-hub",
+      "position": [
+        82,
+        66,
+        -71
+      ],
+      "lookAt": [
+        0,
+        40,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tq/tq6/mellat_park_observation_wheel/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.17
+      },
+      "structure": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.14
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.12
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#647f82",
+        "name": "Cabin glazing",
+        "roughness": 0.43,
+        "metallic": 0.13
+      },
+      "cabin": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "name": "Cabin paint",
+        "roughness": 0.67,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.17
+          },
+          "structure": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.14
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.12
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#647f82",
+            "name": "Cabin glazing",
+            "roughness": 0.43,
+            "metallic": 0.13
+          },
+          "cabin": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "Cabin paint",
+            "roughness": 0.67,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10864,
+    "vertices": 22176,
+    "materials": 6,
+    "bytes": 932304,
+    "sha256": "sha256:6fe7b022e4d2f5204929f521d7744acf15236deace11e697283c77bc4f0fb6bf"
+  }
+}

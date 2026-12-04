@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.22_bishopsgate_london",
+  "kind": "static-structure",
+  "title": "22 Bishopsgate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "draft-site-survey.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.22_bishopsgate_london",
+        "output": "assets/places/gc/gcp/22_bishopsgate_london/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d053536f1edd2b8abcbfad75defd2f1958fd134eddf4f3c0b82a40aea1e050f6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/bishopsgate-facets.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "id": "rumi_darwaza_lucknow",
+  "assetId": "molen.worldgen.structure.rumi_darwaza_lucknow",
+  "title": "Rumi Darwaza",
+  "category": "city gate",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.9121662,
+    "latitude": 26.871253
+  },
+  "visualBrief": "A sculpted western pointed arch framed by slender turrets and octagonal end bastions, three smaller eastern portals and a red sandstone chhatri.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the ornate west approach. Local −Z faces the three eastern arches toward Hussainabad Road.",
+    "origin": "Local Y 0 is the model’s roadway and pier base elevation. The native street elevation is unresolved."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 34.37,
+    "westernArchReferenceHeightMetres": 18.29,
+    "eastPortals": 3,
+    "endBastions": 2,
+    "chhatriSides": 8
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://nma.gov.in/showfile.php?lang=1&level=1&lid=1425&ls_id=1163&nma_type=0#page=16",
+    "https://nma.gov.in/showfile.php?lang=1&level=1&lid=1425&ls_id=1163&nma_type=0#page=8",
+    "https://lucknow.nic.in/tourist-place/rumigate/",
+    "https://commons.wikimedia.org/wiki/File:Street_of_Lucknow_and_Rumi_Gate.jpg",
+    "https://mapcarta.com/W45743889",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.9121662,
+      26.871253
+    ],
+    "heading": -1.9665505907267564,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/45743889",
+    "sourceDocument": "site-reference.json",
+    "note": "The district Direction point lies inside the OSM way and within about 6.4 m of the National Monuments Authority GPS locator. A geotagged photograph taken from the eastern approach provides the approximate WNW/ESE axis. No retained Lucknow terrain and vector package currently covers the site. Verify both roadway contacts and the full wings before activating."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tuc/rumi_darwaza_lucknow/models/rumi-darwaza.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.92
+          },
+          "carving": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "dome": {
+            "slot": "roof",
+            "graph": "stone_sandstone",
+            "roughness": 0.91
+          },
+          "recess": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The source covers Rumi Darwaza only. Other gateways, forecourts, nearby monuments and street details stay separate.",
+    "The overall height follows NMA Table 1. Widths, façade geometry, pier depth, arch profiling and relief are medium-fi interpretations. Geographic rendering and local roadway grade remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-ornate-arch",
+      "position": [
+        25,
+        16,
+        65
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "east-three-archways",
+      "position": [
+        -17,
+        15,
+        -58
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "western-approach",
+      "position": [
+        -9,
+        4,
+        33
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 67
+    },
+    {
+      "name": "chhatri-and-wings",
+      "position": [
+        -34,
+        47,
+        45
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 56
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    78.5999984741211,
+    34.369998931884766,
+    12.440000057220459
+  ],
+  "actualBounds": {
+    "min": [
+      -39.29999923706055,
+      0,
+      -5.619999885559082
+    ],
+    "max": [
+      39.29999923706055,
+      34.369998931884766,
+      6.820000171661377
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6954,
+    "vertices": 14466,
+    "materials": 5,
+    "bytes": 607476,
+    "sha256": "sha256:7e79260371d8bef5fc215e6dd5d27a49481660d7dc4fad34f84f4fec9c87d097"
+  }
+}

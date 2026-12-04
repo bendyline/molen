@@ -1,0 +1,189 @@
+{
+  "id": "julius_nyerere_airport_terminal_3",
+  "assetId": "molen.worldgen.structure.julius_nyerere_airport_terminal_3",
+  "title": "Julius Nyerere International Airport Terminal 3",
+  "category": "airport_terminal",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 39.2114,
+    "latitude": -6.86371
+  },
+  "visualBrief": "Long white rising and falling roof, repeating glazed bays, shaded curb and a simpler apron elevation.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the northwest landside entrance. Local +X follows the long terminal edge."
+  },
+  "sourceFacts": {
+    "grossTerminalAreaSquareMeters": 60000,
+    "commissioned": 2019,
+    "plannedAnnualPassengers": 6000000
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.ipatanzania.com/projects/terminal-3-jnia-airpot",
+    "https://www.bam.com/en/press/press-releases/2015/10/bam-wins-second-phase-over-eu100-million-for-extension-international",
+    "https://www.bam.com/sites/bamc/files/2022-05/bam-2019-08-22-q2-2019-en-presentation.pdf#page=18",
+    "https://www.taa.go.tz/news/julius-nyerere-international-airport-main-gateway-to-tanzania-interview-with-airport-director-rehema-myeya",
+    "https://mapcarta.com/W597787841",
+    "https://whc.unesco.org/en/statesparties/tz/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      39.2114,
+      -6.86371
+    ],
+    "heading": -2.33,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/597787841",
+    "sourceDocument": "site-reference.json",
+    "note": "The separate mapped Terminal 3 building is distinct from Terminal 2 Domestic to the southwest. Airport chart context and the Nyerere Road approach suggest the approximate northwest public frontage. The retained proposal covers the terminal building and curb canopies."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ky/kyg/julius_nyerere_airport_terminal_3/models/jnia-departures-wave.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.35,
+            "roughness": 0.59
+          },
+          "edge": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.34,
+            "roughness": 0.61
+          },
+          "grade": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "cladding": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "terminal facade insulated glazing",
+            "slot": "window",
+            "metallic": 0.22,
+            "roughness": 0.29
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "curved-terminal",
+      "position": [
+        379,
+        111,
+        333
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "shaded-arrivals",
+      "position": [
+        88,
+        8,
+        169
+      ],
+      "lookAt": [
+        0,
+        12,
+        34
+      ],
+      "fov": 56
+    },
+    {
+      "name": "roof-and-apron",
+      "position": [
+        -336,
+        143,
+        -233
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    419,
+    36.51784133911133,
+    133.5
+  ],
+  "actualBounds": {
+    "min": [
+      -209,
+      0,
+      -62
+    ],
+    "max": [
+      210,
+      36.51784133911133,
+      71.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7220,
+    "vertices": 14440,
+    "materials": 5,
+    "bytes": 609720,
+    "sha256": "sha256:54c161bdcf45eccc2210682dbfc7f2b9d1b21fe7ae488ae8345768592fd59042"
+  }
+}

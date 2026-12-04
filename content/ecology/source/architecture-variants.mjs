@@ -25,14 +25,19 @@ export function architectureVariants(base) {
         base.facade.windows.probabilityPerBay * v.probability,
       );
       style.roof.overhang = scaled(base.roof.overhang, v.eave);
-      // Compact fronts lean to gables and open ones to hips, five to one, within the weight the
-      // family gives its pitched roofs: the share of flat roofs is the family's, not the facade's.
+      // Compact fronts lean to gables and open ones to hips, each doubled and the other halved,
+      // within the weight the family gives the two: the share of flat roofs is the family's, not
+      // the facade's, and so is which of the two it builds more of. (Set five to one whatever
+      // the family said, a region of hipped roofs came out as gabled as any other.)
       const gable = style.roof.choices.find((roof) => roof.type === 'gable');
       const hip = style.roof.choices.find((roof) => roof.type === 'hip');
       if (gable && hip) {
         const total = gable.weight + hip.weight;
-        gable.weight = rounded((total * (v.name === 'compact' ? 5 : 1)) / 6);
-        hip.weight = rounded((total * (v.name === 'compact' ? 1 : 5)) / 6);
+        const lean = v.name === 'compact' ? 2 : 0.5;
+        const gables = gable.weight * lean;
+        const hips = hip.weight / lean;
+        gable.weight = rounded((total * gables) / (gables + hips));
+        hip.weight = rounded((total * hips) / (gables + hips));
       }
       for (const roof of style.roof.choices)
         if (roof.parapet) roof.parapet.height = scaled(roof.parapet.height, v.detail);

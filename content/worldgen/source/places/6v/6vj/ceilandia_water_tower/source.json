@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ceilandia_water_tower",
+  "kind": "static-structure",
+  "title": "Reservatório Elevado de Ceilândia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ceilandia_water_tower",
+        "output": "assets/places/6v/6vj/ceilandia_water_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f4450cd5e9f5773519cfda5a042faba134d8155afbdbfad4a085d3aece658515"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/ceilandia-reservoir.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

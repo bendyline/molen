@@ -173,6 +173,16 @@ const roof = z.strictObject({
           when: whenSchema.optional(),
         })
         .optional(),
+      crossGable: z
+        .strictObject({
+          probability: unit.describe('Chance a qualifying building gets a cross gable.'),
+          width: range('gable width as a share of the wall it stands on (0.2 to 0.6)'),
+          when: whenSchema.optional(),
+        })
+        .describe(
+          'A gable on one long wall of a gable, hip, half-hip or gablet roof, its ridge running back into the slope. Kept at every tier that keeps the roof shape.',
+        )
+        .optional(),
     })
     .optional(),
 });
@@ -633,6 +643,7 @@ export function validateArchStyle(data: unknown): ValidationIssue[] {
     issues.push(...whenIssues(choice.when, `${path}/when`));
   });
   issues.push(...whenIssues(doc.roof.features?.dormers?.when, '/roof/features/dormers/when'));
+  issues.push(...whenIssues(doc.roof.features?.crossGable?.when, '/roof/features/crossGable/when'));
   rangeIssues(doc.facade.bays.width, '/facade/bays/width', issues);
   rangeIssues(doc.facade.windows.width, '/facade/windows/width', issues);
   rangeIssues(doc.facade.windows.height, '/facade/windows/height', issues);

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.telangana_secretariat_building",
+  "kind": "static-structure",
+  "title": "Telangana Secretariat building",
+  "files": {
+    "definitions": [
+      "scene.json",
+      "spec.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.telangana_secretariat_building",
+        "output": "assets/places/te/tep/telangana_secretariat_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:250f23ed5bc380253826ffc0ee6a314a890fdb2efb609d098ecb8df601b7c766"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/domed-secretariat.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "site-reference.json",
+      "reference-rights/sources.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json"
+    ]
+  }
+}

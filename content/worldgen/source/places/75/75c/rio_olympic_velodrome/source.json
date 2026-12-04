@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.rio_olympic_velodrome",
+  "kind": "static-structure",
+  "title": "Rio Olympic Velodrome",
+  "files": {
+    "definitions": [
+      "authoring.json",
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.rio_olympic_velodrome",
+        "output": "assets/places/75/75c/rio_olympic_velodrome/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:21bd3f4006df690f936560cd558abe00f513ec6ee19783a5987925a26b30f75d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "build",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

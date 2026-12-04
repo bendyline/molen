@@ -31,6 +31,7 @@ export type BuildingUse =
   | 'sports_hall'
   | 'civic'
   | 'station'
+  | 'terminal'
   | 'fire_station'
   | 'library';
 
@@ -73,7 +74,8 @@ const USE_BY_POI: Readonly<Record<string, BuildingUse>> = {
   government: 'civic',
   community_centre: 'civic',
   station: 'station',
-  terminal: 'station',
+  // An airport's passenger building (Protomaps' kind for aeroway=terminal).
+  terminal: 'terminal',
   train_station: 'station',
   fire_station: 'fire_station',
   library: 'library',
@@ -128,6 +130,8 @@ const USE_STYLES: Readonly<Partial<Record<BuildingUse, string>>> = {
   sports_hall: 'molen.worldgen.use.sports_hall',
   civic: 'molen.worldgen.use.civic',
   station: 'molen.worldgen.catalog.railway_station',
+  // A terminal looks as a station does, and its concourse is a station's (`station` profile).
+  terminal: 'molen.worldgen.catalog.railway_station',
   fire_station: 'molen.worldgen.catalog.brick_fire_station',
   library: 'molen.worldgen.catalog.public_library',
 };
@@ -149,9 +153,23 @@ const BUILDING_USES: ReadonlySet<string> = new Set<BuildingUse>([
   'sports_hall',
   'civic',
   'station',
+  'terminal',
   'fire_station',
   'library',
 ]);
+
+/** Whether a label is one of the uses a building can be argued to have (`station`, `mall`, …). */
+export function isBuildingUse(label: string): label is BuildingUse {
+  return BUILDING_USES.has(label);
+}
+
+/**
+ * The use a building's confirmed labels (a `BuildingRecord`'s `interiorLabels`) name first, if
+ * any: the use the adapter argued for it, ahead of the businesses inside it.
+ */
+export function buildingUseOf(labels: readonly string[] | undefined): BuildingUse | undefined {
+  return labels?.find(isBuildingUse);
+}
 
 /**
  * Exteriors for declared uses the pack's own rules would misread: they send a warehouse of any
@@ -184,6 +202,7 @@ const EXTERIOR_AREA: Readonly<Partial<Record<BuildingUse, number>>> = {
   civic: 400,
   sports_hall: 400,
   station: 250,
+  terminal: 250,
 };
 /** Uses that occupy an old town's ordinary buildings as readily as their own. */
 const ROW_TENANTS: ReadonlySet<BuildingUse> = new Set([
@@ -202,6 +221,22 @@ const HOTEL_HEIGHT = 15;
 const MIN_CAMPUS_AREA = 300;
 const MALL_AREA = 5000;
 const MALL_TENANTS = 8;
+/** Where passengers are checked in or screened: the building they stand in is a terminal. */
+const CHECKPOINTS: ReadonlySet<string> = new Set(['check_in', 'security_control']);
+/** Least plan (m²) a checkpoint's building needs to be a terminal rather than a desk in a shed. */
+const CHECKPOINT_TERMINAL_AREA = 1000;
+/** What travellers find in an airport's halls, though not only there. */
+const TRAVELLER_SERVICES: ReadonlySet<string> = new Set([
+  'car_rental',
+  'information',
+  'ticket',
+  'bureau_de_change',
+  'travel_agency',
+]);
+/** On aerodrome land, this many traveller services under one roof this big make it a terminal. */
+const TERMINAL_SERVICES = 3;
+const TERMINAL_AREA = 5000;
+const AERODROME_LAND: ReadonlySet<string> = new Set(['aerodrome', 'airport']);
 /** Other businesses under the roof from which a named use is one occupant among several. */
 const SHARED_TENANTS = 4;
 /** Heights that change what a block is, in meters. */
@@ -249,6 +284,38 @@ function fromForm(
       : undefined;
 }
 
+/**
+ * Whether a footprint is an airport terminal, and on what evidence: the map says so (its class or
+ * finer class `terminal`, or `aeroway=terminal`); passengers check in or are screened in it (a
+ * `check_in` or `security_control` POI inside at least 1,000 m²); or it stands on aerodrome land
+ * with three or more of the services travellers find (car rental, information, tickets, exchange,
+ * a travel agency) under a roof of at least 5,000 m².
+ */
+function terminalEvidence(
+  piece: BuildingPiece,
+  area: number,
+  checkpoints: ReadonlyMap<BuildingPiece, number>,
+  services: ReadonlyMap<BuildingPiece, number>,
+  context: () => string | undefined,
+): BuildingUseEvidence | undefined {
+  const { feature } = piece;
+  if (
+    feature.class === 'terminal' ||
+    feature.subclass === 'terminal' ||
+    feature.tags?.aeroway === 'terminal'
+  )
+    return { use: 'terminal', source: 'identity', ...(feature.name ? { name: feature.name } : {}) };
+  if ((checkpoints.get(piece) ?? 0) > 0 && area >= CHECKPOINT_TERMINAL_AREA)
+    return { use: 'terminal', source: 'occupant' };
+  if (
+    (services.get(piece) ?? 0) >= TERMINAL_SERVICES &&
+    area >= TERMINAL_AREA &&
+    AERODROME_LAND.has(context() ?? '')
+  )
+    return { use: 'terminal', source: 'tenants' };
+  return undefined;
+}
+
 /** The evidence for every footprint a use can be argued for. */
 export function associateBuildingUses(
   tile: TerrainSemanticTile,
@@ -283,7 +350,18 @@ export function associateBuildingUses(
   /** The different uses POIs inside a footprint name, where they are not the footprint itself. */
   const occupants = new Map<BuildingPiece, Set<BuildingUse>>();
   const halls: Array<{ piece: BuildingPiece; evidence: BuildingUseEvidence }> = [];
+  /** Check-in desks and security lanes, and the services travellers find, inside a footprint. */
+  const checkpoints = new Map<BuildingPiece, number>();
+  const services = new Map<BuildingPiece, number>();
+  const count = (table: Map<BuildingPiece, number>, poi: TerrainPoiFeature): void => {
+    const inside = hosts(poi);
+    if (inside.length !== 1) return;
+    const host = (inside[0] as (typeof solid)[number]).piece;
+    table.set(host, (table.get(host) ?? 0) + 1);
+  };
   for (const poi of tile.pois ?? []) {
+    if (CHECKPOINTS.has(poi.class) || CHECKPOINTS.has(poi.subclass ?? '')) count(checkpoints, poi);
+    else if (TRAVELLER_SERVICES.has(poi.class)) count(services, poi);
     const use = USE_BY_POI[poi.class];
     if (use === undefined) {
       if (TENANTS.has(poi.class)) {
@@ -336,7 +414,16 @@ export function associateBuildingUses(
     )
       evidence.shared = true;
   for (const { piece, area } of solid) {
-    if (found.has(piece)) continue;
+    const known = found.get(piece);
+    if (known?.source === 'identity') continue;
+    // An airport terminal, ahead of the occupants and shops in it: a hotel, a pharmacy and a
+    // dozen cafés airside do not make it a hotel or a mall.
+    const terminal = terminalEvidence(piece, area, checkpoints, services, () => contextOf(piece));
+    if (terminal !== undefined) {
+      found.set(piece, terminal);
+      continue;
+    }
+    if (known !== undefined) continue;
     // A richer source that names the use outright needs no argument.
     const named = USE_BY_POI[piece.feature.subclass ?? ''];
     if (named !== undefined) {

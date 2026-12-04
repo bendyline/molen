@@ -1,6 +1,19 @@
 /** C-17A: USAF T.O.1C-17A-1 three-view and photographed four-display flight deck.
  * +Z nose, +Y up. Explicit stations, not a scaled generic transport. */
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import { cockpitBulkhead, cockpitLiner } from './cockpit-fit.mjs';
+import {
+  bar,
+  flapSelectorGeometry,
+  lathe,
+  leverGeometry,
+  loftUp,
+  partPalette,
+  place,
+  roundedBox,
+  contour as superEllipse,
+  tube,
+} from './cockpit-parts.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -36,7 +49,8 @@ const rect = (x, y, w, h, z) => [
   [x + w / 2, y + h / 2, z],
   [x - w / 2, y + h / 2, z],
 ];
-function hinged(root, name, stations, material, bindings, source, scale) {
+/** A hinged surface. `fittings(d)` draws what rides on it, in airframe coordinates. */
+function hinged(root, name, stations, material, bindings, source, scale, fittings) {
   const a = stations[0],
     b = stations.at(-1),
     mount = group(root, `${name}-mount`, a.slice(0, 3)),
@@ -51,6 +65,7 @@ function hinged(root, name, stations, material, bindings, source, scale) {
     temp = new T.Group(),
     d = detailKit(temp, name);
   wing(d, stations, material);
+  fittings?.(d);
   d.finish();
   for (const n of [...temp.children]) {
     n.traverse((m) => {
@@ -61,6 +76,29 @@ function hinged(root, name, stations, material, bindings, source, scale) {
   bindings.push({ node: name, source, property: 'rotation', axis: 'x', scale });
   return g;
 }
+/** A loft target whose faces point inward: intake lips and ducts are seen from inside, where an
+ * outward-facing, single-sided lip was culled and showed the cowl's inner skin instead. */
+const inward = (d) => ({
+  add: (geometry, material, at) => {
+    const normal = geometry.getAttribute('normal');
+    if (normal)
+      for (let i = 0; i < normal.count; i++)
+        normal.setXYZ(i, -normal.getX(i), -normal.getY(i), -normal.getZ(i));
+    if (geometry.index) {
+      const a = geometry.index.array;
+      for (let i = 0; i < a.length; i += 3) [a[i + 1], a[i + 2]] = [a[i + 2], a[i + 1]];
+    } else
+      for (const attribute of Object.values(geometry.attributes))
+        for (let i = 0; i < attribute.count; i += 3)
+          for (let c = 0; c < attribute.itemSize; c++) {
+            const t = attribute.array[(i + 1) * attribute.itemSize + c];
+            attribute.array[(i + 1) * attribute.itemSize + c] =
+              attribute.array[(i + 2) * attribute.itemSize + c];
+            attribute.array[(i + 2) * attribute.itemSize + c] = t;
+          }
+    return d.add(geometry, material, at);
+  },
+});
 export function buildC17A(s) {
   const root = new T.Group();
   root.name = s.slug;
@@ -77,6 +115,8 @@ export function buildC17A(s) {
       roughness: 0.18,
     });
   const d = detailKit(root, 'C17-exterior'),
+    windowReveals = [],
+    reveal = { add: (geometry, material) => windowReveals.push([geometry, material]) },
     bindings = [],
     rotors = [],
     enginePoints = [];
@@ -136,7 +176,8 @@ export function buildC17A(s) {
   const point = (i, j) => [...rings[i].points[(j + 14) % 14], rings[i].z];
   const windowFace = (i, j) =>
     ([2, 3].includes(i) && [0, 1, 12, 13].includes(j)) ||
-    ([3, 4].includes(i) && [2, 11].includes(j));
+    (i === 4 && [1, 12].includes(j)) ||
+    (i === 3 && [2, 11].includes(j));
   const lerp = (a, b, t) => a.map((v, j) => v + (b[j] - v) * t);
   // Blunt radome: domed rings between the tip and the first station instead of a cone point.
   const tipY = (rings[0].points[0][1] + rings[0].points[7][1]) / 2,
@@ -284,6 +325,24 @@ export function buildC17A(s) {
       ),
     );
     geometry.setIndex(index);
+    // Its inside face, 12 mm in and facing the cabin, for the flight deck's light grey lining
+    // round the window reveals and across the crown (laid by the cockpit fit).
+    const inside = geometry.clone(),
+      position = inside.getAttribute('position'),
+      normals = inside.getAttribute('normal'),
+      order = inside.index.array;
+    for (let k = 0; k < position.count; k++) {
+      position.setXYZ(
+        k,
+        position.getX(k) - normals.getX(k) * 0.012,
+        position.getY(k) - normals.getY(k) * 0.012,
+        position.getZ(k) - normals.getZ(k) * 0.012,
+      );
+      normals.setXYZ(k, -normals.getX(k), -normals.getY(k), -normals.getZ(k));
+    }
+    for (let k = 0; k < order.length; k += 3)
+      [order[k + 1], order[k + 2]] = [order[k + 2], order[k + 1]];
+    windowReveals.push([inside]);
     d.add(geometry, paint);
     for (const h of holes) {
       const pane = h.map((q) => at(...q)),
@@ -294,32 +353,45 @@ export function buildC17A(s) {
     return { at, normal };
   };
   for (const side of [-1, 1]) {
-    // Two uninterrupted front panes, with a real painted surround. The shell's construction
-    // facets must not become a fictitious spiderweb of window mullions.
+    // Head-on and side photographs: a broad front pane and a side pane wrapping the forehead
+    // behind a post, a second side pane in the same row beside the pilot, and one small lower
+    // window under the front pane. The shell's construction facets do not become extra mullions.
     const front = glazePatch(2, 0, 2, 2, side, [
       [
         [0.11, 0.2],
         [0.11, 1.28],
+        [0.95, 1.58],
+        [0.95, 0.49],
+      ],
+      [
+        [1.06, 0.53],
+        [1.06, 1.62],
         [1.8, 1.88],
         [1.8, 0.78],
       ],
     ]);
-    // Clearview side windows, one per facet behind the windscreen.
-    for (const i of [3, 4])
-      glazePatch(i, 2, 1, 1, side, [
-        [
-          [0.12, 0.08],
-          [0.12, 0.92],
-          [0.88, 0.92],
-          [0.88, 0.08],
-        ],
-      ]);
+    glazePatch(4, 1, 1, 1, side, [
+      [
+        [0.1, 0.06],
+        [0.1, 0.72],
+        [0.88, 0.62],
+        [0.88, 0.06],
+      ],
+    ]);
+    glazePatch(3, 2, 1, 1, side, [
+      [
+        [0.18, 0.12],
+        [0.18, 0.72],
+        [0.8, 0.72],
+        [0.8, 0.12],
+      ],
+    ]);
     const wiper = (t) => {
       const q = lerp([0.11, 0.2], [1.8, 0.78], t);
       return new T.Vector3(...front.at(...q)).addScaledVector(front.normal(...q), 0.02).toArray();
     };
-    d.rod(wiper(0.12), wiper(0.55), 0.015, dark);
-    d.rod(wiper(0.55), wiper(0.9), 0.011, dark);
+    d.rod(wiper(0.12), wiper(0.55), 0.009, dark);
+    d.rod(wiper(0.55), wiper(0.9), 0.007, dark);
   }
   // Skin points at a station: x on the side for a height, or y on the crown/belly for a span.
   const ringAt = (z) => {
@@ -360,7 +432,38 @@ export function buildC17A(s) {
     // Their solid roof was not carved in this low-poly shell; use a flush dark inset.
     sheet(d, pts, dark, [side, 1, 0]);
     outline(d, pts, 0.018, paint);
-    d.rod([side * 1.4, 4.5, 24.6], [side * 1.6, 4.55, 24.25], 0.017, metal);
+    // The same inset seen from the cabin, on the crown lining.
+    const inner = [
+      [side * 0.79, 23.24],
+      [side * 1.14, 22.99],
+      [side * 1.17, 22.51],
+      [side * 0.8, 22.72],
+    ].map(([x, z]) => shell(x, z, false, -0.03));
+    sheet(reveal, inner, dark, [-side, -1, 0]);
+    outline(reveal, inner, 0.012, dark);
+    // Crown lining over the pilots, between the windscreen patch and the overhead, and the
+    // shoulder above the side liners aft of the side window.
+    for (const [i, j] of [
+      [4, 0],
+      [5, 0],
+      [5, 1],
+    ]) {
+      const corners = [
+          [i, j],
+          [i, j + 1],
+          [i + 1, j + 1],
+          [i + 1, j],
+        ].map(([ii, jj]) => {
+          const q = point(ii, jj),
+            n = normalAt(ii, jj);
+          return [side * (q[0] - n[0] * 0.012), q[1] - n[1] * 0.012, q[2] - n[2] * 0.012];
+        }),
+        n = normalAt(i, j);
+      quad(reveal, ...corners, undefined, [-side * n[0], -n[1], -n[2]]);
+    }
+    // The probe's mast is rooted 3 cm inside the nose skin at its station; it started 9 cm
+    // outside, where the nose would be if it were as wide at this height as at its waist.
+    d.rod(skin(side, 4.5, 24.6, -0.03), [side * 1.6, 4.55, 24.25], 0.017, metal);
     d.rod([side * 1.6, 4.55, 24.25], [side * 1.65, 4.55, 24.7], 0.013, metal);
   }
   // Selected skin seams, access hatches and fasteners, on the faceted surface.
@@ -421,6 +524,27 @@ export function buildC17A(s) {
         0.011,
         metal,
       );
+    // The walkway stencil lies on the sponson's shoulder, a finger off the facet it is read on
+    // and leaning with it. It stood upright in the air 0.12 to 0.16 m outside that facet.
+    {
+      const t = (sp[2].z - 7) / (sp[2].z - sp[3].z),
+        [upper, lower] = (side > 0 ? [1, 2] : [15, 14]).map((j) =>
+          lerp(sp[2].points[j], sp[3].points[j], t),
+        ),
+        f = (upper[1] - 2.65) / (upper[1] - lower[1]),
+        run = Math.hypot(lower[0] - upper[0], lower[1] - upper[1]),
+        out = (upper[1] - lower[1]) / run,
+        up = Math.abs(lower[0] - upper[0]) / run,
+        label = d.text(
+          'NO STEP',
+          [upper[0] + (lower[0] - upper[0]) * f + side * out * 0.012, 2.65 + up * 0.012, 7],
+          0.08,
+          (side * Math.PI) / 2,
+          dark,
+        );
+      label.rotation.order = 'YXZ';
+      label.rotation.x = -Math.atan2(up, out);
+    }
   }
   const ws = [
     [0, 7.15, 14.2, 0.4, 0.4],
@@ -441,29 +565,92 @@ export function buildC17A(s) {
       hinge = le + (te - le) * 0.73;
     return [side * xx, y, back ? hinge : le, back ? te : hinge, back ? h * 0.34 : h];
   };
+  // The flaps' end ribs stand 3 cm apart (they were 10 cm apart, a slot of sky a hand wide). The
+  // aileron keeps 8 cm from the outer flap, whose trailing corner swings outboard as it lowers.
+  const flaps = [
+      [0, 3.5, 12.935],
+      [1, 12.965, 18.4],
+    ],
+    aileron = [18.48, 25.18];
+  // The fixed wing as lofted: the planform rows and one between each pair of hinged surfaces,
+  // and where it ends at each. Each flap is one straight panel, so at a planform kink inside a
+  // flap's span the wing ends on that flap's own hinge line, and its edge turns between
+  // surfaces. At 0.73 of the chord at the kinks, the wing ran 0.13 m into the inner flap and
+  // stopped 5 cm short of the outer one, with sky along its hinge line.
+  const hingedSpans = [...flaps.map(([, lo, hi]) => [lo, hi]), aileron],
+    lofted = [
+      ...ws,
+      ...hingedSpans.slice(1).map(([lo], k) => station((hingedSpans[k][1] + lo) / 2)),
+    ].sort((a, b) => a[0] - b[0]),
+    wingEnd = lofted.map(([x, , le, te]) => {
+      const span = hingedSpans.find(([lo, hi]) => x > lo && x < hi);
+      if (!span) return le + (te - le) * 0.73;
+      const [a, b] = span.map((v) => cut(v, 1, true)[2]);
+      return a + ((b - a) * (x - span[0])) / (span[1] - span[0]);
+    });
+  const wingBack = (x) => {
+    const i = Math.max(
+        1,
+        lofted.findIndex((a) => a[0] >= x),
+      ),
+      a = lofted[i - 1][0];
+    return wingEnd[i - 1] + ((wingEnd[i] - wingEnd[i - 1]) * (x - a)) / (lofted[i][0] - a);
+  };
+  // The wing's upper skin at span x and station zz, as `wing` draws the fixed panel: full
+  // section height a quarter of the way back, 0.52 of it at three quarters, none at either edge.
+  const wingTop = (x, zz) => {
+    const [, y, le, , h] = station(x),
+      g = Math.min(1, Math.max(0, (le - zz) / (le - wingBack(x)))),
+      rise = g < 0.25 ? g / 0.25 : g < 0.75 ? 1 - 0.96 * (g - 0.25) : (0.52 * (1 - g)) / 0.25;
+    return y + h * rise;
+  };
   for (const side of [-1, 1]) {
     wing(
       d,
-      ws.map((a) => [side * a[0], a[1], a[2], a[2] + (a[3] - a[2]) * 0.73, a[4]]),
+      lofted.map(([x, y, le, , h], i) => [side * x, y, le, wingEnd[i], h]),
       paint,
     );
-    for (const [j, lo, hi] of [
-      [0, 3.5, 12.9],
-      [1, 13, 18.4],
-    ])
+    // The fixed trailing edge inboard of the inner flap, a finger short of its end rib. The
+    // planform ran on to the centreline but nothing was built there, so sky showed between the
+    // body and the flap's inboard end.
+    wing(
+      d,
+      [0, ws[1][0], flaps[0][1] - 0.01].map((x) => cut(x, side, true)),
+      paint,
+    );
+    for (const [j, lo, hi] of flaps) {
+      const ends = [lo, hi].map((x) => cut(x, side, true));
       hinged(
         root,
         `C17-flap-${side}-${j}`,
-        [lo, hi].map((x) => cut(x, side, true)),
+        ends,
         paint,
         bindings,
         'flapPosition',
         -side * 0.62,
+        // Hinge fairings ride on the flap, on its own straight trailing edge. They were fixed
+        // pods on the wing's kinked edge line (at 9.3 m, 4 cm clear of the flap) and stayed
+        // behind when the flap went down.
+        (fd) => {
+          for (const x of [5, 9.3, 13.6, 18.4].filter((x) => x >= lo && x <= hi)) {
+            const t = (x - lo) / (hi - lo),
+              y = ends[0][1] + (ends[1][1] - ends[0][1]) * t,
+              te = ends[0][3] + (ends[1][3] - ends[0][3]) * t;
+            ellipsoid(
+              fd,
+              [side * x, y - 0.06, te - 0.28],
+              [0.09, 0.12, 0.47],
+              paint,
+              10,
+            ).rotation.x = 0.06;
+          }
+        },
       );
+    }
     hinged(
       root,
       `C17-aileron-${side}`,
-      [18.48, 25.18].map((x) => cut(x, side, true)),
+      aileron.map((x) => cut(x, side, true)),
       paint,
       bindings,
       'rollInput',
@@ -478,35 +665,54 @@ export function buildC17A(s) {
       ],
       paint,
     );
+    // Seam lines and their fasteners lie on the upper skin of the fixed wing. They were drawn at
+    // fixed fractions of the section height: the chordwise rod ran straight from 0.4 m above
+    // the leading edge to above the flap, and the aft spanwise line stood up to 0.19 m clear.
     for (const x of [5, 9.3, 13.6, 18.4, 22.2]) {
-      const [, y, le, te, h] = station(x);
-      d.rod([side * x, y + h, le - 0.12], [side * x, y + h * 0.4, te + 0.12], 0.007, seam);
-      for (let k = 1; k < 7; k++)
-        d.add(new T.SphereGeometry(0.008, 5, 3), metal, [
-          side * x,
-          y + h * 0.7,
-          le + ((te - le) * k) / 8,
-        ]);
-      const fair = ellipsoid(d, [side * x, y - 0.08, te - 0.28], [0.09, 0.12, 0.47], paint, 10);
-      fair.rotation.x = 0.06;
-    }
-    for (const frac of [0.15, 0.69])
+      const [, y, le, te] = station(x),
+        chord = le - wingBack(x);
       outline(
         d,
-        ws
-          .slice(1)
-          .map(([x, y, le, te, h]) => [
-            side * x,
-            y + h * (frac < 0.3 ? 1 : 0.6),
-            le + (te - le) * frac,
-          ]),
+        [le - 0.12, le - chord * 0.25, le - chord * 0.75, le - chord + 0.05].map((zz) => [
+          side * x,
+          wingTop(x, zz) + 0.0035,
+          zz,
+        ]),
         0.007,
         seam,
         false,
       );
-    ellipsoid(d, [side * 25.88, 7.25, -2.95], [0.045, 0.065, 0.14], side > 0 ? d.red : d.green, 10);
+      for (let k = 1; k < 7; k++) {
+        const zz = le + ((te - le) * k) / 8;
+        if (zz > le - chord + 0.05)
+          d.add(new T.SphereGeometry(0.008, 5, 3), metal, [side * x, wingTop(x, zz) + 0.002, zz]);
+      }
+      // The aileron's fairing stays on the wing; the flaps carry their own.
+      if (x > 18.4) {
+        const fair = ellipsoid(d, [side * x, y - 0.08, te - 0.28], [0.09, 0.12, 0.47], paint, 10);
+        fair.rotation.x = 0.06;
+      }
+    }
+    for (const frac of [0.15, 0.69])
+      outline(
+        d,
+        ws.slice(1).map(([x, , le, te]) => {
+          const zz = le + (te - le) * frac;
+          return [side * x, wingTop(x, zz) + 0.0035, zz];
+        }),
+        0.007,
+        seam,
+        false,
+      );
+    // Sunk 3 cm in the winglet's tip; it hung 5 cm above it.
+    ellipsoid(d, [side * 25.88, 7.16, -2.95], [0.045, 0.065, 0.14], side > 0 ? d.red : d.green, 10);
   }
   // Fin and the swept, slightly drooped 65-foot horizontal stabilizer.
+  // The fin's aft foot is sunk 0.12 m in the falling crown, on the hinge line produced. At its
+  // old height it stood up to 0.18 m above the crown, with sky under the fin's last 2 m.
+  const crownAt = (z) => shell(0, z, false, 0)[1],
+    hingeRun = 7.54 / 8.25,
+    finAft = crownAt(-15.8) - 0.12;
   const fin = [
     [0, 7.38, -9.8],
     [0, 7.9, -11.5],
@@ -514,7 +720,7 @@ export function buildC17A(s) {
     [0, 16.79, -18.7],
     [0, 16.72, -20.4],
     [0, 15.7, -23.34],
-    [0, 7.45, -15.8],
+    [0, finAft, -15.8 + (7.45 - finAft) * hingeRun],
   ];
   const width = (p) => 0.48 - (p[1] - 7.38) * 0.034;
   for (const side of [-1, 1])
@@ -547,12 +753,20 @@ export function buildC17A(s) {
       .compose(rudMount.position, rudMount.quaternion, new T.Vector3(1, 1, 1))
       .invert(),
     rd = detailKit(rud, rud.name);
-  const rp = [
-    [0, 7.45, -15.8],
-    [0, 15.7, -23.34],
-    [0, 15.67, -25.5],
-    [0, 7.2, -18.6],
-  ];
+  // The rudder's foot follows the tail cone's crown, 4 cm inside it, with a corner at each body
+  // station it passes. Its straight foot stood 0.18 to 0.22 m above the cone for all its length.
+  const rudFore = crownAt(-15.8) - 0.04,
+    rudForeZ = -15.8 + (7.45 - rudFore) * hingeRun,
+    rp = [
+      [0, rudFore, rudForeZ],
+      [0, 15.7, -23.34],
+      [0, 15.67, -25.5],
+      [0, crownAt(-18.6) - 0.04, -18.6],
+      ...rings
+        .filter((r) => r.z > -18.6 && r.z < rudForeZ)
+        .map((r) => [0, crownAt(r.z) - 0.04, r.z])
+        .reverse(),
+    ];
   for (const side of [-1, 1])
     sheet(
       rd,
@@ -628,7 +842,7 @@ export function buildC17A(s) {
       paint,
       { caps: false },
     );
-    loft(d, [ring(front, 1.3), ring(front - 0.13, 1.18), ring(front - 0.75, 1.14)], metal, {
+    loft(inward(d), [ring(front, 1.3), ring(front - 0.13, 1.18), ring(front - 0.75, 1.14)], metal, {
       caps: false,
     });
     loft(d, [ring(front - 0.74, 1.14), ring(front - 1.0, 1.07)], dark, { caps: false });
@@ -731,28 +945,45 @@ export function buildC17A(s) {
     metal,
     false,
   );
-  for (const z of [15, 5, -5])
+  // The top of the airframe on the centreline: the crown, or the wing centre section where it
+  // stands above the crown (the section `wing` draws: full height a quarter of the way back,
+  // 0.52 of it at three quarters).
+  const spine = (z) => {
+    const [, y, le, te, h] = ws[0],
+      g = (le - z) / ((le - te) * 0.73),
+      rise = g < 0.25 ? g / 0.25 : g < 0.75 ? 1 - 0.96 * (g - 0.25) : (0.52 * (1 - g)) / 0.25;
+    return Math.max(shell(0, z, false, 0)[1], g > 0 && g < 1 ? y + h * rise : 0);
+  };
+  // Blade antennas stand 4 cm deep in that surface at their own stations. At one fixed height
+  // the forward two hung 5 cm above it.
+  for (const z of [15, 5, -5]) {
+    const base = Math.min(spine(z + 0.3), spine(z - 0.35)) - 0.04;
     sheet(
       d,
       [
-        [0.025, 7.3, z + 0.3],
-        [0.025, 7.8, z - 0.05],
-        [0.025, 7.3, z - 0.35],
+        [0.025, base, z + 0.3],
+        [0.025, base + 0.54, z - 0.05],
+        [0.025, base, z - 0.35],
       ],
       dark,
       [1, 0, 0],
     );
-  ellipsoid(d, [0, 7.32, 10.5], [0.13, 0.09, 0.18], d.red, 12);
-  for (const side of [-1, 1]) {
-    // Exterior operator identifiers are supplied by the selected livery.
-    d.text('NO STEP', [side * 4.6, 2.65, 7], 0.08, (side * Math.PI) / 2, dark);
   }
+  // The beacon stands on the wing centre section; at the crown's height it was buried in it.
+  ellipsoid(d, [0, spine(10.5) + 0.03, 10.5], [0.13, 0.09, 0.18], d.red, 12);
+  // Exterior operator identifiers are supplied by the selected livery.
   d.finish();
-  const interior = cockpit(root, { paint, dark, metal, glass });
+  const { stations: controlStations, ...interior } = cockpit(root, {
+    paint,
+    dark,
+    metal,
+    glass,
+    windowReveals,
+  });
   cleanGeometry(root);
   return {
     root,
-    frame: c17Frame(),
+    frame: { ...c17Frame(), controlStations },
     enginePoints,
     visual: { rotors, gearNodes: [], flaps: [], ailerons: [], animation: { bindings }, interior },
     modelSignals: {
@@ -770,7 +1001,7 @@ function cockpit(root, m) {
     ins = instrumentGeometry(cabin, 'C17'),
     { bindings, derived, ink, black, amber } = ins;
   const face = mat('C17-panel', '#8b9490', { side: T.DoubleSide }),
-    liner = mat('C17-liner', '#a1aaa3', { side: T.DoubleSide }),
+    liner = mat('C17-liner', '#aab0b2', { side: T.DoubleSide }),
     seat = mat('C17-seat-blue', '#546f7c'),
     cushion = mat('C17-seat-cushion', '#807f73'),
     belt = mat('C17-harness', '#a0b7bc'),
@@ -782,6 +1013,8 @@ function cockpit(root, m) {
       roughness: 0.1,
     }),
     green = mat('C17-green-display', '#7bcda5', { emissive: '#285c42', emissiveIntensity: 0.5 });
+  // Control parts share the library's rubber/alloy finishes, on this deck's own panel gray.
+  const P = partPalette({ panel: face });
   const sources = Object.fromEntries(
     ['airspeed', 'pitch', 'roll', 'yaw', 'verticalSpeed', 'gearPosition', 'flapPosition'].map(
       (k) => [
@@ -1151,12 +1384,23 @@ function cockpit(root, m) {
   for (let i = 0; i < 4; i++) {
     const x = 0.105 - i * 0.07;
     td.box([0.023, 0.58, 0.01], [x, 0.35, -0.055], black);
+    // Thrust levers with cross-bar grips and the reverser latch ahead of each: the console lies
+    // on its back, so each lever stands up in its own frame.
     const g = group(ped, `C17-throttle-${i + 1}`, [x, 0.25, -0.08]),
-      dd = detailKit(g, g.name);
-    dd.rod([0, 0, 0], [0, 0.08, -0.2], 0.015, m.metal);
-    beveledBox(dd, [0.062, 0.048, 0.045], [0, 0.08, -0.2], m.dark);
-    dd.text(String(i + 1), [0, 0.08, -0.224], 0.012, Math.PI, ink);
+      upright = group(g, `${g.name}-lever`);
+    upright.rotation.x = -Math.PI / 2;
+    const dd = detailKit(upright, g.name);
+    leverGeometry(dd, {
+      style: 'thrust-boeing',
+      height: 0.17,
+      rake: 0.06,
+      side: i < 2 ? 1 : -1,
+      scale: 0.8,
+      palette: P,
+    });
     dd.finish();
+    // Engine number at the slot's aft end, and the fuel control lever behind it (a station).
+    td.text(String(i + 1), [x, 0.03, -0.05], 0.014, Math.PI, ink);
     bindings.push({
       node: g.name,
       source: 'power',
@@ -1166,10 +1410,14 @@ function cockpit(root, m) {
       offset: -0.16,
     });
   }
+  // Flap/slat handle right of centre and the spoiler handle left of it (a control station), each
+  // in a gated slot.
+  for (const xx of [-0.12, 0.12]) td.box([0.018, 0.3, 0.006], [xx, -0.42, -0.044], black);
   const flap = group(ped, 'C17-flap-lever', [-0.12, -0.47, -0.075]),
-    fd = detailKit(flap, flap.name);
-  fd.rod([0, 0, 0], [0, 0.05, -0.14], 0.011, m.metal);
-  fd.box([0.065, 0.025, 0.035], [0, 0.05, -0.14], ink);
+    fu = group(flap, `${flap.name}-upright`);
+  fu.rotation.x = -Math.PI / 2;
+  const fd = detailKit(fu, flap.name);
+  flapSelectorGeometry(fd, { style: 'lever', height: 0.1, palette: P });
   fd.finish();
   bindings.push({
     node: flap.name,
@@ -1205,9 +1453,11 @@ function cockpit(root, m) {
         const xx = x - w * 0.34 + col * w * 0.225,
           yy = y + 0.065 - row * 0.14;
         if ((col + row) % 3 === 0) op.knob(xx, yy, -0.05, 0.021);
+        // The APU start switch (a control station) takes the electrical panel's last toggle.
+        else if (label === 'ELEC' && col === 3 && row === 1) continue;
         else {
           od.box([0.055, 0.028, 0.008], [xx, yy, -0.042], black);
-          od.rod([xx, yy, -0.046], [xx, yy + 0.015, -0.083], 0.005, m.metal);
+          od.rod([xx, yy, -0.046], [xx, yy + 0.008, -0.068], 0.0035, m.metal);
         }
       }
   }
@@ -1229,24 +1479,20 @@ function cockpit(root, m) {
   // Two short control sticks, rudder pedals, blue seat shells and contrasting cushions.
   for (const side of [-1, 1]) {
     const x = side * 0.87;
+    // The centre stick: a floor housing, a rubber boot and the Globemaster grip.
+    beveledBox(d, [0.17, 0.2, 0.19], [x, 4.88, 23.12], m.dark, 0.02);
     const sg = group(cabin, `C17-stick-${side}`, [x, 4.99, 23.12]),
       sd = detailKit(sg, sg.name);
-    sd.box([0.17, 0.24, 0.19], [0, 0.05, 0], m.dark);
-    sd.rod([0, 0.13, 0], [0, 0.47, -0.055], 0.024, m.metal);
-    beveledBox(sd, [0.075, 0.18, 0.085], [0, 0.49, -0.06], m.dark);
-    sd.box([0.07, 0.028, 0.04], [0, 0.58, -0.04], m.dark);
-    ellipsoid(sd, [0.025, 0.57, -0.108], [0.012, 0.014, 0.007], ins.red, 8);
+    globemasterStick(sd, P, side);
     sd.finish();
     bindings.push(
       { node: sg.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.2 },
       { node: sg.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.2 },
     );
     for (const dx of [-0.16, 0.16]) {
-      const pg = group(cabin, `C17-pedal-${side}-${Math.sign(dx)}`, [x + dx, 4.83, 23.55]),
+      const pg = group(cabin, `C17-pedal-${side}-${Math.sign(dx)}`, [x + dx, 4.9, 23.55]),
         pd = detailKit(pg, pg.name);
-      pd.box([0.19, 0.085, 0.15], [0, 0, 0], m.dark);
-      for (let j = 0; j < 5; j++)
-        pd.rod([-0.08, 0.047, -0.06 + j * 0.027], [0.08, 0.047, -0.06 + j * 0.027], 0.004, m.metal);
+      globemasterPedal(pd, P);
       pd.finish();
       bindings.push({
         node: pg.name,
@@ -1300,5 +1546,204 @@ function cockpit(root, m) {
   for (const key of Object.keys(derived))
     if (key.startsWith('C17-copilot.') || key.startsWith('C17.altimeter--1-')) delete derived[key];
   cabin.position.y = -0.5;
-  return { nodes: ['cockpit'], sources, derived, bindings };
+  // Fit, in the model frame (the cabin hangs 0.5 m lower): the foot-well end wall under the panel,
+  // between the pilots' chin windows, and sidewall liners from the floor up to the side windows and
+  // round the crown behind them, so no painted skin shows from the seats.
+  // Named as cockpit fit so the seat-frame lining leaves it alone: the C-17's deck lining, window
+  // reveals and crown are light grey in the photograph, not the fleet's dark frame trim.
+  const fit = detailKit(root, 'C17-cockpit-fit'),
+    exclude = ['cockpit', 'C17-cockpit-fit'];
+  for (const [geometry, material] of m.windowReveals) fit.add(geometry, material ?? liner);
+  sheet(fit, rect(0, 4.51, 2.66, 0.62, 23.76), face, [0, 0, -1]);
+  // Beside the panel, between the chin windows and the glare shield.
+  cockpitBulkhead(fit, root, { z: 23.63, yFrom: 4.93, yTo: 5.2, material: face, exclude });
+  cockpitLiner(fit, root, {
+    zFrom: 20.9,
+    zTo: 23.62,
+    yFrom: 4.24,
+    yTo: 5.45,
+    material: liner,
+    zSteps: 12,
+    ySteps: 6,
+    inset: 0.02,
+    exclude,
+  });
+  cockpitLiner(fit, root, {
+    zFrom: 20.9,
+    zTo: 22.2,
+    yFrom: 5.45,
+    yTo: 6.3,
+    material: liner,
+    zSteps: 6,
+    ySteps: 5,
+    inset: 0.02,
+    exclude,
+  });
+  fit.finish();
+  // Where the real controls are: the gear lever low on the centre panel by the pilot's standby
+  // instruments, the parking brake handle under the pilot's display, the spoiler handle left of
+  // centre on the console opposite the flap handle, four fuel control levers behind the thrust
+  // levers, and the APU start switch on the overhead electrical panel.
+  const onPanel = (u, v, dz = 0) => [px(u), py(v) - 0.5, z + dz],
+    consoleTop = 4.615;
+  const stations = [
+    {
+      action: 'gear',
+      style: 'jet',
+      at: onPanel(740, 757, -0.002),
+      scale: 1.15,
+      label: 'LDG GEAR',
+      labelAt: [0, 0.048, -0.002],
+    },
+    {
+      action: 'brake',
+      style: 'tee',
+      at: onPanel(420, 764, -0.002),
+      scale: 1.2,
+      label: 'PARK BRK',
+      labelAt: [0, 0.03, -0.002],
+    },
+    { action: 'speedBrake', style: 'lever', at: [0.12, consoleTop, 22.28 - 0.47], height: 0.09 },
+    ...[0, 1, 2, 3].map((i) => ({
+      action: 'engine',
+      engine: i,
+      style: 'start-lever',
+      at: [0.105 - i * 0.07, consoleTop, 22.28 - 0.1],
+      height: 0.055,
+    })),
+    {
+      action: 'engine',
+      style: 'guarded',
+      at: [0.491, 6.115, 22.305],
+      rotation: [-Math.PI / 2, 0, 0],
+      scale: 1.2,
+      label: 'APU',
+      labelAt: [0, -0.028, -0.002],
+    },
+  ];
+  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+}
+
+/** The Globemaster's centre stick: a tall rubber boot, a straight shaft and a fighter-derived grip
+ * with a forward-canted head carrying the trim hat, the autopilot disconnect and a thumb shelf. */
+function globemasterStick(d, P, side) {
+  const height = 0.4,
+    rake = -0.05,
+    tilt = Math.atan2(rake, height);
+  d.add(
+    lathe(
+      [
+        [0, 0],
+        [0.07, 0],
+        [0.066, 0.02],
+        [0.05, 0.03],
+        [0.048, 0.05],
+        [0.034, 0.06],
+        [0.032, 0.08],
+        [0.02, 0.11],
+        [0.018, 0.12],
+        [0, 0.12],
+      ],
+      18,
+      28,
+    ),
+    P.tread,
+  );
+  d.add(bar([0, 0.1, 0], [0, height, rake], 0.014, 14, 0.013), P.alloy);
+  const grip = loftUp([
+    { y: 0, points: superEllipse(0, 0, 0.019, 0.022, 18, 2.2) },
+    { y: 0.045, points: superEllipse(0, 0.003, 0.021, 0.025, 18, 2.2) },
+    { y: 0.09, points: superEllipse(0, 0.004, 0.021, 0.025, 18, 2.3) },
+    { y: 0.12, points: superEllipse(0, 0.012, 0.024, 0.03, 18, 2.7) },
+    { y: 0.142, points: superEllipse(0, 0.018, 0.025, 0.031, 18, 2.8) },
+    { y: 0.152, points: superEllipse(0, 0.018, 0.016, 0.022, 18, 2.4) },
+  ]);
+  const head = (p) => place(p, [0, height, rake], [tilt, 0, 0]);
+  d.add(head(grip), P.grip);
+  // Thumb shelf on the inboard side with the trim hat; red disconnect on the outboard shoulder;
+  // trigger under the finger guard.
+  d.add(
+    head(
+      place(
+        roundedBox([0.026, 0.01, 0.034], 0.004),
+        [-side * 0.02, 0.132, 0.01],
+        [0, 0, side * 0.3],
+      ),
+    ),
+    P.grip,
+  );
+  d.add(
+    head(place(new T.CylinderGeometry(0.006, 0.0065, 0.008, 14), [0.004 * side, 0.155, 0.006])),
+    P.black,
+  );
+  d.add(
+    head(place(new T.SphereGeometry(0.0045, 10, 6), [0.004 * side, 0.16, 0.006], [0, 0, 0])),
+    P.black,
+  );
+  d.add(
+    head(
+      place(
+        new T.CylinderGeometry(0.0055, 0.0055, 0.006, 14),
+        [side * 0.016, 0.148, 0.024],
+        [0.45, 0, 0],
+      ),
+    ),
+    P.red,
+  );
+  d.add(
+    head(
+      tube(
+        [
+          [0, 0.112, 0.038],
+          [0, 0.1, 0.06],
+          [0, 0.07, 0.056],
+          [0, 0.058, 0.026],
+        ],
+        0.003,
+        10,
+      ),
+    ),
+    P.alloy,
+  );
+  d.add(
+    head(
+      tube(
+        [
+          [0, 0.1, 0.038],
+          [0, 0.09, 0.048],
+          [0, 0.077, 0.044],
+        ],
+        0.005,
+        10,
+      ),
+    ),
+    P.black,
+  );
+}
+
+/** Globemaster rudder pedal: a rounded plate with a rubber face and a heel ledge, its toe-brake
+ * hinge across the top, on a central arm that runs forward under the panel. */
+function globemasterPedal(d, P, { w = 0.12, h = 0.19, lean = 0.22 } = {}) {
+  const pad = (g) => place(g, [0, 0, 0], [lean, 0, 0]);
+  d.add(pad(roundedBox([w, h, 0.018], 0.02, 1)), P.steel);
+  d.add(
+    pad(place(roundedBox([w * 0.8, h * 0.74, 0.005], 0.012, 1), [0, h * 0.03, -0.01])),
+    P.tread,
+  );
+  d.add(pad(bar([-w * 0.44, h * 0.45, -0.002], [w * 0.44, h * 0.45, -0.002], 0.006, 8)), P.alloy);
+  d.add(pad(place(new T.BoxGeometry(w * 0.88, 0.014, 0.05), [0, -h / 2 - 0.005, -0.02])), P.steel);
+  d.add(
+    pad(
+      tube(
+        [
+          [0, h * 0.32, 0.012],
+          [0, h * 0.5 + 0.04, 0.05],
+          [0, h * 0.5 + 0.09, 0.12],
+        ],
+        0.011,
+        8,
+      ),
+    ),
+    P.alloy,
+  );
 }

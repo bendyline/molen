@@ -1,0 +1,154 @@
+{
+  "status": "Draft corridor relationships and schematic local centerlines. No native connectivity or road replacement approval.",
+  "coordinateFrame": {
+    "anchor": [
+      80.20371,
+      13.00727
+    ],
+    "headingRadians": 0.34,
+    "units": "metres",
+    "positiveX": "toward Anna Salai and Guindy",
+    "positiveZ": "southern quadrant toward curved GST arm"
+  },
+  "arms": [
+    {
+      "name": "Mount Poonamallee Road",
+      "toward": "Poonamallee / west-northwest",
+      "localEndpointXZ": [
+        -340,
+        -166
+      ]
+    },
+    {
+      "name": "Anna Salai",
+      "toward": "Guindy / east-northeast",
+      "localEndpointXZ": [
+        340,
+        -25
+      ]
+    },
+    {
+      "name": "Inner Ring Road",
+      "toward": "Koyambedu / north-northwest",
+      "localEndpointXZ": [
+        -49,
+        -330
+      ]
+    },
+    {
+      "name": "Grand Southern Trunk Road",
+      "toward": "Alandur and Tambaram / south-southwest",
+      "localEndpointXZ": [
+        -331,
+        260
+      ]
+    }
+  ],
+  "trunks": [
+    {
+      "from": "Mount Poonamallee Road",
+      "to": "Anna Salai",
+      "mode": "road",
+      "relativeLevel": "lower through deck",
+      "source": "https://htllimited.com/uploadimages/HTL-Notice-of-EGM-1-2024.pdf#page=15"
+    },
+    {
+      "from": "Inner Ring Road",
+      "to": "Grand Southern Trunk Road",
+      "mode": "road",
+      "relativeLevel": "upper flyover",
+      "source": "https://universalcollegeofengineering.edu.in/wp-content/uploads/2021/07/Vol-3-January-Edition-7-2020.pdf#page=2"
+    },
+    {
+      "from": "Alandur",
+      "to": "Guindy",
+      "mode": "existing Blue Line metro",
+      "relativeLevel": "higher elevated alignment",
+      "source": "https://themetromap.com/india/chennai/chennai-metro/stations/alandur"
+    }
+  ],
+  "loops": [
+    {
+      "quadrantXZ": [
+        1,
+        1
+      ],
+      "from": "Inner Ring Road",
+      "to": "Mount Poonamallee Road"
+    },
+    {
+      "quadrantXZ": [
+        1,
+        -1
+      ],
+      "from": "Mount Poonamallee Road",
+      "to": "Grand Southern Trunk Road"
+    },
+    {
+      "quadrantXZ": [
+        -1,
+        -1
+      ],
+      "from": "Grand Southern Trunk Road",
+      "to": "Anna Salai"
+    },
+    {
+      "quadrantXZ": [
+        -1,
+        1
+      ],
+      "from": "Anna Salai",
+      "to": "Inner Ring Road"
+    }
+  ],
+  "loopBasis": "Shown as the canonical left-driving cloverleaf movements. Sourced evidence establishes four loops and named approach arms; authoritative lane/merge topology has not been checked.",
+  "missingMapControls": [
+    "precise individual slip and service-road merges",
+    "metro station limits and nearby Green Line arrangement",
+    "planned Phase II metro",
+    "native way IDs, grades and piers"
+  ],
+  "directSlips": [
+    {
+      "quadrantXZ": [
+        1,
+        -1
+      ],
+      "from": "Inner Ring Road",
+      "to": "Anna Salai"
+    },
+    {
+      "quadrantXZ": [
+        1,
+        1
+      ],
+      "from": "Anna Salai",
+      "to": "Grand Southern Trunk Road"
+    },
+    {
+      "quadrantXZ": [
+        -1,
+        1
+      ],
+      "from": "Grand Southern Trunk Road",
+      "to": "Mount Poonamallee Road"
+    },
+    {
+      "quadrantXZ": [
+        -1,
+        -1
+      ],
+      "from": "Mount Poonamallee Road",
+      "to": "Inner Ring Road"
+    }
+  ],
+  "metroReference": {
+    "name": "Alandur Metro",
+    "sitePoint": [
+      80.2015,
+      13.0042
+    ],
+    "note": "Nearby named station controls the approximate direction of the existing approach. Its station geometry, branch movements and exact track segment transition are outside the model.",
+    "source": "https://themetromap.com/india/chennai/chennai-metro/stations/alandur"
+  }
+}

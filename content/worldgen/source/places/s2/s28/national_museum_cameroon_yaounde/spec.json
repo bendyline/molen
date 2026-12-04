@@ -1,0 +1,240 @@
+{
+  "id": "national_museum_cameroon_yaounde",
+  "assetId": "molen.worldgen.structure.national_museum_cameroon_yaounde",
+  "title": "National Museum of Cameroon",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.51556,
+    "latitude": 3.86047
+  },
+  "visualBrief": "Broad white two-storey former palace with long wings. Deep central arched portico and first-floor balcony. Formal stair and quiet symmetrical facade.",
+  "size": [
+    101.19999694824219,
+    17.709999233484268,
+    51.400001525878906
+  ],
+  "actualBounds": {
+    "min": [
+      -50.599998474121094,
+      -0.4099999964237213,
+      -25.700000762939453
+    ],
+    "max": [
+      50.599998474121094,
+      17.299999237060547,
+      25.700000762939453
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the nominal public approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The operator records the former administrative and presidential building’s conversion to the National Museum. The image shows a long pale frontage and central canopy.",
+    "A local architectural study documents the three principal front arches, formal stair and a 5000 m² museum site."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://cameroon-nationalmuseum.cm/historique-du-musee-national-du-cameroun/",
+    "https://cameroon-nationalmuseum.cm/history/",
+    "https://dicames.online/jspui/bitstream/20.500.12177/5320/1/ENS_20_0546.pdf#page=44",
+    "https://mapcarta.com/W188279621",
+    "https://whc.unesco.org/en/statesparties/cm/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      11.51556,
+      3.86047
+    ],
+    "heading": 1.2,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W188279621",
+    "orientationPolicy": "approximate-visualization",
+    "note": "OpenStreetMap way 188279621 identifies the public building way. Verify the signed frontage, center portico and approach grade and preserve the separate garden and judicial buildings."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior dimensions are photo-scale estimates. Official lettering, artworks and garden are outside geometry."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        56.99999999999999,
+        16.262,
+        93
+      ],
+      "lookAt": [
+        0,
+        7.439,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "facade-detail",
+      "position": [
+        -31,
+        10.726,
+        73
+      ],
+      "lookAt": [
+        0,
+        7.093,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -69,
+        25.950000000000003,
+        -94
+      ],
+      "lookAt": [
+        0,
+        7.093,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s2/s28/national_museum_cameroon_yaounde/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.85
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_ashlar",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6c7c75",
+        "name": "Museum windows and portico",
+        "roughness": 0.61
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6c7c75",
+            "name": "Museum windows and portico",
+            "roughness": 0.61
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6c7c75",
+            "name": "Museum windows and portico",
+            "roughness": 0.61
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2680,
+    "vertices": 6828,
+    "materials": 5,
+    "bytes": 281224,
+    "sha256": "sha256:45b774dbc82593bb2fab1a23ba37a2b578fd702622b4fb77d71111765c4efd75"
+  }
+}

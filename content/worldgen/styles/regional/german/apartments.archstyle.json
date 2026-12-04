@@ -1,0 +1,706 @@
+{
+  "format": "molen/archstyle@1",
+  "id": "molen.worldgen.regional.german.apartments",
+  "title": "German render, half-timber and clay tile: apartments",
+  "doc": "Broad construction prior for an ordinary mapped building. Source outline, height, levels and use take precedence. This does not infer historical age or a surveyed architectural identity.",
+  "version": 1,
+  "applicability": {
+    "classes": [
+      "apartments",
+      "dormitory",
+      "residential"
+    ]
+  },
+  "massing": {
+    "floorHeight": {
+      "min": 3.15,
+      "max": 3.5
+    },
+    "heightFallback": [
+      {
+        "when": {
+          "areaMax": 180
+        },
+        "levels": {
+          "min": 2,
+          "max": 4
+        }
+      },
+      {
+        "levels": {
+          "min": 3,
+          "max": 5
+        }
+      }
+    ],
+    "groundFit": "platform-average",
+    "foundation": {
+      "height": {
+        "min": 0.3,
+        "max": 0.4
+      },
+      "exposeOnSlope": false
+    },
+    "wings": {
+      "split": "rectangles",
+      "maxWingSpan": 22,
+      "minWingArea": 16,
+      "secondaryHeightScale": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "setbacks": [],
+    "respectMinHeight": true,
+    "groundFloorHeight": {
+      "min": 3.7,
+      "max": 4.3
+    }
+  },
+  "roof": {
+    "perWing": true,
+    "ridge": "long-axis",
+    "overhang": {
+      "min": 0.3,
+      "max": 0.55
+    },
+    "complexFootprint": "wings",
+    "choices": [
+      {
+        "type": "gable",
+        "weight": 1,
+        "pitchDeg": {
+          "min": 40,
+          "max": 52
+        },
+        "when": {
+          "levelsMax": 5
+        }
+      },
+      {
+        "type": "hip",
+        "weight": 3,
+        "pitchDeg": {
+          "min": 40,
+          "max": 52
+        },
+        "when": {
+          "levelsMax": 5
+        }
+      },
+      {
+        "type": "flat",
+        "weight": 1,
+        "parapet": {
+          "height": {
+            "min": 0.35,
+            "max": 0.55
+          },
+          "thickness": 0.25
+        },
+        "when": {
+          "levelsMin": 6
+        }
+      }
+    ],
+    "fallback": "hipped",
+    "partyRidge": "along"
+  },
+  "facade": {
+    "bays": {
+      "width": {
+        "min": 2.8,
+        "max": 3.05
+      },
+      "cornerMargin": 0.5
+    },
+    "windows": {
+      "style": "punched",
+      "width": {
+        "min": 1.25,
+        "max": 1.45
+      },
+      "height": {
+        "min": 1.6,
+        "max": 1.9
+      },
+      "sill": {
+        "min": 0.6,
+        "max": 0.8
+      },
+      "probabilityPerBay": 0.88,
+      "groundFloor": "same"
+    },
+    "bands": {
+      "base": {
+        "height": {
+          "min": 0.6,
+          "max": 0.95
+        }
+      },
+      "floorLines": true,
+      "cornice": {
+        "height": 0.42
+      }
+    },
+    "details": {
+      "entrance": {
+        "width": 1.9,
+        "height": 2.5,
+        "style": "double"
+      },
+      "shutters": true,
+      "paint": [
+        "#5e3a2e",
+        "#34493a",
+        "#3b4248",
+        "#6b2f2a",
+        "#e9e6dc"
+      ]
+    }
+  },
+  "materials": {
+    "wall": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.stucco",
+          "weight": 6,
+          "palette": "wall_stucco",
+          "uvScale": [
+            3,
+            2.5
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.timber_frame",
+          "weight": 2.5,
+          "palette": "wall_timber_frame",
+          "uvScale": [
+            3.6,
+            2.8
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.brick",
+          "weight": 1.5,
+          "palette": "wall_brick",
+          "uvScale": [
+            1.92,
+            0.9
+          ]
+        }
+      ],
+      "palette": "regional_wall",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        1.6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "roof": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.tile_pantile",
+          "weight": 6,
+          "palette": "roof_tile_pantile",
+          "uvScale": [
+            2.4,
+            2
+          ]
+        },
+        {
+          "ref": "matgraph:molen.worldgen.material.slate",
+          "weight": 1.5,
+          "palette": "roof_slate",
+          "uvScale": [
+            1.5,
+            1.6
+          ]
+        }
+      ],
+      "palette": "regional_roof",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        4,
+        4
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "trim": {
+      "choices": [
+        {
+          "ref": "palette:#ffffff",
+          "weight": 1
+        }
+      ],
+      "palette": "regional_trim",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        2
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "foundation": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.concrete_plain",
+          "weight": 1
+        }
+      ],
+      "palette": "foundation",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        2,
+        2
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    },
+    "window": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.window_casement",
+          "weight": 1
+        }
+      ],
+      "tint": "none",
+      "uv": "cell",
+      "uvOffset": "none",
+      "uvMirror": false
+    },
+    "flatRoof": {
+      "choices": [
+        {
+          "ref": "matgraph:molen.worldgen.material.membrane",
+          "weight": 1
+        }
+      ],
+      "palette": "regional_flat_roof",
+      "tint": "multiply",
+      "uv": "meters",
+      "uvScale": [
+        6,
+        6
+      ],
+      "uvOffset": "meters",
+      "uvMirror": false
+    }
+  },
+  "palettes": {
+    "wall": {
+      "entries": [
+        {
+          "color": "#d2d1c1",
+          "weight": 4,
+          "name": "pale concrete"
+        },
+        {
+          "color": "#e5e1d6",
+          "weight": 2,
+          "name": "warm white"
+        },
+        {
+          "color": "#c5c7c4",
+          "weight": 2,
+          "name": "light grey"
+        },
+        {
+          "color": "#c9bfae",
+          "weight": 2,
+          "name": "greige"
+        },
+        {
+          "color": "#b2b9bd",
+          "weight": 1,
+          "name": "cool grey"
+        },
+        {
+          "color": "#b0b8a6",
+          "weight": 1,
+          "name": "sage grey"
+        },
+        {
+          "color": "#bf9b84",
+          "weight": 1,
+          "name": "clay panel"
+        },
+        {
+          "color": "#8f9397",
+          "weight": 1,
+          "name": "graphite"
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "roof": {
+      "entries": [
+        {
+          "color": "#a2a69e",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "trim": {
+      "entries": [
+        {
+          "color": "#dfd7c2",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "foundation": {
+      "entries": [
+        {
+          "color": "#b4aa93",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.025,
+        "lightness": 0.025
+      }
+    },
+    "regional_trim": {
+      "entries": [
+        {
+          "color": "#dcd8cc",
+          "weight": 1
+        },
+        {
+          "color": "#8c918c",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_stucco": {
+      "entries": [
+        {
+          "color": "#ece7d9",
+          "weight": 1
+        },
+        {
+          "color": "#e6dcc0",
+          "weight": 1
+        },
+        {
+          "color": "#e2c9a0",
+          "weight": 1
+        },
+        {
+          "color": "#d9d2c0",
+          "weight": 1
+        },
+        {
+          "color": "#c9d2c2",
+          "weight": 1
+        },
+        {
+          "color": "#e0bfa6",
+          "weight": 1
+        },
+        {
+          "color": "#c7d0d6",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_timber_frame": {
+      "entries": [
+        {
+          "color": "#f0ead8",
+          "weight": 1
+        },
+        {
+          "color": "#ebe2c8",
+          "weight": 1
+        },
+        {
+          "color": "#e6cf9c",
+          "weight": 1
+        },
+        {
+          "color": "#e2c2b0",
+          "weight": 1
+        },
+        {
+          "color": "#eef0e6",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "wall_brick": {
+      "entries": [
+        {
+          "color": "#a86a52",
+          "weight": 1
+        },
+        {
+          "color": "#9c5f4e",
+          "weight": 1
+        },
+        {
+          "color": "#b08a6c",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "regional_wall": {
+      "entries": [
+        {
+          "color": "#ece7d9",
+          "weight": 8.6
+        },
+        {
+          "color": "#e6dcc0",
+          "weight": 8.6
+        },
+        {
+          "color": "#e2c9a0",
+          "weight": 8.6
+        },
+        {
+          "color": "#d9d2c0",
+          "weight": 8.6
+        },
+        {
+          "color": "#c9d2c2",
+          "weight": 8.6
+        },
+        {
+          "color": "#e0bfa6",
+          "weight": 8.6
+        },
+        {
+          "color": "#c7d0d6",
+          "weight": 8.6
+        },
+        {
+          "color": "#f0ead8",
+          "weight": 5
+        },
+        {
+          "color": "#ebe2c8",
+          "weight": 5
+        },
+        {
+          "color": "#e6cf9c",
+          "weight": 5
+        },
+        {
+          "color": "#e2c2b0",
+          "weight": 5
+        },
+        {
+          "color": "#eef0e6",
+          "weight": 5
+        },
+        {
+          "color": "#a86a52",
+          "weight": 5
+        },
+        {
+          "color": "#9c5f4e",
+          "weight": 5
+        },
+        {
+          "color": "#b08a6c",
+          "weight": 5
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "roof_tile_pantile": {
+      "entries": [
+        {
+          "color": "#b06650",
+          "weight": 1
+        },
+        {
+          "color": "#a25c48",
+          "weight": 1
+        },
+        {
+          "color": "#b8735a",
+          "weight": 1
+        },
+        {
+          "color": "#8f5f50",
+          "weight": 1
+        },
+        {
+          "color": "#625e5c",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.03,
+        "lightness": 0.045
+      }
+    },
+    "roof_slate": {
+      "entries": [
+        {
+          "color": "#565b60",
+          "weight": 1
+        },
+        {
+          "color": "#5f6468",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.008,
+        "saturation": 0.03,
+        "lightness": 0.045
+      }
+    },
+    "regional_roof": {
+      "entries": [
+        {
+          "color": "#b06650",
+          "weight": 16
+        },
+        {
+          "color": "#a25c48",
+          "weight": 16
+        },
+        {
+          "color": "#b8735a",
+          "weight": 16
+        },
+        {
+          "color": "#8f5f50",
+          "weight": 16
+        },
+        {
+          "color": "#625e5c",
+          "weight": 16
+        },
+        {
+          "color": "#565b60",
+          "weight": 10
+        },
+        {
+          "color": "#5f6468",
+          "weight": 10
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    },
+    "regional_flat_roof": {
+      "entries": [
+        {
+          "color": "#ecece8",
+          "weight": 7
+        },
+        {
+          "color": "#dadbd7",
+          "weight": 4
+        },
+        {
+          "color": "#c0c1bd",
+          "weight": 3
+        },
+        {
+          "color": "#9b9d9d",
+          "weight": 2
+        },
+        {
+          "color": "#74777b",
+          "weight": 1
+        },
+        {
+          "color": "#b5ab98",
+          "weight": 1
+        }
+      ],
+      "jitter": {
+        "hue": 0.005,
+        "saturation": 0.015,
+        "lightness": 0.025
+      }
+    }
+  },
+  "props": [],
+  "lod": {
+    "tiers": [
+      {
+        "minTier": 0,
+        "keep": [
+          "roof-shape",
+          "roof-features",
+          "facade-texture",
+          "facade-bands",
+          "props"
+        ]
+      },
+      {
+        "minTier": 1,
+        "keep": [
+          "roof-shape",
+          "facade-texture",
+          "facade-bands"
+        ]
+      },
+      {
+        "minTier": 2,
+        "keep": [
+          "roof-shape"
+        ]
+      }
+    ]
+  }
+}

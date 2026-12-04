@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   assembleGlyphAtlasPixels,
   createGlyphAtlasSet,
+  GLYPH_ATLAS_SET_HEIGHT,
   type GlyphAtlasDoc,
   parseGlyphAtlas,
 } from '../src/text';
@@ -117,6 +118,75 @@ describe('glyph atlas sets', () => {
     // Unspaced scripts break between letters.
     expect(set.layout('ああいい', { ...wide, maxWidth: 1 })?.lines).toEqual(['ああ', 'いい']);
     expect(set.layout('AB CA BC', { ...wide, maxLines: 1 })?.lines).toEqual(['AB CA BC']);
+  });
+
+  it('finds icons by name, and refuses one without a drawing', () => {
+    const icons: GlyphAtlasDoc = {
+      ...latin,
+      id: 'test.icons',
+      faces: {
+        ...latin.faces,
+        marks: {
+          ...(latin.faces.sans as GlyphAtlasDoc['faces'][string]),
+          family: 'Test Marks',
+          // An em box with one padding texel a side: 18 texels square at (8, 0).
+          glyphs: { ' ': [0.5], '': [1, -0.0625, -0.0625, 1.0625, 1.0625, 0, 8, 0, 26, 16] },
+          kerning: {},
+        },
+      },
+      icons: { face: 'marks', glyphs: { cup: '' } },
+    };
+    const set = createGlyphAtlasSet([icons, kana]);
+    // The icons' page is the first 16 rows of the 24; the quad's lower edge reads its last row.
+    expect(set.icon('cup')).toEqual({
+      box: [-0.0625, -0.0625, 1.0625, 1.0625],
+      uv: [8 / 32, 16 / 24, 26 / 32, 0],
+    });
+    expect(set.icon('burger')).toBeUndefined();
+    expect(set.icon('toString')).toBeUndefined();
+    // Icon characters are no part of any name's face.
+    expect(set.faceFor('')).toBeUndefined();
+    expect(() =>
+      parseGlyphAtlas({ ...icons, icons: { face: 'marks', glyphs: { cup: ' ' } } }),
+    ).toThrow(/no drawing/);
+    expect(() => parseGlyphAtlas({ ...icons, icons: { face: 'absent', glyphs: {} } })).toThrow(
+      /missing face/,
+    );
+  });
+
+  it('starts another column rather than grow taller than a GPU takes', async () => {
+    const tall = (id: string, height: number): GlyphAtlasDoc => ({
+      ...latin,
+      id,
+      pages: [{ path: `${id}.r8`, width: 32, height }],
+      faces: {
+        [id]: { ...(latin.faces.sans as GlyphAtlasDoc['faces'][string]), kerning: {} },
+      },
+      defaultFace: id,
+      roles: {},
+    });
+    const set = createGlyphAtlasSet([tall('a', 3000), tall('b', 2000), tall('c', 1000)]);
+    // b does not fit under a, so it starts a column; c then fits under a.
+    expect(set.pages.map((p) => [p.left, p.top])).toEqual([
+      [0, 0],
+      [32, 0],
+      [0, 3000],
+    ]);
+    expect([set.width, set.height]).toEqual([64, 4000]);
+    expect(set.height).toBeLessThanOrEqual(GLYPH_ATLAS_SET_HEIGHT);
+    const b = set.layout('A', { font: 'b', maxWidth: 10, maxHeight: 1 });
+    const uv = Array.from(b?.quads.slice(4) ?? []);
+    for (const [i, value] of [32 / 64, 8 / 4000, 40 / 64, 0].entries())
+      expect(uv[i]).toBeCloseTo(value, 6);
+    const pixels = await assembleGlyphAtlasPixels(set, async (doc) =>
+      new Uint8Array(32 * [3000, 2000, 1000][doc]).fill(doc + 1),
+    );
+    expect([
+      pixels.data[0],
+      pixels.data[32],
+      pixels.data[3000 * 64],
+      pixels.data[2000 * 64 + 32],
+    ]).toEqual([1, 2, 3, 0]);
   });
 
   it('assembles page bytes into one texture', async () => {

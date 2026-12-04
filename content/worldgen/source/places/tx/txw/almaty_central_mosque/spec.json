@@ -1,0 +1,226 @@
+{
+  "id": "almaty_central_mosque",
+  "assetId": "molen.worldgen.structure.almaty_central_mosque",
+  "title": "Almaty Central Mosque",
+  "category": "mosque",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.953099668,
+    "latitude": 43.268309803
+  },
+  "sourceFacts": {
+    "opened": 1999,
+    "measuredMainDomeDiameterMeters": 20,
+    "publishedDomeMaximumHeightMeters": 36,
+    "cornerMinaretHeightMeters": 27,
+    "largestMinaretHeightMeters": 47,
+    "mappedPrayerHallHeight": 17,
+    "modelTopMeters": 48.215,
+    "baseMinMeters": -4.282,
+    "buildingWay": 1458254422
+  },
+  "visualBrief": "White marble prayer hall with a roof of blue ceramic and a gilded central dome on a two-tier drum, four corner towers, a tall linked minaret and a recessed pointed entrance.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces east-northeast toward the pointed entrance portal and the Esenov Street footpath.",
+    "origin": "Retained named building anchor in the prayer hall."
+  },
+  "geometrySource": "Original metre-scale exterior using published site dimensions and the exact mapped body, portal and tower footprints.",
+  "referencePages": [
+    "https://cultural.kz/slider/images/221-en.pdf#page=94",
+    "https://news.kaznmu.edu.kz/eng/wp-content/uploads/2023/06/AsfenForum-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-ENG.pdf#page=63",
+    "https://religionmap.kz/kz/object/1644",
+    "https://commons.wikimedia.org/wiki/File:Алматы,_центральная_мечеть,_сферопанорама.jpg",
+    "https://www.reutersconnect.com/item/a-drone-view-shows-domes-of-the-central-mosque-with-the-backdrop-of-the-tien-shan-mountains-in-almaty/dGFnOnJldXRlcnMuY29tLDIwMjQ6bmV3c21sX1JDMlIxN0FYTlZUSQ",
+    "https://www.openstreetmap.org/way/1458254422",
+    "https://whc.unesco.org/en/tentativelists/6915/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      76.953099668,
+      43.268309803
+    ],
+    "heading": 1.64827,
+    "elevation": 776.9655899082011,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1458254422",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tx/txw/almaty_central_mosque/models/central-mosque.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.3,
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.9
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "blueTile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.06,
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.49
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "marble": {
+            "slot": "wall",
+            "graph": "stone_marble",
+            "roughness": 0.9
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "blueTile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.84
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.06,
+            "roughness": 0.69
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.15,
+            "roughness": 0.49
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original medium-fi exterior of the marble prayer hall, pointed east portal, gold domes and five mapped minarets. The historic ornament is represented as geometric accents.",
+    "The small side door locations and ornament heights are approximate. The modeled main doorway and low stairs use the regional retained terrain and the exact east portal footprint."
+  ],
+  "qaCameras": [
+    {
+      "name": "entry-and-minaret",
+      "position": [
+        68,
+        28,
+        102
+      ],
+      "lookAt": [
+        -3,
+        19,
+        4
+      ],
+      "fov": 46
+    },
+    {
+      "name": "domes-and-hall",
+      "position": [
+        -65,
+        49,
+        -85
+      ],
+      "lookAt": [
+        0,
+        17,
+        1
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    53.96700096130371,
+    52.497000217437744,
+    71.0140266418457
+  ],
+  "actualBounds": {
+    "min": [
+      -31.67300033569336,
+      -4.2820000648498535,
+      -33.633026123046875
+    ],
+    "max": [
+      22.29400062561035,
+      48.21500015258789,
+      37.38100051879883
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 14772,
+    "vertices": 28684,
+    "materials": 6,
+    "bytes": 1213636,
+    "sha256": "sha256:7126c5f65743bde95ca2f6d02d1f1b59374c3f669fc9d453977245913e015e04"
+  }
+}

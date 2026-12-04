@@ -1,0 +1,198 @@
+{
+  "id": "chattogram_old_railway_station",
+  "assetId": "molen.worldgen.structure.chattogram_old_railway_station",
+  "title": "Old Chattogram Railway Station",
+  "category": "railway building",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 91.82659,
+    "latitude": 22.334992
+  },
+  "visualBrief": "The old Battali terminal presents a long two-storey red-brick façade, low ground arches, narrow upper windows, roof turret and end blocks.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the inferred Station Road frontage. The long dimension follows the broad east-west rail corridor.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "publishedLengthMeters": 56.24,
+    "publishedWidthMeters": 10.37,
+    "storeys": 2,
+    "drawingDate": "1896-11-07",
+    "inventoryId": "BD-B-10-102"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Chittagong_Battali_Railway_Station.jpg",
+    "https://commons.wikimedia.org/wiki/File:Battali_Railway_Station_Chittagong.jpg",
+    "https://wikipedia.cthon.io/content/wikipedia_en_all_nopic_2024-06/A/Chattogram_railway_station",
+    "https://mapcarta.com/N4634173176",
+    "https://www.wikidata.org/wiki/Q101218681",
+    "https://whc.unesco.org/en/statesparties/bd/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      91.82659,
+      22.334992
+    ],
+    "heading": 2.98,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/4634173176",
+    "sourceDocument": "site-reference.json",
+    "note": "The old Battali terminal is independently identified by OSM node 4634173176, Wikidata Q101218681 and a geotagged heritage photo. The map node and heritage geographic point are 28 m apart along the old building corridor. The draft uses an intermediate point and a provisional northerly frontage inferred from the roadside photo. The modern terminal locator is about 340 m east and distinct."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w5/w5c/chattogram_old_railway_station/models/battali-terminal.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "shade": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.94
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The asset represents the original two-storey Battali street terminal. Later platform sheds, modern station halls, rail furniture and nearby commercial structures are separate.",
+    "Published body length and breadth anchor the model. Frontages, relief, and roof profile are approximate. The exact building perimeter, center, direction and street contact need native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "station-road-frontage",
+      "position": [
+        29,
+        14,
+        61
+      ],
+      "lookAt": [
+        0,
+        6,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "brick-ground-arches",
+      "position": [
+        -19,
+        5,
+        29
+      ],
+      "lookAt": [
+        0,
+        5,
+        4
+      ],
+      "fov": 61
+    },
+    {
+      "name": "corridor-and-turret",
+      "position": [
+        -40,
+        38,
+        38
+      ],
+      "lookAt": [
+        0,
+        5,
+        1
+      ],
+      "fov": 53
+    },
+    {
+      "name": "platform-side",
+      "position": [
+        36,
+        27,
+        -53
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    57.08000183105469,
+    14.920000076293945,
+    11.744999885559082
+  ],
+  "actualBounds": {
+    "min": [
+      -28.540000915527344,
+      0,
+      -5.394999980926514
+    ],
+    "max": [
+      28.540000915527344,
+      14.920000076293945,
+      6.349999904632568
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3671,
+    "vertices": 7333,
+    "materials": 5,
+    "bytes": 311292,
+    "sha256": "sha256:ef3d24970f5dacd41f54bd36cbbfe6d0eb338944b12d4dc683e30d46dbdeff47"
+  }
+}

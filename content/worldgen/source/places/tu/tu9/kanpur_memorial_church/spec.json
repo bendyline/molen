@@ -1,0 +1,261 @@
+{
+  "id": "kanpur_memorial_church",
+  "assetId": "molen.worldgen.structure.kanpur_memorial_church",
+  "title": "Kanpur Memorial Church",
+  "category": "church",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 80.36926,
+    "latitude": 26.45062
+  },
+  "visualBrief": "Red Lombardic Gothic church with a three-arched west portico, sandstone bands, rose window, gabled cruciform nave and offset bell tower.",
+  "size": [
+    33.89999961853027,
+    43.70000076293945,
+    66.01070022583008
+  ],
+  "actualBounds": {
+    "min": [
+      -17.114999771118164,
+      -0.5,
+      -36.01070022583008
+    ],
+    "max": [
+      16.78499984741211,
+      43.20000076293945,
+      30
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the west entrance; -X is toward the south campanile",
+    "origin": "Center of the mapped All Souls church building at estimated church grade"
+  },
+  "sourceFacts": [
+    "The Kanpur Nagar district identifies the All Souls' church as Walter Granville's 1875 red-brick Lombardic Gothic building.",
+    "Vishal Verma's credited west elevation and independent site documentation show a centered rose window and triple arcade, two levels of eaves, paired aisles, and a southwest campanile.",
+    "The northeast image shows the polygonal apse and repeated long pointed windows. The highest spire sits southwest of the nave, beside the west entrance."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://kanpurnagar.nic.in/tourist-place/kanpur-memorial-church/",
+    "https://www.re-thinkingthefuture.com/case-studies/a10557-kanpur-memorial-church-kanpur-uttar-pradesh/",
+    "https://www.victorianweb.org/art/architecture/granville/4.html",
+    "https://mapcarta.com/W1033117407",
+    "https://mapcarta.com/W902921455"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      80.36926,
+      26.45062
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1033117407",
+    "orientationPolicy": "approximate-visualization",
+    "note": "All Souls Cawnpore Memorial Church building way 1033117407 identifies the occupied shell. The nearby W902921455 center belongs to the named grounds and is unsuitable for placing the church. West arcade direction and southwest campanile are documented. Exact outline, grade and neighboring overlays remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior heights, breadth and length are photo-scaled estimates. No interior, eastern memorial enclosure or detached landscape features are included."
+  ],
+  "qaCameras": [
+    {
+      "name": "west-arcade-and-campanile",
+      "position": [
+        -62,
+        30,
+        81
+      ],
+      "lookAt": [
+        -4,
+        14,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "west-rose-and-porch",
+      "position": [
+        -7,
+        18,
+        57
+      ],
+      "lookAt": [
+        0,
+        12,
+        24
+      ],
+      "fov": 48
+    },
+    {
+      "name": "north-aisle-and-apse",
+      "position": [
+        60,
+        31,
+        -76
+      ],
+      "lookAt": [
+        0,
+        13,
+        -10
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tu9/kanpur_memorial_church/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "foundation": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.89
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "roughness": 0.91
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.9
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.73
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#4c5153",
+        "name": "Stained and dark lancet glass",
+        "roughness": 0.41
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.89
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4c5153",
+            "name": "Stained and dark lancet glass",
+            "roughness": 0.41
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "foundation": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.89
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#4c5153",
+            "name": "Stained and dark lancet glass",
+            "roughness": 0.41
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 11643,
+    "vertices": 29003,
+    "materials": 6,
+    "bytes": 1187520,
+    "sha256": "sha256:bd34bc4e5a2adb439de45c3522ef68d580f2936bf83a3bc7fe6c86c484a99b18"
+  }
+}

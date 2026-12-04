@@ -6,6 +6,7 @@ import {
 } from '@bendyline/molen-worldgen/kernel';
 import { type BusinessCatalog, createBusinessCatalog } from './business-catalog';
 import { createSignNamer, type SignNamer } from './sign-names';
+import { createSignage, type Signage } from './signage';
 
 // The content that makes mapped places recognizable: landmark models (signs, street furniture)
 // and the business catalog that maps real identities onto them. Loaded by the host and passed to
@@ -16,7 +17,7 @@ export interface PlacesContentDocs {
   landmarks: LandmarkDocs;
   /** A molen/business-catalog@1 document. */
   businesses: unknown;
-  /** A molen/sign-looks@1 document: how mapped names are set on storefront signs. */
+  /** A molen/sign-looks@2 document: how mapped names are set on storefront signs. */
   signLooks?: unknown;
   /**
    * molen/glyph-atlas@1 documents, in fallback order: the metrics names are laid out with. The
@@ -28,6 +29,13 @@ export interface PlacesContentDocs {
    * `generic` keeps every sign's descriptor text, as without them.
    */
   signNames?: 'real' | 'generic';
+  /**
+   * A molen/signage@1 document: the sign forms and free-standing boards each region has. Used
+   * only with names on signs; without it every place signs as before, and no boards stand.
+   */
+  signage?: unknown;
+  /** A molen/advertisers@1 document: the invented advertisers boards may show. */
+  advertisers?: unknown;
 }
 
 export interface PlacesContent {
@@ -35,6 +43,8 @@ export interface PlacesContent {
   readonly businesses: BusinessCatalog;
   /** Present when signs show mapped names (see `PlacesContentDocs.signNames`). */
   readonly signs?: SignNamer;
+  /** Present with `signs` and a signage document: regional sign forms and boards. */
+  readonly signage?: Signage;
 }
 
 /** Validate places documents and build the libraries generation reads. */
@@ -57,6 +67,9 @@ export function createPlacesContent(docs: PlacesContentDocs): PlacesContent {
             businesses,
             landmarks.definitions,
           ),
+          ...(docs.signage !== undefined
+            ? { signage: createSignage(docs.signage, docs.advertisers) }
+            : {}),
         }
       : {}),
   };

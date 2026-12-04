@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.manchester_central_library",
+  "kind": "static-structure",
+  "title": "Manchester Central Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.manchester_central_library",
+        "output": "assets/places/gc/gcw/manchester_central_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7ecdbf614f895b44da1ac2e6d974377a394a3b33696ce6404e9caa3731664d6b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/manchester-central-library.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "id": "seoul_city_hall_extension",
+  "assetId": "molen.worldgen.structure.seoul_city_hall_extension",
+  "title": "Seoul City Hall (new building)",
+  "category": "government building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 126.97842,
+    "latitude": 37.56669
+  },
+  "visualBrief": "Civic offices under an asymmetrical turquoise glass wave with a broad curved curtain wall and an overhanging eave facing the historic City Hall and Seoul Plaza.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the plaza-side elevation about 14 degrees west of south toward Seoul Plaza and the former City Hall."
+  },
+  "sourceFacts": {
+    "aboveGroundStories": 13,
+    "reopened": 2012
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://world.seoul.go.kr/city-hall/overview-city-hall/seoul-city-hall/",
+    "https://english.seoul.go.kr/wp-content/uploads/2024/12/Tong-Tong-Tour-LEAFLET.pdf#page=2",
+    "https://english.seoul.go.kr/wp-content/uploads/2023/05/Captivated_by_Seoul.pdf#page=59",
+    "https://en.wikipedia.org/wiki/Seoul_Plaza",
+    "https://mapcarta.com/29663874",
+    "https://whc.unesco.org/en/statesparties/kr/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      126.97842,
+      37.56669
+    ],
+    "heading": -0.248,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/198561926",
+    "sourceDocument": "site-reference.json",
+    "note": "The named contemporary hall way provides the label point. Seoul’s public visitor account places Seoul Plaza and the former City Hall in front. The bearing to the published plaza center [126.97806, 37.56556] is about 194 degrees. The historic library is a separate site asset or basemap feature."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wy/wyd/seoul_city_hall_extension/models/glass-wave.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "turquoise glazing",
+            "slot": "window",
+            "metallic": 0.16,
+            "roughness": 0.24
+          },
+          "zinc": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.2,
+            "roughness": 0.58
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.28,
+            "roughness": 0.55
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.83
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "plaza-and-eave",
+      "position": [
+        -96,
+        43,
+        153
+      ],
+      "lookAt": [
+        0,
+        29,
+        8
+      ],
+      "fov": 43
+    },
+    {
+      "name": "under-the-wave",
+      "position": [
+        24,
+        6,
+        83
+      ],
+      "lookAt": [
+        3,
+        34,
+        16
+      ],
+      "fov": 59
+    },
+    {
+      "name": "glazed-rear",
+      "position": [
+        97,
+        90,
+        -104
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    98.39999771118164,
+    61.301170349121094,
+    85.70000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -45.29999923706055,
+      0,
+      -31
+    ],
+    "max": [
+      53.099998474121094,
+      61.301170349121094,
+      54.70000076293945
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 5012,
+    "vertices": 10024,
+    "materials": 4,
+    "bytes": 423792,
+    "sha256": "sha256:07c8b246c1105690616c5f1f077e9a81041378cdbce9d0ed31dcfdf4dfc1bf73"
+  }
+}

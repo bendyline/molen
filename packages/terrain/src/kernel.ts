@@ -18,6 +18,12 @@ export {
   type TerrainArchiveSetTileType,
   terrainArchiveSetTierCells,
 } from './archive-set';
+export {
+  TERRAIN_BRIDGE_OUTLINE_MARGIN,
+  TERRAIN_BRIDGE_OUTLINE_SHARE,
+  terrainBridgeDeckShares,
+  withoutTerrainBridgeOutlines,
+} from './bridge-outlines';
 export { type BridgeDeckOptions, bridgeDeckHeightFn } from './bridge-profile';
 export {
   blurTerrainBuildingCoverage,
@@ -30,6 +36,14 @@ export {
   terrainUrbanGroundPaved,
 } from './building-coverage';
 export {
+  implausibleTerrainBuildingMeasures,
+  TERRAIN_BUILDING_MAX_HEIGHT,
+  TERRAIN_BUILDING_MAX_LEVELS,
+  TERRAIN_BUILDING_MAX_SLENDERNESS,
+  type TerrainBuildingMeasure,
+  withPlausibleTerrainBuildingHeights,
+} from './building-heights';
+export {
   decodeBuiltUpGrid,
   emptyTerrainBuiltUpCoverage,
   sampleTerrainBuiltUp,
@@ -40,6 +54,14 @@ export {
   terrainBuiltUpCovers,
   withTerrainBuiltUp,
 } from './built-up-grid';
+export {
+  CLASSIFIED_COVER_CLASSES,
+  prepareTerrainClassifiedCover,
+  type TerrainClassifiedCover,
+  type TerrainClassifiedCoverOptions,
+  terrainClassifiedCoverFor,
+  withTerrainClassifiedCover,
+} from './classified-cover';
 export type {
   TerrainDescriptor,
   TerrainLayer,
@@ -87,7 +109,7 @@ export {
 } from './ground-crowns';
 export { Heightfield, type HeightfieldCollider, type HeightfieldOptions } from './heightfield';
 export { gradeHighwayBridges } from './highway-grading';
-export { landcoverAppearance } from './landcover-appearance';
+export { landcoverAppearance, orderLandcover } from './landcover-appearance';
 export {
   joinTerrainLines,
   lineSegmentIndex,
@@ -100,6 +122,7 @@ export {
 export {
   createProtomapsTerrainMvtDecoder,
   createTerrainMvtSemanticDecoder,
+  PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL,
   type TerrainMvtSemanticDecoderLimits,
   type TerrainMvtSemanticDecoderOptions,
   type TerrainMvtSemanticLayerNames,
@@ -166,6 +189,7 @@ export {
 } from './pyramid-types';
 export { placeTerrainYardCars, type TerrainYardCarInput } from './rail-cars';
 export {
+  isTerrainMonorail,
   TERRAIN_RAIL_HEIGHT,
   type TerrainRailElectrification,
   type TerrainRailMode,
@@ -175,21 +199,33 @@ export {
   terrainRailOffset,
   terrainRailTrack,
 } from './rail-features';
-export { type RenderedGroundSource, renderedGroundSampler } from './rendered-ground';
+export {
+  type RenderedGroundSource,
+  renderedGroundSampler,
+  terrainCellHeight,
+  terrainCellSplitNwSe,
+} from './rendered-ground';
 export {
   beginRoadEarthworks,
   clipRoadLine,
   gradeRoadEarthworks,
+  isRoadEarthworkGraded,
   ROAD_PROFILE_WINDOW,
   type RoadEarthworkLine,
   type RoadEarthworkOptions,
   type RoadEarthworkPass,
+  type RoadProfiles,
+  roadCarriagewayKey,
   roadEarthworkLines,
+  roadGradedHalfWidth,
+  roadOpenEnds,
   roadProfileHeight,
+  roadProfiles,
 } from './road-earthworks';
 export { registerTerrainSchemas } from './schema';
 export {
   composeTerrainBuildingDetail,
+  composeTerrainBuildingDetailSteps,
   createBuildingDetailTerrainSemanticSource,
   type TerrainBuildingDetailChild,
   type TerrainBuildingDetailOptions,
@@ -225,6 +261,13 @@ export {
 } from './semantic-types';
 export { carriagewayWidth, roadWidth, waterwayWidth } from './semantic-widths';
 export {
+  TERRAIN_STREET_WALL_CLEARANCE,
+  type TerrainStreetFitSlicing,
+  terrainStreetWidthFloor,
+  withTerrainStreetsFitted,
+  withTerrainStreetsFittedSliced,
+} from './street-fit';
+export {
   heightfieldSubtileFromPng,
   heightfieldTileFromPng,
   type TerrainTileAddress,
@@ -246,6 +289,33 @@ export {
   transportSurfaceLift,
   transportWidth,
 } from './transport-features';
+export {
+  findTerrainTunnelPortals,
+  isInferredTerrainTunnel,
+  TERRAIN_TUNNEL_COVER,
+  TERRAIN_TUNNEL_CUTTING_REACH,
+  TERRAIN_TUNNEL_GRADE,
+  TERRAIN_TUNNEL_INWARD_REACH,
+  TERRAIN_TUNNEL_PORTAL_ZONE,
+  type TerrainTunnelBoreProfile,
+  type TerrainTunnelCutting,
+  type TerrainTunnelFamily,
+  type TerrainTunnelPortalSeed,
+  type TerrainTunnelPortalSource,
+  type TerrainTunnelWay,
+  terrainTunnelBoreProfile,
+  terrainTunnelClearance,
+  terrainTunnelCutStart,
+  terrainTunnelCutting,
+  terrainTunnelCuttingDepths,
+  terrainTunnelCuttingLines,
+  terrainTunnelFamily,
+  terrainTunnelTrough,
+  terrainTunnelTroughEnd,
+  terrainTunnelTroughLength,
+  terrainTunnelWays,
+  withTerrainTunnelApproaches,
+} from './tunnel-portals';
 export { TERRAIN_UNDERPASS_REACH, withTerrainUnderpasses } from './underpasses';
 
 import type { TerrainDescriptor } from './descriptor-types';

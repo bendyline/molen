@@ -1,0 +1,257 @@
+{
+  "id": "el_tintal_library_bogota",
+  "assetId": "molen.worldgen.structure.el_tintal_library_bogota",
+  "title": "El Tintal Manuel Zapata Olivella Library",
+  "category": "library",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.1547938,
+    "latitude": 4.6430923
+  },
+  "visualBrief": "A long pale former industrial hall rises behind its retained external concrete viaduct. Large openings and seven roof monitors bring natural light to the adapted library.",
+  "size": [
+    95.29999923706055,
+    16.950000762939453,
+    58.29999923706055
+  ],
+  "actualBounds": {
+    "min": [
+      -52.5,
+      0,
+      -19.700000762939453
+    ],
+    "max": [
+      42.79999923706055,
+      16.950000762939453,
+      38.599998474121094
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the long hall roughly west",
+    "front": "+Z approximately north toward the roof glazing and modeled public viaduct side",
+    "origin": "Ground at the operator's library coordinate"
+  },
+  "sourceFacts": {
+    "openedYear": 2001,
+    "architect": "Daniel Bermúdez Samper",
+    "retainedHallMeters": [
+      72,
+      25
+    ],
+    "formerViaductMeters": 75,
+    "northRoofMonitors": 7,
+    "reportedConvertedAreaSquareMeters": 6650
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://bermudezarquitectos.com/biblioteca-el-tintal/",
+    "https://biblored.gov.co/bibliotecas/biblioteca-tintal",
+    "https://bibliotecadigitaldebogota.gov.co/resources/4158560/",
+    "https://visitbogota.co/es/que-hacer-en-bogota/cultura/biblioteca-publica-manuel-zapata-olivella-el-tintal",
+    "https://whc.unesco.org/en/statesparties/co/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -74.1547938,
+      4.6430923
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://biblored.gov.co/bibliotecas/biblioteca-tintal",
+    "note": "City library pin fixes the address. North-facing rooflights are documented; the modeled hall axis and public viaduct side are provisional until a footprint and approach survey."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Model hall length and width, ramp span and roof monitor count are documented. The ramp slope, end positions, facade openings and rooflight proportions are visual approximations.",
+    "Original exterior includes the adapted hall and reused viaduct. Surrounding park, interiors, furnishings and public signage are outside this model.",
+    "The exact standard-viewer tile 15/9634/15960 is absent. Native footprint, roof orientations and ramp contact remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "former-viaduct",
+      "position": [
+        -34,
+        5.9,
+        64
+      ],
+      "lookAt": [
+        0,
+        6,
+        12
+      ],
+      "fov": 57
+    },
+    {
+      "name": "seven-skylights",
+      "position": [
+        -30,
+        95,
+        -52
+      ],
+      "lookAt": [
+        -1,
+        8,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "retained-opening-grid",
+      "position": [
+        61,
+        13,
+        39
+      ],
+      "lookAt": [
+        16,
+        6,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d2/d2g/el_tintal_library_bogota/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "gray": {
+        "slot": "wall",
+        "graph": "concrete_boardformed",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "lime": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.59,
+        "metallic": 0.12
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#849c99",
+        "name": "daylight and reading room glazing",
+        "roughness": 0.28,
+        "metallic": 0.14
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#586462",
+        "name": "shadowed openings in the retained shell",
+        "roughness": 0.55,
+        "metallic": 0.08
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "gray": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "lime": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.59,
+            "metallic": 0.12
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#849c99",
+            "name": "daylight and reading room glazing",
+            "roughness": 0.28,
+            "metallic": 0.14
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#586462",
+            "name": "shadowed openings in the retained shell",
+            "roughness": 0.55,
+            "metallic": 0.08
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1096,
+    "vertices": 2270,
+    "materials": 7,
+    "bytes": 98972,
+    "sha256": "sha256:574bb674204ad2feba9bbf645e0eaf9d4d8578d85008b191c9c5a0a2fdf213e2"
+  }
+}

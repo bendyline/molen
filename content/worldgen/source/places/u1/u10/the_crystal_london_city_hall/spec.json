@@ -1,0 +1,187 @@
+{
+  "id": "the_crystal_london_city_hall",
+  "assetId": "molen.worldgen.structure.the_crystal_london_city_hall",
+  "title": "City Hall at The Crystal",
+  "category": "city hall",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 0.01611,
+    "latitude": 51.5075
+  },
+  "visualBrief": "Two sharply cut glass volumes with tilted faces, varying opacities and a low glazed entry between them.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Published Royal Victoria Dock building point at provisional ground",
+    "note": "+Z approximately south toward Royal Victoria Dock."
+  },
+  "sourceFacts": {
+    "built": 2012,
+    "becameCityHall": 2022,
+    "architect": "WilkinsonEyre",
+    "specifiedGlassTypes": 6
+  },
+  "referencePages": [
+    "https://wilkinsoneyre.com/projects/the-crystal",
+    "https://www.london.gov.uk/who-we-are/city-hall-and-our-staff/visit-city-hall",
+    "https://en.wikipedia.org/wiki/City_Hall%2C_London"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      0.01611,
+      51.5075
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://en.wikipedia.org/wiki/City_Hall%2C_London",
+    "note": "A published point fixes the Royal Victoria Dock building. The current model faces approximately south toward the dock. The exact polygon, oblique entrance direction, retaining wall and grade require standard map and native review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Main building exterior only. The separate cable-car terminal and the former City Hall near Tower Bridge are outside the model. The irregular roof, exact glass types and dimensions are reconstructed.",
+    "Native model scale, polygon, water edge and ground checks remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "royal-victoria-dock",
+      "position": [
+        -34,
+        30,
+        84
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "entrance-between-wings",
+      "position": [
+        20,
+        8,
+        55
+      ],
+      "lookAt": [
+        1,
+        8,
+        9
+      ],
+      "fov": 60
+    },
+    {
+      "name": "faceted-roof",
+      "position": [
+        53,
+        81,
+        -71
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "service-side",
+      "position": [
+        -63,
+        27,
+        -64
+      ],
+      "lookAt": [
+        -2,
+        8,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u1/u10/the_crystal_london_city_hall/models/dock-crystals.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.7,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28,
+            "metallic": 0.14
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.72,
+            "metallic": 0.24
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.85,
+            "metallic": 0.22
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    111,
+    21.588416397571564,
+    60.12299728393555
+  ],
+  "actualBounds": {
+    "min": [
+      -56.5,
+      -0.034434616565704346,
+      -30.122997283935547
+    ],
+    "max": [
+      54.5,
+      21.55398178100586,
+      30
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3233,
+    "vertices": 7599,
+    "materials": 4,
+    "bytes": 315148,
+    "sha256": "sha256:451cd1e30387e886d0a4df759dda126d78904cd68d82c7afc6c84ef06c06d2e4"
+  }
+}

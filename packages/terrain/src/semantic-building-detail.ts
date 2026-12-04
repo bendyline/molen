@@ -24,12 +24,19 @@
  * by footprint x height, with every clipped copy of a chosen footprint) and carries the coverage
  * of all of them as `buildingCoverage`, so its ground still paves over where the city is dense.
  * One level coarser keeps every footprint: those tiles draw each building, as a stand-in at least.
+ *
+ * Composing runs where the tile is asked for, which for a page is its main thread, and a tile of
+ * dense housing is tens of thousands of footprints. The source composes in steps
+ * (`composeTerrainBuildingDetailSteps`) and lets a frame through every few milliseconds. In one
+ * piece, a flight past Belém held single frames for 100 to 390 ms each time a coarser tile of the
+ * city streamed in: the longest stalls of the flight.
  */
 
 import polygonClipping, { type MultiPolygon, type Polygon } from 'polygon-clipping';
 import { blurTerrainBuildingCoverage, TERRAIN_BUILDING_COVERAGE_SIZE } from './building-coverage';
 import { polygonArea, polygonBounds } from './polygon';
 import type { TerrainPyramidTileAddress } from './pyramid-types';
+import { breathe } from './road-separation';
 import { overzoomTerrainSemanticTile, type TerrainSemanticTileLoader } from './semantic-overzoom';
 import {
   packTerrainSemanticTile,
@@ -170,7 +177,8 @@ function openRing(ring: ReadonlyArray<readonly [number, number]>): TerrainSemant
 /** The union of one footprint's clipped copies; the first copy alone if the union fails. */
 function unionCopies(copies: readonly TerrainSemanticPolygon[][]): TerrainSemanticPolygon[] {
   const first = copies[0] as TerrainSemanticPolygon[];
-  if (copies.every((copy) => samePolygons(copy, first))) return first;
+  // Most footprints lie in one descendant: nothing to compare or unite.
+  if (copies.length === 1 || copies.every((copy) => samePolygons(copy, first))) return first;
   try {
     const [head, ...rest] = copies.map(toClipping);
     const merged = polygonClipping.union(head as MultiPolygon, ...rest);
@@ -208,6 +216,29 @@ export function composeTerrainBuildingDetail(
   children: readonly TerrainBuildingDetailChild[],
   options: ComposeTerrainBuildingDetailOptions = {},
 ): TerrainSemanticTile | undefined {
+  const steps = composeTerrainBuildingDetailSteps(base, address, detailLevel, children, options);
+  for (;;) {
+    const step = steps.next();
+    if (step.done === true) return step.value;
+  }
+}
+
+/** Footprints a composition handles between two yields, and unions of clipped copies. */
+const COMPOSE_STEP_FEATURES = 256;
+const COMPOSE_STEP_UNIONS = 16;
+
+/**
+ * `composeTerrainBuildingDetail` in steps: it yields every few hundred footprints (a fraction of a
+ * millisecond of work each time), so whoever runs it on a thread that also draws can stop between
+ * steps to let a frame through. The result is the same.
+ */
+export function* composeTerrainBuildingDetailSteps(
+  base: TerrainSemanticTile | undefined,
+  address: TerrainPyramidTileAddress,
+  detailLevel: number,
+  children: readonly TerrainBuildingDetailChild[],
+  options: ComposeTerrainBuildingDetailOptions = {},
+): Generator<void, TerrainSemanticTile | undefined, void> {
   const depth = detailLevel - address.level;
   if (!Number.isSafeInteger(depth) || depth < 1) {
     throw new Error('building detail composes tiles coarser than the detail level');
@@ -277,6 +308,7 @@ export function composeTerrainBuildingDetail(
         chosen.add(feature);
         if (feature.id !== undefined) chosenIds.add(`${feature.class ?? ''}|${feature.id}`);
       }
+      yield;
     }
   }
 
@@ -291,7 +323,9 @@ export function composeTerrainBuildingDetail(
     const ox = child.x - address.x * scale;
     const oz = child.z - address.z * scale;
     const toParent: Transform = (p) => [(p[0] + ox) / scale, (p[1] + oz) / scale];
+    let handled = 0;
     for (const feature of tile.buildings) {
+      if (++handled % COMPOSE_STEP_FEATURES === 0) yield;
       const first = feature.polygons[0];
       if (first === undefined) continue;
       if (
@@ -313,8 +347,17 @@ export function composeTerrainBuildingDetail(
     for (const poi of tile.pois ?? []) {
       if (inUnitSquare(poi.point)) pois.push({ ...poi, point: toParent(poi.point) });
     }
+    yield;
   }
+  let merged = 0,
+    united = 0;
   for (const { feature, copies } of matched.values()) {
+    // A union of clipped copies is the slow one: a few to a step, against hundreds of the rest.
+    if (copies.length > 1) united++;
+    if (++merged % COMPOSE_STEP_FEATURES === 0 || united >= COMPOSE_STEP_UNIONS) {
+      united = 0;
+      yield;
+    }
     buildings.push({ ...feature, polygons: unionCopies(copies) });
   }
 
@@ -344,6 +387,30 @@ export function composeTerrainBuildingDetail(
         }
       : {}),
   };
+}
+
+/** Milliseconds a composition works before it lets a frame through (see the module comment). */
+const COMPOSE_SLICE_MS = 4;
+
+const clock = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+
+/**
+ * Run `steps` to the end, pausing for the event loop after each `COMPOSE_SLICE_MS` of work.
+ * Undefined once `signal` is aborted.
+ */
+async function composeInSlices<T>(
+  steps: Generator<void, T, void>,
+  signal: AbortSignal,
+): Promise<T | undefined> {
+  let started = clock();
+  for (;;) {
+    const step = steps.next();
+    if (step.done === true) return step.value;
+    if (clock() - started < COMPOSE_SLICE_MS) continue;
+    await breathe();
+    if (signal.aborted) return undefined;
+    started = clock();
+  }
 }
 
 /**
@@ -484,13 +551,17 @@ export function createBuildingDetailTerrainSemanticSource(
         Promise.all(requests),
       ]);
       if (signal.aborted) return undefined;
-      const composed = composeTerrainBuildingDetail(
-        tile,
-        address,
-        level,
-        children,
-        depth >= 2 && Number.isFinite(coarseLimit) ? { limitPerChild: coarseLimit } : {},
+      const composed = await composeInSlices(
+        composeTerrainBuildingDetailSteps(
+          tile,
+          address,
+          level,
+          children,
+          depth >= 2 && Number.isFinite(coarseLimit) ? { limitPerChild: coarseLimit } : {},
+        ),
+        signal,
       );
+      if (signal.aborted) return undefined;
       if (composed !== undefined && composed !== tile) {
         hashDerived(
           composed,
@@ -501,8 +572,13 @@ export function createBuildingDetailTerrainSemanticSource(
         if (
           composed.buildings.length >= PACK_COMPOSED_FROM &&
           terrainSemanticTilePacket(composed) === undefined
-        )
+        ) {
+          // Packing is one step of 100 ms and more: in a task of its own, not on top of the last
+          // slice of composing.
+          await breathe();
+          if (signal.aborted) return undefined;
           rememberTerrainSemanticTilePacket(composed, packTerrainSemanticTile(composed));
+        }
       }
       return composed;
     },

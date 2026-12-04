@@ -1,0 +1,209 @@
+{
+  "id": "centro_de_convencoes_salvador",
+  "assetId": "molen.worldgen.structure.centro_de_convencoes_salvador",
+  "title": "Centro de Convenções Salvador",
+  "category": "convention center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -38.433033,
+    "latitude": -12.983825
+  },
+  "visualBrief": "Two low exhibition wings with folded dark metal façades. Glazed wedge at the landward main entrance. Broad pale roofs and a glazed sea-facing restaurant level.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the modeled landward front and angled drop-off canopy.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "pavilionCount": 2,
+    "pavilionAreaSquareMeters": 5000,
+    "pavilionClearHeightMeters": 10,
+    "constructedFloorCount": 3
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://www.gl-events.com/es/salvador-convention-center",
+    "https://www.pontosbr.com/cultura-e-educacao/centros-de-convencoes/centro-de-convencoes-de-salvador/",
+    "https://whc.unesco.org/en/list/309/maps/",
+    "https://abeoc.org.br/associados/centro-de-convencoes-salvador/",
+    "https://axxo.umbudigital.com/obras/centro-de-convencoes-de-salvador/",
+    "https://ccs-salvador.com.br/wp-content/uploads/Midia-Kit-CCS_2024.pdf"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -38.433033,
+      -12.983825
+    ],
+    "heading": -2.059488517353309,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.pontosbr.com/cultura-e-educacao/centros-de-convencoes/centro-de-convencoes-de-salvador/",
+    "terrainReference": {
+      "anchor": [
+        -38.433033,
+        -12.983825
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "Venue operator and mapped address agree on Avenida Octávio Mangabeira 5490. The point identifies the facility, while the center, occupied footprint and yaw need map fitting."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7j/7js/centro_de_convencoes_salvador/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "shell": {
+            "graph": "concrete_boardformed",
+            "slot": "wall",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "panel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.73,
+            "metallic": 0.18
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.74,
+            "metallic": 0.16
+          },
+          "apron": {
+            "graph": "concrete_boardformed",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Exterior wing massing and panel rhythm use the operator’s aerial views and event floor plan. The overall extents and entrance axes are approximate and omit parking, shoreline and interior halls."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        133,
+        62,
+        152
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        22,
+        155
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -131,
+        48,
+        -136
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        20,
+        245,
+        25
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    213,
+    19.920000076293945,
+    97.36999893188477
+  ],
+  "actualBounds": {
+    "min": [
+      -106.5,
+      0,
+      -42.099998474121094
+    ],
+    "max": [
+      106.5,
+      19.920000076293945,
+      55.27000045776367
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3422,
+    "vertices": 6940,
+    "materials": 5,
+    "bytes": 294180,
+    "sha256": "sha256:97897210a2a4fb0dc8fca229eb3c3ef266e7226744eb7a7b8afab5ed94733865"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fisher_fine_arts_library",
+  "kind": "static-structure",
+  "title": "Fisher Fine Arts Library",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json",
+      "models/site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fisher_fine_arts_library",
+        "output": "assets/places/dr/dr4/fisher_fine_arts_library/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d29b393cc04115d128961f14113d695c3c3b1c1a95cbe368800d5a76e4c318b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/fisher.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

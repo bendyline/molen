@@ -71,6 +71,8 @@
       #hud-toggle { display: none; }
       :focus-visible { outline: 3px solid #bde5c8; outline-offset: 3px; }
       #view:focus-visible { outline-offset: -4px; }
+      /* Darkened by the portals (src/main.ts) while a landmark's lift carries the walker. */
+      #portal-shade { position: fixed; inset: 0; background: #000; opacity: 0; visibility: hidden; pointer-events: none; }
       #hud { max-height: calc(100vh - 60px); }
       #navigation { display: flex; gap: 7px; margin: 10px 0 0; padding: 0; border: 0; pointer-events: auto; }
       #navigation-status { margin: 7px 0 0; color: #bde5c8; font-size: 12px; }
@@ -160,12 +162,21 @@
       #figure-dialog h2 { margin: 0; font: 650 17px/1.2 inherit; }
       #figure-dialog > header button { min-height: 44px; padding: 7px 16px; }
       #figure-dialog > div { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; }
+      /* The controls screen (src/explorer-controls.ts), also in a shadow tree. */
+      #controls-dialog {
+        box-sizing: border-box; width: min(1080px, calc(100vw - 24px)); height: min(860px, calc(100dvh - 24px));
+        padding: 0; border: 1px solid rgb(255 255 255 / 25%); border-radius: 12px; overflow: hidden;
+        background: #0c1823; color: #deedf6; box-shadow: 0 14px 45px rgb(0 0 0 / 45%);
+      }
+      #controls-dialog[open] { display: flex; flex-direction: column; }
+      #controls-dialog > div { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; }
     </style>
   </head>
   <body>
     <main>
     <h1 id="mobile-title">World explorer</h1>
     <canvas id="view" tabindex="0" aria-label="World view" aria-describedby="help"></canvas>
+    <div id="portal-shade" aria-hidden="true"></div>
     <button id="hud-toggle" type="button" aria-controls="hud" aria-expanded="false">Show controls</button>
     <aside id="hud">
       <div id="hud-titlebar">
@@ -319,6 +330,9 @@
         <button type="button" data-aircraft="airliner" title="Visit the Bendy Small Airliner">Bendy Small Airliner</button>
       </fieldset>
       <label style="display:block;pointer-events:auto;margin:8px 0">Aircraft catalog <select id="aircraft-catalog" aria-label="Choose an aircraft"><option value="">Choose aircraft…</option></select></label>
+      <!-- The flown, driven or chosen vehicle's liveries; src/livery-picker.ts shows it when there is a choice. -->
+      <label id="livery-row" style="display:none;pointer-events:auto;margin:8px 0" title="Repaint this vehicle in another of its real-world liveries">Livery · <span id="livery-vehicle"></span>
+        <select id="livery-picker" aria-label="Choose a livery for this vehicle" style="display:block;width:100%;margin-top:4px"></select></label>
       <label style="display:block;pointer-events:auto;margin:8px 0" title="In the cockpit, the pilot sinks into the seat under g, leans under thrust and braking, and levels their head in a bank"><input id="pilot-motion" type="checkbox" checked /> Pilot feels g</label>
       <fieldset aria-label="Drive Bendy transit" style="display:flex;gap:7px;border:0;padding:0;pointer-events:auto">
         <button type="button" data-transit="bus">Bendy Bus</button>
@@ -328,6 +342,7 @@
         <button type="button" data-train="freight" title="Drive a freight train on the nearest railway">Drive freight</button>
         <button type="button" data-train="commuter" title="Drive a commuter train on the nearest railway">Drive commuter</button>
         <button type="button" data-train="ride" title="Ride a commuter train on the nearest railway">Ride commuter</button>
+        <button type="button" data-train="monorail" title="Ride the nearest monorail (or walk up to a monorail station: a train waits at the platform)">Ride monorail</button>
       </fieldset>
       <pre id="status"></pre>
       <details>

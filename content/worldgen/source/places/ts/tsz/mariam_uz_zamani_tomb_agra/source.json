@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mariam_uz_zamani_tomb_agra",
+  "kind": "static-structure",
+  "title": "Tomb of Mariam-uz-Zamani",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mariam_uz_zamani_tomb_agra",
+        "output": "assets/places/ts/tsz/mariam_uz_zamani_tomb_agra/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a85c6dabafbdf9199603a12f871e119691131d7a2ded29db94efebe8c2d93492"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

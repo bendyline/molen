@@ -1,0 +1,371 @@
+{
+  "id": "jewel_changi_airport",
+  "assetId": "molen.worldgen.structure.jewel_changi_airport",
+  "title": "Jewel Changi Airport",
+  "wikidataId": "Q28419359",
+  "category": "airport building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 103.98968,
+    "latitude": 1.36022
+  },
+  "visualBrief": [
+    "Bulging elliptical glass toroid with triangular diagrid",
+    "Off-center open circular roof oculus and Rain Vortex",
+    "Multiple floors of inset glazing and low airport-facing entry"
+  ],
+  "sourceFacts": {
+    "heightMeters": 37,
+    "heightEstimated": false,
+    "roofPlanLengthMeters": 200,
+    "roofPlanWidthMeters": 150,
+    "oculusDiameterMeters": 11.5,
+    "dropToBasementMeters": 40,
+    "aboveGradeFloors": 5
+  },
+  "actualBounds": {
+    "min": [
+      -101.9000015258789,
+      0,
+      -76.55000305175781
+    ],
+    "max": [
+      101.9000015258789,
+      37.203975677490234,
+      80
+    ]
+  },
+  "size": [
+    203.8000030517578,
+    37.203975677490234,
+    156.5500030517578
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://pda.designsingapore.org/award-recipients/2020/jewel-changi-airport/",
+    "https://www.safdiearchitects.com/projects/jewel-changi-airport",
+    "https://s3.amazonaws.com/safdie-staging/cf0b5a66-5250-405b-b5f8-a11006559687/Straits-Times-Dec-2017-Jewel-Graphic.pdf#page=1",
+    "https://www.structuremag.org/article/engineering-an-icon/",
+    "https://studylib.net/doc/25243533/3.handout-jewel-changi-airport---final",
+    "https://www.changiairport.com/in/en/at-changi/transport-and-directions/transferring-between-terminals-jewel.html",
+    "https://mapcarta.com/W744520551",
+    "https://mapcarta.com/W720156415"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      103.98968,
+      1.36022
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W744520551",
+    "note": "The airport explicitly signs the Terminal 1 connection at Jewel's North entrance. A separate mapped Rain Vortex footprint supplies the southeast offset of the sunken oculus."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w2/w21/jewel_changi_airport/models/jewel.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.24,
+        "roughness": 0.34,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.78
+        ],
+        "doubleSided": true
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.31,
+        "roughness": 0.58
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "ground": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "water": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.12,
+        "roughness": 0.42,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.68
+        ],
+        "doubleSided": true
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.34,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.78
+            ],
+            "doubleSided": true
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.58
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "ground": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "water": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.12,
+            "roughness": 0.42,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.68
+            ],
+            "doubleSided": true
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.34,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.78
+            ],
+            "doubleSided": true
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.58
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "ground": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "water": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.12,
+            "roughness": 0.42,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.68
+            ],
+            "doubleSided": true
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.24,
+            "roughness": 0.34,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.78
+            ],
+            "doubleSided": true
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.58
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "ground": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "water": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.12,
+            "roughness": 0.42,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.68
+            ],
+            "doubleSided": true
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Diagrid uses simplified triangulation and vertex glass tints.",
+    "Visible atrium and waterfall receive a simplified above-grade representation. Basement drop, link bridges and the airport terminals are outside scope.",
+    "Native basement volumes, apron grades and exact oval alignment await footprint and terrain inspection."
+  ],
+  "qaCameras": [
+    {
+      "name": "toroid-and-diagrid",
+      "position": [
+        176,
+        109,
+        198
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "offset-oculus",
+      "position": [
+        -36,
+        194,
+        -90
+      ],
+      "lookAt": [
+        -3,
+        25,
+        -10
+      ],
+      "fov": 54
+    },
+    {
+      "name": "roof-eye",
+      "position": [
+        -6,
+        54,
+        -34
+      ],
+      "lookAt": [
+        -3,
+        29,
+        -11
+      ],
+      "fov": 63
+    },
+    {
+      "name": "terminal-one-approach",
+      "position": [
+        26,
+        10,
+        113
+      ],
+      "lookAt": [
+        1,
+        10,
+        68
+      ],
+      "fov": 59
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 14476,
+    "vertices": 31224,
+    "materials": 5,
+    "bytes": 1300840,
+    "sha256": "sha256:a2da1db76cceba1ce77a0afb9b032dabc03e61e770feae4913af00e48f0f0596"
+  }
+}

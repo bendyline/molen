@@ -128,6 +128,13 @@ export function agricultureForHabitat(name) {
     crops = mix(['maize', 4], ['sugarcane', 2], ['rice', 2], ['root_crop', 2]);
     orchards = mix(['banana', 3], ['coffee', 2], ['oil_palm', 2], ['coconut', 1]);
   }
+  // Western and southern Madagascar: cassava, maize and sorghum on the dry plains, rice in the
+  // river valleys; mango, banana and coconut round the villages.
+  if (/madagascar/.test(name)) {
+    tropical = true;
+    crops = mix(['root_crop', 4], ['maize', 3], ['sorghum', 2], ['rice', 2]);
+    orchards = mix(['fruit', 3], ['banana', 1], ['coconut', 1]);
+  }
   if (/african_savanna/.test(name))
     crops = mix(['sorghum', 5], ['maize', 3], ['cotton', 1], ['pasture', 2]);
   if (/asian_moist|east_asian/.test(name)) {

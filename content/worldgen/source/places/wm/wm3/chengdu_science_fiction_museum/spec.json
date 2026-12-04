@@ -1,0 +1,236 @@
+{
+  "id": "chengdu_science_fiction_museum",
+  "assetId": "molen.worldgen.structure.chengdu_science_fiction_museum",
+  "title": "Chengdu Science Fiction Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 103.84878,
+    "latitude": 30.79239
+  },
+  "visualBrief": "A six-point swept, silver star-cloud canopy over blue faceted galleries and a low wharf-like entrance on Jingrong Lake.",
+  "size": [
+    230.6421356201172,
+    32.5,
+    239.9085464477539
+  ],
+  "actualBounds": {
+    "min": [
+      -125.38262939453125,
+      0,
+      -114.51609802246094
+    ],
+    "max": [
+      105.25950622558594,
+      32.5,
+      125.39244842529297
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the south approach",
+    "front": "+Z roughly toward the southern Jingrong Lake forecourt",
+    "origin": "Ground at the mapped museum building center"
+  },
+  "sourceFacts": {
+    "architect": "Zaha Hadid Architects",
+    "completedYear": 2023,
+    "site": "Jingrong Lake, Pidu District",
+    "form": "radiating nebula canopy over a lit central atrium"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.zha.com/projects/architecture/chengdu-science-fiction-museum",
+    "https://www.archdaily.com/1008749/chengdu-science-fiction-museum-zaha-hadid-architects",
+    "https://www.metalocus.es/en/news/opening-zaha-hadid-architectss-chengdu-science-fiction-museum",
+    "https://mapcarta.com/W1215805937",
+    "https://mapcarta.com/W1257141625",
+    "https://whc.unesco.org/en/list/1001/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      103.84878,
+      30.79239
+    ],
+    "heading": -0.155,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1215805937",
+    "note": "OpenStreetMap building way 1215805937 identifies the museum. Approximate south-southwest local +Z follows the direction to the separate Science and Innovation exhibition hall across the southern approach. Leaf bearings, wharf footprint and actual lake level remain pending. Terrain tile 15/25836/13435 is absent from local cache."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Model interprets the shape, count and width of the visible roof splays from architect photography and roof plan. Splay endpoints, floor geometry and facade bays have no survey.",
+    "The immediate wharf is modeled at a common datum. The lake and broader parkland are handled by native geographic layers.",
+    "Native water, foundation elevation and exact roof rotation remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "swept-radial-roof",
+      "position": [
+        -35,
+        260,
+        55
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "glazed-lakefront",
+      "position": [
+        -71,
+        6,
+        136
+      ],
+      "lookAt": [
+        -9,
+        12,
+        32
+      ],
+      "fov": 59
+    },
+    {
+      "name": "central-atria-and-wings",
+      "position": [
+        112,
+        75,
+        -92
+      ],
+      "lookAt": [
+        6,
+        21,
+        1
+      ],
+      "fov": 53
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wm/wm3/chengdu_science_fiction_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.51,
+        "metallic": 0.28
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.58,
+        "metallic": 0.12
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#5d7984",
+        "name": "tinted lakefront glass",
+        "roughness": 0.26,
+        "metallic": 0.16
+      },
+      "light": {
+        "slot": "roof",
+        "localRef": "palette:#455966",
+        "name": "blue-grey atrium roof glazing",
+        "roughness": 0.34,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.51,
+            "metallic": 0.28
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.12
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#5d7984",
+            "name": "tinted lakefront glass",
+            "roughness": 0.26,
+            "metallic": 0.16
+          },
+          "light": {
+            "slot": "roof",
+            "localRef": "palette:#455966",
+            "name": "blue-grey atrium roof glazing",
+            "roughness": 0.34,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3848,
+    "vertices": 7716,
+    "materials": 6,
+    "bytes": 327596,
+    "sha256": "sha256:f2a7e2252d8a71721539cfd4509ece67de80d83e5f8af87fc75d1f5684f2a8ec"
+  }
+}

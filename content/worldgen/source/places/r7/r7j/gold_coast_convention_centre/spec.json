@@ -1,0 +1,211 @@
+{
+  "id": "gold_coast_convention_centre",
+  "assetId": "molen.worldgen.structure.gold_coast_convention_centre",
+  "title": "Gold Coast Convention & Exhibition Centre",
+  "category": "convention centre",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 153.4286167733,
+    "latitude": -28.0279314963
+  },
+  "visualBrief": "Low silver event campus with a rounded arena beneath a raised double-curved eyebrow roof. Glazed highway-facing foyer and segmented exhibition wings beneath long white roofs.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the Gold Coast Highway, aligned with the entry-side faces of the occupied building.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "osmWay": 45172041,
+    "openedYear": 2004,
+    "expandedYear": 2009,
+    "mappedWidthMeters": 254.2,
+    "mappedDepthMeters": 102.15,
+    "arenaRoofTrusses": 22
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://www.gccec.com.au/celebrating-20-years-of-gccec/",
+    "https://www.openstreetmap.org/way/45172041",
+    "https://whc.unesco.org/en/statesparties/AU/",
+    "https://www.gccec.com.au/event-planning-tool/virtual-tour/floor-plans/",
+    "https://www.steel.org.au/getattachment/a4c4adc8-2a00-4d2d-b093-9574f6a22e8b/Gold-Coast-Convention-Centre-Broadbeach-Final-MC-ed.pdf",
+    "https://www.gccec.com.au/media/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      153.4286167733,
+      -28.0279314963
+    ],
+    "heading": 1.775,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.openstreetmap.org/way/45172041",
+    "terrainReference": {
+      "anchor": [
+        153.4286167733,
+        -28.0279314963
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "W45172041 contains 73 unique shell nodes. The current expanded outline projects to approximately 254 m by 102 m in the model frame. The Australian Steel Institute describes the original 190 m-plus building and the arena’s double-curved eyebrow framing."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/r7/r7j/gold_coast_convention_centre/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "wall": {
+            "graph": "concrete_panel",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.76,
+            "metallic": 0.23
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.3
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.37,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "Current exterior envelope, arena eyebrow and attached exhibition halls. Geometry uses mapped perimeter. Roof heights are estimated from published photographs and engineering descriptions. The off-plot covered walkway, interior trusses and motorway infrastructure are outside this model."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        156,
+        101,
+        205
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "street-front",
+      "position": [
+        0,
+        24,
+        328
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -156,
+        95,
+        -202
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        18,
+        358,
+        39
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    254.1999969482422,
+    23.977025985717773,
+    102.21666717529297
+  ],
+  "actualBounds": {
+    "min": [
+      -127.0999984741211,
+      0,
+      -51.08000183105469
+    ],
+    "max": [
+      127.0999984741211,
+      23.977025985717773,
+      51.13666534423828
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3516,
+    "vertices": 7098,
+    "materials": 5,
+    "bytes": 301008,
+    "sha256": "sha256:1c09b51b79d5cdc59c2af5975952b186ae847c1577b5bd227e353eafed72d2fc"
+  }
+}

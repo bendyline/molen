@@ -1,0 +1,317 @@
+{
+  "id": "jinjiang_international_convention_exhibition_center",
+  "assetId": "molen.worldgen.structure.jinjiang_international_convention_exhibition_center",
+  "title": "Jinjiang International Convention and Exhibition Center",
+  "category": "convention center",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.5337,
+    "latitude": 24.8106
+  },
+  "visualBrief": [
+    "Four broad exhibit halls along a shared covered central axis",
+    "Folded silver white roof plates and horizontal dark glazing",
+    "Tall public lobbies with a gold edge"
+  ],
+  "sourceFacts": {
+    "heightMeters": 18,
+    "heightEstimated": true,
+    "indoorHalls": 4,
+    "aboveGradeGrossAreaSquareMeters": 70500,
+    "totalGrossAreaSquareMeters": 99500,
+    "hallClearHeightMeters": 12
+  },
+  "actualBounds": {
+    "min": [
+      -156.00205993652344,
+      0,
+      -131.60000610351562
+    ],
+    "max": [
+      154.10128784179688,
+      18.095600128173828,
+      131.39999389648438
+    ]
+  },
+  "size": [
+    310.1033477783203,
+    18.095600128173828,
+    263
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://zjt.fj.gov.cn/ztzl/fjsjzygzlfzzl/dbxmzs/202410/P020241008367800367516.pdf#page=1",
+    "https://www.archina.com/index.php?a=show&g=works&id=12771&m=index",
+    "https://news.ijjnews.com/system/2019/11/17/011065571.shtml",
+    "https://www.cnexpo.com/venue/153",
+    "https://3g.lgmi.com/html/201510/22/0586.htm",
+    "https://news.ijjnews.com/system/2013/10/31/010550300.shtml",
+    "https://news.ijjnews.com/system/2017/12/15/011014269.shtml",
+    "https://www.amap.com/place/B0L3VPFRFD",
+    "https://www.jinjiang.gov.cn/xxgk/gsgg/202103/t20210325_2529730.htm",
+    "https://www.jinjiang.gov.cn/xxgk/zfxxgkzl/ml/08/201907/t20190716_1815221.htm"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.5337,
+      24.8106
+    ],
+    "heading": 3.141592653589793,
+    "groundModelY": 0,
+    "source": "https://news.ijjnews.com/system/2013/10/31/010550300.shtml",
+    "note": "The documented parcel is south of Bolan Avenue. A neighboring school is mapped north of the avenue. The four halls and two entry sides are modeled around the provisional north-facing Bolan approach."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsk/jinjiang_international_convention_exhibition_center/models/jinjiang-expo.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.27,
+        "roughness": 0.66
+      },
+      "fascia": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "metallic": 0.18,
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.22,
+        "roughness": 0.4
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.22,
+        "roughness": 0.62
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.86
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.66
+          },
+          "fascia": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.18,
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.22,
+            "roughness": 0.4
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.62
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.86
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.66
+          },
+          "fascia": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.18,
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.22,
+            "roughness": 0.4
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.62
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.86
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.66
+          },
+          "fascia": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.18,
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.22,
+            "roughness": 0.4
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.62
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.86
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The draft coordinate is a parcel search reference derived from the documented south-of-Bolan-Avenue relationship to the adjacent school. The exact named building coordinate requires confirmation.",
+    "Four halls, registration lobbies and central connector represent the main convention complex. Dimensions and individual roof folds are estimated.",
+    "Precise roof positions, site rotation and terrain grade remain open."
+  ],
+  "qaCameras": [
+    {
+      "name": "four-hall-plan",
+      "position": [
+        219,
+        205,
+        274
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "folded-roof-spine",
+      "position": [
+        -135,
+        323,
+        -182
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "gold-registration-front",
+      "position": [
+        49,
+        13,
+        190
+      ],
+      "lookAt": [
+        10,
+        9,
+        109
+      ],
+      "fov": 61
+    },
+    {
+      "name": "glazing-and-roof",
+      "position": [
+        136,
+        34,
+        156
+      ],
+      "lookAt": [
+        90,
+        11,
+        95
+      ],
+      "fov": 58
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8166,
+    "vertices": 16332,
+    "materials": 5,
+    "bytes": 689248,
+    "sha256": "sha256:5b03f86803b6481d793c4770d62001f4c0dfd1977e4a33321a11cbaffd6a9a2b"
+  }
+}

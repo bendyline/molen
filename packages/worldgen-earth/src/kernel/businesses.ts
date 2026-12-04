@@ -9,15 +9,17 @@ import {
 } from '@bendyline/molen-terrain/kernel';
 import {
   type BuildingRequest,
+  hashString,
   type ResolvedStylePack,
   ringCentroid,
   type StorefrontRequest,
-  type StorefrontSign,
+  unit01,
   type Vec2,
 } from '@bendyline/molen-worldgen/kernel';
 import type { BuildingPiece } from './building-parts';
 import type { BusinessCatalog, ResolvedBusiness } from './business-catalog';
-import type { SignNamer } from './sign-names';
+import type { NamedSign, SignNamer } from './sign-names';
+import type { SignageStorefront } from './signage-schema';
 
 interface Occupant {
   poi: TerrainPoiFeature;
@@ -217,6 +219,12 @@ export function applyBusinessAppearance(
    * frontage. Without it every low building with a business is a store, as before.
    */
   setting?: { attached: boolean; retailLand: boolean; areaM2: number },
+  /**
+   * The region's storefront signage (`SignageStorefront`): more projecting signs or tall ones,
+   * bays capped by rank with the rest stacked up the wall, a sign on a side wall or the roof.
+   * Without it, storefronts sign as before.
+   */
+  signage?: SignageStorefront,
 ): void {
   if (!occupants.length) return;
   request.interiorLabels = [
@@ -312,10 +320,10 @@ export function applyBusinessAppearance(
     used.add(key);
     return true;
   });
-  const named = new Map<Occupant, StorefrontSign>();
+  const named = new Map<Occupant, NamedSign>();
   if (namer !== undefined)
     for (const o of shown) {
-      const sign = namer.sign(o.poi, o.business);
+      const sign = namer.sign(o.poi, o.business, signage);
       if (sign !== undefined) named.set(o, sign);
     }
   // Past twelve tenants, names are what a street reads: a building's own business, then chains,
@@ -336,11 +344,116 @@ export function applyBusinessAppearance(
         identity: identity(o.poi),
         at: [p[0] * size, p[1] * size],
         signModel: o.business.sign,
-        // A named place's fascia, canopy and pilasters take its plate, so sign and band read as
-        // one storefront; a chain's accent is its descriptor's.
-        accent: sign !== undefined && !o.business.profile ? sign.plate : o.business.accent,
+        // A named place's fascia, canopy and pilasters take the color its look gives them: its
+        // plate where sign and band read as one, another behind a board with a shape of its own.
+        // A chain's accent is its descriptor's.
+        accent: sign?.accent ?? o.business.accent,
         width: standalone ? (o.business.width ?? 18) : (o.business.sharedWidth ?? 9),
-        ...(sign !== undefined ? { sign } : {}),
+        ...(sign !== undefined ? { sign: sign.sign } : {}),
       };
     });
+  if (signage !== undefined && named.size > 0) {
+    // The rank a storefront came in is its claim on a bay.
+    request.storefronts?.forEach((storefront, rank) => {
+      storefront.rank = rank;
+    });
+    const seed = hashString(`signage:${request.identity}`) >>> 0;
+    const wallEdge =
+      unit01(seed, 0) < (signage.wall ?? 0) ? signWall(request, tile, size) : undefined;
+    const roof = unit01(seed, 1) < (signage.roof ?? 0);
+    if (
+      signage.baysPerEdge !== undefined ||
+      signage.stack === true ||
+      wallEdge !== undefined ||
+      roof
+    )
+      request.signage = {
+        ...(signage.baysPerEdge !== undefined ? { baysPerEdge: signage.baysPerEdge } : {}),
+        ...(signage.stack === true ? { stack: true } : {}),
+        ...(wallEdge !== undefined ? { wallEdge } : {}),
+        ...(roof ? { roof: true } : {}),
+      };
+  }
+}
+
+/** A side wall shorter than this carries no sign, and one farther from a street is not read, m. */
+const SIGN_WALL_MIN = 6;
+const SIGN_WALL_REACH = 35;
+
+/**
+ * A wall of a shop building that a large sign is read from: free (no neighbour against it, not a
+ * cut seam), not the frontage its storefronts are on, at least `SIGN_WALL_MIN` long, and facing
+ * a street within `SIGN_WALL_REACH`. The nearest such wall, as an index into `request.outline`.
+ */
+function signWall(
+  request: BuildingRequest,
+  tile: TerrainSemanticTile,
+  size: number,
+): number | undefined {
+  const outline = request.outline;
+  const closed = new Set([...(request.partyEdges ?? []), ...(request.seamEdges ?? [])]);
+  // The frontage: each storefront's nearest edge.
+  for (const storefront of request.storefronts ?? []) {
+    let best = -1,
+      nearest = Infinity;
+    for (let i = 0; i < outline.length; i++) {
+      const a = outline[i] as Vec2,
+        b = outline[(i + 1) % outline.length] as Vec2;
+      const distance = segmentDistance(storefront.at, a, b);
+      if (distance < nearest) {
+        nearest = distance;
+        best = i;
+      }
+    }
+    if (best >= 0) closed.add(best);
+  }
+  const segments = roadSegments(tile);
+  /** Distance from a local point (meters) to the nearest road, meters. */
+  const road = (point: Vec2): number => {
+    let distance = Infinity;
+    for (let k = 0; k < segments.length; k += 4)
+      distance = Math.min(
+        distance,
+        segmentDistance(
+          point,
+          [(segments[k] as number) * size, (segments[k + 1] as number) * size],
+          [(segments[k + 2] as number) * size, (segments[k + 3] as number) * size],
+        ),
+      );
+    return distance;
+  };
+  let area = 0;
+  for (let i = 0; i < outline.length; i++) {
+    const a = outline[i] as Vec2,
+      b = outline[(i + 1) % outline.length] as Vec2;
+    area += a[0] * b[1] - b[0] * a[1];
+  }
+  const winding = area >= 0 ? 1 : -1;
+  let chosen: { edge: number; distance: number } | undefined;
+  for (let i = 0; i < outline.length; i++) {
+    if (closed.has(i)) continue;
+    const a = outline[i] as Vec2,
+      b = outline[(i + 1) % outline.length] as Vec2;
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (length < SIGN_WALL_MIN) continue;
+    const nx = ((b[1] - a[1]) / length) * winding,
+      nz = (-(b[0] - a[0]) / length) * winding;
+    const mid: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const here = road(mid);
+    // Faces the street: a step out from the wall comes nearer to it.
+    const out = road([mid[0] + nx * 6, mid[1] + nz * 6]);
+    if (here > SIGN_WALL_REACH || out > here - 3) continue;
+    if (chosen === undefined || here < chosen.distance) chosen = { edge: i, distance: here };
+  }
+  return chosen?.edge;
+}
+
+function segmentDistance(p: Vec2, a: Vec2, b: Vec2): number {
+  const dx = b[0] - a[0],
+    dz = b[1] - a[1];
+  const t = Math.max(
+    0,
+    Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz || 1)),
+  );
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dz);
 }

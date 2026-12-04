@@ -1,0 +1,170 @@
+{
+  "format": "molen/matgraph@1",
+  "size": [256, 256],
+  "seed": 201,
+  "nodes": [
+    {
+      "id": "long",
+      "type": "bricks",
+      "params": { "rows": 8, "cols": 3, "mortarWidth": 0.03, "offset": 0.37 }
+    },
+    {
+      "id": "short",
+      "type": "bricks",
+      "params": { "rows": 8, "cols": 5, "mortarWidth": 0.03, "offset": 0.61 }
+    },
+    {
+      "id": "long-tone",
+      "type": "bricks",
+      "params": { "rows": 8, "cols": 3, "mortarWidth": 0.03, "offset": 0.37, "output": "random" }
+    },
+    {
+      "id": "short-tone",
+      "type": "bricks",
+      "params": { "rows": 8, "cols": 5, "mortarWidth": 0.03, "offset": 0.61, "output": "random" }
+    },
+    { "id": "pair-axis", "type": "gradient", "params": { "kind": "linear", "angleDeg": 90 } },
+    {
+      "id": "pair",
+      "type": "ramp",
+      "input": "pair-axis",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#000000" },
+          { "t": 0.125, "color": "#000000" },
+          { "t": 0.125, "color": "#ffffff" },
+          { "t": 0.25, "color": "#ffffff" },
+          { "t": 0.25, "color": "#000000" },
+          { "t": 0.375, "color": "#000000" },
+          { "t": 0.375, "color": "#ffffff" },
+          { "t": 0.5, "color": "#ffffff" },
+          { "t": 0.5, "color": "#000000" },
+          { "t": 0.625, "color": "#000000" },
+          { "t": 0.625, "color": "#ffffff" },
+          { "t": 0.75, "color": "#ffffff" },
+          { "t": 0.75, "color": "#000000" },
+          { "t": 0.875, "color": "#000000" },
+          { "t": 0.875, "color": "#ffffff" },
+          { "t": 1, "color": "#ffffff" }
+        ]
+      }
+    },
+    { "id": "pair-not", "type": "invert", "input": "pair" },
+    {
+      "id": "long-rows",
+      "type": "blend",
+      "inputs": { "a": "long", "b": "pair" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "short-rows",
+      "type": "blend",
+      "inputs": { "a": "short", "b": "pair-not" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "bond",
+      "type": "blend",
+      "inputs": { "a": "long-rows", "b": "short-rows" },
+      "params": { "mode": "add", "factor": 1 }
+    },
+    {
+      "id": "long-tones",
+      "type": "blend",
+      "inputs": { "a": "long-tone", "b": "pair" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "short-tones",
+      "type": "blend",
+      "inputs": { "a": "short-tone", "b": "pair-not" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "each",
+      "type": "blend",
+      "inputs": { "a": "long-tones", "b": "short-tones" },
+      "params": { "mode": "add", "factor": 1 }
+    },
+    {
+      "id": "faces",
+      "type": "ramp",
+      "input": "bond",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#d3ccbf" },
+          { "t": 0.5, "color": "#d3ccbf" },
+          { "t": 0.56, "color": "#f4efe5" },
+          { "t": 1, "color": "#f4efe5" }
+        ]
+      }
+    },
+    { "id": "tone", "type": "levels", "input": "each", "params": { "outMin": 0.86, "outMax": 1 } },
+    {
+      "id": "stones",
+      "type": "blend",
+      "inputs": { "a": "faces", "b": "tone" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    { "id": "u", "type": "gradient", "params": { "kind": "linear", "angleDeg": 0 } },
+    { "id": "v", "type": "gradient", "params": { "kind": "linear", "angleDeg": 90 } },
+    {
+      "id": "u-fold",
+      "type": "ramp",
+      "input": "u",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#000000" },
+          { "t": 0.5, "color": "#ff0000" },
+          { "t": 1, "color": "#000000" }
+        ]
+      }
+    },
+    {
+      "id": "v-fold",
+      "type": "ramp",
+      "input": "v",
+      "params": {
+        "stops": [
+          { "t": 0, "color": "#000000" },
+          { "t": 0.5, "color": "#00ff00" },
+          { "t": 1, "color": "#000000" }
+        ]
+      }
+    },
+    {
+      "id": "fold",
+      "type": "blend",
+      "inputs": { "a": "u-fold", "b": "v-fold" },
+      "params": { "mode": "add", "factor": 1 }
+    },
+    { "id": "stretch", "type": "const", "params": { "value": [1, 1, 0, 1] } },
+    {
+      "id": "fiber-uv",
+      "type": "blend",
+      "inputs": { "a": "fold", "b": "stretch" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    {
+      "id": "fiber-noise",
+      "type": "noise",
+      "params": { "kind": "simplex", "octaves": 2, "scale": 14, "seedOffset": 31 },
+      "input": "fiber-uv"
+    },
+    {
+      "id": "fiber",
+      "type": "levels",
+      "input": "fiber-noise",
+      "params": { "outMin": 0.91, "outMax": 1 }
+    },
+    {
+      "id": "out",
+      "type": "blend",
+      "inputs": { "a": "stones", "b": "fiber" },
+      "params": { "mode": "multiply", "factor": 1 }
+    },
+    { "id": "rough", "type": "const", "params": { "value": 0.95 } },
+    { "id": "normal", "type": "height-to-normal", "input": "bond", "params": { "strength": 0.009 } }
+  ],
+  "outputs": { "baseColor": "out", "roughness": "rough", "normal": "normal" }
+}

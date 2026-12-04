@@ -1,0 +1,374 @@
+{
+  "id": "kimmel_center",
+  "assetId": "molen.worldgen.structure.kimmel_center",
+  "title": "Kimmel Center for the Performing Arts",
+  "wikidataId": "Q3196907",
+  "category": "performing arts",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.16577079892159,
+    "latitude": 39.946727638794734
+  },
+  "visualBrief": [
+    "Long steel-and-glass barrel vault with exposed ribs",
+    "Low solid brick sides and central interior hall masses",
+    "Transparent arched terminal above Broad Street entry"
+  ],
+  "sourceFacts": {
+    "heightMeters": 44.6532,
+    "heightEstimated": false,
+    "roofSpanMeters": 53.0352,
+    "roofLengthMeters": 106.68,
+    "currentMarianAndersonHallSeats": 2500
+  },
+  "actualBounds": {
+    "min": [
+      -38.97999954223633,
+      -0.9200000166893005,
+      -59.099998474121094
+    ],
+    "max": [
+      37.63999938964844,
+      44.6399040222168,
+      58.849998474121094
+    ]
+  },
+  "size": [
+    76.61999893188477,
+    45.5599040389061,
+    117.94999694824219
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.vinoly.com/works/kimmel-center-for-the-performing-arts/",
+    "https://www.phila.gov/media/20220819094054/02_300-18-S-Broad-St-sign-application-2nd.pdf#page=5",
+    "https://vpn2.modernsteel.com/globalassets/modern-steel/archives/2003/08/2003v08_kimmel.pdf#page=2",
+    "https://homepages.bluffton.edu/~Sullivanm/pennsylvania/philadelphia/kimmel/vinoly.html",
+    "https://mapcarta.com/W183519384",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4771/6205.png"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -75.16577079892159,
+      39.946727638794734
+    ],
+    "heading": 1.4137489163251842,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W183519384",
+    "note": "The exact retained long edges of the Kimmel vault fix the axis. The Broad Street approach is +Z east-southeast, with +X north-northeast toward Spruce Street."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/dr4/kimmel_center/models/kimmel.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_flemish",
+        "metallic": 0,
+        "roughness": 0.85
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.19,
+        "roughness": 0.39,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.76
+        ],
+        "doubleSided": true
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.27,
+        "roughness": 0.62
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.83
+      },
+      "timber": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "metallic": 0,
+        "roughness": 0.83
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.39,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.76
+            ],
+            "doubleSided": true
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.62
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.39,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.76
+            ],
+            "doubleSided": true
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.62
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_flemish",
+            "metallic": 0,
+            "roughness": 0.85
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.19,
+            "roughness": 0.39,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.76
+            ],
+            "doubleSided": true
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.27,
+            "roughness": 0.62
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "metallic": 0,
+            "roughness": 0.83
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Conceptual upper hall masses suggested through glazing. Interiors are outside the exterior scope.",
+    "City survey gives overall above-sidewalk building height. Engineering report separately states an approximate 160-foot height above the plaza floor.",
+    "Retailer additions, loading frontage and detailed entry grades are approximate at viewer scale. The plinth uses the retained street datum."
+  ],
+  "qaCameras": [
+    {
+      "name": "broad-street-and-vault",
+      "position": [
+        78,
+        64,
+        122
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "full-roof-and-brick",
+      "position": [
+        -99,
+        94,
+        -105
+      ],
+      "lookAt": [
+        0,
+        19,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "atrium-arch",
+      "position": [
+        -9,
+        8,
+        83
+      ],
+      "lookAt": [
+        0,
+        25,
+        50
+      ],
+      "fov": 57
+    },
+    {
+      "name": "spruce-street-base",
+      "position": [
+        61,
+        22,
+        37
+      ],
+      "lookAt": [
+        24,
+        22,
+        18
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 21208,
+    "vertices": 42372,
+    "materials": 6,
+    "bytes": 1783632,
+    "sha256": "sha256:46ad6d88b117c400a0fa46894293f169e845f78f251018066cf640b10b8a0179"
+  }
+}

@@ -28,7 +28,22 @@ export interface PlantPreset {
     | 'hedge'
     | 'rock'
     | 'crop';
-  form: 'round' | 'columnar' | 'umbrella' | 'feather' | 'fan' | 'branching' | 'paddle';
+  /**
+   * Silhouette within the family. `bottle` (broadleaf) swells the trunk: baobabs, bottle trees.
+   * `candelabra` (cactus family) is a short woody trunk under a crown of upright candles: tree
+   * euphorbias. `clump` (cactus family) is several columns from one base: Didiereaceae, organ pipes.
+   */
+  form:
+    | 'round'
+    | 'columnar'
+    | 'umbrella'
+    | 'feather'
+    | 'fan'
+    | 'branching'
+    | 'paddle'
+    | 'bottle'
+    | 'candelabra'
+    | 'clump';
   /** Mature silhouette bounds in meters; scatter supplies modest individual variation. */
   height: number;
   width: number;
@@ -62,6 +77,43 @@ export interface PlantPreset {
   leafless?: boolean;
 }
 
+/**
+ * Plant families a vehicle pushes through rather than strikes: shrubs, hedges, ground plants and
+ * field crops bend, break or flatten under a bumper.
+ */
+const SOFT_FAMILIES: ReadonlySet<PlantPreset['family']> = new Set([
+  'shrub',
+  'thicket',
+  'hedge',
+  'forb',
+  'grass',
+  'fern',
+  'reed',
+  'mat',
+  'vine',
+  'crop',
+  'succulent',
+]);
+/** A broadleaf or conifer this slender and this short (meters, scale 1) is a sapling or a bush. */
+const SOFT_STEM_RADIUS = 0.065;
+const SOFT_STEM_HEIGHT = 5;
+
+/**
+ * Whether a vehicle drives through this plant rather than crashing into it ("soft" collision,
+ * `userData.walkSoft` on its batches): every shrub, hedge, ground plant and crop, and woody
+ * plants with a stem no thicker than a sapling's (tea, coffee, grapevines, saplings, the builtin
+ * garden shrub). Trees, palms, bamboo, cacti, logs, stumps and rocks stay solid. A walker still
+ * stops at a soft plant; only collision that asks for it (`WalkCollision`'s `ignoreSoft`) skips it.
+ */
+export function isSoftPlant(plant: PlantPreset): boolean {
+  if (SOFT_FAMILIES.has(plant.family)) return true;
+  return (
+    (plant.family === 'broadleaf' || plant.family === 'conifer') &&
+    plant.stemRadius <= SOFT_STEM_RADIUS &&
+    plant.height <= SOFT_STEM_HEIGHT
+  );
+}
+
 export const plantPresetSchema: z.ZodType<PlantPreset> = z.strictObject({
   id: z.string().regex(DOTTED_ID_RE),
   version: z.int().positive(),
@@ -89,7 +141,18 @@ export const plantPresetSchema: z.ZodType<PlantPreset> = z.strictObject({
     'rock',
     'crop',
   ]),
-  form: z.enum(['round', 'columnar', 'umbrella', 'feather', 'fan', 'branching', 'paddle']),
+  form: z.enum([
+    'round',
+    'columnar',
+    'umbrella',
+    'feather',
+    'fan',
+    'branching',
+    'paddle',
+    'bottle',
+    'candelabra',
+    'clump',
+  ]),
   height: z.number().min(0.1).max(100),
   width: z.number().min(0.1).max(60),
   crownBase: z.number().min(0).max(0.95),

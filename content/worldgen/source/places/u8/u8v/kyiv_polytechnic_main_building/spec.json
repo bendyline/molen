@@ -1,0 +1,182 @@
+{
+  "id": "kyiv_polytechnic_main_building",
+  "assetId": "molen.worldgen.structure.kyiv_polytechnic_main_building",
+  "title": "Kyiv Polytechnic Institute Main Building",
+  "category": "historic university building",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.4601,
+    "latitude": 50.44945
+  },
+  "sourceFacts": {
+    "mainWallsAndTwoTowersCompleted": 1899,
+    "buildingNumber": 1
+  },
+  "visualBrief": "Long red-brick academic range. Two taller stepped towers with dark roofs. Banded stone details and closely set arched windows.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Provisional east-facing campus approach to Building No. 1.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.kpi.ua/en/k-1",
+    "https://www.kpi.ua/en/kart",
+    "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%9F%D0%86_1%D0%BA%D0%BE%D1%80%D0%BF6.jpg",
+    "https://whc.unesco.org/en/list/527/maps/",
+    "https://whc.unesco.org/en/decisions/7977",
+    "https://www.kpi.ua/en/kart",
+    "https://whc.unesco.org/en/list/527/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The public campus map and a geotagged exterior photograph locate this building. The center is a preliminary campus control. No floorplan or operating details are modeled."
+  ],
+  "qaCameras": [
+    {
+      "name": "two towers and central bay",
+      "position": [
+        108,
+        64,
+        125
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "west-side roofline",
+      "position": [
+        -105,
+        62,
+        -105
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "arch and brick detailing",
+      "position": [
+        29,
+        10,
+        69
+      ],
+      "lookAt": [
+        0,
+        13,
+        14
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u8/u8v/kyiv_polytechnic_main_building/models/kyiv-polytechnic.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.77,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.67,
+            "metallic": 0.08
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "inset gothic window glazing",
+            "slot": "window",
+            "roughness": 0.46,
+            "metallic": 0.06
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    130.39999389648438,
+    37.20000076293945,
+    49.25
+  ],
+  "actualBounds": {
+    "min": [
+      -65.19999694824219,
+      0,
+      -21.5
+    ],
+    "max": [
+      65.19999694824219,
+      37.20000076293945,
+      27.75
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2805,
+    "vertices": 6027,
+    "materials": 6,
+    "bytes": 254336,
+    "sha256": "sha256:a607e355a0ad4068f536736bd182afe66d397650ca403ce46854f8925cea317f"
+  }
+}

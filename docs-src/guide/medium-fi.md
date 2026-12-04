@@ -662,13 +662,23 @@ A rain or snow frame is recognizable with its particles turned off.
   the near tree's (a solid fills its outline and has no shade between cards, so it is drawn nine
   percent narrower and a little toward gray), measured over six suns and two views: within four
   percent of the near tree's area in view and one percent of its brightness. Clear atlas texels carry the tone of the leaves beside them, so filtering never blends
-  a pale rim into a card's cut edge. Cards are for tree crowns only, and only
-  through the shared scatter material: no alpha blending, no per-species textures, no cards on
-  buildings, fences or ground cover. That material (`createScatterMaterialAsync` from
-  `@bendyline/molen-worldgen/client`) carries the one foliage atlas, generated at startup
-  (512×256: a sprig of leaves, a fir spray, and an opaque white block that every other surface
-  samples), cuts the cards at half alpha with alpha to coverage, and keeps the share of texels
-  that pass at every mip level, so distant cards do not thin out. It adds the
+  a pale rim into a card's cut edge. Shrubs, thickets and hedges take cards at their near
+  level only: a loose shrub's lobes are sprig clusters (three crossed cards and one leaning well
+  over, never flat, which was edge-on at a walker's eye height) round a dark core shaded as a
+  foliage mass, with inner sprigs over the core; a clipped hedge is coated in cards lying just
+  clear of its faces, top and ends; a globe or a cloud-pruned pad is a skin of cards tangent to
+  it. As solids up close they were faceted lumps a walker stood beside. A shrub's medium level
+  is six-sided lobes shaded as a foliage mass and a hedge's its clipped solid; neither has
+  cards, so a small shrub's handover to its empty far level comes no sooner. A flowering shrub or hedge opens blossom cards over
+  its leaves, one kind per species (five broad petals, six narrow, a truss of three florets,
+  four bracts, a head of florets, or cupped petals) in its `bloom` color. Cards are for tree
+  crowns and these near shrubs only, and only through the shared scatter material: no alpha
+  blending, no per-species textures, no cards on buildings, fences or ground cover. That
+  material (`createScatterMaterialAsync` from `@bendyline/molen-worldgen/client`) carries the
+  one foliage atlas, generated at startup (512×256: a sprig of leaves, a fir spray, a column of
+  six blossoms, and an opaque white block that every other surface samples), cuts the cards at
+  half alpha with alpha to coverage, and keeps the share of texels that pass at every mip
+  level, so distant cards do not thin out. It adds the
   rest in the shader: leaf speckle and clumps, irregular bough tiers, and occlusion from the base
   of the crown to a lighter tip, read from a per-vertex `canopy` height the model library writes.
   Generated crowns bend their foliage normals toward the crown's rounded volume, so a crown

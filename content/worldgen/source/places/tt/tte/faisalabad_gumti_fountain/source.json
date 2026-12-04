@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.faisalabad_gumti_fountain",
+  "kind": "static-structure",
+  "title": "Gumti Fountain",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.faisalabad_gumti_fountain",
+        "output": "assets/places/tt/tte/faisalabad_gumti_fountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:39e4f27c04ba51f69cd979e445cd31bd1fc9555f1922f925914ac2546bd718cf"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/octagonal-rail-bazaar-pavilion.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

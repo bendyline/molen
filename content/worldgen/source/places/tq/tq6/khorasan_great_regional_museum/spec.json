@@ -1,0 +1,255 @@
+{
+  "id": "khorasan_great_regional_museum",
+  "assetId": "molen.worldgen.structure.khorasan_great_regional_museum",
+  "wikidataId": "Q104852118",
+  "title": "Great Khorasan Regional Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 59.55747,
+    "latitude": 36.28143
+  },
+  "visualBrief": "A tall textured stone mass with narrow slots, stepped angled sides and a fluted cylindrical upper tower.",
+  "size": [
+    60.91999816894531,
+    47.20000076293945,
+    70.75595474243164
+  ],
+  "actualBounds": {
+    "min": [
+      -30.459999084472656,
+      0,
+      -26
+    ],
+    "max": [
+      30.459999084472656,
+      47.20000076293945,
+      44.75595474243164
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X north-northeast along the front section",
+    "front": "+Z east-southeast toward the Koohsangi Park approach",
+    "origin": "Grade beneath the mapped museum building"
+  },
+  "sourceFacts": {
+    "locality": "Koohsangi Park, Mashhad",
+    "architects": "Mohammad Amin Mirfenderesky and GAMMA Consultants",
+    "inaugurationYear": 2015,
+    "reportedBuiltAreaSquareMeters": 18000,
+    "formalReference": "Kalat Sun Palace"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.caoi.ir/en/projects/item/964",
+    "https://www.wikidata.org/wiki/Q104852118",
+    "https://commons.wikimedia.org/wiki/File%3AKhorasan_great%2C_mashhad.jpg",
+    "https://irandiscovery.com/tourist-attractions/khorasan-great-museum/",
+    "https://mapcarta.com/W217783283",
+    "https://whc.unesco.org/en/statesparties/ir/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      59.55747,
+      36.28143
+    ],
+    "heading": 1.04,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W217783283",
+    "note": "OpenStreetMap way 217783283 maps the museum building. The glass ribbon and ramp visible from the recorded southeast camera position establish model +Z approximately east-southeast. Exact polygon and terrain tile 21805/12835 are absent locally."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original exterior represents the compact stone shell, angular wings, fluted cylinder and immediate ramp geometry. Museum interiors and park paths are outside scope.",
+    "Tier heights, panel spacing and grade transitions are photo-based scale estimates.",
+    "Native park slope and connection to the entrance ramp need review."
+  ],
+  "qaCameras": [
+    {
+      "name": "koohsangi-ramp-and-stone-fins",
+      "position": [
+        9,
+        7,
+        68
+      ],
+      "lookAt": [
+        0,
+        19,
+        8
+      ],
+      "fov": 62
+    },
+    {
+      "name": "tower-flutes-and-angled-wings",
+      "position": [
+        45,
+        26,
+        33
+      ],
+      "lookAt": [
+        0,
+        27,
+        0
+      ],
+      "fov": 61
+    },
+    {
+      "name": "tower-and-park-side-profile",
+      "position": [
+        -71,
+        81,
+        -69
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tq/tq6/khorasan_great_regional_museum/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68,
+        "metallic": 0.14
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#6f7976",
+        "name": "Recessed stone facade glazing",
+        "roughness": 0.44,
+        "metallic": 0.14
+      },
+      "door": {
+        "slot": "door",
+        "localRef": "palette:#4f5854",
+        "name": "Entrance glazing",
+        "roughness": 0.54,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.14
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#6f7976",
+            "name": "Recessed stone facade glazing",
+            "roughness": 0.44,
+            "metallic": 0.14
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#4f5854",
+            "name": "Entrance glazing",
+            "roughness": 0.54,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1494,
+    "vertices": 2796,
+    "materials": 7,
+    "bytes": 122656,
+    "sha256": "sha256:b46cb3640fdb36b17929f7faeab8342158136ad33c72947289f594728b220ed5"
+  }
+}

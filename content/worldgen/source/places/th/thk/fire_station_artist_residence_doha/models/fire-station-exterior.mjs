@@ -1,0 +1,205 @@
+/** Original 1982 station, adapted with the documented bronze screen, gallery doors and drill tower. */
+import {abox,fbox,quad4,rgb,tri,wallFace} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import {
+  galleryEntries,grounded,joinZ,roofPanels,splitX,streetIndex,studio,studioTop,tower,towerTop,wing,wingTop,
+} from './retained-plan.mjs';
+
+export const surfaces={
+  foundation:{slot:'foundation',graph:'concrete_plain',roughness:.91},
+  plaster:{slot:'wall',graph:'plaster_lime',roughness:.85},
+  shutter:{slot:'trim',graph:'metal_painted',roughness:.67,metallic:.15},
+  mesh:{slot:'trim',graph:'metal_standing_seam',roughness:.59,metallic:.26},
+  roof:{slot:'roof',graph:'membrane',roughness:.88},
+  bronze:{slot:'trim',localRef:'palette:#ffffff',roughness:.57,metallic:.39},
+  window:{slot:'window',localRef:'palette:#ffffff',roughness:.34,metallic:.25},
+};
+const pale=rgb('ded9c9'), stone=rgb('c6c0ac'), light=rgb('e3dfd1'), roof=rgb('b4b3a5');
+const dock=rgb('c2bba9'), frame=rgb('67665d'), lintel=rgb('d6d1c1'), charcoal=rgb('5b5b57');
+const glass=['343c3e','49514d','475355','525858'].map(rgb);
+const bronze=['a16d40','a77345','9f6c42','ad7949','aa7349'].map(rgb);
+const reveals=['82593c','865d40','986f4a','ba875b','b78055','986848','76543f','79563d'].map(rgb);
+const yellows=['cfa447','c4973a','ce9b34','c79c42'].map(rgb);
+const baseTop=4.75;
+const studioEdges=studio.map((a,i)=>wallFace(a,studio[(i+1)%studio.length]));
+const eastIndex=studioEdges.findIndex(F=>F.normal[0]>.96&&F.length>18);
+
+const at=([x,z],y)=>[x,y,z];
+const raised=([x,y,z],d)=>[x,y+d,z];
+function plane(out,F,material,u0,u1,lo,hi,depth,color){
+  if(u1-u0<=.008||hi-lo<=.006)return;
+  quad4(out,material,F.P(u0,lo,depth),F.P(u1,lo,depth),F.P(u1,hi,depth),F.P(u0,hi,depth),color);
+}
+
+function lowerWalls(out,tier){
+  for(const [i,edge] of grounded.entries()){
+    const points=tier===0?edge.filter((_,j)=>j%2===0||j===edge.length-1):edge;
+    for(let j=0;j<points.length-1;j++){
+      const a=points[j],b=points[j+1];
+      const [x,,z]=a,[X,,Z]=b;
+      quad4(out,'foundation',raised(a,-.54),raised(b,-.54),raised(b,.05),raised(a,.05),stone);
+      quad4(out,'plaster',raised(a,.05),raised(b,.05),[X,baseTop,Z],[x,baseTop,z],i%3===0?light:pale);
+    }
+  }
+}
+function galleryDoors(out,tier){
+  for(const {i,doors} of galleryEntries){
+    const F=studioEdges[i];
+    for(const [j,entry] of doors.entries()){
+      const {u0,u1,ground,steps}=entry;
+      const doorTop=4.36;
+      const glazed=i===streetIndex?j===0||j===1:j===doors.length-1;
+      const tint=glazed?glass[2]:yellows[j%yellows.length];
+      plane(out,F,'shutter',u0-.10,u1+.10,ground-.16,doorTop+.12,.022,frame);
+      plane(out,F,glazed?'window':'shutter',u0,u1,ground-.014,doorTop,.034,tint);
+      if(glazed){
+        const m=(u0+u1)*.5;
+        plane(out,F,'shutter',m-.05,m+.05,ground,doorTop,.048,frame);
+        plane(out,F,'shutter',u0,u1,doorTop-.8,doorTop-.72,.047,frame);
+      }
+      if(tier>=2&&!glazed){
+        for(let y=ground+.12;y<doorTop-.14;y+=tier===3?.24:.32)
+          plane(out,F,'shutter',u0+.035,u1-.035,y,y+.025,.050,yellows[(j+2)%yellows.length]);
+      }
+      const a=Math.min(ground-.04,steps[0]-.035),b=Math.min(ground-.04,steps[2]-.035);
+      quad4(out,'foundation',F.P(u0,a,.043),F.P(u1,b,.043),F.P(u1,ground,.043),F.P(u0,ground,.043),dock);
+    }
+  }
+}
+
+function screenCell(out,F,cell,sides,color){
+  const {left,right,bottom,top}=cell;
+  const u=(left+right)*.5,y=(bottom+top)*.5;
+  const a=(right-left)*.5,b=(top-bottom)*.5;
+  const outer=[],mouth=[],inside=[];
+  for(let j=0;j<sides;j++){
+    const angle=(j/sides+.125)*2*Math.PI;
+    const dx=Math.cos(angle),dy=Math.sin(angle);
+    const k=1/Math.max(Math.abs(dx),Math.abs(dy));
+    outer.push(F.P(u+a*k*dx,y+b*k*dy,.012));
+    mouth.push(F.P(u+a*.805*dx,y+b*.802*dy,.013));
+    inside.push(F.P(u+a*.63*dx,y+b*.61*dy,-.54));
+  }
+  for(let j=0;j<sides;j++){
+    const k=(j+1)%sides;
+    quad4(out,'bronze',outer[j],outer[k],mouth[k],mouth[j],color);
+    quad4(out,'bronze',mouth[j],mouth[k],inside[k],inside[j],reveals[Math.floor(j*reveals.length/sides)]);
+  }
+  for(let j=1;j<sides-1;j++)tri(out,'window',inside[0],inside[j],inside[j+1],glass[0]);
+}
+
+function screen(out,F,index,tier){
+  const verticalStart=5.12,verticalEnd=15.43;
+  const horizontalStart=.24,horizontalEnd=F.length-.24;
+  const horizontalCount=index===streetIndex?(tier===0?6:13):(tier===0?3:8);
+  const rows=tier===0?3:4,sides=[4,4,8,12][tier];
+  const step=(horizontalEnd-horizontalStart)/horizontalCount,rise=(verticalEnd-verticalStart)/rows;
+  plane(out,F,'bronze',0,F.length,baseTop,verticalStart,.014,bronze[2]);
+  plane(out,F,'bronze',0,F.length,verticalEnd,studioTop,.014,bronze[3]);
+  plane(out,F,'bronze',0,horizontalStart,verticalStart,verticalEnd,.014,bronze[0]);
+  plane(out,F,'bronze',horizontalEnd,F.length,verticalStart,verticalEnd,.014,bronze[0]);
+  for(let j=0;j<horizontalCount;j++){
+    for(let row=0;row<rows;row++){
+      const left=horizontalStart+j*step,right=left+step;
+      const bottom=verticalStart+row*rise,top=bottom+rise;
+      const finish=bronze[(j+2*row)%bronze.length];
+      screenCell(out,F,{left,right,bottom,top},sides,finish);
+    }
+  }
+}
+
+function studioWalls(out,tier){
+  for(const [i,F] of studioEdges.entries()){
+    const a=studio[i],b=studio[(i+1)%studio.length];
+    if(i===streetIndex||i===eastIndex){
+      screen(out,F,i,tier);
+      continue;
+    }
+    const joinsWing=(Math.abs(a[0]-splitX)<.01&&Math.abs(b[0]-splitX)<.01)
+      ||(Math.abs(a[1]-joinZ)<.01&&Math.abs(b[1]-joinZ)<.01);
+    const lower=joinsWing?wingTop:baseTop;
+    plane(out,F,'plaster',0,F.length,lower,studioTop,0,pale);
+    if(F.length<2.3)continue;
+    const N=Math.max(1,Math.ceil(F.length/(tier===0?6.8:2.85)));
+    for(const y of (tier===0?[8.0,12.05]:[6.8,9.7,12.75])){
+      for(let j=0;j<N;j++){
+        const u=F.length*(j+.5)/N,w=Math.min(2.1,F.length/N*.64);
+        plane(out,F,'window',u-w*.5,u+w*.5,y,y+1.66,.021,glass[(i+j)%glass.length]);
+        if(tier>=2){
+          plane(out,F,'shutter',u-.036,u+.036,y,y+1.66,.034,frame);
+          plane(out,F,'plaster',u-w*.52,u+w*.52,y-.12,y-.043,.039,lintel);
+        }
+      }
+    }
+  }
+}
+
+function lowerWing(out,tier){
+  for(const [i,a] of wing.entries()){
+    const b=wing[(i+1)%wing.length],F=wallFace(a,b);
+    const isJoint=(Math.abs(a[0]-splitX)<.012&&Math.abs(b[0]-splitX)<.012)
+      ||(Math.abs(a[1]-joinZ)<.012&&Math.abs(b[1]-joinZ)<.012);
+    if(isJoint)continue;
+    plane(out,F,'plaster',0,F.length,baseTop,wingTop,0,pale);
+    if(tier===0||F.length<4)continue;
+    plane(out,F,'mesh',0,F.length,wingTop-.32,wingTop-.12,.024,frame);
+    const N=Math.ceil(F.length/(tier===1?5.2:3.72));
+    for(let j=0;j<N;j++){
+      const u=F.length*(j+.5)/N,w=Math.min(1.32,F.length/N*.51);
+      plane(out,F,'window',u-w*.5,u+w*.5,1.84,3.51,.025,glass[(i+2*j)%glass.length]);
+      if(tier>=2)plane(out,F,'shutter',u-.04,u+.04,1.84,3.51,.036,frame);
+    }
+  }
+}
+
+function drillTower(out,tier){
+  for(const [i,a] of tower.entries()){
+    const b=tower[(i+1)%tower.length],F=wallFace(a,b);
+    const L=F.length;
+    plane(out,F,'mesh',0,L,wingTop,towerTop-.9,0,i===0||i===2?charcoal:frame);
+    plane(out,F,'plaster',0,L,towerTop-.91,towerTop,0,pale);
+    const levels=[8.33,11.57,14.77,18.02,21.25];
+    for(const [j,y] of levels.entries()){
+      const u=(i+j)%2?L*.38:L*.62,opening=(i%2===0?1.79:1.53);
+      plane(out,F,'window',u-opening*.5,u+opening*.5,y,y+1.77,.015,glass[0]);
+      plane(out,F,'plaster',u-opening*.61,u+opening*.61,y-.13,y-.015,.034,stone);
+      if(tier>=2){
+        plane(out,F,'shutter',u-opening*.49,u-opening*.44,y,y+1.77,.028,frame);
+        plane(out,F,'shutter',u+opening*.44,u+opening*.49,y,y+1.77,.027,frame);
+      }
+    }
+    if(tier>=2){
+      const spacing=tier===3?.45:.76;
+      for(let u=spacing;u<L-spacing*.4;u+=spacing){
+        for(let y=wingTop+.25;y<towerTop-1.15;y+=3.22){
+          const level=Math.round((y-wingTop-.25)/3.22);
+          const opening=level<5&&Math.abs(u-((i+level)%2?L*.38:L*.62))<1.05;
+          if(!opening)plane(out,F,'mesh',u-.022,u+.022,y,Math.min(y+3.21,towerTop-.91),.014,stone);
+        }
+      }
+    }
+  }
+}
+function roofs(out,tier){
+  const current=roofPanels[tier];
+  for(const [name,top,tint] of [['studio',studioTop,roof],['wing',wingTop,light],['tower',towerTop,stone]]){
+    for(const face of current[name])tri(out,'roof',...face.map(p=>at(p,top)),tint);
+  }
+  if(tier>=1){
+    for(const x of [3.7,12.3,20.9]){
+      abox(out,'mesh',[x-.46,studioTop,-9.22],[x+.46,studioTop+.32,-7.7],dock,{bottom:false});
+    }
+  }
+}
+
+function build(out,tier){
+  lowerWalls(out,tier);
+  galleryDoors(out,tier);
+  studioWalls(out,tier);
+  lowerWing(out,tier);
+  drillTower(out,tier);
+  roofs(out,tier);
+}
+export const buildSkyline=out=>build(out,0);
+export const buildDistrict=out=>build(out,1);
+export const buildStreet=out=>build(out,2);
+export const buildMaster=out=>build(out,3);

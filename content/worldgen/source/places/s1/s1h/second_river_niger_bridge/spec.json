@@ -1,0 +1,284 @@
+{
+  "id": "second_river_niger_bridge",
+  "assetId": "molen.worldgen.structure.second_river_niger_bridge",
+  "title": "Second River Niger Bridge",
+  "wikidataId": "Q96405232",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.755,
+    "latitude": 6.1199
+  },
+  "visualBrief": "Twin concrete box-girder carriageways over regularly spaced piers, with a long western approach and a slender line of central lights.",
+  "sourceFacts": {
+    "heightMeters": 37,
+    "publishedWestApproachMeters": 755,
+    "publishedMainBridgeMeters": 630,
+    "publishedEastApproachMeters": 205,
+    "publishedLongestSpanMeters": 150,
+    "publishedSectionTotalMeters": 1590,
+    "publishedDeckWidthMeters": 30.1,
+    "openingYear": 2023
+  },
+  "actualBounds": {
+    "min": [
+      -1074.300048828125,
+      0,
+      -15.050000190734863
+    ],
+    "max": [
+      524.2999877929688,
+      37,
+      15.050000190734863
+    ]
+  },
+  "size": [
+    1598.6000366210938,
+    37,
+    30.100000381469727
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X runs across the Niger from the Asaba side toward Onitsha",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.julius-berger.com/references/second-river-niger-bridge-asaba-onitsha",
+    "https://www.julius-berger-int.com/en/references/second-river-niger-bridge-in-asaba-nigeria",
+    "https://www.julius-berger.com/press/much-excitement-and-gratitude-in-onitsha-as-julius-berger-delivers-second-river-niger-bridge-for-commissioning-by-president-buhari",
+    "https://en.wikipedia.org/wiki/Second_Niger_bridge",
+    "https://aroundus.com/p/11883889-second-niger-bridge",
+    "https://commons.wikimedia.org/wiki/Category:2nd_Onitsha_Bridge",
+    "https://whc.unesco.org/en/statesparties/ng/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      6.755,
+      6.1199
+    ],
+    "heading": -0.542944176458329,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q96405232",
+    "note": "The published bridge point [6.755, 6.1199] and nearby published point [6.75570, 6.11948], ordered toward the engineer's named Onitsha east approach, give a preliminary 121.11 degree compass bearing for local +X. These public point markers establish an approximate direction. Actual carriageway endpoints remain to be checked."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s1h/second_river_niger_bridge/models/second-niger-bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "girder": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "pier": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "guard": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.73,
+        "metallic": 0.17
+      },
+      "asphalt": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.94,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "girder": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "pier": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "guard": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.17
+          },
+          "asphalt": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "girder": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "pier": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "guard": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.17
+          },
+          "asphalt": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "girder": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "pier": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "guard": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.73,
+            "metallic": 0.17
+          },
+          "asphalt": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The anchor is provisionally treated as the midpoint of the main river crossing. The longer western viaduct extends farther from that origin, following the engineer's span layout.",
+    "Pier heights, road gradients and light spacing are outside-model estimates. Boat clearance, actual flood stage and east and west ties require native review.",
+    "The asset covers the main crossing and its attached approach viaducts. Road embankments, interchanges, toll plaza and host water remain outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-crossing-and-approaches",
+      "position": [
+        -195,
+        249,
+        1330
+      ],
+      "lookAt": [
+        -240,
+        19,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "twin-carriageways",
+      "position": [
+        831,
+        252,
+        556
+      ],
+      "lookAt": [
+        -215,
+        25,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "box-girders-and-main-piers",
+      "position": [
+        98,
+        8.6,
+        190
+      ],
+      "lookAt": [
+        7,
+        18,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "median-lights-and-parapet",
+      "position": [
+        -67,
+        37,
+        47
+      ],
+      "lookAt": [
+        14,
+        26,
+        0
+      ],
+      "fov": 68
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8984,
+    "vertices": 17968,
+    "materials": 4,
+    "bytes": 757448,
+    "sha256": "sha256:1ce570d16812e2d6764821ed5f1fe44754b502ccc3f97c3804992ac4136556b4"
+  }
+}

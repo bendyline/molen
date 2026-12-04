@@ -105,6 +105,31 @@ export function markTerrainPavementSurface(mesh: THREE.Mesh): void {
   pavementSurfaces.add(mesh);
 }
 
+/** How a mesh was marked as ground that openings cut, if it was (see the `mark…` functions). */
+export type TerrainGroundSurfaceKind = 'shoreline' | 'ground' | 'water' | 'pavement';
+
+/**
+ * How `mesh` was marked as ground that openings cut, or undefined. For a mesh built where its
+ * marks cannot follow it (a worker): hand this over with it, and `markTerrainGroundSurfaceKind`
+ * where it lands, or openings never cut it.
+ */
+export function terrainGroundSurfaceKind(mesh: THREE.Mesh): TerrainGroundSurfaceKind | undefined {
+  if (!surfaces.has(mesh)) return undefined;
+  if (waterSurfaces.has(mesh)) return 'water';
+  if (pavementSurfaces.has(mesh)) return 'pavement';
+  return shorelineSurfaces.has(mesh) ? 'shoreline' : 'ground';
+}
+
+/** Mark `mesh` as `terrainGroundSurfaceKind` found its counterpart marked. */
+export function markTerrainGroundSurfaceKind(
+  mesh: THREE.Mesh,
+  kind: TerrainGroundSurfaceKind,
+): void {
+  if (kind === 'water') markTerrainWaterSurface(mesh);
+  else if (kind === 'pavement') markTerrainPavementSurface(mesh);
+  else markTerrainGroundSurface(mesh, kind === 'shoreline');
+}
+
 /** A simple model-local X/Z polygon. Only a visible owner opens the ground.
  * `maxHeight` limits removal to ground below this model-local Y, preserving terrain above a bore.
  * `minHeight` retains lower banks and caps removed high ground at that model-local Y.
@@ -964,6 +989,14 @@ interface Cutter {
 }
 
 /**
+ * Ground wholly under a shoreline's water is left uncut (the water hides it) only this far below
+ * the water's lowest surface, metres. Ground nearer it would be a floor a walker stands on: a tile
+ * wholly inside a lake whose elevation data is the lake's surface lay 0.65 m under the water, and
+ * people waded in the middle of the lake. Deeper than anyone stands, it is no floor to them.
+ */
+const UNDERWATER_GROUND_KEPT = 2;
+
+/**
  * An owner's openings in world space, kept while what they are made from stays the same: its
  * placement, the registered outline lists (replaced, never mutated) and its options.
  */
@@ -1424,7 +1457,8 @@ export class TerrainGroundCutoutController {
             (!c.shoreline || shorelineSurfaces.has(mesh)) &&
             worldBox &&
             (c.minHeight === undefined || worldBox.max.y > c.minHeight) &&
-            (c.minimumHeight === undefined || worldBox.max.y > c.minimumHeight) &&
+            (c.minimumHeight === undefined ||
+              worldBox.max.y > c.minimumHeight - UNDERWATER_GROUND_KEPT) &&
             overlaps([worldBox.min.x, worldBox.min.z, worldBox.max.x, worldBox.max.z], c.bounds),
         );
         if (!nearby.length) {

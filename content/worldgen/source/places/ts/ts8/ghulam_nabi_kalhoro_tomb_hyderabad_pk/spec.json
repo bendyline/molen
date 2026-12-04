@@ -1,0 +1,182 @@
+{
+  "id": "ghulam_nabi_kalhoro_tomb_hyderabad_pk",
+  "assetId": "molen.worldgen.structure.ghulam_nabi_kalhoro_tomb_hyderabad_pk",
+  "title": "Tomb of Mian Ghulam Nabi Kalhoro",
+  "category": "Kalhora-period tomb",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 68.36392,
+    "latitude": 25.41088
+  },
+  "sourceFacts": {
+    "drumSides": 16,
+    "principalFootprintSides": 8,
+    "architecturalPeriod": "Kalhora"
+  },
+  "visualBrief": "Eight-sided plastered brick chamber on a limestone platform. Sixteen-sided drum and shaped white dome with lotus finial. Blue and white glazed panels around the pointed entrances and recesses.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The official inventory identifies the only principal entrance as east-facing. Positive local Z therefore points east.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://antiquities.sindhculture.gov.pk/tour/tomb-of-mian-ghulam-nabi-kalhoro-hyderabad/",
+    "https://rio-heritage.org/wp-content/uploads/2016/10/volume-i-inventory-of-cultural-property-in-the-province-of-sindh.pdf#page=211",
+    "https://antiquities.sindhculture.gov.pk/wp-content/uploads/2023/01/THE-CHANGE-REPORT.pdf#page=55",
+    "https://whc.unesco.org/en/statesparties/pk",
+    "https://mapcarta.com/W96682995",
+    "https://whc.unesco.org/en/statesparties/pk"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The plan topology and entrance orientation are documented. Height and platform dimensions are proportional estimates. The separate compound walls and related family graves are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "east doorway and dome",
+      "position": [
+        39,
+        29,
+        48
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "roof drum and niches",
+      "position": [
+        -41,
+        35,
+        -46
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "blue and white entrance panels",
+      "position": [
+        11,
+        7,
+        28
+      ],
+      "lookAt": [
+        0,
+        9,
+        4
+      ],
+      "fov": 48
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ts/ts8/ghulam_nabi_kalhoro_tomb_hyderabad_pk/models/kalhoro-tomb.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "plaster": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "cream": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "gloss": {
+            "graph": "tile_glazed",
+            "slot": "trim",
+            "roughness": 0.53,
+            "metallic": 0.06
+          },
+          "stone": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "plaster_lime",
+            "slot": "roof",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "portal": {
+            "localRef": "palette:#ffffff",
+            "name": "deep portal recess",
+            "slot": "door",
+            "roughness": 0.88,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    23.700000762939453,
+    19.520000457763672,
+    26.420000076293945
+  ],
+  "actualBounds": {
+    "min": [
+      -11.850000381469727,
+      0,
+      -11.850000381469727
+    ],
+    "max": [
+      11.850000381469727,
+      19.520000457763672,
+      14.569999694824219
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1848,
+    "vertices": 3650,
+    "materials": 6,
+    "bytes": 157280,
+    "sha256": "sha256:c344158538f11a1a77c87510a257dfbdeb26c007baf51852df899f650a275fc7"
+  }
+}

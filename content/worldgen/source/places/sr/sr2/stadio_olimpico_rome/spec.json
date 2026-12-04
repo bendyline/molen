@@ -1,0 +1,178 @@
+{
+  "id": "stadio_olimpico_rome",
+  "assetId": "molen.worldgen.structure.stadio_olimpico_rome",
+  "title": "Stadio Olimpico",
+  "category": "sports stadium",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.45472,
+    "latitude": 41.93389
+  },
+  "sourceFacts": {
+    "roofYear": 1990,
+    "roofLongAxisMeters": 307.94,
+    "roofShortAxisMeters": 237.28,
+    "roofSupportColumns": 12,
+    "roofRadialStructures": 88,
+    "pitchMeters": [
+      105,
+      68
+    ]
+  },
+  "visualBrief": "White annular membrane canopy around an open oval. Low external triangulated compression ring and twelve larger supports. Exposed blue seating, running track and grass pitch.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The long stadium axis is approximately north–south. The positive local Z end corresponds to Curva Sud.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://www.majowiecki.com/olympic-stadium",
+    "https://www.majowiecki.com/userfiles/Progetto/files/1990_Roma_Copertura_Stadio_Olimpico/Articoli/2020_-_1990-2020_two_spoke_wheel_roof_stadium.pdf#page=3",
+    "https://www.majowiecki.com/userfiles/Progetto/files/1990_Roma_Copertura_Stadio_Olimpico/1990_-_Rome_-_Olympic_Stadium_Roof.pdf#page=1",
+    "https://en.wikipedia.org/wiki/Stadio_Olimpico",
+    "https://whc.unesco.org/en/list/091/maps/",
+    "https://www.geonames.org/6954037/stadio-olimpico.html",
+    "https://whc.unesco.org/en/list/091/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The engineered canopy dimensions are documented. The exact surveyed outer wall, site approach and local grade remain to be reviewed.",
+    "The landmark asset covers the stadium bowl, not the other venues of the Foro Italico."
+  ],
+  "qaCameras": [
+    {
+      "name": "open oval and canopy",
+      "position": [
+        220,
+        206,
+        271
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "perimeter ring",
+      "position": [
+        -227,
+        97,
+        -259
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "compression ring and entrance",
+      "position": [
+        161,
+        33,
+        84
+      ],
+      "lookAt": [
+        100,
+        23,
+        36
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sr/sr2/stadio_olimpico_rome/models/stadio-olimpico.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "membrane": {
+            "localRef": "palette:#ffffff",
+            "name": "PTFE roof fabric",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "rail": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.61,
+            "metallic": 0.06
+          },
+          "track": {
+            "localRef": "palette:#ffffff",
+            "name": "running track",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "seat": {
+            "localRef": "palette:#ffffff",
+            "name": "stadium seats",
+            "slot": "trim",
+            "roughness": 0.81,
+            "metallic": 0
+          },
+          "turf": {
+            "localRef": "palette:#ffffff",
+            "name": "football turf",
+            "slot": "foundation",
+            "roughness": 0.94,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    236.47999572753906,
+    36.16999816894531,
+    307.1400146484375
+  ],
+  "actualBounds": {
+    "min": [
+      -118.23999786376953,
+      0,
+      -153.57000732421875
+    ],
+    "max": [
+      118.23999786376953,
+      36.16999816894531,
+      153.57000732421875
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 12896,
+    "vertices": 25744,
+    "materials": 5,
+    "bytes": 1084560,
+    "sha256": "sha256:f00180572573e072b0bbdad88daca3caaa492cb1235126533832a96ff22b1c1b"
+  }
+}

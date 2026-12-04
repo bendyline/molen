@@ -51,6 +51,11 @@ export {
 } from './kernel/footprint';
 export type { Bounds2 } from './kernel/geometry2d';
 export { clipRingToRect, pointInRing, ringArea, ringCentroid } from './kernel/geometry2d';
+export {
+  BOARD_GRAPHIC_MAX_POINTS,
+  boardFaceSchema,
+  boardGraphicSchema,
+} from './kernel/identity-schema';
 export { resolveInteriorProfile, validateInteriorCatalog } from './kernel/interior-catalog';
 export {
   buildInteriorDoorFrame,
@@ -109,7 +114,7 @@ export type { BuilderMark } from './kernel/mesh-buffers';
 export { MeshBufferBuilder } from './kernel/mesh-buffers';
 export { type PlantSeason, seasonalPlantId, seasonalPlantPresets } from './kernel/plant-seasons';
 export type { PlantPreset } from './kernel/plant-types';
-export { plantPresetSchema } from './kernel/plant-types';
+export { isSoftPlant, plantPresetSchema } from './kernel/plant-types';
 export type { Wing } from './kernel/rectangles';
 export type { BuildingMetrics, SelectionWhen, StyleRule, StyleSelection } from './kernel/rules';
 export {
@@ -163,12 +168,18 @@ export type {
   StylePackDoc,
   StylePackImport,
 } from './kernel/stylepack-types';
+export { readTurfRow, sampleTurfCover, turfCoverArea } from './kernel/turf';
 export type {
+  BoardFace,
+  BoardGraphic,
+  BoardMount,
+  BoardRequest,
   BuildingAppearance,
   BuildingApproach,
   BuildingCrown,
   BuildingRecord,
   BuildingRequest,
+  BuildingSignage,
   BuildingYard,
   HeightSampler,
   MaterialSlot,
@@ -184,6 +195,11 @@ export type {
   ScatterRequest,
   StorefrontRequest,
   StorefrontSign,
+  StorefrontSignLine,
+  StorefrontSignStyle,
+  TurfCover,
+  TurfRequest,
+  TurfSward,
   Vec2,
   Vec3,
   WorldgenBudgets,
@@ -213,6 +229,7 @@ export {
   queueBuildings,
   worldgenTransferables,
 } from './kernel/batch';
+export { buildBoardMesh } from './kernel/boards';
 export { DEFAULT_WORLDGEN_BUDGETS, normalizeBudgets } from './kernel/budgets';
 export type { BoxPlacement, BuildingGenerateInput, BuildingResult } from './kernel/building';
 export { GABLE_BOX_EAVE, generateBuilding } from './kernel/building';
@@ -224,10 +241,13 @@ export {
 } from './kernel/components';
 export type { DistantLook, DistantPitch } from './kernel/distant-look';
 export {
+  BUILDING_MATERIAL_MEANS,
   distantBuildingLook,
   distantRoofHeight,
+  GLASS_SHEEN,
   PITCHED_STAND_IN,
   roofStandIn,
+  SHARED_MATERIAL_MEANS,
 } from './kernel/distant-look';
 export type { FacadeBands, FacadeStats, FacadeWindows } from './kernel/facade';
 export type { GlbMaterialMeta, GlbSharedSurface } from './kernel/glb';

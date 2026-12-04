@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tjong_a_fie_mansion_medan",
+  "kind": "static-structure",
+  "title": "Tjong A Fie Mansion",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tjong_a_fie_mansion_medan",
+        "output": "assets/places/w0/w0w/tjong_a_fie_mansion_medan/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:af28b22d7f301535c63aee3d3e2d4b3d37b00d5bc110653caf0c142c0bc11081"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

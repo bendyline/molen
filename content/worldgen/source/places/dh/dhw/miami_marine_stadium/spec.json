@@ -1,0 +1,201 @@
+{
+  "id": "miami_marine_stadium",
+  "assetId": "molen.worldgen.structure.miami_marine_stadium",
+  "title": "Miami Marine Stadium",
+  "category": "stadium",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -80.169732,
+    "latitude": 25.743058
+  },
+  "visualBrief": "Eight thin, sharply folded concrete roof bays cantilever over a linear grandstand facing the Virginia Key tidal basin.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z opens to the water along the northeast-facing long side. Local +X runs northwest along the grandstand.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architect": "Hilario Candela",
+    "structuralEngineer": "Jack Meyer",
+    "opened": 1963,
+    "grandstandLengthMeters": 99.3648,
+    "grandstandDepthMeters": 38.4048,
+    "roofCantileverMeters": 19.812,
+    "foldedShellBays": 8,
+    "seatingCapacityHistorically": 6566,
+    "roofForm": "Folded hyperbolic-paraboloid concrete"
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://docomomo-us.org/register/miami-marine-stadium",
+    "https://npgallery.nps.gov/GetAsset/7ece9fb8-0932-488b-b491-510b9d4c2cdd#page=7",
+    "https://www.sgh.com/project/miami-marine-stadium/",
+    "https://historicpreservationmiami.com/pdfs/2011%20designation%20reports%20updates/Miami_Marine_Stadium-Designation_Report.pdf#page=16",
+    "https://upload.wikimedia.org/wikipedia/commons/c/c7/Public_notice-_Permit_application_no._SAJ-2019-01008_%28SP-AG%29_-_USACE-p16021coll7-18004.pdf#page=1",
+    "https://whc.unesco.org/en/list/76/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -80.169732,
+      25.743058
+    ],
+    "heading": 2.35619449,
+    "groundModelY": 0,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Public_notice-_Permit_application_no._SAJ-2019-01008_%28SP-AG%29_-_USACE-p16021coll7-18004.pdf#page=1",
+    "sourceDocument": "site-reference.json",
+    "note": "The Army Corps renovation permit publishes the grandstand project center and the National Register nomination distinguishes the grandstand footprint from its larger historic basin and ticket booth. The nomination describes a northwest–southeast orientation, with the open seats facing the basin. The working 2.356 radian heading follows that nominal alignment. Check the precise long wall and over-water roof edge against the native site."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dh/dhw/miami_marine_stadium/models/marine-grandstand.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "shell": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "structure": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "rail": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.59,
+            "metallic": 0.18
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the grandstand and roof assembly. The detached booth, basin, historic floating stage, water, and surrounding park are separate setting.",
+    "The original massing and surviving concrete are emphasized. Roof details, rear stairs, remaining seat distribution and water-edge grade are approximate. Surface graffiti varies over time and is outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "basin-grandstand",
+      "position": [
+        42,
+        24,
+        92
+      ],
+      "lookAt": [
+        1,
+        6.5,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "rear-tapered-supports",
+      "position": [
+        -29,
+        8.7,
+        -57
+      ],
+      "lookAt": [
+        1,
+        7,
+        -6
+      ],
+      "fov": 56
+    },
+    {
+      "name": "cantilever-from-seats",
+      "position": [
+        29,
+        4.9,
+        24
+      ],
+      "lookAt": [
+        -11,
+        10,
+        -6
+      ],
+      "fov": 64
+    },
+    {
+      "name": "eight-folded-bays",
+      "position": [
+        -44,
+        72,
+        -39
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 53
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    100.71781158447266,
+    17.329999923706055,
+    38.400001525878906
+  ],
+  "actualBounds": {
+    "min": [
+      -50.35890579223633,
+      0,
+      -19.200000762939453
+    ],
+    "max": [
+      50.35890579223633,
+      17.329999923706055,
+      19.200000762939453
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9804,
+    "vertices": 19608,
+    "materials": 4,
+    "bytes": 826440,
+    "sha256": "sha256:c3065ece23f8eba393e847c1f9c86324b06ae1e0275aade6b970f3caad604609"
+  }
+}

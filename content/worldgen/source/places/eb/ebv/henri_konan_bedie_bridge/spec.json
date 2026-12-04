@@ -1,0 +1,194 @@
+{
+  "id": "henri_konan_bedie_bridge",
+  "assetId": "molen.worldgen.structure.henri_konan_bedie_bridge",
+  "title": "Henri Konan Bédié Bridge",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.98013,
+    "latitude": 5.31749
+  },
+  "visualBrief": "A long low double concrete deck crosses the Ébrié Lagoon on shared crossheads and twin circular piers. Short abutments link the two outer shore approaches.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z runs toward Marcory. Local -Z runs toward the Riviéra end of the Cocody bridge.",
+    "origin": "Midpoint of the nominal lagoon water reference plane under the double deck"
+  },
+  "sourceFacts": {
+    "completion": 2014,
+    "lagoonDeckLengthMeters": 1500,
+    "spans": 30,
+    "spanMeters": 50,
+    "deckClearWidthMeters": 28,
+    "parallelDecks": 2,
+    "lanesPerDeck": 3,
+    "pierColumnsPerSupport": 2,
+    "publishedPileDiameterMeters": 2,
+    "publishedSidewalkMeters": 3
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.bouygues-construction.com/en/activities/mobility/bridges-and-viaducts/henri-konan-bedie-bridge",
+    "https://www.afgc.asso.fr/app/uploads/2016/10/07-The-Henri-Konan-Bedie-bridge-in-Abidjan-Ivory-Coast.pdf#page=1",
+    "https://www.gouv.ci/doc/DOCUMENT_3eme%20_PONT.pdf#page=2",
+    "https://www.gouv.ci/actualite/pont-henri-konan-bedie-une-infrastructure-qui-ameliore-la-mobilite-dans-la-ville-dabidjan-2453",
+    "https://trevispa.com/en/wp-content/uploads/sites/3/2025/07/BRIDGE_003.pdf#page=13",
+    "https://mapcarta.com/W371655658",
+    "https://en.wikipedia.org/wiki/Henri_Konan_B%C3%A9di%C3%A9_Bridge",
+    "https://whc.unesco.org/en/list/1322/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -3.98013,
+      5.31749
+    ],
+    "heading": 0.092,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W371655658",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W371655658 identifies the physical lagoon viaduct. Independently published northern and southern points on the route establish a first-pass southeast bearing. The mainland toll route, dike and broader interchange extend beyond the model. Review the nominal sea-level datum, alignment, paired carriageway road cuts, both abutments and any drivable collision before replacing native roads."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/eb/ebv/henri_konan_bedie_bridge/models/hkb-bridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "road": {
+            "localRef": "palette:#eeeeee",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.56,
+            "metallic": 0.16
+          },
+          "paint": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.81,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The model covers the full 1,500 metre viaduct and short illustrative shore transitions. The toll plaza, airport highway, unrelated interchanges, and lagoon water are external.",
+    "Published span count, paired supports and width are encoded. Horizontal curve, levels above lagoon, exact tie-in geometry, and native road collisions are pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "across-ebrie-lagoon",
+      "position": [
+        1450,
+        335,
+        184
+      ],
+      "lookAt": [
+        0,
+        4,
+        -15
+      ],
+      "fov": 57
+    },
+    {
+      "name": "paired-concrete-piers",
+      "position": [
+        92,
+        15,
+        116
+      ],
+      "lookAt": [
+        0,
+        3.7,
+        114
+      ],
+      "fov": 64
+    },
+    {
+      "name": "twin-road-decks",
+      "position": [
+        38,
+        36,
+        278
+      ],
+      "lookAt": [
+        0,
+        8,
+        355
+      ],
+      "fov": 56
+    },
+    {
+      "name": "marcory-shore-transition",
+      "position": [
+        78,
+        35,
+        893
+      ],
+      "lookAt": [
+        0,
+        5,
+        761
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    37.27169227600098,
+    16.093082427978516,
+    1737
+  ],
+  "actualBounds": {
+    "min": [
+      -16,
+      0,
+      -879
+    ],
+    "max": [
+      21.271692276000977,
+      16.093082427978516,
+      858
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7380,
+    "vertices": 14760,
+    "materials": 4,
+    "bytes": 622584,
+    "sha256": "sha256:5061f01ecef36ef27c827af0d2697b48e4a766dd949bf4d40f64ab0b7330be16"
+  }
+}

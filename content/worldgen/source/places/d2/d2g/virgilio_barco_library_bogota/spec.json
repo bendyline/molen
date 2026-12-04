@@ -1,0 +1,245 @@
+{
+  "id": "virgilio_barco_library_bogota",
+  "assetId": "molen.worldgen.structure.virgilio_barco_library_bogota",
+  "title": "Virgilio Barco Library",
+  "category": "library",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -74.0884676,
+    "latitude": 4.6570563
+  },
+  "visualBrief": "Low curved brick reading rooms surround an inset entry court. Terraced roofs and gently rising circular walks meet a chain of long curved reflecting pools.",
+  "size": [
+    154,
+    10.520000457763672,
+    150.72791290283203
+  ],
+  "actualBounds": {
+    "min": [
+      -76,
+      0,
+      -73.72791290283203
+    ],
+    "max": [
+      78,
+      10.520000457763672,
+      77
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the modeled site walk toward the west",
+    "front": "+Z approximately north-northwest toward the photographed outer pools",
+    "origin": "Ground at the operator's published library point"
+  },
+  "sourceFacts": {
+    "openedYear": 2001,
+    "architect": "Rogelio Salmona",
+    "operatorAvailableAreaSquareMeters": 16092,
+    "materials": "brick, glazed bays, stepped roof courts and water"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.fundacionrogeliosalmona.org/proyectos/biblioteca-p%C3%BAblica-virgilio-barco",
+    "https://www.biblored.gov.co/bibliotecas/biblioteca-virgilio",
+    "https://www.biblored.gov.co/sites/default/files/servicios/brochure-espacios-biblored.pdf#page=5",
+    "https://www.bibliotecadigitaldebogota.gov.co/resources/4158598/",
+    "https://commons.wikimedia.org/wiki/File:Biblioteca_Virgilio_Barco_Bogot%C3%A1_Colombia.jpg",
+    "https://whc.unesco.org/en/statesparties/co/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -74.0884676,
+      4.6570563
+    ],
+    "heading": -3.01,
+    "groundModelY": 0,
+    "source": "https://www.biblored.gov.co/bibliotecas/biblioteca-virgilio",
+    "note": "BibloRed's public library point. Front approximated toward the water-side geotagged photograph, with the campus east–west path documented by the architect. Exact curves, channel heights and surrounding sunken levels need native fitting."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Rounded room sections, banks, upper terraces and water arcs are visual reconstructions. These dimensions are proportional interpretations of plans and photographs.",
+    "The portable model focuses on the exterior of the library, terraced gardens and adjacent water. Park buildings, artworks, signs and reading interiors are outside the reconstruction.",
+    "Standard-viewer terrain tile 15/9640/15959 is absent from the local cache. Sunken ground and water contacts must be reviewed in native Earth."
+  ],
+  "qaCameras": [
+    {
+      "name": "water-and-brick",
+      "position": [
+        15,
+        7,
+        97
+      ],
+      "lookAt": [
+        0,
+        5,
+        10
+      ],
+      "fov": 58
+    },
+    {
+      "name": "terraced-roofs",
+      "position": [
+        -97,
+        94,
+        82
+      ],
+      "lookAt": [
+        0,
+        7,
+        6
+      ],
+      "fov": 52
+    },
+    {
+      "name": "concentric-plan",
+      "position": [
+        46,
+        181,
+        -21
+      ],
+      "lookAt": [
+        0,
+        3,
+        -1
+      ],
+      "fov": 55
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d2/d2g/virgilio_barco_library_bogota/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "brick": {
+        "slot": "wall",
+        "graph": "brick_longformat",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "brick",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.11
+      },
+      "grass": {
+        "slot": "foundation",
+        "localRef": "palette:#78885d",
+        "name": "planted landscape berms",
+        "roughness": 0.98,
+        "metallic": 0
+      },
+      "water": {
+        "slot": "foundation",
+        "localRef": "palette:#68918e",
+        "name": "reflecting basin surfaces",
+        "roughness": 0.2,
+        "metallic": 0.12
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#728f8c",
+        "name": "curved reading room windows",
+        "roughness": 0.29,
+        "metallic": 0.14
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick_longformat",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.11
+          },
+          "grass": {
+            "slot": "foundation",
+            "localRef": "palette:#78885d",
+            "name": "planted landscape berms",
+            "roughness": 0.98,
+            "metallic": 0
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#68918e",
+            "name": "reflecting basin surfaces",
+            "roughness": 0.2,
+            "metallic": 0.12
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#728f8c",
+            "name": "curved reading room windows",
+            "roughness": 0.29,
+            "metallic": 0.14
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3720,
+    "vertices": 7440,
+    "materials": 6,
+    "bytes": 315940,
+    "sha256": "sha256:7134cc0799ac1e79b8bb87910c62926c031a05c38e8116f594d0a5d2b247df85"
+  }
+}

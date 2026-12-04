@@ -1,0 +1,250 @@
+{
+  "id": "empress_market_karachi",
+  "assetId": "molen.worldgen.structure.empress_market_karachi",
+  "title": "Empress Market",
+  "category": "market",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 67.029341667,
+    "latitude": 24.862422222
+  },
+  "visualBrief": "Gizri sandstone Indo-Gothic market quadrangle with a tall four-faced central clock tower, pointed arcade openings and low pitched gallery roofs.",
+  "size": [
+    71.22000122070312,
+    43.15200087428093,
+    60.375
+  ],
+  "actualBounds": {
+    "min": [
+      -35.61000061035156,
+      -0.47999998927116394,
+      -29.575000762939453
+    ],
+    "max": [
+      35.61000061035156,
+      42.672000885009766,
+      30.799999237060547
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "openingYear": 1889,
+    "towerHeightMeters": 42.672,
+    "southFrontWidthMeters": 70.41,
+    "galleryWidthMeters": 14,
+    "courtyardMeters": [
+      39.62,
+      30.48
+    ]
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://doam.gov.pk/public/sites/5846",
+    "https://drpathan.com/wp-content/uploads/2025/04/Kurrachee_Karachi_Past_Present_and_Future-Alexander_F_Baillie_1890_cs.pdf#page=169",
+    "https://rio-heritage.org/wp-content/uploads/2016/10/volume-ii-inventory-of-cultural-property-in-the-province-of-sindh.pdf#page=204",
+    "https://commons.wikimedia.org/wiki/File:A_warm_September_day_show_tower_of_Empress_Market_at_Saddar_Karachi.jpg",
+    "https://whc.unesco.org/en/statesparties/pk/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      67.029341667,
+      24.862422222
+    ],
+    "heading": 0.19273,
+    "groundModelY": 0,
+    "source": "https://doam.gov.pk/public/sites/5846",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The federal heritage inventory and south-front photograph support a draft pose. Alternate published locations fall approximately 22 m and 39 m from the draft. Retained terrain varies by nearly 6 m under the current authored foundation. An exact building outline, sidewalk grade and live fit remain open."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Site-wide public-space restoration, stalls and temporary coverings are outside the scope.",
+    "The tower detailing and colors are geometric interpretations of the historic building."
+  ],
+  "qaCameras": [
+    {
+      "name": "saddar-oblique",
+      "position": [
+        59,
+        50,
+        91
+      ],
+      "lookAt": [
+        0,
+        17,
+        5
+      ],
+      "fov": 46
+    },
+    {
+      "name": "clock-front",
+      "position": [
+        0,
+        7,
+        85
+      ],
+      "lookAt": [
+        0,
+        18,
+        19
+      ],
+      "fov": 57
+    },
+    {
+      "name": "four-gallery-court",
+      "position": [
+        55,
+        77,
+        -71
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tk/tkr/empress_market_karachi/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.8
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.78
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.3,
+        "roughness": 0.52
+      },
+      "shade": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Dark arcade and openings",
+        "roughness": 0.87
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.8
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.78
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.52
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark arcade and openings",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.8
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.78
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.52
+          },
+          "shade": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark arcade and openings",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4374,
+    "vertices": 8378,
+    "materials": 5,
+    "bytes": 357344,
+    "sha256": "sha256:8a04c970a3d3dd5fa44778f5c030ad7456bf54803d2eec5f363093ca9754f936"
+  }
+}

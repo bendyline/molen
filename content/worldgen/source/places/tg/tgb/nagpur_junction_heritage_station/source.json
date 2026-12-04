@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nagpur_junction_heritage_station",
+  "kind": "static-structure",
+  "title": "Nagpur Junction Heritage Station",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nagpur_junction_heritage_station",
+        "output": "assets/places/tg/tgb/nagpur_junction_heritage_station/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:872e0a6d3c5eb4fbaf60891f3bc6feb0d615f6c918246a95129ad7703eec418e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

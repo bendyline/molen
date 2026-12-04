@@ -1,0 +1,120 @@
+{
+  "id": "new_york_new_york_las_vegas",
+  "assetId": "molen.worldgen.structure.new_york_new_york_las_vegas",
+  "title": "New York-New York Hotel & Casino",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1743139,
+    "latitude": 36.1022389
+  },
+  "visualBrief": "Stepped pale Empire Tower with an octagonal mast · Tall vertical guestroom bays with inset dark glazing · Warm masonry, slim cornices and dark inset windows",
+  "size": [
+    33.551998138427734,
+    162.62519681453705,
+    33.788002014160156
+  ],
+  "actualBounds": {
+    "min": [
+      -52.8489990234375,
+      -1.3860000371932983,
+      -96.51000213623047
+    ],
+    "max": [
+      -19.297000885009766,
+      161.23919677734375,
+      -62.72200012207031
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.sec.gov/Archives/edgar/data/789570/000156459018003942/mgm-ex991_14.htm",
+    "https://robbinsbecher.com/projects/new-york-new-york-las-vegas-nevada/",
+    "https://fotospot.com/attractions/nevada/statue-of-liberty-las-vegas",
+    "https://www.openstreetmap.org/way/115661796",
+    "https://www.openstreetmap.org/way/115661806",
+    "https://filecache.mediaroom.com/mr5mr_mgmresorts/182112/download/New%20York-New%20York%20Fact%20Sheet%202026.pdf"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1743139,
+      36.1022389
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Empire Tower W115661796 with mast W115661806 only.",
+    "terrainElevation": 650,
+    "terrainBasis": "Standard World Explorer grade from effective native zoom-13 elevation at the tower.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/new_york_new_york_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Medium-fi Empire Tower exterior. Glazing, tier dimensions and mast profile are approximate. The casino, other towers, Brooklyn Bridge and the coaster point remain mapped."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        -170,
+        14,
+        -157
+      ],
+      "lookAt": [
+        -34,
+        62,
+        -80
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 680,
+    "vertices": 1350,
+    "materials": 5,
+    "bytes": 59992,
+    "sha256": "sha256:79950b2be3cefa53e3ae8359976a4657c6f36a968b97b8ba4af68ac19e5efe10"
+  }
+}

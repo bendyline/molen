@@ -1,0 +1,264 @@
+{
+  "id": "qasr_al_hokm_metro_station",
+  "assetId": "molen.worldgen.structure.qasr_al_hokm_metro_station",
+  "title": "Qasr Al Hokm Metro Station",
+  "category": "railway-station",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 46.71618,
+    "latitude": 24.62864
+  },
+  "visualBrief": "Broad polished stainless-steel periscope canopy with a narrow sloping funnel mouth into a low open plaza, stone edge ramps and a planted atrium throat.",
+  "size": [
+    87.60000228881836,
+    17.949999809265137,
+    76.6873664855957
+  ],
+  "actualBounds": {
+    "min": [
+      -42.70000076293945,
+      -4.079999923706055,
+      -39.54368209838867
+    ],
+    "max": [
+      44.900001525878906,
+      13.869999885559082,
+      37.14368438720703
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the historic district and markets in the northwest",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Snøhetta describes the reflective 360-degree periscope canopy over an open pedestrian plaza. RIBA Journal reports a 66 m canopy diameter.",
+    "Royal Commission documentation identifies Blue and Orange lines and approximately 35 m depth, beneath the asset scope."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.snohetta.com/projects/qasr-alhokm-metro-station",
+    "https://www.ribaj.com/buildings/qasr-al-hokm-metro-station-riyadh-snohetta/",
+    "https://www.spa.gov.sa/w2269749",
+    "https://www.anm-metro.com/qasr-al-hokom/",
+    "https://riyadhmetro.org/en/line-1/qasr-al-hokm/",
+    "https://mapcarta.com/W1385940134",
+    "https://mapcarta.com/N12395509810",
+    "https://mapcarta.com/N6018879091",
+    "https://mapcarta.com/W1385940115",
+    "https://whc.unesco.org/en/list/1329/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      46.71618,
+      24.62864
+    ],
+    "heading": -2.071712,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W1385940134",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Surface station building way 1385940134 replaces the passenger stop pin solely as the draft anchor source. The old-quarter direction is approximate. The exact canopy opening, atrium cut and native grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The 13.8 m crest dimension, taper and ramp edges are visual approximations. Reflection is suggested by the portable material.",
+    "The model depicts the surface entrance and the initial atrium only. Full underground station, line geometry and terrain excavation are outside the bundle."
+  ],
+  "qaCameras": [
+    {
+      "name": "reflective-canopy-and-plaza",
+      "position": [
+        63,
+        49,
+        79
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "plaza-entry",
+      "position": [
+        13,
+        5.5,
+        57
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "upper-solar-deck",
+      "position": [
+        -43,
+        68,
+        -54
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "below-canopy-entry",
+      "position": [
+        1.6,
+        1.8,
+        27.6
+      ],
+      "lookAt": [
+        0,
+        -1.4,
+        8
+      ],
+      "fov": 58
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/th3/qasr_al_hokm_metro_station/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "mirror": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "Polished seamless stainless canopy",
+        "roughness": 0.18,
+        "metallic": 0.93
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.4,
+        "roughness": 0.42
+      },
+      "solar": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.69
+      },
+      "plant": {
+        "slot": "trim",
+        "localRef": "palette:#819457",
+        "name": "Planting adjacent to entrance landing",
+        "roughness": 0.92
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "mirror": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Polished seamless stainless canopy",
+            "roughness": 0.18,
+            "metallic": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.4,
+            "roughness": 0.42
+          },
+          "solar": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.69
+          },
+          "plant": {
+            "slot": "trim",
+            "localRef": "palette:#819457",
+            "name": "Planting adjacent to entrance landing",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "mirror": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Polished seamless stainless canopy",
+            "roughness": 0.18,
+            "metallic": 0.93
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.4,
+            "roughness": 0.42
+          },
+          "solar": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.69
+          },
+          "plant": {
+            "slot": "trim",
+            "localRef": "palette:#819457",
+            "name": "Planting adjacent to entrance landing",
+            "roughness": 0.92
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 3156,
+    "vertices": 8748,
+    "materials": 5,
+    "bytes": 355980,
+    "sha256": "sha256:90e2d642355e3f98480325b0a78a62b5be2ecd866913f3e58c19c3a24b5844e3"
+  }
+}

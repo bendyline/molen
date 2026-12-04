@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.palais_du_peuple_kinshasa",
+  "kind": "static-structure",
+  "title": "Palais du Peuple",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.palais_du_peuple_kinshasa",
+        "output": "assets/places/kr/kr4/palais_du_peuple_kinshasa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d61f301ff6dac699d8132b7badb882518a0ddd3b68623913df41ccb1cc781a37"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/palais-du-peuple.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

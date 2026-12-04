@@ -517,7 +517,7 @@ export function createMcpServer(): McpServer {
         descriptor: z.record(z.string(), z.unknown()).optional(),
         descriptorPath: z.string().optional(),
         lineup: z.enum(['humans', 'bodies', 'species', 'looks', 'all']).optional(),
-        mode: z.enum(['idle', 'walk', 'run', 'sit', 'jump', 'fall']).optional(),
+        mode: z.enum(['idle', 'walk', 'run', 'sit', 'jump', 'fall', 'swim']).optional(),
         tick: z.number().int().nonnegative().optional(),
         tier: z.union([z.literal(0), z.literal(1), z.literal(2)]).optional(),
         angles: z.union([z.number().int().positive(), z.literal('review')]).optional(),

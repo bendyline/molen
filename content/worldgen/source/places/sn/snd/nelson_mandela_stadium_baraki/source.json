@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nelson_mandela_stadium_baraki",
+  "kind": "static-structure",
+  "title": "Stade Nelson Mandela",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nelson_mandela_stadium_baraki",
+        "output": "assets/places/sn/snd/nelson_mandela_stadium_baraki/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ba35e5e973362e4b54535e1d5bffb7aac2fa0b48cbdac8d10dd5553da5a5d542"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/nelson-mandela-stadium.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

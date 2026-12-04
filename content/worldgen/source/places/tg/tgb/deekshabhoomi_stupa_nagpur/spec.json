@@ -1,0 +1,185 @@
+{
+  "id": "deekshabhoomi_stupa_nagpur",
+  "assetId": "molen.worldgen.structure.deekshabhoomi_stupa_nagpur",
+  "title": "Deekshabhoomi Stupa",
+  "category": "stupa and memorial",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 79.06693,
+    "latitude": 21.1282
+  },
+  "visualBrief": "A pale circular memorial with a 120-foot pale dome, tiered drum and carved four-sided entrances. A small balustraded crown rises above the dome.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the modeled primary torana. Four approximately radial entrances are retained.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "nominalOverallHeightMeters": 36.576,
+    "domeDiameterMeters": 36.576,
+    "ceremonialGateCount": 4
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://maharashtratourism.gov.in/heritage/deekshabhoomi/",
+    "https://censusindia.gov.in/nada/index.php/catalog/808/download/2882/DH_2011_2709_PART_A_DCHB_NAGPUR.pdf#page=7",
+    "https://twocircles.net/2015oct22/1445530232.html",
+    "https://mapcarta.com/N297521871"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      79.06693,
+      21.1282
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/node/297521871",
+    "sourceDocument": "site-reference.json",
+    "note": "The OSM monument node is the published stupa search point. Native quadrants, the occupied drum outline and the actual entrance headings still need a terrain-context tie."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tg/tgb/deekshabhoomi_stupa_nagpur/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "cream": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.83
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.86
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.79
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.46,
+            "metallic": 0.12
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.72
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Balcony, torana and drum dimensions follow visible proportions. The 120-foot span and nominal overall height come from published visitor accounts. The landscaped grounds and interior are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        67,
+        32,
+        88
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite elevation",
+      "position": [
+        -64,
+        52,
+        79
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "Entrance and foundation",
+      "position": [
+        13,
+        8,
+        57
+      ],
+      "lookAt": [
+        0,
+        6,
+        18
+      ],
+      "fov": 42
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    61.720001220703125,
+    36.756000220775604,
+    61.720001220703125
+  ],
+  "actualBounds": {
+    "min": [
+      -30.860000610351562,
+      -0.18000000715255737,
+      -30.860000610351562
+    ],
+    "max": [
+      30.860000610351562,
+      36.57600021362305,
+      30.860000610351562
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 7876,
+    "vertices": 14784,
+    "materials": 4,
+    "bytes": 629672,
+    "sha256": "sha256:5ae1e95eba90f27094228757e3f89570bf19696ae896a26de3e152641a1b42c0"
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "id": "shantou_railway_station_east",
+  "assetId": "molen.worldgen.structure.shantou_railway_station_east",
+  "title": "Shantou Railway Station East Hall",
+  "category": "railway-station",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.75314,
+    "latitude": 23.37471
+  },
+  "visualBrief": "White rising-tide canopy over a long glazed East Hall, curved entrance ribs and repeated shallow arches over the adjoining platform sheds.",
+  "size": [
+    299.0400085449219,
+    27.805123209953308,
+    187.6400032043457
+  ],
+  "actualBounds": {
+    "min": [
+      -149.52000427246094,
+      -0.6299999952316284,
+      -129.3000030517578
+    ],
+    "max": [
+      149.52000427246094,
+      27.17512321472168,
+      58.34000015258789
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the official east portal. +Y is up.",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "phaseOneOpenedYear": 2024,
+    "northCanopyArchCount": 10,
+    "publishedCanopySpanRangeMeters": [
+      12,
+      24
+    ],
+    "publishedApproximateMaximumFacadeColumnsMeters": 23
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://english.shantou.gov.cn/english/news/content/post_2328139.html",
+    "https://www.shantou.gov.cn/cnst/ywdt/styw/content/post_2370878.html",
+    "https://www.cnr.cn/gd/dishidongtai/20240920/t20240920_526911514.shtml",
+    "https://mapcarta.com/W1316907807",
+    "https://commons.wikimedia.org/wiki/File:Aerial_View,_Shantou_Railway_Station_20240610-D.jpg",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      116.75314,
+      23.37471
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1316907807",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named East Hall and documented East Entrance establish a draft point and yaw. Exact terminal footprint, terrain grade, railway-side extent and live external review remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The East Hall and representative portions of the adjoining shelters are modeled. The older West Hall, operating railway tracks and extensive new station landscape remain separate.",
+    "Roof height and dimensions other than the published canopy observations are approximated from public photos."
+  ],
+  "qaCameras": [
+    {
+      "name": "east-hall-and-sheds",
+      "position": [
+        176,
+        116,
+        232
+      ],
+      "lookAt": [
+        0,
+        11,
+        -12
+      ],
+      "fov": 48
+    },
+    {
+      "name": "tidal-entrance",
+      "position": [
+        10,
+        8,
+        176
+      ],
+      "lookAt": [
+        0,
+        15,
+        34
+      ],
+      "fov": 55
+    },
+    {
+      "name": "repeated-platform-shells",
+      "position": [
+        203,
+        131,
+        -142
+      ],
+      "lookAt": [
+        0,
+        11,
+        -41
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/ws5/shantou_railway_station_east/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.53,
+        "metallic": 0.34
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Blue curtain-wall glazing",
+        "roughness": 0.36,
+        "metallic": 0.24
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.53,
+            "metallic": 0.34
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue curtain-wall glazing",
+            "roughness": 0.36,
+            "metallic": 0.24
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.53,
+            "metallic": 0.34
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue curtain-wall glazing",
+            "roughness": 0.36,
+            "metallic": 0.24
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4062,
+    "vertices": 9402,
+    "materials": 4,
+    "bytes": 390028,
+    "sha256": "sha256:3ca5b870ac25da6d323c47c0ae21795fd683e1af6a7c8a24d142b844255d8e6c"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "dalian_centenary_sculpture",
+  "assetId": "molen.worldgen.structure.dalian_centenary_sculpture",
+  "title": "Dalian Centenary Sculpture",
+  "category": "monument",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 121.58197,
+    "latitude": 38.87622
+  },
+  "visualBrief": "A monumental open-book ramp at the seaward end of Xinghai Square and a linear band of bronze footprints approaching it.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z points toward the sea. The footprint ramp stretches inland toward central Xinghai Square."
+  },
+  "sourceFacts": {
+    "bronzeReliefLengthMeters": 100,
+    "dedicated": 1999,
+    "documentedFootprintImpressions": 1000,
+    "bookLengthMeters": 100,
+    "bookWidthMeters": 50
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://visitcn.com.cn/en/attractions/dalian-xinghai-square",
+    "https://chinafootprints.com/dalian/dalian-xinghai-square",
+    "https://commons.wikimedia.org/wiki/File:1000_footprints_sculpture_in_Xinghai_Square.jpg",
+    "https://m.map.360.cn/m/search/detail/pid%3D11343363e3fede51",
+    "https://mapcarta.com/W449209532",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      121.58197,
+      38.87622
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/449209532",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM identifies the southern memorial, separate from the removed Huabiao sculpture that formerly occupied the main square. Model scope is the book, footprint strip and immediate base. The site is waterfront and grade, seawall margin and paths require native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwy/dalian_centenary_sculpture/models/dalian-centenary.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "page": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "plaza": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.92
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.16
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "open-book-and-approach",
+      "position": [
+        69,
+        43,
+        -105
+      ],
+      "lookAt": [
+        0,
+        3,
+        -28
+      ],
+      "fov": 48
+    },
+    {
+      "name": "footprint-strip",
+      "position": [
+        7,
+        5,
+        -59
+      ],
+      "lookAt": [
+        0,
+        2,
+        18
+      ],
+      "fov": 55
+    },
+    {
+      "name": "ocean-side-pages",
+      "position": [
+        -76,
+        38,
+        92
+      ],
+      "lookAt": [
+        0,
+        5,
+        3
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    100.23999786376953,
+    9.422600746154785,
+    150
+  ],
+  "actualBounds": {
+    "min": [
+      -50.119998931884766,
+      0,
+      -125
+    ],
+    "max": [
+      50.119998931884766,
+      9.422600746154785,
+      25
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4676,
+    "vertices": 12928,
+    "materials": 3,
+    "bytes": 523932,
+    "sha256": "sha256:978cac9b05114a7ab824949a03a2fc30ec26e087d11a17f5fd8f42065c88e7f3"
+  }
+}

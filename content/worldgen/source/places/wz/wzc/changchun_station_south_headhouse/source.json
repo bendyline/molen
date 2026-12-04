@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.changchun_station_south_headhouse",
+  "kind": "static-structure",
+  "title": "Changchun Railway Station South Headhouse",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.changchun_station_south_headhouse",
+        "output": "assets/places/wz/wzc/changchun_station_south_headhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5771a00e4efe24194939b7ce31afd75fd73ed3632667240bf737140dc282b85d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/changchun-station-south.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

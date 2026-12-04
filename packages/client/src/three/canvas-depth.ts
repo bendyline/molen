@@ -19,8 +19,9 @@
 //
 // The probe leaves GL state changed behind three's cache (program, viewport, scissor, depth and
 // color state, pixel 0,0 of the canvas). The caller must call `WebGLRenderer.resetState()`
-// afterwards. Any failure, including a lost context, answers false. That costs only speed (the
-// caller then uses logarithmic depth), never precision.
+// afterwards. Any failure, including a lost context, answers false. That costs only a little
+// speed and memory (the caller then draws into a float depth target of its own, depth-target.ts,
+// or failing that with logarithmic depth), never precision.
 //
 // Related: renderer.ts (`createWebGlRenderer`, the only caller), docs-src/guide/terrain.md.
 

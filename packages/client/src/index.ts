@@ -58,7 +58,13 @@ export type {
 } from './frame-admission';
 export { FrameAdmissionQueue } from './frame-admission';
 export type { InputBindings, InputGamepad, InputMapOptions } from './input';
-export { InputMap, normalizeInputAxis, resolveAction } from './input';
+export {
+  InputMap,
+  inputHatPoints,
+  inputHatPosition,
+  normalizeInputAxis,
+  resolveAction,
+} from './input';
 export type { InterpTransform } from './interpolation';
 export { InterpolationBuffer } from './interpolation';
 export { applyLivery, type LiveryVisual, liveryGraphicTexture } from './livery';
@@ -88,6 +94,7 @@ export { applyEnvironment, defaultEnvironment } from './three/environment';
 export type { FarShadowInfo } from './three/far-shadow';
 export type { GpuFrameTimer, GpuFrameTimerOptions } from './three/gpu-frame-timer';
 export { createGpuFrameTimer } from './three/gpu-frame-timer';
+export type { GroupDrawListInfo } from './three/group-draw-lists';
 export {
   INSTANCE_BATCH_COLOR,
   INSTANCE_BATCH_MATRIX_COLUMNS,
@@ -103,6 +110,18 @@ export type {
   MirrorReader,
   RenderableKind,
 } from './three/kinds';
+export type {
+  LampFieldBeam,
+  LampFieldOptions,
+  LampFieldUniforms,
+  LampFieldView,
+} from './three/lamp-field';
+export {
+  LAMP_FIELD_BEAM_VECTORS,
+  LAMP_FIELD_MAX_BEAMS,
+  LAMP_FIELD_MAX_LAMPS,
+  LampField,
+} from './three/lamp-field';
 export type { DecoderConfig } from './three/loaders';
 export { createGltfLoader } from './three/loaders';
 export { MaterialResolver, materialFromBaked } from './three/materials';

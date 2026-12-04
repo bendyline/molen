@@ -1,0 +1,241 @@
+{
+  "id": "casa_de_ferro_maputo",
+  "assetId": "molen.worldgen.structure.casa_de_ferro_maputo",
+  "title": "Casa de Ferro, Maputo",
+  "category": "historic house",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.57288038730622,
+    "latitude": -25.97042404176203
+  },
+  "visualBrief": "Prefabricated iron wall panels and narrow joints. Pitched sheet-metal roofs and shaded verandas. Raised rectangular body with slender columns and a front stair.",
+  "size": [
+    18.642000198364258,
+    12.526000261306763,
+    11.11912488937378
+  ],
+  "actualBounds": {
+    "min": [
+      -9.321000099182129,
+      -1.4500000476837158,
+      -4.979125022888184
+    ],
+    "max": [
+      9.321000099182129,
+      11.076000213623047,
+      6.139999866485596
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the southwest veranda toward Avenida Samora Machel",
+    "origin": "Center of the retained W239868593 house outline"
+  },
+  "sourceFacts": [
+    "The municipal archive identifies a late nineteenth-century prefabricated Belgian metal house with fitted iron sheets. Gustave Eiffel attribution is unconfirmed.",
+    "The retained W239868593 rectangle is 19.17 m by 10.25 m, and its building record stores an 11 m height. The three levels and veranda are supported by exterior photography."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://acmm.co.mz/local-cultural/casa-de-ferro?lang=en",
+    "https://hpip.org/en/heritage/details/99",
+    "https://mapcarta.com/W239868593",
+    "https://commons.wikimedia.org/wiki/File:Casa_de_Ferro.jpg",
+    "https://whc.unesco.org/en/statesparties/mz",
+    "https://whc.unesco.org/document/221036#page=45"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.57288038730622,
+      -25.97042404176203
+    ],
+    "heading": -0.7754974968142209,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W239868593",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The veranda faces the photographed Avenida Samora Machel frontage. The exact house mask preserves the garden and the surrounding routes."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The house dimensions are photo estimates. Panel ornament, ironwork, modern services and the neighboring garden are simplified or outside scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        12.648,
+        10.321,
+        21.847
+      ],
+      "lookAt": [
+        0,
+        4.763,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "entrance-detail",
+      "position": [
+        -5.979,
+        5.272,
+        14.948
+      ],
+      "lookAt": [
+        0,
+        3.877,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-and-side",
+      "position": [
+        -15.868,
+        13.462,
+        -21.617
+      ],
+      "lookAt": [
+        0,
+        4.873,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ke/ker/casa_de_ferro_maputo/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.87
+      },
+      "iron": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.77
+      },
+      "rails": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.77
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.78
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#677675",
+        "name": "Tall house sash glazing",
+        "roughness": 0.64
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.87
+          },
+          "iron": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "rails": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#677675",
+            "name": "Tall house sash glazing",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.87
+          },
+          "iron": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "rails": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#677675",
+            "name": "Tall house sash glazing",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2732,
+    "vertices": 5448,
+    "materials": 5,
+    "bytes": 232184,
+    "sha256": "sha256:4accd4a30b4054c832d19cc4b53b7f00141dba84fa60fa191bd84cf1842fb46b"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "usina_do_gasometro_porto_alegre",
+  "assetId": "molen.worldgen.structure.usina_do_gasometro_porto_alegre",
+  "title": "Usina do Gasômetro",
+  "category": "industrial cultural center",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -51.24109,
+    "latitude": -30.03403
+  },
+  "sourceFacts": {
+    "chimneyVisibleMeters": 104,
+    "chimneyFoundationMeters": 13,
+    "chimneyOutsideDiameterAtBaseMeters": 8,
+    "chimneyCompleted": 1937
+  },
+  "visualBrief": "Tall tapered waterfront chimney and separate industrial hall. Pale facades with deep window bays. Low concrete wings along the public quay.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the Guaíba and quay to the west. The hall anchor is a published building point and the chimney offset follows public exterior references.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://prefeitura.poa.br/sites/default/files/usu_doc/secretarias/smap/DLC/Projeto%20B%C3%A1sico%20TP%2006_2023.pdf#page=3",
+    "https://prefeitura.poa.br/smde/noticias/onze-marcos-arquitetonicos-para-conhecer-em-porto-alegre",
+    "https://mapcarta.com/36804406",
+    "https://mapcarta.com/36804406",
+    "https://whc.unesco.org/en/statesparties/br/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "Hall wings, window divisions and stack offset approximate the present exterior. Internal machinery and cultural rooms are beyond the scope.",
+    "The public quay and waterfront grade remain to be compared with georeferenced site data."
+  ],
+  "qaCameras": [
+    {
+      "name": "quay facade and separate chimney",
+      "position": [
+        97,
+        69,
+        139
+      ],
+      "lookAt": [
+        0,
+        43,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "industrial hall roofs and concrete stack",
+      "position": [
+        -111,
+        121,
+        -126
+      ],
+      "lookAt": [
+        0,
+        45,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "industrial windows and visitors' base",
+      "position": [
+        58,
+        16,
+        77
+      ],
+      "lookAt": [
+        0,
+        17,
+        9
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6f/6fe/usina_do_gasometro_porto_alegre/models/usina-gasometro.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "stack": {
+            "graph": "concrete_boardformed",
+            "slot": "trim",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0.11
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "deep industrial windows",
+            "slot": "window",
+            "roughness": 0.34,
+            "metallic": 0.045
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    78.20000076293945,
+    104,
+    66.5
+  ],
+  "actualBounds": {
+    "min": [
+      -43.20000076293945,
+      0,
+      -32
+    ],
+    "max": [
+      35,
+      104,
+      34.5
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2100,
+    "vertices": 4128,
+    "materials": 6,
+    "bytes": 177480,
+    "sha256": "sha256:1e192250e1fe1a59cfeb4876de237ea1c42987f716588f48a03f955d0f0f58a9"
+  }
+}

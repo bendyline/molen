@@ -1,0 +1,197 @@
+{
+  "id": "banaras_railway_station_second_entry",
+  "assetId": "molen.worldgen.structure.banaras_railway_station_second_entry",
+  "title": "Banaras Railway Station Second Entry",
+  "category": "railway station headhouse",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 82.97222,
+    "latitude": 25.28472
+  },
+  "visualBrief": "The modern second-entry building has a warm red-brown frontage and pale columns around broad glazing. A curved concourse roof rises behind the entry and its quieter side structures.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the photographed passenger forecourt. Compass heading is pending a verified second-entrance outline.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "secondEntryUpgradeYear": 2019,
+    "reportedNewBuildingAreaSquareMeters": 3600
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://ner.indianrailways.gov.in/uploads/files/1628600334563-Banaras%20Manduadih.pdf",
+    "https://timesofindia.indiatimes.com/city/varanasi/manduadih-rly-stn-gets-a-new-look/articleshow/68191435.cms",
+    "https://swarajyamag.com/insta/in-pictures-the-land-of-shiva-goes-regal-modernised-manduadih-may-soon-be-renamed-banaras-railway-station",
+    "https://en.wikipedia.org/wiki/Banaras_railway_station",
+    "https://whc.unesco.org/en/tentativelists/6526",
+    "https://whc.unesco.org/en/list/927/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      82.97222,
+      25.28472
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.railopedia.com/stations/banaras",
+    "sourceDocument": "site-reference.json",
+    "note": "The published Banaras station point locates the rail complex, distinct from Varanasi Junction. Official railway documentation identifies a second entry at platform eight. Confirm that entry’s separate outline, facing and track clearance in native context."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tu/tu7/banaras_railway_station_second_entry/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "cream": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.8
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.84
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.47,
+            "metallic": 0.15
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.79
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Only the renewed second-entry building and a short approach apron are included. The original entry, development extensions and tracks are outside the model. Height and footprint are photo-informed estimates.",
+    "Native site orientation, contact and surrounding overlap remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        86,
+        35,
+        104
+      ],
+      "lookAt": [
+        0,
+        9,
+        3
+      ],
+      "fov": 43
+    },
+    {
+      "name": "Opposite aerial view",
+      "position": [
+        -89,
+        52,
+        88
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Facade and footing",
+      "position": [
+        27,
+        10,
+        61
+      ],
+      "lookAt": [
+        0,
+        9,
+        16
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    100,
+    20.30997009575367,
+    50.10499954223633
+  ],
+  "actualBounds": {
+    "min": [
+      -50,
+      -0.20000000298023224,
+      -23
+    ],
+    "max": [
+      50,
+      20.109970092773438,
+      27.104999542236328
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2626,
+    "vertices": 5210,
+    "materials": 6,
+    "bytes": 222872,
+    "sha256": "sha256:ac7907435ab102304ea1f64bb023b2761aff1f52b6fa1a1af02e37e4160e6d74"
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "id": "san_jose_city_hall",
+  "assetId": "molen.worldgen.structure.san_jose_city_hall",
+  "title": "San José City Hall",
+  "category": "civic_building",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -121.88597,
+    "latitude": 37.33768
+  },
+  "visualBrief": "The city's civic rotunda and glass dome between a slender curtain-wall office tower with an external sun screen and a lower white council wing.",
+  "size": [
+    187.29999542236328,
+    86.86799621582031,
+    73
+  ],
+  "actualBounds": {
+    "min": [
+      -101.5999984741211,
+      0,
+      -30
+    ],
+    "max": [
+      85.69999694824219,
+      86.86799621582031,
+      43
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X southwest toward the council wing",
+    "front": "+Z northwest toward East Santa Clara Street",
+    "origin": "Grade beneath the mapped rotunda center"
+  },
+  "sourceFacts": {
+    "address": "200 East Santa Clara Street, San José",
+    "architect": "Richard Meier & Partners with Steinberg Hart",
+    "openingYear": 2005,
+    "officeStories": 18,
+    "towerHeightMeters": 86.87,
+    "rotundaHeightMeters": 33.528,
+    "rotundaDiameterMeters": 27.432,
+    "councilWingStories": 3
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://meierarchitects.us/project/san-jose-city-hall",
+    "https://www.steinberghart.com/design/projects/san-jose-city-hall/",
+    "https://www.studiopractice.com/san-jose-city-hall-and-civic-center",
+    "https://www.sanjoseca.gov/Home/Components/FacilityDirectory/FacilityDirectory/2833/2053",
+    "https://www.sanjoseca.gov/your-government/departments-offices/event-services/facilities-and-fees/rotunda",
+    "https://mapcarta.com/W356876848",
+    "https://mapcarta.com/W356876849",
+    "https://mapcarta.com/W356876850",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5289/12715.png",
+    "https://whc.unesco.org/en/statesparties/us/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -121.88597,
+      37.33768
+    ],
+    "heading": -2.326,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W356876848",
+    "note": "The rotunda center anchors the model. OSM ways 356876850 and 356876849 locate the tower and council wings separately, and +Z addresses the East Santa Clara Street plaza on the northwest side. The placement retains the three observed footprint centers. Exact orientation and surface contact await a native review. Retained Terrarium pixels provide local coarse grades."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The original exterior model represents the three main components and immediate plaza. Interior spaces, the public artwork and surrounding blocks remain outside scope.",
+    "The office height and rotunda dimensions are published. Panel counts, podium and projections are simplified.",
+    "Native plaza edge and foundation contact still need review."
+  ],
+  "qaCameras": [
+    {
+      "name": "santa-clara-plaza",
+      "position": [
+        18,
+        9,
+        75
+      ],
+      "lookAt": [
+        -21,
+        25,
+        -6
+      ],
+      "fov": 70
+    },
+    {
+      "name": "tower-and-council-wing",
+      "position": [
+        -106,
+        90,
+        -121
+      ],
+      "lookAt": [
+        -7,
+        26,
+        -10
+      ],
+      "fov": 58
+    },
+    {
+      "name": "rotunda-and-sunscreen",
+      "position": [
+        26,
+        16,
+        31
+      ],
+      "lookAt": [
+        -27,
+        25,
+        -6
+      ],
+      "fov": 60
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9q9/san_jose_city_hall/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "limestone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.79,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.16
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.53,
+        "metallic": 0.28
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#74909b",
+        "name": "Curtain wall",
+        "roughness": 0.31,
+        "metallic": 0.21
+      },
+      "dome": {
+        "slot": "window",
+        "localRef": "palette:#a2bdc7",
+        "name": "Rotunda clear glazing",
+        "roughness": 0.27,
+        "metallic": 0.16,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.73
+        ]
+      },
+      "doors": {
+        "slot": "door",
+        "localRef": "palette:#424f51",
+        "name": "Entrance vestibules",
+        "roughness": 0.58,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "limestone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.16
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.53,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#74909b",
+            "name": "Curtain wall",
+            "roughness": 0.31,
+            "metallic": 0.21
+          },
+          "dome": {
+            "slot": "window",
+            "localRef": "palette:#a2bdc7",
+            "name": "Rotunda clear glazing",
+            "roughness": 0.27,
+            "metallic": 0.16,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.73
+            ]
+          },
+          "doors": {
+            "slot": "door",
+            "localRef": "palette:#424f51",
+            "name": "Entrance vestibules",
+            "roughness": 0.58,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10636,
+    "vertices": 27336,
+    "materials": 7,
+    "bytes": 1115700,
+    "sha256": "sha256:0b84996f20a882bce2ece3141eaeb8677016511914bb8250c91eeadd0b7ae204"
+  }
+}

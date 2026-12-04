@@ -5,7 +5,8 @@
  * bindings generate-rail.mjs writes into the entity type. Node contract: `truck-front` /
  * `truck-rear` at rail level under each truck centre, wheelsets `axle-1` … `axle-n` front to rear
  * at the axle centres (one `-spin` child each), cab and saloon furniture under `close-detail`,
- * the locomotive throttle under `throttle-handle`, optional loads under `load`.
+ * the locomotive throttle under `throttle-handle`, optional loads under `load`. The Alweg monorail
+ * cars (rail-monorail.mjs) keep the same contract with y = 0 at the top of the guideway beam.
  */
 import {
   autorack,
@@ -17,6 +18,7 @@ import {
   wellCar,
 } from './rail-freight.mjs';
 import { es44ac, gp38, mp36 } from './rail-locomotives.mjs';
+import { alwegCab, alwegCar } from './rail-monorail.mjs';
 import { bilevel } from './rail-passenger.mjs';
 
 export const RAIL_BUILDERS = {
@@ -31,4 +33,6 @@ export const RAIL_BUILDERS = {
   autorack,
   gondola,
   centerbeam,
+  'alweg-cab': alwegCab,
+  'alweg-car': alwegCar,
 };

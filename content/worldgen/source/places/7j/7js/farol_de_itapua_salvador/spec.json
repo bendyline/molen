@@ -1,0 +1,202 @@
+{
+  "id": "farol_de_itapua_salvador",
+  "assetId": "molen.worldgen.structure.farol_de_itapua_salvador",
+  "title": "Farol de Itapuã",
+  "category": "lighthouse",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -38.353733333,
+    "latitude": -12.957075
+  },
+  "visualBrief": "A tapered cast-iron tower with broad red and white horizontal bands. White lantern and gallery over masonry at the surf line. A short deck segment leads shoreward from the base.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the landward side of the base.",
+    "origin": "Provisional building-grade origin"
+  },
+  "sourceFacts": {
+    "ironTowerHeightMeters": 21,
+    "architecturalHeightMeters": 22.55,
+    "baseHeightAssumedMeters": 1.55,
+    "lighthouseId": "G0238"
+  },
+  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "referencePages": [
+    "https://www.agencia.marinha.mil.br/index.php/especial/farol-de-itapua-ha-153-anos-uma-referencia-para-navegantes-e-para-salvador",
+    "https://www.wikidata.org/wiki/Q10280157",
+    "https://whc.unesco.org/en/list/309/maps/",
+    "https://www.ibiblio.org/lighthouse/brba.htm"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -38.353733333,
+      -12.957075
+    ],
+    "heading": -2.303834612632515,
+    "groundModelY": 0,
+    "sourceDocument": "site-reference.json",
+    "source": "https://www.wikidata.org/wiki/Q10280157",
+    "terrainReference": {
+      "anchor": [
+        -38.353733333,
+        -12.957075
+      ],
+      "modelHeight": 0,
+      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
+    },
+    "note": "DMS tower position from the maritime listing reproduced by the lighthouse reference, cross-checked with Wikidata. The draft heading points the first walkway span toward the shore and is approximate."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/7j/7js/farol_de_itapua_salvador/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_boardformed",
+            "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "red": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.72,
+            "metallic": 0.02
+          },
+          "white": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.73,
+            "metallic": 0.02
+          },
+          "iron": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.67,
+            "metallic": 0.15
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.1
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "exterior-review",
+  "limitations": [
+    "The model covers the iron tower, lantern and masonry landing with a short illustrative approach. The modeled 1.55 m footing and first deck span are estimates requiring surveyed coastal contact."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-quarter",
+      "position": [
+        29,
+        20,
+        33
+      ],
+      "lookAt": [
+        0,
+        10,
+        1
+      ],
+      "fov": 40
+    },
+    {
+      "name": "street-front",
+      "position": [
+        -6,
+        8,
+        -26
+      ],
+      "lookAt": [
+        0,
+        10,
+        1
+      ],
+      "fov": 40
+    },
+    {
+      "name": "rear-quarter",
+      "position": [
+        -24,
+        16,
+        -28
+      ],
+      "lookAt": [
+        0,
+        10,
+        1
+      ],
+      "fov": 40
+    },
+    {
+      "name": "roof-and-plan",
+      "position": [
+        2,
+        49,
+        12
+      ],
+      "lookAt": [
+        0,
+        10,
+        1
+      ],
+      "fov": 40
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    7.612767219543457,
+    22.549999237060547,
+    14.506383419036865
+  ],
+  "actualBounds": {
+    "min": [
+      -3.8063836097717285,
+      0,
+      -3.8063836097717285
+    ],
+    "max": [
+      3.8063836097717285,
+      22.549999237060547,
+      10.699999809265137
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2040,
+    "vertices": 3588,
+    "materials": 4,
+    "bytes": 156452,
+    "sha256": "sha256:fa1896b7f39adeab04178ae90d3c3f671ad51fe1d3ab74fe9dbda920b2896676"
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "id": "jieyang_chaoshan_airport_terminal",
+  "assetId": "molen.worldgen.structure.jieyang_chaoshan_airport_terminal",
+  "title": "Jieyang Chaoshan International Airport terminal",
+  "category": "airport-terminal",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 116.51003424,
+    "latitude": 23.54897129
+  },
+  "visualBrief": "White wing-like roof with a blue-glazed central public hall, long terminal arms, shorter boarding links and a stepped landside canopy.",
+  "size": [
+    310.0800018310547,
+    24.562087655067444,
+    168.14395904541016
+  ],
+  "actualBounds": {
+    "min": [
+      -142.0800018310547,
+      -0.6000000238418579,
+      -103.5339584350586
+    ],
+    "max": [
+      168,
+      23.962087631225586,
+      64.61000061035156
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the approximate southeast public-side approach toward the airport rail station. +Y is up.",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "expansionAcceptedYear": 2022,
+    "publishedDomesticExtensionHeightMeters": 23.9,
+    "publishedDomesticExtensionAreaSquareMeters": 50906.26,
+    "projectAddedBoardingBridges": 14
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://3b3.cscec.com/xwzx/gsxw/202301/3617278.html",
+    "https://oss.yanshougs.com/661a407c301c0e01b4a0d0869ba505ca.pdf#page=16",
+    "https://ditu.amap.com/place/B02970NDKM",
+    "https://developer.amap.com/faq/advisory/others/39838",
+    "https://github.com/wandergis/coordtransform",
+    "https://zh.wikipedia.org/wiki/揭阳机场站",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      116.51003424,
+      23.54897129
+    ],
+    "heading": 0.97277,
+    "groundModelY": 0,
+    "source": "https://ditu.amap.com/place/B02970NDKM",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The public departures and rail-station points establish a draft landside axis. Exact shell polygon, elevation, grade contact and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The original and expanded passenger frontage are reconstructed as one exterior complex. Separate transportation centre, utility buildings, airport surfaces and operating detail remain outside the asset.",
+    "The boarding links are representative exterior forms. Roof, forecourt and extension proportions are approximate."
+  ],
+  "qaCameras": [
+    {
+      "name": "terminal-and-wings",
+      "position": [
+        228,
+        150,
+        300
+      ],
+      "lookAt": [
+        14,
+        11,
+        -12
+      ],
+      "fov": 49
+    },
+    {
+      "name": "public-arrival",
+      "position": [
+        13,
+        10,
+        173
+      ],
+      "lookAt": [
+        3,
+        13,
+        32
+      ],
+      "fov": 57
+    },
+    {
+      "name": "asymmetric-arms",
+      "position": [
+        203,
+        177,
+        -248
+      ],
+      "lookAt": [
+        10,
+        11,
+        -18
+      ],
+      "fov": 51
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/ws4/jieyang_chaoshan_airport_terminal/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.83
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.37,
+        "roughness": 0.5
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque blue terminal glazing",
+        "metallic": 0.24,
+        "roughness": 0.34
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.37,
+            "roughness": 0.5
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque blue terminal glazing",
+            "metallic": 0.24,
+            "roughness": 0.34
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.37,
+            "roughness": 0.5
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque blue terminal glazing",
+            "metallic": 0.24,
+            "roughness": 0.34
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1858,
+    "vertices": 3966,
+    "materials": 4,
+    "bytes": 167876,
+    "sha256": "sha256:73e882668995fe47a289d6e0066c33b7b13f15746288ec7fd02627c2db544bc7"
+  }
+}

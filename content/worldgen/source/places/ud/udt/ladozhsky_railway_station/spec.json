@@ -1,0 +1,222 @@
+{
+  "id": "ladozhsky_railway_station",
+  "assetId": "molen.worldgen.structure.ladozhsky_railway_station",
+  "title": "Ladozhsky railway station",
+  "category": "railway-station",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 30.44024,
+    "latitude": 59.93215
+  },
+  "visualBrief": "Silver barrel roofs over three arched glazed station bays and an elevated concourse carried across the railway.",
+  "size": [
+    164.89999389648438,
+    26.914948046207428,
+    99.72000122070312
+  ],
+  "actualBounds": {
+    "min": [
+      -82.44999694824219,
+      -0.3100000023841858,
+      -43.08000183105469
+    ],
+    "max": [
+      82.44999694824219,
+      26.604948043823242,
+      56.63999938964844
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the southeast metro and Zanevsky public approach",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Studio 44’s record gives 26.45 m, 2003 opening and an elevated concourse spanning rail tracks. Municipal tourism photographs show three arched fronts and round tower turrets.",
+    "Lengiprotrans describes the modern through station and integrated transit relationship without assigning geometry to disconnected facilities."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://archi.ru/projects/russia/4400/vokzalnyi-kompleks-ladozhskii-sankt-peterburg",
+    "https://lgt.ru/en/projects/railway-terminals/station-complex-ladozhsky",
+    "https://visit-petersburg.ru/leisure/tp-8transport/tp-194254-ladozhskiy-vokzal/",
+    "https://mapcarta.com/W33004669",
+    "https://mapcarta.com/N94896142",
+    "https://whc.unesco.org/en/list/540/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      30.44024,
+      59.93215
+    ],
+    "heading": 1.05842,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/fr/W33004669",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The railway station building way and the east/southeast metro approach establish the draft center and sign. Track geometry, approach grade and loaded context remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The exact glass panel subdivisions, spans, roofs and supports are visual approximations. The ground crossings are representative and no track replacement is assigned.",
+    "Models the railway building shell and attached access canopies. Excludes independent metro lobby, active rails, station signage, bus facilities and town blocks."
+  ],
+  "qaCameras": [
+    {
+      "name": "triple-silver-vaults",
+      "position": [
+        127,
+        65,
+        157
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "arched-light-hall-and-columns",
+      "position": [
+        7,
+        9,
+        84
+      ],
+      "lookAt": [
+        0,
+        13,
+        37
+      ],
+      "fov": 47
+    },
+    {
+      "name": "rail-side-concourse",
+      "position": [
+        -106,
+        14,
+        -138
+      ],
+      "lookAt": [
+        0,
+        8,
+        -21
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ud/udt/ladozhsky_railway_station/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.68
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.61
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#78959d",
+        "name": "Blue-gray railway hall glazing",
+        "roughness": 0.44
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#78959d",
+            "name": "Blue-gray railway hall glazing",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.68
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#78959d",
+            "name": "Blue-gray railway hall glazing",
+            "roughness": 0.44
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8592,
+    "vertices": 16320,
+    "materials": 4,
+    "bytes": 693452,
+    "sha256": "sha256:ff7237864d128aedc82fdfe3b3da7797fcd8ec7274cffdf6c55a3d719839fb28"
+  }
+}

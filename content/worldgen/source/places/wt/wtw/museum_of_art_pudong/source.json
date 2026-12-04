@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.museum_of_art_pudong",
+  "kind": "static-structure",
+  "title": "Museum of Art Pudong",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-outline.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.museum_of_art_pudong",
+        "output": "assets/places/wt/wtw/museum_of_art_pudong/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:076b3c119d6d0cc1f1545289fec8d78d9336b531997aa5c2048b99064a38f9c7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/museum.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "draft-placement-evidence.json"
+    ]
+  }
+}

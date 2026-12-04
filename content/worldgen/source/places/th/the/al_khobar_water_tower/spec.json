@@ -1,0 +1,217 @@
+{
+  "id": "al_khobar_water_tower",
+  "assetId": "molen.worldgen.structure.al_khobar_water_tower",
+  "title": "Al-Khobar Water Tower",
+  "category": "water tower",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 50.23189,
+    "latitude": 26.30778
+  },
+  "visualBrief": "The pale fluted stem widens into a bowl and three window bands with pointed surrounds and a domed cap. Include only the low supporting entrance volumes directly at the tower. Island and causeway remain site context.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Model +Z faces shoreward toward the approximate southwest approach. Mapped tower point controls center. Confirm island ground elevation, actual tower pedestal and causeway bearing before native activation."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 90,
+    "reportedUpperFloors": 3,
+    "regionalLandmark": "North Al Khobar Corniche island"
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://saudipedia.com/en/al-khobar-water-tower",
+    "https://mapcarta.com/N8753187763",
+    "https://commons.wikimedia.org/wiki/File:Al_khobar_water_tower.JPG",
+    "https://commons.wikimedia.org/wiki/File:Alkhobar_Water_Tower.JPG"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      50.23189,
+      26.30778
+    ],
+    "heading": -0.9,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/N8753187763",
+    "sourceDocument": "site-reference.json",
+    "note": "Model +Z faces shoreward toward the approximate southwest approach. Mapped tower point controls center. Confirm island ground elevation, actual tower pedestal and causeway bearing before native activation. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/the/al_khobar_water_tower/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "rose": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "cream": {
+        "graph": "stone_limestone",
+        "slot": "trim",
+        "roughness": 0.83,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.79,
+        "metallic": 0.14
+      },
+      "ground": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.52,
+        "metallic": 0.12,
+        "name": "Shaded gallery windows"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "rose": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "cream": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.83,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.79,
+            "metallic": 0.14
+          },
+          "ground": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.52,
+            "metallic": 0.12,
+            "name": "Shaded gallery windows"
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        115,
+        67,
+        151
+      ],
+      "lookAt": [
+        0,
+        42,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -116,
+        66,
+        -137
+      ],
+      "lookAt": [
+        0,
+        42,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        44,
+        62,
+        78
+      ],
+      "lookAt": [
+        0,
+        72,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    34,
+    90,
+    33.47999954223633
+  ],
+  "actualBounds": {
+    "min": [
+      -17,
+      0,
+      -16.739999771118164
+    ],
+    "max": [
+      17,
+      90,
+      16.739999771118164
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4805,
+    "vertices": 9183,
+    "materials": 5,
+    "bytes": 391472,
+    "sha256": "sha256:e862d1d635b72d62907fb42d43fb6377b858c26577bc735c020fe8f05408066a"
+  }
+}

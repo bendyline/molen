@@ -1,0 +1,197 @@
+{
+  "id": "iqbal_stadium_faisalabad",
+  "assetId": "molen.worldgen.structure.iqbal_stadium_faisalabad",
+  "title": "Iqbal Stadium",
+  "category": "cricket ground",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 73.0858,
+    "latitude": 31.43385
+  },
+  "visualBrief": "Open cricket oval with low blue and pale terraces, a taller straight main pavilion, cricket wicket and four tall perimeter floodlights.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces approximately south-southeast toward the main pavilion. Local −Z faces the golf course end."
+  },
+  "sourceFacts": {
+    "publishedStraightBoundaryRadiusMeters": 70,
+    "publishedSquareBoundaryRadiusMeters": 65,
+    "observedFloodlightTowerCount": 4
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.pcb.com.pk/photos-gallery/match-1-punjab-vs-balochistan-at-iqbal-stadium-faisalabad-1110.html",
+    "https://tribune.com.pk/story/2538647/faisalabad-set-to-host-international-cricket-after-17-years",
+    "https://www.cricketarchive.com/Grounds/1483.html",
+    "https://mapcarta.com/W854510895",
+    "https://cricketground.info/iqbal-stadium.html",
+    "https://mapcarta.com/W883351701",
+    "https://whc.unesco.org/en/statesparties/pk/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      73.0858,
+      31.43385
+    ],
+    "heading": 0.57,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/883351701",
+    "sourceDocument": "site-reference.json",
+    "note": "Named venue way matches the local cricket ground. Published match records label the Pavilion End and Golf Course End. The mapped Lyallpur Golf and Country Club lies north-northwest and gives a signed cricket axis, with the main pavilion on the opposite side. Stadium envelope and precise pavilion class remain draft."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/tt/tte/iqbal_stadium_faisalabad/models/faisalabad-oval-and-pavilion.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.83
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.45,
+            "roughness": 0.59
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.51,
+            "roughness": 0.56
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "dark shaded pavilion glass",
+            "slot": "window",
+            "metallic": 0.21,
+            "roughness": 0.31
+          },
+          "ground": {
+            "localRef": "palette:#ffffff",
+            "name": "field, wicket and seat colours",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.96
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "oval-and-pavilion",
+      "position": [
+        143,
+        104,
+        125
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "seating-and-covered-pavilion",
+      "position": [
+        40,
+        12,
+        30
+      ],
+      "lookAt": [
+        1,
+        10,
+        81
+      ],
+      "fov": 58
+    },
+    {
+      "name": "cricket-boundary-and-lighting",
+      "position": [
+        -102,
+        145,
+        -136
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    184,
+    36.720001220703125,
+    197.73595428466797
+  ],
+  "actualBounds": {
+    "min": [
+      -92,
+      0,
+      -95.93595123291016
+    ],
+    "max": [
+      92,
+      36.720001220703125,
+      101.80000305175781
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6958,
+    "vertices": 13974,
+    "materials": 6,
+    "bytes": 590152,
+    "sha256": "sha256:896b8b132b79d9df02d7e94bdded03da7b04be33e63804eeb62622776ec0dc83"
+  }
+}

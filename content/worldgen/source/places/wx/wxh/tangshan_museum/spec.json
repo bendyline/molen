@@ -1,0 +1,201 @@
+{
+  "id": "tangshan_museum",
+  "assetId": "molen.worldgen.structure.tangshan_museum",
+  "title": "Tangshan Museum",
+  "category": "museum",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.18582,
+    "latitude": 39.6298
+  },
+  "visualBrief": "Three older galleries are linked by a linear hall, an open entry court and white glass extensions at the edge of Phoenix Hill.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the draft public court. Confirm the campus alignment and grade around the main pavilions."
+  },
+  "sourceFacts": {
+    "modelScope": "principal public museum galleries"
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://wenwu.hebei.gov.cn/system/2023/09/27/030253967.shtml",
+    "https://ent.people.com.cn/n1/2026/0803/c1012-40772565.html",
+    "https://www.hebsky.org.cn/c/2020-06-11/536277.html",
+    "https://divisare.com/projects/341035-urbanus-tangshan-museum-expansion",
+    "https://mapcarta.com/W434694992",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.18582,
+      39.6298
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/434694992",
+    "sourceDocument": "site-reference.json",
+    "note": "The mapped museum way identifies the multi-building current museum. Nearby unrelated galleries and the city-center earthquake memorial are separate."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wx/wxh/tangshan_museum/models/tangshan-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "old": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.25
+          },
+          "screen": {
+            "slot": "trim",
+            "graph": "glass_frit_triangular",
+            "roughness": 0.81
+          },
+          "line": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83
+          },
+          "apron": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.81
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "museum-gallery-plan",
+      "position": [
+        143,
+        59,
+        185
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "court-and-gallery-entry",
+      "position": [
+        51,
+        9,
+        76
+      ],
+      "lookAt": [
+        0,
+        13,
+        10
+      ],
+      "fov": 55
+    },
+    {
+      "name": "museum-roof-lines",
+      "position": [
+        -136,
+        119,
+        -145
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    213,
+    20.5,
+    98
+  ],
+  "actualBounds": {
+    "min": [
+      -107,
+      0,
+      -62
+    ],
+    "max": [
+      106,
+      20.5,
+      36
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.glass_frit_triangular",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1934,
+    "vertices": 3874,
+    "materials": 7,
+    "bytes": 166768,
+    "sha256": "sha256:11a7dba56a5168aab7f69aa1ffd040682a452be9fca08c956455d2e9c15b31aa"
+  }
+}

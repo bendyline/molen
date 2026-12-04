@@ -1,0 +1,183 @@
+{
+  "id": "nanning_hibiscus_hall",
+  "assetId": "molen.worldgen.structure.nanning_hibiscus_hall",
+  "title": "Nanning International Convention Center Hibiscus Hall",
+  "category": "convention_center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 108.378614,
+    "latitude": 22.808414
+  },
+  "visualBrief": "Twelve pale folded hibiscus petals rise from a meeting rotunda above the broad terraced head building of Nanning’s exhibition campus.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z points along the nominal visitor approach. The roof hall’s exact center, uphill entry and terrain datum must be identified."
+  },
+  "sourceFacts": {
+    "roofPetalCount": 12
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.gmp.de/en/projects/403/nanning-international-convention-and-exhibition-center-china",
+    "https://eng.nicec.cn/html/zgjs/zggk/",
+    "https://steller.co/p/nanning-international-convention-34aL6NUkRs8j6Byb6npTLCY",
+    "https://www.tradefairdates.com/Exhibition-Centre-Nanning-International-Convention-Exhibition-Center-Nanning-ZS8859.html",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      108.378614,
+      22.808414
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.tradefairdates.com/Exhibition-Centre-Nanning-International-Convention-Exhibition-Center-Nanning-ZS8859.html",
+    "sourceDocument": "site-reference.json",
+    "note": "Independent WGS84 listings corroborate the convention compound. Current anchor is approximate and requires extraction of the original Hibiscus Hall roof and entry. Later exhibition halls, hotel and tower are outside scope."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wk/wkj/nanning_hibiscus_hall/models/nanning-hibiscus.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "petal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.67,
+            "metallic": 0.23
+          },
+          "edge": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.18
+          },
+          "podium": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "walls": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.26,
+            "metallic": 0.21
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "hibiscus-crown",
+      "position": [
+        132,
+        72,
+        158
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "terraced-forecourt",
+      "position": [
+        49,
+        12,
+        84
+      ],
+      "lookAt": [
+        0,
+        21,
+        11
+      ],
+      "fov": 53
+    },
+    {
+      "name": "folded-roof",
+      "position": [
+        -108,
+        100,
+        -119
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    182,
+    44.8867301940918,
+    147
+  ],
+  "actualBounds": {
+    "min": [
+      -91,
+      0,
+      -75
+    ],
+    "max": [
+      91,
+      44.8867301940918,
+      72
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2034,
+    "vertices": 4092,
+    "materials": 5,
+    "bytes": 174956,
+    "sha256": "sha256:fb846f65a59a0db9e75b30c557570f8e6cff14ff123722294ab28f6f9829da67"
+  }
+}

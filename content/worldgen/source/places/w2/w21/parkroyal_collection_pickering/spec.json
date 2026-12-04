@@ -1,0 +1,338 @@
+{
+  "id": "parkroyal_collection_pickering",
+  "assetId": "molen.worldgen.structure.parkroyal_collection_pickering",
+  "title": "PARKROYAL COLLECTION Pickering",
+  "wikidataId": "Q30535579",
+  "category": "hotel",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 103.84626,
+    "latitude": 1.28565
+  },
+  "visualBrief": [
+    "Three slim glass guest-room wings connected in an E plan",
+    "Planted aerial terraces and undulating concrete ledges",
+    "Striated podium with deep overhang, terrace pool and elevated gardens"
+  ],
+  "sourceFacts": {
+    "heightMeters": 89,
+    "heightEstimated": false,
+    "guestRooms": 367,
+    "aboveGradeFloorsFromCVU": 16,
+    "landscapedSquareMeters": 15000
+  },
+  "actualBounds": {
+    "min": [
+      -79,
+      0,
+      -30.100000381469727
+    ],
+    "max": [
+      79,
+      89,
+      30.91698455810547
+    ]
+  },
+  "size": [
+    158,
+    89,
+    61.016984939575195
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://woha.net/project/parkroyal-on-pickering/",
+    "https://www.skyscrapercenter.com/building/id/14115",
+    "https://www.archdaily.com/363164/parkroyal-on-pickering-woha-2?is_allowed_bot=true",
+    "https://miatedjosaputro.com/uploads/sites/2/2021/05/W14-Urban-Landscape-low.pdf#page=31",
+    "https://mapcarta.com/32576704",
+    "https://mapcarta.com/N410482573",
+    "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/15/25836/16266.png"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      103.84626,
+      1.28565
+    ],
+    "heading": 3.05,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/32576704",
+    "note": "WOHA’s site plan shows Hong Lim Park north of the hotel across Upper Pickering Street. The opposite bus stop center signs the approximate north-facing hotel frontage."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w2/w21/parkroyal_collection_pickering/models/pickering.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "plinth": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "garden": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.22,
+        "roughness": 0.39
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.23,
+        "roughness": 0.58
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0.06,
+        "roughness": 0.8
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.22,
+            "roughness": 0.39
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.58
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0.06,
+            "roughness": 0.8
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.22,
+            "roughness": 0.39
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.58
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0.06,
+            "roughness": 0.8
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "garden": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.22,
+            "roughness": 0.39
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.23,
+            "roughness": 0.58
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0.06,
+            "roughness": 0.8
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Hotel wing and supporting local hotel podium only. Separate office tower along the shared block and neighboring park buildings are outside this scope.",
+    "Geometry and plant masses are original approximations based on published plans and exterior references.",
+    "Podium boundary, actual street bearing and street/park ground elevations need native review."
+  ],
+  "qaCameras": [
+    {
+      "name": "hong-lim-park-front",
+      "position": [
+        -107,
+        94,
+        178
+      ],
+      "lookAt": [
+        0,
+        39,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "e-plan-and-terraces",
+      "position": [
+        76,
+        148,
+        -145
+      ],
+      "lookAt": [
+        0,
+        42,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "pickering-street-podium",
+      "position": [
+        31,
+        6,
+        68
+      ],
+      "lookAt": [
+        5,
+        12,
+        19
+      ],
+      "fov": 59
+    },
+    {
+      "name": "sky-garden",
+      "position": [
+        -20,
+        60,
+        55
+      ],
+      "lookAt": [
+        -19,
+        50,
+        17
+      ],
+      "fov": 56
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8506,
+    "vertices": 16980,
+    "materials": 6,
+    "bytes": 716932,
+    "sha256": "sha256:f4615c8a0d3caca4eaebabefca9c4e2eeee357d3f9ae4ae53bac4035c461e4b0"
+  }
+}

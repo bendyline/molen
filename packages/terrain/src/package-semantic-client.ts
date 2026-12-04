@@ -8,8 +8,14 @@
 
 import type { SceneAdmission } from '@bendyline/molen-client';
 import { createAgricultureTileEnricher } from './agriculture-client';
+import { withoutTerrainBridgeOutlines } from './bridge-outlines';
+import { withPlausibleTerrainBuildingHeights } from './building-heights';
 import { createBuiltUpTileEnricher } from './built-up-client';
-import { createProtomapsTerrainMvtDecoder } from './mvt-semantic-decoder';
+import { createClassifiedCoverTileEnricher } from './classified-cover';
+import {
+  createProtomapsTerrainMvtDecoder,
+  PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL,
+} from './mvt-semantic-decoder';
 import {
   createTerrainPackageCombinedSemanticSource,
   type OpenTerrainPackageSemantics,
@@ -43,6 +49,7 @@ import { createOverzoomTerrainSemanticSource } from './semantic-overzoom';
 import { composeTerrainSemanticTile } from './semantic-packet';
 import { createRoadDetailTerrainSemanticSource } from './semantic-road-detail';
 import type { TerrainSemanticTile } from './semantic-types';
+import { withTerrainStreetsFittedSliced } from './street-fit';
 import type { TerrainTunnelPortalResolver } from './tunnel-portal';
 import { withTerrainTunnels } from './tunnels';
 import { withTerrainUnderpasses } from './underpasses';
@@ -93,6 +100,8 @@ export interface CreateTerrainPackageSemanticLayersOptions
     correctReferenceGround?: TerrainRoadGroundCorrection;
     /** Coarsest rendered grid (meters between vertices) whose ground is leveled (default 28). */
     maxSpacing?: number;
+    /** `host` when the host draws monorail guideways itself (see `TerrainRoadGradingOptions`). */
+    monorails?: 'bridge' | 'host';
   };
   /**
    * Serve terrain levels finer than a sidecar's last level from that level's tiles, rescaled and
@@ -115,9 +124,27 @@ export interface CreateTerrainPackageSemanticLayersOptions
    * semantic-road-detail.ts.
    */
   roadDetail?: boolean;
+  /**
+   * Fit streets the map gives no width to between the footprints that line them, cutting back
+   * the odd footprint still standing in one (default true; see street-fit.ts). A basemap without
+   * widths draws every street of a class alike, and a town of narrower streets (Singaraja, Bali:
+   * a trunk road between walls 13 m apart drawn 12 m wide with sidewalks) then had its houses
+   * standing in the road. `false` draws every street at its class width, footprints as mapped.
+   */
+  streetFit?: boolean;
   /** Carry broad landcover and bounded building massing into distant terrain tiles.
    * Custom renderers must bound their work at these coarser levels. Default false. */
   distantCoverage?: boolean;
+  /**
+   * Give land-classification tiles finer than the sidecar's imagery classification that
+   * classification beneath their own land use, so ground nobody mapped is still scrub, forest or
+   * grassland where the coarse tiles say so (classified-cover.ts). On by default for
+   * `protomaps-basemap@1` land cover, from `PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL`; `level`
+   * names another sidecar's classified level, `classes` what comes down, `false` turns it off.
+   * Human-feature tiles never get it: building infill would read a kilometer-scale polygon over a
+   * village as ground to keep clear.
+   */
+  classifiedCover?: false | { level?: number; classes?: readonly string[] };
 }
 
 export interface TerrainPackageSemanticLayers {
@@ -144,6 +171,26 @@ export type CreateProfiledTerrainPackageSemanticLayersOptions = Omit<
    */
   decoderWorker?: TerrainSemanticDecoderWorker;
 };
+
+/**
+ * Fit each tile's streets between the footprints that line them (street-fit.ts) before
+ * `renderer` draws it, in slices that leave the page its frames. `tileSize` gives a level's tile
+ * edge in world units.
+ */
+function withTerrainStreetFit(
+  renderer: TerrainSemanticTileRenderer,
+  tileSize: (level: number) => number,
+): TerrainSemanticTileRenderer {
+  return {
+    createEmptyTile: (context) => renderer.createEmptyTile?.(context),
+    async createTile(tile, context) {
+      const size = tileSize(context.address.level);
+      const fitted = await withTerrainStreetsFittedSliced(tile, size, { signal: context.signal });
+      return renderer.createTile(fitted, context);
+    },
+    disposeTile: (object) => renderer.disposeTile?.(object),
+  };
+}
 
 function defaultMinimumLevel(minLevel: number, maxLevel: number, detailLevels: number): number {
   return Math.max(minLevel, maxLevel - detailLevels + 1);
@@ -173,8 +220,10 @@ export async function createTerrainPackageSemanticLayers(
     overzoom = true,
     buildingDetail,
     roadDetail = true,
+    streetFit = true,
     admission,
     distantCoverage = false,
+    classifiedCover,
     ...unadmitted
   } = options;
   const openOptions: OpenTerrainPackageSemanticsOptions =
@@ -313,8 +362,47 @@ export async function createTerrainPackageSemanticLayers(
     pkg.builtUp && geospatialXyz
       ? createBuiltUpTileEnricher(pkg.builtUp, options.baseUrl)
       : (source: TerrainPackageSemanticSource) => source;
+  // A bridge's mapped outline arrives as paved land (Protomaps files `man_made=bridge` as a
+  // pedestrian area) and was paved on the ground under the deck. Dropped from the joined tiles
+  // both visual layers read, so land colors, paved areas and scatter all go without it. A
+  // building height nothing built could have (a house near Pecatu mapped with 211 storeys) is
+  // set aside on the same tiles, so the building is drawn as tall as an unmeasured one.
+  const tilePyramid = terrainPyramidDescriptorFromPackage(pkg);
+  const prepare = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
+    enrichAgriculture({
+      load: async (address, signal) => {
+        const tile = await source.load(address, signal);
+        if (tile === undefined) return undefined;
+        const size = terrainPyramidTileSize(tilePyramid, address.level);
+        return withPlausibleTerrainBuildingHeights(withoutTerrainBridgeOutlines(tile, size), size);
+      },
+    });
   const enrich = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
-    enrichBuiltUp(enrichAgriculture(source));
+    enrichBuiltUp(prepare(source));
+  // Imagery-classified cover goes beneath everything else a classification tile holds, retrieved
+  // agriculture cells included (they are finer evidence), so it is joined after them.
+  const classifiedLevel =
+    classifiedCover === false || semantics.landcover === undefined
+      ? undefined
+      : (classifiedCover?.level ??
+        (pkg.landcover?.encoding === 'mvt' && pkg.landcover.profile === 'protomaps-basemap@1'
+          ? PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL
+          : undefined));
+  const enrichClassified =
+    classifiedLevel !== undefined &&
+    semantics.landcover !== undefined &&
+    classifiedLevel >= semantics.landcover.minLevel &&
+    classifiedLevel <= semantics.landcover.maxLevel
+      ? createClassifiedCoverTileEnricher<TerrainPackageSemanticSource>(
+          semantics.landcover.source,
+          {
+            level: classifiedLevel,
+            ...(classifiedCover !== false && classifiedCover?.classes !== undefined
+              ? { classes: classifiedCover.classes }
+              : {}),
+          },
+        )
+      : (source: TerrainPackageSemanticSource) => source;
   if (semantics.landcover !== undefined) {
     const style = landcoverLayer ?? {};
     const landSource = landcoverSource as TerrainPackageSemanticSource;
@@ -338,7 +426,7 @@ export async function createTerrainPackageSemanticLayers(
       createTerrainSemanticPyramidLayer({
         id: style.id ?? 'land-classification',
         category: 'classification',
-        source: enrich(classificationSource),
+        source: enrichBuiltUp(enrichClassified(prepare(classificationSource))),
         renderer:
           style.renderer ??
           createDefaultTerrainSemanticRenderer({
@@ -418,16 +506,6 @@ export async function createTerrainPackageSemanticLayers(
         renderLandcover: false,
         renderWater: false,
       });
-    const bored = tunnels
-      ? withTerrainTunnels(
-          inner,
-          featuresSource as TerrainPackageSemanticSource,
-          tunnels.heights,
-          tunnels.minLevel ?? semantics.features.maxLevel,
-          tunnels.correctReferenceGround,
-          tunnels.portalAt,
-        )
-      : inner;
     // Roads are detailed on the finest two levels the layer reaches; the ground is graded for
     // them there, wherever the layer itself starts.
     const detailLevel = defaultMinimumLevel(
@@ -442,12 +520,36 @@ export async function createTerrainPackageSemanticLayers(
         features: featuresSource as TerrainPackageSemanticSource,
         minLevel: detailLevel,
       });
+    // Bores begin at the floors of the cuttings the grading dug down to their portals.
+    const bored = tunnels
+      ? withTerrainTunnels(
+          inner,
+          featuresSource as TerrainPackageSemanticSource,
+          tunnels.heights,
+          tunnels.minLevel ?? semantics.features.maxLevel,
+          {
+            ...(grading ? { portals: grading } : {}),
+            ...(tunnels.correctReferenceGround
+              ? { correctReferenceGround: tunnels.correctReferenceGround }
+              : {}),
+            ...(tunnels.portalAt ? { portalAt: tunnels.portalAt } : {}),
+          },
+        )
+      : inner;
+    // Streets with no mapped width are fitted between the footprints that line them
+    // (street-fit.ts), so a trunk road through a town of narrow streets is not drawn through its
+    // front rooms. Fitted after grading, which keeps solving the plain road tiles it caches and
+    // blends between neighbours (it grades a tile of other roads on its own), so the bores, the
+    // painter, traffic and worldgen all read the fitted streets.
+    const fitted = streetFit
+      ? withTerrainStreetFit(bored, (level) => terrainPyramidTileSize(tilePyramid, level))
+      : bored;
     layers.push(
       createTerrainSemanticPyramidLayer({
         id: style.id ?? 'human-features',
         category: 'human-feature',
         source: enrich(surfaceSource),
-        renderer: grading ? withTerrainRoadGrading(bored, grading) : bored,
+        renderer: grading ? withTerrainRoadGrading(fitted, grading) : fitted,
         visible: style.visible ?? false,
         minLevel: style.minLevel ?? (distantCoverage ? semantics.features.minLevel : detailLevel),
         maxLevel: style.maxLevel ?? reach(semantics.features.maxLevel),

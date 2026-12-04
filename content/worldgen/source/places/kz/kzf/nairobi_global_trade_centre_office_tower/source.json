@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.nairobi_global_trade_centre_office_tower",
+  "kind": "static-structure",
+  "title": "Global Trade Centre Office Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.nairobi_global_trade_centre_office_tower",
+        "output": "assets/places/kz/kzf/nairobi_global_trade_centre_office_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5414d5b8affb74dbf7a2b91fce93f26401e4c2718a030a866d3d715558bc2e24"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/chiromo-blue-fins.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

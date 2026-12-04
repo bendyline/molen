@@ -4,6 +4,9 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promise
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { liverySchema, validate } from '@bendyline/molen-schema';
+import { applyAircraftLights } from './aircraft-lights.mjs';
+import { stringifyWithCompactOutlines } from './livery-json.mjs';
+import { applyLiveryRoles } from './livery-roles.mjs';
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // The entities content (a Molen project: types, assets, scenes, source bundles) lives outside the
@@ -17,21 +20,39 @@ for (const [id, livery] of Object.entries(liveries)) {
   if (!checked.success)
     throw new Error(`Invalid livery catalog for ${id}: ${checked.error.message}`);
 }
+// Each aircraft's lamps, placed from its model by update-aircraft-lights.mjs. Kept beside the
+// source bundles rather than in them: they are not asset inputs, so placing lamps rebuilds no model.
+const aircraftLights = JSON.parse(
+  await readFile(resolve(root, 'lights/aircraft-lights.json'), 'utf8'),
+).types;
+// Where a host's own artwork goes on each model (livery-roles.mjs), kept beside the livery catalog
+// for the same reason: placing a role rebuilds no model. Checked against the merged livery below.
+const liveryRoles = JSON.parse(
+  await readFile(resolve(root, 'liveries/livery-roles.json'), 'utf8'),
+).types;
+for (const [id, entry] of Object.entries(liveryRoles)) {
+  if (!liveries[id]) throw new Error(`Livery roles for ${id}, which has no livery`);
+  const checked = liverySchema.safeParse(applyLiveryRoles(liveries[id], entry));
+  if (!checked.success) throw new Error(`Invalid livery roles for ${id}: ${checked.error.message}`);
+}
 const biome = resolve(packageRoot, 'node_modules/@biomejs/biome/bin/biome');
 
 function formatJson(value, path) {
-  const formatted = execFileSync(
-    process.execPath,
-    [biome, 'format', '--files-max-size=16777216', '--stdin-file-path', path],
-    {
-      input: JSON.stringify(value, null, 2),
-      encoding: 'utf8',
-      maxBuffer: 16 * 1024 * 1024,
-    },
-  );
-  // Biome can skip oversized/ignored stdin with exit code 0. Never replace a catalog with
-  // empty output; preserve the previous file and surface an actionable generation failure.
-  if (!formatted.trim()) throw new Error(`Formatter produced no JSON for ${path}`);
+  // Livery shape outlines stay on one line each (livery-json.mjs); Biome formats the rest. The
+  // aircraft liveries' outlines would otherwise push the aircraft catalog past Biome's limit.
+  // Biome measures the expanded input (JSON.stringify with indentation, about 1.7x the formatted
+  // file), so its stdin limit is higher than biome.json's 16 MiB limit for files on disk.
+  const formatted = stringifyWithCompactOutlines(value, (input) => {
+    const text = execFileSync(
+      process.execPath,
+      [biome, 'format', `--files-max-size=${64 * 1024 * 1024}`, '--stdin-file-path', path],
+      { input, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+    );
+    // Biome can skip oversized/ignored stdin with exit code 0. Never replace a catalog with
+    // empty output; preserve the previous file and surface an actionable generation failure.
+    if (!text.trim()) throw new Error(`Formatter produced no JSON for ${path}`);
+    return text;
+  });
   JSON.parse(formatted);
   return formatted;
 }
@@ -134,7 +155,10 @@ function aggregateTypes(bundles, kind, doc) {
   for (const bundle of bundles.filter((candidate) => candidate.manifest.kind === kind)) {
     const definition = structuredClone(bundle.definition.types[bundle.manifest.id]);
     const livery = liveries[bundle.manifest.id];
-    if (livery) definition.components.livery = livery;
+    if (livery)
+      definition.components.livery = applyLiveryRoles(livery, liveryRoles[bundle.manifest.id]);
+    const lights = kind === 'aircraft' ? aircraftLights[bundle.manifest.id] : undefined;
+    if (lights) applyAircraftLights(definition.components, lights);
     if (definition.scripts !== undefined) {
       definition.scripts = definition.scripts.map((script) => {
         const owned = bundle.manifest.files.scripts.find((entry) => entry.id === script.id);
@@ -365,7 +389,7 @@ await emit(
   aggregateTypes(
     bundles,
     'rail',
-    'North American locomotives, passenger cars and freight cars for track-guided consists.',
+    'North American locomotives, passenger cars and freight cars for track-guided consists, and the Alweg straddle-beam monorail.',
   ),
 );
 await emit('project.json', projectDocument(bundles));

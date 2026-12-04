@@ -57,7 +57,7 @@ describe('createEarthWorldgen', () => {
     expect(started).toBe(surfaceWorkers());
     worldgen.dispose();
     expect(terminated).toBe(started);
-  });
+  }, 30_000); // Loads the full worldgen pack and Earth atlas: 1.8 s alone, past 5 s in a full run.
 });
 
 describe('worker pool sizes', () => {

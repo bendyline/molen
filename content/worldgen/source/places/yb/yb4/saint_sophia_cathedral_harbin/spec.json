@@ -1,0 +1,188 @@
+{
+  "id": "saint_sophia_cathedral_harbin",
+  "assetId": "molen.worldgen.structure.saint_sophia_cathedral_harbin",
+  "title": "Saint Sophia Cathedral, Harbin",
+  "category": "cathedral",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 126.62129,
+    "latitude": 45.76819
+  },
+  "visualBrief": "A brick cruciform former Orthodox cathedral, with a dominant green onion dome, smaller corner domes, recessed brick arches and a pitched entrance tower.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the west belfry entrance. Local -Z points to the rounded east apse."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 53.35,
+    "publishedBuildingAreaSquareMeters": 721
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://dst.hkust.edu.hk/upload/MainOppo/Winter%202019/W01_NEFU%E7%AC%AC%E4%BA%94%E5%B1%86%E5%86%B0%E9%9B%AA%E4%B9%8B%E6%83%85%E5%86%AC%E4%BB%A4%E8%90%A5.pdf#page=6",
+    "https://fao.hlj.gov.cn/fao/c111834/202206/30672974/files/206c9110bd75c8a2e771b5434ffd70e9.pdf#page=20",
+    "https://culturalheritageonline.com/places/saint-sophia-cathedral-harbin/",
+    "https://mapcarta.com/W338425563",
+    "https://whc.unesco.org/en/statesparties/cn/",
+    "https://www.sohu.com/picture/432946254"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      126.62129,
+      45.76819
+    ],
+    "heading": -1.2655731929502145,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/338425563",
+    "sourceDocument": "site-reference.json",
+    "note": "Exact retained church perimeter and west entrance verified with geotag and typical native viewer terrain."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/yb/yb4/saint_sophia_cathedral_harbin/models/saint-sophia.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "bands": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.62,
+            "metallic": 0.18
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38
+          },
+          "door": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "name": "dark timber",
+            "roughness": 0.84
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Representative brick exterior. Dome profiles, windows and stone steps are approximate. Five independent plaza buildings and neighboring roads remain outside the footprint mask."
+  ],
+  "qaCameras": [
+    {
+      "name": "dome-and-entrance",
+      "position": [
+        46,
+        30,
+        68
+      ],
+      "lookAt": [
+        0,
+        25.8,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "brick-arches",
+      "position": [
+        15,
+        7,
+        30
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "cruciform-roof",
+      "position": [
+        -35,
+        58,
+        -48
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    23.620673179626465,
+    57.349998474121094,
+    45.326486587524414
+  ],
+  "actualBounds": {
+    "min": [
+      -11.892755508422852,
+      -4,
+      -22.12648582458496
+    ],
+    "max": [
+      11.727917671203613,
+      53.349998474121094,
+      23.200000762939453
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 6224,
+    "vertices": 12836,
+    "materials": 6,
+    "bytes": 540396,
+    "sha256": "sha256:c2d86ba987f445e6dfab7a076690d63c787da4f9710b11138e85455f863159f8"
+  }
+}

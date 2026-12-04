@@ -1,0 +1,317 @@
+{
+  "id": "franklin_institute_philadelphia",
+  "assetId": "molen.worldgen.structure.franklin_institute_philadelphia",
+  "title": "The Franklin Institute",
+  "wikidataId": "Q339484",
+  "category": "science museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -75.17312,
+    "latitude": 39.95824
+  },
+  "visualBrief": [
+    "Classical six-column Corinthian portico with triangular pediment",
+    "Broad granite public steps and pale limestone flanking wings",
+    "Raised central roof mass over the Memorial Hall"
+  ],
+  "sourceFacts": {
+    "heightMeters": 31.65,
+    "heightEstimated": true,
+    "originalFrontColumnCount": 6,
+    "memorialRotundaInteriorHeightMeters": 24.9936,
+    "publicOpeningYear": 1934
+  },
+  "actualBounds": {
+    "min": [
+      -61.81285095214844,
+      -2.049999952316284,
+      -67.39740753173828
+    ],
+    "max": [
+      60.35163116455078,
+      31.649999618530273,
+      59.8591194152832
+    ]
+  },
+  "size": [
+    122.16448211669922,
+    33.69999957084656,
+    127.25652694702148
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://fi.edu/en/plan-your-visit/getting-here",
+    "https://fi.edu/en/backgrounds",
+    "https://www.nps.gov/inde/learn/historyculture/places-benjaminfranklinnationalmemorial.htm",
+    "https://dokumen.pub/wpa-guide-to-philadelphia-a-guide-to-the-nations-birthplace-9781512819458.html",
+    "https://www.philadelphiabuildings.org/pab/app/pj_display_alldates.cfm/88741",
+    "https://mapcarta.com/21461790",
+    "https://www.openstreetmap.org/way/50189935",
+    "https://fi.edu/sites/default/files/2025-12/The%20Franklin%20Institute%20Social%20Narrative.pdf#page=2",
+    "https://www.jacobswyper.com/projects/the-franklin-institute-karabots-pavillion"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -75.17312,
+      39.95824
+    ],
+    "heading": 1.411659601006482,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/50189935",
+    "elevationMeters": 9.8,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:829c367919477b48636942e39aeb054c4245d0ec6bb4f61c3f496d0ca8df8433",
+    "note": "+X follows the portico landing along the North 20th Street front toward Benjamin Franklin Parkway. +Z points through the front steps toward North 20th Street."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/dr/dr4/franklin_institute_philadelphia/models/franklin.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.17,
+        "roughness": 0.46
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.3,
+        "roughness": 0.62
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.46
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.62
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.46
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.62
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.17,
+            "roughness": 0.46
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.62
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The decorative stonework, stair proportions and wing roofs use representative exterior dimensions. The site uses retained Mapzen relief at its available source resolution."
+  ],
+  "qaCameras": [
+    {
+      "name": "logan-square-front",
+      "position": [
+        75,
+        43,
+        119
+      ],
+      "lookAt": [
+        0,
+        12,
+        9
+      ],
+      "fov": 51
+    },
+    {
+      "name": "roof-and-wings",
+      "position": [
+        -93,
+        72,
+        -97
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "portico-stairs",
+      "position": [
+        -9,
+        5,
+        70
+      ],
+      "lookAt": [
+        0,
+        13,
+        37
+      ],
+      "fov": 62
+    },
+    {
+      "name": "side-approach",
+      "position": [
+        65,
+        20,
+        50
+      ],
+      "lookAt": [
+        35,
+        12,
+        9
+      ],
+      "fov": 58
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5636,
+    "vertices": 11104,
+    "materials": 5,
+    "bytes": 470644,
+    "sha256": "sha256:25a7283fd75e422862a3b816c9217c4d19f84ca7329aa2185ef5883d7e5cb556"
+  }
+}

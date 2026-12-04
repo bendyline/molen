@@ -40,10 +40,13 @@ import {
   policyForBudget,
 } from './spawn/policy';
 import {
+  type AmbientPedestrianSpec,
+  addPedestrian,
   ambientSeed,
   despawnAgents,
   observerPolicy,
   resolveObserver,
+  type SpawnEnv,
   spawnAgents,
 } from './spawn/spawner';
 import {
@@ -140,6 +143,15 @@ export interface AmbientHandle {
   /** Whether an ambient car overlaps a box (for a host vehicle solver's `canOccupy`). */
   blocks(box: AmbientBox, except?: EntityId): boolean;
   despawnAll(kind?: AmbientKind): void;
+  /**
+   * Add one pedestrian on a walk lane (e.g. where `laneAt(x, z, { class: 'walk' })` found one),
+   * for someone who steps out of a car or a door. They take the next agent id, walk on from there
+   * and leave like any other; a class cap that is already full trims the farthest walker first.
+   * Undefined when the lane is not a walk lane or pedestrians are off. Like `despawnAll`, a host's
+   * own change to world state rather than a command: a replay of the command log has them only if
+   * the host makes the same call at the same tick.
+   */
+  addPedestrian(spec: AmbientPedestrianSpec): EntityId | undefined;
   dispose(): void;
 }
 
@@ -297,23 +309,25 @@ export function installAmbient(world: World, options: AmbientOptions = {}): Ambi
     world.set(AMBIENT_ENTITY, AmbientState, next);
   };
 
+  const spawnEnv = (policy: AmbientPolicy, tick: number): SpawnEnv => ({
+    net: network,
+    policy,
+    tick,
+    tickRate: world.tickRate,
+    types,
+    templates,
+    seed,
+    ground,
+    ...(options.carsAt ? { carsAt: options.carsAt } : {}),
+  });
+
   world.addSystem(
     (w, ctx) => {
       flushTick();
       const state = w.get(AMBIENT_ENTITY, AmbientState);
       const observer = resolveObserver(w, state);
       const policy = observerPolicy(effectivePolicy(), observer);
-      const env = {
-        net: network,
-        policy,
-        tick: ctx.tick,
-        tickRate: w.tickRate,
-        types,
-        templates,
-        seed,
-        ground,
-        ...(options.carsAt ? { carsAt: options.carsAt } : {}),
-      };
+      const env = spawnEnv(policy, ctx.tick);
       const removed = despawnAgents(w, env, observer);
       const counters = { nextSeq: state?.nextSeq ?? 0, spawned: state?.spawned ?? 0 };
       if (observer !== undefined && ctx.tick % dmath.max(1, policy.spawnEveryTicks) === 0)
@@ -518,6 +532,16 @@ export function installAmbient(world: World, options: AmbientOptions = {}): Ambi
     despawnAll(kind) {
       for (const [id, a] of world.query(AmbientAgent))
         if (kind === undefined || a.kind === kind) world.destroy(id);
+    },
+    addPedestrian(spec) {
+      const policy = effectivePolicy();
+      if (!policy.pedestrian.enabled) return undefined;
+      const state = world.get(AMBIENT_ENTITY, AmbientState);
+      const counters = { nextSeq: state?.nextSeq ?? 0, spawned: state?.spawned ?? 0 };
+      const id = addPedestrian(world, spawnEnv(policy, world.tick), counters, spec);
+      if (counters.nextSeq !== (state?.nextSeq ?? 0))
+        writeState({ nextSeq: counters.nextSeq, spawned: counters.spawned });
+      return id;
     },
     dispose() {
       world.removeSystem('ambient-spawn');

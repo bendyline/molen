@@ -3,7 +3,19 @@
  */
 
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import {
+  bar,
+  contour,
+  lathe,
+  loftUp,
+  partPalette,
+  pedalGeometry,
+  place,
+  roundedBox,
+  tube,
+} from './cockpit-parts.mjs';
 import { glassDisplay } from './glass-display.mjs';
+import { batToggle, partBatch, skinBacking } from './huey.mjs';
 import {
   beveledBox,
   cleanGeometry,
@@ -65,12 +77,13 @@ export function buildUH60(s) {
     [2.5, 1.1811, 0.42, 2.2],
     [1.0, 1.1811, 0.42, 2.2],
     [-1.6, 1.1811, 0.42, 2.12],
-    // Plan view (Commons orthographic and PD 3-view): the cabin keeps its width to z -3.0,
-    // steps in at the aft bulkhead (about 1.4 m wide at z -3.1) and the tail cone narrows
-    // to a slender, deep boom (0.81 m wide at z -3.9).
-    [-3.0, 1.06, 0.46, 2.11],
-    [-3.15, 0.72, 0.48, 2.09],
-    [-3.7, 0.45, 0.5, 2.06],
+    // Plan view (Commons orthographic and PD 3-view): the cabin keeps its width to z -2.9,
+    // then the transition section tapers to a slender, deep tail cone (about 1.5 m wide at
+    // z -3.45, 0.95 m at -4.2). It used to step 0.34 m a side in 0.15 m at the aft bulkhead,
+    // which read as a flat wall closing off a box.
+    [-2.9, 1.06, 0.46, 2.11],
+    [-3.45, 0.76, 0.485, 2.09],
+    [-4.2, 0.47, 0.515, 2.0],
     [-7.6, 0.25, 0.62, 1.55],
     [-9.5, 0.17, 0.75, 1.25],
     [-10.0, 0.08, 1, 1.2],
@@ -78,6 +91,8 @@ export function buildUH60(s) {
   // Head-on (Army front photo) the nose is a broad rounded bulb and the cockpit and cabin have
   // rounded roof shoulders and a tucked belly over flat, upright window sides: rounded
   // sections with the flat side between fixed indices (see `section`), smooth-shaded.
+  // Behind the aft cabin bulkhead (z -3.15) the tail cone is a deep oval (rear and side
+  // photos), not the cabin's rounded box: the box sections there read as a square tube.
   const ring = ([z, w, b, t], i) => ({
     z,
     points:
@@ -85,12 +100,40 @@ export function buildUH60(s) {
         ? section(w, b, t, (t - b) * 0.56, (t - b) * 0.42, 3, 2.6)
         : i === 3
           ? section(w, b, t, 0.3, 0.3, 3.2, 2.8)
-          : section(w, b, t, Math.min(0.2, (t - b) * 0.24), Math.min(0.24, (t - b) * 0.26)),
+          : z < -3.1
+            ? section(w, b, t, (t - b) * 0.44, (t - b) * 0.5, 2.3, 2.2)
+            : section(
+                w,
+                b,
+                t,
+                Math.min(0.2, (t - b) * 0.24),
+                Math.min(0.24, (t - b) * 0.26),
+                3.4,
+                2.7,
+              ),
   });
   const rings = measured.map(ring),
     n = rings[0].points.length,
     p = (i, j) => [...rings[i].points[(j + n) % n], rings[i].z],
     roof = (j) => j < SIDE_TOP || j >= n - SIDE_TOP;
+  // The skin's own section at any z (between lofted rings), and its half width at height y on
+  // the side, so seams, stencils and access panels lie on the oval tail cone.
+  const skinRing = (z) => {
+    let i = rings.findIndex((r, k) => k < rings.length - 1 && z <= r.z && z >= rings[k + 1].z);
+    if (i < 0) i = z > rings[0].z ? 0 : rings.length - 2;
+    const u = (rings[i].z - z) / (rings[i].z - rings[i + 1].z);
+    return rings[i].points.map((q, j) => q.map((v, k) => v + (rings[i + 1].points[j][k] - v) * u));
+  };
+  const skinX = (z, y) => {
+    const q = skinRing(z);
+    for (let j = 0; j < n / 2; j++) {
+      const a = q[j],
+        c = q[j + 1];
+      if ((y <= a[1] && y >= c[1]) || (y >= a[1] && y <= c[1]))
+        return a[0] + ((c[0] - a[0]) * (y - a[1])) / (c[1] - a[1] || 1);
+    }
+    return q[SIDE_TOP][0];
+  };
   noseDome(d, rings[0].points, 4.6, 4.68, 0.91, paint, 0.3);
   loft(d, rings, paint, {
     skip: (i, j) =>
@@ -144,16 +187,19 @@ export function buildUH60(s) {
       k = side * (SIDE_TOP + 1);
     // Side glazing per the M-model profile drawing and left-side photo: the cockpit door, two
     // narrow gunner windows and the two square sliding-door windows; solid skin aft of the door.
-    const rounded = (z0, z1, y0, y1, r) => [
-      [z0 - r, y0],
-      [z1 + r, y0],
-      [z1, y0 + r],
-      [z1, y1 - r],
-      [z1 + r, y1],
-      [z0 - r, y1],
-      [z0, y1 - r],
-      [z0, y0 + r],
-    ];
+    // Rounded rectangles (four arc steps a corner); chamfered octagons read as pills.
+    const rounded = (z0, z1, y0, y1, r) =>
+      [
+        [z1 + r, y0 + r, -Math.PI / 2],
+        [z1 + r, y1 - r, Math.PI],
+        [z0 - r, y1 - r, Math.PI / 2],
+        [z0 - r, y0 + r, 0],
+      ].flatMap(([cz, cy, a0]) =>
+        Array.from({ length: 5 }, (_, k) => {
+          const a = a0 - (k * Math.PI) / 8;
+          return [cz + Math.cos(a) * r, cy + Math.sin(a) * r];
+        }),
+      );
     const windows = [
       [
         [3.44, 1.37],
@@ -161,10 +207,13 @@ export function buildUH60(s) {
         [2.58, 1.98],
         [2.58, 1.3],
       ],
-      rounded(1.93, 1.62, 1.3, 1.92, 0.1),
-      rounded(1.56, 1.29, 1.3, 1.92, 0.1),
-      rounded(0.84, 0.16, 1.27, 1.93, 0.06),
-      rounded(0.03, -0.64, 1.27, 1.93, 0.06),
+      rounded(1.93, 1.62, 1.3, 1.92, 0.07),
+      rounded(1.56, 1.29, 1.3, 1.92, 0.07),
+      // Sliding-door windows are taller than wide (about 0.6 by 0.66 m) with a broad solid
+      // panel behind them (M-model side photos); they used to run 0.68 m wide to near the door's
+      // trailing edge.
+      rounded(0.85, 0.24, 1.27, 1.93, 0.08),
+      rounded(0.11, -0.5, 1.27, 1.93, 0.08),
     ].map((a) => a.map(([z, y]) => q(z, y)));
     sheet(
       d,
@@ -200,33 +249,53 @@ export function buildUH60(s) {
     ])
       outline(
         d,
-        a.map(([z, y]) => q(z, y)),
+        // Door seams keep to the flat of the side: it ends at the lines where the doors meet
+        // the roof shoulder and the belly corner. Drawn on to their full heights at the side's
+        // width, their tops and bottoms stood in the air off the rounded skin (the cockpit
+        // door's by 12 cm, beside the windscreen).
+        a.map(([z, y]) => {
+          const ring = skinRing(z);
+          return q(z, Math.min(ring[SIDE_TOP][1], Math.max(ring[SIDE_TOP + 1][1], y)));
+        }),
         0.004,
         trim,
       );
-    d.rod([side * 1.2, 2.15, 1.53], [side * 1.2, 2.1, -2.1], 0.018, metal);
-    d.rod([side * 1.2, 0.61, 1.55], [side * 1.2, 0.61, -2.1], 0.018, metal);
+    // Sliding-door tracks laid on the skin, bending with it at each frame: the upper one along
+    // the roof shoulder's lowest ridge, the lower one on the belly corner. As straight rods at
+    // x 1.2 the upper track hung 5 cm clear of the shoulder and the lower one left the tapering
+    // cabin behind the door.
+    const shoulder = (z) => skinRing(z)[SIDE_TOP - 1];
+    outline(
+      d,
+      [1.53, 1.0, -1.6, -2.1].map((z) => [
+        side * (shoulder(z)[0] + 0.013),
+        shoulder(z)[1] + 0.012,
+        z,
+      ]),
+      0.018,
+      metal,
+      false,
+    );
+    outline(
+      d,
+      [1.55, 1.0, -1.6, -2.1].map((z) => [side * (skinX(z, 0.61) + 0.018), 0.61, z]),
+      0.018,
+      metal,
+      false,
+    );
     for (const z of [2.6, 0.25])
       d.rod([sx(z, side) * 1.012, 1.15, z], [sx(z, side) * 1.012, 1.15, z + 0.17], 0.012, trim);
     for (const z of [2.46, 1.22, -0.85])
       for (let n = 0; n < 13; n++)
         d.add(new T.SphereGeometry(0.0035, 5, 3), metal, [sx(z, side) * 1.003, 0.68 + n * 0.1, z]);
     // Frame seams circle the whole section: draw them once.
-    for (const z of side > 0 ? [-2.1, -3.1, -4.4, -5.9, -7.3] : []) {
-      const i = measured.findIndex(
-        (a, i) => i < measured.length - 1 && z <= a[0] && z >= measured[i + 1][0],
-      );
-      const a = measured[i],
-        b = measured[i + 1],
-        u = (a[0] - z) / (a[0] - b[0]),
-        v = a.map((n, k) => n * (1 - u) + b[k] * u);
+    for (const z of side > 0 ? [-2.1, -3.1, -4.4, -5.9, -7.3] : [])
       outline(
         d,
-        ring(v).points.map((q) => [...q, z]),
+        skinRing(z).map((q) => [q[0] * 1.002, q[1], z]),
         0.0028,
         trim,
       );
-    }
     for (const [z, y, w, h] of [
       [-2.15, 1.73, 0.28, 0.13],
       [-2.45, 1.35, 0.37, 0.21],
@@ -237,27 +306,30 @@ export function buildUH60(s) {
         [z + w / 2, y - h / 2],
         [z + w / 2, y + h / 2],
         [z - w / 2, y + h / 2],
-      ].map(([z, y]) => q(z, y));
+      ].map(([z, y]) => [side * (skinX(z, y) + 0.003), y, z]);
       outline(d, a, 0.004, trim);
     }
-    d.text(
-      'UNITED STATES ARMY',
-      [sx(-4.65, side) * 1.01, 1.21, -4.65],
-      0.09,
-      (side * Math.PI) / 2,
-      trim,
-    );
-    d.rod([side * 1.2, 0.54, 1.53], [side * 1.43, 0.54, 0.2], 0.026, trim);
-    d.rod([side * 1.43, 0.54, 0.2], [side * 1.2, 0.54, -0.1], 0.026, trim);
+    // Operator titles (UNITED STATES ARMY and the like) are livery markings, not geometry.
+    // The step tube's two ends run 2 cm into the belly corner, under the cabin floor; they used
+    // to stop at x 1.2, 4 to 5 cm short of the rounded skin.
+    const stepFoot = (z) => [side * (skinX(z, 0.54) - 0.02), 0.54, z];
+    d.rod(stepFoot(1.53), [side * 1.43, 0.54, 0.2], 0.026, trim);
+    d.rod([side * 1.43, 0.54, 0.2], stepFoot(-0.1), 0.026, trim);
     // Main gear upper fairing and exposed oleo/drag brace, without auxiliary stores.
     beveledBox(d, [0.26, 0.22, 0.61], [side * 1.23, 0.88, 1.67], paint, 0.04);
     d.rod([side * 1.2, 0.9, 1.84], [side * 1.35382, 0.35, 1.14], 0.045, metal);
     d.rod([side * 1.12, 0.61, 2.15], [side * 1.35382, 0.33, 1.14], 0.031, paint);
     wheel(d, [side * 1.35382, 0.32, 1.14], 0.32, 0.254, rubber, metal, paint);
-    d.box([0.05, 0.05, 0.08], [side * 1.2, 2.15, 1.65], side < 0 ? d.green : d.red);
+    // Position light perched on the shoulder ridge ahead of the door track, its lower inner edge
+    // on the skin (the cabin's own wall, so it is not sunk through); it used to hang 4 cm clear.
+    d.box(
+      [0.05, 0.05, 0.08],
+      [side * (shoulder(1.65)[0] + 0.025), shoulder(1.65)[1] + 0.025, 1.65],
+      side < 0 ? d.green : d.red,
+    );
   }
-  // Transmission fairing and paired T700 nacelles with open intakes and upward exhausts.
-  // Rounded crown over short upright flanks (front photo), smooth-shaded.
+  // Transmission fairing and paired T700 nacelles. Rounded crown over short upright flanks
+  // (front photo), smooth-shaded; it narrows between the engines, which sit against it.
   const cowl = (z, w, b, t) => ({
     z,
     points: [
@@ -278,62 +350,86 @@ export function buildUH60(s) {
     d,
     [
       cowl(2.48, 0.42, 2.12, 2.28),
-      cowl(1.55, 0.62, 2.18, 2.48),
-      cowl(0.4, 0.63, 2.2, 2.62),
-      cowl(-1.3, 0.62, 2.1, 2.58),
-      cowl(-2.45, 0.55, 2.02, 2.38),
-      cowl(-3.7, 0.4, 1.89, 2.04),
+      cowl(1.55, 0.5, 2.18, 2.48),
+      cowl(0.75, 0.46, 2.2, 2.6),
+      cowl(0.4, 0.44, 2.2, 2.62),
+      cowl(-1.3, 0.42, 2.1, 2.58),
+      cowl(-2.45, 0.4, 2.02, 2.38),
+      cowl(-3.7, 0.32, 1.89, 2.04),
     ],
     paint,
   );
+  // Each nacelle is a long cowling laid along the cabin roof against the transmission fairing:
+  // a round crown over skirts that run down into the roof (S-70/UH-60 close-ups and the
+  // head-on photo, outer edges about 0.85 m off the centreline), a round intake with a lip and
+  // a dark duct at the front, and the HIRSS suppressor behind. They used to be free round pods
+  // perched on the roof edges, overhanging the cabin sides.
+  const ENGINE_X = 0.7,
+    ENGINE_Y = 2.36,
+    SKIRT = -0.25;
+  const nacelleSection = (z, r, flare = 0.05) => ({
+    z,
+    points: [
+      ...Array.from({ length: 7 }, (_, k) => [
+        r * Math.sin((k * Math.PI) / 12),
+        r * Math.cos((k * Math.PI) / 12),
+      ]),
+      [r + flare * 0.35, SKIRT * 0.5],
+      [r + flare, SKIRT],
+      [0, SKIRT - 0.01],
+      [-r - flare, SKIRT],
+      [-r - flare * 0.35, SKIRT * 0.5],
+      ...Array.from({ length: 6 }, (_, k) => [
+        -r * Math.sin(((6 - k) * Math.PI) / 12),
+        r * Math.cos(((6 - k) * Math.PI) / 12),
+      ]),
+    ],
+  });
+  const INTAKE = 0.21,
+    INTAKE_Y = 0.02;
   for (const side of [-1, 1]) {
-    const e = group(root, `UH60-engine-${side}`, [side * 0.94, 2.42, 0]),
+    const e = group(root, `UH60-engine-${side}`, [side * ENGINE_X, ENGINE_Y, 0]),
       ed = detailKit(e, 'nacelle');
-    loft(
+    const sections = [
+      nacelleSection(0.78, 0.26, 0.03),
+      nacelleSection(0.68, 0.3, 0.05),
+      nacelleSection(0.3, 0.32, 0.06),
+      nacelleSection(-0.6, 0.325, 0.06),
+      nacelleSection(-1.35, 0.315, 0.06),
+      nacelleSection(-1.62, 0.3, 0.05),
+    ];
+    loft(ed, sections, paint, { caps: false });
+    // Front face around the intake, a rolled lip and a short dark duct to the engine face.
+    const mouth = Array.from({ length: 24 }, (_, k) => [
+      Math.sin((k * Math.PI) / 12) * INTAKE,
+      INTAKE_Y + Math.cos((k * Math.PI) / 12) * INTAKE,
+      0.78,
+    ]);
+    sheet(
       ed,
-      [
-        {
-          z: 0.65,
-          points: Array.from({ length: 16 }, (_, i) => [
-            Math.sin((i * Math.PI) / 8) * 0.33,
-            Math.cos((i * Math.PI) / 8) * 0.34,
-          ]),
-        },
-        {
-          z: -1.23,
-          points: Array.from({ length: 16 }, (_, i) => [
-            Math.sin((i * Math.PI) / 8) * 0.36,
-            Math.cos((i * Math.PI) / 8) * 0.35,
-          ]),
-        },
-        {
-          z: -1.65,
-          points: Array.from({ length: 16 }, (_, i) => [
-            Math.sin((i * Math.PI) / 8) * 0.29,
-            Math.cos((i * Math.PI) / 8) * 0.27,
-          ]),
-        },
-      ],
+      sections[0].points.map(([x, y]) => [x, y, 0.78]),
       paint,
-      { caps: false },
+      [0, 0, 1],
+      [mouth],
     );
-    ed.ring(0.31, 0.034, [0, 0, 0.66], paint);
-    ed.add(new T.CircleGeometry(0.28, 20), trim, [0, 0, 0.52]);
+    ed.ring(INTAKE + 0.012, 0.018, [0, INTAKE_Y, 0.785], paint);
     ed.add(
-      new T.CylinderGeometry(0.24, 0.28, 0.14, 20, 1, true).rotateX(Math.PI / 2),
+      new T.CylinderGeometry(INTAKE, INTAKE * 0.92, 0.26, 24, 1, true).rotateX(Math.PI / 2),
       trim,
-      [0, 0, 0.59],
+      [0, INTAKE_Y, 0.65],
     );
-    // HIRSS suppressor (M photos): the nacelle runs on into a flattened duct that settles onto
-    // the roof and turns its dark outlet aft and outboard, not a round tailpipe.
+    ed.add(new T.CircleGeometry(INTAKE * 0.92, 24), trim, [0, INTAKE_Y, 0.52]);
+    ed.add(new T.SphereGeometry(1, 12, 6).scale(0.07, 0.07, 0.05), metal, [0, INTAKE_Y, 0.53]);
+    // HIRSS (M photos): the nacelle runs on into a flattened duct that settles onto the roof
+    // and turns its dark outlet aft and outboard, not a round tailpipe.
     const exhaust = group(e, 'UH60-exhaust', [0, 0, -1.62]);
     const xd = detailKit(exhaust, 'exhaust'),
       duct = [
         // z, outboard shift, centre height, half width, height above / below the centre
-        [0.04, 0, 0, 0.29, 0.27, 0.27],
-        [-0.45, 0.03, -0.02, 0.29, 0.24, 0.28],
-        [-0.95, 0.1, -0.06, 0.26, 0.17, 0.24],
-        [-1.3, 0.17, -0.08, 0.22, 0.12, 0.18],
+        [0.04, 0, 0, 0.3, 0.3, 0.25],
+        [-0.45, 0.03, -0.02, 0.3, 0.26, 0.25],
+        [-0.95, 0.08, -0.05, 0.27, 0.19, 0.22],
+        [-1.3, 0.12, -0.07, 0.23, 0.14, 0.18],
       ].map(([z, dx, cy, w, up, down]) => ({
         z,
         points: Array.from({ length: 16 }, (_, i) => {
@@ -353,9 +449,29 @@ export function buildUH60(s) {
       [side * 0.3, 0, -1],
     );
     xd.finish();
-    for (const z of [0.2, -0.85]) ed.ring(0.353, 0.003, [0, 0, z], metal);
-    for (let i = 0; i < 8; i++)
-      ed.box([0.012, 0.04, 0.12], [side * 0.345, -0.12 + i * 0.04, -0.5], trim);
+    // Cowl seams over the crown and the outboard louvre bank on its side.
+    for (const z of [0.2, -0.85]) {
+      const r = 0.325;
+      outline(
+        ed,
+        Array.from({ length: 13 }, (_, k) => [
+          r * 1.01 * Math.sin(((k - 6) * Math.PI) / 12),
+          r * 1.01 * Math.cos(((k - 6) * Math.PI) / 12),
+          z,
+        ]),
+        0.003,
+        metal,
+        false,
+      );
+    }
+    for (let i = 0; i < 8; i++) {
+      const y = 0.02 + i * 0.03;
+      ed.box(
+        [0.012, 0.022, 0.12],
+        [side * (Math.sqrt(0.325 * 0.325 - y * y) + 0.004), y, -0.5],
+        trim,
+      );
+    }
     ed.finish();
   }
   // Vertical tail follows the common H-60 sweep; M fitting uses a folding stabilator.
@@ -430,8 +546,13 @@ export function buildUH60(s) {
   const mast = group(root, 'UH60-mast', [0, 3.42, 0]);
   mast.rotation.x = (3 * Math.PI) / 180;
   const md = detailKit(mast, 'mast');
-  md.rod([0, -0.77, 0], [0, 0.03, 0], 0.085, metal);
+  // The mast runs 6 cm down into the fairing crown: its foot used to stop 4 cm over it, so the
+  // whole rotor stood clear of the airframe.
+  md.rod([0, -0.87, 0], [0, 0.03, 0], 0.085, metal);
   md.ring(0.24, 0.035, [0, -0.37, 0], metal, 'y');
+  // The swashplate is a plate on the mast with that ring as its rim; the bare ring hung round
+  // the mast on the pitch links alone.
+  md.add(new T.CylinderGeometry(0.225, 0.225, 0.04, 20), metal, [0, -0.37, 0]);
   md.finish();
   const rotor = group(mast, 'main-rotor'),
     rd = detailKit(rotor, 'UH60-main-hub');
@@ -442,7 +563,9 @@ export function buildUH60(s) {
       dd = detailKit(g, 'wide-chord-blade');
     g.rotation.y = -a;
     dd.rod([0.1, 0, 0], [0.83, 0, 0], 0.06, metal);
-    dd.rod([0.2, -0.38, 0.12], [0.75, -0.01, 0.12], 0.019, metal);
+    // Pitch link: a short upright rod from the swashplate rim to the blade's pitch horn.
+    dd.rod([0.27, -0.36, 0.12], [0.3, -0.06, 0.12], 0.017, metal);
+    dd.rod([0.3, -0.06, 0.12], [0.52, -0.02, 0.06], 0.022, metal);
     dd.rod([0.23, 0.06, -0.1], [0.68, 0.07, -0.1], 0.03, trim);
     wing(
       dd,
@@ -462,12 +585,45 @@ export function buildUH60(s) {
   d.rod([0, 2.18, 2.4], [0, 2.61, 1.84], 0.01, paint);
   d.rod([0, 1.62, -5.3], [0, 2.08, -5.65], 0.012, paint);
   d.rod([0, 0.54, -3.4], [0, 0.18, -3.1], 0.012, trim);
-  d.box([0.055, 0.06, 0.055], [0, 2.59, -1.75], d.red);
+  // Beacon seated 1 cm into the fairing crown (2.50 m here); it used to hover 6 cm over it.
+  d.box([0.055, 0.06, 0.055], [0, 2.52, -1.75], d.red);
+  // Windscreen wipers (front photo): pivoted low on each main pane a third of the way in from
+  // its outer edge and parked up toward the centre post, an arm with the blade alongside it,
+  // both lying 2-3 cm off the outside of the glass. The old arm ran inside the glazing to eye
+  // height and folded back into a Z across the pilot's view.
+  const pane = (side, c, v) => {
+    const at = (i) => {
+      const k = Math.floor(c),
+        f = c - k,
+        a = p(i, side * k),
+        b = p(i, side * (k + 1));
+      return a.map((x, m) => x + (b[m] - x) * f);
+    };
+    const a = at(3),
+      b = at(4);
+    return a.map((x, m) => x + (b[m] - x) * v);
+  };
+  const offGlass = (side, c, v, lift) => {
+    const q = pane(side, c, v),
+      du = pane(side, c + 0.05, v).map((x, m) => x - q[m]),
+      dv = pane(side, c, v + 0.05).map((x, m) => x - q[m]),
+      nrm = [
+        du[1] * dv[2] - du[2] * dv[1],
+        du[2] * dv[0] - du[0] * dv[2],
+        du[0] * dv[1] - du[1] * dv[0],
+      ],
+      len = Math.hypot(...nrm) || 1,
+      sign = nrm[2] > 0 ? 1 : -1;
+    return q.map((x, m) => x + (sign * nrm[m] * lift) / len);
+  };
   for (const side of [-1, 1]) {
     d.ring(0.055, 0.015, [side * 0.53, 1.12, 4.45], paint);
     d.add(new T.CircleGeometry(0.043, 12), glass, [side * 0.53, 1.12, 4.465]);
-    d.rod([side * 0.8, 1.56, 3.58], [side * 0.44, 1.87, 3.14], 0.01, trim);
-    d.rod([side * 0.44, 1.87, 3.14], [side * 0.65, 2.01, 2.97], 0.007, trim);
+    const pivot = offGlass(side, 2.1, 0.06, 0.02),
+      tip = offGlass(side, 0.75, 0.58, 0.02);
+    d.rod(pivot, tip, 0.006, trim);
+    d.rod(offGlass(side, 1.95, 0.1, 0.034), offGlass(side, 0.68, 0.64, 0.034), 0.0045, trim);
+    d.add(new T.SphereGeometry(0.018, 8, 4), trim, pivot);
   }
   d.finish();
   const interior = cockpit(root, { paint, trim, metal });
@@ -507,13 +663,219 @@ function wheel(d, at, r, w, rubber, metal, paint) {
       ]);
   }
 }
+const cylinder = (r, h, at, rotation = [0, 0, 0], sides = 16, r2 = r) =>
+  place(new T.CylinderGeometry(r2, r, h, sides), at, rotation);
+/**
+ * The Black Hawk cyclic grip, base at the origin, up +Y, trigger toward +Z: a thick hand-hold
+ * under a broad, flat-topped head. The crown carries the four-way trim hat and the go-around
+ * button, the left shoulder the stabilator-release and SAS switches on a raised pad, the right
+ * the red cargo-hook release under its cover, and the two-stage radio/ICS trigger sits in front.
+ */
+function sikorskyGripInto(b, P) {
+  const L = (rows) =>
+    loftUp(
+      rows.map(([y, cz, rx, rz, power = 2.4]) => ({
+        y,
+        points: contour(0, cz, rx, rz, 16, power),
+      })),
+    );
+  b.add(
+    P.alloy,
+    lathe(
+      [
+        [0, -0.024],
+        [0.02, -0.024],
+        [0.021, 0.004],
+        [0.019, 0.012],
+        [0, 0.012],
+      ],
+      14,
+    ),
+  );
+  b.add(
+    P.grip,
+    L([
+      [0.008, 0, 0.02, 0.022, 2.2],
+      [0.045, 0.002, 0.0225, 0.024, 2.2],
+      [0.085, 0.006, 0.023, 0.026, 2.4],
+      [0.112, 0.014, 0.026, 0.032, 2.8],
+      [0.135, 0.02, 0.03, 0.036, 3.2],
+      [0.152, 0.022, 0.029, 0.035, 3.2],
+      [0.158, 0.022, 0.022, 0.028, 3],
+    ]),
+  );
+  // Thumb pad on the left shoulder with two switches; the crown's trim hat and go-around button.
+  b.add(
+    P.grip,
+    place(roundedBox([0.018, 0.03, 0.036], 0.006, 1), [0.03, 0.138, 0.016], [0, 0, -0.25]),
+  );
+  b.add(P.black, cylinder(0.0045, 0.006, [0.04, 0.142, 0.006], [0, 0, Math.PI / 2 - 0.25], 10));
+  b.add(
+    P.black,
+    place(roundedBox([0.006, 0.01, 0.01], 0.002, 1), [0.04, 0.136, 0.026], [0, 0, -0.25]),
+  );
+  b.add(P.black, cylinder(0.0065, 0.008, [0.004, 0.161, 0.012], [0, 0, 0], 12));
+  b.add(
+    P.black,
+    place(new T.SphereGeometry(0.005, 10, 6), [0.004, 0.165, 0.012], [0, 0, 0], [1, 0.55, 1]),
+  );
+  b.add(P.white, cylinder(0.0048, 0.005, [-0.012, 0.16, 0.03], [0, 0, 0], 10));
+  b.add(P.red, cylinder(0.005, 0.006, [-0.03, 0.14, 0.02], [0, 0, Math.PI / 2], 10));
+  b.add(P.black, place(roundedBox([0.004, 0.016, 0.016], 0.0015, 1), [-0.034, 0.14, 0.02]));
+  b.add(
+    P.black,
+    tube(
+      [
+        [0, 0.12, 0.05],
+        [0, 0.106, 0.064],
+        [0, 0.088, 0.06],
+      ],
+      0.0058,
+      8,
+    ),
+  );
+  b.add(
+    P.black,
+    tube(
+      [
+        [0, 0.096, 0.03],
+        [0, 0.084, 0.044],
+        [0, 0.072, 0.04],
+      ],
+      0.0052,
+      8,
+    ),
+  );
+}
+/** The Black Hawk cyclic from its floor pivot: a rubber boot, the tube bent aft through `path`
+ * and the grip on its end. */
+function sikorskyCyclic(d, { path, floor = 0, tubeMaterial, palette }) {
+  const P = partPalette(palette),
+    b = partBatch();
+  const points = [];
+  for (let i = 0; i < path.length - 1; i++)
+    for (let k = 0; k < (i === path.length - 2 ? 5 : 4); k++) {
+      const u = k / 4,
+        a = path[i],
+        c = path[i + 1];
+      points.push(a.map((v, j) => v + (c[j] - v) * u));
+    }
+  b.add(tubeMaterial ?? P.black, tube(points, 0.0175, 12));
+  b.add(
+    P.tread,
+    lathe(
+      [
+        [0, floor],
+        [0.07, floor],
+        [0.068, floor + 0.012],
+        [0.05, floor + 0.022],
+        [0.048, floor + 0.04],
+        [0.034, floor + 0.052],
+        [0.032, floor + 0.07],
+        [0.024, floor + 0.1],
+        [0.022, floor + 0.11],
+        [0, floor + 0.11],
+      ],
+      14,
+      28,
+    ),
+  );
+  b.emit(d);
+  const top = points.at(-1),
+    back = points.at(-2);
+  sikorskyGripInto(b, P);
+  b.emit(d, top, [Math.atan2(top[2] - back[2], top[1] - back[1]), 0, 0]);
+}
+/**
+ * The Black Hawk collective from its pivot beside the seat to `end` ([0, rise, run]): a plain
+ * lever (engine power is on the overhead, so there is no twist grip) ending in a rubber hand
+ * grip under the large switch head: the searchlight hat, landing-light and servo switches on its
+ * top, the go-around and trim-release buttons at its front and the ICS trigger beneath.
+ */
+function sikorskyCollective(d, { end, palette, tubeMaterial }) {
+  const P = partPalette(palette),
+    b = partBatch();
+  const length = Math.hypot(end[1], end[2]),
+    pitch = Math.atan2(end[1], end[2]),
+    along = [Math.PI / 2, 0, 0];
+  b.add(
+    P.tread,
+    lathe(
+      [
+        [0, -0.04],
+        [0.045, -0.04],
+        [0.043, -0.022],
+        [0.03, -0.008],
+        [0.026, 0.02],
+        [0, 0.02],
+      ],
+      12,
+    ).rotateX(Math.PI / 2),
+  );
+  b.add(
+    tubeMaterial ?? P.black,
+    cylinder(0.019, length - 0.16, [0, 0, (length - 0.16) / 2], along, 14),
+  );
+  b.add(P.grip, cylinder(0.0235, 0.11, [0, 0, length - 0.105], along, 16, 0.024));
+  const head = partBatch(),
+    tilt = -0.32;
+  head.add(P.grip, place(roundedBox([0.07, 0.066, 0.1], 0.016, 1), [0, 0.012, 0.045]));
+  head.add(P.black, place(roundedBox([0.054, 0.006, 0.07], 0.003, 1), [0, 0.046, 0.045]));
+  head.add(P.black, cylinder(0.008, 0.01, [0.012, 0.052, 0.06], [0, 0, 0], 12));
+  head.add(
+    P.black,
+    place(new T.SphereGeometry(0.006, 10, 6), [0.012, 0.057, 0.06], [0, 0, 0], [1, 0.55, 1]),
+  );
+  for (const [x, z] of [
+    [-0.014, 0.025],
+    [-0.014, 0.055],
+    [0.014, 0.028],
+  ]) {
+    head.add(P.alloy, cylinder(0.0042, 0.004, [x, 0.05, z], [0, 0, 0], 8));
+    head.add(
+      P.alloy,
+      place(new T.CylinderGeometry(0.0014, 0.0022, 0.015, 8), [x, 0.058, z - 0.003], [-0.3, 0, 0]),
+    );
+  }
+  head.add(P.white, cylinder(0.007, 0.008, [0, 0.02, 0.097], along, 12));
+  head.add(P.red, cylinder(0.0055, 0.008, [0.037, 0.02, 0.05], [0, 0, Math.PI / 2], 10));
+  head.add(
+    P.black,
+    tube(
+      [
+        [0, -0.02, 0.03],
+        [0, -0.034, 0.042],
+        [0, -0.034, 0.062],
+      ],
+      0.005,
+      8,
+    ),
+  );
+  b.emit(d, [0, 0, 0], [-pitch, 0, 0]);
+  // The head rides on the lever's tip, cocked up a little more than the lever.
+  const tip = [0, Math.sin(pitch) * (length - 0.05), Math.cos(pitch) * (length - 0.05)];
+  head.emit(d, tip, [-pitch + tilt, 0, 0]);
+}
+/** An engine power control lever hanging from the overhead quadrant: a flat bar under a square
+ * grip with a finger lift, pivot at the origin, the lever down local +Y. */
+function powerControlLever(d, P, length = 0.1) {
+  const b = partBatch();
+  b.add(P.alloy, place(roundedBox([0.008, length, 0.016], 0.002, 1), [0, length / 2, 0]));
+  b.add(P.grip, place(roundedBox([0.03, 0.026, 0.034], 0.007, 1), [0, length + 0.01, 0]));
+  b.add(P.white, place(roundedBox([0.031, 0.004, 0.012], 0.0012, 1), [0, length + 0.021, 0.012]));
+  b.add(P.black, place(roundedBox([0.02, 0.008, 0.01], 0.002, 1), [0, length - 0.006, -0.018]));
+  b.emit(d);
+}
 function cockpit(root, m) {
+  const parts = partPalette();
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'UH60-cockpit'),
     bindings = [],
+    derived = {},
     face = mat('UH60-instrument-face', '#343c3e'),
     seat = mat('UH60-upholstery', '#434949'),
-    belt = mat('UH60-harness', '#9b9b8c'),
+    // Olive webbing: pale straps read through every cabin window as bright diagonal stripes.
+    belt = mat('UH60-harness', '#5c5b4b'),
     z = 3.4,
     // The photograph has no absolute size. Its displays are the UH-60M's 6 by 8 in MFDs, which makes
     // the face 1.25 m wide; the 1.63 m cabin-fit width used before drew them 1.3 times too large.
@@ -524,6 +886,20 @@ function cockpit(root, m) {
     py = (v) => 1.58 - (v - 230) * k,
     at = (u, v, dz = 0) => [px(u), py(v), z + dz],
     pt = panelTools(d);
+  // Line the olive skin round the cockpit in the flat dark gray of Army cockpits: the doors below
+  // and round their windows, the posts, the roof and the footwells under the panel, where the
+  // painted skin's back faces showed.
+  {
+    const lining = mat('UH60-cockpit-lining', '#33393a', { roughness: 0.93 }),
+      ld = detailKit(cabin, 'UH60-lining');
+    skinBacking(ld, root, {
+      materials: [m.paint],
+      inside: ([x, y, ww]) => ww > 1.9 && ww < 4.7 && y > 0.45 && y < 2.25 && Math.abs(x) < 1.2,
+      lining: () => lining,
+      toward: ([, , ww]) => [0, 1.35, Math.min(ww, 3.3)],
+    });
+    ld.finish();
+  }
   const contour = [
     [80, 290],
     [110, 247],
@@ -581,7 +957,16 @@ function cockpit(root, m) {
       y = py(v),
       w = 0.203,
       h = 0.155;
-    glassDisplay(d, x, y, z - 0.023, w, h, kind);
+    glassDisplay(
+      d,
+      x,
+      y,
+      z - 0.023,
+      w,
+      h,
+      kind,
+      kind === 'attitude' ? { parent: cabin, name: `UH60-pfd-${u}`, bindings, derived } : undefined,
+    );
     for (const side of [-1, 1]) {
       for (let i = 0; i < 9; i++)
         d.box(
@@ -597,15 +982,13 @@ function cockpit(root, m) {
         );
     }
     pt.knob(x - w * 0.48, y - h * 0.58, z - 0.047, 0.011);
-    if (kind === 'attitude') {
-      const g = group(cabin, `UH60-horizon-${u}`, [x, y + 0.028, z - 0.068]),
-        dd = detailKit(g, 'horizon');
-      dd.box([0.05, 0.0015, 0.001], [0, 0, 0], dd.amber);
-      dd.finish();
-      bindings.push({ node: g.name, source: 'roll', property: 'rotation', axis: 'z', scale: -1 });
-    }
   }
-  glassDisplay(d, px(917), py(349), z - 0.025, 0.068 * fit, 0.064 * fit, 'attitude');
+  glassDisplay(d, px(917), py(349), z - 0.025, 0.068 * fit, 0.064 * fit, 'attitude', {
+    parent: cabin,
+    name: 'UH60-standby',
+    bindings,
+    derived,
+  });
   pt.gauge(px(917), py(442), z - 0.015, 0.035 * fit, undefined, false);
   for (const u of [590, 1228]) {
     d.box([0.37 * fit, 0.08 * fit, 0.018], at(u, 558, -0.012), m.trim);
@@ -662,14 +1045,10 @@ function cockpit(root, m) {
       for (let i = 0; i < 4; i++)
         pd.box([0.016, 0.016, 0.01], [x + side * 0.102, 0.38 - i * 0.03, -0.055], face);
   }
+  const consoleSwitches = partBatch();
   for (let r = 0; r < 7; r++)
     for (const x of [-0.07, 0.07]) {
-      pd.rod(
-        [x, 0.4 - r * 0.11, -0.03],
-        [x, 0.41 - r * 0.11, -0.066],
-        0.004,
-        r === 2 ? pd.red : m.metal,
-      );
+      batToggle(consoleSwitches, parts, [x, 0.4 - r * 0.11, -0.02], 0.017);
       pd.text(
         ['ENG', 'FUEL', 'GEN', 'SAS', 'BOOST', 'TRIM', 'TEST'][r],
         [x, 0.44 - r * 0.11, -0.066],
@@ -684,11 +1063,17 @@ function cockpit(root, m) {
       ppt.knob(x + ((i % 2) - 0.5) * 0.09, -0.11 - Math.floor(i / 2) * 0.1, -0.055, 0.013);
     beveledBox(pd, [0.22, 0.12, 0.1], [x, -0.38, -0.055], m.trim, 0.025);
   }
-  pd.rod([0, -0.39, -0.03], [0, -0.39, -0.15], 0.015, m.metal);
-  pd.box([0.13, 0.025, 0.03], [0, -0.39, -0.16], m.trim);
-  pd.text('PARK', [0, -0.35, -0.16], 0.008, Math.PI, pd.ivory);
+  // Parking-brake T-handle on its shaft.
+  consoleSwitches.add(parts.alloy, bar([0, -0.39, -0.02], [0, -0.39, -0.07], 0.006, 12));
+  consoleSwitches.add(
+    parts.red,
+    place(roundedBox([0.07, 0.018, 0.02], 0.006, 1), [0, -0.39, -0.078]),
+  );
+  consoleSwitches.emit(pd);
+  pd.text('PARK BRK', [0, -0.355, -0.021], 0.008, Math.PI, pd.ivory);
   pd.finish();
-  d.box([1.94, 0.045, 5.1], [0, 0.56, 0.77], m.trim);
+  // Cabin floor, stopping short of the nose where the belly narrows (it showed through at z 3.3).
+  d.box([1.94, 0.045, 4.95], [0, 0.56, 0.695], m.trim);
   const addSeat = (parent, x, y, z, armored = false) => {
     const sd = detailKit(parent, 'UH60-seat');
     beveledBox(sd, [0.48, 0.12, 0.49], [x, y, z], seat);
@@ -722,22 +1107,21 @@ function cockpit(root, m) {
     const x = side * 0.56;
     // Armored crew seats ride high: the cushion sits 0.8 m under the eye.
     addSeat(cabin, x, 1.05, 2.61, true);
+    // Floor-mounted cyclic, jogged aft, with the Black Hawk grip (Army UH-60M cockpit photos).
     const cg = group(cabin, `UH60-cyclic-${side}`, [x, 0.58, 2.96]),
       cd = detailKit(cg, 'cyclic');
-    outline(
-      cd,
-      [
+    sikorskyCyclic(cd, {
+      path: [
         [0, 0, 0],
-        [0, 0.42, 0],
-        [0, 0.56, -0.2],
-        [0, 0.75, -0.2],
+        [0, 0.38, 0],
+        [0, 0.5, -0.12],
+        [0, 0.58, -0.2],
+        [0, 0.66, -0.21],
       ],
-      0.02,
-      m.trim,
-      false,
-    );
-    beveledBox(cd, [0.075, 0.16, 0.075], [0, 0.77, -0.2], m.trim, 0.012);
-    cd.box([0.025, 0.02, 0.015], [0, 0.84, -0.245], cd.red);
+      floor: 0.003,
+      tubeMaterial: m.trim,
+      palette: parts,
+    });
     cd.finish();
     bindings.push(
       { node: cg.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.15 },
@@ -745,16 +1129,20 @@ function cockpit(root, m) {
     );
     const lg = group(cabin, `UH60-collective-${side}`, [x + 0.27, 0.87, 2.39]),
       ld = detailKit(lg, 'collective');
-    ld.rod([0, 0, 0], [0, 0.23, 0.43], 0.026, m.trim);
-    beveledBox(ld, [0.11, 0.07, 0.2], [0, 0.24, 0.45], m.trim, 0.01);
-    for (const u of [-0.035, 0.035]) ld.box([0.02, 0.014, 0.025], [u, 0.29, 0.48], ld.dark);
+    sikorskyCollective(ld, { end: [0, 0.23, 0.43], tubeMaterial: m.trim, palette: parts });
     ld.finish();
     bindings.push({ node: lg.name, source: 'power', property: 'rotation', axis: 'x', scale: -0.4 });
     for (const j of [-1, 1]) {
       const g = group(cabin, `UH60-pedal-${side}-${j}`, [x + j * 0.14, 0.8, 3.52]),
         dd = detailKit(g, 'pedal');
-      dd.box([0.15, 0.05, 0.09], [0, 0, 0], m.metal);
-      dd.rod([0, 0, 0], [0, -0.1, 0.1], 0.016, m.trim);
+      pedalGeometry(dd, {
+        style: 'heli',
+        side: j,
+        scale: 1.25,
+        drop: 0.09,
+        lean: 0.45,
+        palette: parts,
+      });
       dd.finish();
       bindings.push({
         node: g.name,
@@ -764,6 +1152,20 @@ function cockpit(root, m) {
         scale: -j * 0.04,
       });
     }
+  }
+  // Heel plates under the pedals, rising from the cabin floor's front edge into the nose: the
+  // pedals stood over the bare belly.
+  for (const side of [-1, 1]) {
+    const x0 = side * 0.56;
+    quad(
+      d,
+      [x0 - 0.27, 0.583, 3.17],
+      [x0 + 0.27, 0.583, 3.17],
+      [x0 + 0.24, 0.655, 3.78],
+      [x0 - 0.24, 0.655, 3.78],
+      m.trim,
+      [0, 1, -0.1],
+    );
   }
   for (const side of [-1, 1]) {
     const cg = group(cabin, `UH60-crew-seat-${side}`, [side * 0.86, 0, 1.6]);
@@ -776,19 +1178,56 @@ function cockpit(root, m) {
   const og = group(cabin, 'UH60-overhead', [0, 2.1, 2.33]),
     od = detailKit(og, 'overhead');
   od.box([0.51, 0.055, 1.13], [0, 0, 0], m.trim);
-  for (let r = 0; r < 10; r++)
+  // Switch panels aft; forward, the engine control quadrant (end of this function).
+  for (let r = 0; r < 8; r++)
     for (const x of [-0.17, -0.06, 0.06, 0.17]) {
       od.box([0.075, 0.007, 0.07], [x, -0.032, -0.46 + r * 0.1], face);
-      od.rod(
-        [x, -0.04, -0.46 + r * 0.1],
-        [x, -0.075, -0.45 + r * 0.1],
-        0.004,
+      od.add(new T.CylinderGeometry(0.004, 0.004, 0.006, 8), m.metal, [x, -0.038, -0.46 + r * 0.1]);
+      const bat = od.add(
+        new T.CylinderGeometry(0.0024, 0.0015, 0.017, 8),
         r === 2 ? od.red : m.metal,
+        [x, -0.048, -0.457 + r * 0.1],
       );
+      bat.rotation.x = 0.35;
     }
+  // Quadrant plate with the two power control lever slots and their detents.
+  od.box([0.3, 0.012, 0.22], [0, -0.034, 0.42], face);
+  for (const x of [-0.06, 0.06]) {
+    od.box([0.012, 0.004, 0.16], [x, -0.041, 0.42], od.dark);
+    // Facing down, read with the nose up the page.
+    for (const [zz, label] of [
+      [0.36, 'OFF'],
+      [0.42, 'IDLE'],
+      [0.48, 'FLY'],
+    ])
+      od.text(label, [x + 0.028, -0.0415, zz], 0.0065, 0, od.ivory).rotation.set(Math.PI / 2, 0, 0);
+  }
+  for (const x of [-0.13, 0.13]) {
+    // ENG EMER OFF T-handles at the quadrant's outer corners.
+    od.add(new T.CylinderGeometry(0.005, 0.005, 0.03, 10), m.metal, [x, -0.055, 0.5]);
+    od.box([0.05, 0.014, 0.018], [x, -0.074, 0.5], od.red);
+  }
   od.finish();
+  // ENG 1 and ENG 2 POWER CONT levers (OFF / IDLE / FLY), moving together as the engine master:
+  // forward is FLY. The levers hang from the quadrant, so their rest pose turns them upside down.
+  for (const [x, label] of [
+    [0.06, 'ENG 1'],
+    [-0.06, 'ENG 2'],
+  ]) {
+    const lever = group(og, `UH60-power-lever-${label.at(-1)}`, [x, -0.04, 0.42]);
+    lever.rotation.x = Math.PI;
+    const lk = detailKit(lever, lever.name);
+    powerControlLever(lk, parts, 0.085);
+    // On the grip's aft face, upright to the pilot (the lever frame is upside down).
+    lk.text(label, [0, 0.093, 0.0175], 0.0055, 0, lk.ivory).rotation.set(0, 0, Math.PI);
+    lk.finish();
+    lever.userData.aircraftControl = {
+      action: 'engine',
+      motion: { property: 'rotation', axis: 'x', scale: -0.7, offset: 0.35 },
+    };
+  }
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  return { nodes: ['cockpit'], bindings, derived };
 }
 
 /** Index of the +X side's upper corner in `section` rings (its mirror is ring length - 5). */

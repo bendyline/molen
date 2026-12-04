@@ -1,0 +1,181 @@
+{
+  "id": "shijiazhuang_tv_tower",
+  "assetId": "molen.worldgen.structure.shijiazhuang_tv_tower",
+  "title": "Shijiazhuang TV Tower",
+  "category": "broadcast tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 114.5278167,
+    "latitude": 38.0210583
+  },
+  "visualBrief": "A tall steel broadcasting tower with tapered lattice supports, two metallic observation pods and a long broadcasting mast.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z is the draft front axis. Confirm support rotation and paths in Century Park against native vector and ground data."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 280,
+    "observationPods": 2
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://en.wikipedia.org/wiki/Shijiazhuang_TV_Tower",
+    "https://www.ly.com/scenery/BookSceneryTicket_31916.html",
+    "https://www.sohu.com/a/592709444_121106842",
+    "https://www.wikidata.org/wiki/Q7496508",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      114.5278167,
+      38.0210583
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.wikidata.org/wiki/Q7496508",
+    "sourceDocument": "site-reference.json",
+    "note": "The published coordinates identify the broadcasting tower inside Century Park and distinguish it from other radio or utility structures."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ww/wwc/shijiazhuang_tv_tower/models/shijiazhuang-tv-tower.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "support": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.84
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.79
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_stainless",
+            "roughness": 0.83
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "lattice-pods-and-antenna",
+      "position": [
+        164,
+        118,
+        338
+      ],
+      "lookAt": [
+        0,
+        128,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "lower-observation-pod",
+      "position": [
+        49,
+        12,
+        88
+      ],
+      "lookAt": [
+        0,
+        55,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "upper-gem-and-mast",
+      "position": [
+        -100,
+        216,
+        -208
+      ],
+      "lookAt": [
+        0,
+        194,
+        0
+      ],
+      "fov": 49
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    46.82621765136719,
+    280,
+    46.82621765136719
+  ],
+  "actualBounds": {
+    "min": [
+      -23.413108825683594,
+      0,
+      -23.413108825683594
+    ],
+    "max": [
+      23.413108825683594,
+      280,
+      23.413108825683594
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4732,
+    "vertices": 9262,
+    "materials": 5,
+    "bytes": 393468,
+    "sha256": "sha256:da8f2d8fcdbc05acc219301ce7ca5e720a130a04a9576e147fdf4d647e0e6a5e"
+  }
+}

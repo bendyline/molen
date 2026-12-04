@@ -1,0 +1,124 @@
+{
+  "id": "aria_resort_casino",
+  "assetId": "molen.worldgen.structure.aria_resort_casino",
+  "title": "ARIA Resort & Casino",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1770583,
+    "latitude": 36.1078194
+  },
+  "visualBrief": "Two counterpoised curved wings · Unequal glass tower crests · Sweeping low lobby and porte-cochère",
+  "size": [
+    417.8769989013672,
+    184.78400003910065,
+    383.9709930419922
+  ],
+  "actualBounds": {
+    "min": [
+      -298.0090026855469,
+      -1.784000039100647,
+      -245.25999450683594
+    ],
+    "max": [
+      119.86799621582031,
+      183,
+      138.71099853515625
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://www.archdaily.com/910977/aria-resort-and-casino-pelli-clarke-pelli-architects",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.openstreetmap.org/way/52175576",
+    "https://aria.mgmresorts.com/content/dam/MGM/aria/property-maps/aria-property-map.pdf"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1770583,
+      36.1078194
+    ],
+    "heading": 1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Retained W52175576 podium and its five W134930088–W134930092 hotel and connector ways.",
+    "terrainElevation": 647.3,
+    "terrainBasis": "Standard World Explorer at the retained site, using original effective zoom-14 relief.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/aria_resort_casino/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "caps": {
+      "district": {
+        "triangles": 4000,
+        "errorMeters": 1.5,
+        "prune": true
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Mapped podium shells and hotel volumes preserve the native tram station edge, nearby buildings and subgrade deliveries tunnel. Curtain-wall panels and entrances are approximate."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        47,
+        5,
+        138
+      ],
+      "lookAt": [
+        -12,
+        26,
+        28
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4045,
+    "vertices": 8333,
+    "materials": 5,
+    "bytes": 351744,
+    "sha256": "sha256:64ed65f5cea3c1b50daa2b563095c8570ed831745a78eb543c882996b0239981"
+  }
+}

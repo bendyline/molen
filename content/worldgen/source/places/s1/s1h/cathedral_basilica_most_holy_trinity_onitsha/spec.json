@@ -1,0 +1,368 @@
+{
+  "id": "cathedral_basilica_most_holy_trinity_onitsha",
+  "assetId": "molen.worldgen.structure.cathedral_basilica_most_holy_trinity_onitsha",
+  "title": "Cathedral Basilica of the Most Holy Trinity",
+  "wikidataId": "Q5052196",
+  "category": "cathedral",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.77699,
+    "latitude": 6.16121
+  },
+  "visualBrief": "Grey masonry basilica with a central bell tower above the rose window, three round-arched portals and a broad warm stone stair.",
+  "sourceFacts": {
+    "heightMeters": 36.6,
+    "approximateMappedLengthMeters": 68.6,
+    "constructionStartYear": 1930,
+    "constructionEndYear": 1935,
+    "minorBasilicaYear": 2007
+  },
+  "actualBounds": {
+    "min": [
+      -16.799999237060547,
+      -2.4275810718536377,
+      -34
+    ],
+    "max": [
+      16.899999618530273,
+      36.599998474121094,
+      40.900001525878906
+    ]
+  },
+  "size": [
+    33.69999885559082,
+    39.02757954597473,
+    74.9000015258789
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces west-northwest out of the principal basilica portals",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.fides.org/en/news/12332-AFRICA_NIGERIA_The_Cathedral_of_the_Most_Holy_Trinity_of_Onitsha_becomes_Nigeria_s_first_Minor_Basilica",
+    "https://en.wikipedia.org/wiki/Cathedral_Basilica_of_the_Most_Holy_Trinity,_Onitsha",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_Basilica_Onitsha.jpg",
+    "https://commons.wikimedia.org/wiki/File:Basilica_Cathedral_of_the_Most_Holy_Trinity_Onitsha.jpg",
+    "https://www.openstreetmap.org/way/669486591",
+    "https://whc.unesco.org/en/statesparties/ng/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      6.77699,
+      6.16121
+    ],
+    "heading": -1.7313669192299608,
+    "elevationMeters": 42.457376,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/669486591",
+    "note": "OSM way 669486591 maps the basilica. A chord from round eastern apse tip 6269367352 to the midpoint of western front projection nodes 6269367358 and 6269367357 signs the nave toward the observed main entrance. Local +Z faces 279.20 degrees compass."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/s1/s1h/cathedral_basilica_most_holy_trinity_onitsha/models/holy-trinity-basilica.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "tiles": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "step": {
+        "slot": "foundation",
+        "graph": "clay_fired",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.68,
+        "metallic": 0.18
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.32,
+        "metallic": 0.12
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.8,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "tiles": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "clay_fired",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.12
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.8,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "tiles": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "clay_fired",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.12
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.8,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "tiles": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "clay_fired",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.68,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.32,
+            "metallic": 0.12
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.8,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The tower and cross height is estimated from exterior photographs. The stretch of the nave follows the open mapped outline.",
+    "The church exterior, aisles, front apron and apse are represented. The tombs, independent sculptures, landscaping and interiors are outside the recipe.",
+    "The retained map establishes the signed axis and lower footprint. The archive elevation informs the representative stairs, paving and side footings."
+  ],
+  "qaCameras": [
+    {
+      "name": "western-portal-and-tower",
+      "position": [
+        35,
+        19,
+        81
+      ],
+      "lookAt": [
+        0,
+        15,
+        11
+      ],
+      "fov": 49
+    },
+    {
+      "name": "nave-and-apse-roofs",
+      "position": [
+        -41,
+        77,
+        30
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "apse-and-aisles",
+      "position": [
+        -41,
+        23,
+        -68
+      ],
+      "lookAt": [
+        0,
+        12,
+        -3
+      ],
+      "fov": 53
+    },
+    {
+      "name": "stair-and-rose-window",
+      "position": [
+        10,
+        4.6,
+        61
+      ],
+      "lookAt": [
+        0,
+        13,
+        31.5
+      ],
+      "fov": 66
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4940,
+    "vertices": 9582,
+    "materials": 7,
+    "bytes": 408456,
+    "sha256": "sha256:3446ec63c720a4dac7fa19ce0f7e4e8c691d5db0b6e4036c233c58c7a637c34e"
+  }
+}

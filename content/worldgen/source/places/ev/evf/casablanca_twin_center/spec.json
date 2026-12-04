@@ -1,0 +1,200 @@
+{
+  "id": "casablanca_twin_center",
+  "assetId": "molen.worldgen.structure.casablanca_twin_center",
+  "title": "Casablanca Twin Center",
+  "category": "office and hotel towers",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -7.63229,
+    "latitude": 33.58658
+  },
+  "visualBrief": "Two 115 m off-white staggered towers meet at a glazed retail podium, with repetitive window bays, pierced upper bands and blue-glazed crown strips.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Local +Z shows the glazed mall front and white towers. The named OSM tourism pin differs from the Wikidata point by about 61 m. Resolve the two bases, podium fit and orientation in native maps before using this anchor."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 115,
+    "floorsPerTower": 28
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://visitcasablanca.ma/en/pois/twin-center/",
+    "https://archinect.com/ricardo_bofill_taller_arquitectura/project/casablanca-twin-center",
+    "https://www.archilovers.com/projects/69345/casablanca-twin-center.html",
+    "https://mapcarta.com/17432488",
+    "https://www.wikidata.org/wiki/Q2743636"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -7.63229,
+      33.58658
+    ],
+    "heading": 0.23,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/17432488",
+    "sourceDocument": "site-reference.json",
+    "note": "Local +Z shows the glazed mall front and white towers. The named OSM tourism pin differs from the Wikidata point by about 61 m. Resolve the two bases, podium fit and orientation in native maps before using this anchor. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ev/evf/casablanca_twin_center/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "stucco": {
+        "graph": "stucco",
+        "slot": "wall",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "trim",
+        "roughness": 0.84,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "cool glazing",
+        "slot": "window",
+        "roughness": 0.27,
+        "metallic": 0.15
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "stucco": {
+            "graph": "stucco",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "cool glazing",
+            "slot": "window",
+            "roughness": 0.27,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        138,
+        84,
+        204
+      ],
+      "lookAt": [
+        0,
+        54,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -139,
+        92,
+        -194
+      ],
+      "lookAt": [
+        0,
+        54,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        65,
+        101,
+        89
+      ],
+      "lookAt": [
+        0,
+        94,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    87,
+    115,
+    53
+  ],
+  "actualBounds": {
+    "min": [
+      -44,
+      0,
+      -27
+    ],
+    "max": [
+      43,
+      115,
+      26
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3168,
+    "vertices": 6328,
+    "materials": 4,
+    "bytes": 268508,
+    "sha256": "sha256:c559dd1d0dfdb7e95a9e17d940af61e81fb83b9f68344f2a5ae6f079d24fd80b"
+  }
+}

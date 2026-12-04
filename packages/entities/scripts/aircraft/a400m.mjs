@@ -3,6 +3,19 @@
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { smoothSurface } from '../surface-normals.mjs';
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import { cockpitBulkhead, cockpitLiner } from './cockpit-fit.mjs';
+import {
+  bar,
+  flapSelectorGeometry,
+  lathe,
+  leverGeometry,
+  loftUp,
+  partPalette,
+  place,
+  roundedBox,
+  contour as superEllipse,
+  tube,
+} from './cockpit-parts.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -38,7 +51,8 @@ const rect = (x, y, w, h, z) => [
   [x + w / 2, y + h / 2, z],
   [x - w / 2, y + h / 2, z],
 ];
-function hinge(root, name, stations, material, bindings, source, scale) {
+/** A hinged surface. `fittings(d)` draws what rides on it, in airframe coordinates. */
+function hinge(root, name, stations, material, bindings, source, scale, fittings) {
   const a = stations[0],
     b = stations.at(-1),
     mount = group(root, `${name}-mount`, a.slice(0, 3)),
@@ -53,6 +67,7 @@ function hinge(root, name, stations, material, bindings, source, scale) {
     temp = new T.Group(),
     d = detailKit(temp, name);
   wing(d, stations, material);
+  fittings?.(d);
   d.finish();
   for (const n of [...temp.children]) {
     n.traverse((m) => {
@@ -89,10 +104,10 @@ export function buildA400M(s) {
   const stations = [
     [172, 0.025, 267, 264],
     [185, 0.65, 278, 249],
-    [200, 1.15, 286, 231],
-    [218, 1.32, 291, 216],
-    [239, 1.87, 295, 211],
-    [259, 2.32, 297, 210],
+    [200, 1.2, 284, 233],
+    [218, 1.45, 291, 216],
+    [239, 2.0, 295, 211],
+    [259, 2.42, 297, 210],
     [285, 2.75, 300, 209],
     [330, 2.82, 300, 209],
     [390, 2.82, 300, 205],
@@ -107,10 +122,14 @@ export function buildA400M(s) {
   ];
   // Round Atlas section (head-on photographs): a round nose and barrel; aft of the sponsons the
   // lower body flattens into the broad loading ramp. Index order is unchanged.
-  const section = (i, w, bottom, top) => {
+  // `dense` samples the same contour at twice the points (the shell's points stay at even indices)
+  // for the radome, whose round outline the 14-point shell ring would facet into a V.
+  const section = (i, w, bottom, top, dense = false) => {
     const [crown, belly, k] =
         i < 3
-          ? [2.15, 2.3, 0.45]
+          ? i === 2
+            ? [2.7, 2.0, 0.56]
+            : [2.15, 2.3, 0.45]
           : i < 6
             ? [i < 5 ? 2.9 : 2.65, 2.4, 0.45]
             : i < 11
@@ -125,11 +144,21 @@ export function buildA400M(s) {
         w * Math.pow(Math.sin(a), 2 / belly),
         mid - (mid - bottom) * Math.pow(Math.cos(a), 2 / belly),
       ],
-      right = [up(0), up(0.5), up(0.98), up(1.42), down(1.42), down(0.98), down(0.5), down(0)];
+      // Over the flight deck the first section line (the post between the front pane and the
+      // opening side window) sits further outboard, so the pilot's level line of sight passes
+      // through the wide front pane, as in the head-on photographs, not along the post.
+      shoulder = i >= 2 && i <= 5 ? 0.62 : 0.5,
+      right = dense
+        ? [
+            ...[0, shoulder / 2, shoulder, (shoulder + 0.98) / 2, 0.98, 1.2, 1.42].map(up),
+            [w, mid],
+            ...[1.42, 1.2, 0.98, 0.74, 0.5, 0.25, 0].map(down),
+          ]
+        : [up(0), up(shoulder), up(0.98), up(1.42), down(1.42), down(0.98), down(0.5), down(0)];
     return [
       ...right,
       ...right
-        .slice(1, 7)
+        .slice(1, right.length - 1)
         .map(([x, y]) => [-x, y])
         .reverse(),
     ];
@@ -372,47 +401,46 @@ export function buildA400M(s) {
         [1.82, 0.86],
       ],
     ]);
-    glazePatch(4, 1, 1, 1, side, [
+    // One long rear side window beside the pilot, about as long as the opening window ahead of it
+    // and its front edge raked the same way (nose photograph); it replaces two small square panes.
+    glazePatch(4, 1, 1, 2, side, [
       [
-        [0.1, 0.1],
-        [0.1, 0.9],
-        [0.92, 0.9],
-        [0.92, 0.1],
-      ],
-    ]);
-    glazePatch(5, 1, 1, 1, side, [
-      [
-        [0.1, 0.05],
-        [0.1, 0.4],
-        [0.88, 0.4],
-        [0.88, 0.05],
+        [0.06, 0.1],
+        [0.06, 1.42],
+        [0.82, 1.32],
+        [0.82, 0.28],
       ],
     ]);
     const wiper = (t) => {
       const q = lerp([0.12, 0.34], [0.98, 0.58], t);
       return new T.Vector3(...front.at(...q)).addScaledVector(front.normal(...q), 0.02).toArray();
     };
-    d.rod(wiper(0.15), wiper(0.55), 0.015, dark);
-    d.rod(wiper(0.55), wiper(0.9), 0.012, dark);
+    d.rod(wiper(0.15), wiper(0.55), 0.009, dark);
+    d.rod(wiper(0.55), wiper(0.9), 0.007, dark);
   }
-  // Blunt black radome: an elliptical dome on the radome joint ring (photographs), keeping the
-  // drawing's tip position.
+  // Black radome: a blunt ogive on the broad-topped joint ring (side and head-on photographs), its
+  // tip below the joint's centre, keeping the drawing's tip position.
+  // The base keeps the shell ring's facets (midpoints on its edges) so the joint stays closed.
   const base = rings[2],
     tipY = (rings[0].points[0][1] + rings[0].points[7][1]) / 2,
-    baseY = (base.points[0][1] + base.points[7][1]) / 2;
+    baseY = (base.points[0][1] + base.points[7][1]) / 2,
+    [, radomeW, radomeB, radomeT] = stations[2],
+    curve = section(2, radomeW, sy(radomeB), sy(radomeT), true),
+    joint = base.points.flatMap((q, j) => [q, lerp(q, base.points[(j + 1) % 14], 0.5)]);
   loft(
     d,
     [
-      rings[0],
-      ...[0.02, 0.08, 0.2, 0.38, 0.6, 0.8].map((f) => {
-        const s = Math.sqrt(1 - (1 - f) * (1 - f)),
+      // The tip closes on a point: the drawing's 5 cm tip ring left a hole into the cabin.
+      { z: rings[0].z, points: curve.map(() => [0, tipY]) },
+      ...[0.02, 0.06, 0.13, 0.22, 0.34, 0.48, 0.64, 0.8, 0.92].map((f) => {
+        const s = Math.pow(1 - (1 - f) * (1 - f), 0.62),
           y = tipY + (baseY - tipY) * f;
         return {
           z: rings[0].z + (base.z - rings[0].z) * f,
-          points: base.points.map(([x, yy]) => [x * s, y + (yy - baseY) * s]),
+          points: curve.map(([x, yy]) => [x * s, y + (yy - baseY) * s]),
         };
       }),
-      base,
+      { z: base.z, points: joint },
     ],
     dark,
     { caps: false },
@@ -423,9 +451,35 @@ export function buildA400M(s) {
     0.012,
     seam,
   );
-  // Refuelling probe and subtle roof fittings.
-  d.rod([0.77, 6.06, 18.2], [0.77, 6.45, 20.3], 0.052, paint);
-  d.rod([0.77, 6.45, 20.3], [0.77, 6.22, 22.35], 0.04, metal);
+  // Fixed refuelling probe (head-on and nose photographs): a long roof fairing left of the crown
+  // behind the side windows, then a straight tapered tube rising about 21 degrees, canted a little
+  // outboard, its nozzle ahead of the windscreen and well above the roof.
+  {
+    const from = new T.Vector3(0.92, 6.14, 17.5),
+      axis = new T.Vector3(1.2, 7.6, 21.3).sub(from),
+      turn = new T.Quaternion().setFromUnitVectors(
+        new T.Vector3(0, 1, 0),
+        axis.clone().normalize(),
+      ),
+      tube = (r0, r1, f0, f1, material) => {
+        const a = from.clone().addScaledVector(axis, f0),
+          b = from.clone().addScaledVector(axis, f1);
+        d.add(
+          new T.CylinderGeometry(r1, r0, a.distanceTo(b), 16).applyQuaternion(turn),
+          material,
+          a.add(b).multiplyScalar(0.5).toArray(),
+        );
+      };
+    d.add(
+      new T.SphereGeometry(1, 16, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.27, 0.3, 1.7),
+      paint,
+      [0.92, 6.07, 16.95],
+    );
+    tube(0.16, 0.13, 0, 0.36, paint);
+    tube(0.115, 0.09, 0.36, 0.94, paint);
+    tube(0.065, 0.055, 0.94, 1, metal);
+    ellipsoid(d, from.clone().add(axis).toArray(), [0.05, 0.05, 0.05], dark, 10);
+  }
   for (const z of [13, 1, -8])
     sheet(
       d,
@@ -443,16 +497,17 @@ export function buildA400M(s) {
     loft(
       d,
       [
-        [9.8, 0.12, 1.75, 0.12],
-        [8.1, 0.82, 1.75, 0.68],
-        [4.3, 1.08, 1.72, 0.9],
-        [-0.8, 1.04, 1.75, 0.6],
-        [-2.9, 0.62, 2.0, 0.36],
+        [9.8, 0.14, 1.75, 0.14],
+        [8.1, 0.92, 1.75, 0.7],
+        [4.3, 1.2, 1.72, 0.9],
+        [-0.8, 1.16, 1.75, 0.62],
+        [-2.9, 0.7, 2.0, 0.36],
         [-3.8, 0.1, 2.2, 0.06],
       ].map(([z, r, y, h]) => ({
         z,
+        // As wide as the outer main wheels (head-on photographs show them bulging past the body).
         points: Array.from({ length: 16 }, (_, i) => [
-          side * (2.25 + Math.sin((i * Math.PI) / 8) * r),
+          side * (2.4 + Math.sin((i * Math.PI) / 8) * r),
           y + Math.cos((i * Math.PI) / 8) * h,
         ]),
       })),
@@ -473,6 +528,14 @@ export function buildA400M(s) {
       b = ws[i + 1],
       t = (x - a[0]) / (b[0] - a[0]);
     return a.map((v, k) => (k === 0 ? x : v + (b[k] - v) * t));
+  };
+  // The wing's upper skin at span x and station zz, as `wing` draws the fixed panel: full
+  // section height a quarter of the way back, 0.52 of it at three quarters, none at either edge.
+  const wingTop = (x, zz) => {
+    const [, y, le, te, h] = interpolate(x),
+      g = Math.min(1, Math.max(0, (le - zz) / ((le - te) * 0.73))),
+      rise = g < 0.25 ? g / 0.25 : g < 0.75 ? 1 - 0.96 * (g - 0.25) : (0.52 * (1 - g)) / 0.25;
+    return y + h * rise;
   };
   for (const side of [-1, 1]) {
     wing(
@@ -497,34 +560,61 @@ export function buildA400M(s) {
         bindings,
         kind === 'flap' ? 'flapPosition' : 'rollInput',
         kind === 'flap' ? -0.6 * side : -0.35,
+        // Track fairings ride on the flap, its trailing edge sunk in each one. They were fixed
+        // pods 4 cm under the flap, touching nothing, and stayed behind when the flap went down.
+        kind === 'flap'
+          ? (fd) => {
+              for (const x of [4.3, 8.8, 13.3, 16.3].filter((x) => x > lo && x < hi)) {
+                const a = interpolate(x);
+                ellipsoid(fd, [side * x, a[1] - 0.13, a[3] - 0.25], [0.1, 0.17, 0.75], paint, 12);
+              }
+            }
+          : undefined,
       );
     }
-    for (const x of [4.3, 8.8, 13.3, 16.3]) {
-      const a = interpolate(x);
-      ellipsoid(d, [side * x, a[1] - 0.2, a[3] - 0.25], [0.1, 0.17, 0.75], paint, 12);
-    }
+    // Seam lines lie half sunk in the upper skin. The spanwise ones ran at 0.8 of the section
+    // height, up to 0.2 m above the skin near the hinge line; the chordwise ones were single
+    // straight rods from above the leading edge to above the flap.
     for (const f of [0.12, 0.47, 0.71])
       outline(
         d,
-        ws.map(([x, y, le, te, h]) => [side * x, y + h * 0.8 + 0.008, le + (te - le) * f]),
+        ws.map(([x, , le, te]) => {
+          const zz = le + (te - le) * f;
+          return [side * x, wingTop(x, zz) + 0.004, zz];
+        }),
         0.009,
         seam,
         false,
       );
     for (const x of [6.85, 12.85, 18.2]) {
-      const a = interpolate(x);
-      d.rod(
-        [side * x, a[1] + a[4] + 0.01, a[2] - 0.4],
-        [side * x, a[1] + a[4] * 0.6 + 0.01, a[3] + 0.35],
+      const [, , le, te] = interpolate(x),
+        chord = (le - te) * 0.73;
+      outline(
+        d,
+        [le - 0.4, le - chord * 0.25, le - chord * 0.75, le - chord + 0.03].map((zz) => [
+          side * x,
+          wingTop(x, zz) + 0.004,
+          zz,
+        ]),
         0.008,
         seam,
+        false,
       );
     }
     ellipsoid(d, [side * 21.16, 5.17, 2.75], [0.04, 0.045, 0.12], side > 0 ? d.red : d.green, 10);
   }
   // Tall swept fin and almost level T-tail; dimensions estimated from the manufacturer views.
+  // The fin's forward foot starts 0.1 m inside the crown: at its old height it overhung the
+  // falling crown by up to 0.14 m, with sky under the first 2 m of the fin.
+  const finFoot = -8.75,
+    footRing = rings.findIndex((r) => r.z < finFoot),
+    footCrown =
+      rings[footRing - 1].points[0][1] +
+      ((rings[footRing].points[0][1] - rings[footRing - 1].points[0][1]) *
+        (rings[footRing - 1].z - finFoot)) /
+        (rings[footRing - 1].z - rings[footRing].z);
   const fin = [
-      [0, 6.75, -8.75],
+      [0, footCrown - 0.1, finFoot],
       [0, 7.4, -9.85],
       [0, 14.7, -14.1],
       [0, 13.68, -19.6],
@@ -618,21 +708,61 @@ export function buildA400M(s) {
       z = outer ? 9.3 : 11.0,
       hand = outer ? Math.sign(x) : -Math.sign(x),
       id = `engine-${i + 1}`;
-    const nr = [
-      [z - 0.12, 0.52, cy, 0.56],
-      [z - 0.7, 0.7, cy - 0.14, 0.89],
-      [z - 2, 0.78, cy - 0.07, 0.98],
-      [z - 3.7, 0.65, cy + 0.17, 0.83],
-      [z - 5.2, 0.34, cy + 0.4, 0.34],
-      [z - 5.55, 0.12, cy + 0.48, 0.12],
-    ].map(([zz, rx, y, ry]) => ({
-      z: zz,
-      points: Array.from({ length: 20 }, (_, j) => [
-        x + Math.sin((j * Math.PI) / 10) * rx,
-        y + Math.cos((j * Math.PI) / 10) * ry,
-      ]),
-    }));
+    const rows = [
+        [z - 0.12, 0.52, cy, 0.56],
+        [z - 0.7, 0.7, cy - 0.14, 0.89],
+        [z - 2, 0.78, cy - 0.07, 0.98],
+        [z - 3.7, 0.65, cy + 0.17, 0.83],
+        [z - 5.2, 0.34, cy + 0.4, 0.34],
+        [z - 5.55, 0.12, cy + 0.48, 0.12],
+      ],
+      nr = rows.map(([zz, rx, y, ry]) => ({
+        z: zz,
+        points: Array.from({ length: 20 }, (_, j) => [
+          x + Math.sin((j * Math.PI) / 10) * rx,
+          y + Math.cos((j * Math.PI) / 10) * ry,
+        ]),
+      }));
     loft(d, nr, paint, { caps: false });
+    // The nacelle hangs from the wing on a saddle fairing: it rises from the cowl's top line to
+    // the leading edge and runs back under the wing, sunk in both, to a point behind the jet
+    // pipe. The nacelle used to pass 0.2 m under the wing and touch nothing.
+    {
+      const [, wy, le, te, wh] = interpolate(Math.abs(x)),
+        chord = (le - te) * 0.73,
+        quarter = le - chord * 0.25,
+        tail = rows[4][0],
+        // The wing's lower skin behind its quarter chord, and the nacelle's top line.
+        under = (zz) => wy - wh * (0.65 - (0.29 * (quarter - zz)) / (chord * 0.5)),
+        crown = (zz) => {
+          let k = 0;
+          while (k < rows.length - 2 && zz < rows[k + 1][0]) k++;
+          const [za, , ya, ha] = rows[k],
+            [zb, , yb, hb] = rows[k + 1];
+          return ya + ha + ((yb + hb - ya - ha) * (za - zz)) / (za - zb);
+        };
+      loft(
+        d,
+        [
+          [le + 0.95, 0.2, crown(le + 0.95) - 0.3, crown(le + 0.95) - 0.04],
+          [le, 0.36, crown(le) - 0.3, wy],
+          [quarter, 0.4, crown(quarter) - 0.3, wy - wh * 0.65 + 0.07],
+          [tail, 0.26, crown(tail) - 0.3, under(tail) + 0.06],
+          [tail - 0.55, 0.05, under(tail - 0.55) - 0.1, under(tail - 0.55) + 0.05],
+        ].map(([zz, w, y0, y1]) => ({
+          z: zz,
+          points: Array.from({ length: 16 }, (_, j) => {
+            const s = Math.sin((j * Math.PI) / 8),
+              c = Math.cos((j * Math.PI) / 8);
+            return [
+              x + Math.sign(s) * w * Math.pow(Math.abs(s), 0.7),
+              (y0 + y1) / 2 + ((Math.sign(c) * (y1 - y0)) / 2) * Math.pow(Math.abs(c), 0.7),
+            ];
+          }),
+        })),
+        paint,
+      );
+    }
     ellipsoid(d, [x, cy - 0.6, z - 0.2], [0.37, 0.28, 0.09], dark, 20);
     d.ring(0.25, 0.022, [x, cy - 0.63, z - 0.14], metal);
     d.add(new T.CircleGeometry(0.26, 20).rotateY(Math.PI), dark, [x, cy + 0.37, z - 5.22]);
@@ -716,6 +846,8 @@ export function buildA400M(s) {
       dd = detailKit(g, g.name);
     for (const z of [6.1, 4.58, 3.06]) {
       for (const dx of [-0.31, 0.31]) wheel(dd, side * 3.12 + dx, 0.52, z, 0.52, 0.31);
+      // The axle through both hubs: each wheel used to stand 8 cm clear of the leg between them.
+      dd.rod([side * 3.12 - 0.47, 0.52, z], [side * 3.12 + 0.47, 0.52, z], 0.05, metal);
       dd.rod([side * 3.12, 0.52, z], [side * 2.65, 2, z + 0.2], 0.071, metal);
       dd.rod([side * 2.8, 1.45, z + 0.1], [side * 2.55, 1.9, z - 0.7], 0.04, metal);
       dd.box([0.034, 0.52, 1.15], [side * 3.53, 1.45, z], paint);
@@ -728,10 +860,27 @@ export function buildA400M(s) {
   }
   const ng = group(root, 'A400-nose-gear', [0, 0, 17.52]),
     nd = detailKit(ng, ng.name);
+  // The belly at half-breadth x and station z, on the shell's keel facet.
+  const keel = (x, z) => {
+    let i = 0;
+    while (i < rings.length - 2 && z < rings[i + 1].z) i++;
+    const t = (rings[i].z - z) / (rings[i].z - rings[i + 1].z),
+      low = lerp(rings[i].points[7], rings[i + 1].points[7], t),
+      chine = lerp(rings[i].points[6], rings[i + 1].points[6], t);
+    return low[1] + ((chine[1] - low[1]) * x) / chine[0];
+  };
+  // The bay doors hang from the belly, their hinge edge 3 cm inside the skin and sloped with
+  // it. They were level plates whose top edge stopped 0.1 to 0.25 m under the rising belly.
+  const doorAft = keel(0.4, 17.52 - 0.825),
+    doorFore = keel(0.4, 17.52 + 0.425);
   for (const side of [-1, 1]) {
     wheel(nd, side * 0.25, 0.405, 0, 0.405, 0.22);
     nd.rod([side * 0.16, 0.41, 0], [side * 0.1, 0.95, -0.08], 0.034, metal);
-    nd.box([0.025, 0.38, 1.25], [side * 0.4, 1.02, -0.2], paint);
+    nd.box(
+      [0.025, 0.45, 1.25],
+      [side * 0.4, (doorAft + doorFore) / 2 - 0.195, -0.2],
+      paint,
+    ).rotation.x = -Math.atan2(doorFore - doorAft, 1.25);
   }
   nd.rod([0, 0.75, 0], [0, 1.75, -0.18], 0.06, metal);
   nd.rod([0, 1.2, -0.1], [0, 1.5, -0.7], 0.035, metal);
@@ -778,7 +927,9 @@ export function buildA400M(s) {
         0.022,
         metal,
       );
-      d.text('EXIT', skin(side, y + 0.68, z, 0.025), 0.09, (side * Math.PI) / 2, d.ivory);
+      // Lettering and the port rims below lie within a finger of the skin; at 2.5 and 3.5 cm
+      // they stood clear of it.
+      d.text('EXIT', skin(side, y + 0.68, z, 0.012), 0.09, (side * Math.PI) / 2, d.ivory);
     }
     for (const [z, y] of [
       [13.2, 3.45],
@@ -787,9 +938,9 @@ export function buildA400M(s) {
       d.add(
         new T.CircleGeometry(0.18, 24).rotateY((side * Math.PI) / 2),
         dark,
-        skin(side, y, z, 0.025),
+        skin(side, y, z, 0.02),
       );
-      d.ring(0.19, 0.015, skin(side, y, z, 0.035), metal, 'x');
+      d.ring(0.19, 0.015, skin(side, y, z, 0.028), metal, 'x');
     }
     outline(
       d,
@@ -849,11 +1000,17 @@ export function buildA400M(s) {
       .map((j) => [bring[j][0] * 0.95, bmid + (bring[j][1] - bmid) * 0.97, bz])
       .filter((q) => q[1] > 2.65);
   bulkhead.push([bulkhead.at(-1)[0] * 0.94, 2.6, bz], [bulkhead[0][0] * 0.94, 2.6, bz]);
-  const interior = cockpit(root, { paint, dark, metal, glass, bulkhead });
+  const { stations: controlStations, ...interior } = cockpit(root, {
+    paint,
+    dark,
+    metal,
+    glass,
+    bulkhead,
+  });
   cleanGeometry(root);
   return {
     root,
-    frame: a400Frame(),
+    frame: { ...a400Frame(), controlStations },
     enginePoints,
     visual: { rotors, gearNodes: [], flaps: [], ailerons: [], animation: { bindings }, interior },
     modelSignals: {
@@ -883,6 +1040,8 @@ function cockpit(root, m) {
       side: T.DoubleSide,
       roughness: 0.1,
     });
+  // Control parts share the library's rubber/alloy finishes, on this deck's own panel gray.
+  const P = partPalette({ panel: face });
   const sources = Object.fromEntries(
     ['airspeed', 'pitch', 'roll', 'yaw', 'verticalSpeed', 'gearPosition', 'flapPosition'].map(
       (k) => [
@@ -969,8 +1128,8 @@ function cockpit(root, m) {
   for (const [i, x] of screenXs.entries()) {
     sheet(
       d,
-      rect(x, y, w + 0.035, h + 0.03, z - 0.006),
-      m.dark,
+      rect(x, y, w + 0.045, h + 0.045, z - 0.006),
+      black,
       [0, 0, -1],
       [rect(x, y, w, h, z - 0.006)],
     );
@@ -1106,25 +1265,26 @@ function cockpit(root, m) {
       [1.05, 5.03, 20.1],
       [-1.05, 5.03, 20.1],
     ],
-    m.dark,
+    black,
     [0, 1, 0.34],
   );
   const banks = group(cabin, 'A400-glareshield-controls', [0, 5.17, 19.53]);
   banks.rotation.x = 0.7;
   const bd = detailKit(banks, banks.name),
     bp = panelTools(bd);
-  bd.box([2.42, 0.19, 0.02], [0, 0, 0.022], m.dark);
+  // ILA 2014 photograph: the hood, the FCU and both EFIS/radio heads are black, with grey keys.
+  bd.box([2.42, 0.19, 0.02], [0, 0, 0.022], black);
   for (const side of [-1, 1]) {
-    bd.box([0.63, 0.19, 0.022], [side * 0.92, 0, 0], face);
+    bd.box([0.63, 0.19, 0.022], [side * 0.92, 0, 0], m.dark);
     bd.box([0.39, 0.044, 0.008], [side * 0.92, 0.03, -0.018], black);
     bd.text('COM --', [side * 0.92, 0.03, -0.025], 0.012, Math.PI, green, 'display');
     for (let j = 0; j < 6; j++)
-      bd.box([0.028, 0.021, 0.008], [side * 0.92 - 0.13 + j * 0.051, -0.025, -0.03], m.dark);
+      bd.box([0.028, 0.021, 0.008], [side * 0.92 - 0.13 + j * 0.051, -0.025, -0.03], face);
     bp.knob(side * 0.92 - 0.27, 0.01, -0.03, 0.024);
     bp.knob(side * 0.92 + 0.27, 0.01, -0.03, 0.024);
-    bd.box([0.2, 0.19, 0.03], [side * 1.19, 0, 0], face);
+    bd.box([0.2, 0.19, 0.03], [side * 1.19, 0, 0], m.dark);
     for (let j = 0; j < 4; j++)
-      bd.box([0.045, 0.03, 0.01], [side * 1.23, 0.07 - j * 0.045, -0.02], m.dark);
+      bd.box([0.045, 0.03, 0.01], [side * 1.23, 0.07 - j * 0.045, -0.02], face);
     bp.knob(side * 1.15, 0, -0.03, 0.022);
   }
   for (const [x, label] of [
@@ -1156,7 +1316,8 @@ function cockpit(root, m) {
     const [low, high, far] = side > 0 ? [rim[1], rim[2], rim[3]] : [rim[0], rim[3], rim[2]];
     outline(d, [low, high, far], 0.005, black, false);
     outline(d, [far, side > 0 ? rim[0] : rim[1]], 0.002, m.dark, false);
-    beveledBox(d, [0.14, 0.09, 0.3], [x, 5.87, eye.z + 0.05], m.dark, 0.015);
+    // The projector hangs 4 cm under the roof facet, which flattens over the outboard post line.
+    beveledBox(d, [0.14, 0.09, 0.3], [x, 5.83, eye.z + 0.05], m.dark, 0.015);
     d.box([0.05, 0.05, 0.05], [outboard, 5.81, eye.z + 0.15], m.dark);
     outline(
       d,
@@ -1191,12 +1352,21 @@ function cockpit(root, m) {
   for (let i = 0; i < 4; i++) {
     const x = 0.12 - i * 0.08;
     td.box([0.023, 0.61, 0.009], [x, 0.36, -0.12], black);
+    // Airbus-style power levers with sculpted grips: the pedestal lies on its back, so each lever
+    // stands up in its own frame.
     const g = group(ped, `A400-throttle-${i + 1}`, [x, 0.28, -0.145]),
-      dd = detailKit(g, g.name);
-    dd.rod([0, 0, 0], [0, 0.08, -0.22], 0.014, m.metal);
-    beveledBox(dd, [0.075, 0.057, 0.055], [0, 0.08, -0.22], m.dark);
-    dd.text(String(i + 1), [0, 0.08, -0.25], 0.012, Math.PI, ink);
+      upright = group(g, `${g.name}-lever`);
+    upright.rotation.x = -Math.PI / 2;
+    const dd = detailKit(upright, g.name);
+    leverGeometry(dd, {
+      style: 'thrust-airbus',
+      height: 0.17,
+      rake: 0.06,
+      side: i < 2 ? 1 : -1,
+      palette: P,
+    });
     dd.finish();
+    td.text(String(i + 1), [x, 0.03, -0.122], 0.014, Math.PI, ink);
     bindings.push({
       node: g.name,
       source: 'power',
@@ -1225,19 +1395,37 @@ function cockpit(root, m) {
         td.box([0.024, 0.018, 0.009], [x - 0.083 + j * 0.042, yy + 0.005, -0.15], black);
     }
   }
-  for (const [x, name, source] of [
-    [0.35, 'speedbrake', 'unavailable'],
-    [-0.35, 'flap', 'flapPosition'],
-  ]) {
-    const g = group(ped, `A400-${name}-lever`, [x, -0.48, -0.16]),
-      dd = detailKit(g, g.name);
-    dd.rod([0, 0, 0], [0, 0.03, -0.15], 0.011, m.metal);
-    dd.box([0.065, 0.03, 0.045], [0, 0.03, -0.15], ink);
-    dd.finish();
-    if (source !== 'unavailable')
-      bindings.push({ node: g.name, source, property: 'rotation', axis: 'x', scale: -0.6 });
-  }
+  // Flap lever in its gate on the right; the speed brake lever and the rotary parking brake (control
+  // stations) left of the power levers, as on Airbus pedestals.
+  td.box([0.018, 0.3, 0.006], [-0.35, -0.48, -0.118], black);
+  td.text('FLAPS', [-0.35, -0.3, -0.122], 0.016, Math.PI, ink);
+  td.box([0.018, 0.18, 0.006], [0.27, 0.38, -0.118], black);
+  td.text('SPEED BRK', [0.27, 0.25, -0.122], 0.013, Math.PI, ink);
+  td.text('PARK BRK', [0.27, 0.505, -0.122], 0.012, Math.PI, ink);
+  const flap = group(ped, 'A400-flap-lever', [-0.35, -0.48, -0.16]),
+    fu = group(flap, `${flap.name}-upright`);
+  fu.rotation.x = -Math.PI / 2;
+  const fl = detailKit(fu, flap.name);
+  flapSelectorGeometry(fl, { style: 'lever', height: 0.09, palette: P });
+  fl.finish();
+  bindings.push({
+    node: flap.name,
+    source: 'flapPosition',
+    property: 'rotation',
+    axis: 'x',
+    scale: -0.6,
+  });
   td.finish();
+  // The black quadrant cheeks either side of the power levers.
+  for (const sx of [-0.148, 0.148])
+    d.add(
+      place(
+        new T.CylinderGeometry(0.15, 0.15, 0.012, 20, 1, false, 0, Math.PI),
+        [sx, 4.6, 18.33],
+        [0, 0, Math.PI / 2],
+      ),
+      black,
+    );
   // Overhead groups follow MOD photograph: fire guards aft; fuel/electric/air schematics forward.
   const over = group(cabin, 'A400-overhead', [0, 5.88, 17.95]);
   over.rotation.x = -Math.PI / 2;
@@ -1272,6 +1460,8 @@ function cockpit(root, m) {
       for (let col = 0; col < cols; col++) {
         const xx = x - ww * 0.32 + (col * ww * 0.64) / (cols - 1),
           y0 = yy + hh * 0.22 - row * hh * 0.26;
+        // The APU master pushbutton (a control station) takes this place.
+        if (label === 'HYD' && row === 2 && col === 2) continue;
         od.box([0.062, 0.043, 0.012], [xx, y0, -0.05], black);
         outline(od, rect(xx, y0, 0.065, 0.046, -0.058), 0.0022, label === 'FIRE' ? ins.red : ink);
         od.rod([xx - 0.018, y0 + 0.008, -0.063], [xx + 0.018, y0 + 0.008, -0.063], 0.0015, ink);
@@ -1286,19 +1476,32 @@ function cockpit(root, m) {
     const x = side * 0.83;
     // Sidestick fixed base/boot and articulated grip.
     d.box([0.3, 0.18, 0.45], [side * 1.34, 4.5, 18.85], face);
-    for (let j = 0; j < 4; j++)
-      beveledBox(
-        d,
-        [0.22 - j * 0.025, 0.025, 0.25 - j * 0.025],
-        [side * 1.34, 4.61 + j * 0.027, 18.85],
-        m.dark,
-        0.008,
-      );
+    // A square bezel and a pleated rubber boot on the side console under the side-stick.
+    d.add(place(roundedBox([0.17, 0.016, 0.2], 0.012, 1), [side * 1.34, 4.598, 18.85]), m.dark);
+    d.add(
+      place(
+        lathe(
+          [
+            [0, 0],
+            [0.065, 0],
+            [0.06, 0.02],
+            [0.045, 0.03],
+            [0.044, 0.05],
+            [0.03, 0.06],
+            [0.028, 0.08],
+            [0.018, 0.105],
+            [0, 0.105],
+          ],
+          16,
+          28,
+        ),
+        [side * 1.34, 4.606, 18.85],
+      ),
+      P.tread,
+    );
     const sg = group(cabin, `A400-stick-${side}`, [side * 1.34, 4.71, 18.85]),
       sd = detailKit(sg, sg.name);
-    sd.rod([0, 0, 0], [0, 0.25, 0.035], 0.032, m.dark);
-    beveledBox(sd, [0.095, 0.14, 0.12], [0, 0.29, 0.03], m.dark);
-    ellipsoid(sd, [side * 0.032, 0.37, 0.02], [0.017, 0.012, 0.017], ins.red, 8);
+    atlasSideStick(sd, P, side);
     sd.finish();
     bindings.push(
       { node: sg.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.22 },
@@ -1307,14 +1510,7 @@ function cockpit(root, m) {
     for (const dx of [-0.17, 0.17]) {
       const pg = group(cabin, `A400-pedal-${side}-${Math.sign(dx)}`, [x + dx, 4.16, 19.23]),
         pd = detailKit(pg, pg.name);
-      pd.box([0.21, 0.28, 0.05], [0, 0, 0], m.dark);
-      for (let j = 0; j < 8; j++)
-        pd.rod(
-          [-0.09, -0.11 + j * 0.031, -0.028],
-          [0.09, -0.11 + j * 0.031, -0.028],
-          0.004,
-          m.metal,
-        );
+      atlasPedal(pd, P);
       pd.finish();
       bindings.push({
         node: pg.name,
@@ -1359,8 +1555,130 @@ function cockpit(root, m) {
   for (let i = 0; i < 6; i++)
     d.box([0.72, 0.08, 0.27], [-1.05, 3.85 - i * 0.32, 15.76 - i * 0.26], m.dark);
   d.box([4, 0.05, 17.7], [0, 2.2, 8.35], liner);
+  // Fit: the nose closed just ahead of the panel from the floor to the glare shield, and sidewall
+  // liners from the floor to the side windows, so no painted skin shows from the seats.
+  const fit = detailKit(cabin, 'A400-fit');
+  cockpitBulkhead(fit, root, { z: 19.64, yFrom: 4.05, yTo: 5.2, material: face });
+  cockpitLiner(fit, root, {
+    zFrom: 16.3,
+    zTo: 19.62,
+    yFrom: 4.05,
+    yTo: 5.28,
+    material: liner,
+    zSteps: 12,
+    ySteps: 6,
+    inset: 0.025,
+  });
+  cockpitLiner(fit, root, {
+    zFrom: 16.3,
+    zTo: 17.2,
+    yFrom: 5.28,
+    yTo: 5.9,
+    material: liner,
+    zSteps: 3,
+    ySteps: 3,
+    inset: 0.025,
+  });
+  fit.finish();
   d.finish();
   for (const b of bindings) b.source = b.source.replace('A400-copilot.', 'A400-pilot.');
   for (const key of Object.keys(derived)) if (key.startsWith('A400-copilot.')) delete derived[key];
-  return { nodes: ['cockpit'], sources, derived, bindings };
+  // Where the real controls are (Airbus layout): the gear lever on the centre panel under the
+  // standby display, the speed brake lever and rotary parking brake left of the power levers, four
+  // engine master switches behind them, and the APU master pushbutton on the overhead.
+  const pedestalTop = 4.597;
+  const stations = [
+    {
+      action: 'gear',
+      style: 'jet',
+      at: [0.435, 4.72, 19.598],
+      label: 'L/G',
+      labelAt: [0, 0.05, -0.002],
+    },
+    { action: 'speedBrake', style: 'lever', at: [0.27, pedestalTop, 18.04 + 0.36], height: 0.09 },
+    { action: 'brake', style: 'rotary', at: [0.27, pedestalTop, 18.04 + 0.58], scale: 1.1 },
+    ...[0, 1, 2, 3].map((i) => ({
+      action: 'engine',
+      engine: i,
+      style: 'paddle',
+      at: [0.12 - i * 0.08, pedestalTop, 18.04 - 0.02],
+      rotation: [Math.PI / 2, 0, 0],
+      scale: 1.6,
+      label: `ENG ${i + 1}`,
+      labelAt: [0, 0.032, -0.002],
+      labelHeight: 0.0085,
+    })),
+    {
+      action: 'engine',
+      style: 'korry',
+      at: [0.443, 5.845, 17.95 + 0.499],
+      rotation: [-Math.PI / 2, 0, 0],
+      scale: 1.6,
+      label: 'APU MASTER',
+      labelAt: [0, -0.03, -0.002],
+    },
+  ];
+  return { nodes: ['cockpit'], sources, derived, bindings, stations };
+}
+
+/** The Atlas side-stick: a short shaft out of the boot and a tall grip raked forward, the red
+ * takeover pushbutton under the thumb on top, a trim/radio switch beside it and a trigger. */
+function atlasSideStick(d, P, side) {
+  d.add(bar([0, -0.01, 0], [0, 0.06, 0.008], 0.012, 12), P.steel);
+  d.add(
+    loftUp([
+      { y: 0.05, points: superEllipse(0, 0.008, 0.02, 0.025, 16, 2.2) },
+      { y: 0.09, points: superEllipse(0, 0.013, 0.022, 0.027, 16, 2.2) },
+      { y: 0.13, points: superEllipse(0, 0.019, 0.023, 0.028, 16, 2.3) },
+      { y: 0.16, points: superEllipse(0, 0.026, 0.022, 0.027, 16, 2.5) },
+      { y: 0.178, points: superEllipse(0, 0.031, 0.017, 0.021, 16, 2.4) },
+      { y: 0.184, points: superEllipse(0, 0.032, 0.008, 0.01, 16, 2.2) },
+    ]),
+    P.grip,
+  );
+  d.add(
+    place(
+      new T.CylinderGeometry(0.0065, 0.0065, 0.008, 14),
+      [-side * 0.008, 0.182, 0.028],
+      [0.25, 0, 0],
+    ),
+    P.red,
+  );
+  d.add(place(roundedBox([0.01, 0.008, 0.012], 0.003), [side * 0.01, 0.178, 0.038]), P.black);
+  d.add(
+    tube(
+      [
+        [0, 0.15, 0.052],
+        [0, 0.138, 0.064],
+        [0, 0.124, 0.058],
+      ],
+      0.0055,
+      10,
+    ),
+    P.black,
+  );
+}
+
+/** Airbus-type rudder pedal: a broad plate with a rubber face, the toe-brake hinge across its top
+ * and a heel ledge, hung from an arm that runs forward to the pedal box. */
+function atlasPedal(d, P, { w = 0.12, h = 0.2, lean = 0.22 } = {}) {
+  const pad = (g) => place(g, [0, 0, 0], [lean, 0, 0]);
+  d.add(pad(roundedBox([w, h, 0.016], 0.016, 1)), P.steel);
+  d.add(pad(place(new T.BoxGeometry(w * 0.8, h * 0.7, 0.004), [0, h * 0.04, -0.009])), P.tread);
+  d.add(pad(bar([-w * 0.46, h * 0.44, -0.003], [w * 0.46, h * 0.44, -0.003], 0.006, 8)), P.alloy);
+  d.add(pad(place(new T.BoxGeometry(w * 0.9, 0.012, 0.05), [0, -h / 2 - 0.004, -0.02])), P.steel);
+  d.add(
+    pad(
+      tube(
+        [
+          [0, h * 0.3, 0.012],
+          [0, h * 0.5 + 0.03, 0.05],
+          [0, h * 0.5 + 0.08, 0.11],
+        ],
+        0.01,
+        8,
+      ),
+    ),
+    P.alloy,
+  );
 }

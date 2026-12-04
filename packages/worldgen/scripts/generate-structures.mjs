@@ -5,6 +5,7 @@ import './install-deterministic-math.mjs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BUILDING_MATERIAL_KEYS } from './building-materials.mjs';
 import { formatJson } from './format-json.mjs';
 import { MATERIAL_REPEAT_METERS } from './standard-materials.mjs';
 import { REFERENCES, STRUCTURE_ORDER, TAXONOMIES } from './structure-catalog-data.mjs';
@@ -310,6 +311,8 @@ for (const name of [
   'stone_marble',
   'wood_plain',
   'fabric_canvas',
+  // What only generated buildings draw (building-materials.mjs).
+  ...BUILDING_MATERIAL_KEYS,
 ])
   materialNames.add(name);
 for (const name of [...materialNames].sort())

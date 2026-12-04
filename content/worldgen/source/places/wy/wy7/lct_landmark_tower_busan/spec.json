@@ -1,0 +1,240 @@
+{
+  "id": "lct_landmark_tower_busan",
+  "assetId": "molen.worldgen.structure.lct_landmark_tower_busan",
+  "title": "LCT Landmark Tower",
+  "category": "supertall-tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 129.169834,
+    "latitude": 35.159922
+  },
+  "visualBrief": "Slender blue-green Haeundae skyscraper with rounded vertical bands that bend into the tapered crown.",
+  "size": [
+    71.4000015258789,
+    412.27805173397064,
+    62.65031051635742
+  ],
+  "actualBounds": {
+    "min": [
+      -35.70000076293945,
+      -0.6499999761581421,
+      -31
+    ],
+    "max": [
+      35.70000076293945,
+      411.6280517578125,
+      31.650310516357422
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the Haeundae beachfront",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "SAMOO describes the 411.6 m Landmark Tower and a wave-informed curved façade. POSCO Engineering documents the 101-story Landmark Tower and the 2015–2019 build.",
+    "The Council on Vertical Urbanism lists 411.6 m architectural height and 101 above-ground floors. Korea Tourism Organization locates the separate observatory inside the tower."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.samoo.com/home/works/view.do?cntntsSn=29047&locale=en&viewType=0",
+    "https://www.poscoenc.com/ko/business_areas/project.aspx?brpt=350",
+    "https://www.skyscrapercenter.com/building/lct-the-sharp-landmark-tower/108",
+    "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=33642",
+    "https://www.scraperbase.com/Korea/Busan/LCT_The_Sharp_Landmark_Tower"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      129.169834,
+      35.159922
+    ],
+    "heading": -0.65,
+    "groundModelY": 0,
+    "source": "https://www.scraperbase.com/Korea/Busan/LCT_The_Sharp_Landmark_Tower",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The individual tower point disambiguates the supertall and its two residential neighbors. The southwest coastal direction is approximate. The actual tower shaft polygon, plaza grade and boundary to the shared podium remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior façade slices, mullions, and the lower entrance shoulder are photo-scaled reconstruction. The two separate residence towers and common resort facilities are outside this asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "coastal-elevation",
+      "position": [
+        225,
+        203,
+        395
+      ],
+      "lookAt": [
+        0,
+        204,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "curved-crown-and-glass",
+      "position": [
+        107,
+        405,
+        132
+      ],
+      "lookAt": [
+        0,
+        360,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "alternate-skyline",
+      "position": [
+        -292,
+        235,
+        -321
+      ],
+      "lookAt": [
+        0,
+        190,
+        0
+      ],
+      "fov": 55
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wy/wy7/lct_landmark_tower_busan/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.84
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.56
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#527f8f",
+        "name": "Blue-green curved curtain wall",
+        "roughness": 0.34
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#527f8f",
+            "name": "Blue-green curved curtain wall",
+            "roughness": 0.34
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.56
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#527f8f",
+            "name": "Blue-green curved curtain wall",
+            "roughness": 0.34
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 10112,
+    "vertices": 20232,
+    "materials": 5,
+    "bytes": 852964,
+    "sha256": "sha256:cd43b1814724039bb65435ca0b128188ffa83c564507bce5f19d5fc6044b185a"
+  }
+}

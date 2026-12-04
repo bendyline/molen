@@ -1,0 +1,230 @@
+{
+  "id": "kafd_metro_station_riyadh",
+  "assetId": "molen.worldgen.structure.kafd_metro_station_riyadh",
+  "title": "King Abdullah Financial District Metro Station",
+  "category": "railway-station",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 46.643,
+    "latitude": 24.76754
+  },
+  "visualBrief": "A long elevated tube with overlapping ivory sine-wave belts, tapered lozenge openings and blue-gray glass end elevations.",
+  "size": [
+    42.40003967285156,
+    32.424208253622055,
+    232.30999755859375
+  ],
+  "actualBounds": {
+    "min": [
+      -21.20001983642578,
+      -0.42420825362205505,
+      -116.15499877929688
+    ],
+    "max": [
+      21.20001983642578,
+      32,
+      116.15499877929688
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the southeast glazed end of the elevated shell",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "CCL reports 232 m shell length, 42 m width and 32 m height. ZHA reports 45,000 m² and Blue, Yellow and Purple platform service.",
+    "The envelope fabricator describes perforations controlling solar gain and supported sculptural outer shell."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.zaha-hadid.com/architecture/king-abdullah-financial-district-metro-station/",
+    "https://www.cclint.com/case-studies/king-abdullah-financial-district-kafd-station-riyadh-metro-riyadh-ksa/",
+    "https://www.permasteelisagroup.com/project/king-abdullah-financial-district-metro-station/",
+    "https://cdn.rt.emap.com/wp-content/uploads/sites/4/2013/05/29141959/ZHA_Riyadh-Metro-Station_Site-plan-1.pdf",
+    "https://riyadhmetroguide.com/blue-line/kafd/",
+    "https://mapcarta.com/W380080481",
+    "https://mapcarta.com/N12389972535",
+    "https://whc.unesco.org/en/list/1329/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      46.643,
+      24.76754
+    ],
+    "heading": 0.785398,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W380080481",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Mapped station building way 380080481 supplies the exterior anchor. The architect site plan establishes the northwest–southeast shell direction and eastern bus side. Exact azimuth, elevated track approaches and site grade remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Shell openings and frame sections are generated visual abstractions, with close-up gaps and simpler skyline geometry.",
+    "Open-line traction equipment, approach viaducts, platforms, interior and district skybridges are outside the bundle."
+  ],
+  "qaCameras": [
+    {
+      "name": "wave-envelope",
+      "position": [
+        156,
+        87,
+        178
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "southeast-end-entry",
+      "position": [
+        31,
+        14,
+        177
+      ],
+      "lookAt": [
+        0,
+        15,
+        89
+      ],
+      "fov": 47
+    },
+    {
+      "name": "perforated-bands",
+      "position": [
+        -112,
+        63,
+        -68
+      ],
+      "lookAt": [
+        0,
+        15,
+        -22
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/th/th3/kafd_metro_station_riyadh/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.85
+      },
+      "shell": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.76
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.49,
+        "metallic": 0.28
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Blue-gray glazing through frame openings",
+        "roughness": 0.39,
+        "metallic": 0.23
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.76
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.49,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-gray glazing through frame openings",
+            "roughness": 0.39,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.85
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.76
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.49,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Blue-gray glazing through frame openings",
+            "roughness": 0.39,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 20644,
+    "vertices": 48204,
+    "materials": 4,
+    "bytes": 1985908,
+    "sha256": "sha256:0c41534126a882be18a0aaec66c300e60b49f28b92664f3a57290e2615d5e28c"
+  }
+}

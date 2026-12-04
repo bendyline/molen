@@ -1,0 +1,173 @@
+{
+  "id": "basilica_santi_pietro_e_paolo_eur_rome",
+  "assetId": "molen.worldgen.structure.basilica_santi_pietro_e_paolo_eur_rome",
+  "title": "Basilica dei Santi Pietro e Paolo, EUR",
+  "category": "domed basilica",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.4592,
+    "latitude": 41.8336
+  },
+  "sourceFacts": {
+    "opened": 1955,
+    "domeDiameterMeters": 32,
+    "publishedTotalHeightMeters": 72
+  },
+  "visualBrief": "Greek-cross travertine mass. Wide dark hemispherical dome above a square central body. Symmetric portico wings and paired entry statues.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "The front faces the square and the descent toward Viale Europa, approximately southeast.",
+    "origin": "Published map reference point with local grade at zero"
+  },
+  "referencePages": [
+    "https://turismoroma.it/en/places/basilica-st-peter-and-stpaul-eur-district",
+    "https://www.italia.it/en/lazio/rome/basilica-of-saints-peter-and-paul",
+    "https://www.santipietroepaoloroma.it/wp-content/uploads/2021/11/vademecum-Santi-Pietro-e-Paolo.pdf#page=1",
+    "https://whc.unesco.org/en/list/091/maps/",
+    "https://whc.unesco.org/en/list/1708/maps/",
+    "https://www.blia.it/in/68336-64592",
+    "https://whc.unesco.org/en/list/091/maps/"
+  ],
+  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "limitations": [
+    "The municipal map point is on the approach and the building-center control is approximate. The 72 m reported height includes an unclear grade datum.",
+    "The exterior depicts the upper plaza, entry ensemble and church. The separate long descent to Viale Europa needs surveyed terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "piazzale and dome",
+      "position": [
+        89,
+        61,
+        103
+      ],
+      "lookAt": [
+        0,
+        24,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "Greek cross and rear portico",
+      "position": [
+        -85,
+        70,
+        -96
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "upper plaza and main portal",
+      "position": [
+        20,
+        13,
+        74
+      ],
+      "lookAt": [
+        0,
+        22,
+        15
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sr/sr2/basilica_santi_pietro_e_paolo_eur_rome/models/eur-basilica.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "step": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "slate": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "shadow": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed portal and oculi",
+            "slot": "window",
+            "roughness": 0.7,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "size": [
+    72,
+    55.150001525878906,
+    72.39000129699707
+  ],
+  "actualBounds": {
+    "min": [
+      -36,
+      0,
+      -26.399999618530273
+    ],
+    "max": [
+      36,
+      55.150001525878906,
+      45.9900016784668
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2786,
+    "vertices": 5332,
+    "materials": 5,
+    "bytes": 228612,
+    "sha256": "sha256:0a24268316d08b5221f18846013ba16f00eb6a6f3523ee268e6add58d964dad4"
+  }
+}

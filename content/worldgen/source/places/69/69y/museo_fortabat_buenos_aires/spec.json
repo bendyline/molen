@@ -1,0 +1,190 @@
+{
+  "id": "museo_fortabat_buenos_aires",
+  "assetId": "molen.worldgen.structure.museo_fortabat_buenos_aires",
+  "title": "Museo Fortabat (Colección de Arte Amalia Lacroze de Fortabat)",
+  "category": "art museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -58.36499,
+    "latitude": -34.59954
+  },
+  "visualBrief": "A long glazed vault with exposed ribs and twelve partial aluminum shades sits above terraces on the Dock 4 waterfront. A solid concrete spine forms the street wall.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces west-southwest across Dock 4. The street wall faces Olga Cossettini opposite the water.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "architectPublishedGrossSquareMeters": 6920,
+    "operableRoofLouvers": 12,
+    "museumOpened": 2008
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://vinoly.com/works/coleccion-de-arte-amalia-lacroze-de-fortabat/",
+    "https://vinoly.com/wp-content/uploads/2016/07/2016_0426_RVA_ColeccionFortabat_FINAL.pdf#page=1",
+    "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/amalia-lacroze-de-fortabat-art-collection",
+    "https://documentosboletinoficial.buenosaires.gob.ar/publico/20130910ax.pdf#page=51",
+    "https://mapcarta.com/es/W53638821",
+    "https://whc.unesco.org/en/list/1681/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -58.36499,
+      -34.59954
+    ],
+    "heading": -1.27,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/es/W53638821",
+    "sourceDocument": "site-reference.json",
+    "note": "The named OpenStreetMap museum way supplies the draft anchor. The municipal Dock 4 east-bank plan and the architect’s description identify the vault’s water side and the opposite service spine. The heading approximately follows the dock edge and awaits a footprint and grade fit."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/69/69y/museo_fortabat_buenos_aires/models/fortabat-museum.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.53,
+            "metallic": 0.21
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0.15
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The twelve shading panels are shown at one partly retracted position. The vault dimensions, ribs, terraces and breezeway widths are photo-based estimates.",
+    "The model covers the ground and upper exterior. The below-grade galleries, shoreline, docks and moving mechanisms are outside its scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "across-the-dock",
+      "position": [
+        55,
+        36,
+        91
+      ],
+      "lookAt": [
+        1,
+        6,
+        0
+      ],
+      "fov": 55
+    },
+    {
+      "name": "vault-and-shades",
+      "position": [
+        37,
+        99,
+        21
+      ],
+      "lookAt": [
+        2,
+        7,
+        -1
+      ],
+      "fov": 58
+    },
+    {
+      "name": "along-the-esplanade",
+      "position": [
+        -63,
+        5,
+        35
+      ],
+      "lookAt": [
+        -4,
+        8,
+        4
+      ],
+      "fov": 67
+    },
+    {
+      "name": "street-spine",
+      "position": [
+        -71,
+        33,
+        -65
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 58
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    94,
+    16.569999933242798,
+    27.049999237060547
+  ],
+  "actualBounds": {
+    "min": [
+      -45.70000076293945,
+      -1.4500000476837158,
+      -13.229999542236328
+    ],
+    "max": [
+      48.29999923706055,
+      15.119999885559082,
+      13.819999694824219
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4538,
+    "vertices": 12010,
+    "materials": 4,
+    "bytes": 489660,
+    "sha256": "sha256:50c8238d344a139a35381da4b06ce10055471fcdd41215fc723a9b0a2916e036"
+  }
+}

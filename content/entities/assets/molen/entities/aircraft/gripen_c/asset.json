@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:86b9ae7b950b78e463411e9cae56016692bc0627ee0f58244ff7349c06652e0f",
-  "sourceHash": "sha256:5a79e8c8c0c7ee23f027effa8724c5793a3ad34c061397da1fd951243da76e46",
+  "hash": "sha256:d0441d0f7bb664578a94fc6e4043028c8f8870a11641185c33098724de0ffa45",
+  "sourceHash": "sha256:9462eebf504fb11f797071528a9253710603622f6d8b0415ca93a5438564bbb3",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 14837,
-    "vertices": 16411,
-    "meshes": 93,
-    "primitives": 93,
-    "materials": 32,
+    "triangles": 29149,
+    "vertices": 27292,
+    "meshes": 110,
+    "primitives": 110,
+    "materials": 38,
     "textures": 11,
     "animations": 0,
-    "sizeBytes": 894860
+    "sizeBytes": 1182540
   },
   "nodes": [
     {
@@ -47,15 +47,15 @@
     },
     {
       "name": "Gripen-airframe-Gripen-gray",
-      "triangles": 1754
+      "triangles": 1690
     },
     {
       "name": "Gripen-airframe-Gripen-seal",
-      "triangles": 1152
+      "triangles": 4858
     },
     {
       "name": "Gripen-airframe-Gripen-alloy",
-      "triangles": 1596
+      "triangles": 1542
     },
     {
       "name": "Gripen-airframe-Gripen-glass",
@@ -63,7 +63,7 @@
     },
     {
       "name": "Gripen-airframe-Gripen-duct",
-      "triangles": 188
+      "triangles": 292
     },
     {
       "name": "Gripen-airframe-Gripen-nav-right",
@@ -76,6 +76,10 @@
     {
       "name": "Gripen-airframe-Gripen-nozzle",
       "triangles": 98
+    },
+    {
+      "name": "Gripen-airframe-Gripen-gray-lining",
+      "triangles": 145
     },
     {
       "name": "Gripen-elevon-right-0-Gripen-gray",
@@ -114,16 +118,8 @@
       "triangles": 12
     },
     {
-      "name": "Gripen-roundel--1-Gripen-seal",
-      "triangles": 255
-    },
-    {
-      "name": "Gripen-roundel-1-Gripen-seal",
-      "triangles": 255
-    },
-    {
       "name": "Gripen-gear-left-Gripen-alloy",
-      "triangles": 176
+      "triangles": 248
     },
     {
       "name": "Gripen-gear-left-Gripen-seal",
@@ -139,7 +135,7 @@
     },
     {
       "name": "Gripen-gear-right-Gripen-alloy",
-      "triangles": 176
+      "triangles": 248
     },
     {
       "name": "Gripen-gear-right-Gripen-seal",
@@ -552,6 +548,10 @@
     {
       "name": "Gripen-vertical-speed-3-2-Gripen-display",
       "triangles": 12
+    },
+    {
+      "name": "Gripen-vertical-speed-3-3-Gripen-display",
+      "triangles": 12
     }
   ],
   "nodesTruncated": true,
@@ -627,6 +627,14 @@
         "baseColor"
       ],
       "doubleSided": true,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "cockpit-frame-lining",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
       "alphaMode": "OPAQUE"
     },
     {
@@ -742,6 +750,14 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "Gripen-HUD-edge",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "Gripen-alloy-brushed",
       "slots": [
         "baseColor",
@@ -769,20 +785,9 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "turbine-blades",
+      "name": "flight-control-tread",
       "slots": [
         "baseColor"
-      ],
-      "doubleSided": true,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "flight-control-panel-satin",
-      "slots": [
-        "baseColor",
-        "roughness",
-        "metalness",
-        "normal"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
@@ -810,13 +815,12 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "flight-control-legend-technical-font",
+      "name": "flight-control-black",
       "slots": [
-        "baseColor",
-        "emissive"
+        "baseColor"
       ],
       "doubleSided": false,
-      "alphaMode": "BLEND"
+      "alphaMode": "OPAQUE"
     },
     {
       "name": "flight-control-master",
@@ -827,11 +831,52 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "flight-control-legend",
+      "name": "flight-control-steel",
       "slots": [
         "baseColor"
       ],
       "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-legend-technical-font",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ],
+      "doubleSided": false,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "flight-control-knob",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-lamp",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "flight-control-caution",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "turbine-blades",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
       "alphaMode": "OPAQUE"
     }
   ],
@@ -898,57 +943,57 @@
       {
         "node": "Gripen-airframe-Gripen-seal",
         "points": [
-          -4.1818,
-          1.0766,
+          -4.1503,
+          1.0767,
           -6.3606,
-          -4.1818,
-          1.0766,
+          -4.1503,
+          1.0767,
           5.364,
-          -4.1818,
-          2.3333,
+          -4.1503,
+          2.6712,
           -6.3606,
-          -4.1818,
-          2.3333,
+          -4.1503,
+          2.6712,
           5.364,
-          4.1818,
-          1.0766,
+          4.1503,
+          1.0767,
           -6.3606,
-          4.1818,
-          1.0766,
+          4.1503,
+          1.0767,
           5.364,
-          4.1818,
-          2.3333,
+          4.1503,
+          2.6712,
           -6.3606,
-          4.1818,
-          2.3333,
+          4.1503,
+          2.6712,
           5.364
         ]
       },
       {
         "node": "Gripen-airframe-Gripen-alloy",
         "points": [
-          -0.8583,
+          -0.8304,
           1.3014,
           -6.93,
-          -0.8583,
-          1.3014,
-          7.9003,
-          -0.8583,
-          3.2276,
-          -6.93,
-          -0.8583,
-          3.2276,
-          7.9003,
-          0.8579,
-          1.3014,
-          -6.93,
-          0.8579,
+          -0.8304,
           1.3014,
           7.9003,
-          0.8579,
+          -0.8304,
           3.2276,
           -6.93,
-          0.8579,
+          -0.8304,
+          3.2276,
+          7.9003,
+          0.8605,
+          1.3014,
+          -6.93,
+          0.8605,
+          1.3014,
+          7.9003,
+          0.8605,
+          3.2276,
+          -6.93,
+          0.8605,
           3.2276,
           7.9003
         ]
@@ -956,58 +1001,58 @@
       {
         "node": "Gripen-airframe-Gripen-glass",
         "points": [
-          -0.44,
+          -0.4029,
           2.02,
-          3.3,
-          -0.44,
-          2.02,
-          4.9,
-          -0.44,
-          2.8,
-          3.3,
-          -0.44,
-          2.8,
-          4.9,
-          0.44,
-          2.02,
-          3.3,
-          0.44,
+          2.05,
+          -0.4029,
           2.02,
           4.9,
-          0.44,
-          2.8,
-          3.3,
-          0.44,
-          2.8,
+          -0.4029,
+          2.6612,
+          2.05,
+          -0.4029,
+          2.6612,
+          4.9,
+          0.4029,
+          2.02,
+          2.05,
+          0.4029,
+          2.02,
+          4.9,
+          0.4029,
+          2.6612,
+          2.05,
+          0.4029,
+          2.6612,
           4.9
         ]
       },
       {
         "node": "Gripen-airframe-Gripen-duct",
         "points": [
-          -0.9965,
-          1.1654,
+          -0.9928,
+          1.1692,
           -7,
-          -0.9965,
-          1.1654,
+          -0.9928,
+          1.1692,
           2.961,
-          -0.9965,
-          2.2804,
+          -0.9928,
+          2.3001,
           -7,
-          -0.9965,
-          2.2804,
+          -0.9928,
+          2.3001,
           2.961,
-          0.9965,
-          1.1654,
+          0.9928,
+          1.1692,
           -7,
-          0.9965,
-          1.1654,
+          0.9928,
+          1.1692,
           2.961,
-          0.9965,
-          2.2804,
+          0.9928,
+          2.3001,
           -7,
-          0.9965,
-          2.2804,
+          0.9928,
+          2.3001,
           2.961
         ]
       },
@@ -1096,6 +1141,35 @@
           0.53,
           2.33,
           -6.1
+        ]
+      },
+      {
+        "node": "Gripen-airframe-Gripen-gray-lining",
+        "points": [
+          -0.5488,
+          1.0726,
+          1.0527,
+          -0.5488,
+          1.0726,
+          4.9031,
+          -0.5488,
+          2.6643,
+          1.0527,
+          -0.5488,
+          2.6643,
+          4.9031,
+          0.5493,
+          1.0726,
+          1.0527,
+          0.5493,
+          1.0726,
+          4.9031,
+          0.5493,
+          2.6643,
+          1.0527,
+          0.5493,
+          2.6643,
+          4.9031
         ]
       },
       {
@@ -1360,89 +1434,31 @@
         ]
       },
       {
-        "node": "Gripen-roundel--1-Gripen-seal",
-        "points": [
-          -0.5007,
-          1.584,
-          4.514,
-          -0.5007,
-          1.584,
-          4.786,
-          -0.5007,
-          1.856,
-          4.514,
-          -0.5007,
-          1.856,
-          4.786,
-          -0.4893,
-          1.584,
-          4.514,
-          -0.4893,
-          1.584,
-          4.786,
-          -0.4893,
-          1.856,
-          4.514,
-          -0.4893,
-          1.856,
-          4.786
-        ]
-      },
-      {
-        "node": "Gripen-roundel-1-Gripen-seal",
-        "points": [
-          0.4893,
-          1.584,
-          4.514,
-          0.4893,
-          1.584,
-          4.786,
-          0.4893,
-          1.856,
-          4.514,
-          0.4893,
-          1.856,
-          4.786,
-          0.5007,
-          1.584,
-          4.514,
-          0.5007,
-          1.584,
-          4.786,
-          0.5007,
-          1.856,
-          4.514,
-          0.5007,
-          1.856,
-          4.786
-        ]
-      },
-      {
         "node": "Gripen-gear-left-Gripen-alloy",
         "points": [
-          0.904,
+          0.6816,
           0.153,
-          -1.9999,
-          0.904,
-          0.153,
-          -1.363,
-          0.904,
-          1.2054,
-          -1.9999,
-          0.904,
-          1.2054,
-          -1.363,
-          1.136,
-          0.153,
-          -1.9999,
-          1.136,
+          -2.0008,
+          0.6816,
           0.153,
           -1.363,
-          1.136,
-          1.2054,
-          -1.9999,
-          1.136,
-          1.2054,
+          0.6816,
+          1.4294,
+          -2.0008,
+          0.6816,
+          1.4294,
+          -1.363,
+          1.17,
+          0.153,
+          -2.0008,
+          1.17,
+          0.153,
+          -1.363,
+          1.17,
+          1.4294,
+          -2.0008,
+          1.17,
+          1.4294,
           -1.363
         ]
       },
@@ -1536,29 +1552,29 @@
       {
         "node": "Gripen-gear-right-Gripen-alloy",
         "points": [
-          -1.136,
+          -1.17,
           0.153,
-          -1.9999,
-          -1.136,
-          0.153,
-          -1.363,
-          -1.136,
-          1.2054,
-          -1.9999,
-          -1.136,
-          1.2054,
-          -1.363,
-          -0.904,
-          0.153,
-          -1.9999,
-          -0.904,
+          -2.0008,
+          -1.17,
           0.153,
           -1.363,
-          -0.904,
-          1.2054,
-          -1.9999,
-          -0.904,
-          1.2054,
+          -1.17,
+          1.4294,
+          -2.0008,
+          -1.17,
+          1.4294,
+          -1.363,
+          -0.6816,
+          0.153,
+          -2.0008,
+          -0.6816,
+          0.153,
+          -1.363,
+          -0.6816,
+          1.4294,
+          -2.0008,
+          -0.6816,
+          1.4294,
           -1.363
         ]
       },
@@ -1739,30 +1755,30 @@
       {
         "node": "Gripen-gear-nose-Gripen-gray",
         "points": [
-          -0.16,
-          0.89,
-          3.5625,
-          -0.16,
-          0.89,
-          3.5975,
-          -0.16,
-          1.27,
-          3.5625,
-          -0.16,
-          1.27,
-          3.5975,
-          0.16,
-          0.89,
-          3.5625,
-          0.16,
-          0.89,
-          3.5975,
-          0.16,
-          1.27,
-          3.5625,
-          0.16,
-          1.27,
-          3.5975
+          0.1575,
+          0.76,
+          3.13,
+          0.1575,
+          0.76,
+          3.63,
+          0.1575,
+          1.1,
+          3.13,
+          0.1575,
+          1.1,
+          3.63,
+          0.1825,
+          0.76,
+          3.13,
+          0.1825,
+          0.76,
+          3.63,
+          0.1825,
+          1.1,
+          3.13,
+          0.1825,
+          1.1,
+          3.63
         ]
       },
       {
@@ -4546,6 +4562,35 @@
           3.8246,
           0.1993,
           1.9654,
+          3.8254
+        ]
+      },
+      {
+        "node": "Gripen-vertical-speed-3-3-Gripen-display",
+        "points": [
+          0.1994,
+          1.9612,
+          3.8246,
+          0.1994,
+          1.9612,
+          3.8254,
+          0.1994,
+          1.9618,
+          3.8246,
+          0.1994,
+          1.9618,
+          3.8254,
+          0.2027,
+          1.9612,
+          3.8246,
+          0.2027,
+          1.9612,
+          3.8254,
+          0.2027,
+          1.9618,
+          3.8246,
+          0.2027,
+          1.9618,
           3.8254
         ]
       }

@@ -1,0 +1,118 @@
+{
+  "id": "encore_las_vegas",
+  "assetId": "molen.worldgen.structure.encore_las_vegas",
+  "title": "Encore Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.1647,
+    "latitude": 36.129556
+  },
+  "visualBrief": "Narrower, deeper-bowed bronze slab with a higher crown · Cream horizontal lines and the sloping high end · Cream footing beneath the bronze glazing",
+  "size": [
+    120.14021682739258,
+    194.4430000782013,
+    148.03805541992188
+  ],
+  "actualBounds": {
+    "min": [
+      -48.83663558959961,
+      -2.443000078201294,
+      -71.75391387939453
+    ],
+    "max": [
+      71.30358123779297,
+      192,
+      76.28414154052734
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.dfinsolutions.com/sites/default/files/documents/2020-07/882700%20Wynn%20Resorts%20Limited.PDF#page=2",
+    "https://www.sec.gov/Archives/edgar/data/1174922/000119312524072696/d812056dars.pdf#page=1",
+    "https://www.openstreetmap.org/way/27910891",
+    "https://www.openstreetmap.org/way/135291730"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.1647,
+      36.129556
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "mappedFootprint": "Retained W27910891 tower only. The larger W135291730 gaming levels, forecourt and service drives remain native.",
+    "terrainElevation": 631.84,
+    "terrainBasis": "Standard World Explorer grade from retained original effective zoom-13 elevation.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/encore_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "The glazing rhythm and swept rooftop are medium-fi exterior approximations. The low casino and its distinct connected amenities remain native."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        29.254505348205566,
+        3,
+        108.28414154052734
+      ],
+      "lookAt": [
+        11.23347282409668,
+        22,
+        2.2651138305664062
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2612,
+    "vertices": 5248,
+    "materials": 5,
+    "bytes": 223484,
+    "sha256": "sha256:ccd4ead9371f490bd808a70127461b426229add983f1d12faed4880983dc746a"
+  }
+}

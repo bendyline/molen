@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kyiv_polytechnic_main_building",
+  "kind": "static-structure",
+  "title": "Kyiv Polytechnic Institute Main Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kyiv_polytechnic_main_building",
+        "output": "assets/places/u8/u8v/kyiv_polytechnic_main_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:a607e355a0ad4068f536736bd182afe66d397650ca403ce46854f8925cea317f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/kyiv-polytechnic.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

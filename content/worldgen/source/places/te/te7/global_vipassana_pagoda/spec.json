@@ -1,0 +1,236 @@
+{
+  "id": "global_vipassana_pagoda",
+  "assetId": "molen.worldgen.structure.global_vipassana_pagoda",
+  "wikidataId": "Q768339",
+  "title": "Global Vipassana Pagoda",
+  "category": "pagoda",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 72.80595,
+    "latitude": 19.22819
+  },
+  "visualBrief": "Gorai's broad golden bell rises from a dark octagonal plinth above eight entrances, through layered collars to a small umbrella and finial. Two lower stupas stand to either side of the main precinct.",
+  "size": [
+    98.93865203857422,
+    96.12000274658203,
+    155.58624267578125
+  ],
+  "actualBounds": {
+    "min": [
+      -49.46932601928711,
+      0,
+      -76.79312133789062
+    ],
+    "max": [
+      49.46932601928711,
+      96.12000274658203,
+      78.79312133789062
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y up",
+    "longitudinal": "+X east along the approach",
+    "front": "+Z south toward the visitor gallery",
+    "origin": "Ground under the midpoint of the octagonal shrine"
+  },
+  "sourceFacts": {
+    "mainInteriorSpanMeters": 85.15,
+    "modeledHeightMeters": 96.12,
+    "structuralHeightMeters": 89.93,
+    "baseCornerDiameterMeters": 102.62,
+    "entrances": 8,
+    "companionSpireHeightMetersApprox": 18.29
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.globalpagoda.org/concept-and-planning",
+    "https://www.earth-auroville.com/global_pagoda_en.php",
+    "https://www.mdpi.com/2075-5309/15/5/653",
+    "https://www.globalpagoda.org/construction-and-development",
+    "https://www.globalpagoda.org/sites/default/files/3.%20Main%20GVP%20VRI%20CSR%20Doctrine.pdf#page=30",
+    "https://commons.wikimedia.org/wiki/File:Global_Vipassana_Pagoda_(64784).jpg",
+    "https://mapcarta.com/W44444571",
+    "https://whc.unesco.org/en/statesparties/in/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      72.80595,
+      19.22819
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W44444571",
+    "featureId": "way/44444571",
+    "note": "OSM-derived main shrine point with the visitor gallery on the southern side of the operator plan. The eight-fold roof footprint reduces sensitivity to yaw. Companion offsets and shared grade are approximate pending native Earth review."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Gold finish, portal trim, companion offsets and subsidiary spire proportions are reference-based approximations.",
+    "The portable model represents the central pagoda and two flanking pagodas. The building interior, outer visitor landscape and ancillary campus buildings are outside its scope.",
+    "The viewer terrain tile at 15/23010/14599 is absent from the local cache, and the matched native polygon still needs review."
+  ],
+  "qaCameras": [
+    {
+      "name": "south-entrance",
+      "position": [
+        37,
+        7,
+        115
+      ],
+      "lookAt": [
+        0,
+        26,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "octagonal-plan",
+      "position": [
+        97,
+        187,
+        -164
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "dome-and-crown",
+      "position": [
+        112,
+        83,
+        101
+      ],
+      "lookAt": [
+        0,
+        58,
+        0
+      ],
+      "fov": 40
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/te/te7/global_vipassana_pagoda/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "footing": {
+        "slot": "foundation",
+        "graph": "stone_basalt",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "gold": {
+        "slot": "roof",
+        "localRef": "palette:#e0aa39",
+        "name": "warm gilt dome",
+        "roughness": 0.39,
+        "metallic": 0.41
+      },
+      "rim": {
+        "slot": "trim",
+        "localRef": "palette:#deb04a",
+        "name": "gold collar moulding",
+        "roughness": 0.33,
+        "metallic": 0.49
+      },
+      "recess": {
+        "slot": "window",
+        "localRef": "palette:#382621",
+        "name": "shadowed entry doors",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "red": {
+        "slot": "wall",
+        "localRef": "palette:#91513c",
+        "name": "red-brown portal panels",
+        "roughness": 0.82,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_basalt",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "gold": {
+            "slot": "roof",
+            "localRef": "palette:#e0aa39",
+            "name": "warm gilt dome",
+            "roughness": 0.39,
+            "metallic": 0.41
+          },
+          "rim": {
+            "slot": "trim",
+            "localRef": "palette:#deb04a",
+            "name": "gold collar moulding",
+            "roughness": 0.33,
+            "metallic": 0.49
+          },
+          "recess": {
+            "slot": "window",
+            "localRef": "palette:#382621",
+            "name": "shadowed entry doors",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "red": {
+            "slot": "wall",
+            "localRef": "palette:#91513c",
+            "name": "red-brown portal panels",
+            "roughness": 0.82,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9964,
+    "vertices": 18320,
+    "materials": 6,
+    "bytes": 782488,
+    "sha256": "sha256:74f524c2a8a794c91d8e8e1a104760e4ac7009c4953681c3e1c3041fd994aff5"
+  }
+}

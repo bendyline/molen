@@ -1,0 +1,192 @@
+{
+  "id": "napier_museum_thiruvananthapuram",
+  "assetId": "molen.worldgen.structure.napier_museum_thiruvananthapuram",
+  "title": "Napier Museum",
+  "category": "art and history museum",
+  "collectionName": "Urban areas ranked 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 76.95515,
+    "latitude": 8.50893
+  },
+  "visualBrief": "Four compact towers rise around the central hall and its double roof. The low side galleries repeat steep red tile roofs, pale arches, and dark carved wood.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the documented north entrance. The long hall axis runs east–west.",
+    "origin": "Local model grade beneath the draft site anchor"
+  },
+  "sourceFacts": {
+    "publicOpeningYear": 1880,
+    "reportedTowerHeightMeters": 19.6,
+    "towerCount": 4,
+    "documentedCentralHallMeters": [
+      24,
+      12
+    ]
+  },
+  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "referencePages": [
+    "https://www.museumandzoo.kerala.gov.in/eng/index.php/institution/thiruvananthapuram/napier-museum",
+    "https://www.napiermuseum.org/explore",
+    "https://heritageawards.intach.org/uploads/pdf/20.NapierMuseum.pdf#page=2",
+    "https://tmc.lsgkerala.gov.in/en/gallery/napier-museum",
+    "https://whc.unesco.org/en/statesparties/in/",
+    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26state%3Din",
+    "https://mapcarta.com/W28188229"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      76.95515,
+      8.50893
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/28188229",
+    "sourceDocument": "site-reference.json",
+    "note": "OSM W28188229 maps the named museum building. The museum describes north entrance steps and end porticos. Exact corner position, approach grade and garden clearance await native review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/t9/t9w/napier_museum_thiruvananthapuram/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3,
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.87
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.46
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The hall spans and four tower heights follow published survey values. Roof detailing, outer walls and walkway extents are medium-fi estimates.",
+    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+  ],
+  "qaCameras": [
+    {
+      "name": "Primary approach",
+      "position": [
+        73,
+        33,
+        94
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Opposite view",
+      "position": [
+        -74,
+        39,
+        -90
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "Entrance and footing",
+      "position": [
+        8,
+        9,
+        40
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    89.9000015258789,
+    19.83000038564205,
+    25.58388900756836
+  ],
+  "actualBounds": {
+    "min": [
+      -44.95000076293945,
+      -0.23000000417232513,
+      -10.319999694824219
+    ],
+    "max": [
+      44.95000076293945,
+      19.600000381469727,
+      15.26388931274414
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2714,
+    "vertices": 5030,
+    "materials": 5,
+    "bytes": 216984,
+    "sha256": "sha256:f0fb0c461d27109847c59cd43986a545ae96b0a475b0f1f95570abababa29f14"
+  }
+}

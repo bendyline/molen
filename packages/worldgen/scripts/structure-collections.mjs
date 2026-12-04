@@ -19,10 +19,11 @@ export function structureImportArgs(args) {
       .every((value) => id.test(value)) ||
     args.filter((arg) => arg === selected).length !== 1 ||
     args.filter((arg) => arg === '--check').length > 1 ||
-    args.some((arg) => arg !== selected && arg !== '--check')
+    args.filter((arg) => arg === '--import-only').length > 1 ||
+    args.some((arg) => arg !== selected && arg !== '--check' && arg !== '--import-only')
   )
     throw new Error(
-      'Usage: node import-and-register-structures.mjs --ids=stari_most,msu_main_building [--check]',
+      'Usage: node import-and-register-structures.mjs --ids=stari_most,msu_main_building [--check] [--import-only]',
     );
   return [selected, ...(args.includes('--check') ? ['--check'] : [])];
 }

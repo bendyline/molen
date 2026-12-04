@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.torre_do_castelo_campinas",
+  "kind": "static-structure",
+  "title": "Torre do Castelo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.torre_do_castelo_campinas",
+        "output": "assets/places/6g/6gy/torre_do_castelo_campinas/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bbe860e887b00b7763f90b7e3de84a212f1385e68294e84b303060afd63a636e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/torre-castelo.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

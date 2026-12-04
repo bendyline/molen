@@ -636,6 +636,188 @@ describe('camera-distance instance LOD', () => {
     material.dispose();
   });
 
+  describe('leaf cards in dense stands', () => {
+    const material = new THREE.MeshStandardMaterial({ alphaTest: 0.5, alphaToCoverage: true });
+    /** A box model; with `cards`, one vertex samples the leaf atlas (left of its solid block). */
+    const model = (cards: boolean, size: number): PreparedModel => {
+      const geometry = new THREE.BoxGeometry(size, size, size);
+      const uv = geometry.getAttribute('uv') as THREE.BufferAttribute;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, cards && i === 0 ? 0.2 : 0.97, 0.5);
+      return {
+        ref: 'plant',
+        geometry,
+        material,
+        bounds: new THREE.Box3(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 2, 1)),
+        builtin: false,
+      };
+    };
+    // Near and medium draw cards; far does not.
+    const models = [model(true, 2), model(true, 1.5), model(false, 1)] as const;
+    /** `side` x `side` plants `spacing` meters apart, each `scale` times the model. */
+    const grid = (side: number, spacing: number, scale: number): PlacementSet => {
+      const data = new Float32Array(side * side * PLACEMENT_STRIDE);
+      for (let i = 0; i < side * side; i++)
+        data.set(
+          [
+            (i % side) * spacing,
+            0,
+            Math.floor(i / side) * spacing,
+            0,
+            scale,
+            scale,
+            scale,
+            1,
+            1,
+            1,
+          ],
+          i * PLACEMENT_STRIDE,
+        );
+      return { setId: 'stand', modelRef: 'plant', count: side * side, data };
+    };
+    const policy = { viewportHeight: 900, maxPixelError: 2 };
+    const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.1, 100_000);
+    const batches = (root: THREE.Object3D): THREE.InstancedMesh[] => {
+      const found: THREE.InstancedMesh[] = [];
+      root.traverse((object) => {
+        if ((object as THREE.InstancedMesh).isInstancedMesh)
+          found.push(object as THREE.InstancedMesh);
+      });
+      return found;
+    };
+
+    it('chooses card detail by cells of a wide batch within reach, and draws it whole beyond', () => {
+      // 400 small plants 30 m apart: one batch 570 m across, open ground between them.
+      const set = grid(20, 30, 1);
+      const root = createInstancedPlacementLod(set, models, {
+        cellSize: Number.POSITIVE_INFINITY,
+        screenSpace: policy,
+        detailCells: { size: 150 },
+      });
+      const lod = root.children[0] as THREE.LOD;
+      const mesh = lod.children[0] as THREE.InstancedMesh;
+      const holder = lod.children[1] as THREE.Object3D;
+      // 16 cells of 25 plants: the same plants again, in the batch's own frame.
+      const parts = holder.children as THREE.LOD[];
+      expect(parts).toHaveLength(16);
+      const partMeshes = parts.map((part) => part.children[0] as THREE.InstancedMesh);
+      expect(partMeshes.map((part) => part.count)).toEqual(new Array(16).fill(25));
+      expect(partMeshes.every((part) => part.instanceMatrix !== mesh.instanceMatrix)).toBe(true);
+      root.updateMatrixWorld(true);
+      const world = new Set<string>();
+      const matrix = new THREE.Matrix4();
+      const at = new THREE.Vector3();
+      for (const part of partMeshes)
+        for (let i = 0; i < part.count; i++) {
+          part.getMatrixAt(i, matrix);
+          at.setFromMatrixPosition(matrix.premultiply(part.matrixWorld));
+          world.add(`${Math.round(at.x)},${Math.round(at.z)}`);
+        }
+      expect(world.size).toBe(400);
+      expect(world.has('0,0') && world.has('570,570') && world.has('300,90')).toBe(true);
+
+      // Far away the batch is one draw at its level without cards, and the cells are out of it.
+      camera.position.set(285, 20_000, 285);
+      camera.updateMatrixWorld();
+      lod.update(camera);
+      expect(lod.getCurrentLevel()).toBe(2);
+      expect(mesh.visible).toBe(true);
+      expect(holder.visible).toBe(false);
+      expect(shown(mesh)).toBe(models[2].geometry);
+
+      // At one corner the whole batch would be near detail (it is measured from its nearest
+      // point): 400 crowns with cards. Its cells choose instead, as three updates them after it.
+      camera.position.set(0, 3, 0);
+      camera.updateMatrixWorld();
+      lod.update(camera);
+      expect(lod.getCurrentLevel()).toBe(0);
+      expect(mesh.visible).toBe(false);
+      expect(holder.visible).toBe(true);
+      for (const part of parts) part.update(camera);
+      const levels = parts.map((part) => part.getCurrentLevel());
+      const plantsAt = (level: number): number =>
+        partMeshes.reduce(
+          (sum, part, index) => sum + (levels[index] === level && part.visible ? part.count : 0),
+          0,
+        );
+      // Near detail reaches 44 m here and medium 195 m: the corner cell, the cells round it,
+      // and the rest at the level without cards, drawn with the opaque twin.
+      expect(plantsAt(0)).toBe(25);
+      expect(plantsAt(1)).toBeGreaterThan(0);
+      expect(plantsAt(1)).toBeLessThan(150);
+      expect(plantsAt(0) + plantsAt(1) + plantsAt(2)).toBe(400);
+      const farthest = partMeshes[levels.lastIndexOf(2)] as THREE.InstancedMesh;
+      expect(shown(farthest)).toBe(models[2].geometry);
+      expect((farthest.material as THREE.Material).alphaTest).toBe(0);
+      // Cells are batches like any other to a host: collision flags and prepared materials.
+      expect(partMeshes[0]?.userData.materialVariants).toEqual(mesh.userData.materialVariants);
+
+      // Without the option, and for a batch too small to divide, one mesh as before.
+      const whole = createInstancedPlacementLod(set, models, {
+        cellSize: Number.POSITIVE_INFINITY,
+        screenSpace: policy,
+      });
+      expect(batches(whole)).toHaveLength(1);
+      const few = createInstancedPlacementLod(grid(5, 100, 1), models, {
+        cellSize: Number.POSITIVE_INFINITY,
+        screenSpace: policy,
+        detailCells: { size: 150 },
+      });
+      expect(batches(few)).toHaveLength(1);
+      // A model with no card level has nothing to divide for.
+      const solid = createInstancedPlacementLod(
+        set,
+        [model(false, 2), model(false, 1.5), model(false, 1)],
+        { cellSize: Number.POSITIVE_INFINITY, screenSpace: policy, detailCells: { size: 150 } },
+      );
+      expect(batches(solid)).toHaveLength(1);
+      for (const object of [root, whole, few, solid]) disposeWorldgenObject(object);
+    });
+
+    it('hands closed canopy to its level without cards sooner than open ground', () => {
+      // The same 24 m crowns (the model twelve times over): 100 m apart they cover 4% of their
+      // ground, 20 m apart they overlap.
+      const open = createInstancedPlacementLod(grid(20, 100, 12), models, {
+        cellSize: Number.POSITIVE_INFINITY,
+        screenSpace: policy,
+      });
+      const closed = createInstancedPlacementLod(grid(20, 20, 12), models, {
+        cellSize: Number.POSITIVE_INFINITY,
+        screenSpace: policy,
+      });
+      const level = (root: THREE.Object3D, above: number): number => {
+        const lod = root.children[0] as THREE.LOD;
+        root.updateMatrixWorld(true);
+        // Over the middle of the stand, `above` meters over its crowns (12 m up from the roots).
+        const bounds = new THREE.Box3().setFromObject(lod.children[0] as THREE.Object3D);
+        camera.position.set(
+          (bounds.min.x + bounds.max.x) / 2,
+          12 + above,
+          (bounds.min.z + bounds.max.z) / 2,
+        );
+        camera.updateMatrixWorld();
+        lod.update(camera);
+        return lod.getCurrentLevel();
+      };
+      // Open ground keeps near detail to about 525 m and medium to 2.3 km at this scale.
+      expect(level(open, 400)).toBe(0);
+      expect(level(open, 1500)).toBe(1);
+      expect(level(open, 3000)).toBe(2);
+      // Closed canopy (cover 1.1 here) keeps under half of that reach, and all of its detail
+      // close by.
+      expect(level(closed, 100)).toBe(0);
+      expect(level(closed, 400)).toBe(1);
+      expect(level(closed, 1500)).toBe(2);
+      // A few crowns standing together are not a canopy: a hectare at least is measured.
+      const clump = createInstancedPlacementLod(grid(2, 20, 12), models, {
+        cellSize: Number.POSITIVE_INFINITY,
+        screenSpace: policy,
+      });
+      expect(level(clump, 400)).toBe(0);
+      for (const object of [open, closed, clump]) disposeWorldgenObject(object);
+      material.dispose();
+    });
+  });
+
   it('draws the distant level of a node material without shadow lookups, keeping the flag', async () => {
     const material = await createScatterMaterialAsync('webgpu');
     const model = (size: number): PreparedModel => ({

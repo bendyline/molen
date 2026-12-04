@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_grandstand",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:3e4090aa955f9d682ba3425459fa0f4530daddfd42a8c1a1cec9bab18c8c8a8f",
+  "sourceHash": "sha256:49c41211ecaf1e885497e6f9d97cd929c36e8ddf3013f6647c878a8e441342dc",
+  "runtimeHash": "sha256:f60f203c2e200853a5b88d80290897e012b963afb5580ef61bd5c6ac63313db9",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/aisle.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/grandstand.md (Qualla) and accepted without corrections. Inspected the street, block and skyline frames at noon and late afternoon in Economy and High, the untextured silhouette, the four level transitions and the model cameras eye-30m and aisle. At 30 m it reads as a covered club stand: six concrete terraces with timber bench seats, two aisle ramps with yellow nosings, a green front rail, cream board back wall and side screens, green steel columns and a dark corrugated mono-pitch roof with a green fascia. From the aisle the board texture, benches and nosings read under the roof. At 300 m the skyline level is a long dark roof over a pale stepped front. Economy keeps every shape.",
+    "captureReportHash": "sha256:656faef6a6f46c6542a2b079144aee591e6c13d11dfed8ba13606ee8dfc0b7b5",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_grandstand,attraction_skate_park,attraction_garden_shed,attraction_agility_course"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 1000,
+      "drawCalls": 1,
+      "bytes": 30852,
+      "errorMeters": 0.20804283766376439
+    },
+    {
+      "name": "district",
+      "triangles": 4004,
+      "drawCalls": 5,
+      "bytes": 387704,
+      "errorMeters": 0.03975682518985734
+    },
+    {
+      "name": "street",
+      "triangles": 5972,
+      "drawCalls": 5,
+      "bytes": 546704,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 5972,
+      "drawCalls": 5,
+      "bytes": 546704,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_grandstand: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_grandstand --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Generic type study of a small community grandstand, not a replica; authored from common construction vocabulary without reference pictures.",
+    "Aisles are continuous ramps (painted nosings, no real steps) so walkers can climb them; bench seats are not individually walkable.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

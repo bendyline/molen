@@ -35,8 +35,6 @@ export interface AmbientAirCorridor extends JsonObject {
 }
 
 export interface AmbientAgentData extends JsonObject {
-  /** Kernel-owned: the lane speed includes the world's 4× travel boost. */
-  boosted?: boolean;
   kind: AmbientKind;
   type: string;
   color?: string;
@@ -58,6 +56,7 @@ export interface AmbientAgentData extends JsonObject {
   carIndex?: number;
   /** Train cars: distance behind the lead's centre, metres (default from `carIndex`). */
   offset?: number;
+  /** Lanes behind the agent, most recent first: a train lead's cars and a car's rear axle ride them. */
   trail?: string[];
   served?: string;
   air?: AmbientAirCorridor;

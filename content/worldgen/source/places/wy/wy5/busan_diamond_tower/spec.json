@@ -1,0 +1,225 @@
+{
+  "id": "busan_diamond_tower",
+  "assetId": "molen.worldgen.structure.busan_diamond_tower",
+  "title": "Busan Diamond Tower",
+  "category": "observation-tower",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 129.03223,
+    "latitude": 35.10129
+  },
+  "visualBrief": "Slender ivory hilltop observation shaft, wide glazed octagonal deck under a flaring canopy and a ringed spire.",
+  "size": [
+    20.100000381469727,
+    120.44999998807907,
+    20.100000381469727
+  ],
+  "actualBounds": {
+    "min": [
+      -10.050000190734863,
+      -0.44999998807907104,
+      -10.050000190734863
+    ],
+    "max": [
+      10.050000190734863,
+      120,
+      10.050000190734863
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal public threshold toward the Yongdusan Park plaza",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "Busan Metropolitan City and the Korea Tourism Organization identify the 120 m observation tower on the summit garden of Yongdusan Park.",
+    "The daylight view shows a pale tapering cylindrical shaft, octagonal observation pod, dark glazing and a pagoda-like shallow roof with an ornamental spire."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.busan.go.kr/eng/park09",
+    "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=84864",
+    "https://commons.wikimedia.org/wiki/File:Busan_Tower,_October_2019_02.jpg",
+    "https://mapcarta.com/W480601129"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      129.03223,
+      35.10129
+    ],
+    "heading": 0.7853981633974483,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W480601129",
+    "orientationPolicy": "approximate-visualization",
+    "note": "Named tower way 480601129 provides the structure location. The rotationally symmetric shaft allows a broad southeast approach facing for the estimated lower lobby. Summit slab level and final native footprint remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Crown profile, glazing, shaft diameter and adjoining ticket-level base dimensions are exterior photographic estimates. The hill, galleries and separate park structures are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "park-profile",
+      "position": [
+        96,
+        62,
+        112
+      ],
+      "lookAt": [
+        0,
+        58,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "observation-glazing",
+      "position": [
+        34,
+        99,
+        38
+      ],
+      "lookAt": [
+        0,
+        106,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wy/wy5/busan_diamond_tower/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.88
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.89
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#597076",
+        "name": "Observation ribbon glazing",
+        "roughness": 0.39
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.74
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.8
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.89
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#597076",
+            "name": "Observation ribbon glazing",
+            "roughness": 0.39
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.89
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#597076",
+            "name": "Observation ribbon glazing",
+            "roughness": 0.39
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.8
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1376,
+    "vertices": 2544,
+    "materials": 5,
+    "bytes": 111340,
+    "sha256": "sha256:4eb257fbabcc11db376ccdda6a2297ffd6f9dc9225958e79d624960d7af11223"
+  }
+}

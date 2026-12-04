@@ -1,0 +1,115 @@
+{
+  "id": "trump_international_hotel_las_vegas",
+  "assetId": "molen.worldgen.structure.trump_international_hotel_las_vegas",
+  "title": "Trump International Hotel Las Vegas",
+  "category": "building",
+  "collectionName": "Las Vegas Strip",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -115.172575,
+    "latitude": 36.129711
+  },
+  "visualBrief": "Rectilinear gold-glass slab · Recessed darker penthouse band and stacked roofline · Low stone arrival podium",
+  "size": [
+    85.86299896240234,
+    193.42400598526,
+    104.70499992370605
+  ],
+  "actualBounds": {
+    "min": [
+      -49.632999420166016,
+      -3.8239998817443848,
+      -28.829999923706055
+    ],
+    "max": [
+      36.22999954223633,
+      189.60000610351562,
+      75.875
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Ground at the architectural reference anchor"
+  },
+  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Las_Vegas",
+    "https://www.trumphotels.com/las-vegas/las-vegas-luxury-hotel",
+    "https://unsplash.com/photos/gold-colored-trump-high-rise-building-between-of-two-gold-colored-buildings-d51z3ydr7Yw",
+    "https://www.openstreetmap.org/way/111380666",
+    "https://www.openstreetmap.org/way/111380664",
+    "https://www.skyscrapercenter.com/building/trump-international-hotel-tower-1/2003",
+    "https://enclos.com/project/trump-international-hotel-tower/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -115.172575,
+      36.129711
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "mappedFootprint": "Retained W111380666 podium and canopy, and W111380664 stepped tower.",
+    "terrainElevation": 638,
+    "terrainBasis": "Standard World Explorer surface grading over retained original effective zoom-13 relief.",
+    "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9q/9qq/trump_international_hotel_las_vegas/models/skyline.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 6
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Glazing, roof steps and entry treatment approximate the exterior. The valet driveway and nearby sidewalk retain their native routes."
+  ],
+  "qaCameras": [
+    {
+      "name": "boulevard",
+      "position": [
+        6.177949905395508,
+        3,
+        107.875
+      ],
+      "lookAt": [
+        -6.701499938964844,
+        22,
+        23.522500038146973
+      ],
+      "fov": 52
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2250,
+    "vertices": 4610,
+    "materials": 4,
+    "bytes": 195752,
+    "sha256": "sha256:bfbeb4fdaef8af772bea53b9e683cfadd79ddbcc43311333a1dea3cba7ca34ee"
+  }
+}

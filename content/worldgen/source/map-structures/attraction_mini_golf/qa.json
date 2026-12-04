@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.attraction_mini_golf",
+  "reviewedOn": "2026-12-01",
+  "inputHash": "sha256:8e36734b914340b9b83f232d02fd62ca7626931e5b623d4d53ab9498178acd58",
+  "sourceHash": "sha256:e15070d034243ef0e3a7abfd7a659b5fb2e4471554357be6c4a9a55daec4df58",
+  "runtimeHash": "sha256:50ba9718c09c7ac0acad732007a31fe91667284fd152a68542a7f8b1f33f76cc",
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/eye-30m.png",
+      "medium-fi/windmill-hole.png",
+      "medium-fi/aerial-300m.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Authored by the Codex CLI from docs/attraction-models/briefs/mini-golf.md (Qualla) and accepted without corrections. Inspected every medium-fi frame and the model cameras eye-30m and windmill-hole. Nine green felt fairways on a paved plaza with a stone windmill whose arch a ball rolls through, a striped lighthouse, a bridge over a pond, boulders and a striped kiosk; the hole flags and the windmill arch read up close. At block distance the green fairways and the red-and-white lighthouse carry it.",
+    "captureReportHash": "sha256:aee4fe820f9222d86f979495eebf3e1abdffb04b00626875357baca99ef46e40",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=attraction_backstop,attraction_mini_golf,attraction_splash_pad,attraction_amphitheater,attraction_conservatory,attraction_swimming_pool,attraction_museum,attraction_miniature_railway,attraction_farm_barn"
+  },
+  "runtimeLods": [
+    {
+      "name": "skyline",
+      "triangles": 987,
+      "drawCalls": 1,
+      "bytes": 37832,
+      "errorMeters": 0.4743416490252569
+    },
+    {
+      "name": "district",
+      "triangles": 3969,
+      "drawCalls": 5,
+      "bytes": 395904,
+      "errorMeters": 0.08719865718295025
+    },
+    {
+      "name": "street",
+      "triangles": 9786,
+      "drawCalls": 5,
+      "bytes": 1004928,
+      "errorMeters": 0
+    },
+    {
+      "name": "closeup",
+      "triangles": 9786,
+      "drawCalls": 5,
+      "bytes": 1004928,
+      "errorMeters": 0
+    }
+  ],
+  "geometryValidation": {
+    "checks": [
+      "generate-attraction-structures.mjs --check: byte-stable regeneration",
+      "preview-attraction-structure.mjs: no errors or warnings (contract, determinism, budgets)",
+      "validateAuthoredMesh: finite attributes, no degenerate Float32 triangles, winding matches normals",
+      "check-landmark-lods.mjs --ids=attraction_mini_golf: source, runtime and derivative hashes, bindings and layouts",
+      "check-medium-fi.mjs --ids=attraction_mini_golf --strict: no level-budget, material, draw-call or palette findings"
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "The windmill's sails are static; a turning scene is left for later.",
+    "Reviewed in the synthetic medium-fi block only; no geographic placement or in-host (Qualla) review yet."
+  ]
+}

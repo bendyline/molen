@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.maqam_echahid_martyrs_memorial_algiers",
+  "kind": "static-structure",
+  "title": "Maqam Echahid",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.maqam_echahid_martyrs_memorial_algiers",
+        "output": "assets/places/sn/snd/maqam_echahid_martyrs_memorial_algiers/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:524b217eef80df3b5b825a166fba696d16ad4049c4a184c71bc3b127a91f8e74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/maqam-echahid.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

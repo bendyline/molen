@@ -1,0 +1,217 @@
+{
+  "id": "ushaka_phantom_ship_durban",
+  "assetId": "molen.worldgen.structure.ushaka_phantom_ship_durban",
+  "title": "uShaka Phantom Ship",
+  "category": "shipwreck aquarium entrance",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.04607,
+    "latitude": -29.86751
+  },
+  "visualBrief": "An eighty-meter weathered steamer-shaped aquarium entrance and dining structure with a rust-red raked bow, tiered deckhouses, masts and portholes.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The mapped marine-world way supplies the building anchor. The independent Cargo Hold stern POI is northeast of it, providing a provisional long axis with local positive X toward the stern. The static aquarium structure touches ground and pool retaining walls. Exact profile and contact remain draft."
+  },
+  "sourceFacts": {
+    "architecturalWidthMeters": 80,
+    "completed": 2004
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.kznia-journal.org.za/sites/default/files/KZNIA-2008-33-1.pdf#page=6",
+    "https://ushakamarine.com/cargohold/",
+    "https://mapcarta.com/W93059100",
+    "https://mapcarta.com/N843735295",
+    "https://repository.up.ac.za/server/api/core/bitstreams/335a4e7b-0042-4830-8b66-7abfa56c06e6/content#page=35"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      31.04607,
+      -29.86751
+    ],
+    "heading": 0.66,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W93059100",
+    "sourceDocument": "site-reference.json",
+    "note": "The mapped marine-world way supplies the building anchor. The independent Cargo Hold stern POI is northeast of it, providing a provisional long axis with local positive X toward the stern. The static aquarium structure touches ground and pool retaining walls. Exact profile and contact remain draft. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kd/kdw/ushaka_phantom_ship_durban/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "plated": {
+        "graph": "metal_painted",
+        "slot": "wall",
+        "roughness": 0.89,
+        "metallic": 0.13
+      },
+      "deck": {
+        "graph": "wood_plain",
+        "slot": "roof",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "metal_standing_seam",
+        "slot": "trim",
+        "roughness": 0.76,
+        "metallic": 0.24
+      },
+      "base": {
+        "graph": "concrete_panel",
+        "slot": "foundation",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "glazing": {
+        "localRef": "palette:#ffffff",
+        "name": "dark portholes and steel bridge glazing",
+        "slot": "window",
+        "roughness": 0.42,
+        "metallic": 0.13
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "plated": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0.13
+          },
+          "deck": {
+            "graph": "wood_plain",
+            "slot": "roof",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "metal_standing_seam",
+            "slot": "trim",
+            "roughness": 0.76,
+            "metallic": 0.24
+          },
+          "base": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "dark portholes and steel bridge glazing",
+            "slot": "window",
+            "roughness": 0.42,
+            "metallic": 0.13
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        95,
+        47,
+        89
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -94,
+        45,
+        -81
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        -13,
+        6.4,
+        43
+      ],
+      "lookAt": [
+        -12,
+        10,
+        8
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    80,
+    26.301898956298828,
+    19.419992446899414
+  ],
+  "actualBounds": {
+    "min": [
+      -40,
+      0,
+      -9.709996223449707
+    ],
+    "max": [
+      40,
+      26.301898956298828,
+      9.709996223449707
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 1414,
+    "vertices": 3212,
+    "materials": 5,
+    "bytes": 135836,
+    "sha256": "sha256:7601154746133a72f1797886bb5c3b6f77c8773e0fdd268efdc6bacb8f0b534c"
+  }
+}

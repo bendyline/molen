@@ -1,0 +1,73 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-t300rs",
+  "name": "Thrustmaster T300RS",
+  "maker": "Thrustmaster",
+  "kind": "wheel",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "b66e"
+    }
+  ],
+  "controls": [
+    {
+      "id": "steering-wheel",
+      "label": "Steering wheel",
+      "type": "wheel",
+      "usage": "x",
+      "rest": "center",
+      "role": "steer"
+    },
+    {
+      "id": "brake-pedal",
+      "label": "Brake pedal",
+      "type": "pedal",
+      "usage": "y",
+      "role": "brake"
+    },
+    {
+      "id": "accelerator-pedal",
+      "label": "Accelerator pedal",
+      "type": "pedal",
+      "usage": "rz",
+      "role": "accelerator"
+    },
+    {
+      "id": "clutch-pedal",
+      "label": "Clutch pedal",
+      "type": "pedal",
+      "usage": "slider",
+      "role": "clutch"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/Kimplul/hid-tmff2/issues/187",
+    "https://github.com/Kimplul/hid-tmff2/issues/24",
+    "https://github.com/Kimplul/hid-tmff2/issues/89",
+    "https://github.com/Kimplul/hid-tmff2/blob/master/src/hid-tmff2.h",
+    "https://github.com/Kimplul/hid-tmff2/blob/master/src/tmt300rs/hid-tmt300rs.c",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/hid/hid-thrustmaster.c",
+    "https://raw.githubusercontent.com/libsdl-org/SDL/main/src/joystick/SDL_joystick.c",
+    "https://github.com/berarma/oversteer/issues/131",
+    "https://manualslib.es/manual/104735/Thrustmaster-T300-Rs-Gt-Edition.html?page=14"
+  ],
+  "notes": "Windows descriptor (Wireshark capture in hid-tmff2 #187): report id 7, X 16-bit, then Y, Rz, Slider 10-bit, 13 buttons, a hat (4 bits, null state), and a vendor output report. evtest under hid-generic (hid-tmff2 #24, stock T2PA pedals) shows the brake on ABS_Y and the throttle on ABS_RZ, with ABS bits X, Y, RZ and THROTTLE and 13 buttons. The clutch is on Slider per the Thrustmaster T-LCM pedal document, and hid-tmff2's rewritten descriptor labels the same three fields brake, gas and clutch in that order. Pedals rest near the logical maximum (evtest values 1021-1023), so they read +1 when released in the Gamepad API. Pressing MODE for 2 s (green LED) swaps the accelerator and clutch, so Rz and Slider trade roles. The browserName is inferred from the Linux name 'Thrustmaster Thrustmaster T300RS Racing wheel' (manufacturer plus product). Ids by mode: the wheel boots as the generic 044f:b65d 'Thrustmaster FFB Wheel'. The Thrustmaster driver or Linux hid-thrustmaster switches it (model codes 0x0200/0x0204/0x0206/0x0209/0x020a, switch value 0x0005). It then becomes b66e (PS3 position, normal), b66f (PS3 advanced mode, see the separate record) or b66d (PS4 position; SDL and hid-tmff2 call it 'PS4 mode', oversteer labels it 'T300RS_GT'). PC use needs the PS3 position: the hid-tmff2 #24 user checks 'red light and PS3 selected', and Thrustmaster manual and help-centre snippets in search results say the same. The Thrustmaster pages themselves returned 403 and were not read in full."
+}

@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kaohsiung_exhibition_center",
+  "kind": "static-structure",
+  "title": "Kaohsiung Exhibition Center",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kaohsiung_exhibition_center",
+        "output": "assets/places/ws/wsj/kaohsiung_exhibition_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:19bcd9ddb22a582212f0ec74282ef8e6807bbe5f7015f1d8eb2c86baf352de67"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

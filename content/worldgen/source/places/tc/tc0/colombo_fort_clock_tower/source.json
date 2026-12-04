@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.colombo_fort_clock_tower",
+  "kind": "static-structure",
+  "title": "Colombo Fort Clock Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.colombo_fort_clock_tower",
+        "output": "assets/places/tc/tc0/colombo_fort_clock_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8b0874d88729a3426adf1fc12677c6a4113d8dbe19fb14adf9afb8562d22d61"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/clock-and-lantern.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights.json",
+      "draft-placement-evidence.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

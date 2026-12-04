@@ -112,18 +112,91 @@ const layout = set.layout('Samir’s Mediterranean Grill', {
 const pixels = await assembleGlyphAtlasPixels(set, (doc, path) => readPage(doc, path));
 ```
 
-`createGlyphAtlasSet` stacks the documents' pages into one texture, so every document in a set
-shares one distance range. A name is set in the first candidate face that holds all of it: the
+`createGlyphAtlasSet` packs the documents' pages into one texture, so every document in a set
+shares one distance range. Pages fill columns no taller than 4,096 texels
+(`GLYPH_ATLAS_SET_HEIGHT`), so the texture stays within what a phone's GPU takes however many
+packs add faces. A name is set in the first candidate face that holds all of it: the
 requested face or role in each document, then each document's default face. Layout is left to
 right, with kerning, uniform fitting, and a second line where it sets the letters a tenth larger,
 broken at a space or, in Japanese and Chinese, between letters (never before a closing mark or a
 small kana). There is no per-letter fallback across faces and no shaping, so Arabic and Indic
 names keep their category sign until a shaping stage exists.
 
+The Earth pack's atlas holds ten faces under these roles, all open-licensed (see the pack's
+font notices):
+
+| Role | Face | Reads as |
+| --- | --- | --- |
+| `bold` (the default), `sans` | Overpass SemiBold, Regular | plain signwriter's sans |
+| `serif` | Molen Sign Serif | bookshop, grocer, restaurant |
+| `display` | Molen Sign Display | high-contrast fat face: boutiques, salons |
+| `slab` | Molen Sign Slab | heavy slab: hardware, barbecue, markets |
+| `condensed` | Anton | tall condensed capitals |
+| `geometric` | Poppins SemiBold | modern round sans |
+| `round` | Molen Sign Round | soft heavy letters: ice cream, pets, toys |
+| `script` | Pacifico | brush script: diners, cafes, bakeries |
+| `brush` | Caveat Brush | hand-painted |
+
+The display faces are in the atlas only, with no vector font. One lacking a letter (the round
+face has no Latin Extended-A) leaves a name with that letter to the default face.
+
+### Icons
+
+A document may also hold **icons**: drawings in a face of their own, one private-use character
+each, named in `icons.glyphs`. `set.icon('cup')` returns the quad round the icon's unit em box
+(`box`) and its texture coordinates (`uv`), so an icon is two triangles in the same material as a
+letter. The Earth atlas draws 63: 51 for storefront signs, from `burger`, `pizza` and `cup` to
+`scissors`, `book` and `wrench`, and twelve travel pictograms for a host's own signs and marks
+(`plane`, `compass`, `globe`, `mountain`, `bus`, `map-pin`, `binoculars`, `suitcase`, `ship`,
+`balloon`, `palm`, `tent`). Private-use characters are stripped from mapped names, so a name
+cannot ask for one.
+
 In the engine repository, `node scripts/build-fonts.mjs` rasterizes the Earth atlas from the same
 pinned TTFs as the vector fonts, and each region pack (`content/glyphs-*`) from its own pinned
 font and the character set `scripts/build-glyph-charset.mjs` reads from the region's map extract.
 The distance field is plain arithmetic, byte-identical on every machine; `--check` verifies it.
+Icons are Molen's own drawings, written as signed distance functions in `scripts/sign-icons.mjs`
+and sampled straight into the atlas; `node scripts/sign-sheet.mjs --icons` draws them all at sign
+size and at the size a sign across the street shows them, and `--signs` draws sample names
+through the real looks and sign mesh.
+
+## Glyph outlines
+
+A host that draws sign lettering itself, as SVG in a page or as polygons for a livery marking or
+a printed logo, reads the same faces and icons as **outlines** (`molen/glyph-outlines@1`): no
+WebGL, no distance-field atlas, crisp at any size. The Earth pack lists the index under its
+`glyph-outlines` role; the index names every face with its metrics and roles, and the icons, and
+points at one document per face (25–130 KB gzipped), fetched only when that face is used.
+
+```ts
+import { createGlyphOutlineSet, outlineSvgPath } from '@bendyline/molen-materials/text';
+
+const indexPath = pack.manifest.provides['glyph-outlines'][0]; // 'fonts/signs.outlines.json'
+const base = indexPath.slice(0, indexPath.lastIndexOf('/') + 1);
+const outlines = createGlyphOutlineSet([await pack.readJson(indexPath)], (_doc, path) =>
+  pack.readJson(base + path),
+);
+const script = await outlines.face('script'); // an id or a role; unknown names: the default face
+const line = script.line('Harbor Tours', { letterSpacing: 0.02 }); // em, Y up; undefined if a letter is missing
+const d = line.glyphs
+  .map(({ x, glyph }) => outlineSvgPath(glyph.shapes, [48, 0, 0, -48, 48 * x, 48]))
+  .join('');
+// <path d={d} />: 48 px to the em, baseline 48 px down. The fill rule is nonzero (the default).
+const plane = await outlines.icon('plane'); // the drawing in its unit em box
+```
+
+A glyph is an advance and **shapes**: each an outer ring, counterclockwise, with the holes it
+holds, clockwise (Y up), the letters keeping their fonts' quadratic curves and the pictograms
+traced from their distance functions. `outlinePolygons(shapes, transform, tolerance)` flattens
+them into rings with holes (a livery graphic's shape is one), `outlineSvgPath` writes SVG path
+data, `transformOutline` moves shapes without flattening them, and `bounds` (or
+`outlineBounds`) is the exact ink extent. Layout is the atlas's: per character, pair kerning in
+Basic Latin, no shaping or ligatures, and no fallback across faces (check with `face.has(text)`
+and fall back yourself). Transforms are 2D affine maps in SVG's matrix order (`composeAffine`
+multiplies them).
+
+In the engine repository `node scripts/build-fonts.mjs` writes the outlines beside the atlas
+(`scripts/glyph-outlines.mjs`), in integer units of 1000 to the em; `--check` covers them too.
 
 ## Compiling another face
 

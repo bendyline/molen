@@ -1,0 +1,228 @@
+{
+  "id": "national_theatre_munich",
+  "assetId": "molen.worldgen.structure.national_theatre_munich",
+  "title": "National Theatre Munich",
+  "category": "opera house",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.57951,
+    "latitude": 48.13956
+  },
+  "sourceFacts": {
+    "opened": 1818,
+    "reopened": 1963,
+    "operatorSeats": 2101,
+    "reportedReconstructionLengthMeters": 115,
+    "reportedReconstructionWidthMeters": 55,
+    "modelTopMeters": 42,
+    "porticoColumns": 8,
+    "baseMinMeters": -2.362,
+    "buildingWay": 23458583
+  },
+  "visualBrief": "Cream stone and plaster beneath a dark roof, eight Corinthian columns, broad public steps, two distinct pediments, and a higher rear stage house.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces Max-Joseph-Platz and the main public steps to the west-northwest.",
+    "origin": "Retained anchor in the core of the theatre."
+  },
+  "geometrySource": "Original medium-fi exterior fitting both retained theatre fragments and documented design dimensions.",
+  "referencePages": [
+    "https://www.staatsoper.de/en/national-theatre/",
+    "https://www.staatsoper.de/en/visit/",
+    "https://www.muenchen.de/en/sights/buildings-and-monuments/nationaltheater",
+    "https://hdbg.eu/wiederaufbau/gebaeude/detail/nationaltheater/364",
+    "https://stadtgeschichte-muenchen.de/literatur/d_literatur.php?id=3034",
+    "https://www.isb.bayern.de/fileadmin/user_upload/Realschule/Leistungserhebungen/Abschlusspruefung/Kunst/2011/lsg_a.pdf#page=3",
+    "https://www.staatsoper.de/en/presse/pressekits/bayerische-staatsoper",
+    "https://www.kult-um-8.de/broschuere-kunstweg-georg-brenninger-durch-thannhausen#page=14",
+    "https://www.openstreetmap.org/way/23458583"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      11.57951,
+      48.13956
+    ],
+    "heading": -1.8454,
+    "elevation": 522.3135757187407,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/23458583",
+    "sourceDocument": "site-reference.json"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u2/u28/national_theatre_munich/models/national-theatre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 1.89,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.14,
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.89
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.09,
+            "roughness": 0.76
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.51,
+            "metallic": 0.12
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.93
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.89
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.09,
+            "roughness": 0.76
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.51,
+            "metallic": 0.12
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Original medium-fi exterior includes the eight-column portico, two pediments, raised stage house and three external approaches. The relief and mosaic are simplified original geometry and color.",
+    "Entrances, roof details and terraces use visual estimates. Foundation and stair contact follow ordinary retained terrain, and adjoining heritage buildings remain independent."
+  ],
+  "qaCameras": [
+    {
+      "name": "max-joseph-platz",
+      "position": [
+        48,
+        28,
+        109
+      ],
+      "lookAt": [
+        -1,
+        18,
+        32
+      ],
+      "fov": 46
+    },
+    {
+      "name": "stage-house-and-rear",
+      "position": [
+        69,
+        57,
+        -105
+      ],
+      "lookAt": [
+        0,
+        17,
+        -12
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    57.15500068664551,
+    44.36199998855591,
+    123.74700546264648
+  ],
+  "actualBounds": {
+    "min": [
+      -29.211999893188477,
+      -2.361999988555908,
+      -57.77000045776367
+    ],
+    "max": [
+      27.94300079345703,
+      42,
+      65.97700500488281
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 15112,
+    "vertices": 29694,
+    "materials": 6,
+    "bytes": 1254056,
+    "sha256": "sha256:a0b33b7a90705c23f38a248cf7a73cbecc8e1df951c4d91ff9902586722a1c83"
+  }
+}

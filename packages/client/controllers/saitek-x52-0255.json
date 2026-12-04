@@ -1,0 +1,92 @@
+{
+  "format": "molen/controller@1",
+  "id": "saitek-x52-0255",
+  "name": "Saitek X52 Flight Control System (early)",
+  "maker": "Saitek",
+  "kind": "hotas",
+  "match": [
+    {
+      "vendor": "06a3",
+      "product": "0255"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stick-left-right",
+      "label": "Stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "roll"
+    },
+    {
+      "id": "stick-forward-back",
+      "label": "Stick forward / back",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "pitch"
+    },
+    {
+      "id": "twist-rudder",
+      "label": "Twist rudder",
+      "type": "axis",
+      "usage": "rz",
+      "rest": "center",
+      "role": "yaw"
+    },
+    {
+      "id": "throttle",
+      "label": "Throttle",
+      "type": "lever",
+      "usage": "z",
+      "role": "power"
+    },
+    {
+      "id": "rotary",
+      "label": "Rotary",
+      "type": "axis",
+      "usage": "rx"
+    },
+    {
+      "id": "rotary-2",
+      "label": "Rotary",
+      "type": "axis",
+      "usage": "ry"
+    },
+    {
+      "id": "slider",
+      "label": "Slider",
+      "type": "axis",
+      "usage": "slider"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/torvalds/linux/blob/master/drivers/hid/hid-ids.h",
+    "https://github.com/torvalds/linux/commit/77df710ba633dfb6c65c65cf99ea9e084a1c9933",
+    "https://github.com/nirenjan/libx52/blob/master/include/usb-ids.h",
+    "https://github.com/nirenjan/libx52/blob/master/kernel_module/hid-saitek-x52.c",
+    "https://github.com/richardbuckle/EDRefCard/blob/dev/bindings/Defaults%203.3/DeviceMappings.xml",
+    "https://linux-hardware.org/?id=usb:06a3-0255",
+    "https://forums.flightsimulator.com/t/x52-controller-detection-bug-fix-hardware-ids-dont-match/177311",
+    "https://chromium.googlesource.com/chromium/src/+/main/device/gamepad/public/cpp/gamepad.h"
+  ],
+  "notes": "Second X52 product id (kernel USB_DEVICE_ID_SAITEK_X52_2; libx52 X52_PROD_X52_1). Manufacturer 'Saitek', product 'Saitek X52 Flight Control System', bcdDevice 1.01 (linux-hardware dmesg). The kernel applies the same duplicate-usage quirk to it as to 075c and libx52's driver parses it with the same 14-byte / 34-button layout, so the axis usages are assumed identical to 075c; no separate descriptor dump of 0255 was found. Some MSFS 2020 releases shipped an X52 profile keyed only to 075C, so 0255 owners were not auto-detected (MSFS forum). See the 075c record for the old-vs-new evidence. Chrome caps a gamepad at 32 buttons (Gamepad::kButtonsLengthCap = 32), so HID buttons above 32 are not visible in Chrome. Chromium reports at most 32 buttons; buttons 33-34 are not available in a browser."
+}

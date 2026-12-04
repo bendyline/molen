@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.raja_harish_chandra_palace_savar",
+  "kind": "static-structure",
+  "title": "Raja Harish Chandra’s Palace Ruins",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.raja_harish_chandra_palace_savar",
+        "output": "assets/places/wh/wh0/raja_harish_chandra_palace_savar/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:71022a042403f198b822e9a24154e323ec731f1140cdafce5c9d145ac51844fd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "draft-placement-evidence.json",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

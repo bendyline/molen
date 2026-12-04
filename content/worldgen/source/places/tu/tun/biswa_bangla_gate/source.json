@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.biswa_bangla_gate",
+  "kind": "static-structure",
+  "title": "Biswa Bangla Gate",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.biswa_bangla_gate",
+        "output": "assets/places/tu/tun/biswa_bangla_gate/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:90774dbd67e1c2d0ba3f9ce79ec26416939d666164caec48d04bb70f0202e77a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "biswa-bangla-gate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/biswa-bangla-gate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "draft-placement-evidence.json"
+    ]
+  }
+}

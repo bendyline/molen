@@ -1,0 +1,202 @@
+{
+  "id": "museu_oscar_niemeyer_olho",
+  "assetId": "molen.worldgen.structure.museu_oscar_niemeyer_olho",
+  "title": "Museu Oscar Niemeyer, Olho",
+  "category": "art museum annex",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -49.26664,
+    "latitude": -25.40993
+  },
+  "visualBrief": "A low, wide white parabolic envelope frames a dark diamond-glazed wall, suspended by a single yellow tower over the entrance plaza.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Front +Z points toward the provisional plaza-side broad face. Exact axis and core coordinate remain for footprint fitting."
+  },
+  "sourceFacts": {
+    "pavilionWidthMeters": 70,
+    "pavilionDepthMeters": 30,
+    "supportWidthMeters": 20,
+    "supportDepthMeters": 10,
+    "reportedTowerHeightMeters": 21
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.museuoscarniemeyer.org.br/sobre/historia",
+    "https://avantecengenharia.com.br/case-museu-oscar-niemeyer/",
+    "https://ibracon.org.br/publicacoes/revistas_ibracon/rev_construcao/pdf/Revista_Concreto_50.pdf#page=65",
+    "https://www.museuoscarniemeyer.org.br/visite/mapa-mon",
+    "https://visite.museus.gov.br/instituicoes/museu-oscar-niemeyer-mon/",
+    "https://cac.arq.br/museu-oscar-niemeyer",
+    "https://commons.wikimedia.org/wiki/File:Museu_Oscar_Niemeyer_Curitiba.jpg",
+    "https://whc.unesco.org/en/statesparties/br/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -49.26664,
+      -25.40993
+    ],
+    "heading": 2.74,
+    "groundModelY": 0,
+    "source": "https://commons.wikimedia.org/wiki/File:Museu_Oscar_Niemeyer_Curitiba.jpg",
+    "sourceDocument": "site-reference.json",
+    "note": "Use the published annex photo object coordinate as a provisional siting point. The federal directory and institution map identify the larger museum, and the proposed model covers the Olho annex. Confirm exact support center, eye axis and surrounding water and walkways against native data."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6g/6gk/museu_oscar_niemeyer_olho/models/museu-oscar-niemeyer-olho.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "slab": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "shell": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.75
+          },
+          "core": {
+            "slot": "wall",
+            "graph": "tile_ceramic",
+            "roughness": 0.74
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.81
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.71
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.23
+          },
+          "water": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.33
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "eye-and-yellow-core",
+      "position": [
+        75,
+        43,
+        103
+      ],
+      "lookAt": [
+        0,
+        15,
+        2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear-lens-and-shell",
+      "position": [
+        -68,
+        48,
+        -99
+      ],
+      "lookAt": [
+        0,
+        15,
+        1
+      ],
+      "fov": 46
+    },
+    {
+      "name": "glazing-and-reflecting-basin",
+      "position": [
+        43,
+        14,
+        50
+      ],
+      "lookAt": [
+        0,
+        16,
+        3
+      ],
+      "fov": 51
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    70,
+    27.639999389648438,
+    38.81999969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -35,
+      0,
+      -19.170000076293945
+    ],
+    "max": [
+      35,
+      27.639999389648438,
+      19.649999618530273
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 2050,
+    "vertices": 4100,
+    "materials": 7,
+    "bytes": 176240,
+    "sha256": "sha256:f5acb5bdcc00b8cddbf30676ee855f802b53c155b3b09dd528fb7de4b77ffdc0"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.catetinho_brasilia",
+  "kind": "static-structure",
+  "title": "Palácio do Catetinho",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.catetinho_brasilia",
+        "output": "assets/places/6v/6vj/catetinho_brasilia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ecd1078d6b35836f4181b7c747648a8f004a304b49d166ac6241013be39ada87"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/catetinho.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

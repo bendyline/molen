@@ -75,6 +75,32 @@ export interface InteriorElevatorStop {
   /** Floor height of each storey the lift serves, in the same frame as the viewer. */
   floors: number[];
 }
+/** A door of a registered building: see {@link InteriorSiteState}. */
+export interface InteriorSiteDoor {
+  /** `<building identity>#door<n>`; pass it to {@link InteriorStreamer.setDoor}. */
+  id: string;
+  /** Middle of the threshold, at floor height, in metric world coordinates. */
+  position: [number, number, number];
+  /** Unit horizontal direction `[x, z]` from the doorway into the building. */
+  inward: [number, number];
+  /** Clear width between the jambs, meters. */
+  width: number;
+  /** Open, or opening. */
+  open: boolean;
+  /** Its rooms could not be built, so it stays shut. */
+  locked: boolean;
+}
+/** A building a walker can enter: see {@link InteriorStreamer.site}. */
+export interface InteriorSiteState {
+  /** The site's identity (`f:<feature id>` for a mapped footprint). */
+  identity: string;
+  /** The interior catalog profile its rooms are laid out by (`station`, `supermarket`, …). */
+  profile: string;
+  /** Its rooms are built and in the scene: a walker can be put inside at once. */
+  loaded: boolean;
+  /** Its doors, in the order the site declares them; empty for open doorways only. */
+  doors: InteriorSiteDoor[];
+}
 export interface InteriorStreamingStats {
   sites: number;
   resident: number;
@@ -795,6 +821,60 @@ export class InteriorStreamer {
       }
     }
     return false;
+  }
+
+  /**
+   * The identity of the published interior whose rooms hold `position` (metric), within its walls
+   * and between its floors: the building a walker is inside. Undefined outside every one, and
+   * inside a building whose rooms are not built.
+   */
+  occupant(position: readonly [number, number, number]): string | undefined {
+    if (!position.every(Number.isFinite)) return undefined;
+    for (const region of this.regions.values()) {
+      const [x0, z0, x1, z1] = region.bounds;
+      if (position[0] < x0 || position[0] > x1 || position[2] < z0 || position[2] > z1) continue;
+      const p: Vec2 = [position[0] - region.origin[0], position[2] - region.origin[1]];
+      for (const entry of region.entries) {
+        if (!this.published(entry)) continue;
+        const site = entry.site;
+        if (
+          position[1] >= site.floor - 1 &&
+          position[1] <= (site.storeys?.at(-1)?.ceiling ?? site.ceiling) + 1 &&
+          pointInPolygon(p, site.outline, site.holes)
+        )
+          return site.identity;
+      }
+    }
+    return undefined;
+  }
+
+  /**
+   * A registered building by its site identity, in a shown region: the profile its rooms are laid
+   * out by, whether they are built, and its doors. Undefined when no shown region holds it, which
+   * is when a walker cannot go in. A few calls a second; it scans the registered sites.
+   */
+  site(identity: string): InteriorSiteState | undefined {
+    for (const region of this.regions.values()) {
+      if (!visible(region.root)) continue;
+      for (const entry of region.entries) {
+        if (entry.site.identity !== identity) continue;
+        const [ox, oz] = region.origin;
+        return {
+          identity,
+          profile: resolveInteriorProfile(entry.site.labels, this.generation.catalog).id,
+          loaded: this.published(entry),
+          doors: entry.doors.map(({ door, target }) => ({
+            id: door.id,
+            position: [door.center[0] + ox, door.center[1], door.center[2] + oz],
+            inward: [door.inward[0], door.inward[1]],
+            width: door.width,
+            open: target === 1,
+            locked: entry.failed,
+          })),
+        };
+      }
+    }
+    return undefined;
   }
 
   elevatorAt(position: readonly [number, number, number]): InteriorElevatorStop | undefined {

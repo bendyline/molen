@@ -4,13 +4,6 @@
  * script API and hosts use (rigs, poses, sockets, attach/detach, mount/dismount).
  */
 
-import {
-  LocalTransform,
-  Parent,
-  Transform,
-  type TransformData,
-  type World,
-} from '@bendyline/molen-kernel';
 import { composeTransforms, type TransformLike } from '@bendyline/molen-kernel/determinism';
 import { groundFieldOf } from '@bendyline/molen-kernel/terrain';
 import {
@@ -19,6 +12,13 @@ import {
   mountEntity,
   unmountEntity,
 } from '@bendyline/molen-kernel/vehicles';
+import {
+  LocalTransform,
+  Parent,
+  Transform,
+  type TransformData,
+  type World,
+} from '@bendyline/molen-kernel/world';
 import type { EntityId } from '@bendyline/molen-schema';
 import { attachmentLocal, installAttachments, installRiders } from './attach';
 import { type FigureAnchor, FigureAttachment, type FigureAttachmentData } from './components';

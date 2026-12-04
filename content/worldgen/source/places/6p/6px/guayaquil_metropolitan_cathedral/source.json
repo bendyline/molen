@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.guayaquil_metropolitan_cathedral",
+  "kind": "static-structure",
+  "title": "Guayaquil Metropolitan Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.guayaquil_metropolitan_cathedral",
+        "output": "assets/places/6p/6px/guayaquil_metropolitan_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f08a1da009a9e4f49749bc5b8a38ef3b7bb87856f48ea1afc99583037ef8331d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "generate",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "design.json",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

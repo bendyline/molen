@@ -25,6 +25,7 @@ import { placeTerrainYardCars } from './rail-cars';
 import {
   findTerrainRailCrossings,
   findTerrainRailTurnouts,
+  isTerrainMonorail,
   nearestTerrainRail,
   placeTerrainRailSignals,
   placeTerrainRailSigns,
@@ -45,6 +46,7 @@ import type { TerrainRoadSignProfile } from './road-sign-styles';
 import type { TerrainSemanticPoint, TerrainSemanticTile } from './semantic-types';
 import type { SurfaceNetwork, SurfaceRoad } from './surface-network';
 import type { TerrainParkedVehicle, TerrainSurfaceStyle } from './surface-styles';
+import { transportKind } from './transport-features';
 
 /** Mesh names; hosts and tests can find each part by them. */
 export const TERRAIN_RAIL_MESHES: {
@@ -1103,7 +1105,31 @@ export function appendTerrainRailways(
     }
   }
 
-  // Platforms: raised concrete with a tactile edge where they meet a track.
+  // Platforms: raised concrete with a tactile edge where they meet a track. One whose nearest
+  // track runs in a tunnel or the trough to its portal is the bore's to draw, at the track's level
+  // (tunnels.ts), not here on the ground over it.
+  const tunnelTracks = tile.transportation
+    .filter(
+      (feature) =>
+        feature.tunnel === true && transportKind(feature) === 'rail' && !isTerrainMonorail(feature),
+    )
+    .flatMap((feature) => feature.lines);
+  const nearestTunnelTrack = (x: number, z: number): number => {
+    let nearest = Number.POSITIVE_INFINITY;
+    for (const line of tunnelTracks)
+      for (let i = 1; i < line.length; i++) {
+        const ax = (line[i - 1] as TerrainSemanticPoint)[0] * size,
+          az = (line[i - 1] as TerrainSemanticPoint)[1] * size,
+          bx = (line[i] as TerrainSemanticPoint)[0] * size,
+          bz = (line[i] as TerrainSemanticPoint)[1] * size;
+        const dx = bx - ax,
+          dz = bz - az;
+        const span = dx * dx + dz * dz;
+        const t = span > 0 ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / span)) : 0;
+        nearest = Math.min(nearest, Math.hypot(x - ax - dx * t, z - az - dz * t));
+      }
+    return nearest;
+  };
   for (const feature of tile.landcover) {
     if (!/platform/.test(`${feature.class} ${feature.subclass ?? ''}`)) continue;
     for (const polygon of feature.polygons) {
@@ -1111,6 +1137,9 @@ export function appendTerrainRailways(
       const cx = ((bounds[0] + bounds[2]) / 2) * size,
         cz = ((bounds[1] + bounds[3]) / 2) * size;
       const near = nearestTerrainRail(lines, cx, cz, 40, (line) => tracks[line] !== undefined);
+      const underground = tunnelTracks.length > 0 ? nearestTunnelTrack(cx, cz) : Infinity;
+      if (underground < 40 && underground < Math.abs(near?.offset ?? Number.POSITIVE_INFINITY))
+        continue;
       const track = near ? tracks[near.line] : undefined;
       const us = northAmerican(signProfile);
       const height = !track

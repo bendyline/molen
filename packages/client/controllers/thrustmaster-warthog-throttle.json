@@ -1,0 +1,77 @@
+{
+  "format": "molen/controller@1",
+  "id": "thrustmaster-warthog-throttle",
+  "name": "Thrustmaster HOTAS Warthog Throttle",
+  "maker": "Thrustmaster",
+  "kind": "throttle",
+  "match": [
+    {
+      "vendor": "044f",
+      "product": "0404"
+    }
+  ],
+  "controls": [
+    {
+      "id": "thumb-stick-left-right",
+      "label": "Thumb stick left / right",
+      "type": "stick",
+      "usage": "x",
+      "rest": "center",
+      "role": "look-x"
+    },
+    {
+      "id": "thumb-stick-up-down",
+      "label": "Thumb stick up / down",
+      "type": "stick",
+      "usage": "y",
+      "rest": "center",
+      "role": "look-y"
+    },
+    {
+      "id": "right-throttle",
+      "label": "Right throttle",
+      "type": "lever",
+      "usage": "z",
+      "role": "power"
+    },
+    {
+      "id": "left-throttle",
+      "label": "Left throttle",
+      "type": "lever",
+      "usage": "rz"
+    },
+    {
+      "id": "friction-control-lever-wheel-on-the-base",
+      "label": "Friction-control lever/wheel on the base",
+      "type": "lever",
+      "usage": "slider"
+    },
+    {
+      "id": "hat",
+      "label": "Hat switch",
+      "type": "hat",
+      "usage": "hat",
+      "role": "look"
+    }
+  ],
+  "layouts": [
+    {
+      "when": {
+        "engine": "chromium",
+        "os": "windows"
+      },
+      "numbering": "hid-usage"
+    }
+  ],
+  "status": "unverified",
+  "sources": [
+    "https://github.com/aboutflash/StarCitizen-WarthogScript/blob/master/script/tm/defines.tmh",
+    "https://github.com/aboutflash/StarCitizen-WarthogScript/blob/master/script/tm/hid.tmh",
+    "https://forum.falcon-bms.com/post/9840",
+    "https://gitlab.com/flightgear/fgdata/-/blob/next/Input/Joysticks/ThrustMaster/Warthog/Warthog-Throttle.xml",
+    "https://github.com/richardbuckle/EDRefCard/blob/dev/www/scripts/bindingsData.py",
+    "https://github.com/libsdl-org/SDL/blob/main/src/joystick/SDL_joystick.c",
+    "https://github.com/SudoKrondor/EliteIntel/blob/master/app/src/main/resources/bindforge/FrontierStock-DeviceMappings.xml"
+  ],
+  "notes": "TARGET: SCX/SCY = X/Y, THR_RIGHT = Z, THR_LEFT = Rz, THR_FC = Slider1, CS = hat, HID buttons SC..EORIGN = 0-31 (32 buttons). FlightGear's Linux binding (slew 0/1, right throttle 2, left throttle 3, friction 4, hat 5/6) fits X, Y, Z, Rz, Slider. EDRefCard agrees on X/Y slew, Z throttle and the first slider (friction control), but does not list Rz. TARGET logs show the Windows name 'Throttle - HOTAS Warthog' for USB 044F/0404 REV_0100. SDL classes it as a throttle. Which end of the throttle travel is minimum was not confirmed. Driver databases list a firmware-update mode as 044f:0403 'HOTAS WARTHOG Throttle Bulk', which clashes with TARGET's F/A-18C grip alias 0403 (unresolved)."
+}

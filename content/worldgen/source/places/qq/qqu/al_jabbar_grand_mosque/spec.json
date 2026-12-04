@@ -1,0 +1,232 @@
+{
+  "id": "al_jabbar_grand_mosque",
+  "assetId": "molen.worldgen.structure.al_jabbar_grand_mosque",
+  "title": "Al-Jabbar Grand Mosque",
+  "category": "mosque",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 107.7035,
+    "latitude": -6.94811
+  },
+  "visualBrief": "Blue-gray faceted stacked prayer-hall roof, four tall patterned minarets, white stepped plaza and short approaches above the reservoir.",
+  "size": [
+    117,
+    99.40000000596046,
+    127.80000305175781
+  ],
+  "actualBounds": {
+    "min": [
+      -58.5,
+      -0.4000000059604645,
+      -58.5
+    ],
+    "max": [
+      58.5,
+      99,
+      69.30000305175781
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the provisional southeastern public arrival",
+    "origin": "Prayer hall center at provisional local reservoir surface"
+  },
+  "sourceFacts": [
+    "Civil works scope gives 99×99 m main block with a 58 m main roof. Inauguration release and 2022 contractor material identify four 99 m minarets. Earlier concept reports conflict with final public records.",
+    "The glass panels are laid in fish-scale rows on the principal faceted roof, and the building stands above a retention lake."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.indonesia.travel/gb/en/muslim-friendly-travel/attraction/masjid-al-jabbar",
+    "https://news.detik.com/berita/d-6561880/lokasi-masjid-al-jabbar-bandung-serta-aturan-berkunjung",
+    "https://bappeda.jabarprov.go.id/pemprov-jabar-percepat-pembangunan-masjid-al-jabbar/",
+    "https://bekasikota.go.id/detail/plt-wali-kota-bekasi-hadir-peresmian-masjid-al-jabar",
+    "https://eprints.politeknikpu.ac.id/id/eprint/187/3/FULL%20REPORT-ANINDYA-193009-TIARA-193013-LAPORAN%20MAGANG-2022.pdf#page=55",
+    "https://jabarprov.go.id/berita/kamis-jumat-rekayasa-lalu-lintas-al-jabbar-8166",
+    "https://mapcarta.com/W761092783",
+    "https://mapcarta.com/W244493457",
+    "https://whc.unesco.org/en/statesparties/id/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      107.7035,
+      -6.94811
+    ],
+    "heading": 0.730723,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W761092783",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The mosque surface way anchors the prayer hall. The southeast approach reflects the province’s gate A traffic route near Gelora Bandung Lautan Api. The exact causeway, floor bearing, and reservoir level remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Minaret details, glazing color and short approach lengths are visual approximations. Water serves as an offline review backdrop.",
+    "The modeled footprint stops at the attached prayer-hall platform, minaret bases and immediate access edges. Full reservoir shoreline, peripheral gardens and the separate stadium are excluded."
+  ],
+  "qaCameras": [
+    {
+      "name": "dome-and-four-minarets",
+      "position": [
+        156,
+        135,
+        206
+      ],
+      "lookAt": [
+        0,
+        38,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "reflecting-platform",
+      "position": [
+        49,
+        12,
+        134
+      ],
+      "lookAt": [
+        0,
+        29,
+        23
+      ],
+      "fov": 47
+    },
+    {
+      "name": "faceted-dome-and-roof",
+      "position": [
+        123,
+        94,
+        -135
+      ],
+      "lookAt": [
+        0,
+        44,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/qq/qqu/al_jabbar_grand_mosque/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "localRef": "palette:#b7d3d2",
+        "name": "Faceted turquoise and gray roof panels",
+        "roughness": 0.47,
+        "metallic": 0.19
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.44,
+        "metallic": 0.27
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Shaded mosque glazing and doors",
+        "roughness": 0.41,
+        "metallic": 0.23
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#b7d3d2",
+            "name": "Faceted turquoise and gray roof panels",
+            "roughness": 0.47,
+            "metallic": 0.19
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.44,
+            "metallic": 0.27
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Shaded mosque glazing and doors",
+            "roughness": 0.41,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#b7d3d2",
+            "name": "Faceted turquoise and gray roof panels",
+            "roughness": 0.47,
+            "metallic": 0.19
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.44,
+            "metallic": 0.27
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Shaded mosque glazing and doors",
+            "roughness": 0.41,
+            "metallic": 0.23
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 6608,
+    "vertices": 15840,
+    "materials": 4,
+    "bytes": 652216,
+    "sha256": "sha256:fe7bbb9a3de6cafaffab767dbe9080509d2addc41ccdbf96562ffbf6ff8019e7"
+  }
+}

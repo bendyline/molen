@@ -3,6 +3,7 @@ import '../../worldgen/scripts/install-deterministic-math.mjs';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { joinedPath } from '../../worldgen/scripts/joined-path.mjs';
+import { textShapes } from './lettering-outlines.mjs';
 import { prepareSurface } from './surface-normals.mjs';
 import {
   addMarineDashboard,
@@ -79,66 +80,34 @@ export function detailKit(parent, name = 'close-detail') {
     if (axis === 'y') mesh.rotation.x = Math.PI / 2;
     return mesh;
   };
-  // Compact sans-serif geometry, front +Z. Both sides must be rotated, never mirrored.
-  const glyphs = {
-    A: '010101111101101',
-    B: '110101110101110',
-    C: '011100100100011',
-    D: '110101101101110',
-    E: '111100110100111',
-    F: '111100110100100',
-    G: '011100101101011',
-    H: '101101111101101',
-    I: '111010010010111',
-    J: '001001001101010',
-    K: '101101110101101',
-    L: '100100100100111',
-    M: '101111111101101',
-    N: '101111111111101',
-    O: '010101101101010',
-    P: '110101110100100',
-    Q: '010101101111011',
-    R: '110101110101101',
-    S: '011100010001110',
-    T: '111010010010010',
-    U: '101101101101111',
-    V: '101101101101010',
-    W: '101101111111101',
-    X: '101101010101101',
-    Y: '101101010010010',
-    Z: '111001010100111',
-    0: '111101101101111',
-    1: '010110010010111',
-    2: '110001010100111',
-    3: '110001010001110',
-    4: '101101111001001',
-    5: '111100110001110',
-    6: '011100111101111',
-    7: '111001010010010',
-    8: '111101111101111',
-    9: '111101111001110',
-    '-': '000000111000000',
-    '.': '000000000000010',
-  };
+  // Outlined lettering (Overpass SemiBold, lettering-outlines.mjs), front +Z. Both sides must
+  // be rotated, never mirrored. The old 3x5 dot font read as hand-drawn; the outlines keep its
+  // cap height and are condensed where needed so no label grows past the width it had.
   const text = (label, at, height = 0.05, yaw = 0, material = ivory, role = 'panel') => {
     const g = new T.Group();
     g.position.fromArray(at);
     g.rotation.y = yaw;
     root.add(g);
     textGroups.set(g, { label, height, role });
-    const pixel = height / 5,
-      width = (label.length * 4 - 1) * pixel;
-    [...label.toUpperCase()].forEach((char, n) => {
-      [...(glyphs[char] ?? '')].forEach((bit, i) => {
-        if (bit === '1')
-          box(
-            [pixel * 0.85, pixel * 0.85, 0.001],
-            [-width / 2 + (n * 4 + (i % 3)) * pixel, height / 2 - Math.floor(i / 3) * pixel, 0],
-            material,
-            g,
-          );
-      });
-    });
+    const upper = label.toUpperCase(),
+      { shapes, width } = textShapes(upper, { height }),
+      fit = (upper.length * 4 - 1) * (height / 5);
+    if (!shapes.length) return g;
+    const front = new T.ShapeGeometry(shapes, 3);
+    if (width > fit) front.scale(fit / width, 1, 1);
+    front.deleteAttribute('uv');
+    // A back face as well, as the dot boxes had, so lettering on thin parts reads from both sides.
+    const back = front.clone();
+    const index = back.index.array;
+    for (let i = 0; i < index.length; i += 3)
+      [index[i + 1], index[i + 2]] = [index[i + 2], index[i + 1]];
+    const normal = back.getAttribute('normal');
+    for (let i = 0; i < normal.count; i++) normal.setXYZ(i, 0, 0, -1);
+    front.translate(0, 0, 0.0005);
+    back.translate(0, 0, -0.0005);
+    add(mergeGeometries([front, back]), material, [0, 0, 0], g);
+    front.dispose();
+    back.dispose();
     return g;
   };
   const finish = () => {
@@ -390,6 +359,34 @@ export function addCycleDetail(root, s) {
     const console = detailKit(root, 'tank-instruments');
     console.add(new T.CylinderGeometry(0.085, 0.095, 0.03, 20), console.metal, [0, 0.948, 0.14]);
     tilted(console, [0, 0.968, 0.14], 1.25, (k, p) => p.gauge(0, 0, 0, 0.066, k.ivory));
+    // The chrome tank console behind it, laid along the tank's slope toward the seat: a window
+    // of indicator lamps, then the ignition switch. A deep slab, sunk at its middle, meets the
+    // crowned tank at both ends.
+    const slope = 0.4,
+      along = [0, Math.sin(slope), Math.cos(slope)],
+      up = [0, Math.cos(slope), -Math.sin(slope)];
+    const on = (u, h) => [0, 1, 2].map((i) => [0, 0.9, -0.055][i] + along[i] * u + up[i] * h);
+    const laid = (mesh) => {
+      mesh.rotation.x = -slope;
+      return mesh;
+    };
+    laid(console.box([0.1, 0.024, 0.23], on(0, 0), console.metal));
+    laid(console.box([0.072, 0.006, 0.03], on(0.065, 0.015), console.dark));
+    for (const [x, lamp] of [
+      [-0.024, console.green],
+      [-0.008, console.amber],
+      [0.008, console.amber],
+      [0.024, console.red],
+    ])
+      laid(console.box([0.012, 0.004, 0.018], [x, ...on(0.065, 0.018).slice(1)], lamp));
+    laid(
+      console.add(
+        new T.CylinderGeometry(0.024, 0.026, 0.012, 16),
+        console.metal,
+        on(-0.045, 0.018),
+      ),
+    );
+    laid(console.box([0.005, 0.004, 0.022], on(-0.045, 0.0245), console.dark));
     console.finish();
   } else if (scooter) {
     tilted(controls, [0, 1.062, 0.3], 0.75, (k, p) => {
@@ -397,10 +394,11 @@ export function addCycleDetail(root, s) {
       p.gauge(-0.075, -0.012, 0.004, 0.022);
     });
   } else {
-    // Twin clocks above the top yoke.
+    // Twin clocks above the top yoke, speedometer and tachometer in matching cream faces as a
+    // twin-shock standard's are (a dark face beside a light one read as two odd parts).
     tilted(controls, [0, G.headTop + 0.11, G.pivot[2] + 0.05], 0.75, (k, p) => {
       p.gauge(-0.062, 0, 0, 0.048, k.ivory);
-      p.gauge(0.062, 0, 0, 0.048);
+      p.gauge(0.062, 0, 0, 0.048, k.ivory);
     });
   }
   if (!bike) {
@@ -718,6 +716,9 @@ export function addTransitDetail(root, rail = false, shape = {}) {
   const control = new T.Group();
   control.name = rail ? 'traction-lever' : 'steering-wheel';
   control.position.set(rail ? 0.27 : 0.55, floor + 1.25, front - 1.04);
+  // A city bus's wheel lies back square to its raked column (about 37 degrees from flat), not
+  // upright as a car's; the steering binding turns it about its own axis.
+  if (!rail) control.rotation.x = Math.atan2(0.75, 0.56);
   root.add(control);
   const c = detailKit(control, 'cab-control');
   if (rail) {
@@ -726,6 +727,12 @@ export function addTransitDetail(root, rail = false, shape = {}) {
   } else {
     c.ring(0.22, 0.02, [0, 0, 0], c.dark);
     for (const x of [-0.2, 0.2]) c.rod([0, 0, 0], [x, 0, 0], 0.014);
+    // The broad padded hub of a bus wheel.
+    c.add(
+      new T.CylinderGeometry(0.06, 0.07, 0.045, 16).rotateX(Math.PI / 2),
+      c.dark,
+      [0, 0, -0.012],
+    );
   }
   c.finish();
 }

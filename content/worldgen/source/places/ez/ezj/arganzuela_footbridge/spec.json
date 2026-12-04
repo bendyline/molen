@@ -1,0 +1,319 @@
+{
+  "id": "arganzuela_footbridge",
+  "assetId": "molen.worldgen.structure.arganzuela_footbridge",
+  "title": "Arganzuela Footbridge",
+  "wikidataId": "Q6091341",
+  "category": "bridge",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -3.711788,
+    "latitude": 40.397671
+  },
+  "visualBrief": "Two irregularly aligned conical steel walkways with open helical metal screens, warm plank decks and an offset meeting terrace.",
+  "sourceFacts": {
+    "heightMeters": 17,
+    "southSectionMeters": 150,
+    "southMainSpanMeters": 115,
+    "northSectionMeters": 128,
+    "northMainSpanMeters": 96,
+    "tubeDiameterRangeMeters": [
+      5,
+      12
+    ],
+    "walkwayBreadthRangeMeters": [
+      4.5,
+      7.35
+    ]
+  },
+  "actualBounds": {
+    "min": [
+      -150.04278564453125,
+      0,
+      -11.447999954223633
+    ],
+    "max": [
+      134.40472412109375,
+      17.04199981689453,
+      22.101633071899414
+    ]
+  },
+  "size": [
+    284.447509765625,
+    17.04199981689453,
+    33.54963302612305
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+X runs from the Manzanares section through the offset meeting platform toward the Yeserías section",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_expanded_diamond",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://divisare.com/projects/167251-dominique-perrault-architecture-arganzuela-footbridge",
+    "https://www.mc2.es/proyecto/puente-monumental-de-la-arganzuela/",
+    "https://behindagreatproject.com/structure/arganzuela-footbridge/",
+    "https://www.e-architect.com/madrid/arganzuela-footbridge",
+    "https://www.esmadrid.com/en/tourist-information/puente-monumental-parque-de-arganzuela",
+    "https://www.wikidata.org/wiki/Q6091341",
+    "https://viajarsinbillete.com/rincon/puente-monumental-de-arganzuela-madrid",
+    "https://commons.wikimedia.org/wiki/File:Puente_de_Arganzuela,_Madrid_2021-01-11_-_50994004812.jpg",
+    "https://whc.unesco.org/en/list/1618/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -3.711788,
+      40.397671
+    ],
+    "heading": 0.8403792418832275,
+    "groundModelY": 0,
+    "source": "https://www.mc2.es/proyecto/puente-monumental-de-la-arganzuela/",
+    "note": "The bridge engineer publishes [-3.711788, 40.397671] as its project point, corroborated independently by Wikidata Q6091341. The public Yeserías entry marker [-3.71106, 40.39829] signs the +X direction northeast at about compass 41.85 degrees. An upstream named bridge reference independently supports the Manzanares perpendicular as approximately northeast. Portal stations and the offset north bearing remain approximate."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ez/ezj/arganzuela_footbridge/models/arganzuela-footbridge.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.8,
+    "surfaces": {
+      "screen": {
+        "slot": "trim",
+        "graph": "metal_expanded_diamond",
+        "roughness": 0.66,
+        "metallic": 0.18
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_stainless_beadblasted",
+        "roughness": 0.68,
+        "metallic": 0.24
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "foundation",
+        "graph": "wood_vertical",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "turf": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 1,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 0.9,
+        "surfaces": {
+          "screen": {
+            "slot": "trim",
+            "graph": "metal_expanded_diamond",
+            "roughness": 0.66,
+            "metallic": 0.18
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.68,
+            "metallic": 0.24
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "foundation",
+            "graph": "wood_vertical",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0,
+        "surfaces": {
+          "screen": {
+            "slot": "trim",
+            "graph": "metal_expanded_diamond",
+            "roughness": 0.66,
+            "metallic": 0.18
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.68,
+            "metallic": 0.24
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "foundation",
+            "graph": "wood_vertical",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "screen": {
+            "slot": "trim",
+            "graph": "metal_expanded_diamond",
+            "roughness": 0.66,
+            "metallic": 0.18
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_stainless_beadblasted",
+            "roughness": 0.68,
+            "metallic": 0.24
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "foundation",
+            "graph": "wood_vertical",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "turf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Lengths, overall diameter range, offset junction and the contrasting spiral geometry are sourced. The site-reference origin, elevation, portal angles and precise spiral progression are exterior working estimates.",
+    "The meeting terrace includes only the adjacent slope. The broader artificial hill, independent park paths, roads and exact shoreline are outside the model."
+  ],
+  "qaCameras": [
+    {
+      "name": "paired-cones-and-offset-meeting",
+      "position": [
+        -105,
+        105,
+        246
+      ],
+      "lookAt": [
+        -8,
+        7,
+        6
+      ],
+      "fov": 52
+    },
+    {
+      "name": "north-approach-and-long-roof",
+      "position": [
+        154,
+        75,
+        -179
+      ],
+      "lookAt": [
+        -14,
+        7,
+        4
+      ],
+      "fov": 54
+    },
+    {
+      "name": "silver-helices-and-meeting-terrace",
+      "position": [
+        47,
+        28,
+        47
+      ],
+      "lookAt": [
+        -1,
+        8.4,
+        6
+      ],
+      "fov": 61
+    },
+    {
+      "name": "wood-deck-and-south-portal",
+      "position": [
+        -159,
+        6.1,
+        -0.55
+      ],
+      "lookAt": [
+        -73,
+        8.2,
+        0.1
+      ],
+      "fov": 57
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 18076,
+    "vertices": 36150,
+    "materials": 5,
+    "bytes": 1521632,
+    "sha256": "sha256:efc79d6e057173c30750d13d21213cf599ee725e057080812bdbf27d55dbfc82"
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "id": "ali_muhsen_al_muraisi_stadium_sanaa",
+  "assetId": "molen.worldgen.structure.ali_muhsen_al_muraisi_stadium_sanaa",
+  "title": "Ali Muhsen Al-Muraisi Stadium",
+  "category": "athletics stadium",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.2015694,
+    "latitude": 15.4119806
+  },
+  "visualBrief": "A low oval athletics stadium with a terracotta running band, multicolor terraces, a pale colonnaded main entrance, a single grandstand canopy and four light masts.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "Two sports venue references identify the Al-Thawra stadium and agree at public map precision. The oval and principal grandstand use a provisional north–south field axis. The model depicts documented external stadium architecture, pending post-damage condition and exact axis review."
+  },
+  "sourceFacts": {
+    "opened": 1986,
+    "reportedCapacity": 25000
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.europlan-online.de/ali-muhsen-al-muraisi-stadium/stadion-6424.html",
+    "https://orcascore.com/en/venue/ali-muhsen-al-muraysi-stadium",
+    "https://en.wikipedia.org/wiki/Althawra_Sports_City_Stadium",
+    "https://www.almashhad.news/news/45016"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      44.2015694,
+      15.4119806
+    ],
+    "heading": 0.08,
+    "groundModelY": 0,
+    "source": "https://www.europlan-online.de/ali-muhsen-al-muraisi-stadium/stadion-6424.html",
+    "sourceDocument": "site-reference.json",
+    "note": "Two sports venue references identify the Al-Thawra stadium and agree at public map precision. The oval and principal grandstand use a provisional north–south field axis. The model depicts documented external stadium architecture, pending post-damage condition and exact axis review. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sf/sfx/ali_muhsen_al_muraisi_stadium_sanaa/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "concrete_panel",
+        "slot": "foundation",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "brick": {
+        "graph": "brick_longformat",
+        "slot": "trim",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_corrugated",
+        "slot": "roof",
+        "roughness": 0.72,
+        "metallic": 0.21
+      },
+      "steel": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.68,
+        "metallic": 0.22
+      },
+      "ground": {
+        "localRef": "palette:#ffffff",
+        "name": "athletics materials and terrace colors",
+        "slot": "foundation",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "plaster_lime",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "brick": {
+            "graph": "brick_longformat",
+            "slot": "trim",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.72,
+            "metallic": 0.21
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.68,
+            "metallic": 0.22
+          },
+          "ground": {
+            "localRef": "palette:#ffffff",
+            "name": "athletics materials and terrace colors",
+            "slot": "foundation",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        150,
+        96,
+        181
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -167,
+        102,
+        -161
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        91,
+        11.2,
+        19.2
+      ],
+      "lookAt": [
+        61,
+        10.8,
+        -3.4
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    142.1199951171875,
+    38.22999954223633,
+    208.1999969482422
+  ],
+  "actualBounds": {
+    "min": [
+      -65.0999984741211,
+      0,
+      -104.0999984741211
+    ],
+    "max": [
+      77.0199966430664,
+      38.22999954223633,
+      104.0999984741211
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 4554,
+    "vertices": 9150,
+    "materials": 6,
+    "bytes": 387788,
+    "sha256": "sha256:dff8581fc094f8df6e584e1cc5c699b179c99e1e53c0bd4f53398a6d0c55cba9"
+  }
+}

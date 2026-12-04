@@ -1,0 +1,313 @@
+{
+  "id": "quanzhou_grand_theatre",
+  "assetId": "molen.worldgen.structure.quanzhou_grand_theatre",
+  "title": "Quanzhou Grand Theatre",
+  "category": "theatre",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 118.67495,
+    "latitude": 24.86874
+  },
+  "visualBrief": [
+    "Fluid perforated aluminum bands wrapping a rounded theatre block",
+    "Darker glazed inner skin and raised entrance",
+    "Shared volume enclosing north concert hall and south opera hall"
+  ],
+  "sourceFacts": {
+    "heightMeters": 35.8,
+    "heightEstimated": false,
+    "operatingSince": 2019,
+    "engineeringGrossAreaSquareMeters": 43410,
+    "levelsAboveGrade": 8
+  },
+  "actualBounds": {
+    "min": [
+      -46.78031539916992,
+      0,
+      -57.86544418334961
+    ],
+    "max": [
+      44.30559539794922,
+      35.82426834106445,
+      69.25
+    ]
+  },
+  "size": [
+    91.08591079711914,
+    35.82426834106445,
+    127.11544418334961
+  ],
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces the public approach",
+    "origin": "Ground datum at the geographic anchor"
+  },
+  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://stru-en.tongji.edu.cn/CN/Y2022/V38/I2/177",
+    "https://www.sohu.com/a/257021964_206216",
+    "https://www.archina.com/index.php?a=show&g=works&id=9648&m=index",
+    "https://www.quanzhou.gov.cn/zfb/xxgk/ztxxgk/ggwhty/ssjssy/201908/t20190812_1828908.htm",
+    "https://mapcarta.com/W705652320",
+    "https://www.amap.com/place/B0FFKKPP05",
+    "https://www.amap.com/place/B0LGXCC1R6"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      118.67495,
+      24.86874
+    ],
+    "heading": 2.92,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W705652320",
+    "note": "Named theatre footprint supplies the global anchor. Relative positions of Amap's theatre and separately labeled main door support a provisional north-northeast signed front. Their offset from each other is used only for bearing."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ws/wsk/quanzhou_grand_theatre/models/grand-theatre.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 3.2,
+    "surfaces": {
+      "band": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "metallic": 0.31,
+        "roughness": 0.68
+      },
+      "lip": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.3,
+        "roughness": 0.61
+      },
+      "glazing": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.18,
+        "roughness": 0.37
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.87
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.87
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2.5,
+        "surfaces": {
+          "band": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.68
+          },
+          "lip": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.61
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.37
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.87
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 2.3,
+        "surfaces": {
+          "band": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.68
+          },
+          "lip": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.61
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.37
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.87
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "errorMeters": 0,
+        "surfaces": {
+          "band": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.31,
+            "roughness": 0.68
+          },
+          "lip": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.61
+          },
+          "glazing": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.18,
+            "roughness": 0.37
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "metallic": 0,
+            "roughness": 0.87
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Flared band curves, aperture details and exact footprint shape are approximated from photographs.",
+    "Scope is the Grand Theatre within the Four Petals. The other three cultural buildings and plaza are separate.",
+    "Exact façade, native footprint and terrain contact require review."
+  ],
+  "qaCameras": [
+    {
+      "name": "wave-envelope",
+      "position": [
+        127,
+        87,
+        129
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "opera-end",
+      "position": [
+        -106,
+        86,
+        -138
+      ],
+      "lookAt": [
+        0,
+        17,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "public-entry",
+      "position": [
+        17,
+        5,
+        87
+      ],
+      "lookAt": [
+        0,
+        13,
+        48
+      ],
+      "fov": 61
+    },
+    {
+      "name": "band-and-glass",
+      "position": [
+        64,
+        20,
+        56
+      ],
+      "lookAt": [
+        26,
+        15,
+        24
+      ],
+      "fov": 55
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 9756,
+    "vertices": 18936,
+    "materials": 5,
+    "bytes": 802012,
+    "sha256": "sha256:330a1d5a05967dd73fb894d46332767bbaf4cb1a81eed6d532fa4369264c352e"
+  }
+}

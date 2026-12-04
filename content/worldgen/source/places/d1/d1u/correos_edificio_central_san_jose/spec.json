@@ -1,0 +1,269 @@
+{
+  "id": "correos_edificio_central_san_jose",
+  "assetId": "molen.worldgen.structure.correos_edificio_central_san_jose",
+  "title": "Edificio Central de Correos y Telégrafos",
+  "category": "historic central post office",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -84.07998383045197,
+    "latitude": 9.935404807449913
+  },
+  "visualBrief": "The 1917 Luis Llach post office has a broad ochre Calle 2 façade, cream Corinthian ornament, a tripartite entry, and dark mansards over the symmetric pavilions and central crest.",
+  "size": [
+    79.97001647949219,
+    23.039999961853027,
+    32.54709053039551
+  ],
+  "actualBounds": {
+    "min": [
+      -39.97248077392578,
+      -6.199999809265137,
+      -15.497091293334961
+    ],
+    "max": [
+      39.997535705566406,
+      16.84000015258789,
+      17.049999237060547
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces pedestrian Calle 2 Juan Rafael Mora Porras",
+    "origin": "Historic post office anchor at sea level 1172.15 m"
+  },
+  "sourceFacts": [
+    "The postal operator dates the inauguration to 1917 and attributes the building to Luis Llach Llagostera.",
+    "The two-storey academic composition pairs arched openings, decorative Corinthian elements and Art Nouveau ornament.",
+    "The formal east front faces pedestrian Calle 2 Juan Rafael Mora Porras between Avenidas 1 and 3.",
+    "Later works covered the former interior courts. The 2026 municipal study documents the adjacent gardens and pedestrian promenade."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://correos.go.cr/edificio-central-de-correos-y-telegrafos-fiel-testigo-de-la-construccion-de-la-democracia/",
+    "https://correos.go.cr/edificio-central-de-correos-y-telegrafos-recibe-el-escudo-azul-de-la-unesco/",
+    "https://si.cultura.cr/infraestructura/museo-filatelico-de-correos-de-costa-rica",
+    "https://www.msj.go.cr/proy/Programa%20de%20Revitalizacin%20Urbana/Programa%20Revitalizaci%C3%B3n%20Urbana%20Resumen.pdf#page=33",
+    "https://www.nacion.com/ciencia/patrimonio/edificio-de-correos-de-costa-rica-se-acicala-para-cumplir-100-anos/3MWY33JRQFERLFVKXTKMOL2FLY/story/",
+    "https://micostaricadeantano.com/2016/10/08/edificio-de-correos-y-telegrafos-de-c-r/",
+    "https://es.scribd.com/document/963549668/Circuito-de-turismo-cultural-Paseo-Colon-distritos-Merced-y-Hospital-Ciudad-de-San-Jose",
+    "https://www.openstreetmap.org/way/264142839",
+    "https://www.openstreetmap.org/way/264142979",
+    "https://www.openstreetmap.org/way/111659001"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      -84.07998383045197,
+      9.935404807449913
+    ],
+    "heading": 1.4855019146133228,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/264142839",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The formal east façade and entrance face Calle 2 Juan Rafael Mora Porras between Avenidas 1 and 3. The late-added roof covers remain over the two former interior courts."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The mansards, simplified sculptural details, court roof treatments and window spacing use representative proportions.",
+    "The public entrance includes a short approach fitted to the rendered terrain."
+  ],
+  "qaCameras": [
+    {
+      "name": "calle-2-frontal",
+      "position": [
+        -32,
+        18,
+        86
+      ],
+      "lookAt": [
+        0,
+        7.4,
+        3
+      ],
+      "fov": 43
+    },
+    {
+      "name": "mansards-and-west",
+      "position": [
+        51,
+        38,
+        -81
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/d1/d1u/correos_edificio_central_san_jose/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "lime": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.87
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.86
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#52605d",
+        "roughness": 0.49,
+        "baseColorFactor": [
+          0.39,
+          0.46,
+          0.45,
+          1
+        ]
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.87
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.86
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#52605d",
+            "roughness": 0.49,
+            "baseColorFactor": [
+              0.39,
+              0.46,
+              0.45,
+              1
+            ]
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "lime": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.87
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.86
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#52605d",
+            "roughness": 0.49,
+            "baseColorFactor": [
+              0.39,
+              0.46,
+              0.45,
+              1
+            ]
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4218,
+    "vertices": 8998,
+    "materials": 6,
+    "bytes": 378304,
+    "sha256": "sha256:a00ad1acf1aff9f06f0538996588593776aad47be9c130e2903a8abf6fe95a0f"
+  }
+}

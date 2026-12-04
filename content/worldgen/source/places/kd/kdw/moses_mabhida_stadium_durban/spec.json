@@ -1,0 +1,218 @@
+{
+  "id": "moses_mabhida_stadium_durban",
+  "assetId": "molen.worldgen.structure.moses_mabhida_stadium_durban",
+  "title": "Moses Mabhida Stadium",
+  "category": "stadium",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 31.0303,
+    "latitude": -29.82903
+  },
+  "visualBrief": "Wide white bowl with an open almond-shaped tensile roof and a sweeping 340 m central arch that forks into two feet at the south entrance. Radial ties support the membrane.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The named stadium location anchors the oval. Local positive X follows the arch toward the north cable car end. Its split springers extend south along local negative X. Exact springer and podium outlines remain draft."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 105,
+    "publishedArchSpanMeters": 340,
+    "municipalArchHeightMeters": 106,
+    "opened": 2009
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://www.gmp.de/en/projects/547/moses-mabhida-stadium",
+    "https://www.sbp.de/en/project/moses-mabhida-stadium/",
+    "https://mapcarta.com/26907480",
+    "https://www.durban.gov.za/storage/Tender%20Documents/Tenders_2025/5M.28392.pdf#page=39"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      31.0303,
+      -29.82903
+    ],
+    "heading": 1.57,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/26907480",
+    "sourceDocument": "site-reference.json",
+    "note": "The named stadium location anchors the oval. Local positive X follows the arch toward the north cable car end. Its split springers extend south along local negative X. Exact springer and podium outlines remain draft. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/kd/kdw/moses_mabhida_stadium_durban/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "graph": "concrete_panel",
+        "slot": "foundation",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "rim": {
+        "graph": "metal_perforated_square",
+        "slot": "wall",
+        "roughness": 0.74,
+        "metallic": 0.23
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "steel": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.65,
+        "metallic": 0.18
+      },
+      "lawn": {
+        "localRef": "palette:#ffffff",
+        "name": "matte field and seat rows",
+        "slot": "foundation",
+        "roughness": 0.96,
+        "metallic": 0
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "base": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "rim": {
+            "graph": "metal_perforated_square",
+            "slot": "wall",
+            "roughness": 0.74,
+            "metallic": 0.23
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.65,
+            "metallic": 0.18
+          },
+          "lawn": {
+            "localRef": "palette:#ffffff",
+            "name": "matte field and seat rows",
+            "slot": "foundation",
+            "roughness": 0.96,
+            "metallic": 0
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        305,
+        144,
+        347
+      ],
+      "lookAt": [
+        0,
+        41,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -322,
+        155,
+        -332
+      ],
+      "lookAt": [
+        0,
+        41,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        -146,
+        20,
+        130
+      ],
+      "lookAt": [
+        -119,
+        38,
+        53
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    348.3999938964844,
+    105,
+    279.9075012207031
+  ],
+  "actualBounds": {
+    "min": [
+      -174.1999969482422,
+      0,
+      -139.95375061035156
+    ],
+    "max": [
+      174.1999969482422,
+      105,
+      139.95375061035156
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 3972,
+    "vertices": 7944,
+    "materials": 5,
+    "bytes": 336896,
+    "sha256": "sha256:2d929dc6812befe2562a63eab615adcd96992e36fb319293e3654032997a1d63"
+  }
+}

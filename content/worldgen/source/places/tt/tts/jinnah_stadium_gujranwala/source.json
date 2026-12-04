@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jinnah_stadium_gujranwala",
+  "kind": "static-structure",
+  "title": "Jinnah Stadium",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jinnah_stadium_gujranwala",
+        "output": "assets/places/tt/tts/jinnah_stadium_gujranwala/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bfaddaa91e5b1084164e1ca1bd6d4163b36c4d3952b5e5a73d57c31c797b0c10"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

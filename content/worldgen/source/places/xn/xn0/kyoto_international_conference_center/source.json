@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kyoto_international_conference_center",
+  "kind": "static-structure",
+  "title": "Kyoto International Conference Center",
+  "files": {
+    "definitions": [
+      "scene.json",
+      "spec.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kyoto_international_conference_center",
+        "output": "assets/places/xn/xn0/kyoto_international_conference_center/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7c5af7f5870bdb1159f5ebd232326cbc411a1ccc97a5e36c2fc39147a0acc267"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/conference-hall.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "map-frame.json",
+      "preview.png",
+      "geometry-review.md",
+      "import-report.json",
+      "native-placement-diagnostic.json"
+    ]
+  }
+}

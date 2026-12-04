@@ -1,0 +1,243 @@
+{
+  "id": "maputo_cathedral",
+  "assetId": "molen.worldgen.structure.maputo_cathedral",
+  "title": "Cathedral of Our Lady of the Immaculate Conception, Maputo",
+  "category": "cathedral",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 32.574433177147554,
+    "latitude": -25.96891018530871
+  },
+  "visualBrief": "White tapered Art Deco tower above broad steps with ribs and tall glazing. The long nave has a shallow concrete vault, rear wings and rounded apse.",
+  "size": [
+    45.119998931884766,
+    62.62000000476837,
+    69.66999816894531
+  ],
+  "actualBounds": {
+    "min": [
+      -21.56999969482422,
+      -1.6200000047683716,
+      -30.049999237060547
+    ],
+    "max": [
+      23.549999237060547,
+      61,
+      39.619998931884766
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z follows the southwest photographed nave axis",
+    "origin": "Centerline of the mapped entrance stair and nave"
+  },
+  "sourceFacts": [
+    "The municipal record gives an Art Deco and modernist reinforced-concrete cathedral designed by Marcial Simões de Freitas e Costa and built from 1936 to 1944.",
+    "Visit Mozambique gives a 61 m tower and reports a 66 m long nave with a 16 m interior height. The mapped plan records the narrow nave, rear wings and apsidal profile."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://acmm.co.mz/local-cultural/catedral-de-nossa-senhora-da-imaculada-conceicao-maputo?lang=en",
+    "https://hpip.org/en/Heritage/Details/108",
+    "https://www.visitmozambique.gov.mz/quiosque-digital-maputo-o-que-fazer/",
+    "https://commons.wikimedia.org/wiki/File:Catedral_de_Maputo_Front_View.jpg",
+    "https://mapcarta.com/W226884919",
+    "https://whc.unesco.org/en/statesparties/mz",
+    "https://whc.unesco.org/document/221036#page=45",
+    "https://en.wikipedia.org/wiki/Cathedral_of_Our_Lady_of_the_Immaculate_Conception%2C_Maputo"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      32.574433177147554,
+      -25.96891018530871
+    ],
+    "heading": -0.5756269977649251,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W226884919",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The southwest nave axis points toward the photographed front steps and Praça da Independência. The exact church mask preserves the adjacent streets, independent façades, gardens and square."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The crest, wall details and concrete vault profile are exterior approximations. Interiors, garden sculpture, gates, walls and the independent surrounding buildings are outside the model scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "main-approach",
+      "position": [
+        68.77749999999999,
+        56.120000000000005,
+        118.79749999999999
+      ],
+      "lookAt": [
+        0,
+        26.23,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "entrance-detail",
+      "position": [
+        -32.513,
+        28.669999999999998,
+        81.28249999999998
+      ],
+      "lookAt": [
+        0,
+        21.349999999999998,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-and-side",
+      "position": [
+        -86.28449999999998,
+        73.2,
+        -117.54699999999998
+      ],
+      "lookAt": [
+        0,
+        26.84,
+        0
+      ],
+      "fov": 52
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ke/ker/maputo_cathedral/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.9
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "cross": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#647370",
+        "name": "Stained cathedral glazing",
+        "roughness": 0.62
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "cross": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#647370",
+            "name": "Stained cathedral glazing",
+            "roughness": 0.62
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.9
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "cross": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#647370",
+            "name": "Stained cathedral glazing",
+            "roughness": 0.62
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 1650,
+    "vertices": 3454,
+    "materials": 5,
+    "bytes": 147428,
+    "sha256": "sha256:f212ac8f763d207aa7e76c3b114459b5fe307ed12e01db5c8151f059a6708b47"
+  }
+}

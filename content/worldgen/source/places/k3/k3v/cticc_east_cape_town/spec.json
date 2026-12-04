@@ -1,0 +1,241 @@
+{
+  "id": "cticc_east_cape_town",
+  "assetId": "molen.worldgen.structure.cticc_east_cape_town",
+  "title": "Cape Town International Convention Centre East",
+  "category": "convention center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 18.42908,
+    "latitude": -33.91747
+  },
+  "visualBrief": "2017 50,000 square metre CTICC 2 block, distinct from CTICC 1 · Heerengracht Circle and Salazar Square facades · Glazed pedestrian connection to CTICC 1",
+  "size": [
+    144.16690826416016,
+    33.64999961853027,
+    104.89999771118164
+  ],
+  "actualBounds": {
+    "min": [
+      -72.16690826416016,
+      -3.25,
+      -50.959999084472656
+    ],
+    "max": [
+      72,
+      30.399999618530273,
+      53.939998626708984
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z nominal west-southwest toward Heerengracht Circle",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The architect records a 2017 convention center of 50,000 m² and its Heerengracht Circle, Salazar Square and harbour elevations. Operator arrival coordinates identify CTICC 2 separately.",
+    "The City notice records separate CTICC 2 function and its link to CTICC 1. The current operator brochure photographs the glazed bridge."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.svarchitects.com/work/cape-town-international-convention-centre-east/",
+    "https://resource.capetown.gov.za/documentcentre/Documents/City%20research%20reports%20and%20review/CTICC%20IAR%202017%20FINAL.pdf#page=29",
+    "https://www.cticc.co.za/wp-content/uploads/2026/10/CTICC-Packages-Brochure_Mini-Manual-2026.pdf#page=9",
+    "https://www.cticc.co.za/wp-content/uploads/2026/10/CTICC-Packages-Brochure_Mini-Manual-2026.pdf#page=9",
+    "https://whc.unesco.org/en/list/916/maps/",
+    "https://whc.unesco.org/en/list/1007/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      18.42908,
+      -33.91747
+    ],
+    "heading": -1.0471975511965976,
+    "groundModelY": 0,
+    "source": "https://www.cticc.co.za/wp-content/uploads/2026/10/CTICC-Packages-Brochure_Mini-Manual-2026.pdf#page=9",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The venue operator supplies the CTICC 2 building point. The model faces Heerengracht Circle to the west-southwest. Verify the occupied center, entrance elevation and skybridge termination on the native ground."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The podium and upper glazing perimeter, overall levels and exterior height are estimates. Only the roof and arrival shell of CTICC 2 are included. The skybridge and CTICC 1 remain host context."
+  ],
+  "qaCameras": [
+    {
+      "name": "heerengracht-glazed-foyer",
+      "position": [
+        150,
+        76,
+        151
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entrance-and-screens",
+      "position": [
+        48,
+        17,
+        115
+      ],
+      "lookAt": [
+        5,
+        12,
+        40
+      ],
+      "fov": 46
+    },
+    {
+      "name": "harbour-service-halls",
+      "position": [
+        -154,
+        91,
+        -162
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/k3/k3v/cticc_east_cape_town/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.79
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.85
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.65
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#577781",
+        "roughness": 0.36,
+        "name": "Blue-green convention foyer glazing"
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.79
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#577781",
+            "roughness": 0.36,
+            "name": "Blue-green convention foyer glazing"
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.79
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#577781",
+            "roughness": 0.36,
+            "name": "Blue-green convention foyer glazing"
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2620,
+    "vertices": 5198,
+    "materials": 5,
+    "bytes": 221828,
+    "sha256": "sha256:a23f33118633a88d4c01e0e4ace7be677f8923295cb11f2a5beb9ec439ec3b4b"
+  }
+}

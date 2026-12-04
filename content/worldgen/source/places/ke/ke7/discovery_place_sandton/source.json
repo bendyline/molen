@@ -1,0 +1,45 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.discovery_place_sandton",
+  "kind": "static-structure",
+  "title": "1 Discovery Place",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "models/site-controls.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.discovery_place_sandton",
+        "output": "assets/places/ke/ke7/discovery_place_sandton/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c956664f3a05f8b306c27ea42221735948ece0c59bc489da8c77688330de6d8d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/discovery-atria.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

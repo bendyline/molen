@@ -1,0 +1,247 @@
+{
+  "id": "manila_national_museum_of_natural_history",
+  "assetId": "molen.worldgen.structure.manila_national_museum_of_natural_history",
+  "title": "National Museum of Natural History, Manila",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 120.982194,
+    "latitude": 14.583306
+  },
+  "visualBrief": "Concave cream-colored neoclassical façade and six colossal Corinthian columns above broad stairs, with a steel-and-glass Tree of Life canopy rising over the trapezoidal courtyard.",
+  "size": [
+    105.45600128173828,
+    30.02413445711136,
+    71.87699890136719
+  ],
+  "actualBounds": {
+    "min": [
+      -52.72800064086914,
+      -0.550000011920929,
+      -37.777000427246094
+    ],
+    "max": [
+      52.72800064086914,
+      29.47413444519043,
+      34.099998474121094
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the reference-facing facade",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": {
+    "architect": "Antonio Toledo",
+    "completionYear": 1940,
+    "entranceColumns": 6,
+    "rehabilitationArchitect": "Dominic Galicia"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.nationalmuseum.gov.ph/our-museums/national-museum-of-natural-history/",
+    "https://www.dominicgaliciaarchitects.com/projects/national-museum-of-national-history",
+    "https://craft-group.com/project/tree-of-life-national-museum-of-natural-history/",
+    "https://commons.wikimedia.org/wiki/File:Front_view_of_National_Museum_of_Natural_History.jpg",
+    "https://en.wikipedia.org/wiki/National_Museum_of_Natural_History_(Manila)",
+    "https://whc.unesco.org/en/list/677/maps/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      120.982194,
+      14.583306
+    ],
+    "heading": -2.220486,
+    "groundModelY": 0,
+    "source": "https://www.nationalmuseum.gov.ph/our-museums/national-museum-of-natural-history/",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The published center and straight-on Agrifina Circle photograph establish an approximate northwest pose. Native footprint correspondence, terrain contact and live appearance remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Building dimensions, pilaster positions and glazing detail are reconstructed from public references.",
+    "Gallery interiors and the modern central helix below the roof canopy are outside the scope."
+  ],
+  "qaCameras": [
+    {
+      "name": "museum-oblique",
+      "position": [
+        94,
+        58,
+        125
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "agrifina-front",
+      "position": [
+        0,
+        12,
+        96
+      ],
+      "lookAt": [
+        0,
+        11,
+        2
+      ],
+      "fov": 51
+    },
+    {
+      "name": "courtyard-canopy",
+      "position": [
+        62,
+        82,
+        -57
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wd/wdw/manila_national_museum_of_natural_history/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.82
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.88
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Opaque museum glazing",
+        "roughness": 0.35
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque museum glazing",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.82
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Opaque museum glazing",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 5100,
+    "vertices": 11034,
+    "materials": 5,
+    "bytes": 461708,
+    "sha256": "sha256:d55d0767790c75410734cbaaedbda5120e35a33f31679cfb4e0b7f58fc1e592a"
+  }
+}

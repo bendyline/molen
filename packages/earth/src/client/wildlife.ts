@@ -172,11 +172,31 @@ export class EarthWildlife {
       );
       this.accumulator -= step;
     }
+    this.draw(this.agents, camera, this.tick / WILDLIFE_TICK_RATE);
+  }
+
+  /**
+   * Draw animals a recording kept (`drawn` of the view that recorded them), at the wildlife time
+   * it kept, without stepping or choosing any: a playback view's wildlife.
+   */
+  present(
+    drawn: { agents: readonly WildlifeAgent[]; seconds: number },
+    camera: readonly [number, number, number],
+  ): void {
+    if (!this.enabled) return;
+    this.draw(drawn.agents, camera, drawn.seconds);
+  }
+
+  private draw(
+    agents: readonly WildlifeAgent[],
+    camera: readonly [number, number, number],
+    seconds: number,
+  ): void {
     this.renderer.update(
-      this.agents,
+      agents,
       this.environment.library.animals,
       camera,
-      this.tick / WILDLIFE_TICK_RATE,
+      seconds,
       (agent, recipe) => {
         if (
           recipe.winterColor === undefined ||
@@ -192,6 +212,11 @@ export class EarthWildlife {
       },
     );
   }
+  /** The animals as the last update drew them, and the wildlife clock, as a recorder keeps them. */
+  drawn(): { agents: readonly WildlifeAgent[]; seconds: number } {
+    return { agents: this.agents, seconds: this.tick / WILDLIFE_TICK_RATE };
+  }
+
   /** Observed habitat and regional levels for the sound bank's curated recordings. */
   ambience(position: readonly [number, number, number]): {
     birds: number;

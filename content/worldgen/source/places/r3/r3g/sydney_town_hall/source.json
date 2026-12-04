@@ -1,0 +1,44 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sydney_town_hall",
+  "kind": "static-structure",
+  "title": "Sydney Town Hall",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sydney_town_hall",
+        "output": "assets/places/r3/r3g/sydney_town_hall/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0d7cc9419f74bd6f912322495a7f1178a786fd192868a22c3cd77cfbaefe2191"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/town-hall.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "draft-placement-evidence.json"
+    ]
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "id": "iraq_museum_baghdad",
+  "assetId": "molen.worldgen.structure.iraq_museum_baghdad",
+  "title": "Iraq Museum",
+  "category": "museum",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.38604,
+    "latitude": 33.32878
+  },
+  "visualBrief": "Warm limestone entrance block with broad horizontal windows, a two-story recessed portal, green marble-clad columns and an adjoining restrained wing.",
+  "size": [
+    90.79000091552734,
+    15.409999996423721,
+    57.64999961853027
+  ],
+  "actualBounds": {
+    "min": [
+      -45.38999938964844,
+      -0.4099999964237213,
+      -29.959999084472656
+    ],
+    "max": [
+      45.400001525878906,
+      15,
+      27.690000534057617
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the south-southwestern photographed forecourt",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The museum history distinguishes the 1964–66 original buildings from 1983 and 2006 additions.",
+    "The 2025 Baghdad visitor guide photographs the beige entrance block, three groups of upper windows and shaded ground-floor porch. David Stanley’s geotagged image establishes materials and the front approach."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.theiraqmuseum.com/pages/about-the-museum.html",
+    "https://pub-mediabox-storage.rxweb-prd.com/exhibitor/products/exh-2ff46834-1e32-466b-ab86-74d0675481ca/product-documents/pro-6272d6c8-b826-42e5-befe-d09408133805/ed261604-428b-436a-bf34-a56702ed66e5.pdf#page=9",
+    "https://commons.wikimedia.org/wiki/File:Iraq_National_Museum.jpg",
+    "https://vici.org/vici/19001?lang=en",
+    "https://mapcarta.com/Iraq_Museum_R1242962",
+    "https://whc.unesco.org/en/statesparties/iq/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      44.38604,
+      33.32878
+    ],
+    "heading": -0.415053,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/Iraq_Museum_R1242962",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The named Iraq Museum relation anchors the draft address and coverage cluster. A geotagged entrance photograph signs the front. Front building survey, exterior work changes and elevation remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Height, wings, envelope thickness and window subdivision are visual estimates. Historical items and signage are omitted.",
+    "Models the photographed entry block and immediately attached low wings, separate from the museum archive buildings and annexes. Excludes the Baghdadi Museum, statuary and collections."
+  ],
+  "qaCameras": [
+    {
+      "name": "limestone-and-green-colonnade",
+      "position": [
+        85,
+        48,
+        104
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "recessed-entrance",
+      "position": [
+        3,
+        6,
+        57
+      ],
+      "lookAt": [
+        0,
+        7,
+        21
+      ],
+      "fov": 47
+    },
+    {
+      "name": "side-roof-and-window-rhythm",
+      "position": [
+        -73,
+        49,
+        -63
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sv/svz/iraq_museum_baghdad/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.88
+      },
+      "marble": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.51,
+        "metallic": 0.12
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.9
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.61,
+        "metallic": 0.28
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Muted window and dark door glazing",
+        "roughness": 0.42,
+        "metallic": 0.21
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.51,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Muted window and dark door glazing",
+            "roughness": 0.42,
+            "metallic": 0.21
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.51,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.9
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.61,
+            "metallic": 0.28
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Muted window and dark door glazing",
+            "roughness": 0.42,
+            "metallic": 0.21
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 2320,
+    "vertices": 4680,
+    "materials": 5,
+    "bytes": 199560,
+    "sha256": "sha256:8b4833a69414247f45a4c9b7c05bca7faaed7558608c171d851d0c41d9837e9b"
+  }
+}

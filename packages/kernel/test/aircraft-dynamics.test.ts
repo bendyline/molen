@@ -194,6 +194,46 @@ describe('rigid-body airplane dynamics', () => {
         expect(result.transform.pos[axis]).toBeCloseTo(runs[0]?.transform.pos[axis] ?? 0, 6);
   });
 
+  it('rocks in rough air without wagging: the assist leaves the slip of a gust to the airframe', () => {
+    const cherokee = molenAircraft('molen.entities.aircraft.pa_28_180').spec;
+    const env = { groundHeight: () => 1200, weather: weatherProfile('partly-cloudy') };
+    // Yaw rate's swing at about a second: what read as a shimmy at the default weather.
+    const wag = (controlMode: 'assisted' | 'direct') => {
+      const rates: number[] = [];
+      let hold = 0;
+      fly(
+        40,
+        (state) => {
+          hold = clamp(hold + (state.velocity[1] as number) * -0.0005);
+          return {
+            ...clean,
+            power: 0.8,
+            controlMode,
+            pitch:
+              controlMode === 'direct' ? 0 : clamp(hold - 0.03 * (state.velocity[1] as number)),
+          };
+        },
+        airborne(59),
+        {
+          spec: cherokee,
+          env,
+          watch: (r) => {
+            rates.push(r.state.yawRate ?? 0);
+          },
+        },
+      );
+      // The swing at 0.6 to 1.2 Hz, from a running difference over half a second.
+      const half = 30;
+      const swings = rates.slice(600 + half).map((rate, i) => rate - (rates[600 + i] ?? 0));
+      return Math.sqrt(swings.reduce((sum, value) => sum + value * value, 0) / swings.length);
+    };
+    const assisted = wag('assisted');
+    const bare = wag('direct');
+    // The rudder chasing each gust made it about twice the bare airplane's.
+    expect(assisted).toBeLessThan(0.8 * bare);
+    expect(assisted).toBeGreaterThan(0);
+  });
+
   it('replays turbulence from a keyframe using the world clock', () => {
     const world = () => {
       const w = new World({ tickRate: 60, seed: 'gusty' });

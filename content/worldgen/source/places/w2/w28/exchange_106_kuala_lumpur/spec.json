@@ -1,0 +1,255 @@
+{
+  "id": "exchange_106_kuala_lumpur",
+  "assetId": "molen.worldgen.structure.exchange_106_kuala_lumpur",
+  "title": "The Exchange 106",
+  "category": "skyscraper",
+  "collectionName": "Top 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 101.71868,
+    "latitude": 3.14181
+  },
+  "visualBrief": "A slim, slightly tapered blue glass tower with clipped corners, narrow silver mullions and a distinct 48 m faceted crystal crown.",
+  "size": [
+    88.5999984741211,
+    454.2029724121094,
+    95.3499984741211
+  ],
+  "actualBounds": {
+    "min": [
+      -45.5,
+      -0.5,
+      -43.54999923706055
+    ],
+    "max": [
+      43.099998474121094,
+      453.7029724121094,
+      51.79999923706055
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z toward the east-southeastern public Gallery Entrance canopy",
+    "origin": "Building center at assumed grade"
+  },
+  "sourceFacts": [
+    "The Skyscraper Center measures 453.6 m to the architectural top. Mulia describes a 48 m, 12-storey triangulated glazed crown and a 15 m lobby.",
+    "IEM describes upper floor area reducing toward 2600 m² and annexes at east, south and west."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.skyscrapercenter.com/build/the-exchange-106/24971",
+    "https://www.mulialand.com/news/skyscraper-of-the-day-meet-the-exchange-106",
+    "https://www.myiem.org.my/download/downloadlink.aspx?fn=14453_Visit+The+Exchange+106.pdf&id=14453",
+    "https://exchange106.my/facilities",
+    "https://mapcarta.com/W503451214",
+    "https://mapcarta.com/W1115404234",
+    "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N03/N03E101.hgt.gz",
+    "https://whc.unesco.org/en/statesparties/my/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      101.71868,
+      3.14181
+    ],
+    "heading": 1.259971,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W503451214",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The mapped office way fixes a draft center. The gallery canopy point signs the pedestrian approach. Native tower base, podium edges and park coordination remain pending."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Panel counts, subtle shaft taper, adjacent annex mass and discrete crown elevations are interpreted. Daylight glass is reviewed offline, and accurate luminous operation is pending.",
+    "TRX mall, park, MRT link interiors and public artwork remain outside the asset."
+  ],
+  "qaCameras": [
+    {
+      "name": "torso-and-crown",
+      "position": [
+        305,
+        390,
+        608
+      ],
+      "lookAt": [
+        0,
+        221,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "gallery-approach",
+      "position": [
+        28,
+        15,
+        102
+      ],
+      "lookAt": [
+        0,
+        34,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "crystal-top",
+      "position": [
+        -135,
+        496,
+        -213
+      ],
+      "lookAt": [
+        0,
+        419,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/w2/w28/exchange_106_kuala_lumpur/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.81
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.46,
+        "metallic": 0.33
+      },
+      "shaft": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "Deep blue office curtain wall",
+        "roughness": 0.42,
+        "metallic": 0.26
+      },
+      "crown": {
+        "slot": "window",
+        "localRef": "palette:#b8d9e6",
+        "name": "Folded clear glazing at the architectural crown",
+        "baseColorFactor": [
+          0.9,
+          0.96,
+          1,
+          0.83
+        ],
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "roughness": 0.28,
+        "metallic": 0.32
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.46,
+            "metallic": 0.33
+          },
+          "shaft": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Deep blue office curtain wall",
+            "roughness": 0.42,
+            "metallic": 0.26
+          },
+          "crown": {
+            "slot": "window",
+            "localRef": "palette:#b8d9e6",
+            "name": "Folded clear glazing at the architectural crown",
+            "baseColorFactor": [
+              0.9,
+              0.96,
+              1,
+              0.83
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.28,
+            "metallic": 0.32
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.81
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.46,
+            "metallic": 0.33
+          },
+          "shaft": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Deep blue office curtain wall",
+            "roughness": 0.42,
+            "metallic": 0.26
+          },
+          "crown": {
+            "slot": "window",
+            "localRef": "palette:#b8d9e6",
+            "name": "Folded clear glazing at the architectural crown",
+            "baseColorFactor": [
+              0.9,
+              0.96,
+              1,
+              0.83
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "roughness": 0.28,
+            "metallic": 0.32
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 8164,
+    "vertices": 20304,
+    "materials": 4,
+    "bytes": 831624,
+    "sha256": "sha256:001e0e65996ccfbca3dba2cdf487ad68d8bfab70a13b01495b3faa320ebba31e"
+  }
+}

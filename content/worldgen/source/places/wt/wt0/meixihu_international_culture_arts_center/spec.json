@@ -1,0 +1,190 @@
+{
+  "id": "meixihu_international_culture_arts_center",
+  "assetId": "molen.worldgen.structure.meixihu_international_culture_arts_center",
+  "title": "Meixihu International Culture and Arts Center",
+  "category": "arts center",
+  "collectionName": "Next 100 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 112.90161,
+    "latitude": 28.19983
+  },
+  "visualBrief": "Three separate flowing white venues around a shared plaza, with curved prow ends, long glazing ribbons and a distinctive waterfront composition.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate local grade below the center of the named map feature",
+    "note": "Local +Z faces the draft public promenade. Verify the theatre, small theatre and art museum footprint polygons separately."
+  },
+  "sourceFacts": {
+    "majorVenueCount": 3
+  },
+  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "referencePages": [
+    "https://www.zha.com/projects/architecture/changsha-meixihu-international-culture-arts-centre",
+    "https://www.archdaily.com/929645/changsha-meixihu-international-culture-and-art-centre-zaha-hadid-design",
+    "https://whhlyt.hunan.gov.cn/whhlyt/english/Culture/Entertainment/202205/t20220526_24654003.html",
+    "https://mapcarta.com/W1277896414",
+    "https://whc.unesco.org/en/statesparties/cn/"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      112.90161,
+      28.19983
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1277896414",
+    "sourceDocument": "site-reference.json",
+    "note": "The named arts campus way covers the three source-described venues. Other lakefront buildings and bridges are outside the asset scope."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/wt/wt0/meixihu_international_culture_arts_center/models/meixihu-arts-center.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "gfcr": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.91
+          },
+          "face": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_panel",
+            "roughness": 0.84
+          },
+          "plinth": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
+    "Geographic footprint, grade and map collision remain pending."
+  ],
+  "qaCameras": [
+    {
+      "name": "three-flowing-venues",
+      "position": [
+        252,
+        126,
+        293
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "public-ribbons-and-canyon",
+      "position": [
+        78,
+        12,
+        130
+      ],
+      "lookAt": [
+        0,
+        14,
+        5
+      ],
+      "fov": 54
+    },
+    {
+      "name": "roof-and-promenade",
+      "position": [
+        -228,
+        204,
+        -260
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 47
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    339.6287536621094,
+    49.012672424316406,
+    229.15323638916016
+  ],
+  "actualBounds": {
+    "min": [
+      -171.1236114501953,
+      0,
+      -87.8979721069336
+    ],
+    "max": [
+      168.50514221191406,
+      49.012672424316406,
+      141.25526428222656
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 12228,
+    "vertices": 30288,
+    "materials": 6,
+    "bytes": 1240856,
+    "sha256": "sha256:cf4aca19ccd46e3ea4fc82a282302e7dc17f6291e4801dc1319442597b99421d"
+  }
+}

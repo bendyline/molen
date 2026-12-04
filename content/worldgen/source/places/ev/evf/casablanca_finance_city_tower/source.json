@@ -1,0 +1,42 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.casablanca_finance_city_tower",
+  "kind": "static-structure",
+  "title": "Casablanca Finance City Tower",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-reference.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.casablanca_finance_city_tower",
+        "output": "assets/places/ev/evf/casablanca_finance_city_tower/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b2441b0273df45148bc65552eccdd34d3783d6f0ac1089840a27b3e16ac6915d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "geometry",
+        "path": "models/geometry.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "geometry-review.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "import-report.json"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jatiya_sangsad_bhaban",
+  "kind": "static-structure",
+  "title": "Jatiya Sangsad Bhaban (National Assembly Building)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "design-and-placement.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jatiya_sangsad_bhaban",
+        "output": "assets/places/wh/wh0/jatiya_sangsad_bhaban/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5f2c075cdfeb642585bac2499dbc9dd4ecb95c5df3b71ee488df1e7ffb7b7362"
+      }
+    ],
+    "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/assembly.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "preview.png",
+      "review.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

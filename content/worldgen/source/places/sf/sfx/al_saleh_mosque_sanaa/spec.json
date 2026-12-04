@@ -1,0 +1,238 @@
+{
+  "id": "al_saleh_mosque_sanaa",
+  "assetId": "molen.worldgen.structure.al_saleh_mosque_sanaa",
+  "title": "Al-Saleh Mosque",
+  "category": "mosque",
+  "collectionName": "Urban areas 101–200",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 44.2078,
+    "latitude": 15.32585
+  },
+  "visualBrief": "Sanaani limestone mosque with a basalt base, pale hierarchy of prayer-hall domes, arched portals, and six slender 80 and 100 m minarets. The model focuses on the prayer-hall building and the immediately associated courtyard towers.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "Approximate ground below the mapped center",
+    "note": "The named Al-Saleh Mosque way locates the prayer hall. Local positive Z faces the main public courtyard approximately southeast, opposite the published 326-degree qibla direction. Site polygon, footing and approach slab are draft."
+  },
+  "sourceFacts": {
+    "architecturalHeightMeters": 100,
+    "shortMinaretMeters": 80,
+    "minarets": 6,
+    "mainPrayerHallSquareMeters": 13596,
+    "maximumDomeDiameterMeters": 27.4,
+    "engineeringCampusDomes": 9,
+    "completed": 2008
+  },
+  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "referencePages": [
+    "https://dar.com/work/project/president-al-saleh-mosque",
+    "https://www.archnet.org/sites/7146?media_content_id=81644",
+    "https://mapcarta.com/W554691321",
+    "https://masjidatlas.org/en/cami/al-saleh-mosque-sanaa"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      44.2078,
+      15.32585
+    ],
+    "heading": 0.59,
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W554691321",
+    "sourceDocument": "site-reference.json",
+    "note": "The named Al-Saleh Mosque way locates the prayer hall. Local positive Z faces the main public courtyard approximately southeast, opposite the published 326-degree qibla direction. Site polygon, footing and approach slab are draft. Pending native viewer footprint, terrain contact and overlap review."
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sf/sfx/al_saleh_mosque_sanaa/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "stone_ashlar",
+        "slot": "foundation",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "stone_limestone_weathered",
+        "slot": "trim",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "dome": {
+        "graph": "stone_marble",
+        "slot": "roof",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "copper": {
+        "graph": "metal_bronze_cast",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.29
+      },
+      "window": {
+        "localRef": "palette:#ffffff",
+        "name": "deep warm prayer hall glazing",
+        "slot": "window",
+        "roughness": 0.55,
+        "metallic": 0.07
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 2,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "stone_limestone_weathered",
+            "slot": "trim",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "dome": {
+            "graph": "stone_marble",
+            "slot": "roof",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "copper": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.29
+          },
+          "window": {
+            "localRef": "palette:#ffffff",
+            "name": "deep warm prayer hall glazing",
+            "slot": "window",
+            "roughness": 0.55,
+            "metallic": 0.07
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
+    "Geographic placement pending native Earth review."
+  ],
+  "qaCameras": [
+    {
+      "name": "front-overview",
+      "position": [
+        151,
+        92,
+        222
+      ],
+      "lookAt": [
+        0,
+        37,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse-overview",
+      "position": [
+        -165,
+        105,
+        -202
+      ],
+      "lookAt": [
+        0,
+        37,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "close-detail",
+      "position": [
+        46,
+        14,
+        111
+      ],
+      "lookAt": [
+        3,
+        18,
+        48
+      ],
+      "fov": 45
+    }
+  ],
+  "size": [
+    139.39999389648438,
+    100,
+    113.69999694824219
+  ],
+  "actualBounds": {
+    "min": [
+      -69.69999694824219,
+      0,
+      -51.599998474121094
+    ],
+    "max": [
+      69.69999694824219,
+      100,
+      62.099998474121094
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 9056,
+    "vertices": 17780,
+    "materials": 6,
+    "bytes": 752488,
+    "sha256": "sha256:f525f40febc3749f0aadcfe8095a252c39b859e281eb6d608e6d26afb7be9a2a"
+  }
+}
