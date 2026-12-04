@@ -89,22 +89,50 @@ function validated<T>(doc: unknown, path: string, kind: string, label: string): 
   return parsed.value as T;
 }
 
+/**
+ * Check one asset sidecar a style pack lists: a valid `molen/asset@1` document declaring the id the
+ * manifest gives it. `resolveStylePackDocuments` runs this on every sidecar in its default `read`
+ * mode; a runtime resolving with `assets: 'listed'` runs it when it first reads a sidecar.
+ */
+export function checkAssetSidecar(doc: unknown, id: string, path: string): AssetSidecar {
+  registerWorldgenSchemas();
+  const sidecar = validated<AssetSidecar>(doc, path, 'asset', `asset "${id}"`);
+  if (sidecar.id !== id) throw new Error(`asset "${id}" (${path}) declares id "${sidecar.id}"`);
+  return sidecar;
+}
+
+export interface ResolveStylePackOptions {
+  /**
+   * What happens to the asset sidecars the manifest lists. `read` (the default, for authoring and
+   * pack tools) reads and checks every one now. `listed` reads none and takes the manifest's asset
+   * table as it is: for a runtime that reads a sidecar only when it first uses the asset and checks
+   * it then with `checkAssetSidecar` (the Earth view's landmark streaming does). The result is the
+   * same either way, hash included: sidecars only ever contribute their paths.
+   *
+   * Why it matters: the default pack lists ~5,900 sidecars (~25 MB), one document each. Read up
+   * front over a network, they were nearly all of a first visit's requests before anything drew.
+   */
+  assets?: 'read' | 'listed';
+}
+
 /** Load and validate every document a manifest references; throws on any blocking issue. */
 export async function resolveStylePackDocuments(
   rootDoc: unknown,
   readDoc: StylePackDocumentReader,
+  options: ResolveStylePackOptions = {},
 ): Promise<ResolvedStylePack> {
   registerWorldgenSchemas();
   const parsedRoot = validateByKind('stylepack' as never, rootDoc);
   if (!parsedRoot.ok) throw new Error(parsedRoot.formatted);
   const root = parsedRoot.value as StylePackDoc;
+  const readAssets = (options.assets ?? 'read') === 'read';
   // Read everything up front, then validate in manifest order, so the result, its hash and the
   // first error reported are the same as reading one document at a time.
   const reads = await readAll(readDoc, [
     ...Object.values(root.styles),
     ...Object.values(root.scatter),
     ...Object.values(root.materials),
-    ...Object.values(root.assets),
+    ...(readAssets ? Object.values(root.assets) : []),
     ...(root.interiors !== undefined ? [root.interiors] : []),
   ]);
   const read = (path: string): unknown => {
@@ -140,10 +168,7 @@ export async function resolveStylePackDocuments(
   }
   const assets: Record<string, string> = {};
   for (const [id, path] of Object.entries(root.assets)) {
-    const sidecar = validated<AssetSidecar>(read(path), path, 'asset', `asset "${id}"`);
-    if (sidecar.id !== id) {
-      throw new Error(`asset "${id}" (${path}) declares id "${sidecar.id}"`);
-    }
+    if (readAssets) checkAssetSidecar(read(path), id, path);
     assets[id] = path;
   }
   const interiors =

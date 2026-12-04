@@ -40,6 +40,7 @@ import {
   structureStreamingMobile,
   type TurfOptions,
 } from '@bendyline/molen-worldgen/client';
+import { checkAssetSidecar } from '@bendyline/molen-worldgen/kernel';
 import {
   createRegionResolver,
   createWorldgenSemanticRenderers,
@@ -366,9 +367,13 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
           async (ref) => {
             const path = pack.assets[ref];
             if (!path) throw new Error(`Unknown landmark asset: ${ref}`);
-            const sidecar = JSON.parse(
-              await options.assets.loadText(`pack:${options.content.styleId}/${path}`),
-            ) as AssetSidecar;
+            // The style pack resolved with `assets: 'listed'` (content.ts): this is the sidecar's
+            // first read, so it is checked here.
+            const sidecar = checkAssetSidecar(
+              JSON.parse(await options.assets.loadText(`pack:${options.content.styleId}/${path}`)),
+              ref,
+              path,
+            );
             if (!sidecar.runtimeLods || sidecar.runtimeLods.masterHash !== sidecar.hash)
               throw new Error(`Landmark ${ref} needs current source-derived runtime LODs`);
             structureManifests.set(ref, sidecar);

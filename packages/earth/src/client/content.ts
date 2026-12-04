@@ -397,7 +397,11 @@ async function readWorldgen(
   const [pack, atlas, catalog, businesses, structures, signs] = await Promise.all([
     styles
       .readJson(stylepackPath)
-      .then((root) => resolveStylePackDocuments(root, (path) => styles.readJson(path))),
+      // Sidecars stay unread: the landmark streamer reads and checks one when it first draws its
+      // landmark (worldgen.ts). Read here, ~5,900 of them were most of a first visit's requests.
+      .then((root) =>
+        resolveStylePackDocuments(root, (path) => styles.readJson(path), { assets: 'listed' }),
+      ),
     earth.readJson<RegionAtlasDoc>(earth.manifest.provides.atlas?.[0] ?? 'world.atlas.json'),
     styles.readJson<{ models: Record<string, string> }>(landmarkPath),
     earth.readJson(earth.manifest.provides.businesses?.[0] ?? 'businesses/catalog.json'),
