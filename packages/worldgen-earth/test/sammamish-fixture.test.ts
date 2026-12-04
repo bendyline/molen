@@ -98,4 +98,4 @@ it('keeps the shopping-center blocks low-rise without replacing mapped heights',
     if (request.height !== undefined) expect(r.height).toBe(request.height);
     else expect(r.height).toBeLessThan(10);
   }
-});
+}, 30_000); // Generates with the default pack: 1.8 s alone, past 5 s in a full run.
