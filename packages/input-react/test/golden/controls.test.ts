@@ -55,6 +55,7 @@ it('recognizes a controller, shows its mapping live, and binds by moving and pre
     await page.getByRole('dialog', { name: 'Binding Mixture' }).waitFor();
     await move(page, [0, 0, 1, 0, 0, -1, 1, 1, 0, 1227133568]);
     await mixture.getByText('Lever 2').waitFor();
+    await mixture.locator('[data-part="meter"][data-active]').waitFor();
     expect(
       await page.evaluate(() =>
         window.saved
@@ -63,6 +64,10 @@ it('recognizes a controller, shows its mapping live, and binds by moving and pre
       ),
     ).toEqual({ control: 'lever-2', action: 'nav-mixture', invert: true });
     await move(page, rest);
+    // Wait for the panel (it reads every 50 ms) to see the lever back at rest. A capture started
+    // sooner takes the lever at full as its rest, sees it come back and offers Lever 2 to the
+    // gear ("already drives Mixture"), and a key pressed then is ignored.
+    await mixture.locator('[data-part="meter"]:not([data-active])').waitFor();
 
     // Keys: U for the gear; G already drives the gear, so taking it for the engine asks first.
     const gear = page.locator('[data-part="row"]', { hasText: 'Landing gear up / down' });

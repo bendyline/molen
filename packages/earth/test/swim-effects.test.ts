@@ -41,6 +41,17 @@ describe('swim effects', () => {
     const parent = new THREE.Group();
     parent.add(effects.group);
     expect(effects.group.children.length).toBeGreaterThan(0);
+    // Foam is no floor to a walker (a ring once stood a swimmer on the water) and no target for
+    // a ray.
+    for (const child of effects.group.children) {
+      expect(child.userData.walkIgnore).toBe(true);
+      const hits: THREE.Intersection[] = [];
+      child.raycast(
+        new THREE.Raycaster(new THREE.Vector3(0, 5, 0), new THREE.Vector3(0, -1, 0)),
+        hits,
+      );
+      expect(hits).toHaveLength(0);
+    }
     effects.dispose();
     expect(effects.group.parent).toBeNull();
     expect(effects.group.children).toHaveLength(0);

@@ -109,7 +109,7 @@ export class SwimEffects {
     while (this.wakes.length <= index) {
       const assets = this.build();
       const material = this.foam(assets.wakeTexture);
-      const mesh = new THREE.Mesh(assets.wakeGeometry, material);
+      const mesh = foamMesh(assets.wakeGeometry, material);
       mesh.visible = false;
       this.group.add(mesh);
       this.wakes.push(mesh);
@@ -262,7 +262,7 @@ export class SwimEffects {
     if (this.rings.length < RINGS) {
       const assets = this.build();
       const material = this.foam(assets.ringTexture);
-      const mesh = new THREE.Mesh(assets.ringGeometry, material);
+      const mesh = foamMesh(assets.ringGeometry, material);
       mesh.visible = false;
       this.group.add(mesh);
       this.rings.push({ mesh, material, age: 0, life: 0, from: 0, to: 0, strength: 0 });
@@ -291,6 +291,20 @@ export class SwimEffects {
     material.name = 'swim-foam';
     return material;
   }
+}
+
+/**
+ * A mesh of foam on the water: drawn, but nothing else in the view finds it. A walker's collision
+ * took a ring spreading round a swimmer for a floor and stood them on the water (`walkIgnore`),
+ * and no pick or ray should stop at one either.
+ */
+function foamMesh(geometry: THREE.BufferGeometry, material: THREE.Material): THREE.Mesh {
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.userData.walkIgnore = true;
+  mesh.raycast = () => {};
+  mesh.castShadow = false;
+  mesh.receiveShadow = false;
+  return mesh;
 }
 
 /** A soft ring of foam on a 2 × 2 square: bright at radius 0.85 of it, clear inside and out. */

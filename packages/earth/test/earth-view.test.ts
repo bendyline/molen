@@ -666,6 +666,12 @@ describe('mountEarthView', () => {
       // The host's water gives no depth and nothing is under it: afloat, the feet 1.25 m down.
       expect(view.walker.pose()?.immersion).toBeCloseTo(1.25, 2);
       expect(view.walker.pose()?.grounded).toBe(false);
+      // Treading water for a few seconds, among the rings it spreads: they are not a floor.
+      for (let second = 0; second < 4; second++) {
+        await pump(60);
+        expect(view.walker.pose()?.water).toBe('swimming');
+        expect(view.walker.pose()?.immersion).toBeCloseTo(1.25, 2);
+      }
       // In first person a swimmer's eye rides low over the water, on its swell (±8 cm).
       expect(view.getCamera().altitude).toBeGreaterThan(104.28 - 0.09);
       expect(view.getCamera().altitude).toBeLessThan(104.28 + 0.09);

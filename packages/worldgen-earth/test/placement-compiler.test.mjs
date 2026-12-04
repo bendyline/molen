@@ -64,7 +64,7 @@ describe('placement source checks', () => {
   it('accepts every authored source record', async () => {
     const catalog = await readStructurePlacements();
     expect(() => checkPlacementSources(catalog.entries)).not.toThrow();
-  }, 30_000);
+  }, 120_000); // Reads all 7,834 source records one at a time: 5-8 s alone, past 30 s in a full run.
 
   it('rejects keys and values the compiler would refuse', () => {
     expect(placementSourceIssues({ ...hall, roof: 'slate' })).toEqual(['Unrecognized key: "roof"']);
@@ -218,7 +218,7 @@ describe('placement compiler', () => {
       }
     }
     stream.dispose();
-  }, 30_000); // Reads every source record twice and queries the full compiled catalog under suite load.
+  }, 120_000); // Reads every source record twice and queries the full catalog: 16 s alone.
 
   it('emits deterministic files, subdivides dense regions, and matches built outputs', async () => {
     const source = await readStructurePlacements();
@@ -237,7 +237,7 @@ describe('placement compiler', () => {
     expect(
       Object.values(divided.directory.shards).reduce((sum, shard) => sum + shard.count, 0),
     ).toBe(source.entries.length);
-  }, 30_000); // Reads every source record and compiles the full catalog three times under suite load.
+  }, 120_000); // Reads every source record and compiles the full catalog three times: 10 s alone.
 
   it('indexes extended bounds and identity neighborhoods across boundaries and at the poles', async () => {
     const entry = (id, anchor) => ({

@@ -255,7 +255,7 @@ describe('applying a use', () => {
   let pack: ResolvedStylePack;
   beforeAll(async () => {
     pack = await loadDefaultPack();
-  });
+  }, 60_000); // Loads the whole default pack: 1.7 s alone, past the 10 s default in a full run.
   const request = (): BuildingRequest => ({
     identity: 'f:1',
     labels: ['building'],
