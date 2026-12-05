@@ -16,7 +16,6 @@ import {
   crashCamSettings,
   type EarthCrashCamOptions,
 } from './crash-cam';
-import { selectLivery } from './liveries';
 import { EarthNightLighting } from './night-lighting';
 import { EARTH_WATER_CONDITIONS, type EarthWalkerWater, EarthWater } from './water';
 
@@ -271,6 +270,7 @@ import {
   createEarthMemoryGuard,
   EARTH_CALIBRATION_QUALITY,
   EARTH_INDEPENDENT_LAYERS,
+  EARTH_LOW_MEMORY_BUDGET,
   EARTH_QUALITY_CALIBRATION_MS,
   type EarthFixedQuality,
   earthAdmission,
@@ -279,6 +279,7 @@ import {
   earthFixedPixelRatio,
   earthFixedPreset,
   earthInitialQualityLevel,
+  earthLowMemoryDevice,
   earthMemoryBudget,
   earthPerformanceTier,
   earthPixelRatio,
@@ -314,11 +315,13 @@ import {
 import { createEarthRoadAlignments } from './road-alignments';
 import { createEarthRoadSigns } from './road-signs';
 import { earthPrevailingWind } from './sail-trim';
+import { sharedEarthWorkers } from './shared-workers';
 import { createEarthSiteGradingStages } from './site-grades';
 import { EarthSiteSurvey, surveyEarth } from './site-survey';
 import { createSnowPace } from './snow';
 import { EarthStage, type EarthStageEvent, type EarthViewStage, earthViewStage } from './stage';
 import { SwimEffects } from './swim-effects';
+import { earthTypeHasLivery, earthTypeLiveryRoles } from './type-catalog';
 import { type EarthSailStatus, EarthVehicles } from './vehicles';
 import {
   type EarthViewInsets,
@@ -815,10 +818,24 @@ export interface EarthViewOptions {
   /** Source-derived landmark streaming budgets; false explicitly loads full legacy models. */
   landmarkStreaming?: StructureStreamingOptions | false;
   /**
-   * Highest level `quality: 'auto'` climbs to (0-5, default 3, Balanced). Above it buildings
-   * switch to the high preset, which rebuilds them across the view for little visible gain.
+   * Highest level `quality: 'auto'` climbs to (0-5, default 3, Balanced; 2, Medium, with
+   * `lowMemory`). Above it buildings switch to the high preset, which rebuilds them across the
+   * view for little visible gain.
    */
   maxQualityLevel?: number;
+  /**
+   * Run in the low-memory profile, for phones and tablets (default `earthLowMemoryDevice()`: a
+   * touch-first device that does not report 8 GiB or more). It bounds the work in flight to 4
+   * tile and 6 layer loads, keeps a narrower, coarser margin past the view, no 12 km surround and
+   * a smaller warm cache, keeps fewer generated buildings for tiles that return, and changes three
+   * defaults: `memoryBudget` 128 MiB (`EARTH_LOW_MEMORY_BUDGET`), `maxQualityLevel` 2, and
+   * `prefetch` off. Explicit options win over the profile's defaults.
+   *
+   * Why: a web view on a phone has a hard memory limit the page cannot read (iOS ended an iPhone
+   * 14 Pro Max's page at about 1.5 GB, Dec 2026), and an arrival's burst of loads in flight, not
+   * the ground left on screen, is what crossed it.
+   */
+  lowMemory?: boolean;
   /** Cancels the mount while it is still starting. */
   signal?: AbortSignal;
   /** Tile, layer and content failures (the view keeps running on what loaded). */
@@ -1801,7 +1818,21 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   const objectPixelError = (): number =>
     automatic ? tier.objectPixelError : earthFixedObjectPixelError(fixedQuality);
   const maxPixelRatio = options.maxPixelRatio ?? 2;
-  const memoryBudget = options.memoryBudget ?? earthMemoryBudget();
+  const lowMemory = options.lowMemory ?? earthLowMemoryDevice();
+  // The low-memory profile runs every role in one shared worker where the host offers one
+  // (`workers.shared`): in WebKit each worker is its own heap, with its own compiled code, its
+  // own copy of the content it is sent and its own garbage. A flight over Sedona there loaded at
+  // 2.4 GB and settled at 1.5 GB with a worker per role (iOS ends a page at about 1.5 GB), and at
+  // about 1.5 GB and 1.0 GB with one worker. Making buildings and road surfaces on the page's
+  // thread instead saved another 0.15 GB but froze the view: with the thread at a phone's speed,
+  // 22 stalls in 70 s of streaming, the worst 1.7 s, against 2 of 0.3 s with them in a worker.
+  const sharedWorkers =
+    lowMemory && options.workers?.shared !== undefined
+      ? sharedEarthWorkers(options.workers.shared)
+      : undefined;
+  const workers: EarthViewWorkers | undefined = sharedWorkers ?? options.workers;
+  const memoryBudget =
+    options.memoryBudget ?? (lowMemory ? EARTH_LOW_MEMORY_BUDGET : earthMemoryBudget());
   if (!(memoryBudget > 0) || !Number.isFinite(memoryBudget))
     throw new RangeError('memoryBudget must be a positive number of bytes');
   // Archives the view opens itself read through the byte cache. A set's base archive (the
@@ -1833,15 +1864,21 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       earthTerrainCacheBudget(
         automatic ? worldTier.terrain : terrainPyramidBudgetForQuality(quality()),
         memoryBudget,
+        lowMemory,
       ),
       memoryBudget,
+      lowMemory,
     );
   // Sun shadows follow the performance tier (see EarthPerformanceTier.shadows).
   const shadowsOn = options.shadows ?? true;
   const shadowQuality = (): 'off' | 'medium' | 'high' =>
     !shadowsOn ? 'off' : earthPerformanceTier(level).shadows;
   const worldgenCacheBytes = (): number =>
-    earthWorldgenCacheBytes(automatic ? worldTier.cacheBytes : 192 * 1024 * 1024, memoryBudget);
+    earthWorldgenCacheBytes(
+      automatic ? worldTier.cacheBytes : 192 * 1024 * 1024,
+      memoryBudget,
+      lowMemory,
+    );
   const viewport = (): [number, number] => [
     Math.max(1, canvas.clientWidth),
     Math.max(1, canvas.clientHeight),
@@ -2094,7 +2131,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // One map-tile decoder for every stack the view anchors, started with the first.
     let semanticWorker: Worker | undefined;
     const semanticDecoderWorker = (): Worker | undefined =>
-      (semanticWorker ??= options.workers?.semantic?.());
+      (semanticWorker ??= workers?.semantic?.());
     disposers.push(() => semanticWorker?.terminate());
     const groundHeight = (x: number, z: number): number | undefined =>
       stack?.stream.sampleSurfaceHeight(x, z);
@@ -2167,9 +2204,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       };
       try {
         const surfaceWorker =
-          options.workers?.surface !== undefined
+          workers?.surface !== undefined
             ? createTerrainSurfaceWorkerPool(
-                Array.from({ length: surfaceWorkers() }, options.workers.surface),
+                Array.from(
+                  { length: sharedWorkers !== undefined ? 1 : surfaceWorkers() },
+                  workers.surface,
+                ),
               )
             : undefined;
         const surface = createTerrainSurfaceRenderer(
@@ -2238,7 +2278,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 ...(options.landmarkStreaming !== undefined
                   ? { landmarkStreaming: options.landmarkStreaming }
                   : {}),
-                ...(options.workers !== undefined ? { workers: options.workers } : {}),
+                ...(workers !== undefined ? { workers } : {}),
+                ...(sharedWorkers !== undefined ? { sharedWorkers: true } : {}),
                 ...(options.materialStore !== undefined
                   ? { materialStore: options.materialStore }
                   : {}),
@@ -2492,7 +2533,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             report(error, 'semantic layers');
           }
         }
-        const elevationWorker = options.workers?.elevation?.();
+        const elevationWorker = workers?.elevation?.();
         if (elevationWorker !== undefined) parts.push(() => elevationWorker.terminate());
         const budget = terrainBudget();
         const [viewWidth, viewHeight] = viewport();
@@ -2563,7 +2604,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         renderer.setFarShadowCasters(stream.object);
         // Look ahead along the camera's track into the byte cache (bytes only, spare slots only).
         let prefetcher: EarthPrefetcher | undefined;
-        if (options.byteCache !== undefined && options.prefetch !== false) {
+        // The low-memory profile reads ahead only when asked (`prefetch: {}`).
+        const prefetchOn = options.prefetch !== undefined ? options.prefetch !== false : !lowMemory;
+        if (options.byteCache !== undefined && prefetchOn) {
           const header = await opened.archive.getHeader?.();
           const created = createEarthPrefetcher({
             descriptor: opened.descriptor,
@@ -2590,7 +2633,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 aspect: w / h,
               };
             },
-            ...(options.prefetch !== undefined ? { options: options.prefetch } : {}),
+            ...(options.prefetch !== undefined && options.prefetch !== false
+              ? { options: options.prefetch }
+              : {}),
           });
           prefetcher = created;
           parts.push(() => created.dispose());
@@ -2658,7 +2703,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ...(ambientContent
             ? {
                 vehicleHeights: ambientContent.heights,
-                aircraftSpec: (type: string) => ambientContent.aircraft(type),
+                // Lights are for aircraft already in the sky, whose types are loaded by then.
+                aircraftSpec: (type: string) => {
+                  const spec = ambientContent.aircraft(type);
+                  return spec instanceof Promise ? undefined : spec;
+                },
               }
             : {}),
           sampleHeight: (x, z) => stream.sampleHeight(x, z),
@@ -2735,7 +2784,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             parent: stream.object,
             boats: ambientContent.types.boat ?? [],
             paints: (type) => {
-              const livery = types?.components(type).livery as
+              const livery = (types?.isLoaded(type) ? types.components(type).livery : undefined) as
                 | { variants?: { paints?: { body?: { color?: string } } }[] }
                 | undefined;
               return (livery?.variants ?? [])
@@ -3286,11 +3335,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const defaultCar = carTypes.find((id) => /sedan/.test(id)) ?? carTypes[0];
     /** `setMode`'s livery for a type it adds, when the type carries that variant. */
     const liveryOption = (type: string, selected: string | undefined): { livery?: string } => {
-      if (selected === undefined) return {};
-      const livery = content?.types?.components(type).livery as LiveryData | undefined;
-      return livery?.variants.some((variant) => variant.id === selected)
-        ? { livery: selected }
-        : {};
+      if (selected === undefined || content?.types === undefined) return {};
+      return earthTypeHasLivery(content.types, type, selected) ? { livery: selected } : {};
+    };
+    /** Throws for a livery the type does not have (from its summary: the type may not be loaded). */
+    const assertLivery = (type: string, selected: string): void => {
+      if (content?.types === undefined || !earthTypeHasLivery(content.types, type, selected))
+        throw new Error(`Unknown livery: ${selected}`);
     };
     const compass = (heading: number): number =>
       ((heading % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
@@ -3428,6 +3479,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           const aircraft = current.aircraft;
           if (aircraft === undefined) {
             blockOwned(entry, now, 'flying needs the entities content pack');
+            continue;
+          }
+          // `stage` reads the type's definition before its model; without it nothing can be built.
+          if (!aircraft.typeReady(entry.type)) {
+            blockOwned(entry, now, 'the aircraft could not be loaded');
             continue;
           }
           const airborne = entry.airborne ?? false;
@@ -3945,6 +4001,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         return;
       }
       if (model === 'loading' && waited < AIRCRAFT_MODEL_PATIENCE_MS) return;
+      // `stage` reads the type's definition before its model; without it nothing can be built.
+      if (!aircraft.typeReady(typeId)) {
+        giveUp('The aircraft could not be loaded');
+        return;
+      }
       pending = undefined;
       const airborne = entry.options.airborne ?? true;
       const choice = typeof airborne === 'object' ? airborne : {};
@@ -4737,11 +4798,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           throw new Error(`${spec.type} is not a car, boat or aircraft type in the content packs`);
         const id = spec.id ?? `owned-${kind}-${++ownedSequence}`;
         if (owned.has(id)) throw new Error(`Owned vehicle ${id} already exists`);
-        if (spec.livery !== undefined)
-          selectLivery(
-            content?.types?.components(spec.type).livery as LiveryData | undefined,
-            spec.livery,
-          );
+        if (spec.livery !== undefined) assertLivery(spec.type, spec.livery);
         owned.set(id, {
           id,
           type: spec.type,
@@ -4847,10 +4904,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       setLivery(id, selected) {
         const entry = owned.get(id);
         if (entry === undefined) return;
-        selectLivery(
-          content?.types?.components(entry.type).livery as LiveryData | undefined,
-          selected,
-        );
+        assertLivery(entry.type, selected);
         entry.livery = selected;
         entry.color = undefined;
         if (entry.placed) {
@@ -4878,11 +4932,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       },
       markingRoles(id) {
         const entry = owned.get(id);
-        const livery =
-          entry === undefined
-            ? undefined
-            : (content?.types?.components(entry.type).livery as LiveryData | undefined);
-        if (entry === undefined || livery === undefined) return [];
+        const types = content?.types;
+        if (entry === undefined || types === undefined) return [];
+        // From the type's summary until it is loaded (an aircraft's is read when one is placed).
+        if (!types.isLoaded(entry.type))
+          return earthTypeLiveryRoles(types, entry.type, entry.livery);
+        const livery = types.components(entry.type).livery as LiveryData | undefined;
+        if (livery === undefined) return [];
         return liveryRoles(
           entry.livery !== undefined ? { ...livery, selected: entry.livery } : livery,
         );
@@ -5142,7 +5198,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // built below the level the device started at: a busy first minute on a capable machine costs
     // resolution, not the city. Only the memory budget lowers the world (createEarthMemoryGuard),
     // at any time, and for good.
-    const maxQualityLevel = Math.max(0, Math.min(5, Math.floor(options.maxQualityLevel ?? 3)));
+    const maxQualityLevel = Math.max(
+      0,
+      Math.min(5, Math.floor(options.maxQualityLevel ?? (lowMemory ? 2 : 3))),
+    );
     if (automatic) {
       level = Math.min(level, maxQualityLevel);
       worldLevel = level;

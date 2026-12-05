@@ -27,7 +27,7 @@
 
 import type { NavigationInput } from '@bendyline/molen-client/navigation';
 import type { TypeLibrary } from '@bendyline/molen-kernel/content';
-import type { AircraftData, ValidationIssue } from '@bendyline/molen-schema';
+import type { ValidationIssue } from '@bendyline/molen-schema';
 import type * as THREE from 'three';
 import type { EarthPlace, EarthRunway } from './airfields';
 import { StageActor, type StageCastHost } from './stage-cast';
@@ -47,6 +47,7 @@ import {
   validateEarthSequence,
 } from './stage-sequence';
 import { resolveStagePlace, type StageCameraPose, StageShotCamera } from './stage-shots';
+import { earthTypeSummary } from './type-catalog';
 
 /** Where a playback is. */
 export type EarthStageState = 'preparing' | 'playing' | 'completed' | 'skipped' | 'cancelled';
@@ -682,7 +683,8 @@ export function stageRunwayOptions(
     STAGE_AIRLINER;
   let speeds = options.speeds;
   if (speeds === undefined && types?.has(type) === true) {
-    const mass = (types.components(type).aircraft as AircraftData | undefined)?.spec.mass;
+    // From the summary: the type itself is read when the shot's aircraft is built.
+    const mass = earthTypeSummary(types, type).mass;
     // A light single, a commuter or business jet, an airliner.
     if (mass !== undefined && mass < 8_000) speeds = { rotate: 30, approach: 33 };
     else if (mass !== undefined && mass < 30_000) speeds = { rotate: 55, approach: 58 };

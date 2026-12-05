@@ -11,6 +11,7 @@ import {
 import { normalizeRing } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { renderedGroundSampler } from './rendered-ground';
+import { releaseScratch, takeScratch } from './scratch';
 import type {
   TerrainSemanticLine,
   TerrainSemanticPoint,
@@ -191,20 +192,25 @@ const SURFACE_MATERIAL = new THREE.MeshStandardMaterial({
  * A growing list of 32-bit floats. A dense tile's roads and bridges run to millions of values:
  * held as `number[]` they took 8–16 bytes each inside the worker's JavaScript heap, which the page
  * and every worker share (about 4 GB a tab), and Bellevue's interchanges and floating bridges ran a
- * tab out of memory. Here they take 4 bytes each, outside that heap, and the finished array is
- * handed to the geometry without another copy of the whole list.
+ * tab out of memory. Here they take 4 bytes each, outside that heap.
+ *
+ * Its storage is scratch (see scratch.ts): growing takes a larger array from the pool and gives
+ * the outgrown one back, where it used to leave three times the final size behind as garbage.
+ * `toArray` copies the values out at their exact size; `release` gives the storage back once the
+ * list is finished with.
  */
 export class GrowableFloats {
   private data: Float32Array;
   length = 0;
   constructor(capacity = 1024) {
-    this.data = new Float32Array(capacity);
+    this.data = takeScratch(Float32Array, capacity);
   }
   private reserve(extra: number): void {
     const needed = this.length + extra;
     if (needed <= this.data.length) return;
-    const grown = new Float32Array(Math.max(needed, Math.ceil(this.data.length * 1.5)));
+    const grown = takeScratch(Float32Array, Math.max(needed, Math.ceil(this.data.length * 1.5)));
     grown.set(this.data.subarray(0, this.length));
+    releaseScratch(this.data);
     this.data = grown;
   }
   push(value: number): void {
@@ -243,7 +249,20 @@ export class GrowableFloats {
   }
   /** The values, as an array of exactly `length` (its own buffer, transferable on its own). */
   toArray(): Float32Array {
-    return this.length === this.data.length ? this.data : this.data.slice(0, this.length);
+    return this.data.slice(0, this.length);
+  }
+  /**
+   * The values in place, with no copy: a view over the list's storage. It is valid until the list
+   * grows or is released, and its buffer must not be transferred.
+   */
+  view(): Float32Array {
+    return this.data.subarray(0, this.length);
+  }
+  /** Give the storage back. The list is empty afterwards, and its views are dead. */
+  release(): void {
+    releaseScratch(this.data);
+    this.data = new Float32Array(0);
+    this.length = 0;
   }
 }
 
@@ -495,20 +514,74 @@ export class TerrainSurfaceMeshBuilder {
     });
   }
 
+  /**
+   * The finished mesh, its attribute arrays copied out at their exact size (each with its own
+   * buffer, transferable). The builder's storage is given back: a builder makes one mesh.
+   */
   mesh(
     name: string,
     material: THREE.Material = SURFACE_MATERIAL,
     groundSurface = true,
     shoreline = false,
   ): THREE.Mesh | undefined {
+    const mesh = this.meshOver(name, material, groundSurface, shoreline, (values) =>
+      values.toArray(),
+    );
+    this.release();
+    return mesh;
+  }
+
+  /**
+   * The finished mesh, its geometry made by `finish` from the builder's own storage: `finish` is
+   * given a geometry whose attributes are views over that storage, and returns the geometry to
+   * keep, which must own its arrays (a weld's result does). Welding this way skips the exact-size
+   * copy of every unwelded attribute that `mesh` makes only for the weld to discard.
+   */
+  meshThrough(
+    name: string,
+    material: THREE.Material,
+    groundSurface: boolean,
+    shoreline: boolean,
+    finish: (scratch: THREE.BufferGeometry) => THREE.BufferGeometry,
+  ): THREE.Mesh | undefined {
+    const mesh = this.meshOver(name, material, groundSurface, shoreline, (values) => values.view());
+    if (mesh !== undefined) {
+      const scratch = mesh.geometry;
+      mesh.geometry = finish(scratch);
+      scratch.dispose();
+    }
+    this.release();
+    return mesh;
+  }
+
+  /** `mesh`, with vertices its triangles share welded into one (see `weldTerrainSurfaceMesh`). */
+  weldedMesh(
+    name: string,
+    material: THREE.Material = SURFACE_MATERIAL,
+    groundSurface = true,
+    shoreline = false,
+    tolerance = 1e-4,
+  ): THREE.Mesh | undefined {
+    return this.meshThrough(name, material, groundSurface, shoreline, (scratch) =>
+      weldVertices(scratch, tolerance),
+    );
+  }
+
+  private meshOver(
+    name: string,
+    material: THREE.Material,
+    groundSurface: boolean,
+    shoreline: boolean,
+    arrayOf: (values: GrowableFloats) => Float32Array,
+  ): THREE.Mesh | undefined {
     if (this.positions.length === 0) return undefined;
     const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.BufferAttribute(this.positions.toArray(), 3));
-    geometry.setAttribute('color', new THREE.BufferAttribute(this.colors.toArray(), 3));
-    geometry.setAttribute('normal', new THREE.BufferAttribute(this.normals.toArray(), 3));
+    geometry.setAttribute('position', new THREE.BufferAttribute(arrayOf(this.positions), 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(arrayOf(this.colors), 3));
+    geometry.setAttribute('normal', new THREE.BufferAttribute(arrayOf(this.normals), 3));
     for (const [name, entry] of this.attributes) {
       entry.values.padTo(this.vertexCount * entry.size);
-      geometry.setAttribute(name, new THREE.BufferAttribute(entry.values.toArray(), entry.size));
+      geometry.setAttribute(name, new THREE.BufferAttribute(arrayOf(entry.values), entry.size));
     }
     const mesh = new THREE.Mesh(geometry, material);
     mesh.name = name;
@@ -519,6 +592,14 @@ export class TerrainSurfaceMeshBuilder {
       else markTerrainPavementSurface(mesh);
     }
     return mesh;
+  }
+
+  /** Give the builder's storage back. It is empty afterwards. */
+  private release(): void {
+    this.positions.release();
+    this.colors.release();
+    this.normals.release();
+    for (const entry of this.attributes.values()) entry.values.release();
   }
 }
 

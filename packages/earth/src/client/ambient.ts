@@ -126,7 +126,8 @@ export interface EarthAmbientContent {
   /** Where people sit in enclosed car types, by type id (see `occupantSeats`). */
   occupants?: Readonly<Record<string, readonly AmbientOccupantSeat[]>>;
   vehicle(type: string): VehicleData | undefined;
-  aircraft(type: string): AircraftSpec | undefined;
+  /** A promise while the type's definition is read (an aircraft's is read when first wanted). */
+  aircraft(type: string): AircraftSpec | undefined | Promise<AircraftSpec | undefined>;
   loadModel(type: string, signal?: AbortSignal): Promise<THREE.Object3D | undefined>;
 }
 
@@ -910,6 +911,9 @@ export function ambientContentFromTypes(
   types: {
     idsWith(component: string): string[];
     component<T>(id: string, component: string): T;
+    /** A library that reads types as needed: absent, every type is taken as loaded. */
+    isLoaded?(id: string): boolean;
+    ensure?(ids: readonly string[]): Promise<void>;
   },
   loadModel: (type: string, signal?: AbortSignal) => Promise<THREE.Object3D | undefined>,
 ): EarthAmbientContent {
@@ -954,8 +958,14 @@ export function ambientContentFromTypes(
       },
     } as unknown as VehicleData;
   };
-  const aircraftOf = (id: string): AircraftSpec | undefined => {
-    if (planes.has(id)) return types.component<{ spec: AircraftSpec }>(id, 'aircraft').spec;
+  const aircraftOf = (id: string): AircraftSpec | undefined | Promise<AircraftSpec | undefined> => {
+    if (planes.has(id)) {
+      const spec = (): AircraftSpec => types.component<{ spec: AircraftSpec }>(id, 'aircraft').spec;
+      // An aircraft's definition is read when one first appears (see `readTypeLibrary`).
+      return types.isLoaded === undefined || types.isLoaded(id) || types.ensure === undefined
+        ? spec()
+        : types.ensure([id]).then(spec, () => undefined);
+    }
     const role = roleOf(id);
     if (role?.role !== 'aircraft') return undefined;
     return {

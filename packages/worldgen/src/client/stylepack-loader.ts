@@ -3,6 +3,7 @@
 import type { AssetProvider } from '@bendyline/molen-client';
 import {
   type ResolvedStylePack,
+  type ResolveStylePackOptions,
   resolveStylePackDocuments,
   stylePackAssetIndex,
 } from '../kernel/stylepack';
@@ -12,6 +13,11 @@ export interface LoadStylePackOptions {
   signal?: AbortSignal;
   /** Manifest file name inside the pack directory (default `stylepack.json`). */
   manifest?: string;
+  /**
+   * `listed` skips reading the asset sidecars up front (see `ResolveStylePackOptions`); the
+   * default `read` reads and checks every one.
+   */
+  assets?: ResolveStylePackOptions['assets'];
 }
 
 export interface LoadedStylePack {
@@ -45,7 +51,11 @@ export async function loadStylePack(
     return JSON.parse(text);
   };
   const root = await readJson(options.manifest ?? 'stylepack.json');
-  const pack = await resolveStylePackDocuments(root, readJson);
+  const pack = await resolveStylePackDocuments(
+    root,
+    readJson,
+    options.assets !== undefined ? { assets: options.assets } : {},
+  );
   return {
     pack,
     baseUrl: base.href,

@@ -324,6 +324,7 @@ export {
   EARTH_BACKLOG_MS,
   EARTH_CALIBRATION_QUALITY,
   EARTH_INDEPENDENT_LAYERS,
+  EARTH_LOW_MEMORY_BUDGET,
   EARTH_QUALITY_CALIBRATION_MS,
   type EarthAdmissionLimits,
   type EarthDeviceMemory,
@@ -335,6 +336,7 @@ export {
   earthFixedPixelRatio,
   earthFixedPreset,
   earthInitialQualityLevel,
+  earthLowMemoryDevice,
   earthMemoryBudget,
   earthPerformanceTier,
   earthPixelRatio,
@@ -415,6 +417,11 @@ export {
   type SailTrimTarget,
   sailTrimTarget,
 } from './client/sail-trim';
+export {
+  type EarthWorkerRole,
+  type SharedEarthWorkers,
+  sharedEarthWorkers,
+} from './client/shared-workers';
 export {
   createEarthSiteGrading,
   createEarthSiteGradingStages,
@@ -520,6 +527,17 @@ export {
   EarthTrains,
   type EarthTrainsOptions,
 } from './client/trains';
+export {
+  EARTH_HEAVY_TYPE_BYTES,
+  type EarthTypeSummary,
+  earthTypeHasLivery,
+  earthTypeLiveryRoles,
+  earthTypeSummary,
+  readTypeLibrary,
+  summarizeEarthType,
+  TYPE_CATALOG_ROLE,
+  withTypeCatalog,
+} from './client/type-catalog';
 export {
   type EarthMooringSource,
   type EarthSailStatus,

@@ -331,6 +331,13 @@ fails loudly with the candidate list. `resolveStylePackDocuments(root, readDoc)`
 resolver: give it a content pack's `readJson` and it reads everything from one zip.
 `loadStylePack(baseUrl)` fetches an extracted directory in the browser.
 
+A runtime that only draws a pack can skip its asset sidecars: `resolveStylePackDocuments(root,
+readDoc, { assets: 'listed' })` (and `loadStylePack(baseUrl, { assets: 'listed' })`) takes the
+manifest's asset table as it is and reads no sidecar, with the same result and hash; read a
+sidecar when the asset is first used and check it then with `checkAssetSidecar(doc, id, path)`.
+The default pack lists ~5,900 sidecars (~25 MB), so this is most of what a first load fetches. The
+Earth view resolves this way, and its landmark streaming checks each sidecar as it loads.
+
 ## 7. Earth binding: `molen/region-atlas@1`
 
 An atlas lists prioritized regions (a lon/lat bbox and/or polygons) with ordered style rules and a

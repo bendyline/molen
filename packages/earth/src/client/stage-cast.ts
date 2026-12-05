@@ -34,6 +34,7 @@ import { selectLivery } from './liveries';
 import type { StagePose } from './stage-path';
 import type { EarthSequenceCast } from './stage-sequence';
 import type { StageShotSubject } from './stage-shots';
+import { earthTypeSummary } from './type-catalog';
 
 /** What the cast needs from the view. */
 export interface StageCastHost {
@@ -72,7 +73,8 @@ export class StageActor {
   status: 'loading' | 'ready' | 'failed' = 'loading';
   /** Settles when the model is ready or has failed (never rejects). */
   readonly ready: Promise<void>;
-  private readonly spec: AircraftSpec | undefined;
+  /** Set once the type's definition is read (`ready`): an aircraft's is read when first wanted. */
+  private spec: AircraftSpec | undefined;
   private visual: AircraftVisual | undefined;
   private object: THREE.Object3D | undefined;
   private root: THREE.Object3D | undefined;
@@ -91,31 +93,37 @@ export class StageActor {
     this.id = member.id;
     this.type = member.type;
     const types = host.types;
-    const components = types?.has(member.type) === true ? types.components(member.type) : undefined;
-    this.spec = (components?.aircraft as AircraftData | undefined)?.spec;
-    const spec = this.spec;
+    // The size is known before the type is read (its summary); the rest waits for `ready`.
+    const summary =
+      types?.has(member.type) === true ? earthTypeSummary(types, member.type) : undefined;
     this.size =
-      spec !== undefined
-        ? { length: spec.length, span: spec.span, height: spec.height }
+      summary?.length !== undefined && summary.span !== undefined && summary.height !== undefined
+        ? { length: summary.length, span: summary.span, height: summary.height }
         : DEFAULT_SIZE;
-    if (spec !== undefined && spec.model !== 'helicopter') {
-      const layout = aircraftGearLayout(spec);
-      const main = layout.legs[1];
-      // Legs stand from the center of mass, meters to the left and forward.
-      if (main !== undefined) this.pivot.set(0, 0, spec.centerOfMass[2] + main.z);
-    }
-    let livery: LiveryData | undefined = components?.livery as LiveryData | undefined;
-    if (member.livery !== undefined && livery !== undefined) {
-      try {
-        livery = selectLivery(livery, member.livery);
-      } catch {
-        // An unknown variant keeps the type's own paint.
-      }
-    }
     this.ready = (async () => {
       try {
         if (types === undefined || !types.has(member.type))
           throw new Error(`${member.type} is not a type in the content packs`);
+        // Read the type's definition first (a library that predates `ensure` holds it already).
+        await (types as Partial<TypeLibrary>).ensure?.([member.type]);
+        if (this.disposed) return;
+        const components = types.components(member.type);
+        const spec = (components.aircraft as AircraftData | undefined)?.spec;
+        this.spec = spec;
+        if (spec !== undefined && spec.model !== 'helicopter') {
+          const layout = aircraftGearLayout(spec);
+          const main = layout.legs[1];
+          // Legs stand from the center of mass, meters to the left and forward.
+          if (main !== undefined) this.pivot.set(0, 0, spec.centerOfMass[2] + main.z);
+        }
+        let livery: LiveryData | undefined = components.livery as LiveryData | undefined;
+        if (member.livery !== undefined && livery !== undefined) {
+          try {
+            livery = selectLivery(livery, member.livery);
+          } catch {
+            // An unknown variant keeps the type's own paint.
+          }
+        }
         const model = await host.loadModel(member.type, this.abort.signal);
         if (this.disposed) return;
         let object: THREE.Object3D;

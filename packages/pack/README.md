@@ -74,6 +74,12 @@ that zip: readers fetch an archive that small whole, so a pack of a thousand sma
 one request. A larger pack is published unzipped, every file at its own cacheable URL, so readers
 fetch only the files they use. `zipBelow: 0` unzips every pack.
 
+A large pack made mostly of small documents is the exception: unzipped, every document a reader
+needs is its own request (the default style pack holds ~7,000). `zipSolidShare: 0.9` keeps any pack
+whose files are at least 90% in solid blocks as its zip, which readers fetch by range a block at a
+time; packs of models and sounds still unzip. Range reads after the first carry `If-Range`, so a
+host serving other origins must allow that header in its CORS policy.
+
 ```ts
 import { hostPacks } from '@bendyline/molen-pack/node';
 

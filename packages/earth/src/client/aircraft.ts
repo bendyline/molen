@@ -428,7 +428,15 @@ export class EarthAircraft {
 
   /** Entity type ids with an `aircraft` component, e.g. `molen.entities.aircraft.p51d`. */
   static typeIds(types: TypeLibrary): string[] {
-    return types.idsWith('aircraft').filter((id) => types.components(id).mountable !== undefined);
+    return types.idsWith('aircraft').filter((id) => types.hasComponent(id, 'mountable'));
+  }
+
+  /** Types whose definitions are being read (`stage`), so each is read once. */
+  private readonly typeLoads = new Map<string, Promise<void>>();
+
+  /** Whether `typeId`'s definition is loaded: `spawn` needs it (`stage` loads it). */
+  typeReady(typeId: string): boolean {
+    return this.types.isLoaded(typeId);
   }
 
   private readonly prepare: ((object: THREE.Object3D) => Promise<void>) | undefined;
@@ -536,10 +544,25 @@ export class EarthAircraft {
    * each frame while waiting (it starts one load per type and then only reports): `'loading'`, then
    * `'ready'`, or `'failed'` when the model could not load. The next
    * `spawn(typeId, …, { staged: true })` takes it, ready or not; until then it stays ready here.
+   *
+   * The type's own definition is read first when the library has not loaded it (an aircraft's is
+   * read when one is first wanted, see `readTypeLibrary`): `'loading'` until it has, and a failed
+   * read is tried again on the next call. `spawn` needs it loaded (`typeReady`).
    */
   stage(typeId: string): EarthAircraftStage {
     const known = this.staged.get(typeId);
     if (known !== undefined) return known.status;
+    if (!this.types.isLoaded(typeId)) {
+      if (!this.typeLoads.has(typeId)) {
+        const load = this.types.ensure([typeId]).then(
+          () => undefined,
+          () => undefined,
+        );
+        this.typeLoads.set(typeId, load);
+        void load.then(() => this.typeLoads.delete(typeId));
+      }
+      return 'loading';
+    }
     const livery = this.types.components(typeId).livery as LiveryData | undefined;
     const entry: StagedAircraft = {
       status: 'loading',

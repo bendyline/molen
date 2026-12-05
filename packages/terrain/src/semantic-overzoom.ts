@@ -9,6 +9,12 @@
  * by `u' = u·2^d − ox`, `v' = v·2^d − oy`. Lines and areas are then clipped to the descendant
  * (plus a small buffer, as decoders keep); buildings and points are kept by the descendant that
  * holds their anchor, so each appears exactly once.
+ *
+ * A descendant is cut from the whole ancestor, and sixteen descendants two levels down each read
+ * all of it, on the page as well as in workers. So nothing is allocated for geometry a descendant
+ * does not keep: points are rescaled as numbers and only kept ones become arrays. Rescaling every
+ * point of every feature first made 500 MB of short-lived arrays in a flight's first 14 seconds,
+ * which WebKit's collector let stand as real memory on a phone.
  */
 
 import { polygonBounds } from './polygon';
@@ -33,49 +39,87 @@ function transformPoint(point: TerrainSemanticPoint, scale: number, ox: number, 
   return [point[0] * scale - ox, point[1] * scale - oy] as TerrainSemanticPoint;
 }
 
-/** Liang–Barsky clip of every segment; consecutive kept segments join into one line. */
-export function clipTerrainSemanticLine(
+/**
+ * Liang–Barsky clip of every segment of `line`, rescaled by `u' = u·scale − ox`,
+ * `v' = v·scale − oy`; consecutive kept segments join into one line. Pieces are appended to `out`.
+ */
+function clipRescaledLine(
   line: TerrainSemanticLine,
+  scale: number,
+  ox: number,
+  oy: number,
   box: Box,
-): TerrainSemanticLine[] {
-  const out: TerrainSemanticLine[] = [];
+  out: TerrainSemanticLine[],
+): void {
+  const minU = box[0];
+  const minV = box[1];
+  const maxU = box[2];
+  const maxV = box[3];
   let current: TerrainSemanticLine | undefined;
+  if (line.length < 2) return;
+  const first = line[0] as TerrainSemanticPoint;
+  let bx = first[0] * scale - ox;
+  let by = first[1] * scale - oy;
   for (let index = 0; index + 1 < line.length; index++) {
-    const [ax, ay] = line[index] as TerrainSemanticPoint;
-    const [bx, by] = line[index + 1] as TerrainSemanticPoint;
+    const ax = bx;
+    const ay = by;
+    const next = line[index + 1] as TerrainSemanticPoint;
+    bx = next[0] * scale - ox;
+    by = next[1] * scale - oy;
     const dx = bx - ax;
     const dy = by - ay;
     let t0 = 0;
     let t1 = 1;
     let inside = true;
-    for (const [p, q] of [
-      [-dx, ax - box[0]],
-      [dx, box[2] - ax],
-      [-dy, ay - box[1]],
-      [dy, box[3] - ay],
-    ] as const) {
-      if (p === 0) {
-        if (q < 0) inside = false;
+    // The four edges in turn, as (p, q): (−dx, ax − minU), (dx, maxU − ax), (−dy, ay − minV),
+    // (dy, maxV − ay). Written out: an array of pairs a segment was most of the clip's garbage.
+    if (dx === 0) {
+      if (ax - minU < 0 || maxU - ax < 0) inside = false;
+    } else {
+      const ta = (ax - minU) / -dx;
+      const tb = (maxU - ax) / dx;
+      if (dx > 0) {
+        t0 = Math.max(t0, ta);
+        t1 = Math.min(t1, tb);
       } else {
-        const t = q / p;
-        if (p < 0) t0 = Math.max(t0, t);
-        else t1 = Math.min(t1, t);
+        t1 = Math.min(t1, ta);
+        t0 = Math.max(t0, tb);
+      }
+    }
+    if (dy === 0) {
+      if (ay - minV < 0 || maxV - ay < 0) inside = false;
+    } else {
+      const ta = (ay - minV) / -dy;
+      const tb = (maxV - ay) / dy;
+      if (dy > 0) {
+        t0 = Math.max(t0, ta);
+        t1 = Math.min(t1, tb);
+      } else {
+        t1 = Math.min(t1, ta);
+        t0 = Math.max(t0, tb);
       }
     }
     if (!inside || t0 > t1) {
       current = undefined;
       continue;
     }
-    const start: TerrainSemanticPoint = [ax + dx * t0, ay + dy * t0];
-    const end: TerrainSemanticPoint = [ax + dx * t1, ay + dy * t1];
     if (current === undefined || t0 > 0) {
-      current = [start];
+      current = [[ax + dx * t0, ay + dy * t0]];
       out.push(current);
     }
-    current.push(end);
+    current.push([ax + dx * t1, ay + dy * t1]);
     if (t1 < 1) current = undefined;
   }
-  return out.filter((piece) => piece.length >= 2);
+}
+
+/** Liang–Barsky clip of every segment; consecutive kept segments join into one line. */
+export function clipTerrainSemanticLine(
+  line: TerrainSemanticLine,
+  box: Box,
+): TerrainSemanticLine[] {
+  const out: TerrainSemanticLine[] = [];
+  clipRescaledLine(line, 1, 0, 0, box, out);
+  return out;
 }
 
 /** Sutherland–Hodgman clip of a ring against an axis-aligned box. */
@@ -120,15 +164,76 @@ function ringArea(ring: TerrainSemanticRing): number {
 
 const MIN_AREA = 1e-9;
 
-function clipPolygon(
+/** Where a rescaled ring lies against the box: wholly outside, wholly inside, or across its edge. */
+function ringAgainstBox(
+  ring: TerrainSemanticRing,
+  scale: number,
+  ox: number,
+  oy: number,
+  box: Box,
+): 'outside' | 'inside' | 'across' {
+  let minU = Number.POSITIVE_INFINITY;
+  let minV = Number.POSITIVE_INFINITY;
+  let maxU = Number.NEGATIVE_INFINITY;
+  let maxV = Number.NEGATIVE_INFINITY;
+  for (let index = 0; index < ring.length; index++) {
+    const point = ring[index] as TerrainSemanticPoint;
+    const u = point[0] * scale - ox;
+    const v = point[1] * scale - oy;
+    if (u < minU) minU = u;
+    if (u > maxU) maxU = u;
+    if (v < minV) minV = v;
+    if (v > maxV) maxV = v;
+  }
+  if (maxU < box[0] || minU > box[2] || maxV < box[1] || minV > box[3]) return 'outside';
+  return minU >= box[0] && maxU <= box[2] && minV >= box[1] && maxV <= box[3] ? 'inside' : 'across';
+}
+
+function rescaleRing(
+  ring: TerrainSemanticRing,
+  scale: number,
+  ox: number,
+  oy: number,
+): TerrainSemanticRing {
+  const out: TerrainSemanticRing = new Array(ring.length);
+  for (let index = 0; index < ring.length; index++)
+    out[index] = transformPoint(ring[index] as TerrainSemanticPoint, scale, ox, oy);
+  return out;
+}
+
+/**
+ * A ring rescaled and clipped to the box, as `clipTerrainSemanticRing` of the rescaled ring gives
+ * it: empty when it lies outside (every point fails one edge's test), the rescaled ring itself
+ * when it lies inside (every point passes every edge's), and clipped only across an edge.
+ */
+function clipRescaledRing(
+  ring: TerrainSemanticRing,
+  scale: number,
+  ox: number,
+  oy: number,
+  box: Box,
+): TerrainSemanticRing {
+  const where = ringAgainstBox(ring, scale, ox, oy, box);
+  if (where === 'outside') return [];
+  const rescaled = rescaleRing(ring, scale, ox, oy);
+  return where === 'inside' ? rescaled : clipTerrainSemanticRing(rescaled, box);
+}
+
+function clipRescaledPolygon(
   polygon: TerrainSemanticPolygon,
+  scale: number,
+  ox: number,
+  oy: number,
   box: Box,
 ): TerrainSemanticPolygon | undefined {
-  const outer = clipTerrainSemanticRing(polygon.outer, box);
+  const outer = clipRescaledRing(polygon.outer, scale, ox, oy, box);
   if (outer.length < 3 || ringArea(outer) < MIN_AREA) return undefined;
-  const holes = (polygon.holes ?? [])
-    .map((hole) => clipTerrainSemanticRing(hole, box))
-    .filter((hole) => hole.length >= 3 && ringArea(hole) >= MIN_AREA);
+  if (polygon.holes === undefined || polygon.holes.length === 0) return { outer };
+  const holes: TerrainSemanticRing[] = [];
+  for (const source of polygon.holes) {
+    const hole = clipRescaledRing(source, scale, ox, oy, box);
+    if (hole.length >= 3 && ringArea(hole) >= MIN_AREA) holes.push(hole);
+  }
   return holes.length > 0 ? { outer, holes } : { outer };
 }
 
@@ -138,14 +243,12 @@ function transformPolygon(
   ox: number,
   oy: number,
 ): TerrainSemanticPolygon {
-  const map = (ring: TerrainSemanticRing) => ring.map((p) => transformPoint(p, scale, ox, oy));
   return polygon.holes !== undefined
-    ? { outer: map(polygon.outer), holes: polygon.holes.map(map) }
-    : { outer: map(polygon.outer) };
-}
-
-function holds(point: TerrainSemanticPoint): boolean {
-  return point[0] >= 0 && point[0] < 1 && point[1] >= 0 && point[1] < 1;
+    ? {
+        outer: rescaleRing(polygon.outer, scale, ox, oy),
+        holes: polygon.holes.map((hole) => rescaleRing(hole, scale, ox, oy)),
+      }
+    : { outer: rescaleRing(polygon.outer, scale, ox, oy) };
 }
 
 /**
@@ -171,17 +274,19 @@ export function overzoomTerrainSemanticTile(
   if (depth === 0) return tile;
   const buffer = options.buffer ?? 1 / 64;
   const box: Box = [-buffer, -buffer, 1 + buffer, 1 + buffer];
-  const areas = (polygons: readonly TerrainSemanticPolygon[]) =>
-    polygons
-      .map((polygon) => clipPolygon(transformPolygon(polygon, scale, ox, oy), box))
-      .filter((polygon): polygon is TerrainSemanticPolygon => polygon !== undefined);
-  const lines = (list: readonly TerrainSemanticLine[]) =>
-    list.flatMap((line) =>
-      clipTerrainSemanticLine(
-        line.map((point) => transformPoint(point, scale, ox, oy)),
-        box,
-      ),
-    );
+  const areas = (polygons: readonly TerrainSemanticPolygon[]): TerrainSemanticPolygon[] => {
+    const kept: TerrainSemanticPolygon[] = [];
+    for (const polygon of polygons) {
+      const clipped = clipRescaledPolygon(polygon, scale, ox, oy, box);
+      if (clipped !== undefined) kept.push(clipped);
+    }
+    return kept;
+  };
+  const lines = (list: readonly TerrainSemanticLine[]): TerrainSemanticLine[] => {
+    const kept: TerrainSemanticLine[] = [];
+    for (const line of list) clipRescaledLine(line, scale, ox, oy, box, kept);
+    return kept;
+  };
 
   const landcover = tile.landcover.flatMap((feature) => {
     const polygons = areas(feature.polygons);
@@ -229,21 +334,34 @@ export function overzoomTerrainSemanticTile(
   });
   // A building belongs to the one descendant holding its footprint's center: never cut, never
   // drawn twice.
-  const buildings = tile.buildings.flatMap((feature) => {
-    const polygons = feature.polygons.map((polygon) => transformPolygon(polygon, scale, ox, oy));
-    const first = polygons[0];
-    if (first === undefined) return [];
+  // Decided from the footprint's own bounds, rescaled (a power of two and a shift keep a
+  // minimum the minimum), so only the descendant that keeps a building copies its polygons.
+  const buildings: TerrainSemanticTile['buildings'] = [];
+  for (const feature of tile.buildings) {
+    const first = feature.polygons[0];
+    if (first === undefined) continue;
     const [minU, minV, maxU, maxV] = polygonBounds(first);
-    return holds([(minU + maxU) / 2, (minV + maxV) / 2]) ? [{ ...feature, polygons }] : [];
-  });
+    const u = (minU * scale - ox + (maxU * scale - ox)) / 2;
+    const v = (minV * scale - oy + (maxV * scale - oy)) / 2;
+    if (!(u >= 0 && u < 1 && v >= 0 && v < 1)) continue;
+    buildings.push({
+      ...feature,
+      polygons: feature.polygons.map((polygon) => transformPolygon(polygon, scale, ox, oy)),
+    });
+  }
+  const heldPoint = (point: TerrainSemanticPoint): TerrainSemanticPoint | undefined => {
+    const u = point[0] * scale - ox;
+    const v = point[1] * scale - oy;
+    return u >= 0 && u < 1 && v >= 0 && v < 1 ? [u, v] : undefined;
+  };
   const pois = tile.pois?.flatMap((feature) => {
-    const point = transformPoint(feature.point, scale, ox, oy);
-    return holds(point) ? [{ ...feature, point }] : [];
+    const point = heldPoint(feature.point);
+    return point !== undefined ? [{ ...feature, point }] : [];
   });
   // A place label, like a POI, belongs to the one descendant holding its point.
   const places = tile.places?.flatMap((feature) => {
-    const point = transformPoint(feature.point, scale, ox, oy);
-    return holds(point) ? [{ ...feature, point }] : [];
+    const point = heldPoint(feature.point);
+    return point !== undefined ? [{ ...feature, point }] : [];
   });
   return {
     format: tile.format,

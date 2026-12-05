@@ -164,6 +164,16 @@ export {
   type WorldTapeSlice,
 } from './tape';
 export {
+  type BuildTypeCatalogOptions,
+  type BuiltTypeCatalog,
+  buildTypeCatalog,
+  createLazyTypeLibrary,
+  type LazyTypeLibraryOptions,
+  TYPE_CATALOG_FORMAT,
+  type TypeCatalogDoc,
+  type TypeCatalogEntry,
+} from './type-catalog';
+export {
   createTypeLibrary,
   type TypeChecks,
   type TypeLibrary,

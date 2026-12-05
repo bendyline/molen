@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { resolveStylePackDocuments } from '../../src/kernel/stylepack';
+import { checkAssetSidecar, resolveStylePackDocuments } from '../../src/kernel/stylepack';
 import '../../src/kernel';
 
 const packDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../content/worldgen');
@@ -54,6 +54,40 @@ describe('style pack document loading', () => {
     expect(peak).toBeLessThanOrEqual(16);
     expect([...reads.values()].every((count) => count === 1)).toBe(true);
   }, 30_000); // ~5,200 documents since 2026-12-02: 3.6 s alone, over 5 s in a full run.
+
+  it('resolves the same pack without reading a sidecar when assets are listed', async () => {
+    const manifest = (await readJson('stylepack.json')) as { assets: Record<string, string> };
+    const sidecars = new Set(Object.values(manifest.assets));
+    expect(sidecars.size).toBeGreaterThan(0);
+    const read: string[] = [];
+    const reader = (path: string): Promise<unknown> => {
+      read.push(path);
+      return readJson(path);
+    };
+    const listed = await resolveStylePackDocuments(manifest, reader, { assets: 'listed' });
+    expect(read.filter((path) => sidecars.has(path))).toEqual([]);
+    // Sidecars only ever contribute their paths, so nothing differs, hash included, but the
+    // notices that an asset is named by no style, which a runtime has no reader for.
+    const whole = await resolveStylePackDocuments(manifest, readJson);
+    const unusedAsset = (warning: string): boolean =>
+      warning.startsWith('/assets/') && warning.includes('never referenced');
+    expect(listed.warnings.some(unusedAsset)).toBe(false);
+    expect(listed).toStrictEqual({
+      ...whole,
+      warnings: whole.warnings.filter((warning) => !unusedAsset(warning)),
+    });
+  }, 30_000);
+
+  it('checks a sidecar read later against the id the manifest gives it', async () => {
+    const manifest = (await readJson('stylepack.json')) as { assets: Record<string, string> };
+    const [id, path] = Object.entries(manifest.assets)[0] as [string, string];
+    const doc = (await readJson(path)) as { id: string };
+    expect(checkAssetSidecar(doc, id, path).id).toBe(id);
+    expect(() => checkAssetSidecar({ ...doc, id: `${id}-other` }, id, path)).toThrow(
+      `declares id "${id}-other"`,
+    );
+    expect(() => checkAssetSidecar({ format: 'molen/asset@1' }, id, path)).toThrow(`asset "${id}"`);
+  });
 
   it('reports the first failure in manifest order, not the first to finish', async () => {
     const root = (await readJson('stylepack.json')) as { styles: Record<string, string> };

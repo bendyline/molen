@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { releaseScratch, takeScratch } from './scratch';
 
 /**
  * three's `mergeVertices`, with the same result: vertices whose every attribute component
@@ -8,6 +9,10 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
  * and concatenated, in a dictionary; welding a land cover tile that way took over half of the
  * land cover worker's time, which a jet's tiles queued behind for seconds. This keys a numeric
  * hash table instead. Morph targets and interleaved or normalized attributes use three's.
+ *
+ * Its working arrays (the hash table, and each attribute at its unwelded size) are scratch: only
+ * the welded attributes and the index are allocated. The result owns its arrays, so the source's
+ * may be views over storage about to be reused (`TerrainSurfaceMeshBuilder.meshThrough`).
  */
 export function weldVertices(
   geometry: THREE.BufferGeometry,
@@ -61,15 +66,17 @@ export function weldVertices(
   let tableSize = 16;
   while (tableSize < vertexCount * 2) tableSize *= 2;
   const mask = tableSize - 1;
-  const table = new Int32Array(tableSize).fill(-1);
+  const table = takeScratch(Int32Array, tableSize).fill(-1, 0, tableSize);
   // Per welded vertex: the source vertex it was first seen as, and its hash.
-  const sources = new Int32Array(vertexCount);
-  const hashes = new Int32Array(vertexCount);
+  const sources = takeScratch(Int32Array, vertexCount);
+  const hashes = takeScratch(Int32Array, vertexCount);
   const outputs = plain.map((attribute) => {
+    const length = attribute.count * attribute.itemSize;
+    if (attribute.array instanceof Float32Array) return takeScratch(Float32Array, length);
     const ArrayType = attribute.array.constructor as new (length: number) => THREE.TypedArray;
-    return new ArrayType(attribute.count * attribute.itemSize);
+    return new ArrayType(length);
   });
-  const welded = new Uint32Array(vertexCount);
+  const welded = takeScratch(Uint32Array, vertexCount);
   let next = 0;
   for (let i = 0; i < vertexCount; i++) {
     const source = index !== null ? (index.array[i] as number) : i;
@@ -129,11 +136,18 @@ export function weldVertices(
       ),
     );
   }
-  // `setIndex` with a plain array picks 32-bit indices from 65535 up (primitive restart).
+  // `setIndex` with a plain array picks 32-bit indices from 65535 up (primitive restart). Both
+  // attribute classes copy what they are given.
+  const indices = welded.subarray(0, vertexCount);
   result.setIndex(
     next - 1 >= 65535
-      ? new THREE.Uint32BufferAttribute(welded, 1)
-      : new THREE.Uint16BufferAttribute(welded, 1),
+      ? new THREE.Uint32BufferAttribute(indices, 1)
+      : new THREE.Uint16BufferAttribute(indices, 1),
   );
+  releaseScratch(table);
+  releaseScratch(sources);
+  releaseScratch(hashes);
+  releaseScratch(welded);
+  for (const output of outputs) if (output instanceof Float32Array) releaseScratch(output);
   return result;
 }

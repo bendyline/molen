@@ -282,13 +282,15 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
 export function earthTerrainCacheBudget(
   budget: TerrainPyramidBudget,
   memoryBytes: number,
+  lowMemory = false,
 ): TerrainPyramidBudget {
   if (!(memoryBytes > 0) || !Number.isFinite(memoryBytes))
     throw new RangeError('Terrain memory budget must be finite and positive');
+  const floors = lowMemory ? LOW_MEMORY_LOADS : { tiles: 12, layers: 24 };
   return {
     ...budget,
-    maxConcurrentLoads: Math.max(12, budget.maxConcurrentLoads),
-    maxConcurrentLayerLoads: Math.max(24, budget.maxConcurrentLayerLoads),
+    maxConcurrentLoads: Math.max(floors.tiles, budget.maxConcurrentLoads),
+    maxConcurrentLayerLoads: Math.max(floors.layers, budget.maxConcurrentLayerLoads),
     maxResidentBytes: Math.max(budget.maxResidentBytes ?? 0, memoryBytes),
     maxResidentTiles: Math.max(
       budget.maxResidentTiles,
@@ -347,6 +349,34 @@ export function earthMemoryBudget(device: EarthDeviceMemory = browserDeviceMemor
   const mib = reported ? Math.min(768, Math.max(192, deviceMemory * 96)) : touch ? 256 : 512;
   return mib * MIB;
 }
+
+/**
+ * Whether to run the Earth view in its low-memory profile (`EarthViewOptions.lowMemory`): a
+ * touch-first device that does not report 8 GiB or more. Phones and tablets give a page far less
+ * memory than a desktop tab, and say nothing about it: Safari and the iOS web views report no
+ * `deviceMemory`, and iOS ends a web view's page the moment it passes its limit (about 1.5 GB on
+ * an iPhone 14 Pro Max, Dec 2026), with no warning the page could act on.
+ */
+export function earthLowMemoryDevice(device: EarthDeviceMemory = browserDeviceMemory()): boolean {
+  const { deviceMemory, touch } = device;
+  const large = deviceMemory !== undefined && Number.isFinite(deviceMemory) && deviceMemory >= 8;
+  return touch === true && !large;
+}
+
+/** `memoryBudget`'s default in the low-memory profile, bytes. */
+export const EARTH_LOW_MEMORY_BUDGET: number = 128 * MIB;
+
+/**
+ * Loads in flight in the low-memory profile (`earthTerrainCacheBudget`). Every tile or layer being
+ * read, decoded, generated and uploaded holds its intermediate buffers until it lands; at the
+ * desktop's 12 and 24 an arrival on a phone held hundreds of megabytes of them at once, and that
+ * burst (not what stayed on screen) is what crossed iOS's limit.
+ */
+const LOW_MEMORY_LOADS = { tiles: 4, layers: 6 } as const;
+/** In the low-memory profile: ground past the view, its detail, and the warm cache's share. */
+const LOW_MEMORY_PERIPHERAL_DEGREES = 10;
+const LOW_MEMORY_PERIPHERAL_DETAIL = 0.25;
+const LOW_MEMORY_WARM_SHARE = 0.25;
 
 /** Ground kept loaded past each side of the view, degrees, so a turn reveals terrain at once. */
 const PERIPHERAL_DEGREES = 20;
@@ -410,18 +440,21 @@ const REFINEMENT_RESERVE = 0.1;
 export function earthTerrainBudget(
   base: TerrainPyramidBudget,
   memoryBudget: number,
+  lowMemory = false,
 ): TerrainPyramidBudget {
+  // The low-memory profile keeps less ground the camera cannot see: a narrower, coarser margin
+  // past the view, no surround, and a smaller warm cache.
   return {
     ...base,
     hysteresis: SELECTION_HYSTERESIS,
     refinementReserve: REFINEMENT_RESERVE,
-    peripheralDegrees: PERIPHERAL_DEGREES,
-    peripheralDetail: PERIPHERAL_DETAIL,
-    ...(base.maxSelectedTiles >= SURROUND_MIN_TILES
+    peripheralDegrees: lowMemory ? LOW_MEMORY_PERIPHERAL_DEGREES : PERIPHERAL_DEGREES,
+    peripheralDetail: lowMemory ? LOW_MEMORY_PERIPHERAL_DETAIL : PERIPHERAL_DETAIL,
+    ...(!lowMemory && base.maxSelectedTiles >= SURROUND_MIN_TILES
       ? { surroundDetail: SURROUND_DETAIL, surroundDistance: SURROUND_DISTANCE }
       : {}),
     maxResidentBytes: Math.max(base.maxResidentBytes ?? 0, memoryBudget),
-    maxHiddenBytes: Math.round(memoryBudget * WARM_SHARE),
+    maxHiddenBytes: Math.round(memoryBudget * (lowMemory ? LOW_MEMORY_WARM_SHARE : WARM_SHARE)),
     maxResidentTiles: Math.max(
       base.maxResidentTiles,
       Math.min(MAX_RESIDENT_TILES, Math.round(memoryBudget / MIB)),
@@ -429,9 +462,17 @@ export function earthTerrainBudget(
   };
 }
 
-/** Generated buildings kept in CPU memory: what a tile's return needs after leaving the cache. */
-export function earthWorldgenCacheBytes(tierBytes: number, memoryBudget: number): number {
-  return Math.max(tierBytes, memoryBudget / 4);
+/**
+ * Generated buildings kept in CPU memory: what a tile's return needs after leaving the cache. In
+ * the low-memory profile it is the tier's own allowance, no more (a returning tile is generated
+ * again rather than kept).
+ */
+export function earthWorldgenCacheBytes(
+  tierBytes: number,
+  memoryBudget: number,
+  lowMemory = false,
+): number {
+  return lowMemory ? Math.min(tierBytes, memoryBudget / 8) : Math.max(tierBytes, memoryBudget / 4);
 }
 
 /**

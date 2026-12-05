@@ -18,7 +18,6 @@ import {
   TerrainSurfaceMeshBuilder,
   terrainLinePath,
   terrainPaintBeneath,
-  weldTerrainSurfaceMesh,
 } from './linear-features';
 import { normalizeRing, pointInPolygon, polygonBounds } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
@@ -2220,22 +2219,22 @@ export function createTerrainSurfaceObject(
     }
   }
   for (const mesh of [
-    pavement.mesh('surface:areas'),
-    edges.mesh('surface:edges'),
-    roads.mesh('semantic:transportation', roadMaterial),
-    marks.mesh('surface:markings'),
-  ].map(weldTerrainSurfaceMesh)) {
+    pavement.weldedMesh('surface:areas'),
+    edges.weldedMesh('surface:edges'),
+    roads.weldedMesh('semantic:transportation', roadMaterial),
+    marks.weldedMesh('surface:markings'),
+  ]) {
     if (!mesh) continue;
     // A host pavement material (createTerrainSurfaceRenderer's setMaterial) replaces the plain one.
     if (mesh.name !== 'semantic:transportation' || roadMaterial === undefined)
       mesh.userData[TERRAIN_PAVEMENT] = true;
     group.add(mesh);
   }
-  const signMesh = weldTerrainSurfaceMesh(signFaces.mesh('surface:road-signs', undefined, false));
+  const signMesh = signFaces.weldedMesh('surface:road-signs', undefined, false);
   if (signMesh) group.add(signMesh);
-  const nameMesh = weldTerrainSurfaceMesh(nameFaces.mesh('surface:street-names', undefined, false));
+  const nameMesh = nameFaces.weldedMesh('surface:street-names', undefined, false);
   if (nameMesh) group.add(nameMesh);
-  const backMesh = weldTerrainSurfaceMesh(signBacks.mesh('surface:sign-backs', undefined, false));
+  const backMesh = signBacks.weldedMesh('surface:sign-backs', undefined, false);
   if (backMesh) group.add(backMesh);
   const fixtureMesh = createTerrainBoxInstances(fixtures, 'surface:street-fixtures');
   if (fixtureMesh) group.add(fixtureMesh);

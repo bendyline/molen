@@ -269,8 +269,13 @@ export { buildingMetrics, MAX_PARAPET_HEIGHT } from './kernel/recipe';
 export type { SignMeshBuffers, SignPlacement } from './kernel/sign-mesh';
 export { buildSignMesh, signMeshTransferables } from './kernel/sign-mesh';
 export { type StandInOptions, standInPlacement } from './kernel/stand-in';
-export type { ResolvedStylePack, StylePackDocumentReader } from './kernel/stylepack';
+export type {
+  ResolvedStylePack,
+  ResolveStylePackOptions,
+  StylePackDocumentReader,
+} from './kernel/stylepack';
 export {
+  checkAssetSidecar,
   packIdentity,
   resolveStylePackDocuments,
   stylePackAssetIndex,

@@ -1128,6 +1128,21 @@ and component fields this engine version does not know are kept instead of rejec
 `loadEarthContent` reads types, fonts, the style pack and the catalogs at once, so a large types
 download does not hold up the rest.
 
+**Types are read as they are needed.** `content.types` is a library over a type catalog
+(`molen/type-catalog@1`): every type's id, component names, small components and a summary (its
+name, kind, size, seats, liveries: `earthTypeSummary(types, id)`), with each heavy type's
+definition in a document of its own. Road vehicles, rail cars and boats (a few KB each, and the
+specs that draw parked cars and yards) are ready when content loads; an aircraft's definition
+(30–320 KB: livery graphics, flight model, signals) is read when one is about to be built. The
+view does this itself: boarding, owned and airport aircraft wait on `EarthAircraft.stage`, ambient
+traffic and staged shots load their type first. A host that reads an aircraft's components itself
+calls `await content.types.ensure([id])` first (`isLoaded(id)` says whether it has;
+`components(id)` throws for a type not loaded). Build a pack with its catalog by passing
+`prepare: withTypeCatalog()` (from `@bendyline/molen-earth/type-catalog`, importable in Node) to
+`buildPack`; a pack without one still loads, catalogued in memory. All 54 stock aircraft read up
+front were 26 MiB of a page's heap in Chromium and several times that in WebKit; a flight now
+reads two.
+
 Storefront signs show the names the map gives their places, set from the `molen.earth` pack's
 glyph atlas; Japanese names need the Kyoto glyph pack, `molen.glyphs.kyoto`, opened beside it (pass
 its id in `ids`). Other scripts, and names no open pack can set, fall back to the map's English
@@ -2024,6 +2039,20 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   than cascading to the minimum. The terrain cache keeps at least the budget, so ground just left
   is still warm when the view pans back. `earthTerrainBudget(tierBudget, memoryBudget)` and
   `earthWorldgenCacheBytes` give a host of its own the same limits.
+- **Phones and tablets run a low-memory profile** (`lowMemory`, on by itself for a touch-first
+  device that does not report 8 GiB or more: `earthLowMemoryDevice()`). A web view's page has a
+  hard memory limit there that it cannot read (iOS ended an iPhone 14 Pro Max's page at about
+  1.5 GB), and WebKit holds parsed JSON at several times the size Chromium does, in every worker
+  that receives a copy. The profile: a 128 MiB `memoryBudget`, automatic quality up to Medium, no
+  prefetch, 4 tile and 6 layer loads in flight, a narrower margin past the view and no 12 km
+  surround, smaller caches (generated buildings, pack bytes), and every role in one shared worker
+  when the host offers `workers.shared` (a module worker importing
+  `@bendyline/molen-earth/workers/shared`; `sharedEarthWorkers` is the same thing for a host of
+  its own). Explicit options win over the profile's defaults. A flight over Sedona in WebKit
+  loaded at about 2.4 GB and settled at 1.5 GB with a worker per role; with the profile it loads
+  at about 1.5 GB and settles at about 1.0 GB. Do not move generation onto the page's thread to
+  save the rest: buildings and road surfaces made there froze the view for up to 1.7 s at a time
+  on a phone-speed thread.
 - `stats().worldgen` counts styled building generation since the current terrain stream started
   (with content packs): tiles generated, buildings drawn as geometry, and instanced stand-ins.
 - Window blur and hidden tabs automatically pause simulation, rendering, queued GPU preparation,
