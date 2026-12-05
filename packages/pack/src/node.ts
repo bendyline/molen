@@ -234,9 +234,20 @@ export async function recordInPackIndex(
  */
 export async function buildPack(
   dir: string,
-  options: { outDir: string; solid?: boolean; compression?: PackOptions['compression'] },
+  options: {
+    outDir: string;
+    solid?: boolean;
+    compression?: PackOptions['compression'];
+    /**
+     * Change the source before it is packed: add generated files and the roles that provide
+     * them (molen-earth's `withTypeCatalog` adds a type catalog and one document per type). It
+     * gets the source as read and returns the source to pack.
+     */
+    prepare?: (source: PackSource) => PackSource | Promise<PackSource>;
+  },
 ): Promise<BuiltPackFile> {
-  const source = await readPackSource(dir);
+  const read = await readPackSource(dir);
+  const source = options.prepare !== undefined ? await options.prepare(read) : read;
   const built = await createPack(source.files, {
     ...optionsOf(source.config),
     ...(options.solid !== undefined ? { solid: options.solid } : {}),

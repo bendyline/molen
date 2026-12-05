@@ -271,6 +271,7 @@ import {
   createEarthMemoryGuard,
   EARTH_CALIBRATION_QUALITY,
   EARTH_INDEPENDENT_LAYERS,
+  EARTH_LOW_MEMORY_BUDGET,
   EARTH_QUALITY_CALIBRATION_MS,
   type EarthFixedQuality,
   earthAdmission,
@@ -279,6 +280,7 @@ import {
   earthFixedPixelRatio,
   earthFixedPreset,
   earthInitialQualityLevel,
+  earthLowMemoryDevice,
   earthMemoryBudget,
   earthPerformanceTier,
   earthPixelRatio,
@@ -815,10 +817,24 @@ export interface EarthViewOptions {
   /** Source-derived landmark streaming budgets; false explicitly loads full legacy models. */
   landmarkStreaming?: StructureStreamingOptions | false;
   /**
-   * Highest level `quality: 'auto'` climbs to (0-5, default 3, Balanced). Above it buildings
-   * switch to the high preset, which rebuilds them across the view for little visible gain.
+   * Highest level `quality: 'auto'` climbs to (0-5, default 3, Balanced; 2, Medium, with
+   * `lowMemory`). Above it buildings switch to the high preset, which rebuilds them across the
+   * view for little visible gain.
    */
   maxQualityLevel?: number;
+  /**
+   * Run in the low-memory profile, for phones and tablets (default `earthLowMemoryDevice()`: a
+   * touch-first device that does not report 8 GiB or more). It bounds the work in flight to 4
+   * tile and 6 layer loads, keeps a narrower, coarser margin past the view, no 12 km surround and
+   * a smaller warm cache, keeps fewer generated buildings for tiles that return, and changes three
+   * defaults: `memoryBudget` 128 MiB (`EARTH_LOW_MEMORY_BUDGET`), `maxQualityLevel` 2, and
+   * `prefetch` off. Explicit options win over the profile's defaults.
+   *
+   * Why: a web view on a phone has a hard memory limit the page cannot read (iOS ended an iPhone
+   * 14 Pro Max's page at about 1.5 GB, Dec 2026), and an arrival's burst of loads in flight, not
+   * the ground left on screen, is what crossed it.
+   */
+  lowMemory?: boolean;
   /** Cancels the mount while it is still starting. */
   signal?: AbortSignal;
   /** Tile, layer and content failures (the view keeps running on what loaded). */
@@ -1801,7 +1817,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   const objectPixelError = (): number =>
     automatic ? tier.objectPixelError : earthFixedObjectPixelError(fixedQuality);
   const maxPixelRatio = options.maxPixelRatio ?? 2;
-  const memoryBudget = options.memoryBudget ?? earthMemoryBudget();
+  const lowMemory = options.lowMemory ?? earthLowMemoryDevice();
+  const memoryBudget =
+    options.memoryBudget ?? (lowMemory ? EARTH_LOW_MEMORY_BUDGET : earthMemoryBudget());
   if (!(memoryBudget > 0) || !Number.isFinite(memoryBudget))
     throw new RangeError('memoryBudget must be a positive number of bytes');
   // Archives the view opens itself read through the byte cache. A set's base archive (the
@@ -1833,15 +1851,21 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       earthTerrainCacheBudget(
         automatic ? worldTier.terrain : terrainPyramidBudgetForQuality(quality()),
         memoryBudget,
+        lowMemory,
       ),
       memoryBudget,
+      lowMemory,
     );
   // Sun shadows follow the performance tier (see EarthPerformanceTier.shadows).
   const shadowsOn = options.shadows ?? true;
   const shadowQuality = (): 'off' | 'medium' | 'high' =>
     !shadowsOn ? 'off' : earthPerformanceTier(level).shadows;
   const worldgenCacheBytes = (): number =>
-    earthWorldgenCacheBytes(automatic ? worldTier.cacheBytes : 192 * 1024 * 1024, memoryBudget);
+    earthWorldgenCacheBytes(
+      automatic ? worldTier.cacheBytes : 192 * 1024 * 1024,
+      memoryBudget,
+      lowMemory,
+    );
   const viewport = (): [number, number] => [
     Math.max(1, canvas.clientWidth),
     Math.max(1, canvas.clientHeight),
@@ -2563,7 +2587,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         renderer.setFarShadowCasters(stream.object);
         // Look ahead along the camera's track into the byte cache (bytes only, spare slots only).
         let prefetcher: EarthPrefetcher | undefined;
-        if (options.byteCache !== undefined && options.prefetch !== false) {
+        // The low-memory profile reads ahead only when asked (`prefetch: {}`).
+        const prefetchOn = options.prefetch !== undefined ? options.prefetch !== false : !lowMemory;
+        if (options.byteCache !== undefined && prefetchOn) {
           const header = await opened.archive.getHeader?.();
           const created = createEarthPrefetcher({
             descriptor: opened.descriptor,
@@ -2590,7 +2616,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 aspect: w / h,
               };
             },
-            ...(options.prefetch !== undefined ? { options: options.prefetch } : {}),
+            ...(options.prefetch !== undefined && options.prefetch !== false
+              ? { options: options.prefetch }
+              : {}),
           });
           prefetcher = created;
           parts.push(() => created.dispose());
@@ -5142,7 +5170,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // built below the level the device started at: a busy first minute on a capable machine costs
     // resolution, not the city. Only the memory budget lowers the world (createEarthMemoryGuard),
     // at any time, and for good.
-    const maxQualityLevel = Math.max(0, Math.min(5, Math.floor(options.maxQualityLevel ?? 3)));
+    const maxQualityLevel = Math.max(
+      0,
+      Math.min(5, Math.floor(options.maxQualityLevel ?? (lowMemory ? 2 : 3))),
+    );
     if (automatic) {
       level = Math.min(level, maxQualityLevel);
       worldLevel = level;

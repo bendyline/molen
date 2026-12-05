@@ -35,6 +35,17 @@ export interface TypeLibrary {
   component<T>(id: string, name: string): T;
   /** Ids of the types that have a component, in document order. */
   idsWith(name: string): string[];
+  /**
+   * Make these types (and the types they extend) ready to read whole and to spawn. A library made
+   * from a catalog (`createLazyTypeLibrary`) reads their documents now; one made from documents in
+   * memory already has them. Await it before `components`, `spawnType` or anything that builds an
+   * entity of the type.
+   */
+  ensure(ids: readonly string[]): Promise<void>;
+  /** Whether a type is ready to read whole (always true for an eager library). */
+  isLoaded(id: string): boolean;
+  /** The catalog's summary of a type (a name, a description, a picture), when it has one. */
+  summary(id: string): Readonly<Record<string, JsonValue>> | undefined;
 }
 
 export interface TypeLibraryOptions {
@@ -307,5 +318,10 @@ export function createTypeLibrary(docs: unknown, options: TypeLibraryOptions = {
       return cloneJson(value as JsonValue) as unknown as T;
     },
     idsWith: (name) => ids.filter((id) => resolved(id)[name] !== undefined),
+    ensure: async (wanted) => {
+      for (const id of wanted) resolved(id);
+    },
+    isLoaded: (id) => types.has(id),
+    summary: () => undefined,
   };
 }

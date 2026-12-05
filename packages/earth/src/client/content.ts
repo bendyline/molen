@@ -72,6 +72,7 @@ import {
 import type { EarthFleetContent } from './fleet';
 import { type EarthLandcoverPatches, readEarthLandcoverPatches } from './landcover-patches';
 import { withModelArchives } from './model-archives';
+import { earthLowMemoryDevice } from './performance';
 import {
   type EarthRoadAlignmentDocument,
   type EarthRoadAlignments,
@@ -586,6 +587,9 @@ async function readRoadSigns(earthPack: Pack): Promise<EarthRoadSignContent | un
   };
 }
 
+/** A core pack's decoded-bytes cache on a low-memory device (`OpenPacksFromIndexOptions`). */
+const LOW_MEMORY_PACK_CACHE_BYTES = 2 * 1024 * 1024;
+
 export interface OpenPacksFromIndexOptions {
   /**
    * Keep pack bytes in this cache (`createBlockCache` from `@bendyline/molen-pack/cache`): the
@@ -595,6 +599,13 @@ export interface OpenPacksFromIndexOptions {
   byteCache?: BlockCache;
   /** With `byteCache`: packs at most this size are fetched whole on first use (default 4 MiB). */
   wholeBelow?: number;
+  /**
+   * Decoded bytes each core pack keeps for repeated reads (molen-pack's `maxCacheBytes`; default
+   * 16 MiB, or 2 MiB on a low-memory device, `earthLowMemoryDevice()`). The content is parsed once
+   * at load, so on a phone those bytes (tens of megabytes across the core packs) mostly duplicated
+   * documents already read. Model archives keep their own 4 MiB.
+   */
+  maxCacheBytes?: number;
 }
 
 /**
@@ -675,11 +686,16 @@ export async function openPacksFromIndex(
       { label: fileUrl, ...extra },
     );
   };
+  const coreCacheBytes =
+    options.maxCacheBytes ?? (earthLowMemoryDevice() ? LOW_MEMORY_PACK_CACHE_BYTES : undefined);
   const opened = await Promise.allSettled(
     ids.map(async (id) => {
       const entry = index.packs[id];
       if (entry === undefined) return undefined;
-      const core = await open(entry, { expect: { contentHash: entry.contentHash } });
+      const core = await open(entry, {
+        expect: { contentHash: entry.contentHash },
+        ...(coreCacheBytes !== undefined ? { maxCacheBytes: coreCacheBytes } : {}),
+      });
       try {
         return await withModelArchives(core, (archiveId, contentHash, signal) => {
           const archive = index.packs[archiveId];
