@@ -66,8 +66,16 @@ describe('style pack document loading', () => {
     };
     const listed = await resolveStylePackDocuments(manifest, reader, { assets: 'listed' });
     expect(read.filter((path) => sidecars.has(path))).toEqual([]);
-    // Sidecars only ever contribute their paths, so nothing differs, hash included.
-    expect(listed).toStrictEqual(await resolveStylePackDocuments(manifest, readJson));
+    // Sidecars only ever contribute their paths, so nothing differs, hash included, but the
+    // notices that an asset is named by no style, which a runtime has no reader for.
+    const whole = await resolveStylePackDocuments(manifest, readJson);
+    const unusedAsset = (warning: string): boolean =>
+      warning.startsWith('/assets/') && warning.includes('never referenced');
+    expect(listed.warnings.some(unusedAsset)).toBe(false);
+    expect(listed).toStrictEqual({
+      ...whole,
+      warnings: whole.warnings.filter((warning) => !unusedAsset(warning)),
+    });
   }, 30_000);
 
   it('checks a sidecar read later against the id the manifest gives it', async () => {

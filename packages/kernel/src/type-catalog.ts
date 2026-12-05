@@ -1,11 +1,13 @@
 // Type catalogs: what a host may know about every entity type without loading it. A catalog
 // (`molen/type-catalog@1`) lists each type's id, the type it extends, the names of its components,
-// its small components whole, and a host's summary (a name, a description, a picture), and names
-// the document that defines it in full: one `molen/types@1` document per type. A lazy library
-// (`createLazyTypeLibrary`) answers ids, `idsWith` and small components from the catalog, and reads
-// a type's full definition only when `ensure` asks for it, before the type is spawned.
+// its small components whole, how large its definition is, and a host's summary (a name, a
+// description, a picture), and names the `molen/types@1` document that defines it in full: one
+// document for a heavy type, or one shared by a group of light ones. A lazy library
+// (`createLazyTypeLibrary`) answers ids, `idsWith`, `hasComponent`, summaries and small components
+// from the catalog, and reads a type's document only when `ensure` asks for it, before the type is
+// spawned.
 //
-// Why: the stock aircraft alone are 16 MB of type JSON (an airliner's livery graphics, flight model
+// Why: the stock aircraft alone are 9 MB of type JSON (an airliner's livery graphics, flight model
 // and signals are ~300 KB). Read and resolved up front, every page that showed a map paid for
 // every aircraft, though a visit flies one at most. Catalogs are built where packs are built
 // (`buildTypeCatalog`); an eager library (`createTypeLibrary`) keeps working where there is none,
@@ -21,7 +23,7 @@ export const TYPE_CATALOG_FORMAT = 'molen/type-catalog@1';
 
 /** One type in a catalog. */
 export interface TypeCatalogEntry {
-  /** The `molen/types@1` document defining it, relative to the catalog. */
+  /** The `molen/types@1` document defining it, relative to the catalog. Types may share one. */
   doc: string;
   /** The type it extends, when it extends one (its document is read with it). */
   extends?: string;
@@ -29,6 +31,8 @@ export interface TypeCatalogEntry {
   components: string[];
   /** Its resolved components at most the builder's `smallBytes`, whole. */
   small?: Record<string, JsonValue>;
+  /** The size of its definition as JSON, bytes: what reading it whole costs. */
+  bytes?: number;
   /** The host's summary of it (`BuildTypeCatalogOptions.summarize`): a name, a picture... */
   summary?: Record<string, JsonValue>;
 }
@@ -41,8 +45,13 @@ export interface TypeCatalogDoc {
 }
 
 export interface BuildTypeCatalogOptions extends Pick<TypeLibraryOptions, 'checks' | 'onSkip'> {
-  /** Where each type's own document goes, relative to the catalog (e.g. `by-type/<id>.json`). */
-  docPath: (id: string) => string;
+  /**
+   * The document each type goes in, relative to the catalog (e.g. `by-type/<id>.json`). Types of
+   * one source document may share a path: light types grouped in one document cost one read
+   * between them, a heavy type in its own document is read alone. `info` gives the type's source
+   * document (its index in the input) and the size of its definition as JSON.
+   */
+  docPath: (id: string, info: { source: number; bytes: number }) => string;
   /** Components whose JSON is at most this many bytes are carried whole (default 1024). */
   smallBytes?: number;
   /** A host's summary of a resolved type, kept in the catalog; undefined keeps none. */
@@ -51,7 +60,7 @@ export interface BuildTypeCatalogOptions extends Pick<TypeLibraryOptions, 'check
 
 export interface BuiltTypeCatalog {
   catalog: TypeCatalogDoc;
-  /** Each type's own document, by its `docPath`. */
+  /** The type documents, by their `docPath`. */
   docs: Map<string, TypesDoc>;
 }
 
@@ -65,9 +74,10 @@ function isObject(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * Split `molen/types@1` documents into one document per type plus a catalog of them. Each type's
- * document keeps its source's envelope (format, namespace, owner) and its own definition as
- * written (`extends`, script refs and all), so a reader resolves it as it would the original.
+ * Split `molen/types@1` documents into the documents `docPath` names, plus a catalog of their
+ * types. Each written document keeps its source's envelope (format, namespace, owner) and its
+ * types' definitions as written (`extends`, script refs and all), so a reader resolves it as it
+ * would the original.
  */
 export function buildTypeCatalog(
   input: unknown,
@@ -80,22 +90,30 @@ export function buildTypeCatalog(
   });
   const smallBytes = options.smallBytes ?? DEFAULT_SMALL_BYTES;
   const encoder = new TextEncoder();
+  const size = (value: unknown): number => encoder.encode(JSON.stringify(value)).length;
   const types: Record<string, TypeCatalogEntry> = {};
   const docs = new Map<string, TypesDoc>();
-  for (const source of sources) {
-    if (!isObject(source) || !isObject(source.types)) continue;
+  const docSource = new Map<string, number>();
+  sources.forEach((source, index) => {
+    if (!isObject(source) || !isObject(source.types)) return;
     const { types: defs, ...envelope } = source;
     for (const [id, def] of Object.entries(defs)) {
       const type = resolved.get(id);
       // Left out by the checks (and reported through onSkip), or declared twice: the first wins.
       if (type === undefined || types[id] !== undefined) continue;
-      const path = options.docPath(id);
-      if (docs.has(path)) throw new Error(`docPath gives "${path}" to more than one type`);
-      docs.set(path, { ...envelope, types: { [id]: def } } as unknown as TypesDoc);
+      const bytes = size(def);
+      const path = options.docPath(id, { source: index, bytes });
+      const from = docSource.get(path);
+      if (from !== undefined && from !== index)
+        throw new Error(`docPath gives "${path}" to types of two source documents`);
+      docSource.set(path, index);
+      const doc =
+        docs.get(path) ?? ({ ...envelope, types: {} } as unknown as TypesDoc & { types: object });
+      (doc.types as Record<string, unknown>)[id] = def;
+      docs.set(path, doc);
       const small: Record<string, JsonValue> = {};
       for (const [name, data] of Object.entries(type.components)) {
-        if (encoder.encode(JSON.stringify(data)).length <= smallBytes)
-          small[name] = cloneJson(data as JsonValue);
+        if (size(data) <= smallBytes) small[name] = cloneJson(data as JsonValue);
       }
       const summary = options.summarize?.(id, type.components);
       const base = isObject(def) && typeof def.extends === 'string' ? def.extends : undefined;
@@ -104,10 +122,11 @@ export function buildTypeCatalog(
         ...(base !== undefined ? { extends: base } : {}),
         components: Object.keys(type.components),
         ...(Object.keys(small).length > 0 ? { small } : {}),
+        bytes,
         ...(summary !== undefined ? { summary } : {}),
       };
     }
-  }
+  });
   return { catalog: { format: TYPE_CATALOG_FORMAT, types }, docs };
 }
 
@@ -131,9 +150,10 @@ function checkCatalog(doc: unknown): TypeCatalogDoc {
 }
 
 /**
- * A type library over a catalog: ids, `has`, `idsWith`, summaries and small components need
- * nothing more, and `ensure` reads, checks and resolves a type's document (and its bases') into
- * `types`, after which `components`, `component` and spawning it work. A type's full components
+ * A type library over a catalog: ids, `has`, `idsWith`, `hasComponent`, summaries and small
+ * components need nothing more, and `ensure` reads, checks and resolves a type's document (with
+ * the documents of the types it extends) into `types`, after which `components`, `component` and
+ * spawning it work. Every type in a document read becomes ready with it. A type's full components
  * read before `ensure` throws, naming the type, rather than handing out a partial type.
  */
 export function createLazyTypeLibrary(
@@ -143,50 +163,53 @@ export function createLazyTypeLibrary(
   const { types: entries } = checkCatalog(catalog);
   const label = options.label ?? 'the type library';
   const ids = Object.keys(entries);
+  const names = new Map(ids.map((id) => [id, new Set(entries[id]?.components)]));
+  const byDoc = new Map<string, string[]>();
+  for (const id of ids) {
+    const path = (entries[id] as TypeCatalogEntry).doc;
+    byDoc.set(path, [...(byDoc.get(path) ?? []), id]);
+  }
   const types = new Map<string, ResolvedType>();
-  // Documents read so far, by path: kept for the types they define, which later types may extend.
-  const docs = new Map<string, Promise<unknown>>();
+  // Documents being read or resolved, by path: a document is read once.
   const pending = new Map<string, Promise<void>>();
+  const done = new Set<string>();
   let hash: string | undefined;
 
-  const entry = (id: string) => {
+  const entry = (id: string): TypeCatalogEntry => {
     const found = entries[id];
     if (found === undefined) throw new Error(`unknown entity type "${id}" in ${label}`);
     return found;
   };
-  /** The type and every type it extends, base first. */
-  const chain = (id: string): string[] => {
-    const out: string[] = [];
-    for (let cur: string | undefined = id; cur !== undefined; cur = entry(cur).extends) {
-      if (out.includes(cur)) throw new Error(`entity type "${id}" extends itself through "${cur}"`);
-      out.unshift(cur);
+  /**
+   * The documents a set of types needs resolved together: their own, and those of every type any
+   * type in those documents extends (a document resolves whole).
+   */
+  const closure = (wanted: readonly string[]): string[] => {
+    const paths = new Set<string>();
+    const queue = wanted.map((id) => entry(id).doc);
+    for (let path = queue.pop(); path !== undefined; path = queue.pop()) {
+      if (paths.has(path)) continue;
+      paths.add(path);
+      for (const id of byDoc.get(path) ?? []) {
+        const base = entry(id).extends;
+        if (base !== undefined) queue.push(entry(base).doc);
+      }
     }
-    return out;
+    return [...paths];
   };
-  const readDoc = (path: string): Promise<unknown> => {
-    let read = docs.get(path);
-    if (read === undefined) {
-      read = options.readDoc(path);
-      docs.set(path, read);
-      // A failed read is forgotten, so the next ensure tries again.
-      read.catch(() => {
-        if (docs.get(path) === read) docs.delete(path);
-      });
-    }
-    return read;
-  };
-  const load = async (id: string): Promise<void> => {
-    const needed = chain(id);
-    const read = await Promise.all(needed.map((each) => readDoc(entry(each).doc)));
+  const load = async (paths: readonly string[]): Promise<void> => {
+    const read = await Promise.all(paths.map((path) => options.readDoc(path)));
     const resolved = resolveTypeDocuments(read, options.scripts, {
       ...(options.checks !== undefined ? { checks: options.checks } : {}),
       ...(options.onSkip !== undefined ? { onSkip: options.onSkip } : {}),
     });
-    for (const each of needed) {
-      const type = resolved.get(each);
-      if (type === undefined)
-        throw new Error(`entity type "${each}" could not be resolved in ${label}`);
-      if (!types.has(each)) types.set(each, type);
+    for (const path of paths) {
+      for (const id of byDoc.get(path) ?? []) {
+        const type = resolved.get(id);
+        // Left out by the checks (reported through onSkip): it stays unloaded, and says so.
+        if (type !== undefined && !types.has(id)) types.set(id, type);
+      }
+      done.add(path);
     }
   };
   const loaded = (id: string): ComponentMap => {
@@ -207,27 +230,38 @@ export function createLazyTypeLibrary(
     components: (id) => cloneJson(loaded(id) as unknown as JsonValue) as unknown as ComponentMap,
     component: <T>(id: string, name: string): T => {
       const found = entry(id);
-      if (!found.components.includes(name))
+      if (names.get(id)?.has(name) !== true)
         throw new Error(`entity type "${id}" has no "${name}" component`);
       const small = found.small?.[name];
       if (small !== undefined && !types.has(id)) return cloneJson(small) as unknown as T;
       return cloneJson(loaded(id)[name] as JsonValue) as unknown as T;
     },
-    idsWith: (name) => ids.filter((id) => entries[id]?.components.includes(name) === true),
+    idsWith: (name) => ids.filter((id) => names.get(id)?.has(name) === true),
+    hasComponent: (id, name) => names.get(id)?.has(name) === true,
     isLoaded: (id) => types.has(id),
     summary: (id) => entries[id]?.summary,
     ensure: async (wanted) => {
-      await Promise.all(
-        [...new Set(wanted)].map((id) => {
-          if (types.has(id)) return undefined;
-          let loading = pending.get(id);
-          if (loading === undefined) {
-            loading = load(id).finally(() => pending.delete(id));
-            pending.set(id, loading);
-          }
-          return loading;
-        }),
-      );
+      const missing = [...new Set(wanted)].filter((id) => !types.has(id));
+      if (missing.length === 0) return;
+      const paths = closure(missing).filter((path) => !done.has(path));
+      const waits: Promise<void>[] = [];
+      const fresh = paths.filter((path) => {
+        const running = pending.get(path);
+        if (running !== undefined) waits.push(running);
+        return running === undefined;
+      });
+      if (fresh.length > 0) {
+        // A failed read is forgotten, so the next ensure tries again.
+        const loading = load(fresh).finally(() => {
+          for (const path of fresh) pending.delete(path);
+        });
+        for (const path of fresh) pending.set(path, loading);
+        waits.push(loading);
+      }
+      await Promise.all(waits);
+      for (const id of missing)
+        if (!types.has(id))
+          throw new Error(`entity type "${id}" could not be resolved in ${label}`);
     },
   };
 }

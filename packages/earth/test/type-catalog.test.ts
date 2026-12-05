@@ -29,7 +29,8 @@ const AIRCRAFT = {
         livery: {
           selected: 'blue',
           variants: [{ id: 'blue', label: 'Blue' }, { id: 'red' }],
-          graphics: Array.from({ length: 300 }, (_, i) => ({ path: `M0 0 L${i} ${i}` })),
+          // Past EARTH_HEAVY_TYPE_BYTES: this type gets its own document and waits for `ensure`.
+          graphics: Array.from({ length: 2000 }, (_, i) => ({ path: `M0 0 L${i} ${i}` })),
         },
       },
     },
@@ -111,7 +112,7 @@ describe('Earth type catalogs', () => {
     await library?.ensure(['demo.aircraft.liner']);
     expect(
       (library?.components('demo.aircraft.liner').livery as { graphics: unknown[] }).graphics,
-    ).toHaveLength(300);
+    ).toHaveLength(2000);
 
     const older = await packFrom(source());
     const fallback = await readTypeLibrary([older], 'structure', () => undefined);

@@ -1294,26 +1294,28 @@ export function createLandcoverMesh(
     if (builder.vertexCount > start)
       ranges.push({ start, end: builder.vertexCount, feature: featureIndex });
   }
-  const mesh = builder.mesh(
+  // Blended and welded from the builder's own storage: an exact-size copy of every unwelded
+  // attribute would be made only for the weld to discard it.
+  const mesh = builder.meshThrough(
     'semantic:landcover',
     options.materials?.landcover ?? DEFAULT_LANDCOVER_MATERIAL,
     true,
     true,
+    (scratch) => {
+      applyLandcoverBlend(
+        scratch,
+        tile.landcover,
+        ranges,
+        context.tileSize,
+        (feature, x, z) => (colorsAt[feature] as (x: number, z: number) => THREE.Color)(x, z),
+        (array, size) => new THREE.BufferAttribute(array, size),
+      );
+      // Grid interiors share vertices; retain indexed buffers for broad land-cover footprints.
+      return weldVertices(scratch, 0.00001);
+    },
   );
   if (mesh) {
-    applyLandcoverBlend(
-      mesh.geometry,
-      tile.landcover,
-      ranges,
-      context.tileSize,
-      (feature, x, z) => (colorsAt[feature] as (x: number, z: number) => THREE.Color)(x, z),
-      (array, size) => new THREE.BufferAttribute(array, size),
-    );
     mesh.userData.shadowCaster = false;
-    // Grid interiors share vertices; retain indexed buffers for broad land-cover footprints.
-    const geometry = mesh.geometry;
-    mesh.geometry = weldVertices(geometry, 0.00001);
-    geometry.dispose();
     mesh.renderOrder = 1;
   }
   return mesh;

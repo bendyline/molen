@@ -41,6 +41,15 @@ export interface EarthTypeSummary {
   bodyStyle?: string;
   /** Mass, kilograms, when the spec gives one. */
   mass?: number;
+  /** Size, meters: nose to tail, wingtip to wingtip (an aircraft's `span`) and height. */
+  length?: number;
+  span?: number;
+  height?: number;
+  /**
+   * An airplane's wing, as the flight model reads it (`aircraft.spec.airplane`): enough for a host
+   * to work out a safe speed to start a flight at before the type is loaded.
+   */
+  wing?: { wingArea: number; liftSlope: number; stallAngle: number };
   /** A cycle, a vehicle on runners (snow), a rail vehicle. */
   cycle?: true;
   runners?: true;
@@ -49,6 +58,12 @@ export interface EarthTypeSummary {
   seats?: number;
   /** Its paints: ids and names, and the one it wears by default. */
   liveries?: { selected?: string; variants: { id: string; label?: string }[] };
+  /**
+   * The places a host's role markings may take (`LiveryData.roles`), each role's in order: the
+   * place's aspect (absent when its anchor is missing), how many copies it gets, and the variants
+   * whose own art fills it. What `liveryRoles` answers, for a type not loaded yet.
+   */
+  roles?: Record<string, { aspect?: number; copies: number; avoid?: string[] }[]>;
 }
 
 function record(value: unknown): Record<string, unknown> | undefined {
@@ -74,6 +89,22 @@ export function summarizeEarthType(components: ComponentMap): EarthTypeSummary {
   const bodyStyle = text(spec.bodyStyle);
   if (bodyStyle !== undefined) summary.bodyStyle = bodyStyle;
   if (typeof spec.mass === 'number' && Number.isFinite(spec.mass)) summary.mass = spec.mass;
+  for (const name of ['length', 'span', 'height'] as const) {
+    const value = spec[name];
+    if (typeof value === 'number' && Number.isFinite(value)) summary[name] = value;
+  }
+  const airplane = record(spec.airplane);
+  if (
+    airplane !== undefined &&
+    typeof airplane.wingArea === 'number' &&
+    typeof airplane.liftSlope === 'number' &&
+    typeof airplane.stallAngle === 'number'
+  )
+    summary.wing = {
+      wingArea: airplane.wingArea,
+      liftSlope: airplane.liftSlope,
+      stallAngle: airplane.stallAngle,
+    };
   if (spec.cycle !== undefined) summary.cycle = true;
   if (spec.runners !== undefined) summary.runners = true;
   if (spec.rail !== undefined) summary.rail = true;
@@ -90,21 +121,44 @@ export function summarizeEarthType(components: ComponentMap): EarthTypeSummary {
       });
     const selected = text(livery.selected);
     summary.liveries = { ...(selected !== undefined ? { selected } : {}), variants };
+    const anchors = record(livery.anchors) ?? {};
+    const roles: NonNullable<EarthTypeSummary['roles']> = {};
+    for (const [role, places] of Object.entries(record(livery.roles) ?? {})) {
+      if (!Array.isArray(places)) continue;
+      roles[role] = places.map(record).map((place) => {
+        const names = Array.isArray(place?.anchors) ? place.anchors : [];
+        const size = record(anchors[String(names[0] ?? '')])?.size;
+        const avoid = Array.isArray(place?.avoid)
+          ? place.avoid.filter((v) => typeof v === 'string')
+          : [];
+        return {
+          ...(Array.isArray(size) && size[1] > 0 ? { aspect: size[0] / size[1] } : {}),
+          copies: names.length,
+          ...(avoid.length > 0 ? { avoid: avoid as string[] } : {}),
+        };
+      });
+    }
+    if (Object.keys(roles).length > 0) summary.roles = roles;
   }
   return summary;
 }
 
-/** Where a type's own document goes in a pack built with a catalog. */
-function typeDocPath(id: string): string {
-  return `types/by-type/${id}.types.json`;
-}
+/**
+ * Types whose definition is larger than this get a document of their own and are read when one is
+ * about to be built; lighter types share a document per source and are ready when content loads.
+ * It separates the aircraft (30 KB to 320 KB each: livery graphics, flight model, signals) from
+ * road vehicles, rail cars and boats (a few KB each), whose specs draw the parked cars, yards and
+ * moorings of any place a view shows.
+ */
+export const EARTH_HEAVY_TYPE_BYTES: number = 24 * 1024;
 
 const CATALOG_PATH = 'types/catalog.json';
 
 /**
  * A `buildPack` `prepare` step: a pack that provides `types` also gets a type catalog
- * (`types/catalog.json`, role `type-catalog`) and one document per type under `types/by-type/`.
- * Its `types` documents stay as they are, for readers that predate catalogs.
+ * (`types/catalog.json`, role `type-catalog`), one document per heavy type under `types/by-type/`
+ * and one per source for the light ones under `types/grouped/` (`EARTH_HEAVY_TYPE_BYTES`). Its
+ * `types` documents stay as they are, for readers that predate catalogs.
  */
 export function withTypeCatalog(): (source: PackSource) => Promise<PackSource> {
   return async (source) => {
@@ -120,7 +174,10 @@ export function withTypeCatalog(): (source: PackSource) => Promise<PackSource> {
     });
     const built = buildTypeCatalog(docs, {
       checks: 'structure',
-      docPath: typeDocPath,
+      docPath: (id, { source: index, bytes }) =>
+        bytes > EARTH_HEAVY_TYPE_BYTES
+          ? `types/by-type/${id}.types.json`
+          : `types/grouped/${(typePaths[index] as string).split('/').pop()}`,
       summarize: (_id, components) =>
         summarizeEarthType(components) as unknown as Record<string, JsonValue>,
     });
@@ -144,7 +201,8 @@ export function withTypeCatalog(): (source: PackSource) => Promise<PackSource> {
 
 /**
  * One type library over every pack that provides types, in pack order: catalogued packs are read
- * a type at a time, the rest are catalogued in memory from their documents. A type id declared by
+ * as their types are needed, the rest are catalogued in memory from their documents. Light types
+ * are ready when this resolves; heavy ones (`EARTH_HEAVY_TYPE_BYTES`) after `ensure`. A type id declared by
  * two packs is an error naming both. Undefined when no pack provides types.
  */
 export async function readTypeLibrary(
@@ -172,7 +230,8 @@ export async function readTypeLibrary(
       const built = buildTypeCatalog(docs, {
         checks,
         onSkip,
-        docPath: (id) => id,
+        docPath: (id, { source: index, bytes }) =>
+          bytes > EARTH_HEAVY_TYPE_BYTES ? `type:${id}` : `group:${index}`,
         summarize: (_id, components) =>
           summarizeEarthType(components) as unknown as Record<string, JsonValue>,
       });
@@ -190,7 +249,7 @@ export async function readTypeLibrary(
     }
   }
   if (readers.length === 0) return undefined;
-  return createLazyTypeLibrary(
+  const library = createLazyTypeLibrary(
     { format: TYPE_CATALOG_FORMAT, types },
     {
       label: labels.join(' + '),
@@ -204,11 +263,60 @@ export async function readTypeLibrary(
       },
     },
   );
+  // Road vehicles, rail cars, boats and scenery are ready with the content: their specs draw the
+  // parked cars, yards and moorings of any place, and their code reads them without waiting.
+  // Heavy aircraft wait for `ensure`: the aircraft manager, ambient traffic and staging each load
+  // a type before they build one.
+  await library.ensure(
+    Object.entries(types)
+      .filter(([, entry]) => !isDeferredType(entry))
+      .map(([id]) => id),
+  );
+  return library;
 }
 
-/** A type's Earth summary from its library: the catalog's when it has one, else its components'. */
-export function earthTypeSummary(types: TypeLibrary, id: string): EarthTypeSummary {
-  const stored = types.summary(id);
+/** Whether a catalogued type is left unread until it is needed: a heavy aircraft. */
+function isDeferredType(entry: TypeCatalogEntry): boolean {
+  return (entry.bytes ?? 0) > EARTH_HEAVY_TYPE_BYTES && entry.components.includes('aircraft');
+}
+
+/**
+ * A type's Earth summary from its library: the catalog's when it has one, else its components'.
+ * A library without `summary` or `isLoaded` (a host's own, or one from before catalogs) is taken
+ * as holding every type whole.
+ */
+export function earthTypeSummary(
+  types: Pick<TypeLibrary, 'components'> & Partial<Pick<TypeLibrary, 'summary' | 'isLoaded'>>,
+  id: string,
+): EarthTypeSummary {
+  const stored = types.summary?.(id);
   if (stored !== undefined) return stored as unknown as EarthTypeSummary;
-  return types.isLoaded(id) ? summarizeEarthType(types.components(id)) : {};
+  return types.isLoaded?.(id) !== false ? summarizeEarthType(types.components(id)) : {};
+}
+
+/** Whether a type has a livery variant, loaded or not. */
+export function earthTypeHasLivery(types: TypeLibrary, id: string, variant: string): boolean {
+  return (
+    earthTypeSummary(types, id).liveries?.variants.some((each) => each.id === variant) === true
+  );
+}
+
+/**
+ * The roles a type's livery leaves room for when it wears `selected` (its own default without
+ * one), as schema's `liveryRoles` answers for a loaded livery, from the summary.
+ */
+export function earthTypeLiveryRoles(
+  types: TypeLibrary,
+  id: string,
+  selected?: string,
+): { role: string; aspect: number; copies: number }[] {
+  const summary = earthTypeSummary(types, id);
+  const worn = selected ?? summary.liveries?.selected ?? '';
+  const out: { role: string; aspect: number; copies: number }[] = [];
+  for (const [role, places] of Object.entries(summary.roles ?? {})) {
+    const place = places.find((each) => !(each.avoid ?? []).includes(worn));
+    if (place?.aspect === undefined) continue;
+    out.push({ role, aspect: place.aspect, copies: place.copies });
+  }
+  return out;
 }

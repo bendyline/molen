@@ -7,11 +7,7 @@
 import { fleetCatalogSchema } from '@bendyline/molen-ambient/kernel';
 import { type AssetProvider, decodeStarCatalog, type SkyStar } from '@bendyline/molen-client';
 import type { DioramaDefinition } from '@bendyline/molen-dioramas/client';
-import {
-  createTypeLibrary,
-  type TypeChecks,
-  type TypeLibrary,
-} from '@bendyline/molen-kernel/content';
+import type { TypeChecks, TypeLibrary } from '@bendyline/molen-kernel/content';
 import {
   assembleGlyphAtlasPixels,
   type FontLibrary,
@@ -80,6 +76,7 @@ import {
 } from './road-alignments';
 import type { EarthRoadSignContent } from './road-signs';
 import { type EarthSiteGrades, readEarthSiteGrades } from './site-grades';
+import { readTypeLibrary } from './type-catalog';
 import { type EarthWaterFeatures, readEarthWaterFeatures } from './water-features';
 
 /** Content-pack ids an Earth view looks for. */
@@ -118,6 +115,8 @@ export function earthRailCars(types: TypeLibrary): TerrainParkedVehicle[] {
   const weights = new Map<string, number>();
   const colors = new Map<string, Set<string>>();
   for (const id of types.idsWith('ambientRole')) {
+    // Only types ready with the content: a heavy type (an aircraft) leads no consist.
+    if (!types.isLoaded(id)) continue;
     const consist = (
       types.components(id).ambientRole as
         | { consist?: { cars?: { type: string; weight?: number; colors?: string[] }[] } }
@@ -132,6 +131,7 @@ export function earthRailCars(types: TypeLibrary): TerrainParkedVehicle[] {
   }
   const cars: TerrainParkedVehicle[] = [];
   for (const id of types.idsWith('vehicle')) {
+    if (!types.isLoaded(id)) continue;
     const spec = types.component<VehicleData>(id, 'vehicle').spec;
     if (spec.rail === undefined) continue;
     const style = spec.bodyStyle;
@@ -162,6 +162,9 @@ export function earthRailCars(types: TypeLibrary): TerrainParkedVehicle[] {
 export function earthParkedVehicles(types: TypeLibrary, regional: boolean): TerrainParkedVehicle[] {
   const parked: TerrainParkedVehicle[] = [];
   for (const id of types.idsWith('vehicle')) {
+    // Stand-ins are drawn from the spec, so only types ready with the content park
+    // (`EARTH_HEAVY_TYPE_BYTES`; every stock road vehicle is).
+    if (!types.isLoaded(id)) continue;
     const spec = types.component<VehicleData>(id, 'vehicle').spec;
     if (spec.rail !== undefined) continue;
     const role = types.components(id).ambientRole as
@@ -287,47 +290,6 @@ export interface LoadEarthContentOptions {
 }
 
 /** A pack's `provides.types` documents, read in declaration order (none when it provides none). */
-async function readTypeDocs(pack: Pack): Promise<{ label: string; docs: unknown[] }> {
-  const docs = await Promise.all(
-    (pack.manifest.provides.types ?? []).map((path) => pack.readJson(path)),
-  );
-  return { label: `${pack.manifest.id}@${pack.manifest.version}`, docs };
-}
-
-/**
- * One type library over the types documents of every pack in `packs`, in that order. A type id
- * declared by two different packs is an error naming both; anything else that fails the
- * library's checks is left out and reported through `onSkip`. Undefined when no pack provides
- * types.
- */
-async function readTypes(
-  packs: readonly Pack[],
-  checks: TypeChecks,
-  onSkip: (message: string) => void,
-): Promise<TypeLibrary | undefined> {
-  const read = await Promise.all(packs.map(readTypeDocs));
-  const owners = new Map<string, string>();
-  const docs: unknown[] = [];
-  const labels: string[] = [];
-  for (const { label, docs: packDocs } of read) {
-    if (packDocs.length === 0) continue;
-    for (const doc of packDocs) {
-      const types = (doc as { types?: unknown } | null)?.types;
-      if (types === null || typeof types !== 'object') continue; // validation reports the shape
-      for (const id of Object.keys(types as Record<string, unknown>)) {
-        const owner = owners.get(id);
-        if (owner !== undefined && owner !== label)
-          throw new Error(`entity type "${id}" is declared by both ${owner} and ${label}`);
-        owners.set(id, label);
-      }
-    }
-    docs.push(...packDocs);
-    labels.push(label);
-  }
-  if (docs.length === 0) return undefined;
-  return createTypeLibrary(docs, { label: labels.join(' + '), checks, onSkip });
-}
-
 /** A glyph atlas document and where it came from, so its pages can be read beside it. */
 interface GlyphAtlasSource {
   pack: Pack;
@@ -739,7 +701,7 @@ export async function loadEarthContent(
   // Entity types come from every pack: the entities pack first, so the stock cars and aircraft
   // keep their document order, then host packs in the order they were opened.
   const entities = byId.get(EARTH_PACK_IDS.entities);
-  const typesRead = readTypes(
+  const typesRead = readTypeLibrary(
     [
       ...(entities === undefined ? [] : [entities]),
       ...opened.filter((pack) => pack.manifest.id !== EARTH_PACK_IDS.entities),

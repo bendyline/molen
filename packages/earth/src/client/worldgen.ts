@@ -77,6 +77,13 @@ export interface EarthViewWorkers {
   material?: () => Worker;
   /** A worker importing `@bendyline/molen-earth/workers/semantic`: map tiles decode there. */
   semantic?: () => Worker;
+  /**
+   * A worker importing `@bendyline/molen-earth/workers/shared`: every role above in one worker.
+   * The view uses it in its low-memory profile (`EarthViewOptions.lowMemory`) in place of the
+   * role factories: in WebKit each worker is its own heap, compiled code and garbage, and a
+   * worker per role took a phone's page past its memory limit (see `sharedEarthWorkers`).
+   */
+  shared?: () => Worker;
 }
 
 export interface EarthWorldgen extends WorldgenSemanticRenderers {
@@ -133,6 +140,11 @@ export interface CreateEarthWorldgenOptions {
   compact?: boolean;
   lodPolicy: ScreenSpaceLodPolicy;
   workers?: EarthViewWorkers;
+  /**
+   * `workers` all run in one shared worker (`sharedEarthWorkers`): one of each role is started,
+   * since more would only take turns on its thread.
+   */
+  sharedWorkers?: boolean;
   prepareObject?: (
     object: THREE.Object3D,
     signal: AbortSignal,
@@ -281,7 +293,11 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
   const pool =
     workers.material !== undefined
       ? createMaterialBakeWorkerPool(
-          Array.from({ length: 2 }, () => (workers.material as () => Worker)()),
+          // Two bake in parallel; one where every role shares a worker (a second handler there
+          // would only take turns with the first).
+          Array.from({ length: options.sharedWorkers === true ? 1 : 2 }, () =>
+            (workers.material as () => Worker)(),
+          ),
           options.onMaterialBakeTiming !== undefined
             ? { onTiming: options.onMaterialBakeTiming }
             : {},
@@ -439,19 +455,25 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
   };
   const generator =
     workers.worldgen !== undefined
-      ? createWorldgenWorkerPool(Array.from({ length: generationWorkers() }, workers.worldgen), {
-          pack,
-          atlas,
-          metersPerUnit: options.metersPerUnit,
-          places: placesDocs,
-          ...(environment !== undefined ? { environment: environment.docs } : {}),
-        })
+      ? createWorldgenWorkerPool(
+          Array.from(
+            { length: options.sharedWorkers === true ? 1 : generationWorkers() },
+            workers.worldgen,
+          ),
+          {
+            pack,
+            atlas,
+            metersPerUnit: options.metersPerUnit,
+            places: placesDocs,
+            ...(environment !== undefined ? { environment: environment.docs } : {}),
+          },
+        )
       : undefined;
   // The renderers leave the landcover generator's lifetime to us: its workers end with the view.
   const landcoverGenerator =
     workers.landcover !== undefined
       ? landcoverPool(
-          Array.from({ length: surfaceWorkers() }, () =>
+          Array.from({ length: options.sharedWorkers === true ? 1 : surfaceWorkers() }, () =>
             createTerrainLandcoverWorkerBridge((workers.landcover as () => Worker)()),
           ),
         )

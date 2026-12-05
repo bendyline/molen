@@ -7,6 +7,7 @@ import { readStructurePlacements } from '../../../packages/worldgen-earth/script
 
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withTypeCatalog } from '@bendyline/molen-earth/type-catalog';
 import { buildPack } from '@bendyline/molen-pack/node';
 import { buildEntityPack } from './build-entity-pack.mjs';
 import { buildRegionalPacks } from './build-regional-packs.mjs';
@@ -24,7 +25,13 @@ for (const name of CONTENT_PACKS) {
   // content/dioramas generates its pack's dist/ (scripts with their types erased) first.
   prebuildContent(resolve(content, name));
   const build = name === 'entities' ? buildEntityPack : buildPack;
-  const built = await build(resolve(content, name), { outDir, compression });
+  // Packs that provide entity types also carry a type catalog and a document per heavy type, so a
+  // view reads an aircraft's definition when one is about to fly, not all of them at load.
+  const built = await build(resolve(content, name), {
+    outDir,
+    compression,
+    prepare: withTypeCatalog(),
+  });
   console.log(`${built.manifest.id}: ${built.file} (${Math.round(built.size / 1024)} KB)`);
 }
 const placements = (await readStructurePlacements()).entries;

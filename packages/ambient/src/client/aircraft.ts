@@ -226,8 +226,11 @@ async function mergeStaticAircraftPartsSliced(
 
 export interface AmbientAircraftModels {
   load(type: string): Promise<THREE.Object3D | undefined>;
-  /** The aircraft spec (rotor and gear bindings) of a type, if it is an aircraft type. */
-  aircraft(type: string): AircraftSpec | undefined;
+  /**
+   * The aircraft spec (rotor and gear bindings) of a type, if it is an aircraft type. A promise
+   * when the host reads the type's definition first (a library that loads types as needed).
+   */
+  aircraft(type: string): AircraftSpec | undefined | Promise<AircraftSpec | undefined>;
 }
 
 interface Active {
@@ -406,13 +409,13 @@ export class AmbientAircraft {
   }
 
   private async load(id: string, type: string): Promise<void> {
-    const spec = this.models.aircraft(type);
-    if (spec === undefined) {
-      this.missing.add(type);
-      return;
-    }
     this.loading.add(id);
     try {
+      const spec = await this.models.aircraft(type);
+      if (spec === undefined) {
+        this.missing.add(type);
+        return;
+      }
       const template = await this.template(type, spec);
       if (template === undefined) {
         this.missing.add(type);

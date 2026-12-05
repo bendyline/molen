@@ -4,12 +4,14 @@ export default defineConfig({
   entry: [
     'src/client.ts',
     'src/sites.ts',
+    'src/type-catalog.ts',
     'src/workers/elevation.ts',
     'src/workers/landcover.ts',
     'src/workers/surface.ts',
     'src/workers/worldgen.ts',
     'src/workers/material.ts',
     'src/workers/semantic.ts',
+    'src/workers/shared.ts',
   ],
   format: 'esm',
   dts: true,
@@ -22,6 +24,8 @@ export default defineConfig({
   outputOptions: {
     codeSplitting: {
       groups: [
+        // Type catalogs: the pure `/type-catalog` code pack builds import in Node (no three.js).
+        { name: 'types', test: /[/\\]client[/\\]type-catalog\.ts$/ },
         { name: 'vehicles', test: /[/\\]client[/\\](vehicles|aircraft|trains)\.ts$/ },
         { name: 'harbors', test: /[/\\]client[/\\]harbor[a-z-]*\.ts$/ },
         // Staging (sequences, their player, cast and cameras) and the building queries.

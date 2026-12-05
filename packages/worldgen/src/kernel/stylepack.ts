@@ -106,7 +106,7 @@ export interface ResolveStylePackOptions {
    * What happens to the asset sidecars the manifest lists. `read` (the default, for authoring and
    * pack tools) reads and checks every one now. `listed` reads none and takes the manifest's asset
    * table as it is: for a runtime that reads a sidecar only when it first uses the asset and checks
-   * it then with `checkAssetSidecar` (the Earth view's landmark streaming does). The result is the
+   * it then with `checkAssetSidecar` (a streaming model loader does). The result is the
    * same either way, hash included: sidecars only ever contribute their paths.
    *
    * Why it matters: the default pack lists ~5,900 sidecars (~25 MB), one document each. Read up
@@ -202,6 +202,11 @@ export async function resolveStylePackDocuments(
   const blocking = issues.filter((issue) => issue.severity !== 'notice');
   if (blocking.length > 0) throw failed(`style pack "${root.name}"`, blocking);
   for (const notice of issues.filter((issue) => issue.severity === 'notice')) {
+    // A runtime's listed assets are mostly landmark models that placements name, not styles: one
+    // "never referenced" notice each was 5,900 strings (1 MiB) kept on the page and again in
+    // every generation worker the pack is copied to.
+    if (!readAssets && notice.code === 'unused_entry' && notice.path.startsWith('/assets/'))
+      continue;
     warnings.push(`${notice.path}: ${notice.message}`);
   }
   return pack;

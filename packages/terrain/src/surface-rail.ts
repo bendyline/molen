@@ -17,7 +17,6 @@ import {
   TERRAIN_SURFACE_KIND,
   type TerrainBoxPlacement,
   TerrainSurfaceMeshBuilder,
-  weldTerrainSurfaceMesh,
 } from './linear-features';
 import { normalizeRing, pointInPolygon, polygonBounds } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
@@ -1162,7 +1161,7 @@ export function appendTerrainRailways(
     }
   }
 
-  const bedMesh = weldTerrainSurfaceMesh(bed.mesh(TERRAIN_RAIL_MESHES.bed));
+  const bedMesh = bed.weldedMesh(TERRAIN_RAIL_MESHES.bed);
   if (bedMesh) {
     bedMesh.userData[TERRAIN_PAVEMENT] = true;
     group.add(bedMesh);

@@ -147,6 +147,54 @@ describe('type catalogs', () => {
     await expect(eager.ensure(['demo.nope'])).rejects.toThrow(/unknown entity type/);
   });
 
+  it('groups light types in one document and reads it once for all of them', async () => {
+    const paths: string[] = [];
+    const { catalog, docs } = buildTypeCatalog([AIRCRAFT, VEHICLES], {
+      checks: 'structure',
+      // The airliner (its livery is large) gets its own document; the rest share one per source.
+      docPath: (id, { source, bytes }) =>
+        bytes > 2000 ? `by-type/${id}.types.json` : `grouped/${source}.types.json`,
+    });
+    expect([...docs.keys()].sort()).toEqual([
+      'by-type/demo.aircraft.liner.types.json',
+      'grouped/0.types.json',
+      'grouped/1.types.json',
+    ]);
+    expect(catalog.types['demo.aircraft.liner']?.bytes).toBeGreaterThan(2000);
+    const library = createLazyTypeLibrary(catalog, {
+      checks: 'structure',
+      readDoc: async (path) => {
+        paths.push(path);
+        return JSON.parse(JSON.stringify(docs.get(path))) as unknown;
+      },
+    });
+    expect(library.hasComponent('demo.aircraft.liner', 'livery')).toBe(true);
+    expect(library.hasComponent('demo.vehicle.car', 'livery')).toBe(false);
+    expect(library.hasComponent('demo.nope', 'livery')).toBe(false);
+    await library.ensure(['demo.vehicle.car']);
+    expect(paths).toEqual(['grouped/1.types.json']);
+    expect(library.isLoaded('demo.aircraft.liner')).toBe(false);
+    // The airliner extends the base type: its own document and the base's group, each once.
+    await library.ensure(['demo.aircraft.liner']);
+    expect(paths.sort()).toEqual([
+      'by-type/demo.aircraft.liner.types.json',
+      'grouped/0.types.json',
+      'grouped/1.types.json',
+    ]);
+    expect(library.isLoaded('demo.aircraft.base')).toBe(true);
+    const eager = createTypeLibrary([AIRCRAFT, VEHICLES], { checks: 'structure' });
+    expect(library.components('demo.aircraft.liner')).toEqual(
+      eager.components('demo.aircraft.liner'),
+    );
+    expect(eager.hasComponent('demo.aircraft.liner', 'livery')).toBe(true);
+  });
+
+  it('refuses one document for types of two sources', () => {
+    expect(() =>
+      buildTypeCatalog([AIRCRAFT, VEHICLES], { checks: 'structure', docPath: () => 'all.json' }),
+    ).toThrow(/two source documents/);
+  });
+
   it('refuses a document that is not a catalog', () => {
     expect(() =>
       createLazyTypeLibrary({ format: 'molen/types@1' }, { readDoc: async () => ({}) }),

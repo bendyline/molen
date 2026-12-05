@@ -418,6 +418,11 @@ export {
   sailTrimTarget,
 } from './client/sail-trim';
 export {
+  type EarthWorkerRole,
+  type SharedEarthWorkers,
+  sharedEarthWorkers,
+} from './client/shared-workers';
+export {
   createEarthSiteGrading,
   createEarthSiteGradingStages,
   type EarthSiteGrades,
@@ -522,6 +527,17 @@ export {
   EarthTrains,
   type EarthTrainsOptions,
 } from './client/trains';
+export {
+  EARTH_HEAVY_TYPE_BYTES,
+  type EarthTypeSummary,
+  earthTypeHasLivery,
+  earthTypeLiveryRoles,
+  earthTypeSummary,
+  readTypeLibrary,
+  summarizeEarthType,
+  TYPE_CATALOG_ROLE,
+  withTypeCatalog,
+} from './client/type-catalog';
 export {
   type EarthMooringSource,
   type EarthSailStatus,
