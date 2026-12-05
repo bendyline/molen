@@ -728,21 +728,66 @@ function alongApproach(
   return undefined;
 }
 
+/** A cutting as `terrainTunnelCuttingDepths` reads it for every line of a tile, worked out once. */
+interface PreparedCutting {
+  cutting: TerrainTunnelCutting;
+  /** Meters out from the portal at which it starts to dig (0 without a spacing). */
+  start: number;
+  /** Whether it has a trough at this spacing, whose stations no cutting digs. */
+  troughed: boolean;
+  /** The stretch of its chain that digs (to its segment `last`), or 0 when it digs nothing. */
+  last: number;
+  minX: number;
+  minZ: number;
+  maxX: number;
+  maxZ: number;
+}
+
+function prepareCuttings(
+  cuttings: readonly TerrainTunnelCutting[],
+  spacing: number | undefined,
+): PreparedCutting[] {
+  return cuttings.map((cutting) => {
+    const start = spacing === undefined ? 0 : terrainTunnelCutStart(cutting, spacing);
+    const prepared: PreparedCutting = {
+      cutting,
+      start,
+      troughed: spacing !== undefined && start > 0,
+      last: 0,
+      minX: Number.POSITIVE_INFINITY,
+      minZ: Number.POSITIVE_INFINITY,
+      maxX: Number.NEGATIVE_INFINITY,
+      maxZ: Number.NEGATIVE_INFINITY,
+    };
+    if (cutting.depth <= 0) return prepared;
+    const reach = cutting.depth / cutting.grade;
+    if (start >= reach - 1e-6) return prepared;
+    const { chain, distances } = cutting;
+    for (let k = 0; k < distances.length; k++) {
+      prepared.minX = Math.min(prepared.minX, chain[k * 2] as number);
+      prepared.maxX = Math.max(prepared.maxX, chain[k * 2] as number);
+      prepared.minZ = Math.min(prepared.minZ, chain[k * 2 + 1] as number);
+      prepared.maxZ = Math.max(prepared.maxZ, chain[k * 2 + 1] as number);
+      prepared.last = k;
+      if ((distances[k] as number) >= reach) break;
+    }
+    return prepared;
+  });
+}
+
 /**
- * Which stations of a graded line lie short of where a cutting begins to dig (`terrainTunnelCutStart`),
- * for ground `spacing` m apart: no cutting digs there.
+ * Which stations of a graded line lie short of where a cutting begins to dig
+ * (`terrainTunnelCutStart`): no cutting digs there.
  */
 function troughStations(
   points: Float64Array,
   bounds: readonly [number, number, number, number],
-  cuttings: readonly TerrainTunnelCutting[],
-  spacing: number,
+  prepared: readonly PreparedCutting[],
 ): Uint8Array | undefined {
   let found: Uint8Array | undefined;
   const stations = points.length >> 1;
-  for (const cutting of cuttings) {
-    const trough = terrainTunnelCutStart(cutting, spacing);
-    if (trough <= 0) continue;
+  for (const { cutting, start: trough, troughed } of prepared) {
+    if (!troughed) continue;
     const reach = trough + 1;
     if (
       bounds[0] > cutting.x + reach ||
@@ -774,6 +819,82 @@ function troughStations(
 }
 
 /**
+ * `terrainTunnelCuttingDepths` for many lines against the same cuttings: each cutting's trough
+ * and the bounds of the stretch it digs are worked out once, not once a line. A tile of central
+ * Seattle has thousands of ways and hundreds of portals around it; asked a line at a time, the
+ * page's thread spent an arrival's largest share of its grading there.
+ */
+export function terrainTunnelCuttingDepthsFor(
+  cuttings: readonly TerrainTunnelCutting[],
+  spacing?: number,
+): (
+  points: Float64Array,
+  bounds: readonly [number, number, number, number],
+) => Float32Array | undefined {
+  const prepared = prepareCuttings(cuttings, spacing);
+  const anyTrough = prepared.some((entry) => entry.troughed);
+  const digging = prepared.filter((entry) => entry.last > 0);
+  return (points, bounds) => {
+    if (digging.length === 0) return undefined;
+    let depths: Float32Array | undefined;
+    const stations = points.length >> 1;
+    // Stations short of where any cutting digs: between two tunnels, the far portal's cutting
+    // reached this one's trough and took its ground down again. Found when a cutting first
+    // reaches this line: most lines meet none.
+    let troughed: Uint8Array | undefined;
+    let troughsKnown = !anyTrough;
+    for (const { cutting, start: trough, last, minX, minZ, maxX, maxZ } of digging) {
+      if (
+        bounds[0] > maxX + 1 ||
+        bounds[2] < minX - 1 ||
+        bounds[1] > maxZ + 1 ||
+        bounds[3] < minZ - 1
+      )
+        continue;
+      if (!troughsKnown) {
+        troughed = troughStations(points, bounds, prepared);
+        troughsKnown = true;
+      }
+      const { chain, distances } = cutting;
+      for (let i = 0; i < stations; i++) {
+        if (troughed?.[i]) continue;
+        const x = points[i * 2] as number,
+          z = points[i * 2 + 1] as number;
+        if (x < minX - 1 || x > maxX + 1 || z < minZ - 1 || z > maxZ + 1) continue;
+        // The line's direction here, as the earthworks read its profile.
+        const before = Math.max(0, i - 1),
+          after = Math.min(stations - 1, i + 1);
+        const lx = (points[after * 2] as number) - (points[before * 2] as number),
+          lz = (points[after * 2 + 1] as number) - (points[before * 2 + 1] as number);
+        const lineLength = Math.hypot(lx, lz);
+        for (let k = 1; k <= last; k++) {
+          const ax = chain[k * 2 - 2] as number,
+            az = chain[k * 2 - 1] as number,
+            bx = chain[k * 2] as number,
+            bz = chain[k * 2 + 1] as number;
+          const sx = bx - ax,
+            sz = bz - az;
+          const span = Math.hypot(sx, sz);
+          if (span < 1e-9) continue;
+          const t = ((x - ax) * sx + (z - az) * sz) / (span * span);
+          if (t < -1e-6 || t > 1 + 1e-6) continue;
+          if (Math.hypot(ax + sx * t - x, az + sz * t - z) > 0.35) continue;
+          if (lineLength > 0 && Math.abs(lx * sx + lz * sz) / (lineLength * span) < 0.94)
+            continue;
+          const along = (distances[k - 1] as number) + Math.max(0, Math.min(1, t)) * span;
+          if (along < trough - 1e-6) continue;
+          const depth = cutting.depth - cutting.grade * along;
+          if (depth <= 0) continue;
+          depths ??= new Float32Array(stations);
+          depths[i] = Math.max(depths[i] as number, depth);
+        }
+      }
+    }
+    return depths;
+  };
+}
+
+/**
  * How far below its profile each station of a graded line (`points`, world X/Z pairs) is cut,
  * where it is the approach to one of `cuttings`; undefined when none of it is. A station belongs
  * to an approach when it lies on the approach's centerline, running along it. With `spacing`
@@ -786,73 +907,7 @@ export function terrainTunnelCuttingDepths(
   cuttings: readonly TerrainTunnelCutting[],
   spacing?: number,
 ): Float32Array | undefined {
-  let depths: Float32Array | undefined;
-  const stations = points.length >> 1;
-  // Stations short of where any cutting digs: between two tunnels, the far portal's cutting
-  // reached this one's trough and took its ground down again.
-  const troughed =
-    spacing === undefined ? undefined : troughStations(points, bounds, cuttings, spacing);
-  for (const cutting of cuttings) {
-    if (cutting.depth <= 0) continue;
-    const reach = cutting.depth / cutting.grade;
-    const trough = spacing === undefined ? 0 : terrainTunnelCutStart(cutting, spacing);
-    if (trough >= reach - 1e-6) continue;
-    const { chain, distances } = cutting;
-    let minX = Number.POSITIVE_INFINITY,
-      minZ = Number.POSITIVE_INFINITY,
-      maxX = Number.NEGATIVE_INFINITY,
-      maxZ = Number.NEGATIVE_INFINITY;
-    let last = 0;
-    for (let k = 0; k < distances.length; k++) {
-      minX = Math.min(minX, chain[k * 2] as number);
-      maxX = Math.max(maxX, chain[k * 2] as number);
-      minZ = Math.min(minZ, chain[k * 2 + 1] as number);
-      maxZ = Math.max(maxZ, chain[k * 2 + 1] as number);
-      last = k;
-      if ((distances[k] as number) >= reach) break;
-    }
-    if (last === 0) continue;
-    if (
-      bounds[0] > maxX + 1 ||
-      bounds[2] < minX - 1 ||
-      bounds[1] > maxZ + 1 ||
-      bounds[3] < minZ - 1
-    )
-      continue;
-    for (let i = 0; i < stations; i++) {
-      if (troughed?.[i]) continue;
-      const x = points[i * 2] as number,
-        z = points[i * 2 + 1] as number;
-      if (x < minX - 1 || x > maxX + 1 || z < minZ - 1 || z > maxZ + 1) continue;
-      // The line's direction here, as the earthworks read its profile.
-      const before = Math.max(0, i - 1),
-        after = Math.min(stations - 1, i + 1);
-      const lx = (points[after * 2] as number) - (points[before * 2] as number),
-        lz = (points[after * 2 + 1] as number) - (points[before * 2 + 1] as number);
-      const lineLength = Math.hypot(lx, lz);
-      for (let k = 1; k <= last; k++) {
-        const ax = chain[k * 2 - 2] as number,
-          az = chain[k * 2 - 1] as number,
-          bx = chain[k * 2] as number,
-          bz = chain[k * 2 + 1] as number;
-        const sx = bx - ax,
-          sz = bz - az;
-        const span = Math.hypot(sx, sz);
-        if (span < 1e-9) continue;
-        const t = ((x - ax) * sx + (z - az) * sz) / (span * span);
-        if (t < -1e-6 || t > 1 + 1e-6) continue;
-        if (Math.hypot(ax + sx * t - x, az + sz * t - z) > 0.35) continue;
-        if (lineLength > 0 && Math.abs(lx * sx + lz * sz) / (lineLength * span) < 0.94) continue;
-        const along = (distances[k - 1] as number) + Math.max(0, Math.min(1, t)) * span;
-        if (along < trough - 1e-6) continue;
-        const depth = cutting.depth - cutting.grade * along;
-        if (depth <= 0) continue;
-        depths ??= new Float32Array(stations);
-        depths[i] = Math.max(depths[i] as number, depth);
-      }
-    }
-  }
-  return depths;
+  return terrainTunnelCuttingDepthsFor(cuttings, spacing)(points, bounds);
 }
 
 /**

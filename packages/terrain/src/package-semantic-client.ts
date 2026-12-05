@@ -24,6 +24,7 @@ import {
   type TerrainPackageSemanticSource,
   terrainPackageArchiveSourceLocation,
   terrainPyramidDescriptorFromPackage,
+  scaledTileCache,
 } from './package-client';
 import type { TerrainPackageDescriptor } from './package-types';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayer } from './pyramid-stream';
@@ -226,6 +227,7 @@ export async function createTerrainPackageSemanticLayers(
     classifiedCover,
     ...unadmitted
   } = options;
+  const decodedTileCache = options.decodedTileCache;
   const openOptions: OpenTerrainPackageSemanticsOptions =
     admission === undefined
       ? unadmitted
@@ -310,12 +312,14 @@ export async function createTerrainPackageSemanticLayers(
     landcoverSource = createOverzoomTerrainSemanticSource(
       landcoverSource,
       semantics.landcover.maxLevel,
+      { cacheSize: scaledTileCache(32, decodedTileCache) },
     );
   }
   if (overzoom && featuresSource !== undefined && semantics.features !== undefined) {
     featuresSource = createOverzoomTerrainSemanticSource(
       featuresSource,
       semantics.features.maxLevel,
+      { cacheSize: scaledTileCache(32, decodedTileCache) },
     );
   }
   // Tiles at the building-detail level or finer take their roads from it (the streets a basemap
@@ -334,6 +338,7 @@ export async function createTerrainPackageSemanticLayers(
     featuresSource = createRoadDetailTerrainSemanticSource(featuresSource, detailStreets, {
       level,
       tileSize: terrainPyramidTileSize(terrainPyramidDescriptorFromPackage(pkg), level),
+      cacheSize: scaledTileCache(48, decodedTileCache),
     });
   }
   // Share the detail reader across vegetation and buildings. Classification needs complete
@@ -346,6 +351,8 @@ export async function createTerrainPackageSemanticLayers(
       ? createBuildingDetailTerrainSemanticSource(featuresSource, semantics.buildingDetail.source, {
           level: semantics.buildingDetail.level,
           ...(buildingDetail?.maxDepth !== undefined ? { maxDepth: buildingDetail.maxDepth } : {}),
+          cacheSize: scaledTileCache(48, decodedTileCache),
+          cacheBuildings: scaledTileCache(160_000, decodedTileCache),
         })
       : featuresSource;
   // Enrich the completed joins, so retrieved cells cannot hide a separate mapped land-use
@@ -397,6 +404,7 @@ export async function createTerrainPackageSemanticLayers(
           semantics.landcover.source,
           {
             level: classifiedLevel,
+            cacheSize: scaledTileCache(16, decodedTileCache),
             ...(classifiedCover !== false && classifiedCover?.classes !== undefined
               ? { classes: classifiedCover.classes }
               : {}),
@@ -515,6 +523,7 @@ export async function createTerrainPackageSemanticLayers(
     );
     if (roadGrading && pkg.features?.layers.includes('transportation') === true)
       grading = createTerrainRoadGrading({
+        ...(decodedTileCache !== undefined ? { cacheScale: decodedTileCache } : {}),
         ...roadGrading,
         // The plain road tiles, shared with every other reader of this sidecar.
         features: featuresSource as TerrainPackageSemanticSource,

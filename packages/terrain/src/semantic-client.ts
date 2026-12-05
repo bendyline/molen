@@ -1,7 +1,7 @@
 import type { WaterWave } from '@bendyline/molen-schema';
 /** Format-neutral semantic-tile loading and default three.js mesh adapters. */
 
-import { InstanceBatch } from '@bendyline/molen-client/instancing';
+import { InstanceBatch, markUploadOnly } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { MeshPhysicalNodeMaterial, Node } from 'three/webgpu';
 import { agricultureFarColor, appendAgricultureAttributes } from './agriculture-surface';
@@ -48,6 +48,7 @@ import {
 import type { TerrainPyramidTileLayer, TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { TERRAIN_RAILWAY_GROUND } from './rail-features';
 import { retireTerrainObjects } from './retire';
+import { releaseScratch, takeScratch } from './scratch';
 import {
   assertTerrainSemanticTile,
   type TerrainBuildingFeature,
@@ -1420,17 +1421,28 @@ function* buildingMeshSteps(
   const palette = options.buildingColors;
   const size = context.tileSize;
   // Written straight into typed arrays, grown by doubling: number arrays, and their copies into
-  // attributes, were most of the garbage a coarse tile's shells made.
+  // attributes, were most of the garbage a coarse tile's shells made. The working arrays are
+  // scratch (scratch.ts), given back once the exact-size attributes are copied out: this runs on
+  // the page, where a dropped array stands as memory until WebKit's collector sweeps.
   let capacity = 1024;
   let count = 0;
   let colored = 0;
-  let positions = new Float32Array(capacity * 3);
-  let normals = new Float32Array(capacity * 3);
-  let uvs = new Float32Array(capacity * 2);
-  let colors = new Float32Array(palette ? capacity * 3 : 0);
-  const grown = (array: Float32Array, itemSize: number): Float32Array<ArrayBuffer> => {
-    const next = new Float32Array(capacity * itemSize);
-    next.set(array);
+  let positions = takeScratch(Float32Array, capacity * 3);
+  let normals = takeScratch(Float32Array, capacity * 3);
+  let uvs = takeScratch(Float32Array, capacity * 2);
+  let colors: Float32Array<ArrayBuffer> = palette
+    ? takeScratch(Float32Array, capacity * 3)
+    : new Float32Array(0);
+  // `used` values are live in `array`: scratch arrays are longer than asked for.
+  const grown = (
+    array: Float32Array<ArrayBuffer>,
+    itemSize: number,
+    used: number,
+  ): Float32Array<ArrayBuffer> => {
+    if (array.length >= capacity * itemSize) return array;
+    const next = takeScratch(Float32Array, capacity * itemSize);
+    next.set(array.subarray(0, used));
+    releaseScratch(array);
     return next;
   };
   const vertex = (
@@ -1446,10 +1458,10 @@ function* buildingMeshSteps(
   ): void => {
     if (count === capacity || (color && colored === capacity)) {
       capacity *= 2;
-      positions = grown(positions, 3);
-      normals = grown(normals, 3);
-      uvs = grown(uvs, 2);
-      colors = grown(colors, 3);
+      positions = grown(positions, 3, count * 3);
+      normals = grown(normals, 3, count * 3);
+      uvs = grown(uvs, 2, count * 2);
+      if (palette) colors = grown(colors, 3, colored * 3);
     }
     positions[count * 3] = x;
     positions[count * 3 + 1] = y;
@@ -1559,13 +1571,25 @@ function* buildingMeshSteps(
       }
     }
   }
-  if (count === 0) return undefined;
+  const release = (): void => {
+    releaseScratch(positions);
+    releaseScratch(normals);
+    releaseScratch(uvs);
+    releaseScratch(colors);
+  };
+  if (count === 0) {
+    release();
+    return undefined;
+  }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions.slice(0, count * 3), 3));
   geometry.setAttribute('normal', new THREE.BufferAttribute(normals.slice(0, count * 3), 3));
   geometry.setAttribute('uv', new THREE.BufferAttribute(uvs.slice(0, count * 2), 2));
   if (palette)
     geometry.setAttribute('color', new THREE.BufferAttribute(colors.slice(0, colored * 3), 3));
+  release();
+  // A shell is drawn and collided with as built: only a shader reads its shading again.
+  markUploadOnly(geometry, ['normal', 'uv', 'color']);
   const mesh = new THREE.Mesh(
     geometry,
     options.materials?.building ??

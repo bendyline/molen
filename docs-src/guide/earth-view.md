@@ -2052,7 +2052,14 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   loaded at about 2.4 GB and settled at 1.5 GB with a worker per role; with the profile it loads
   at about 1.5 GB and settles at about 1.0 GB. Do not move generation onto the page's thread to
   save the rest: buildings and road surfaces made there froze the view for up to 1.7 s at a time
-  on a phone-speed thread.
+  on a phone-speed thread. The profile also keeps a quarter of the decoded map-tile and
+  road-grading caches, 12 decoded height tiles instead of 64, and an 8 MiB scratch pool in the
+  shared worker; reserves a 1,024 sun shadow map on WebGL instead of 4,096; paces admitted page
+  work at a share of each frame with no larger budget for an arrival; and frees the shading data
+  of meshes whose builders marked it once it is on the GPU (`releaseUploadedGeometry`, default
+  `lowMemory`: a lost graphics context is then rebuilt, not restored). What each costs, the
+  measurements behind them and what a host must add are in
+  [The Earth view in WebKit](webkit-memory.md).
 - `stats().worldgen` counts styled building generation since the current terrain stream started
   (with content packs): tiles generated, buildings drawn as geometry, and instanced stand-ins.
 - Window blur and hidden tabs automatically pause simulation, rendering, queued GPU preparation,

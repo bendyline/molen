@@ -7,6 +7,7 @@ import {
   SCRATCH_POOL_BYTES,
   scratchPoolStats,
   takeScratch,
+  setScratchPoolBytes,
 } from '../src/scratch';
 import { weldVertices } from '../src/weld-vertices';
 
@@ -54,7 +55,16 @@ describe('scratch arrays', () => {
     releaseScratch(small);
     for (let i = 0; i < count; i++) releaseScratch(new Float32Array(megabyte / 4));
     expect(scratchPoolStats().bytes).toBeLessThanOrEqual(SCRATCH_POOL_BYTES);
-    expect(takeScratch(Float32Array, 1)).not.toBe(small);
+    expect(takeScratch(Float32Array, 1) === small).toBe(false);
+    // What the pool dropped is freed on the spot, not left to the collector.
+    expect(small.length).toBe(0);
+  });
+
+  it('frees an array too large to keep, at once', () => {
+    const giant = new Float32Array(4 * 1024 * 1024);
+    releaseScratch(giant);
+    expect(scratchPoolStats().arrays).toBe(0);
+    expect(giant.length).toBe(0);
   });
 });
 
@@ -122,5 +132,23 @@ describe('weldVertices on scratch storage', () => {
     expect([...(reused.index as THREE.BufferAttribute).array]).toEqual([
       ...(fresh.index as THREE.BufferAttribute).array,
     ]);
+  });
+});
+
+describe('scratch pool size', () => {
+  afterEach(() => setScratchPoolBytes(SCRATCH_POOL_BYTES));
+
+  it('keeps less once its limit is lowered, freeing what no longer fits', () => {
+    const arrays = [0, 1, 2, 3].map(() => takeScratch(Float32Array, 64 * 1024));
+    for (const array of arrays) releaseScratch(array);
+    expect(scratchPoolStats().bytes).toBe(4 * 256 * 1024);
+    setScratchPoolBytes(600 * 1024);
+    expect(scratchPoolStats().bytes).toBeLessThanOrEqual(600 * 1024);
+    // An array over half the pool is not kept at all: its bytes go when it is given back.
+    const large = takeScratch(Float32Array, 128 * 1024);
+    const before = scratchPoolStats().bytes;
+    releaseScratch(large);
+    expect(scratchPoolStats().bytes).toBe(before);
+    expect(() => setScratchPoolBytes(-1)).toThrow(RangeError);
   });
 });

@@ -16,6 +16,7 @@ import { createGlassVisual, type GlassVisual } from './glass';
 import { applyLivery } from './livery';
 import { createModelSignalVisual, type ModelSignalVisual } from './model-signals';
 import { railVehicleProxyGeometry } from './rail-proxy';
+import { markUploadOnly } from './three/upload-release';
 import { drawGlassInOnePass } from './vehicle-glass';
 import {
   createVehicleInteriorVisual,
@@ -524,6 +525,8 @@ export function createParkedVehicleBatch(
   geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   geometry.boundingBox = new THREE.Box3(min, max);
   geometry.boundingSphere = geometry.boundingBox.getBoundingSphere(new THREE.Sphere());
+  // Hiding a car rewrites positions only (setParkedVehicleHidden): normals and paint are final.
+  markUploadOnly(geometry, ['normal', 'color']);
   const mesh = new THREE.Mesh(geometry, parkedMaterial);
   mesh.name = 'vehicle:parked';
   mesh.userData.vehicleIds = placements.map((placement) => placement.id);

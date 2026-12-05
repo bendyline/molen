@@ -75,7 +75,7 @@ import {
   type TerrainTunnelCutting,
   type TerrainTunnelPortalSource,
   terrainTunnelCutting,
-  terrainTunnelCuttingDepths,
+  terrainTunnelCuttingDepthsFor,
   terrainTunnelCuttingLines,
   terrainTunnelTroughEnd,
   terrainTunnelWays,
@@ -94,6 +94,14 @@ export type TerrainRoadGroundCorrection = (
 export interface TerrainRoadGradingOptions {
   /** Road tiles; neighbors are read from it too (it should share the layer's decoded tiles). */
   features: TerrainSemanticTileSource;
+  /**
+   * Scale of what the grading keeps for tiles it has seen (default 1): roads for 160 tiles,
+   * 48 height fields, and the cuttings and solved gradings of 64 each, so a camera that turns
+   * back finds its roads graded. With street fitting off too, a phone over Seattle held about
+   * 100 MiB less live data; a quarter keeps the tiles around the view, which is what a page
+   * short of memory can afford (the Earth view's low-memory profile passes 0.25).
+   */
+  cacheScale?: number;
   /**
    * Elevation for bridge grading. Optional when `transformHeightfield` is installed on the
    * stream, which hands its own source over with the first tile.
@@ -257,6 +265,11 @@ function remember<T>(cache: Map<string, T>, key: string, value: T, limit: number
 
 /** Share one grading between a terrain stream and its features layer. */
 export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): TerrainRoadGrading {
+  const cacheScale = options.cacheScale ?? 1;
+  if (!(cacheScale > 0) || !Number.isFinite(cacheScale))
+    throw new RangeError('road grading cacheScale must be a positive number');
+  // Never fewer than a tile and the eight around it: a solve reads its neighbors' roads.
+  const kept = (size: number): number => Math.max(12, Math.round(size * cacheScale));
   let heights = options.heights;
   /**
    * The stream's own source, as `transformHeightfield` is handed it. A host's `heights` is often
@@ -285,7 +298,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       return Promise.resolve(undefined);
     const key = terrainPyramidTileKey(address);
     const known = roads.get(key);
-    if (known) return remember(roads, key, known, 160);
+    if (known) return remember(roads, key, known, kept(160));
     // Never cancelled with the tile that asked: its neighbors will ask for the same roads.
     const pending = options.features
       .load(address, NEVER)
@@ -306,7 +319,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     void pending.then((value) => {
       if (value === undefined && roads.get(key) === pending) roads.delete(key);
     });
-    return remember(roads, key, pending, 160);
+    return remember(roads, key, pending, kept(160));
   };
   /** A tile's roads and those of the eight tiles around it, by offset. */
   const neighborhood = async (
@@ -352,7 +365,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
             if (value === undefined && fields.get(key) === asked) fields.delete(key);
           });
         }
-        return remember(fields, key, pending, 48);
+        return remember(fields, key, pending, kept(48));
       },
       bounds,
       level,
@@ -384,7 +397,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
   ): Promise<TerrainTunnelCutting[] | undefined> => {
     const key = terrainPyramidTileKey(address);
     const known = cuttings.get(key);
-    if (known) return remember(cuttings, key, known, 64);
+    if (known) return remember(cuttings, key, known, kept(64));
     const work = (async (): Promise<TerrainTunnelCutting[] | undefined> => {
       const around = await neighborhood(address);
       if (!around.some(({ roads: tile }) => tile.transportation.some(isInferredTerrainTunnel)))
@@ -452,7 +465,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     void work.then((value) => {
       if (value === undefined && cuttings.get(key) === work) cuttings.delete(key);
     });
-    return remember(cuttings, key, work, 64);
+    return remember(cuttings, key, work, kept(64));
   };
   /**
    * A tile's ways with the approaches to portals cut down, and graded lines for the approaches
@@ -465,8 +478,10 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     /** Meters between vertices of the ground being graded: each cutting stops a trough short. */
     spacing: number,
   ): RoadEarthworkLine[] => {
+    // Each cutting is prepared once for the tile's lines, not once a line.
+    const depthsOf = terrainTunnelCuttingDepthsFor(cut, spacing);
     const result = lines.map((line) => {
-      const depths = terrainTunnelCuttingDepths(line.points, line.bounds, cut, spacing);
+      const depths = depthsOf(line.points, line.bounds);
       return depths ? { ...line, depths } : line;
     });
     for (const line of terrainTunnelCuttingLines(cut, spacing)) result.push(line);
@@ -696,7 +711,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         known.waiters.add(signal);
         known.watch?.(signal);
       }
-      return remember(solves, key, known, 64).promise;
+      return remember(solves, key, known, kept(64)).promise;
     }
     const waiters = new Set([signal]);
     const entry: SolveEntry = { promise: Promise.resolve(undefined), waiters };
@@ -729,7 +744,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       for (const [waiter, gone] of watched) waiter.removeEventListener('abort', gone);
       if (value === undefined && solves.get(key) === entry) solves.delete(key);
     });
-    return remember(solves, key, entry, 64).promise;
+    return remember(solves, key, entry, kept(64)).promise;
   };
   /**
    * The height a solve gave a road at a world position, with how level its cross-section is

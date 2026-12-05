@@ -1,7 +1,8 @@
 /**
  * What streamed content is built from, without the rest of the client: instanced meshes that
- * share one WebGPU shader build per material (`InstanceBatch`), and the bounds a render group
- * states so the renderer can leave it out of scene walks it cannot be seen in (`RENDER_BOUNDS`).
+ * share one WebGPU shader build per material (`InstanceBatch`), the bounds a render group
+ * states so the renderer can leave it out of scene walks it cannot be seen in (`RENDER_BOUNDS`),
+ * and the marks that let a renderer free vertex data once it is on the GPU (`markUploadOnly`).
  */
 export {
   INSTANCE_BATCH_COLOR,
@@ -20,3 +21,9 @@ export {
   RENDER_MATRICES_STALE,
   viewProjection,
 } from './three/render-bounds';
+export {
+  geometryBufferBytes,
+  isUploadOnly,
+  isUploadReleased,
+  markUploadOnly,
+} from './three/upload-release';

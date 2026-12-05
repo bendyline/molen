@@ -271,10 +271,13 @@ import {
   EARTH_CALIBRATION_QUALITY,
   EARTH_INDEPENDENT_LAYERS,
   EARTH_LOW_MEMORY_BUDGET,
+  LOW_MEMORY_HEIGHT_TILES,
+  LOW_MEMORY_TILE_CACHE,
   EARTH_QUALITY_CALIBRATION_MS,
   type EarthFixedQuality,
   earthAdmission,
   earthArrivalAdmission,
+  earthLowMemoryAdmission,
   earthFixedObjectPixelError,
   earthFixedPixelRatio,
   earthFixedPreset,
@@ -836,6 +839,20 @@ export interface EarthViewOptions {
    * the ground left on screen, is what crossed it.
    */
   lowMemory?: boolean;
+  /**
+   * Free a streamed mesh's shading data (normals, colors, texture coordinates) on the page once
+   * it is on the GPU (default: `lowMemory`; WebGL only). Only what a mesh's builder marked
+   * (`markUploadOnly`) goes: parked cars, far building shells, signs, rails and bridge parts.
+   * Positions and indices stay for collision, and so does all of the ground, roads and land
+   * cover, which are cut again when an opening changes.
+   *
+   * It is for a page short of memory, not a default for every device. The copy it frees is what
+   * a browser restores a lost graphics context from, so with this on the view builds its terrain
+   * layers again after a restore (a few seconds of bare ground), and a tool reading those arrays
+   * finds them empty. Over Seattle in flight it frees about 20 MiB of the page's live data,
+   * which WebKit counts more than twice.
+   */
+  releaseUploadedGeometry?: boolean;
   /** Cancels the mount while it is still starting. */
   signal?: AbortSignal;
   /** Tile, layer and content failures (the view keeps running on what loaded). */
@@ -1888,12 +1905,16 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   if (canvas.tabIndex < 0) canvas.tabIndex = 0;
   if (canvas.style.touchAction === '') canvas.style.touchAction = 'none';
   const [width, height] = viewport();
+  // Shading data given up after upload: the low-memory profile's, unless the host says.
+  const releaseUploads = options.releaseUploadedGeometry ?? lowMemory;
   const viewer = await createViewer({
     canvas,
     width,
     height,
     backend: options.backend ?? 'webgl',
-    admission: earthAdmission(options.backend ?? 'webgl', false),
+    admission: lowMemory
+      ? earthLowMemoryAdmission(options.backend ?? 'webgl', 1000 / 60)
+      : earthAdmission(options.backend ?? 'webgl', false),
     reflections: options.reflections ?? true,
     antialias: true,
     preserveDrawingBuffer: false,
@@ -1904,6 +1925,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     cameraFar: 500_000,
     reverseDepthBuffer: true,
     releaseContextOnDispose: true,
+    releaseUploadedGeometry: releaseUploads,
     autoWorldOrigin: { threshold: 1_000, gridSize: 250 },
     ...(signal !== undefined ? { signal } : {}),
   });
@@ -1956,8 +1978,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // Shadows on once before anything is built: lit shaders are then built for them, and a tier
     // without shadows parks the map instead of rebuilding every shader in view mid-flight.
     // WebGPU keeps its first allocation, so reserve High even when starting in a lower tier.
+    // WebGL builds a map again at a new size, and the reserved one is allocated while parked:
+    // at High an RGBA8 target and a float depth texture of 4096 squared, 128 MiB of GPU memory
+    // a phone at Low or Medium never draws into. The low-memory profile reserves 1024 (8 MiB).
     if (shadowsOn) {
-      renderer.setShadowQuality('high');
+      renderer.setShadowQuality(lowMemory && renderer.backend === 'webgl' ? 'low' : 'high');
       renderer.setShadowQuality('off');
     }
     const fog = createEarthFog(renderer.backend, options.style?.fog);
@@ -2356,6 +2381,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               // Worldgen bounds distant tiles to land colors and simple building silhouettes.
               distantCoverage: worldgen !== undefined,
               admission: renderer.admission,
+              // Fewer decoded map tiles kept as objects on the page (see performance.ts).
+              ...(lowMemory ? { decodedTileCache: LOW_MEMORY_TILE_CACHE } : {}),
               ...(decoderWorker !== undefined ? { decoderWorker } : {}),
               tunnels: {
                 heights: {
@@ -2566,6 +2593,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             ...budget,
             ...(groundGrading ? { transformHeightfield: groundGrading } : {}),
             ...(elevationWorker !== undefined ? { elevationWorker } : {}),
+            // Decoded height tiles gather over a flight (64 by default, megabytes each).
+            ...(lowMemory ? { maxDecodedArchiveTiles: LOW_MEMORY_HEIGHT_TILES } : {}),
             admission: renderer.admission,
             prepareObject: (object, prepareSignal, parent) =>
               renderer.prepareObject(object, prepareSignal, parent),
@@ -2590,6 +2619,16 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           stream.object.removeFromParent();
           stream.dispose();
         });
+        if (releaseUploads && renderer.backend === 'webgl') {
+          // Shading data freed after upload is not there to restore a lost context from: build
+          // every layer again (each stays on screen until its replacement is ready).
+          const rebuild = (): void => {
+            const all = 1e12;
+            void stream.refreshLayers({ bounds: [-all, -all, all, all] }).catch(() => undefined);
+          };
+          canvas.addEventListener('webglcontextrestored', rebuild);
+          parts.push(() => canvas.removeEventListener('webglcontextrestored', rebuild));
+        }
         renderer.worldRoot.add(stream.object);
         // A change of overrides builds the tiles around it again, in this stack's frame.
         const overrideBinding = bindMapOverrides(overrideSet, {
@@ -5445,6 +5484,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const admissionGovernor = createEarthAdmissionGovernor(renderer.backend);
     /** The admission limits are the arrival budget (see `earthArrivalAdmission`). */
     let admissionArriving = false;
+    // The low-memory profile's paced budget: the smoothed frame time and the limit last set.
+    let pacedFrameMs = 1000 / 60;
+    let pacedMilliseconds: number | undefined = 2;
     let heldLevel: number | undefined;
     let heldReason: AdaptiveQualityReason | undefined;
     // The view's arrival (SETTLE_MAX_MS): which stack is settling, since when, and whether its
@@ -6872,7 +6914,16 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // While a view arrives the scene is mostly waiting on admitted work, so the arrival budget
       // holds until it settles; the governor's measured choice applies again from then.
       const arriving = settleSince !== undefined;
-      if (arriving !== admissionArriving) {
+      if (lowMemory) {
+        // No arrival budget on a page short of memory: a steady share of the frame instead
+        // (see earthLowMemoryAdmission).
+        pacedFrameMs += (Math.min(250, frameMs) - pacedFrameMs) * 0.1;
+        const paced = earthLowMemoryAdmission(renderer.backend, pacedFrameMs);
+        if (paced.maxMilliseconds !== pacedMilliseconds) {
+          pacedMilliseconds = paced.maxMilliseconds;
+          renderer.admission.setLimits(paced);
+        }
+      } else if (arriving !== admissionArriving) {
         admissionArriving = arriving;
         renderer.admission.setLimits(
           arriving
@@ -6948,7 +6999,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if (paused) {
         cancelAnimationFrame(frameHandle);
         input.map.reset();
-        releaseTimer ??= setTimeout(releaseMemory, RELEASE_PAUSED_MS);
+        // A page short of memory gives it back at once: its host pauses the view to make room
+        // for something else (a dialog, a story player), and that needs the room now.
+        releaseTimer ??= setTimeout(releaseMemory, lowMemory ? 0 : RELEASE_PAUSED_MS);
       } else {
         restoreMemory();
         last = performance.now();

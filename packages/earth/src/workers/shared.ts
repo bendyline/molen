@@ -17,6 +17,7 @@ import {
   installTerrainLandcoverWorker,
   installTerrainSemanticDecoderWorker,
   installTerrainSurfaceWorker,
+  setScratchPoolBytes,
 } from '@bendyline/molen-terrain/client';
 import { installWorldgenWorker } from '@bendyline/molen-worldgen-earth/worker';
 
@@ -36,6 +37,10 @@ const INSTALL: Record<string, (port: never) => unknown> = {
 
 // Install only inside a worker; importing the entry anywhere else (a bundler scan, Node) is a no-op.
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
+  // This worker serves a page short of memory. What its scratch pool keeps is live data, and
+  // WebKit sizes the worker's heap at about twice that: 8 MiB here, where a worker of its own
+  // keeps 32. Larger working arrays are freed as each build gives them back.
+  setScratchPoolBytes(8 * 1024 * 1024);
   self.addEventListener('message', (event: MessageEvent<SharedRoleRequest>) => {
     const request = event.data?.molenShared;
     if (request === undefined) return;

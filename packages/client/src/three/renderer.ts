@@ -29,6 +29,7 @@ import {
 import { type GroupDrawListInfo, GroupDrawLists } from './group-draw-lists';
 import { injectLampField, LampField } from './lamp-field';
 import { centroidLogDepth } from './log-depth';
+import { armUploadRelease, releaseUploaded } from './upload-release';
 import {
   boxOutsideView,
   RENDER_BOUNDS,
@@ -229,6 +230,14 @@ export interface RendererOptions {
    */
   releaseContextOnDispose?: boolean;
   /**
+   * WebGL only: free the arrays of attributes their builders marked upload-only
+   * (`markUploadOnly`) once this renderer has uploaded them. Default false, which keeps every
+   * array as three does. For a page short of memory (the Earth view's low-memory profile): the
+   * data stays on the GPU, but after a lost graphics context is restored those meshes must be
+   * built again, since nothing is left to upload. See upload-release.ts.
+   */
+  releaseUploadedGeometry?: boolean;
+  /**
    * Stars for every sky, e.g. `decodeStarCatalog` of the `molen.sky` content pack's `stars.bin`.
    * Without a catalog, skies show no stars; `setStarCatalog` supplies one later.
    */
@@ -428,6 +437,17 @@ export class Renderer {
       this.backend === 'webgl' && softwareContext((this.three as THREE.WebGLRenderer).getContext());
     return this.software;
   }
+  /**
+   * Vertex data freed after upload (`RendererOptions.releaseUploadedGeometry`): whether this
+   * renderer does it, and the bytes freed so far. Where `active`, a host must build marked
+   * meshes again after a lost graphics context is restored.
+   */
+  get uploadRelease(): { active: boolean; bytes: number } {
+    return {
+      active: this.releaseUploads && this.backend === 'webgl',
+      bytes: this.releasedBytes,
+    };
+  }
   readonly scene: THREE.Scene;
   /** World-space objects live here so the renderer can rebase them near the camera. */
   readonly worldRoot: THREE.Group;
@@ -450,6 +470,9 @@ export class Renderer {
   private readonly timers = new Set<GpuFrameTimer>();
   private disposed = false;
   private readonly releaseContextOnDispose: boolean;
+  private readonly releaseUploads: boolean;
+  /** Bytes of vertex data freed after upload since this renderer was made. */
+  private releasedBytes = 0;
   private deviceLossReason: string | undefined;
   private readonly optimizer: WebGpuSceneOptimizer | undefined;
   private activeSky: SkyVisual | undefined;
@@ -1024,6 +1047,7 @@ export class Renderer {
     const cameraFar = opts.cameraFar ?? 5000;
     this.autoWorldOrigin = opts.autoWorldOrigin;
     this.releaseContextOnDispose = opts.releaseContextOnDispose ?? false;
+    this.releaseUploads = opts.releaseUploadedGeometry === true;
     this.cameraNear = cameraNear;
     this.cameraFar = cameraFar;
     this.viewportWidth = width;
@@ -1564,10 +1588,22 @@ export class Renderer {
 
   private flushWebGlBatches(lane: PreparationLane): void {
     for (const batch of lane.glBatches) {
-      const upload = this.warmup(() => this.prepareWebGlGeometries(batch.meshes), lane, {
-        label: 'geometry-upload',
-        bytes: batch.bytes,
-      });
+      const upload = this.warmup(
+        () => {
+          const release = this.releaseUploads && this.backend === 'webgl';
+          // Three reports each upload; only what it reports is freed afterwards.
+          if (release) for (const attribute of batch.attributes) armUploadRelease(attribute);
+          this.prepareWebGlGeometries(batch.meshes);
+          if (release)
+            for (const attribute of batch.attributes)
+              this.releasedBytes += releaseUploaded(attribute);
+        },
+        lane,
+        {
+          label: 'geometry-upload',
+          bytes: batch.bytes,
+        },
+      );
       this.rememberPreparation(batch.attributes, upload);
       lane.jobs.add(upload.promise);
       for (const interest of batch.interests) {

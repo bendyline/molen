@@ -471,3 +471,4 @@ export {
   terrainWaterShoreDepth,
   terrainWaterShores,
 } from './water-depth';
+export { setScratchPoolBytes } from './scratch';

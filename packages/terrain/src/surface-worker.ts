@@ -1,4 +1,4 @@
-import { InstanceBatch } from '@bendyline/molen-client/instancing';
+import { InstanceBatch, markUploadOnly } from '@bendyline/molen-client/instancing';
 import { createParkedVehicleBatch } from '@bendyline/molen-client/vehicles';
 import type { FontLibrary } from '@bendyline/molen-materials/text';
 import type { VehiclePlacement } from '@bendyline/molen-schema';
@@ -379,6 +379,9 @@ export function createTerrainSurfaceWorkerBridge(
         mesh.userData.terrainOwnedGeometry = true;
         if (data.pavement) mesh.userData[TERRAIN_PAVEMENT] = true;
         if (data.surface) markTerrainGroundSurfaceKind(mesh, data.surface);
+        // Signs, street names, rails and bridge parts are drawn and collided with, never cut:
+        // only a shader reads their shading again. Ground and paving are cut (ground-cutout.ts).
+        else markUploadOnly(geometry, ['normal', 'color', 'surfaceDetail']);
       }
       mesh.name = data.name;
       mesh.castShadow = data.castShadow;

@@ -17,6 +17,7 @@ import {
   earthTerrainBudget,
   earthTerrainCacheBudget,
   earthWorldgenCacheBytes,
+  earthLowMemoryAdmission,
 } from '../src/client/performance';
 
 const MIB = 1024 * 1024;
@@ -376,5 +377,18 @@ describe('earth memory guard', () => {
     expect(guard.sample(0, 9)).toBe(false);
     expect(guard.sample(Number.NaN, 9)).toBe(false);
     expect(guard.sample(16, Number.NaN)).toBe(false);
+  });
+});
+
+describe('earth low-memory admission', () => {
+  it('admits a share of the frame, between 2 and 6 ms, and never an arrival budget', () => {
+    expect(earthLowMemoryAdmission('webgl', 1000 / 60).maxMilliseconds).toBe(2);
+    expect(earthLowMemoryAdmission('webgl', 1000 / 30).maxMilliseconds).toBe(4);
+    expect(earthLowMemoryAdmission('webgl', 1000 / 20).maxMilliseconds).toBe(6);
+    expect(earthLowMemoryAdmission('webgl', 250).maxMilliseconds).toBe(6);
+    expect(earthLowMemoryAdmission('webgl', Number.NaN).maxMilliseconds).toBe(2);
+    expect(earthLowMemoryAdmission('webgl', 16).backlog).toBeUndefined();
+    // WebGPU's preparation is indivisible: bytes alone bound it there.
+    expect(earthLowMemoryAdmission('webgpu', 16).maxMilliseconds).toBeUndefined();
   });
 });

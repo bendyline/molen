@@ -10,6 +10,7 @@
 import type { SceneAdmission } from '@bendyline/molen-client';
 import {
   expandRenderBounds,
+  geometryBufferBytes,
   RENDER_BOUNDS,
   RENDER_BOUNDS_STALE,
   RENDER_MATRICES_STALE,
@@ -1374,7 +1375,7 @@ function objectGeometryStats(
     allocations.add(array.buffer);
     // Cells and LODs may wrap the same array in different attributes/geometries. Count the
     // retained backing allocation once, including aliased views of interleaved buffers.
-    bytes += array.buffer.byteLength;
+    bytes += geometryBufferBytes(array.buffer);
   };
   const visit = (object: THREE.Object3D): void => {
     const renderable = object as THREE.Mesh;
@@ -1581,6 +1582,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
   /** Height probes repeat within a finest-level cell (wheels, collision sweeps, parked craft).
    * Cache the ordered fields, not sampled heights; visibility/residency changes invalidate it. */
   private readonly heightProbeTiles = new Map<string, readonly ResidentTile[]>();
+  /** The tile `sampleSurfaceHeight` reads for a finest-level cell (null: none), by cell number. */
+  private readonly surfaceProbeTiles = new Map<number, ResidentTile | null>();
   private readonly layerPriorities = new Map<string, number>();
   private readonly pending = new Map<string, PendingTile>();
   private readonly pendingLayers = new Map<string, PendingLayer>();
@@ -2315,7 +2318,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       const count = (this.allocations.get(buffer) ?? 1) - 1;
       if (count === 0) {
         this.allocations.delete(buffer);
-        this.geometryBytes -= buffer.byteLength;
+        this.geometryBytes -= geometryBufferBytes(buffer);
       } else this.allocations.set(buffer, count);
     }
     const buffers = new Set<ArrayBufferLike>();
@@ -2342,9 +2345,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     this.allocationsVersion++;
     tile.geometryBytes = 0;
     for (const buffer of buffers) {
-      tile.geometryBytes += buffer.byteLength;
+      tile.geometryBytes += geometryBufferBytes(buffer);
       const count = this.allocations.get(buffer) ?? 0;
-      if (count === 0) this.geometryBytes += buffer.byteLength;
+      if (count === 0) this.geometryBytes += geometryBufferBytes(buffer);
       this.allocations.set(buffer, count + 1);
     }
   }
@@ -2380,44 +2383,64 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
 
   sampleSurfaceHeight(x: number, z: number): number | undefined {
     this.settleVisibility();
-    let fallback: number | undefined;
-    for (let level = this.descriptor.maxLevel; level >= this.descriptor.minLevel; level--) {
-      const address = terrainPyramidAddressAt(this.descriptor, level, x, z);
-      if (address === undefined) continue;
-      const key = terrainPyramidTileKey(address);
-      const tile = this.resident.get(key);
-      if (tile === undefined) continue;
-      // Read the live grid so queries follow both reduced resolution and in-progress morphs.
-      // Cutouts replace its topology; the original grid remains the terrain anchoring surface.
-      const source = terrainGroundSourceGeometry(tile.surface);
-      const position = source.getAttribute('position');
-      const cells = tile.surfaceResolution - 1;
-      const size = terrainPyramidTileSize(this.descriptor, level);
-      const origin = terrainPyramidTileOrigin(this.descriptor, address);
-      const gx = Math.max(0, Math.min(cells, ((x - origin[0]) / size) * cells));
-      const gz = Math.max(0, Math.min(cells, ((z - origin[1]) / size) * cells));
-      const col = Math.min(cells - 1, Math.floor(gx));
-      const row = Math.min(cells - 1, Math.floor(gz));
-      const u = gx - col;
-      const v = gz - row;
-      const nw = row * tile.surfaceResolution + col;
-      // On the mesh's own triangles: its heights move during a morph, its split does not.
-      const index = source.getIndex()?.array;
-      const height = terrainCellHeight(
-        position.getY(nw),
-        position.getY(nw + 1),
-        position.getY(nw + tile.surfaceResolution),
-        position.getY(nw + tile.surfaceResolution + 1),
-        u,
-        v,
-        index === undefined
-          ? undefined
-          : terrainCellIndexedNwSe(index, tile.surfaceResolution, row, col),
-      );
-      if (this.displayed.has(key)) return height;
-      fallback ??= height;
+    if (!Number.isFinite(x) || !Number.isFinite(z)) return undefined;
+    // Which tile answers for the finest cell under the point: the finest displayed one, else
+    // the finest resident. Remembered by the cell's number until the cut or the cache changes
+    // (with `heightProbeTiles`): a flight asks for the ground under its wheels, its probes and
+    // its camera every frame, and each asking made a tile address and a key string per level.
+    const maxLevel = this.descriptor.maxLevel;
+    const count = terrainPyramidTileCount(maxLevel);
+    const cellSize = this.descriptor.rootSize / count;
+    const cellX = Math.floor((x - this.descriptor.origin[0]) / cellSize);
+    const cellZ = Math.floor((z - this.descriptor.origin[1]) / cellSize);
+    if (cellX < 0 || cellZ < 0 || cellX >= count || cellZ >= count) return undefined;
+    const cell = cellX * count + cellZ;
+    let tile = this.surfaceProbeTiles.get(cell);
+    if (tile === undefined) {
+      tile = null;
+      for (let level = maxLevel; level >= this.descriptor.minLevel; level--) {
+        const shift = maxLevel - level;
+        const key = `${level}/${Math.floor(cellX / 2 ** shift)}/${Math.floor(cellZ / 2 ** shift)}`;
+        const resident = this.resident.get(key);
+        if (resident === undefined) continue;
+        if (this.displayed.has(key)) {
+          tile = resident;
+          break;
+        }
+        tile ??= resident;
+      }
+      if (this.surfaceProbeTiles.size >= 256) this.surfaceProbeTiles.clear();
+      this.surfaceProbeTiles.set(cell, tile);
     }
-    return fallback;
+    if (tile === null) return undefined;
+    // Read the live grid so queries follow both reduced resolution and in-progress morphs.
+    // Cutouts replace its topology; the original grid remains the terrain anchoring surface.
+    const source = terrainGroundSourceGeometry(tile.surface);
+    const position = source.getAttribute('position');
+    const cells = tile.surfaceResolution - 1;
+    const size = terrainPyramidTileSize(this.descriptor, tile.address.level);
+    const originX = this.descriptor.origin[0] + tile.address.x * size;
+    const originZ = this.descriptor.origin[1] + tile.address.z * size;
+    const gx = Math.max(0, Math.min(cells, ((x - originX) / size) * cells));
+    const gz = Math.max(0, Math.min(cells, ((z - originZ) / size) * cells));
+    const col = Math.min(cells - 1, Math.floor(gx));
+    const row = Math.min(cells - 1, Math.floor(gz));
+    const u = gx - col;
+    const v = gz - row;
+    const nw = row * tile.surfaceResolution + col;
+    // On the mesh's own triangles: its heights move during a morph, its split does not.
+    const index = source.getIndex()?.array;
+    return terrainCellHeight(
+      position.getY(nw),
+      position.getY(nw + 1),
+      position.getY(nw + tile.surfaceResolution),
+      position.getY(nw + tile.surfaceResolution + 1),
+      u,
+      v,
+      index === undefined
+        ? undefined
+        : terrainCellIndexedNwSe(index, tile.surfaceResolution, row, col),
+    );
   }
 
   isAreaReady(x: number, z: number, radius: number): boolean {
@@ -2631,7 +2654,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         for (const buffer of tile.allocations ?? []) {
           if (counted.has(buffer)) continue;
           counted.add(buffer);
-          allocatedBytes += buffer.byteLength;
+          allocatedBytes += geometryBufferBytes(buffer);
         }
       }
     }
@@ -3023,6 +3046,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
             throw new DOMException('Tile cancelled', 'AbortError');
           surface.mesh.visible = false;
           freezeStaticTransforms(object);
+          // A cell answered from coarser ground, or from none, now has this tile to read.
+          this.surfaceProbeTiles.clear();
           this.resident.set(key, {
             attached: true,
             address,
@@ -3232,6 +3257,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
   private updateVisibility(): void {
     this.visibilityQueued = false;
     this.heightProbeTiles.clear();
+    this.surfaceProbeTiles.clear();
     this.layerPriorities.clear();
     this.relieved = this.chooseRelief();
     const previousDisplayed = this.displayed;
@@ -3789,7 +3815,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         for (const buffer of tile.allocations ?? [])
           if (!counted.has(buffer)) {
             counted.add(buffer);
-            this.displayedBytes += buffer.byteLength;
+            this.displayedBytes += geometryBufferBytes(buffer);
           }
       }
     }
@@ -4461,6 +4487,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     const tile = this.resident.get(key);
     if (tile === undefined) return;
     this.heightProbeTiles.clear();
+    this.surfaceProbeTiles.clear();
     this.groundCutouts.restore(tile.object);
     this.morphing.delete(tile);
     const wasDisplayed = this.visiblyRetains(key);

@@ -159,6 +159,28 @@ export function earthAdmission(
   };
 }
 
+/**
+ * The low-memory profile's main-thread budget, arriving or not: a share of the frame, with no
+ * larger budget for an arrival and none for a backlog. Admitted work is where the page makes its
+ * garbage, and WebKit's heap grows by what is allocated while a collection runs and does not
+ * shrink back: an arrival over Seattle at the arrival budget (8 ms a frame) peaked 130 to 150 MB
+ * higher than at 2 ms, for ground that finished a few seconds sooner. The share (12% of the
+ * frame: 2 ms at 60 frames a second, to 6 ms at 20 and below) keeps a slow phone from being
+ * starved by its own frame rate; the time limit is what matters, not the bytes.
+ */
+export function earthLowMemoryAdmission(
+  backend: 'auto' | 'webgl' | 'webgpu' | undefined,
+  frameMs: number,
+): EarthAdmissionLimits {
+  const share = Number.isFinite(frameMs) && frameMs > 0 ? frameMs * 0.12 : 2;
+  // Half-millisecond steps: the caller sets limits only when the budget changes.
+  const milliseconds = Math.round(Math.max(2, Math.min(6, share)) * 2) / 2;
+  return {
+    maxBytes: 8 * MIB,
+    ...(backend === 'webgl' ? { maxMilliseconds: milliseconds } : {}),
+  };
+}
+
 /** A frame's streaming budget for an Earth view: `renderer.admission.setLimits` takes it. */
 export interface EarthAdmissionLimits {
   maxBytes: number;
@@ -373,6 +395,15 @@ export const EARTH_LOW_MEMORY_BUDGET: number = 128 * MIB;
  * burst (not what stayed on screen) is what crossed iOS's limit.
  */
 const LOW_MEMORY_LOADS = { tiles: 4, layers: 6 } as const;
+/**
+ * In the low-memory profile: the scale of terrain's decoded map-tile caches (`decodedTileCache`).
+ * Each keeps whole tiles as objects on the page for the camera's return: over Seattle in flight
+ * a quarter of the default sizes held about 40 MiB less live data in WebKit, where every such
+ * megabyte costs the page more than two of its limit.
+ */
+export const LOW_MEMORY_TILE_CACHE: number = 0.25;
+/** In the low-memory profile: decoded height tiles the elevation source keeps (64 otherwise). */
+export const LOW_MEMORY_HEIGHT_TILES: number = 12;
 /** In the low-memory profile: ground past the view, its detail, and the warm cache's share. */
 const LOW_MEMORY_PERIPHERAL_DEGREES = 10;
 const LOW_MEMORY_PERIPHERAL_DETAIL = 0.25;

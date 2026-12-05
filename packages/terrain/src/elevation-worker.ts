@@ -53,6 +53,8 @@ export interface ElevationStageTiming {
 export interface ElevationWorkerOptions {
   /** Defaults on for geospatial packages; false preserves raw DEM samples. */
   filterElevation?: boolean;
+  /** Decoded height tiles the worker keeps, raw and corrected (default 64). */
+  maxDecodedArchiveTiles?: number;
   onTiming?: (timing: ElevationStageTiming) => void;
   onParentFallback?: (event: TerrainParentFallbackEvent) => void;
   ownsWorker?: boolean;
@@ -99,6 +101,7 @@ type Request =
       descriptor: TerrainPyramidDescriptor;
       parentFallback: boolean;
       filterElevation?: boolean;
+      maxDecodedArchiveTiles?: number;
     }
   | { kind: 'prepare'; id: number; address: TerrainPyramidTileAddress; resolution: number }
   | { kind: 'field'; id: number; address: TerrainPyramidTileAddress }
@@ -226,6 +229,9 @@ export function installTerrainElevationWorker(port: ElevationWorkerLike): void {
       source = createTerrainPackagePyramidHeightSource(request.pkg, descriptor, archive, {
         ...(request.filterElevation !== undefined
           ? { filterElevation: request.filterElevation }
+          : {}),
+        ...(request.maxDecodedArchiveTiles !== undefined
+          ? { maxDecodedArchiveTiles: request.maxDecodedArchiveTiles }
           : {}),
         parentFallback: request.parentFallback,
         onParentFallback: (event) => send({ kind: 'fallback', event }),
@@ -478,6 +484,9 @@ export function createTerrainElevationWorkerSource(
     descriptor,
     parentFallback: options.parentFallback !== false,
     ...(options.filterElevation !== undefined ? { filterElevation: options.filterElevation } : {}),
+    ...(options.maxDecodedArchiveTiles !== undefined
+      ? { maxDecodedArchiveTiles: options.maxDecodedArchiveTiles }
+      : {}),
   } satisfies Request);
   const request = (
     message: (id: number) => Request,

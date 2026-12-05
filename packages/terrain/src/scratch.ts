@@ -13,15 +13,55 @@
  * used again, and must own its whole buffer (a view, or an array whose buffer was transferred, is
  * ignored). The pool keeps at most `SCRATCH_POOL_BYTES`, dropping the smallest arrays first:
  * large ones are the costly ones to grow again. One pool per realm (the page, each worker).
+ *
+ * An array the pool does not keep (too large, or dropped for room) has its bytes freed on the
+ * spot, by detaching its buffer. Left to the collector, WebKit holds a dropped typed array's
+ * storage until it sweeps the heap block its header lives in, which can be long: in a test,
+ * 300 MB of dropped `Float32Array`s was still held 16 s and several collections later, while
+ * `buffer.transfer(0)` gave it back at once. That is safe here because the pool is the arrays'
+ * only owner. It is not safe for a tile's geometry at eviction, which was tried: some of those
+ * arrays are read again, and tiles then stayed loading.
  */
+
+/** Free a dropped array's bytes now (`ArrayBuffer.prototype.transfer`, where the engine has it). */
+function releaseBytes(array: ScratchArray): void {
+  const buffer = array.buffer as ArrayBufferLike & { transfer?: (length?: number) => ArrayBuffer };
+  if (typeof SharedArrayBuffer !== 'undefined' && buffer instanceof SharedArrayBuffer) return;
+  if (array.byteOffset !== 0 || array.byteLength !== buffer.byteLength) return;
+  try {
+    buffer.transfer?.(0);
+  } catch {
+    // Not detachable: the collector has it.
+  }
+}
 
 type ScratchArray = Float32Array | Float64Array | Int32Array | Uint32Array | Uint16Array;
 type ScratchType<T extends ScratchArray> = new (length: number) => T;
 
-/** Most bytes the pool holds. */
-export const SCRATCH_POOL_BYTES: number = 32 * 1024 * 1024;
+/**
+ * Most bytes the pool holds: 32 MiB in a worker, where the building is done, and 4 MiB on a page.
+ * The page builds little (building shells, street fitting), and what a pool holds there is live
+ * data on the thread whose heap WebKit sizes at about 2.3 times its live data: over Seattle the
+ * page's pool sat at 22 MiB, worth about 50 MB of an iPhone's footprint, to save a few MiB a
+ * second of garbage.
+ */
+export const SCRATCH_POOL_BYTES: number = (typeof document === 'undefined' ? 32 : 4) * 1024 * 1024;
+let poolLimit = SCRATCH_POOL_BYTES;
 /** An array larger than this is not kept: one giant must not push out the working set. */
-const LARGEST_KEPT_BYTES = 12 * 1024 * 1024;
+let largestKept = Math.min(12 * 1024 * 1024, poolLimit / 2);
+
+/**
+ * Change how much this realm's pool keeps (default `SCRATCH_POOL_BYTES`). What a pool holds is
+ * live data to the collector, and WebKit sizes a worker's heap at about twice its live data: the
+ * one worker of a page short of memory keeps 8 MiB (earth's shared worker entry), not 32.
+ */
+export function setScratchPoolBytes(bytes: number): void {
+  if (!(bytes >= 0) || !Number.isFinite(bytes))
+    throw new RangeError('scratch pool size must be a finite number of bytes, zero or more');
+  poolLimit = bytes;
+  largestKept = Math.min(12 * 1024 * 1024, poolLimit / 2);
+  while (pooledBytes > poolLimit && pooledCount > 0) dropSmallest();
+}
 /** Arrays smaller than this cost less to allocate than to track. */
 const SMALLEST_KEPT_BYTES = 4096;
 const MOST_KEPT = 128;
@@ -74,19 +114,19 @@ function dropSmallest(): void {
   pooled.delete(dropped);
   pooledBytes -= dropped.byteLength;
   pooledCount--;
+  releaseBytes(dropped);
 }
 
 /** Give a working array back. The caller must not touch it again. */
 export function releaseScratch(array: ScratchArray): void {
   const bytes = array.byteLength;
-  if (
-    bytes < SMALLEST_KEPT_BYTES ||
-    bytes > LARGEST_KEPT_BYTES ||
-    array.byteOffset !== 0 ||
-    bytes !== array.buffer.byteLength ||
-    pooled.has(array)
-  )
+  if (pooled.has(array) || bytes < SMALLEST_KEPT_BYTES) return;
+  if (array.byteOffset !== 0 || bytes !== array.buffer.byteLength) return;
+  if (bytes > largestKept) {
+    // Too large to keep, and the caller is done with it: its bytes go now.
+    releaseBytes(array);
     return;
+  }
   const type = array.constructor as ScratchType<ScratchArray>;
   let pool = pools.get(type);
   if (pool === undefined) {
@@ -97,7 +137,7 @@ export function releaseScratch(array: ScratchArray): void {
   pooled.add(array);
   pooledBytes += bytes;
   pooledCount++;
-  while (pooledBytes > SCRATCH_POOL_BYTES || pooledCount > MOST_KEPT) dropSmallest();
+  while (pooledBytes > poolLimit || pooledCount > MOST_KEPT) dropSmallest();
 }
 
 /** What the pool holds now. */
@@ -107,6 +147,7 @@ export function scratchPoolStats(): { bytes: number; arrays: number } {
 
 /** Empty the pool (tests, and a host that wants the memory back). */
 export function clearScratchPool(): void {
+  for (const pool of pools.values()) for (const array of pool) releaseBytes(array);
   pools.clear();
   pooledBytes = 0;
   pooledCount = 0;
