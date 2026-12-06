@@ -1070,6 +1070,12 @@ Worth adding next:
 ## Backlog
 
 - Aircraft draw calls: consolidate static detail by material in the per-aircraft builders.
+- Flaps and ailerons built with `wing()` (Cessna 172S and others) close both the structure and
+  the moving surface to a knife edge at the hinge, which reads as a groove along the trailing
+  edge, and a flat cap ends the tip. The PA-28-180 moved to `airfoil()` and `skin()` in
+  `aircraft/mesh-kit.mjs`: one section across the hinge, rounded noses in a flat rear spar, a
+  closed tip, and ribs square to the dihedral so the surfaces turn about their own hinge lines.
+  Port the other light aircraft the same way.
 - Elephants are blocky; birds at rest could use more shape.
 - Figures: a skirt shows specks of thigh at the highest knee lift of a run and slivers of seat
   from a rear three-quarter view when seated; long hair and a ponytail twist where a look-at

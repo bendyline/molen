@@ -327,7 +327,7 @@ export async function preparePython(
 }
 
 /** End a job and every process it started. */
-function stopJob(child) {
+export function stopJob(child) {
   // Windows: hidden jobs have no console, so Ctrl+C reaches only the build. A Node process
   // that is killed takes the processes it started with it (libuv puts them in a job object).
   if (process.platform === 'win32') child.kill();
@@ -336,7 +336,16 @@ function stopJob(child) {
     try {
       process.kill(-child.pid, 'SIGTERM');
     } catch (error) {
-      if (error.code !== 'ESRCH') throw error;
+      if (error.code === 'ESRCH') return;
+      // macOS says EPERM, not ESRCH, for a group whose members have all exited and are not yet
+      // reaped: a job that finished a moment before the build was stopped. Signalling the job
+      // itself tells that apart from one this process really may not signal.
+      if (error.code !== 'EPERM') throw error;
+      try {
+        process.kill(child.pid, 'SIGTERM');
+      } catch (direct) {
+        if (direct.code !== 'ESRCH') throw direct;
+      }
     }
   }
 }

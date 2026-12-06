@@ -303,6 +303,143 @@ export function wing(d, stations, material, thickness = 0.06) {
       0,
     ]);
 }
+/**
+ * NACA 65(2)-415, the PA-28's section: upper and lower ordinates as fractions of chord at chord
+ * fractions `u` from the leading edge (65-015 thickness on the a = 1 mean line for cl 0.4).
+ */
+export const NACA_65_415 = Object.freeze({
+  u: [0, 0.005, 0.0125, 0.025, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+  upper: [
+    0, 0.0122, 0.0195, 0.0274, 0.0398, 0.0572, 0.0794, 0.0923, 0.0981, 0.0968, 0.0878, 0.0726,
+    0.053, 0.0306, 0,
+  ],
+  lower: [
+    0, -0.0102, -0.0152, -0.02, -0.0271, -0.0365, -0.0476, -0.0534, -0.0552, -0.0527, -0.0449,
+    -0.0338, -0.0212, -0.0099, 0,
+  ],
+});
+/**
+ * One airfoil shared by a wing's fixed structure and the flaps and ailerons behind it, so the
+ * skin runs on across each hinge. (`wing()` closes every part to a knife edge, which pinches the
+ * skin to nothing on both sides of a hinge and reads as a groove.) A station is
+ * `{ x, y, front, back, upper = 1, lower = 1 }`: the chord line at height y from the leading edge
+ * (`front`) to the trailing edge of the whole section (`back`, control surface included), with
+ * the ordinates drawn toward the camber line by `upper` and `lower` where a tip closes. Rings
+ * are 3D point loops for `skin()`; every station of one skin must use the same cut.
+ */
+export function airfoil(table = NACA_65_415) {
+  const lerp = (values, u) => {
+    let i = 1;
+    while (i < table.u.length - 1 && table.u[i] < u) i++;
+    const t = (u - table.u[i - 1]) / (table.u[i] - table.u[i - 1]);
+    return values[i - 1] + (values[i] - values[i - 1]) * t;
+  };
+  const inside = (a, b) => table.u.filter((u) => u > a + 1e-6 && u < b - 1e-6);
+  /** Skin point at chord fraction u, on the upper (side > 0) or lower surface. */
+  const point = (s, u, side) => {
+    const up = lerp(table.upper, u),
+      low = lerp(table.lower, u),
+      camber = (up + low) / 2,
+      ordinate =
+        side > 0
+          ? camber + (up - camber) * (s.upper ?? 1)
+          : camber + (low - camber) * (s.lower ?? 1);
+    return [s.x, s.y + ordinate * Math.abs(s.front - s.back), s.front + (s.back - s.front) * u];
+  };
+  /** Centre and radius of a control surface's rounded nose at chord fraction u (its hinge). */
+  const hinge = (s, u) => {
+    const top = point(s, u, 1),
+      bottom = point(s, u, -1);
+    return {
+      at: [s.x, (top[1] + bottom[1]) / 2, top[2]],
+      radius: (top[1] - bottom[1]) / 2,
+    };
+  };
+  return {
+    point,
+    hinge,
+    /** Fixed structure from the leading edge to chord fraction `to`, short of 1 ending in a flat
+     * rear spar face for a control surface's nose to sit against. */
+    structure(s, to = 1) {
+      const mid = inside(0, to);
+      return [
+        point(s, 0, 1),
+        ...mid.map((u) => point(s, u, 1)),
+        ...(to < 1 ? [point(s, to, 1), point(s, to, -1)] : [point(s, 1, 1)]),
+        ...[...mid].reverse().map((u) => point(s, u, -1)),
+      ];
+    },
+    /** What lies behind chord fraction `from`: a moving surface's nose is rounded about its hinge
+     * so it stays inside the structure's spar as it deflects; fixed trailing edge stays flat. */
+    trailing(s, from, nose = true) {
+      const mid = inside(from, 1),
+        { at, radius } = hinge(s, from),
+        ahead = Math.sign(s.front - s.back);
+      return [
+        point(s, from, 1),
+        ...(nose
+          ? [60, 30, 0, -30, -60].map((degrees) => {
+              const a = (degrees * Math.PI) / 180;
+              return [s.x, at[1] + radius * Math.sin(a), at[2] + ahead * radius * Math.cos(a)];
+            })
+          : []),
+        point(s, from, -1),
+        ...mid.map((u) => point(s, u, -1)),
+        point(s, 1, 1),
+        ...[...mid].reverse().map((u) => point(s, u, 1)),
+      ];
+    },
+  };
+}
+/**
+ * Loft rings of 3D points (equal length, in order along the span) into one surface, shaded
+ * smooth within `crease` degrees. Each panel faces out of its ring (by the ring's Newell normal),
+ * so a ring may collapse to a line (a closed tip) or leave its plane (a root fitted to a
+ * fuselage). Caps are flat and hard-edged.
+ */
+export function skin(d, rings, material, { caps = [true, true], crease = 60 } = {}) {
+  const V = (p) => new T.Vector3(...p),
+    count = rings[0].length,
+    parts = [],
+    target = { add: (geometry) => parts.push(geometry) };
+  const normals = rings.map((ring) =>
+    ring.reduce((n, p, j) => n.add(V(p).cross(V(ring[(j + 1) % count]))), new T.Vector3()),
+  );
+  for (let i = 0; i < rings.length - 1; i++) {
+    const k = normals[i].lengthSq() >= normals[i + 1].lengthSq() ? i : i + 1;
+    for (let j = 0; j < count; j++) {
+      const next = (j + 1) % count;
+      let edge = V(rings[k][next]).sub(V(rings[k][j]));
+      if (edge.lengthSq() < 1e-14)
+        edge = V(rings[2 * i + 1 - k][next]).sub(V(rings[2 * i + 1 - k][j]));
+      quad(
+        target,
+        rings[i][j],
+        rings[i + 1][j],
+        rings[i + 1][next],
+        rings[i][next],
+        material,
+        edge.cross(normals[k]).toArray(),
+      );
+    }
+  }
+  const merged = mergeGeometries(parts);
+  d.add(smoothSurface(merged, crease), material);
+  merged.dispose();
+  for (const geometry of parts) geometry.dispose();
+  const centroid = (ring) =>
+    ring.reduce((c, p) => c.add(V(p)), new T.Vector3()).multiplyScalar(1 / count);
+  if (caps[0]) sheet(d, rings[0], material, centroid(rings[0]).sub(centroid(rings[1])).toArray());
+  if (caps[1])
+    sheet(
+      d,
+      rings.at(-1),
+      material,
+      centroid(rings.at(-1))
+        .sub(centroid(rings.at(-2)))
+        .toArray(),
+    );
+}
 export function cleanGeometry(root) {
   root.traverse((object) => {
     if (!object.isMesh) return;

@@ -46,6 +46,7 @@ none of this shows on a desktop or on Android. Judge by WebKit's footprint, neve
 | Each heap is sized from its live data. Below a quarter of the limit (384 MiB on this phone) JavaScriptCore lets a heap double before a full collection; above it, grow by half | Page capacity 880 MiB over 262 MiB live (open ocean); 1.0 to 1.25 GB over 600 (Seattle) | A megabyte of live data costs one and a half to two of footprint, on every thread |
 | The heap does not shrink back. Blocks hold live and dead cells together and are never compacted | 12 s into a Seattle arrival the JavaScript heaps held 1.57 GiB of blocks (50,266) | Garbage made while the heap grows sets the footprint for the session: "a load that peaks high stays high" |
 | Every worker is its own heap, with its own compiled code, its own copy of what it is sent, and its own garbage | A worker per role: 2.4 GB loading, 1.5 GB settled. One shared worker: 1.5 and 1.0 | One worker for every role |
+| A `Worker`'s heap is in the page's process. A `SharedWorker`'s need not be | On the phone a dedicated worker that allocated 1,792 MB got the page's process ended; a `SharedWorker` took 1,184 MB beside a page holding 1,088 MB, and the page lived | The one worker as a `SharedWorker` where the page has a limit |
 | Parsed JSON is large: objects carry no compressed pointers | A 16 MB types document: +145 MiB, against 26 MiB in Chromium | Parse less, and not in every worker |
 | A typed array made by length (`new Float32Array(n)`, over about 1 KB) keeps its storage until the collector sweeps the block its header is in | 300 MiB of dropped arrays still held 12 to 16 s and several collections later. Made over an explicit `ArrayBuffer`: freed within 2 s. Detached (`buffer.transfer(0)`): freed at once | Reuse working arrays, and detach the ones dropped |
 | Typed-array storage counts toward the heap size the collector paces itself by | — | Live vertex data also raises how much garbage the heap tolerates |
@@ -111,6 +112,85 @@ Do not go further and run generation on the page's thread. With no workers the s
 1.2 GB and settled at 0.7 GB, and it was unusable: with the thread slowed four times, generation on
 the page stalled it 22 times in 70 s, the worst for 1.7 s, against twice for 0.3 s in a worker.
 On the phone the view locked up for seconds at a time.
+
+### The worker in a process of its own
+
+iOS counts each process against its own limit, and a `Worker` lives in the page's process. So
+the worker's term of the model, twice its live data and far more while a place loads, is spent
+out of the page's 1.5 GB.
+
+A `SharedWorker` is the one kind of worker WebKit will run somewhere else. `workers.shared` may
+return one, made from the same file:
+
+```ts
+workers: {
+  shared: (name) =>
+    new SharedWorker(new URL('./shared.worker.ts', import.meta.url), { type: 'module', name }),
+}
+```
+
+The view asks for its roles over the worker's port, asks it to close when the view is disposed (a
+page cannot terminate a `SharedWorker`), and names each one it starts, so that a view mounted
+after another never joins the worker the old one is closing. Pass the `name` on.
+
+An iOS web view runs such a worker in a process of its own, and that process is counted by
+itself. On the iPhone 14 Pro Max (iOS 27.2, a test app with a web view on `capacitor://localhost`,
+2026-12-05), each case allocating until something gave:
+
+| Who allocated | What happened |
+| --- | --- |
+| The page | Its process was ended at 1,600 MB |
+| A `Worker` | The page's process was ended, at 1,792 MB in the worker |
+| A `SharedWorker`, the page holding nothing | The worker stopped answering at 1,184 MB. The page lived |
+| A `SharedWorker`, the page holding 1,088 MB | The worker stopped answering at 1,184 MB again. The page lived and still held its 1,088 MB: 2,272 MB between the two |
+| A second web view, the first holding 1,088 MB | The second's process was ended at 1,504 MB. The first still held its 1,088 MB |
+
+So the worker's process has a ceiling of its own, lower than a page's (about 1.2 GB against 1.5
+to 1.6), and reaching it costs the page nothing but the worker.
+
+Where the worker runs depends on the page's origin:
+
+| Where | The `SharedWorker` runs | What it can reach |
+| --- | --- | --- |
+| An iOS web view on a custom-scheme origin, as a Capacitor app is (`capacitor://localhost`; the phone above, and the iOS 26.5 simulator) | In a content process of its own | Only its ports. `fetch`, `importScripts`, static and dynamic `import` and `indexedDB.open` all fail (simulator), and none of them reaches the app's scheme handler |
+| Desktop WebKit on an `http` origin (Playwright's build) | In the page's process | Everything a `Worker` can |
+
+So in a Capacitor app the worker is sealed: one file, and every byte through the page. The
+shared worker already works that way. With `fetch`, `importScripts`, `XMLHttpRequest` and
+IndexedDB taken away from it in desktop WebKit, the view arrived over Seattle from a cold profile
+(material bakes included) and toured the city, and the worker had asked for none of them. A
+bundler must emit the entry as one file with nothing left to import; Vite's production build does
+(2.7 MB before minifying), its development server does not, and there the worker fails to start.
+
+What crosses between the two processes is copied, a transfer included: 32 MiB out and back took
+22 ms in the simulator, and a 4 MiB array crossed one role's port and came back whole.
+
+Three things a `Worker` never needed:
+
+- **The worker can be lost without a word.** The system can end its process, and a page hears
+  nothing. The view asks it every 2 s whether it is there; after 15 checks in a row with no
+  answer (only counted while the page itself runs) every role's work in flight fails, and the
+  host is told through `onError` with the context `shared worker`. So is a worker whose script
+  fails to start, and one that raises an error nothing in it caught (a page hears a `Worker`'s as
+  an `error` event; a `SharedWorker`'s is posted back by the entry). Mount a new view then, with
+  a `Worker` this time: a worker that could not start in its own process will not start there
+  for the next view either.
+- **Its unhandled rejections are written to the page's console**, since no inspector shows a
+  worker's own on a phone.
+- **Offer it where the limit is, and where it was measured.** Elsewhere it costs the copies and
+  buys nothing: Android's web view has no `SharedWorker` and no fixed limit, a desktop has no
+  limit, and desktop WebKit keeps the worker in the page's process on an `http` origin. Safari on
+  a phone was not measured.
+
+Not measured yet: the Earth view itself on a phone with its worker outside. That means the
+page's footprint over a city, what the copies cost a load, whether an arrival can take the
+worker's own process to its 1.2 GB (its heap has been seen at 0.5 to 1.2 GB while a place loads,
+before the last round of work), and what becomes of that process while the app is in the
+background. By the model the page should peak at about 1.5 × its live data + 250 MB, which is
+190 to 250 MB less over Seattle once settled and more during an arrival. Nor has the view been
+run in an iOS web view on a custom-scheme origin with the worker sealed for real, only with the
+seal imitated in desktop WebKit; a host should treat a view that shows no ground as a worker
+that failed.
 
 ### Working arrays are pooled and detached
 
@@ -184,6 +264,91 @@ A Galaxy S26 measured about 60 frames a second over Seattle before the first two
 after (single runs of two later builds, on a cool phone; the same phone read 39 when hot after two
 hours of use, so measure it cool).
 
+## Memory WebKit holds and does not use
+
+Most of a page's footprint after a few minutes is memory WebKit has freed and kept. In desktop
+WebKit over Seattle a heap snapshot showed 283 MiB live on the page, while `footprint -p` put
+1.9 GB of the process's 2.1 GB in dirty "WebKit Malloc" regions. The engine's own count of what
+it holds therefore says little about how close the page is to its limit, and no API says more:
+the page cannot read its footprint or its limit, and an app can read only its own process.
+
+WebKit gives that memory back when the page is about to be suspended. On the phone (iPhone 14 Pro
+Max, the worker in its own process):
+
+| Moment | Page process |
+| --- | --- |
+| Two minutes into a flight over Seattle | 1,142 MB |
+| Ten seconds after the app went to the background | 694 MB |
+| Back in the app, a 2D map panel opened over the view, panned and zoomed | 1,184 MB at most; the page lived |
+
+Before that release, the same panel ended the page every time: the panel's map costs about 0.5 GB
+on the phone while its tiles decode, and 1,142 + 0.5 GB is past the limit.
+
+What triggers the release:
+
+| Trigger | Desktop WebKit | iPhone |
+| --- | --- | --- |
+| The Darwin notification `org.WebKit.lowMemory` (`notifyutil -p` on a Mac, `devicectl device notification post` to a phone) | 1,237 MB → 775 MB in 2 s, and 620 to 650 MB through later tours; a 63 to 73 ms frame gap | Nothing (1,065 MB before, 1,088 and 1,170 MB after) |
+| The app going to the background | — | 1,142 MB → 694 MB within 8 s |
+| The web view taken out of its window for about 1.7 s, its media suspended, a still picture in its place | — | 1,241 MB → 922 MB |
+
+So a native host can ask for it: take the web view off screen for a moment. The page sees
+`visibilitychange` to hidden and back, with its timers and frames stopped in between. Good
+moments are ones that can bear a still picture and are followed by a burst of allocation:
+
+- **A panel of the host's own opening over the view**, which the host is pausing the view for
+  anyway.
+- **Before mounting a view after another** (a far jump on a fresh view, a remount).
+- **A re-anchor**, between dropping one frame of ground and building the next. The view does not
+  know how to ask a host's app, so it calls `relieveMemory` (an `EarthViewOptions` hook) there
+  and waits for it.
+
+It is not a gauge. After a release the footprint is close to what the page uses, which the
+engine can count, so a budget sized from a measured footprint becomes possible; that has not
+been built.
+
+## A freeze that is not memory: WebGL queries
+
+A page can also stop for good with nothing killed: the picture freezes, taps do nothing, and
+after a switch to another app and back the web view is white. That is not the memory limit. It is
+a deadlock inside WebKit, and `gl.endQuery()` sets it up.
+
+`WebGL2RenderingContext.endQuery` holds the context's object-graph lock while it queues a
+microtask, and queuing one allocates. If that allocation starts a garbage collection, the
+collector's helper threads mark the WebGL context, wait for the same lock, and the main thread
+waits for them. From a sysdiagnose of a frozen page (iPhone 14 Pro Max, iOS 27.2.1, WebKit
+8625.2.8; its process at 1,191 MB of a 1,536 MB limit, the main thread parked for 225 s):
+
+| Thread | Stack, outermost first |
+| --- | --- |
+| Main | `requestAnimationFrame` callback → `WebGL2RenderingContext::endQuery` → `EventLoopTaskGroup::queueMicrotask` → `JSMicrotaskDispatcher::create` → `LocalAllocator::allocateSlowCase` → `Heap::collectInMutatorThread` → `Heap::runTaskInParallel` → parked |
+| Heap Helper Thread | `SlotVisitor::drainFromShared` → `WebGL2RenderingContext::addMembersToOpaqueRoots` → `WebGLRenderingContextBase::addMembersToOpaqueRoots` → `Lock::lockSlow` → parked |
+
+Every `endQuery` is a small chance of it. The marker layer ended an occlusion query around each
+marker's draw (a host with a hundred pins: a hundred chances a frame) and the GPU frame timer one
+a sampled frame, so a phone met it within minutes, most often while a place loaded or the view
+re-anchored, when collections come thickest.
+
+So in WebKit the client ends no query (`packages/client/src/three/webgl-queries.ts`,
+`webglQueriesSafe()`):
+
+- **Markers** are still hidden by the depth test as they draw, but `markerScreenPosition().occluded`
+  stays absent, as it does on any renderer without occlusion queries: a host's callout for a pin
+  behind a hill is not told so, and a tap there picks the pin.
+- **The GPU frame timer** is not created; automatic quality goes by frame time alone.
+
+A page cannot detect or recover from the freeze, so anything else that ends a WebGL query in
+WebKit (a host's own code, another library) brings it back.
+
+**Catching one.** While the page is still frozen and in front, `xcrun devicectl device
+sysdiagnose --device <id>` (it asks a person to accept a privacy notice) writes an archive whose
+`spindump-nosymbols.txt` has every thread of the page's process (`WebContentExtension`, the one
+with the large footprint). Its frames are addresses: open Xcode's device window once so it copies
+the phone's symbols to `~/Library/Developer/Xcode/iOS DeviceSupport/<model> <version>/`, then
+`atos -o <that>/arm64e/Symbols/System/Library/PrivateFrameworks/WebCore.framework/WebCore -arch
+arm64e -l <WebCore's load address from the report's Binary Images> <addresses>`, and likewise for
+JavaScriptCore.
+
 ## The first load
 
 Separate from memory: on the phone the view once sat on its loading screen for more than five
@@ -205,8 +370,11 @@ every range read after a zip's first.
 The measurements came from one host, Qualla (a website and a Capacitor app for iOS and Android).
 What it had to do applies to any host:
 
-- **Offer the shared worker**, and do not pass a `memoryBudget` larger than the profile's without
-  measuring. Qualla passes 64 MiB on touch-first devices: over Seattle in orbit that held 490 MiB
+- **Offer the shared worker**, as a `SharedWorker` in an iOS or iPadOS app whose pages are on a
+  custom-scheme origin (see "The worker in a process of its own") and a `Worker` elsewhere. Fall
+  back to the `Worker` for the rest of the page's life when the view reports `shared worker`
+  through `onError`, or shows no ground. Do not pass a
+  `memoryBudget` larger than the profile's without measuring. Qualla passes 64 MiB on touch-first devices: over Seattle in orbit that held 490 MiB
   live against 650 at 128, with the same tiles drawn.
 - **Cap automatic quality where memory is short.** Economy (`maxQualityLevel: 0`) held 150 MiB
   less live data over Seattle than Low. The view is plainer: soft ground, plain building shells.
@@ -311,9 +479,10 @@ Pitfalls met:
 - **Content documents are parsed on the page and again in the worker**: fonts, route shields,
   building styles. The worker also builds 12 MiB of schemas it barely uses.
 - **The aircraft's ground contacts allocate every step** (33 points a wheel, in fresh arrays).
-- **The page cannot ask for a collection or read its limit.** Nothing in a web view exposes
-  either. Whether the `com.apple.developer.kernel.increased-memory-limit` entitlement reaches the
-  page process is untested.
+- **The page cannot read its limit or its footprint**, and cannot ask for a collection; an app
+  can have WebKit release what it holds (see "Memory WebKit holds and does not use"). Whether
+  the `com.apple.developer.kernel.increased-memory-limit` entitlement reaches the page process
+  is untested.
 - **A newer or larger iPhone may have more room.** The profile cannot tell: no iPhone reports its
   memory to a page.
 - **Not measured**: Safari on a real iPhone (as opposed to a web view), and the depth path on

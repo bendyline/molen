@@ -6,6 +6,7 @@
 
 import type { InputMap } from '../input';
 import { NAVIGATION_ACTIONS } from './input-source';
+import { preventTextSelection } from './no-select';
 
 export interface TouchStickOptions {
   /** Knob travel radius in CSS pixels (default 56). */
@@ -162,9 +163,9 @@ export function createTouchJoystick(
     background: 'rgba(255, 255, 255, 0.16)',
     border: '2px solid rgba(255, 255, 255, 0.45)',
     touchAction: 'none',
-    userSelect: 'none',
     zIndex: '2',
   });
+  preventTextSelection(root);
   const knob = document.createElement('div');
   Object.assign(knob.style, {
     position: 'absolute',

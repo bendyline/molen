@@ -1,6 +1,8 @@
 /** Build/check aggregate runtime indexes from copyable logical source bundles. */
 import { execFileSync } from 'node:child_process';
+import { closeSync, mkdtempSync, openSync, rmSync, writeFileSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { liverySchema, validate } from '@bendyline/molen-schema';
@@ -36,6 +38,42 @@ for (const [id, entry] of Object.entries(liveryRoles)) {
   if (!checked.success) throw new Error(`Invalid livery roles for ${id}: ${checked.error.message}`);
 }
 const biome = resolve(packageRoot, 'node_modules/@biomejs/biome/bin/biome');
+// The largest catalog (aircraft) formats in about 4 s; the timeout is a backstop for a hung Biome.
+const formatTimeoutMs = 120_000;
+
+/** Biome's formatting of `input`, given to it as stdin with `path` naming the file it stands for. */
+function runBiomeFormat(input, path) {
+  // Biome reads its stdin from a temporary file, not from a pipe Node writes into (execFileSync's
+  // `input`). In full parallel builds that piped hand-off sometimes never delivered end-of-input:
+  // Biome waited on stdin at 0% CPU for hours. A file always ends.
+  const directory = mkdtempSync(resolve(tmpdir(), 'molen-format-'));
+  try {
+    const inputPath = resolve(directory, 'input.json');
+    writeFileSync(inputPath, input);
+    const stdin = openSync(inputPath, 'r');
+    try {
+      return execFileSync(
+        process.execPath,
+        [biome, 'format', `--files-max-size=${64 * 1024 * 1024}`, '--stdin-file-path', path],
+        {
+          stdio: [stdin, 'pipe', 'inherit'],
+          encoding: 'utf8',
+          maxBuffer: 64 * 1024 * 1024,
+          timeout: formatTimeoutMs,
+        },
+      );
+    } finally {
+      closeSync(stdin);
+    }
+  } catch (error) {
+    if (error.code !== 'ETIMEDOUT') throw error;
+    throw new Error(`Formatter hung on ${path} for ${formatTimeoutMs / 1000}s; rerun the build`, {
+      cause: error,
+    });
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
 
 function formatJson(value, path) {
   // Livery shape outlines stay on one line each (livery-json.mjs); Biome formats the rest. The
@@ -43,11 +81,7 @@ function formatJson(value, path) {
   // Biome measures the expanded input (JSON.stringify with indentation, about 1.7x the formatted
   // file), so its stdin limit is higher than biome.json's 16 MiB limit for files on disk.
   const formatted = stringifyWithCompactOutlines(value, (input) => {
-    const text = execFileSync(
-      process.execPath,
-      [biome, 'format', `--files-max-size=${64 * 1024 * 1024}`, '--stdin-file-path', path],
-      { input, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
-    );
+    const text = runBiomeFormat(input, path);
     // Biome can skip oversized/ignored stdin with exit code 0. Never replace a catalog with
     // empty output; preserve the previous file and surface an actionable generation failure.
     if (!text.trim()) throw new Error(`Formatter produced no JSON for ${path}`);

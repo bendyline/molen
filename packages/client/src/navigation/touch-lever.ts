@@ -4,6 +4,8 @@
 // rectangle that capture their own pointer (two thumbs work two controls at once) and report
 // values; the host draws the control (the vehicle console draws the vehicle's own lever in 3D).
 
+import { preventTextSelection } from './no-select';
+
 export interface TouchLeverOptions {
   /** Screen axis the thumb moves along: `'y'` (up is more, the default) or `'x'` (right is more). */
   axis?: 'x' | 'y';
@@ -128,10 +130,9 @@ function bindZone(
   Object.assign(element.style, {
     position: 'absolute',
     touchAction: 'none',
-    userSelect: 'none',
-    webkitUserSelect: 'none',
     pointerEvents: 'auto',
   });
+  preventTextSelection(element);
   container.append(element);
   let pointer: number | undefined;
   const end = (): void => {

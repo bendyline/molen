@@ -418,8 +418,10 @@ export {
   sailTrimTarget,
 } from './client/sail-trim';
 export {
+  type CreateSharedEarthWorker,
   type EarthWorkerRole,
   type SharedEarthWorkers,
+  type SharedEarthWorkersOptions,
   sharedEarthWorkers,
 } from './client/shared-workers';
 export {

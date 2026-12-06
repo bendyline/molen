@@ -47,6 +47,7 @@ export {
   navigationInputProfiles,
   type PilotInput,
 } from './navigation/input-source';
+export { preventTextSelection, type StyledSurface } from './navigation/no-select';
 export {
   type NavigationEnvironment,
   type NavigationPose,

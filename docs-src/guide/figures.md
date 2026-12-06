@@ -291,7 +291,9 @@ writes their transform along footways and `speedSource: 'transform'` animates th
 view, whose world steps on the main thread without the figures systems, poses its pedestrians,
 [actors](earth-view.md#actors-companions-and-npcs) and the walker's avatar client-side with the
 same `evaluatePose` from `@bendyline/molen-figures/client` (sitting in vehicle seats with the `eye`
-anchor, and turning heads with `worldToFigure` look targets). Cycle drivers use a `pelvis`
+anchor, and turning heads with `worldToFigure` look targets). An anchored figure's look target is
+measured from its anchor, and the anchor holds the body: a passenger turning to the driver turns
+only the neck and head, staying in the seat. Cycle drivers use a `pelvis`
 anchor and `cycleRiderPose(vehicle, state, seat)` to reach the handlebars and pedals; the kernel,
 figure kind and Earth avatar share that contact solver.
 

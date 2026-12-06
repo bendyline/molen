@@ -1,0 +1,25 @@
+export {
+  type MirrorTarget,
+  SceneMirror,
+  type SceneMirrorOptions,
+} from './mirror.js';
+export {
+  CameraFlag,
+  ComponentType,
+  FogKind,
+  MAGIC,
+  MaterialFlag,
+  MaterialKind,
+  MeshFlag,
+  Op,
+  Semantic,
+  type StreamAttribute,
+  type StreamDraw,
+  type StreamEnvironment,
+  type StreamGeometry,
+  type StreamMaterial,
+  type StreamMesh,
+  type StreamTexture,
+  StreamWriter,
+  VERSION,
+} from './protocol.js';

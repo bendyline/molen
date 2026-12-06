@@ -2,8 +2,10 @@
 // zoom, two-finger twist, and taps. Listeners attach to the element you pass (a canvas), never
 // to window, so a host page keeps full control of its own input.
 
+import { preventTextSelection, type StyledSurface } from './no-select';
+
 /** The slice of a DOM element the gesture tracker needs; tests pass a fake. */
-export interface NavigationPointerSurface {
+export interface NavigationPointerSurface extends StyledSurface {
   addEventListener(
     type: string,
     listener: (event: Event) => void,
@@ -121,6 +123,9 @@ export class NavigationPointer {
     this.listen('lostpointercapture', (event: NavigationPointerEvent) => this.up(event, false));
     this.listen('wheel', (event: NavigationWheelEvent) => this.wheel(event), { passive: false });
     this.listen('contextmenu', (event: { preventDefault?(): void }) => event.preventDefault?.());
+    // A long press or drag on the scene steers it: it must not select the canvas (iOS tints it
+    // blue and offers "Copy | Look Up").
+    preventTextSelection(surface);
   }
 
   /** Drop the accumulated gestures and return them. Call once per frame. */

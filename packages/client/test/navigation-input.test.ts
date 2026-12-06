@@ -64,6 +64,16 @@ const pointer = (pointerId: number, clientX: number, clientY: number, extra = {}
 });
 
 describe('navigation pointer gestures', () => {
+  it('keeps presses and drags on its surface from selecting it', () => {
+    const surface = Object.assign(new FakeSurface(), { style: { touchAction: 'none' } });
+    new NavigationPointer(surface);
+    expect(surface.style).toEqual({
+      touchAction: 'none',
+      webkitUserSelect: 'none',
+      userSelect: 'none',
+      webkitTouchCallout: 'none',
+    });
+  });
   it('does not select markers with a secondary click or a two-finger gesture', () => {
     const surface = new FakeSurface();
     const gestures = new NavigationPointer(surface, { now: () => 0 });
@@ -621,6 +631,7 @@ describe('virtual inputs and the touch stick', () => {
     const map = new InputMap({ bindings: {} });
     const joystick = createTouchJoystick(root.container as never, map);
     const element = root.created[0] as FakeElement;
+    expect(element.style).toMatchObject({ webkitUserSelect: 'none', webkitTouchCallout: 'none' });
     const thumb = (type: string, up: number): void =>
       element.emit(
         type,

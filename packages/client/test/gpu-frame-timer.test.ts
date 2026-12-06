@@ -83,6 +83,19 @@ describe('GPU frame timer', () => {
     timer?.dispose();
   });
 
+  it('is unavailable in WebKit, where ending a query can freeze the page', () => {
+    // Only WebKit defines GestureEvent (three/webgl-queries.ts).
+    vi.stubGlobal('GestureEvent', class {});
+    try {
+      const { context, gl } = fakeContext();
+      expect(createGpuFrameTimer(context)).toBeUndefined();
+      expect(gl.getExtension).not.toHaveBeenCalled();
+      expect(gl.createQuery).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('bounds outstanding queries and resumes after completed queries are released', () => {
     const { context, gl, state } = fakeContext();
     const timer = createGpuFrameTimer(context, { maxPendingQueries: 2, sampleEveryFrames: 1 });

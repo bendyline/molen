@@ -325,6 +325,12 @@ describe('mountEarthView', () => {
     expect(viewerState.cloudQuality).toBe('medium');
     expect(canvas.tabIndex).toBe(0);
     expect(canvas.style.touchAction).toBe('none');
+    // A long press steering the scene must not select the canvas (iOS's "Copy | Look Up").
+    expect(canvas.style).toMatchObject({
+      webkitUserSelect: 'none',
+      userSelect: 'none',
+      webkitTouchCallout: 'none',
+    });
     expect(errors).toEqual([]);
     view.dispose();
   });

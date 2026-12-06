@@ -857,6 +857,18 @@ export interface EarthViewOptions {
   signal?: AbortSignal;
   /** Tile, layer and content failures (the view keeps running on what loaded). */
   onError?: (error: unknown, context: string) => void;
+  /**
+   * For a host that can make the browser give back memory it has freed and kept. WebKit keeps
+   * most of what a page frees until the page is about to be suspended, so on an iPhone a page's
+   * footprint sits hundreds of megabytes above what it uses; an app can have it released by
+   * taking its web view off screen for a moment (see the WebKit guide, "Memory WebKit holds").
+   *
+   * The view awaits this when it has just dropped a whole frame of ground and is about to build
+   * another (a re-anchor to a far place): the moment the most is held and the most is about to
+   * be asked for. The picture may freeze while it runs. A rejection is ignored, and the view
+   * builds on regardless.
+   */
+  relieveMemory?: () => Promise<unknown>;
 }
 
 /** One rendered frame, for hosts that run their own logic against the view. */
@@ -1843,9 +1855,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   // about 1.5 GB and 1.0 GB with one worker. Making buildings and road surfaces on the page's
   // thread instead saved another 0.15 GB but froze the view: with the thread at a phone's speed,
   // 22 stalls in 70 s of streaming, the worst 1.7 s, against 2 of 0.3 s with them in a worker.
+  // A host may make that one worker a `SharedWorker`, which WebKit runs in a process of its own:
+  // its heap then counts against that process's limit, not the page's. Such a worker can be
+  // ended without the page hearing of it; `sharedEarthWorkers` notices, and the host is told.
   const sharedWorkers =
     lowMemory && options.workers?.shared !== undefined
-      ? sharedEarthWorkers(options.workers.shared)
+      ? sharedEarthWorkers(options.workers.shared, {
+          onLost: (error) => report(error, 'shared worker'),
+        })
       : undefined;
   const workers: EarthViewWorkers | undefined = sharedWorkers ?? options.workers;
   const memoryBudget =
@@ -5393,6 +5410,16 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           recorder?.detach();
           previous.dispose();
           stack = undefined;
+          // Everything the old frame held is garbage now, and a new frame's worth is about to be
+          // allocated beside it: where a host can have the browser give memory back, now is when.
+          if (options.relieveMemory !== undefined) {
+            try {
+              await options.relieveMemory();
+            } catch {
+              // The host could not; build on as before.
+            }
+            if (disposed || sourceAbort.signal.aborted) return;
+          }
           source = selected;
           pkg = streamedPackage(selected.terrain);
           frameLatitude = target.latitude;

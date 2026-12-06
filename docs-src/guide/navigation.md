@@ -231,7 +231,8 @@ with `input.map.defineProfile(name, profile)`. The action names are exported as
 ### Touch
 
 One finger drags to look, two fingers pinch, twist and pan, and a quick tap is reported in `taps`.
-For movement on phones, add the on-screen stick:
+The surface turns off text selection and the long-press callout (`preventTextSelection`), so a held
+thumb steers rather than selecting the canvas. For movement on phones, add the on-screen stick:
 
 ```ts
 import { createTouchJoystick } from '@bendyline/molen-client/navigation';

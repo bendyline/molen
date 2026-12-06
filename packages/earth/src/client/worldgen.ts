@@ -82,8 +82,15 @@ export interface EarthViewWorkers {
    * The view uses it in its low-memory profile (`EarthViewOptions.lowMemory`) in place of the
    * role factories: in WebKit each worker is its own heap, compiled code and garbage, and a
    * worker per role took a phone's page past its memory limit (see `sharedEarthWorkers`).
+   *
+   * It may return a `SharedWorker` made from the same file
+   * (`new SharedWorker(url, { type: 'module', name })`, with the `name` it is called with). An
+   * iOS web view on a custom-scheme origin (a Capacitor app) runs a `SharedWorker` in a process
+   * of its own, so the worker's heap no longer counts against the page's limit there. If the
+   * worker fails to start, throws or stops answering, the view says so through `onError` with
+   * the context `shared worker`, and the host should mount a new view with a `Worker`.
    */
-  shared?: () => Worker;
+  shared?: (name: string) => Worker | SharedWorker;
 }
 
 export interface EarthWorldgen extends WorldgenSemanticRenderers {

@@ -12,6 +12,7 @@
 // marker the scene hides.
 
 import * as THREE from 'three';
+import { webglQueriesSafe } from '../three/webgl-queries';
 
 /** What a marker layer needs from a renderer; `Renderer` satisfies it, tests can fake it. */
 export interface MarkerHost {
@@ -116,8 +117,13 @@ interface MarkerEntry {
   queryPending: boolean;
 }
 
-/** The WebGL2 context behind a three WebGLRenderer, if it can run occlusion queries. */
+/**
+ * The WebGL2 context behind a three WebGLRenderer, if it can run occlusion queries. Never in
+ * WebKit, where ending a query can freeze the page (three/webgl-queries.ts): markers there are
+ * still hidden by the depth test as they draw, and `occluded` stays unknown.
+ */
 function webgl2Of(renderer: unknown): WebGL2RenderingContext | undefined {
+  if (!webglQueriesSafe()) return undefined;
   const three = renderer as { isWebGLRenderer?: boolean; getContext?: () => unknown };
   if (three.isWebGLRenderer !== true || typeof three.getContext !== 'function') return undefined;
   const gl = three.getContext() as Partial<WebGL2RenderingContext> | null;

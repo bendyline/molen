@@ -2,8 +2,9 @@
 
 The vehicle console gives phones and tablets on-screen controls drawn as the vehicle's own. Flying
 a P-51, the stick under your left thumb is the P-51's stick, copied out of its cockpit model and
-tilting as you push; its rudder pedals sit beside it, its throttle at the right edge with a gear
-handle and a flap lever beside that, and its own airspeed and altitude dials between. A car shows
+tilting as you push; its rudder pedals sit beside it (under it when the controls take two rows),
+its throttle at the right edge with a gear handle and a flap lever beside that, and its own
+airspeed and altitude dials between. A car shows
 its steering wheel and pedals, a motorcycle its handlebars, a boat its helm, each with a
 speedometer between. On foot the console is the plain two-circle stick with jump and use buttons;
 pushed more than 70% of the way up, the stick runs, as Shift does.
@@ -135,6 +136,14 @@ for (const button of view.console?.buttons ?? []) {
 Each control captures its own pointer, so the stick and the throttle work at the same time. The
 zones refocus the canvas when touched, so keys keep working on a device with both.
 
+A held pedal or a long drag never selects anything. The console, its controls and the canvas turn
+off text selection and iOS's long-press callout ("Copy | Look Up | Translate"). Text that the host
+draws over the scene, such as its own cards, toolbars and credits, is the host's to guard. Give the
+stage `-webkit-user-select: none; user-select: none; -webkit-touch-callout: none`, and turn
+selection back on for any text field inside it (`-webkit-user-select: text`). Otherwise a long press
+on the scene can pick up the nearest selectable text. `preventTextSelection(element)` from
+`@bendyline/molen-client/navigation` sets those three properties on an element.
+
 ## Tooltips
 
 A mouse or pen resting on a control shows its name, how to work it, and the keys that do the same
@@ -160,7 +169,16 @@ by importance:
 - **A landscape phone** keeps one row. What does not fit waits behind a "more controls" button at
   the top.
 - **A portrait phone or a tablet** (shorter side 600 pixels or more, parts a quarter larger) takes
-  a second row.
+  a second row. Each part in it rests on what stands under it, 4 pixels up (5 on a tablet), not
+  on the tallest part anywhere: dials over the gear handle sit lower than a lever over the
+  throttle.
+- **Stacked under.** Once the controls take more than one row, an item that names another in
+  `under` goes beneath it, the two centered in one column at the other's place: an aircraft's
+  rudder pedals in the bottom-left corner with the stick above them, as in a cockpit. The stick
+  narrows to its touch box (144 pixels) over the pedals, the touch box follows it up, and the
+  rows to its right start past the column. While everything fits in one row, the pedals stay
+  beside the stick; and if stacking would cost an item that goes before the pedals (the
+  throttle, a handle), they stay in the row above instead.
 
 It publishes the room it takes as CSS custom properties on the container, so a page can lay out
 around it:

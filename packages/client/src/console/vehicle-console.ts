@@ -5,6 +5,7 @@
 
 import type { InputMap } from '../input';
 import type { ModelSignals } from '../model-signals';
+import { preventTextSelection } from '../navigation/no-select';
 import { createTouchJoystick, type TouchJoystick } from '../navigation/touch-joystick';
 import {
   createTouchButtonZone,
@@ -147,6 +148,8 @@ export function createVehicleConsole(
     overflow: 'hidden',
     zIndex: '2',
   });
+  // Its wheel, pedals, sticks and buttons take long holds and drags, which must not select.
+  preventTextSelection(root);
   container.append(root);
   const canvas = document.createElement('canvas');
   canvas.className = 'molen-console-strip';

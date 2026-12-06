@@ -54,7 +54,7 @@ describe('touch lever', () => {
 
 const phoneItems: ConsoleLayoutItem[] = [
   { id: 'stick', side: 'left', size: [160, 168], priority: 0 },
-  { id: 'pedals', side: 'left', size: [124, 96], priority: 4 },
+  { id: 'pedals', side: 'left', size: [124, 96], priority: 4, under: 'stick' },
   { id: 'throttle', side: 'right', size: [86, 160], priority: 1 },
   { id: 'gear', side: 'right', size: [62, 120], priority: 2 },
   { id: 'flaps', side: 'right', size: [62, 120], priority: 3 },
@@ -99,6 +99,8 @@ describe('console layout', () => {
     const speed = layout.rects.get('speed');
     const pedals = layout.rects.get('pedals');
     expect(speed && pedals && speed.left > pedals.left + pedals.width).toBe(true);
+    // In one row the pedals stand beside the stick, 4 px off.
+    expect(pedals?.left).toBe(16 + 160 + 4);
   });
   it('opens the drawer as a row of its own above', () => {
     const layout = layoutConsole({ width: 852, height: 393, items: phoneItems, drawerOpen: true });
@@ -131,6 +133,73 @@ describe('console layout', () => {
     expect(layout.rects.get('stick')?.left).toBe(852 - 44 - 16 - 160);
     expect(layout.rects.get('throttle')?.left).toBe(44 + 10);
     expect(layout.stick.bottom).toBe(44);
+  });
+  it('stands the stick above the pedals once it takes two rows, as in a cockpit', () => {
+    const layout = layoutConsole({ width: 430, height: 932, items: phoneItems });
+    const stick = layout.rects.get('stick');
+    const pedals = layout.rects.get('pedals');
+    if (!stick || !pedals) throw new Error('stick and pedals placed');
+    // The pedals in the bottom-left corner, the stick 4 px above them, centered over them and
+    // narrowed to the touch stick's box, which follows it up.
+    expect(pedals.top + pedals.height).toBe(932 - 8);
+    expect(stick.top + stick.height).toBe(pedals.top - 4);
+    expect(stick.left + stick.width / 2).toBe(pedals.left + pedals.width / 2);
+    expect(stick.width).toBe(144);
+    expect(layout.stick).toEqual({ side: 16, bottom: 8 + 96 + 4 + 16, size: 144 });
+    // Everything else stands right of the column, and nothing more is hidden than beside it.
+    for (const [id, rect] of layout.rects)
+      if (id !== 'stick' && id !== 'pedals') expect(rect.left).toBeGreaterThanOrEqual(16 + 144 + 4);
+    const beside = layoutConsole({
+      width: 430,
+      height: 932,
+      items: phoneItems.map(({ under: _, ...item }) => item),
+    });
+    expect(layout.hidden).toEqual(beside.hidden);
+    expect(overlaps(layout.rects)).toEqual([]);
+    expect(layout.left).toBe(16 + 144);
+  });
+  it('rests a row above on what stands under it, not on the tallest part anywhere', () => {
+    const layout = layoutConsole({ width: 430, height: 932, items: phoneItems });
+    const throttle = layout.rects.get('throttle');
+    if (!throttle) throw new Error('throttle placed');
+    // The dials and the engine switch stand 4 px over the throttle (160 tall), not over the
+    // stick's column (268).
+    for (const id of ['speed', 'altitude', 'engine']) {
+      const rect = layout.rects.get(id);
+      expect(rect && rect.top + rect.height).toBe(throttle.top - 4);
+    }
+    // On a tablet a handle over the 150 px gear handle rests lower than one over the throttle.
+    const tablet = layoutConsole({ width: 820, height: 1180, items: phoneItems });
+    const gear = tablet.rects.get('gear');
+    const mixture = tablet.rects.get('mixture');
+    const brakes = tablet.rects.get('brakes');
+    const big = tablet.rects.get('throttle');
+    if (!gear || !mixture || !brakes || !big) throw new Error('tablet parts placed');
+    expect(mixture.top + mixture.height).toBe(gear.top - 5);
+    expect(brakes.top + brakes.height).toBe(big.top - 5);
+    expect(tablet.hidden).toEqual([]);
+    expect(overlaps(tablet.rects)).toEqual([]);
+  });
+  it('keeps the pedals beside the stick when stacking would cost a control that goes first', () => {
+    const items = (priority: number): ConsoleLayoutItem[] => [
+      { id: 'stick', side: 'left', size: [160, 168], priority: 0 },
+      { id: 'throttle', side: 'right', size: [86, 160], priority: 1 },
+      { id: 'pedals', side: 'left', size: [124, 96], priority: 4, under: 'stick' },
+      { id: 'lever', side: 'right', size: [230, 60], priority },
+    ];
+    // A wide lever going before the pedals fits beside them in the second row, not past the
+    // stick's column: the pedals stay above the stick.
+    const first = layoutConsole({ width: 400, height: 860, items: items(2) });
+    expect(first.hidden).toEqual([]);
+    const stick = first.rects.get('stick');
+    const pedals = first.rects.get('pedals');
+    expect(stick && pedals && pedals.top + pedals.height <= stick.top).toBe(true);
+    // Going after them, it waits behind the drawer and the pedals go under the stick.
+    const after = layoutConsole({ width: 400, height: 860, items: items(6) });
+    expect(after.hidden).toEqual(['lever']);
+    const under = after.rects.get('pedals');
+    const above = after.rects.get('stick');
+    expect(under && above && above.top + above.height <= under.top).toBe(true);
   });
 });
 

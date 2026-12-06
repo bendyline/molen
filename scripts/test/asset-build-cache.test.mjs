@@ -14,7 +14,7 @@ import { assetInputs, engineSources } from '../asset-inputs.mjs';
 import { createJobCache } from '../asset-job-cache.mjs';
 import { archivePath, packAssets, seedAssets } from '../asset-packs.mjs';
 import { recoverInterruptedBuild } from '../asset-rollback.mjs';
-import { buildAssetsFromSource } from '../build-assets.mjs';
+import { buildAssetsFromSource, stopJob } from '../build-assets.mjs';
 import { traceVerifiedAssetOutputs } from '../verified-asset-outputs.mjs';
 
 const roots = [];
@@ -806,6 +806,24 @@ test('a stopped build ends its jobs and their processes, then restores committed
   assert.equal(existsSync(join(root, 'content/late.md')), false);
   assert.equal(existsSync(join(root, '.artifacts/asset-build/rollback')), false);
   assert.equal(process.listenerCount('SIGINT'), listeners);
+});
+
+test('stopping a job that has just finished is not an error', {
+  skip: process.platform === 'win32',
+}, async () => {
+  // A job leads its own process group. Once it has exited and before this process has reaped
+  // it, macOS refuses a signal to that group with EPERM, where it would say ESRCH a moment
+  // later. Nothing here yields to the event loop until the job is in that state.
+  const child = spawn(process.execPath, ['-e', ''], { detached: true, stdio: 'ignore' });
+  const exited = () =>
+    execFileSync('ps', ['-o', 'stat=', '-p', String(child.pid)], { encoding: 'utf8' })
+      .trim()
+      .startsWith('Z');
+  const deadline = Date.now() + 20000;
+  while (!exited()) assert.ok(Date.now() < deadline, 'the job did not exit');
+  stopJob(child);
+  await once(child, 'exit');
+  stopJob(child);
 });
 
 // A job that, while `.artifacts/hold` exists, reports its PID and then waits to be killed.

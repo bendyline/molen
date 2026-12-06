@@ -2048,7 +2048,11 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   surround, smaller caches (generated buildings, pack bytes), and every role in one shared worker
   when the host offers `workers.shared` (a module worker importing
   `@bendyline/molen-earth/workers/shared`; `sharedEarthWorkers` is the same thing for a host of
-  its own). Explicit options win over the profile's defaults. A flight over Sedona in WebKit
+  its own). `workers.shared` may return a `SharedWorker` made from the same file, which an iOS
+  web view runs in a process of its own, outside the page's limit; the view then reports a worker
+  it has lost through `onError` with the context `shared worker`
+  ([The Earth view in WebKit](webkit-memory.md), "The worker in a process of its own"). Explicit
+  options win over the profile's defaults. A flight over Sedona in WebKit
   loaded at about 2.4 GB and settled at 1.5 GB with a worker per role; with the profile it loads
   at about 1.5 GB and settles at about 1.0 GB. Do not move generation onto the page's thread to
   save the rest: buildings and road surfaces made there froze the view for up to 1.7 s at a time

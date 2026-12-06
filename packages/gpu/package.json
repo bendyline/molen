@@ -1,0 +1,61 @@
+{
+  "name": "@bendyline/molen-gpu",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "description": "Molen GPU engine host: mirrors a three.js scene into the scene stream the wgpu engine draws",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bendyline/molen.git",
+    "directory": "packages/gpu"
+  },
+  "homepage": "https://github.com/bendyline/molen/tree/main/packages/gpu",
+  "bugs": {
+    "url": "https://github.com/bendyline/molen/issues"
+  },
+  "keywords": [
+    "molen",
+    "3d",
+    "wgpu",
+    "webgpu",
+    "renderer"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "biome check src test",
+    "test:unit": "vitest run --passWithNoTests --exclude \"test/golden/**\"",
+    "test:golden": "vitest run --config vitest.golden.config.ts"
+  },
+  "peerDependencies": {
+    "three": ">=0.184.0 <0.187.0"
+  },
+  "devDependencies": {
+    "@bendyline/molen-client": "workspace:*",
+    "@bendyline/molen-worldgen": "workspace:*",
+    "@biomejs/biome": "^2.5.0",
+    "@types/node": "^24",
+    "@types/pngjs": "^6.0.5",
+    "@types/three": "0.184.0",
+    "esbuild": "^0.28.0",
+    "playwright": "^1.63.0",
+    "pngjs": "7.0.0",
+    "three": "0.184.0",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
