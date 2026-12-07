@@ -1,0 +1,278 @@
+{
+  "id": "romanian_athenaeum_bucharest",
+  "assetId": "molen.worldgen.structure.romanian_athenaeum_bucharest",
+  "title": "Romanian Athenaeum",
+  "category": "neoclassical concert hall",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 26.097362637519836,
+    "latitude": 44.4413599468229
+  },
+  "visualBrief": "Pale limestone concert hall with a six-column Ionic portico, sculpted drum, zinc dome and four stair cupolas.",
+  "size": [
+    49.76632118225098,
+    43.59999990463257,
+    70.0634536743164
+  ],
+  "actualBounds": {
+    "min": [
+      -24.82002830505371,
+      -2.5999999046325684,
+      -33.9134521484375
+    ],
+    "max": [
+      24.946292877197266,
+      41,
+      36.150001525878906
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "Local +Z faces the garden along the centre line of the mapped portico.",
+    "origin": "Retained Ateneul Român venue point."
+  },
+  "sourceFacts": [
+    "Albert Galeron’s Romanian Athenaeum opened in 1888 and later received a rear addition.",
+    "The western portico has six Ionic columns and a triangular pediment. Five circular mosaic medallions decorate the wall above the three principal doors.",
+    "The exterior reaches 41 m at its central zinc cupola. Four smaller domes cap stair towers around the circular hall.",
+    "The main stairs face the independently mapped garden, sculpture and pedestrian walks."
+  ],
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://filarmonicaenescu.ro/en/istoric-ateneul-roman",
+    "https://fundatiaenescu.ro/ateneul-roman/",
+    "https://agerpres.ro/documentare/2023/02/14/fragment-de-istorie-inaugurarea-ateneului-roman-14-februarie-1888--1058915",
+    "https://architektura-urbanizmus.sk/wp-content/uploads/WEB_Nicolescu_AU_59_1-2_2025.pdf#page=5",
+    "https://ziuaimages.nbg1.your-objectstorage.com/images/stories/2020/11/ZIUA/carti-online/aedificia-carpati-portofoliu-mapa-cu-49-pagini-watermark-ocr-norm.pdf#page=22",
+    "https://www.openstreetmap.org/way/16291602",
+    "https://www.openstreetmap.org/way/1192148712",
+    "https://www.openstreetmap.org/way/1192148713",
+    "https://www.openstreetmap.org/way/232348212",
+    "https://www.openstreetmap.org/way/23556716"
+  ],
+  "geographicProposal": {
+    "status": "draft",
+    "anchor": [
+      26.097362637519836,
+      44.4413599468229
+    ],
+    "heading": -0.9633517287183225,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/16291602",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The exact merged shell and mapped dome fix alignment. The main steps meet the separately rendered transverse walk."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Exterior bays, the cupola profile, stair-tower positions, medallions and decorative metalwork are medium-fi approximations.",
+    "The model represents the exterior hall and its front steps."
+  ],
+  "qaCameras": [
+    {
+      "name": "Front portico and rotunda",
+      "position": [
+        42,
+        24,
+        83
+      ],
+      "lookAt": [
+        1,
+        15,
+        6
+      ],
+      "fov": 43
+    },
+    {
+      "name": "Rear addition and stair cupolas",
+      "position": [
+        -53,
+        35,
+        -68
+      ],
+      "lookAt": [
+        1,
+        15,
+        4
+      ],
+      "fov": 43
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sx/sxf/romanian_athenaeum_bucharest/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "wall": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "roughness": 0.85
+      },
+      "trim": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.76
+      },
+      "base": {
+        "graph": "stone_granite",
+        "slot": "foundation",
+        "roughness": 0.89
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.65,
+        "metallic": 0.26
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.57,
+        "metallic": 0.21
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.31,
+        "metallic": 0.1
+      },
+      "accents": {
+        "localRef": "palette:#ffffff",
+        "name": "Architectural insets",
+        "slot": "trim",
+        "roughness": 0.87
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.85
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.76
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.89
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.65,
+            "metallic": 0.26
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.57,
+            "metallic": 0.21
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.31,
+            "metallic": 0.1
+          },
+          "accents": {
+            "localRef": "palette:#ffffff",
+            "name": "Architectural insets",
+            "slot": "trim",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.85
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.76
+          },
+          "base": {
+            "graph": "stone_granite",
+            "slot": "foundation",
+            "roughness": 0.89
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.65,
+            "metallic": 0.26
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.57,
+            "metallic": 0.21
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.31,
+            "metallic": 0.1
+          },
+          "accents": {
+            "localRef": "palette:#ffffff",
+            "name": "Architectural insets",
+            "slot": "trim",
+            "roughness": 0.87
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 20593,
+    "vertices": 40837,
+    "materials": 7,
+    "bytes": 1721352,
+    "sha256": "sha256:dc51bdfeda99ffec3b94b53b847ecba1fdde8b1748b8bbd437700ae2bf5fff19"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cec_palace_bucharest",
+  "kind": "static-structure",
+  "title": "CEC Palace, Bucharest",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "map-frame.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cec_palace_bucharest",
+        "output": "assets/places/sx/sxf/cec_palace_bucharest/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:bcf23efe19d5b55f76bbed0e8e3873d58ea535e5c8c563be14068da9422cc844"
+      }
+    ],
+    "generators": [
+      {
+        "id": "plan",
+        "path": "models/retained-plan.mjs"
+      },
+      {
+        "id": "geometry",
+        "path": "models/cec-exterior.mjs"
+      },
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "reference-rights/sources.json",
+      "geometry-review.md",
+      "preview.png",
+      "import-report.json",
+      "native-placement-review.json"
+    ]
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "id": "museo_nacional_de_arte_la_paz",
+  "assetId": "molen.worldgen.structure.museo_nacional_de_arte_la_paz",
+  "title": "Museo Nacional de Arte, La Paz",
+  "category": "colonial palace and art museum",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -68.13429147005081,
+    "latitude": -16.495834969929646
+  },
+  "visualBrief": "A red-ochre colonial palace with a carved pale stone portal on Socabaya, an arched corner loggia and tiled roofs around an open central courtyard.",
+  "size": [
+    34.128071546554565,
+    20.000000715255737,
+    26.802989959716797
+  ],
+  "actualBounds": {
+    "min": [
+      -30.615991592407227,
+      -3.799999952316284,
+      -21.42203140258789
+    ],
+    "max": [
+      3.512079954147339,
+      16.200000762939453,
+      5.380958557128906
+    ]
+  },
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces Socabaya and the cathedral. +X points toward the Comercio corner.",
+    "origin": "Retained Museo Nacional de Arte point in the Palacio Diez de Medina footprint."
+  },
+  "sourceFacts": {
+    "palaceCompleted": 1775,
+    "publicArtMuseumOpened": 1966,
+    "street": "Calle Socabaya",
+    "knownArchitecture": "Carved stone entrance and three levels of courtyard arcades"
+  },
+  "materialMethod": "Shared architectural surfaces with tinted local accents.",
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_grid",
+      "slot": "window",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ],
+  "referencePages": [
+    "https://www.openstreetmap.org/relation/9596750",
+    "https://bicentenario.preprod.agetic.gob.bo/museo-nacional-de-arte/",
+    "https://www.fundacionculturalbcb.gob.bo/documentos/boletin-cultural/2022/boletin_20_2022.pdf#page=10",
+    "https://commons.wikimedia.org/wiki/File:Fachada_Museo_Nacional_de_Arte_Palacio_Diez_de_Medina_La_Paz_exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:Patio_y_fuente_del_Museo_Nacional_de_Arte_-_La_Paz.jpg",
+    "https://whc.unesco.org/en/list/1459/maps/"
+  ],
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -68.13429147005081,
+      -16.495834969929646
+    ],
+    "heading": 0.9934316198220564,
+    "groundModelY": 0,
+    "elevationMeters": 3651.1,
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:007884ff85713f2192db52c520876129ed44fed281b122a0209cc1c84c480185",
+    "source": "https://www.openstreetmap.org/relation/9596750",
+    "orientationPolicy": "approximate-visualization",
+    "note": "The mapped Palacio Diez de Medina stands at Socabaya and Comercio. The arched stone portal faces Socabaya and the roof retains the mapped open court. The cathedral, Villa de París, Plaza Murillo and both streets stay independent."
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "The mapped courtyard and main shell establish the site. Roof height, bay divisions, entrance reliefs and fountain dimensions are representative."
+  ],
+  "qaCameras": [
+    {
+      "name": "socabaya-and-comercio",
+      "position": [
+        26,
+        19,
+        45
+      ],
+      "lookAt": [
+        -12,
+        9,
+        -4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-patio",
+      "position": [
+        -7,
+        47,
+        -39
+      ],
+      "lookAt": [
+        -13,
+        8,
+        -9
+      ],
+      "fov": 44
+    },
+    {
+      "name": "stone-portal",
+      "position": [
+        -17,
+        6.6,
+        18
+      ],
+      "lookAt": [
+        -16.8,
+        7,
+        4.2
+      ],
+      "fov": 50
+    }
+  ],
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/6m/6mp/museo_nacional_de_arte_la_paz/models/geometry.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 5,
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.91
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.91
+      },
+      "ashlar": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.84
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.79
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.79
+      },
+      "glazing": {
+        "slot": "window",
+        "graph": "window_grid",
+        "roughness": 0.64
+      }
+    },
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.91
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.84
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.79
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.79
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 2.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.91
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.91
+          },
+          "ashlar": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.84
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.79
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.79
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_grid",
+            "roughness": 0.64
+          }
+        },
+        "errorMeters": 1.2
+      }
+    }
+  },
+  "importOptions": {
+    "optimize": false
+  },
+  "mesh": {
+    "triangles": 4470,
+    "vertices": 9046,
+    "materials": 6,
+    "bytes": 383100,
+    "sha256": "sha256:f91162928b648e68f22e1668db1d0780eac0d2a73c4cc3542b5ce323dc5cc6fa"
+  }
+}

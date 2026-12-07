@@ -1,0 +1,225 @@
+{
+  "id": "cec_palace_bucharest",
+  "assetId": "molen.worldgen.structure.cec_palace_bucharest",
+  "title": "CEC Palace, Bucharest",
+  "category": "historic bank palace",
+  "collectionName": "Next 200 urban areas",
+  "quality": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 26.09665721654892,
+    "latitude": 44.431987136787086
+  },
+  "sourceFacts": {
+    "modelTopMeters": 37.5,
+    "baseMinMeters": -7.692,
+    "completed": 1900,
+    "domeCount": 5,
+    "centralCapHeightMeters": 37.5,
+    "cornerCapHeightMeters": 35,
+    "mainStyle": "Eclectic with Renaissance cupolas"
+  },
+  "visualBrief": "Pale stone palace with paired entrance columns, monumental arched portal, glazed main dome and four smaller cupolas.",
+  "nativeAxes": {
+    "up": "+Y",
+    "front": "+Z faces Calea Victoriei",
+    "origin": "Independently named Palatul C.E.C. PMTiles POI at the retained terrain datum."
+  },
+  "geometrySource": "Original exterior inside W973712798, using published CEC architectural references.",
+  "referencePages": [
+    "https://www.primarie3.ro/index.php/sectorul_3/obiectiv/151",
+    "https://www.cec.ro/despre-noi",
+    "https://radoi.com/portfolio/palatul-cec-bucuresti/",
+    "https://radoi.com/wp-content/uploads/2024/09/RE_3DLS_Newsletter_02_24.pdf#page=6",
+    "https://bmim.muzeulbucurestiului.ro/fisiere/15-Bucuresti-Materiale-de-Istorie-si-Muzeografie-XV-2001.pdf#page=82",
+    "https://www.openstreetmap.org/way/973712798",
+    "https://whc.unesco.org/en/statesparties/ro/"
+  ],
+  "geographicProposal": {
+    "anchor": [
+      26.09665721654892,
+      44.431987136787086
+    ],
+    "heading": 1.365,
+    "elevation": 86.24684810638428,
+    "datum": "sea-level",
+    "status": "draft",
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/973712798"
+  },
+  "runtimeLodOverlay": {
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sx/sxf/cec_palace_bucharest/models/cec-exterior.mjs",
+    "export": "buildSkyline",
+    "errorMeters": 2.22,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 1.3,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "ornament": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.69,
+            "metallic": 0.18
+          },
+          "ribs": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.29
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "footing": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "ornament": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.84
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.69,
+            "metallic": 0.18
+          },
+          "ribs": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.63,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.36,
+            "metallic": 0.29
+          }
+        }
+      }
+    }
+  },
+  "fidelityTarget": "medium-fi",
+  "fidelityStatus": "pending",
+  "limitations": [
+    "Dome curvature, pavilion proportions, stone ornament and door geometry are medium-fi interpretations. Retained cap heights fix the five peaks.",
+    "Retained viewer terrain gives approximate foundation and entrance grades."
+  ],
+  "qaCameras": [
+    {
+      "name": "victoriei-front",
+      "position": [
+        25,
+        25,
+        74
+      ],
+      "lookAt": [
+        0,
+        13,
+        -9
+      ],
+      "fov": 45
+    },
+    {
+      "name": "roof-and-corner-domes",
+      "position": [
+        -55,
+        44,
+        -62
+      ],
+      "lookAt": [
+        0,
+        15,
+        -14
+      ],
+      "fov": 46
+    }
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "size": [
+    60.64398002624512,
+    45.19199991226196,
+    45.25285816192627
+  ],
+  "actualBounds": {
+    "min": [
+      -29.543994903564453,
+      -7.691999912261963,
+      -37.57987594604492
+    ],
+    "max": [
+      31.099985122680664,
+      37.5,
+      7.672982215881348
+    ]
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "mesh": {
+    "triangles": 10490,
+    "vertices": 21944,
+    "materials": 6,
+    "bytes": 919636,
+    "sha256": "sha256:bcf23efe19d5b55f76bbed0e8e3873d58ea535e5c8c563be14068da9422cc844"
+  }
+}
