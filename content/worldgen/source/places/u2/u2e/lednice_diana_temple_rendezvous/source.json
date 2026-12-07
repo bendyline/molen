@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lednice_diana_temple_rendezvous",
+  "kind": "static-structure",
+  "title": "Diana’s Temple (Rendez-vous), Lednice–Valtice",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lednice_diana_temple_rendezvous",
+        "output": "assets/places/u2/u2e/lednice_diana_temple_rendezvous/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:c71ab5435bcc0bf5a07a67f91e0d1148e3f0a2020b508e43259eb6d796740e68"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lednice_diana_temple_rendezvous",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "diana",
+        "path": "models/diana.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "draft-placement-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

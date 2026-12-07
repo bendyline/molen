@@ -1,0 +1,512 @@
+{
+  "id": "worms_synagogue",
+  "planId": "worms_synagogue",
+  "title": "Worms Synagogue",
+  "assetId": "molen.worldgen.structure.worms_synagogue",
+  "category": "religious-building",
+  "wikidataId": "Q218162",
+  "unescoId": "1636",
+  "mapFeatureIds": [
+    "way/572160405",
+    "way/1307190108"
+  ],
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 8.366308137774467,
+    "latitude": 49.633629349625885
+  },
+  "visualBrief": "Current reconstructed synagogue main hall and western Rashi apse, with the lower women’s hall and two-storey northern vestibule. Varied red/gray sandstone rubble, steep gray slate roofs, dark Gothic/round windows and the photographed north portal conservation ties.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u0v/worms_synagogue/models/synagogue.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/572160405",
+    "https://www.openstreetmap.org/way/1307190108",
+    "https://www.worms-erleben.de/experience/entdecken-und-staunen/sehenswuerdigkeiten/synagoge-und-Mikwe.php",
+    "https://schumstaedte.de/en/shum/worms/",
+    "https://whc.unesco.org/en/list/1636/"
+  ],
+  "geographicProposal": {
+    "id": "worms-synagogue",
+    "title": "Worms Synagogue",
+    "asset": "molen.worldgen.structure.worms_synagogue",
+    "anchor": [
+      8.366308137774467,
+      49.633629349625885
+    ],
+    "heading": -0.14941570965770318,
+    "datum": "terrain",
+    "terrainReference": {
+      "anchor": [
+        8.366308137774467,
+        49.633629349625885
+      ],
+      "modelHeight": 0,
+      "basis": "Raw stock Terrarium at the main hall anchor plus 0.50 m native paving fit. Measured northern entrance paving is 99.711–99.787 m; source origin becomes 99.7667 m and threshold 99.8267 m, without terrain or route changes."
+    },
+    "elevation": 0.5,
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "orientation": "fixed",
+    "bounds": [
+      8.366076913814545,
+      49.63354463914445,
+      8.36647096540451,
+      49.63387301285291
+    ],
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          8.514311965313047,
+          -6.121898614280959
+        ],
+        [
+          8.870038841156825,
+          -2.4597623871953367
+        ],
+        [
+          9.540368098801475,
+          -0.6050476910278166
+        ],
+        [
+          9.063323963402972,
+          1.4223898788536222
+        ],
+        [
+          8.960512726401198,
+          5.935803136094014
+        ],
+        [
+          -7.801831176082287,
+          6.307979806771076
+        ],
+        [
+          -8.54001584926011,
+          2.703417874010576
+        ],
+        [
+          -12.74705162282617,
+          3.336735086122272
+        ],
+        [
+          -13.980786453262258,
+          2.9357712675746104
+        ],
+        [
+          -14.88963777885991,
+          2.0947753554441935
+        ],
+        [
+          -15.253589553272132,
+          0.9761891109289333
+        ],
+        [
+          -15.043854631993982,
+          -0.2287585747917853
+        ],
+        [
+          -14.3940876210013,
+          -1.1088227555626635
+        ],
+        [
+          -13.304288519993285,
+          -1.6640034286035341
+        ],
+        [
+          -9.097252746542344,
+          -2.2973206406979005
+        ],
+        [
+          -9.67299566628469,
+          -6.121898614280958
+        ],
+        [
+          -3.0272773775520863,
+          -6.14451708688868
+        ],
+        [
+          -2.511164968512288,
+          -24.80064395453169
+        ],
+        [
+          6.73567758912189,
+          -24.43257972803218
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Union of exact two attached synagogue owner polygons only; courtyard and independent Rashi House are excluded."
+    },
+    "mapIdentity": {
+      "names": [
+        "Synagoge",
+        "MÃ¤nnersynagoge",
+        "Frauensynagoge",
+        "Worms Synagogue"
+      ],
+      "maxDistance": 20
+    },
+    "source": "https://www.openstreetmap.org/way/572160405",
+    "note": "Main synagogue hall with western Rashi apse, and attached northern womenâ€™s hall/vestibule. Separate Rashi House, mikveh, garden/courtyard and nearby buildings excluded.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:58bcef60d85ae972d9e785768606471137b672aacb17265489b2b48edcd8f4f8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "masonry": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.92
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.83
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.24
+      },
+      "glass": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.32,
+        "metallic": 0.12
+      },
+      "frames": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.82
+      },
+      "doors": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.86
+      }
+    },
+    "errorMeters": 0.8,
+    "module": "content/worldgen/source/places/u0/u0v/worms_synagogue/models/synagogue.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.24
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.32,
+            "metallic": 0.12
+          },
+          "frames": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "doors": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.24
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.32,
+            "metallic": 0.12
+          },
+          "frames": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "doors": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "masonry": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.92
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.24
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.32,
+            "metallic": 0.12
+          },
+          "frames": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "doors": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -2,
+        5,
+        -8
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "street-entry",
+      "position": [
+        2,
+        2.1,
+        -42
+      ],
+      "lookAt": [
+        2,
+        4.3,
+        -20
+      ],
+      "fov": 52
+    },
+    {
+      "name": "garden-and-apse",
+      "position": [
+        -29,
+        5,
+        24
+      ],
+      "lookAt": [
+        -1,
+        5.8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "courtyard-portal",
+      "position": [
+        -8,
+        2,
+        -16
+      ],
+      "lookAt": [
+        -6,
+        4,
+        -5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "east-projection",
+      "position": [
+        24,
+        4,
+        16
+      ],
+      "lookAt": [
+        6,
+        4,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "roof-junctions",
+      "position": [
+        32,
+        42,
+        -43
+      ],
+      "lookAt": [
+        0,
+        4,
+        -8
+      ],
+      "fov": 48
+    },
+    {
+      "name": "stone-and-window",
+      "position": [
+        -19,
+        5,
+        7
+      ],
+      "lookAt": [
+        -8,
+        4,
+        3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "far-silhouette",
+      "position": [
+        -58,
+        25,
+        68
+      ],
+      "lookAt": [
+        0,
+        5,
+        -8
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "Exterior only. The two exact stock owner polygons define the model scope; Rashi House, underground mikveh, garden/boardwalk, courtyard, nearby houses and interior rooms are separate.",
+    "Main eave8.05m/roof13.70m, vestibule eave6.20m/peak11.05m and women’s hall eave4.95m/ridge8.55m are ordinary-photo proportions, not a measured survey. Roof junctions, dormer hoods, individual rubble and mouldings are original medium-fi approximations.",
+    "The older2010/2014 views establish the clear exterior rhythm; the heritage organization’s dated2025 view checks current materials and the north portal conservation ties. Full temporary worksite equipment and the new walkway are excluded.",
+    "The actual World Explorer stock paving controls the0.50m origin adjustment. At the three checked closed door faces the bottom differs from paving by−0.065..+0.075m; no route or terrain is changed.",
+    "Native stock vegetation includes a hedge obscuring the lower central street entrance and trees partly screening the garden. These environment objects are preserved; their detailed layout is not claimed as part of this building reconstruction.",
+    "Incised Hebrew texts, stained-glass symbols and fine carving are simplified or omitted rather than fabricated. No unseen interiors are modeled."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "groundContactReviewed": true,
+  "groundContactBasis": "Contained foundationY−1.2 meets unchanged stock drawn ground. Native paving establishes a0.50m origin correction; three entrance bottoms differ by−0.065..+0.075m from stock paving. Full six-camera draft/native evidence is recorded.",
+  "actualBounds": {
+    "min": [
+      -15.371811866760254,
+      -1.2000000476837158,
+      -25.14564323425293
+    ],
+    "max": [
+      9.657177925109863,
+      15.13769817352295,
+      6.662952899932861
+    ]
+  },
+  "size": [
+    25.028989791870117,
+    16.337698221206665,
+    31.80859613418579
+  ],
+  "mesh": {
+    "triangles": 51829,
+    "vertices": 82879,
+    "materials": 6,
+    "bytes": 3609424,
+    "sha256": "sha256:9f170d83a99cb8ac1e1532eea8260357086f31591ce019943825ff524c94ba97"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

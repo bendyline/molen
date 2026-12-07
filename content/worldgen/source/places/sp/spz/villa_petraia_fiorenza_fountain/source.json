@@ -1,0 +1,61 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.villa_petraia_fiorenza_fountain",
+  "kind": "static-structure",
+  "title": "Villa della Petraia Fontana di Fiorenza",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.villa_petraia_fiorenza_fountain",
+        "output": "assets/places/sp/spz/villa_petraia_fiorenza_fountain/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:16190eeeddf1e1d29dd74be4718612d726742f9c06e1ee8e337d37ad262be0f2"
+      }
+    ],
+    "generators": [
+      {
+        "id": "villa_petraia_fiorenza_fountain",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "fountain",
+        "path": "models/fountain.mjs"
+      },
+      {
+        "id": "organic-sculpture-helper",
+        "path": "models/organic.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-map.json",
+      "native-water.json",
+      "import-report.json",
+      "capture-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png",
+      "QA-REVIEW.md"
+    ]
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "id": "grand_pre_memorial_church",
+  "planId": "grand_pre_memorial_church",
+  "title": "Grand-Pré Memorial Church",
+  "assetId": "molen.worldgen.structure.grand_pre_memorial_church",
+  "category": "religious-building",
+  "wikidataId": "Q117825653",
+  "unescoId": "1404",
+  "mapFeatureIds": [
+    "way/673185904"
+  ],
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -64.31224554777145,
+    "latitude": 45.109894191923296
+  },
+  "visualBrief": "1922 memorial church: fine mixed gray/brown fieldstone, steep gray bell-cast gable roof, broad arched front glazing and timber doors, dark red trim, small round gable window, open pale belfry, tall gray spire/cross, twin rear chimneys, lower rear sacristy and west-facing cross-gabled porch with a narrow timber access ramp.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/f8/f84/grand_pre_memorial_church/models/church.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://parks.canada.ca/lhn-nhs/ns/grandpre/culture/eglise-church",
+    "https://www.pc.gc.ca/apps/dfhd/page_fhbro_eng.aspx?id=5496",
+    "https://commons.wikimedia.org/wiki/File:Memorial_Church_Grand_Pre,_NS.JPG",
+    "https://commons.wikimedia.org/wiki/File:Memorial_Church_Grand_Pr%C3%A9_2.jpg",
+    "https://www.stantec.com/en/projects/canada-projects/g/grand-pre-national-historic-site-church-monuments-restoration",
+    "https://whc.unesco.org/en/list/1404/"
+  ],
+  "geographicProposal": {
+    "id": "grand-pre-memorial-church",
+    "title": "Grand-Pré Memorial Church",
+    "asset": "molen.worldgen.structure.grand_pre_memorial_church",
+    "anchor": [
+      -64.31224554777145,
+      45.109894191923296
+    ],
+    "heading": 0.28290105124121634,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "terrainReference": {
+      "anchor": [
+        -64.31220420337021,
+        45.10979381690681
+      ],
+      "modelHeight": 0,
+      "basis": "Stock Terrarium at the front approach outside the church footprint; contained foundation follows ordinary photo-visible low steps."
+    },
+    "elevation": 0,
+    "bounds": [
+      -64.31240283613205,
+      45.10974765058607,
+      -64.31208825941086,
+      45.11004073321733
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -6.035136408628549,
+          -9.43506100737758
+        ],
+        [
+          6.0351438715235055,
+          -9.437411504769827
+        ],
+        [
+          6.035140139238918,
+          9.435048170751008
+        ],
+        [
+          -6.035140139238919,
+          9.437398665720321
+        ]
+      ],
+      "minimumCoverage": 0.96,
+      "basis": "Exact named Eglise mémorielle PMTiles building owner only; attached porch and rear sacristy are photograph-scaled exterior parts without separate map owners."
+    },
+    "mapIdentity": {
+      "names": [
+        "Eglise mémorielle",
+        "Grand-Pré Memorial Church",
+        "Commemorative Church"
+      ],
+      "maxDistance": 15
+    },
+    "source": "https://www.openstreetmap.org/way/673185904",
+    "note": "1922 stone Memorial Church exterior with its roof steeple, two rear chimneys and photo-visible attached porch/sacristy. Separate Evangeline statue, gardens, visitor centre, well, cross, cemetery and polder landscape remain native.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:89d9805e0549e3c0b18996b0f05b87a25be669179a4f28218abf85151d7c3219"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.95
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.85
+      },
+      "red": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.76
+      },
+      "white": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.76
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.72
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.3
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "local:grand-pre-dark-glazing",
+        "roughness": 0.29,
+        "metallic": 0.1
+      },
+      "steps": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.8,
+    "module": "content/worldgen/source/places/f8/f84/grand_pre_memorial_church/models/church.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.76
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.76
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.72
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "local:grand-pre-dark-glazing",
+            "roughness": 0.29,
+            "metallic": 0.1
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.76
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.76
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.72
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "local:grand-pre-dark-glazing",
+            "roughness": 0.29,
+            "metallic": 0.1
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.95
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.85
+          },
+          "red": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.76
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.76
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.72
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.3
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "local:grand-pre-dark-glazing",
+            "roughness": 0.29,
+            "metallic": 0.1
+          },
+          "steps": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        10,
+        0
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-entry",
+      "position": [
+        0,
+        3,
+        34
+      ],
+      "lookAt": [
+        0,
+        7.8,
+        5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "west-porch",
+      "position": [
+        -29,
+        5,
+        25
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "east-side",
+      "position": [
+        32,
+        5,
+        25
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "rear-sacristy",
+      "position": [
+        27,
+        5,
+        -30
+      ],
+      "lookAt": [
+        0,
+        7,
+        -4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "roof-and-belfry",
+      "position": [
+        29,
+        39,
+        30
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "fieldstone-and-door",
+      "position": [
+        -7,
+        2.3,
+        18
+      ],
+      "lookAt": [
+        -3,
+        3.2,
+        9.4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "ramp-contact",
+      "position": [
+        -16,
+        1.8,
+        -8
+      ],
+      "lookAt": [
+        -8.5,
+        0.3,
+        -3
+      ],
+      "fov": 55
+    },
+    {
+      "name": "far-silhouette",
+      "position": [
+        -72,
+        28,
+        83
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The exact main roof-plan footprint and directed front are taken from the stock map. Published surveyed elevations are unavailable; eave/ridge, steeple stages, attached sacristy/porch sizes and fine joinery are photograph-scaled exterior approximations.",
+    "Roof, stone and trim colors follow ordinary daylight photographs and are deliberately muted for the shared medium-fi style. Gray roof finish is visually modeled without claiming its present construction material.",
+    "Stone placement, weathercock detail, door panels and small mouldings are generalized. The four doors are represented closed; unseen museum interiors and temporary open-leaf positions are excluded.",
+    "Photographed west ramp is reconstructed as a narrow sloping attached timber access with ground-reaching posts; all native mapped paths, terrain, vegetation and unrelated owners are preserved.",
+    "The separately mapped statue and grounds are retained natively; no generic statue is authored as the Evangeline sculpture."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "groundContactReviewed": true,
+  "groundContactBasis": "Contained foundation extends to nativeY−1.5. Exact front approach reference places the church on unchanged stock Terrarium; model-local native review records steps, ramp, foundation and retained route/owner checks. Photo-scaled upper dimensions are not survey measurements.",
+  "actualBounds": {
+    "min": [
+      -10.045140266418457,
+      -1.5,
+      -14.051229476928711
+    ],
+    "max": [
+      6.580140113830566,
+      26.350000381469727,
+      10.796229362487793
+    ]
+  },
+  "size": [
+    16.625280380249023,
+    27.850000381469727,
+    24.847458839416504
+  ],
+  "mesh": {
+    "triangles": 50752,
+    "vertices": 74044,
+    "materials": 8,
+    "bytes": 3279268,
+    "sha256": "sha256:d20f035ea4d906018eadc488d939b585d987e1499d8ce331303fc5a07f1852de"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "id": "boboli_kaffeehaus",
+  "planId": "boboli_kaffeehaus",
+  "title": "Kaffeehaus, Boboli Gardens",
+  "assetId": "molen.worldgen.structure.boboli_kaffeehaus",
+  "category": "landmark",
+  "mapFeatureId": "way/267801118",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.252480630691235,
+    "latitude": 43.76415264517402
+  },
+  "visualBrief": "The Rococo garden pavilion follows its mapped cornered base, with sage plaster, pale stone trim, green shutters, two iron-railed balconies and the small patinated copper dome above tall arched windows.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srb/boboli_kaffeehaus/models/pavilion.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.uffizi.it/en/artworks/kaffehaus",
+    "https://www.uffizi.it/en/boboli-garden",
+    "https://www.openstreetmap.org/way/267801118"
+  ],
+  "geographicProposal": {
+    "id": "boboli-kaffeehaus",
+    "title": "Kaffeehaus, Boboli Gardens",
+    "asset": "molen.worldgen.structure.boboli_kaffeehaus",
+    "anchor": [
+      11.252480630691235,
+      43.76415264517402
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 89.98253455512895,
+    "bounds": [
+      11.252413250569155,
+      43.76410666620233,
+      11.252551518317409,
+      43.76420458432875
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Kaffeehaus, Boboli Gardens",
+        "Kaffeehaus",
+        "Kaffeehaus in the Boboli Gardens"
+      ],
+      "maxDistance": 7
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          2.1895141698187217,
+          -3.1349866706877947
+        ],
+        [
+          3.4833179973065853,
+          -1.4099148991517723
+        ],
+        [
+          3.6989519686903805,
+          -0.3317450429312885
+        ],
+        [
+          3.052050054888241,
+          1.8245946685783565
+        ],
+        [
+          1.111344313598238,
+          3.118398495949805
+        ],
+        [
+          -0.1824595141224563,
+          3.118398495949805
+        ],
+        [
+          -1.2606293705757707,
+          2.902764524333179
+        ],
+        [
+          -2.3387992267962545,
+          2.255862613208592
+        ],
+        [
+          -2.9857011407148093,
+          1.1776927541941404
+        ],
+        [
+          -3.416969083249569,
+          0.0995228998363018
+        ],
+        [
+          -2.770067169331014,
+          -2.272450784686953
+        ],
+        [
+          -0.8293614279245958,
+          -3.5662546129897237
+        ],
+        [
+          0.248808428295888,
+          -3.7818885827437043
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace the independently mapped Kaffeehaus footprint while the authored pavilion model is resident."
+    },
+    "source": "https://www.openstreetmap.org/way/267801118",
+    "note": "Place the independently mapped pavilion at its stock perimeter. The setting, paths and terrain remain native to the viewer.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a22ea50048145d1ac050be5f7890e76c800881db1a882263018689ea62ea8a31"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stucco": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "limestone": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.76,
+        "metallic": 0.08
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "shade": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.36,
+    "module": "content/worldgen/source/places/sr/srb/boboli_kaffeehaus/models/pavilion.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.76,
+            "metallic": 0.08
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "shade": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.76,
+            "metallic": 0.08
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "shade": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.76,
+            "metallic": 0.08
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "shade": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.73,
+    "focus": {
+      "center": [
+        0,
+        4.65,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "green-pavilion-and-stone-trim",
+      "position": [
+        13,
+        7.6,
+        14
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "garden-landing-and-shutters",
+      "position": [
+        8.7,
+        4.25,
+        8.1
+      ],
+      "lookAt": [
+        0.85,
+        2.3,
+        1
+      ],
+      "fov": 43
+    },
+    {
+      "name": "upper-balconies-and-patinated-dome",
+      "position": [
+        9.9,
+        12.4,
+        6.8
+      ],
+      "lookAt": [
+        0,
+        8.55,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "lower-slope-and-curved-corners",
+      "position": [
+        11,
+        5,
+        -11
+      ],
+      "lookAt": [
+        0,
+        4.15,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "The perimeter is the independently mapped pavilion way. Height, arches, door locations and railing details are photo-based medium-fi estimates of the existing exterior.",
+    "The foundation follows the available Terrarium samples. The uneven ground and hidden downhill foundation are approximate. Paths, plantings and the wider Boboli garden remain separate.",
+    "Muted sage and rust traces on the dome reflect the photographed finish. Fine mineral streaks, individual glazing reflections and interiors are simplified or omitted."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.536562919616699,
+      -1.5669000148773193,
+      -3.914254665374756
+    ],
+    "max": [
+      3.8284153938293457,
+      11.170000076293945,
+      3.2275424003601074
+    ]
+  },
+  "size": [
+    7.364978313446045,
+    12.736900091171265,
+    7.141797065734863
+  ],
+  "mesh": {
+    "triangles": 5571,
+    "vertices": 11641,
+    "materials": 5,
+    "bytes": 489316,
+    "sha256": "sha256:e471431ee6aace9a0c41095ec51d3cf2f2a702741099c42f5fb86633d3aae869"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

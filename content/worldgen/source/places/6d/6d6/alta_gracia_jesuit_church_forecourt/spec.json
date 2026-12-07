@@ -1,0 +1,291 @@
+{
+  "id": "alta_gracia_jesuit_church_forecourt",
+  "planId": "alta_gracia_jesuit_church_forecourt",
+  "title": "Alta Gracia Jesuit Church Raised Forecourt",
+  "assetId": "molen.worldgen.structure.alta_gracia_jesuit_church_forecourt",
+  "category": "heritage-forecourt",
+  "componentId": "995-002",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -64.43489264160125,
+    "latitude": -31.657909553775628
+  },
+  "visualBrief": "Off-white plaster curved retaining wall and stair parapets, weathered pale-gray coping, dark gray stone paving and treads, contrasting pale cross bands.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6d/6d6/alta_gracia_jesuit_church_forecourt/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/995/",
+    "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/estancia-jesuitica-de-alta-gracia",
+    "https://cordobaoutdoor.com.ar/estancia-jesuitica-en-alta-gracia/",
+    "https://www.openstreetmap.org/way/1302780096"
+  ],
+  "geographicProposal": {
+    "id": "alta-gracia-jesuit-church-forecourt",
+    "title": "Alta Gracia Jesuit Church Raised Forecourt",
+    "asset": "molen.worldgen.structure.alta_gracia_jesuit_church_forecourt",
+    "anchor": [
+      -64.43489264160125,
+      -31.657909553775628
+    ],
+    "heading": 1.428899272132102,
+    "datum": "terrain",
+    "terrainReference": {
+      "anchor": [
+        -64.43468964753538,
+        -31.65793423776089
+      ],
+      "modelHeight": 1,
+      "basis": "One-metre buried datum reserve; same exact stock church-front terrain reference as the paired church. Doorway top matches church sill; side stair lower landings match native paving at their exact stock line endpoints."
+    },
+    "elevation": 0.18,
+    "minLevel": 15,
+    "status": "preview",
+    "orientation": "fixed",
+    "bounds": [
+      -64.43470809475731,
+      -31.658056920754422,
+      -64.43458444165563,
+      -31.657826342145594
+    ],
+    "replaceFootprint": false,
+    "source": "https://cordobaoutdoor.com.ar/estancia-jesuitica-en-alta-gracia/",
+    "note": "Independent photo-reconstructed curved forecourt and two stock-mapped stair runs only. No semantic road, water, landcover or residence replacement. Original mapped path records preserved; the coarse central path line passes under the raised platform, while both photographed side stairs remain open.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:bb684b78e8b219d8d1bea4e6d9529d73169d99ed9c275e7e7819a5978333d4d7"
+  },
+  "authoringDatum": {
+    "buriedReserve": 1,
+    "upperPlatformY": 2.78,
+    "doorwayTopY": 3.25,
+    "basis": "Same terrain reference as paired church, modelHeight1; sourceY3.25 meets churchY2.25 exactly."
+  },
+  "reviewStatus": "See QA and isolated native placement receipt; source authoring metadata does not grant placement approval.",
+  "dimensions": {
+    "width": 24.973743438720703,
+    "height": 4.579999923706055,
+    "depth": 9.569999694824219
+  },
+  "limitations": [
+    "The mapped stock side-stair centerlines sign the two approaches. The curved terrace perimeter, tread count, width and parapets are reconstructed from the same daylight photo, within a bounded approximately26×12m paved scope.",
+    "No claimed independent OpenStreetMap forecourt polygon exists in the cache. The grouped road archive IDs are cited with exact tile and part, never represented as a single exact OSM way.",
+    "One-metre buried datum reserve; upper platformY2.78 and final doorway treadY3.25. Both lower landings use the actual unmodified native paving elevation, allowing unequal stair rises.",
+    "The generalized center footway continues beneath the raised terrace in native data; the photographed physical access uses the two open side stairs. No native path record is removed or remapped; external pedestrian branches remain unchanged.",
+    "Shared metric procedural materials and vertex tint only. No photo textures; material palette is assessed in the actual daylight native view. Stock absolute elevations and unrelated buildings, roads, vegetation, landcover and water stay unchanged."
+  ],
+  "importOptions": {
+    "optimize": false,
+    "reason": "Preserve capped authored tiers, shared metric UVs and open geometry."
+  },
+  "actualBounds": {
+    "min": [
+      -12.767183303833008,
+      0,
+      19.149999618530273
+    ],
+    "max": [
+      12.206560134887695,
+      4.579999923706055,
+      28.719999313354492
+    ]
+  },
+  "size": [
+    24.973743438720703,
+    4.579999923706055,
+    9.569999694824219
+  ],
+  "mesh": {
+    "triangles": 797,
+    "vertices": 1657,
+    "materials": 4,
+    "bytes": 72136,
+    "sha256": "sha256:e5e0dd56d1e47834f112fbc2c5b143e46376875b867c2be3a6c218f027cc22e5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ],
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/6d/6d6/alta_gracia_jesuit_church_forecourt/models/landmark.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "cap": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone",
+        "roughness": 0.96
+      },
+      "stripe": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.93
+      }
+    },
+    "errorMeters": 0.7,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.96
+          },
+          "stripe": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.96
+          },
+          "stripe": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "cap": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone",
+            "roughness": 0.96
+          },
+          "stripe": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 1,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2,
+        24
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-stair",
+      "position": [
+        -18,
+        3,
+        28
+      ],
+      "lookAt": [
+        -8,
+        3,
+        23
+      ],
+      "fov": 50
+    },
+    {
+      "name": "north-stair",
+      "position": [
+        17,
+        3,
+        28
+      ],
+      "lookAt": [
+        8,
+        3,
+        23
+      ],
+      "fov": 50
+    },
+    {
+      "name": "upper-court",
+      "position": [
+        14,
+        13,
+        38
+      ],
+      "lookAt": [
+        0,
+        2.8,
+        24
+      ],
+      "fov": 45
+    }
+  ]
+}

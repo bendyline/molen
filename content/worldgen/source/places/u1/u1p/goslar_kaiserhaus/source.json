@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.goslar_kaiserhaus",
+  "kind": "static-structure",
+  "title": "Goslar Kaiserhaus, connecting gallery and St Ulrich chapel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.goslar_kaiserhaus",
+        "output": "assets/places/u1/u1p/goslar_kaiserhaus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0500b7e137b0832913bbe4887b425c8d15e63b80528dca097181548a1cd00dd9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "goslar_kaiserhaus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

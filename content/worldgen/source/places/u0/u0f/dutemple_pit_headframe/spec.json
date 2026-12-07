@@ -1,0 +1,314 @@
+{
+  "id": "dutemple_pit_headframe",
+  "planId": "dutemple_pit_headframe",
+  "title": "Dutemple Pit Headframe",
+  "assetId": "molen.worldgen.structure.dutemple_pit_headframe",
+  "category": "industrial-headframe",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "wikidata": "Q64829521",
+  "mapFeatureId": "way/322220383",
+  "referenceCoordinate": {
+    "longitude": 3.4803539514541626,
+    "latitude": 50.36152172269296
+  },
+  "visualBrief": "The isolated surviving Dutemple mine headframe: pale reinforced concrete with two long raking legs, an open vertical winding tower, stacked dark sheaves, three ornate projecting platforms and metal access stairs. The public park remains stock.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u0f/dutemple_pit_headframe/models/headframe.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1360/",
+    "https://whc.unesco.org/en/list/1360/maps/",
+    "https://www.openstreetmap.org/way/322220383",
+    "https://www.bassinminier-patrimoinemondial.org/wp-content/uploads/2015/03/Livret-des-100-sites-UNESCO.pdf"
+  ],
+  "geographicProposal": {
+    "id": "dutemple-pit-headframe",
+    "title": "Dutemple Pit Headframe",
+    "asset": "molen.worldgen.structure.dutemple_pit_headframe",
+    "anchor": [
+      3.4803539514541626,
+      50.36152172269296
+    ],
+    "heading": 0.13489016227089112,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 49.43994166545599,
+    "bounds": [
+      3.4802889514541624,
+      50.36138172269296,
+      3.480418951454163,
+      50.361661722692965
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.9461707643000032,
+          -13.414578250057533
+        ],
+        [
+          3.9461752974115174,
+          -13.49681827690721
+        ],
+        [
+          3.9461752973727906,
+          13.414544848901405
+        ],
+        [
+          -3.9461707643000032,
+          13.496784874816477
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Exact mapped headframe way/322220383 envelope; all other structures stay stock."
+    },
+    "mapIdentity": {
+      "wikidata": "Q64829521",
+      "names": [
+        "Ancienne Fosse Dutemple",
+        "Chevalement Dutemple"
+      ],
+      "maxDistance": 20
+    },
+    "source": "https://www.openstreetmap.org/way/322220383",
+    "note": "Native +Z follows the mapped long axis toward the southern shaft 2; native +X points roughly east. The west-side geotagged May 2011 photograph shows the winding tower on the southern half and the raking legs to the north, independently consistent with the north-underframe February 2021 photograph. The stock polygon sets the envelope; the shaft-2 marker locates the tower. Only the exact mapped headframe footprint is retired; park paths and other features remain stock.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:2a93ebcf6d44ce7114b6bec89c7fa59b43e6b636d6174e9ba206549b8ebed0a8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.91
+      },
+      "iron": {
+        "slot": "door",
+        "graph": "metal_painted",
+        "roughness": 0.79,
+        "metallic": 0.5
+      }
+    },
+    "errorMeters": 0.7,
+    "module": "content/worldgen/source/places/u0/u0f/dutemple_pit_headframe/models/headframe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "iron": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.5
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "iron": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.5
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "iron": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.5
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        20,
+        2
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "headframe-and-backlegs",
+      "position": [
+        -47,
+        23,
+        -53
+      ],
+      "lookAt": [
+        0,
+        20,
+        2
+      ],
+      "fov": 43
+    },
+    {
+      "name": "west-side-shaft-and-galleries",
+      "position": [
+        -60,
+        23,
+        36
+      ],
+      "lookAt": [
+        0,
+        20,
+        3
+      ],
+      "fov": 43
+    },
+    {
+      "name": "southern-frame",
+      "position": [
+        44,
+        23,
+        52
+      ],
+      "lookAt": [
+        0,
+        20,
+        4
+      ],
+      "fov": 43
+    },
+    {
+      "name": "base-and-stairs",
+      "position": [
+        -10,
+        7,
+        -17
+      ],
+      "lookAt": [
+        0,
+        9,
+        4
+      ],
+      "fov": 46
+    },
+    {
+      "name": "sheaves-and-concrete-balustrades",
+      "position": [
+        -18,
+        33,
+        -18
+      ],
+      "lookAt": [
+        0,
+        30,
+        5
+      ],
+      "fov": 43
+    }
+  ],
+  "limitations": [
+    "Native +Z follows the mapped long axis toward the southern shaft 2; native +X points roughly east. The west-side geotagged May 2011 photograph shows the winding tower on the southern half and the raking legs to the north, independently consistent with the north-underframe February 2021 photograph. The stock polygon sets the envelope; the shaft-2 marker locates the tower.",
+    "The stock polygon measures approximately 7.89 by 26.91 metres. The published upper winding-wheel height is 36 metres. The approximately 40.2 metre roof, intermediate levels, member sections, wheel diameter and decorative details are photo-proportioned against those controls, not surveyed dimensions.",
+    "The model represents the surviving reinforced concrete headframe and its immediate footings. It does not reconstruct the lost winding engine or occupied mine buildings. Grass, paths, trees, road furniture and neighboring buildings remain stock.",
+    "The three projecting platforms, open winding tower, two raking legs, two superposed sheaves, metal stairs, concrete slot balustrades and shallow cornice detail are original geometry. Very fine chips, historical graffiti and individual casting marks are not reproduced.",
+    "Weathered pale warm-gray concrete is distinct from dark metal stairs and wheels. Shared concrete and painted-metal graphs provide metric surface response; the master has no embedded images or copied photograph pixels.",
+    "Footing bottoms are fitted to ordinary Terrarium samples with 0.4 metre buried depth, leaving the stock terrain untouched. Terrarium is a terrain model rather than a foundation survey. No terrain grade or road mask is added.",
+    "The native proof uses current production semantic renderers and StructureModelLibrary over a bounded stock map and Terrarium crop with plain muted review ground. It checks placement and paths but is not a full streamed World Explorer landscape screenshot."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.019999980926514,
+      -0.9942516088485718,
+      -12.800000190734863
+    ],
+    "max": [
+      4.019999980926514,
+      40.31731033325195,
+      13.199999809265137
+    ]
+  },
+  "size": [
+    8.039999961853027,
+    41.311561942100525,
+    26
+  ],
+  "mesh": {
+    "triangles": 13724,
+    "vertices": 27396,
+    "materials": 3,
+    "bytes": 1153412,
+    "sha256": "sha256:d49dc018f9765cc54ee71b81329f4c27828de40dee9247906236733de46a7dcb"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

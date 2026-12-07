@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hammerfest_meridian_column",
+  "kind": "static-structure",
+  "title": "Meridian Column, Hammerfest",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hammerfest_meridian_column",
+        "output": "assets/places/us/us8/hammerfest_meridian_column/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9d0338cefef9cc3278c188a4ce70663d6a9a98d7125116e7e0db2f7082f46ee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hammerfest_meridian_column",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "column",
+        "path": "models/column.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.reichenau_hochwart_pavilion",
+  "kind": "static-structure",
+  "title": "Hochwart Pavilion, Reichenau",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.reichenau_hochwart_pavilion",
+        "output": "assets/places/u0/u0q/reichenau_hochwart_pavilion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:46a1b87cdc25a2bcec7d824cab5ab01529249006be8bf82cb3d580794fb4b750"
+      }
+    ],
+    "generators": [
+      {
+        "id": "reichenau_hochwart_pavilion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "pavilion",
+        "path": "models/pavilion.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.boboli_kaffeehaus",
+  "kind": "static-structure",
+  "title": "Kaffeehaus, Boboli Gardens",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.boboli_kaffeehaus",
+        "output": "assets/places/sr/srb/boboli_kaffeehaus/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e471431ee6aace9a0c41095ec51d3cf2f2a702741099c42f5fb86633d3aae869"
+      }
+    ],
+    "generators": [
+      {
+        "id": "boboli_kaffeehaus",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "pavilion",
+        "path": "models/pavilion.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

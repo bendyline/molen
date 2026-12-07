@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.parnidis_dune_sundial",
+  "kind": "static-structure",
+  "title": "Parnidis Dune Sundial",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.parnidis_dune_sundial",
+        "output": "assets/places/u3/u3y/parnidis_dune_sundial/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:876101be160100dba2f2adac078403a28a87453ca85a819fa770faa71248b220"
+      }
+    ],
+    "generators": [
+      {
+        "id": "parnidis_dune_sundial",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "id": "mazagan_assumption_church",
+  "planId": "mazagan_assumption_church",
+  "title": "Mazagan Church of the Assumption",
+  "assetId": "molen.worldgen.structure.mazagan_assumption_church",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -8.50308671593666,
+    "latitude": 33.25626043575256
+  },
+  "visualBrief": "The model represents the standing exterior of the Church of the Assumption, including its deep southwest entrance vestibule, triangular choir facade, single nave and square northwest tower. The neighboring mosque, citadel and other town owners remain separate.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ev/evc/mazagan_assumption_church/models/building.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1058/",
+    "https://hpip.org/en/heritage/details/226",
+    "https://whc.unesco.org/document/168852",
+    "https://www.openstreetmap.org/way/1227233520",
+    "https://commons.wikimedia.org/wiki/File:El_Jadida,_Morocco_%F0%9F%87%B2%F0%9F%87%A6_-_Church_of_the_Assumption_Oct_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Church_of_the_Assumption,_El_Jadida.jpg"
+  ],
+  "geographicProposal": {
+    "id": "mazagan-assumption-church",
+    "title": "Mazagan Church of the Assumption",
+    "asset": "molen.worldgen.structure.mazagan_assumption_church",
+    "anchor": [
+      -8.50308671593666,
+      33.25626043575256
+    ],
+    "heading": -1.1835027235944953,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 9,
+    "status": "preview",
+    "minLevel": 14,
+    "bounds": [
+      -8.504386715936661,
+      33.25516043575256,
+      -8.50178671593666,
+      33.25736043575256
+    ],
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          6.444395870291582,
+          20.560644133039872
+        ],
+        [
+          -6.444413819115578,
+          20.42679763257506
+        ],
+        [
+          -6.633015709633578,
+          -20.098272632061192
+        ],
+        [
+          6.444395870291584,
+          -20.4268049538059
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Exact independently named building way1227233520 only; adjacent mosque and citadel remain stock."
+    },
+    "source": "https://www.openstreetmap.org/way/1227233520",
+    "note": "Standing exterior of the Church of the Assumption within UNESCO1058. Exact named building and POI way1227233520 define the bounded replacement; the neighboring mosque, citadel, prison arch, houses and all streets remain stock. The southwest entry and northwest tower follow the geolocated October2023 daylight view. Heights, concealed roof and rear details are photo-proportioned medium-fi interpretation. No interior or broader fortified town is claimed.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7c18d9ebce5279dc3d45e0b49008b90a864de124724193fbaf14dcdc11f099d3"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "render": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.9
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.83,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.45,
+        "metallic": 0.1
+      }
+    },
+    "errorMeters": 1.1,
+    "module": "content/worldgen/source/places/ev/evc/mazagan_assumption_church/models/building.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.83,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.45,
+            "metallic": 0.1
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southwest-entrance-and-tower",
+      "position": [
+        32,
+        24,
+        59
+      ],
+      "lookAt": [
+        -1,
+        11,
+        2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "vestibule-and-choir-windows",
+      "position": [
+        5,
+        4,
+        30
+      ],
+      "lookAt": [
+        0,
+        6,
+        19
+      ],
+      "fov": 50
+    },
+    {
+      "name": "tower-shutters-and-eaves",
+      "position": [
+        10,
+        21,
+        29
+      ],
+      "lookAt": [
+        -3.5,
+        19,
+        16
+      ],
+      "fov": 48
+    },
+    {
+      "name": "nave-and-rear",
+      "position": [
+        -35,
+        25,
+        -48
+      ],
+      "lookAt": [
+        0,
+        9,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The model represents the standing exterior of the Church of the Assumption, including its deep southwest entrance vestibule, triangular choir facade, single nave and square northwest tower. The neighboring mosque, citadel and other town owners remain separate.",
+    "Plan and signed axis use the independently named stock footprint plus the geolocated2023 photograph. The stock envelope is approximately41m by13m; a primary heritage description gives an approximate44m by12m. The mapped boundary governs this placement to protect adjacent public streets.",
+    "Heights, hidden rear wall and roof pitch are photo-proportioned medium-fi interpretation. No interior, survey-level elevation, historical construction reconstruction, individual inscription or transient flag is claimed.",
+    "Pale cream-buff lime render, muted exposed limestone, dark brown timber and warm red-brown ceramic roofing follow2023/2024 ordinary daylight. Five shared metric graphs remain reusable; glazing is a small explicit local PBR material.",
+    "Stock Terrarium is9m at all four mapped corners. The base extends0.55m below that datum with a modest80mm threshold and recessed visitor entry. No terrain grade, ground cutout, path replacement or landscape modification is proposed."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.78000020980835,
+      -0.550000011920929,
+      -20.510000228881836
+    ],
+    "max": [
+      6.7629804611206055,
+      24.420000076293945,
+      20.579999923706055
+    ]
+  },
+  "size": [
+    13.542980670928955,
+    24.970000088214874,
+    41.09000015258789
+  ],
+  "mesh": {
+    "triangles": 12618,
+    "vertices": 25278,
+    "materials": 6,
+    "bytes": 1065188,
+    "sha256": "sha256:726f0365bd02494b375bb570eb753edf142ec5b79e781a4f88bfba93843c5809"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

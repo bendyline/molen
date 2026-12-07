@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yellowstone_midway_geyser_basin_boardwalk_loop",
+  "kind": "static-structure",
+  "title": "Midway Geyser Basin boardwalk loop",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "route-controls.json",
+      "grade-study.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yellowstone_midway_geyser_basin_boardwalk_loop",
+        "output": "assets/places/9x/9xc/yellowstone_midway_geyser_basin_boardwalk_loop/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d07d0e66ea30db424bccc3a4e63d06838a438c0866ecd1d465c6045614044965"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yellowstone_midway_geyser_basin_boardwalk_loop",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "boardwalk",
+        "path": "models/boardwalk.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

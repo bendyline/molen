@@ -1,0 +1,204 @@
+{
+  "format": "molen/world-heritage-terrain-review@1",
+  "targetId": "curonian_spit_parnidis_dune_ridge_and_landcover",
+  "unescoId": "994",
+  "status": "reviewed",
+  "coverage": "partial",
+  "reviewedOn": "2026-12-07",
+  "scope": "The native Parnidis Dune ridge and lagoon-facing waterfront near Nida, with photo-matched palette rules on the existing sand and wooded fringe. The sundial, harbor detail and the wider protected spit have independent scope.",
+  "references": [
+    "https://whc.unesco.org/en/list/994/",
+    "https://commons.wikimedia.org/wiki/File:The_Dune_of_Parnidis_(9614124069).jpg",
+    "https://commons.wikimedia.org/wiki/File:Parnidis_dune_(9617364162).jpg"
+  ],
+  "referencesSeen": [
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:The_Dune_of_Parnidis_(9614124069).jpg",
+      "author": "Bernt Rostad",
+      "photographedOn": "2013-07-04",
+      "license": "CC BY 2.0",
+      "camera": [
+        21.010405,
+        55.301816
+      ],
+      "observation": "Pale warm sand sits above a cool, dark green wooded fringe viewed from the Nida waterfront.",
+      "sha256": "sha256:01c7c0c592ef77d75ffcd3381acc6d75d5606e4cec70861633cafcf0059770e5"
+    },
+    {
+      "source": "https://commons.wikimedia.org/wiki/File:Parnidis_dune_(9617364162).jpg",
+      "author": "Bernt Rostad",
+      "photographedOn": "2013-07-04",
+      "license": "CC BY 2.0",
+      "camera": [
+        21.009322,
+        55.302486
+      ],
+      "observation": "The visible dunes form a low, continuous ridge above the lagoon from this camera. Grass and shrubs appear on the upper sand in irregular bands.",
+      "sha256": "sha256:a6a67ac3b6475f48f51fb0ff5e96f4440928c1ff6cc101c138c233ed6b976244"
+    }
+  ],
+  "dataProposal": "content/earth/terrain/landcover-patches.json",
+  "nativePalettes": [
+    {
+      "id": "parnidis-dune-exposed-sand",
+      "featureId": 52776562106681,
+      "class": "sand",
+      "bounds": [
+        20.981,
+        55.278,
+        21.004,
+        55.3
+      ],
+      "color": "#d1c39a",
+      "detail": [
+        0.23,
+        0.045
+      ],
+      "reference": "https://commons.wikimedia.org/wiki/File:The_Dune_of_Parnidis_(9614124069).jpg",
+      "basis": "Pale cream and warm tan in the facing daylight view. Keep the visible turf, forest and lagoon as separate stock features."
+    },
+    {
+      "id": "parnidis-dune-fringing-forest",
+      "featureId": 52776568949790,
+      "class": "forest",
+      "bounds": [
+        20.98,
+        55.286,
+        21.003,
+        55.302
+      ],
+      "color": "#3f5544",
+      "detail": [
+        0.15,
+        0.026
+      ],
+      "reference": "https://commons.wikimedia.org/wiki/File:Parnidis_dune_(9617364162).jpg",
+      "basis": "Cool dark green fringe behind the pale far shore dune. Limit this color to the mapped forest near the dune."
+    }
+  ],
+  "geographicFit": {
+    "archive": "https://build.protomaps.com/20261205.pmtiles",
+    "dune": {
+      "archiveFeatureId": 17592466929371,
+      "anchor": [
+        20.99063515663147,
+        55.294933315729054
+      ],
+      "nativeTile": [
+        15,
+        18294,
+        10317
+      ],
+      "mappedElevationMetres": 52
+    },
+    "nearby": {
+      "sundialArchiveFeatureId": 17593007418763,
+      "trailArchiveFeatureIds": [
+        35184411631880,
+        35185453893110,
+        35185453893116
+      ],
+      "parnidisBayArchiveFeatureId": 17595147552862
+    },
+    "heights": [
+      {
+        "crest": {
+          "z": 14,
+          "x": 9147,
+          "y": 5158,
+          "demHash": "sha256:d1b3420f8d79a878769fd8f6b940f601482b6344d66f775390ea004a0802b9fb",
+          "demUrl": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9147/5158.png",
+          "heightMetres": 45.5390625
+        },
+        "lagoon": {
+          "z": 14,
+          "x": 9148,
+          "y": 5158,
+          "demHash": "sha256:8ab3618517eef489753c706fa7666d74ce6db8fc7ca49c44a6677130d164a9d6",
+          "demUrl": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9148/5158.png",
+          "heightMetres": 3.87890625
+        }
+      },
+      {
+        "crest": {
+          "z": 15,
+          "x": 18294,
+          "y": 10317,
+          "demHash": "sha256:b554c323cf3d707f763c4d6a0435d88fe14212b822b496ea87556fa3a86a1f47",
+          "demUrl": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18294/10317.png",
+          "heightMetres": 45.4921875
+        },
+        "lagoon": {
+          "z": 15,
+          "x": 18296,
+          "y": 10317,
+          "demHash": "sha256:5911ff46f8f7d90185e1f6b881eb25862f92719ef3fbd6f1c26d15c3aafac7a9",
+          "demUrl": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18296/10317.png",
+          "heightMetres": 4
+        }
+      }
+    ],
+    "checkedTiles": {
+      "14": {
+        "tiles": 20,
+        "painted": {
+          "52776562106681": 6,
+          "52776568949790": 4
+        },
+        "unchanged": 156,
+        "roads": 145,
+        "waters": 20
+      },
+      "15": {
+        "tiles": 56,
+        "painted": {
+          "52776568949790": 8,
+          "52776562106681": 10
+        },
+        "unchanged": 227,
+        "roads": 244,
+        "waters": 44
+      }
+    }
+  },
+  "views": [
+    {
+      "camera": "nida-waterfront",
+      "eye": [
+        21.010405,
+        55.301816,
+        2.5
+      ],
+      "settledAltitudeMetres": 9,
+      "lookAt": [
+        20.99063,
+        55.29493,
+        37
+      ],
+      "sha256": "sha256:16c0658d5f5a94818415f0a0df875a60a061cc4e825d158147df0ec912858909",
+      "stockSha256": "sha256:fd9cbd03d3a49f4e6f71d48bb7cf91e6a658538f38ef3dfbc758efd2aa1af065"
+    },
+    {
+      "camera": "lagoon-ridge",
+      "eye": [
+        21.0145,
+        55.2898,
+        165
+      ],
+      "settledAltitudeMetres": 165,
+      "lookAt": [
+        20.989,
+        55.289,
+        19
+      ],
+      "sha256": "sha256:363f79a5f6adaddd54cf2ea55f6cf5b26da52d66a99264d1c2e65f844518b87a",
+      "stockSha256": "sha256:3893f0f45a9a99540757c155515568634d4e640c01b8a4b14cb3a10a7bd517e5"
+    }
+  ],
+  "notes": "Compared two matched World Explorer camera pairs to the photographed cream-colored sand and deep green wooded edge. The exact sand and forest IDs were found at levels 14 and 15. The palette-only change preserves 389 transportation and 64 water tile records, all building records and every original landcover polygon in the 76-tile check.",
+  "limitations": [
+    "Stock terrain shows the ridge at broad scale. Fine windblown sand scarps and vegetation bands are generalized.",
+    "The viewer clamps the waterfront camera to about 9 m, above the original photo station. Sparse stock tree instances and generalized harbor walls are visible in this view. Exact pine density, coastal infrastructure, and the summit sundial are separate representation work.",
+    "The mapped dune label carries an elevation of 52 m. The stock Terrarium pixel at the corresponding point is about 45.5 m at both levels. This scope preserves the broad ridge and existing elevations; summit accuracy remains a separate terrain task."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.urbino_duomo_santa_maria_assunta",
+  "kind": "static-structure",
+  "title": "Urbino Cathedral of Santa Maria Assunta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.urbino_duomo_santa_maria_assunta",
+        "output": "assets/places/sr/srb/urbino_duomo_santa_maria_assunta/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eda218bb1bad654fc5ff7b36562b8a7456131b2fb7289a3f3e4d85bf36f2b6d7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "urbino_duomo_santa_maria_assunta",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

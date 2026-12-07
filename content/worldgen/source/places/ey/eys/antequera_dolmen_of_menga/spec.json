@@ -1,0 +1,294 @@
+{
+  "id": "antequera_dolmen_of_menga",
+  "planId": "antequera_dolmen_of_menga",
+  "assetId": "molen.worldgen.structure.antequera_dolmen_of_menga",
+  "title": "Dolmen of Menga",
+  "category": "megalithic-monument",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "node/539468924",
+  "referenceCoordinate": {
+    "longitude": -4.5482513308525085,
+    "latitude": 37.02418629316027
+  },
+  "visualBrief": "The independently named Menga mound, its exposed NE megalithic entrance and immediately visible covered gallery. The neighboring Viera dolmen, museum, path loop and wider archaeological landscape remain independent.",
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1501/",
+    "https://whc.unesco.org/en/list/1501/maps/",
+    "https://www.openstreetmap.org/node/539468924",
+    "https://www.museosdeandalucia.es/documents/1973946/2104443/Do%C2%BF%C3%BClmenes%2Bde%2BAntequera.pdf/e401682d-fb3a-4385-b6b7-ce2741c495c5",
+    "https://commons.wikimedia.org/wiki/File:Dolmen_de_Menga,_vista_exterior.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dolmen_de_Menga._Exterior.jpg"
+  ],
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ey/eys/antequera_dolmen_of_menga/models/dolmen.mjs",
+    "export": "buildMaster"
+  },
+  "geographicProposal": {
+    "id": "antequera-dolmen-of-menga",
+    "title": "Dolmen of Menga",
+    "asset": "molen.worldgen.structure.antequera_dolmen_of_menga",
+    "anchor": [
+      -4.5482513308525085,
+      37.02418629316027
+    ],
+    "heading": 2.356194490192345,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 485.35,
+    "bounds": [
+      -4.548670031635251,
+      37.02384596105344,
+      -4.548047446328052,
+      37.024355119202525
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "groundCutout": {
+      "outline": [
+        [
+          -3.5,
+          -26.8
+        ],
+        [
+          3.5,
+          -26.8
+        ],
+        [
+          3.5,
+          0
+        ],
+        [
+          -3.5,
+          0
+        ]
+      ],
+      "minHeight": -0.05,
+      "preservePaving": true,
+      "basis": "Only the covered gallery beneath its own capstones; the earth mound and complete floor close every cut edge. Exterior paths and paving remain stock."
+    },
+    "source": "https://www.openstreetmap.org/node/539468924",
+    "note": "Exact named stock point at the NE entrance. The 50m mound and27.5m gallery follow operator dimensions; their profiles are photographic reconstruction. Other dolmens, site paths and museum remain separate.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7ca0cb79164fbe1996d03205b25f2a65aac89bd9669952999a90652ccd26571d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.98
+      },
+      "earth": {
+        "slot": "roof",
+        "graph": "gravel",
+        "roughness": 1
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.99
+      },
+      "gate": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.45,
+    "level": "skyline",
+    "module": "content/worldgen/source/places/ey/eys/antequera_dolmen_of_menga/models/dolmen.mjs",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 1
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "gate": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 1
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "gate": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.98
+          },
+          "earth": {
+            "slot": "roof",
+            "graph": "gravel",
+            "roughness": 1
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "gate": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "entrance-and-capstone",
+      "position": [
+        -4,
+        3.1,
+        16
+      ],
+      "lookAt": [
+        0,
+        1.55,
+        -1
+      ],
+      "fov": 48
+    },
+    {
+      "name": "earthen-mound",
+      "position": [
+        -38,
+        22,
+        40
+      ],
+      "lookAt": [
+        0,
+        2,
+        -12
+      ],
+      "fov": 50
+    },
+    {
+      "name": "visible-gallery",
+      "position": [
+        0.9,
+        1.55,
+        2.8
+      ],
+      "lookAt": [
+        0.9,
+        1.55,
+        -12
+      ],
+      "fov": 60
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -3.1,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2,
+        -12
+      ]
+    }
+  },
+  "limitations": [
+    "The exact entrance uses the named stock map point and terminal path; mound center/profile and individual stone forms are photographic reconstructions within published50m/27.5m dimensions, not a stone survey.",
+    "The narrow covered gallery cuts only ground hidden below its own stone slabs and floor. A bounded authored-soil patch suppresses inferred shrubs inside the mound; mapped paths and trees outside remain stock.",
+    "Five capstones, twelve uprights per side and three visible support pillars are represented. Tool marks, engravings, exact fractures, the rear deep well and instruments are outside this exterior/visible-passage scope.",
+    "Stock Terrarium has a strong underlying slope. The mound perimeter follows that unchanged sampled ground and its upper shape is reconstructed; the exact historic absolute floor elevation is not surveyed."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -24.999147415161133,
+      -2.3177549839019775,
+      -38.5
+    ],
+    "max": [
+      24.999147415161133,
+      5.523290157318115,
+      11.5
+    ]
+  },
+  "size": [
+    49.998294830322266,
+    7.841045141220093,
+    50
+  ],
+  "mesh": {
+    "triangles": 5422,
+    "vertices": 13524,
+    "materials": 4,
+    "bytes": 554812,
+    "sha256": "sha256:ee249cadfc3818772501539c40694241191b086613a68f76d39945c8697f24ef"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.gravel",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

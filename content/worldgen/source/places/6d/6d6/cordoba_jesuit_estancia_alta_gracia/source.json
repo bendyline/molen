@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.cordoba_jesuit_estancia_alta_gracia",
+  "kind": "static-structure",
+  "title": "Alta Gracia Jesuit Estancia Residence",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "survey.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.cordoba_jesuit_estancia_alta_gracia",
+        "output": "assets/places/6d/6d6/cordoba_jesuit_estancia_alta_gracia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:437957bb6052f4c20a901c06d5196b96679f156ca7872041b8314e605a893d9a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "cordoba_jesuit_estancia_alta_gracia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "residence",
+        "path": "models/residence.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

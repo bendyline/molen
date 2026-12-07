@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lednice_minaret",
+  "kind": "static-structure",
+  "title": "Lednice Minaret",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lednice_minaret",
+        "output": "assets/places/u2/u2e/lednice_minaret/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:277c370f725c0a6c68444d4aa0ccec85109d09449181b67d7a81e291da5e01b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lednice_minaret",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "minaret",
+        "path": "models/minaret.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

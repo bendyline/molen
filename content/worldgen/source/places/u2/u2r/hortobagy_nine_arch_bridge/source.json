@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hortobagy_nine_arch_bridge",
+  "kind": "static-structure",
+  "title": "Hortobágy Nine-Arch Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hortobagy_nine_arch_bridge",
+        "output": "assets/places/u2/u2r/hortobagy_nine_arch_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2879578181d98b796bb12b372788be23076df6b6002daf24514346b2ae68f7bb"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hortobagy_nine_arch_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

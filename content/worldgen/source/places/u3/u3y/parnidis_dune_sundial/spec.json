@@ -1,0 +1,219 @@
+{
+  "id": "parnidis_dune_sundial",
+  "planId": "parnidis_dune_sundial",
+  "title": "Parnidis Dune Sundial",
+  "assetId": "molen.worldgen.structure.parnidis_dune_sundial",
+  "category": "sundial-monument",
+  "unescoId": "994",
+  "mapFeatureId": "node/821374347",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 20.99063515663147,
+    "latitude": 55.29497302087253
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/994/",
+    "https://www.visitneringa.com/files/Main/files/leidiniai/Paslaugu_katalogas_EN.pdf#page=11",
+    "https://sbt.ug.edu.pl/lt/database/ui163-sundial-calendar-parnidis-dune-nida/",
+    "https://commons.wikimedia.org/wiki/File:Parnidis_Dune_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:SundialNida201407.JPG",
+    "https://commons.wikimedia.org/wiki/File:Restored_Sundial_in_Nida3.JPG",
+    "https://www.openstreetmap.org/node/821374347"
+  ],
+  "visualBrief": "Restored pale-gray slant-topped granite blade above warmer lower stone; northern rising hour fan with charcoal calendar bands and three separate sloping foreground stones.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u3y/parnidis_dune_sundial/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "geographicProposal": {
+    "id": "parnidis-dune-sundial",
+    "title": "Parnidis Dune Sundial",
+    "asset": "molen.worldgen.structure.parnidis_dune_sundial",
+    "anchor": [
+      20.99063515663147,
+      55.29497302087253
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 45.42335449206108,
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/node/821374347",
+    "note": "Scratch-only exact named node placement. Broad blade faces east/west; higher tip north. Geometry photo-proportioned except published 13.8m pillar height. Platform contact under review.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c008a8b64d92181d5421484d57e14535b2a24eda6fa690c38969d2d60b8200de"
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u3y/parnidis_dune_sundial/models/landmark.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.73
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 0.45,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.73
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.73
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.05
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.73
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.015
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-blade",
+      "position": [
+        9,
+        7,
+        1
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "calendar-and-base",
+      "position": [
+        8,
+        5,
+        11
+      ],
+      "lookAt": [
+        0,
+        1,
+        -2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "diagonal-crown",
+      "position": [
+        5,
+        13,
+        3
+      ],
+      "lookAt": [
+        0,
+        11.9,
+        0
+      ],
+      "fov": 40
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.72,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5,
+        0
+      ]
+    }
+  },
+  "limitations": [
+    "Only the published 13.8 m stone pillar height is a documentary dimension. Width, stepped fan, calendar bands and three foreground blocks are photo-proportioned inside the independent mapped boardwalk.",
+    "Native +X east/+Z south; the blade broad faces point east/west and its high end north, inferred from the geotagged east-side daylight photograph. Exact sculpted yaw is not surveyed.",
+    "The surrounding boardwalk, independent cardinal sculptures, seats, vegetation, shore and dune are separate scope. Fine inscriptions are shallow abstract line impressions, not legible or calendar-functional facsimiles.",
+    "The stone substrate extends below sampled ground to avoid floating edges. At the northern fan the coarse stock DEM leaves up to 1.58 m of outer retaining face exposed; this local height is reconstructed, not surveyed.",
+    "The immediate stock bridge-tagged ring is paired with a separate mapped timber boardwalk model. Its bounded replacement preserves nearby route topology and restores stock on unload; the long northeast continuation remains procedural."
+  ],
+  "reviewStatus": "Paired scratch native geometry/contact/color reviewed; canonical selected capture and exact installed QA remain required.",
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.691996574401855,
+      -0.6800000071525574,
+      -10.691996574401855
+    ],
+    "max": [
+      10.691996574401855,
+      14.180000305175781,
+      10
+    ]
+  },
+  "size": [
+    21.38399314880371,
+    14.860000312328339,
+    20.691996574401855
+  ],
+  "mesh": {
+    "triangles": 6596,
+    "vertices": 13190,
+    "materials": 2,
+    "bytes": 555968,
+    "sha256": "sha256:876101be160100dba2f2adac078403a28a87453ca85a819fa770faa71248b220"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

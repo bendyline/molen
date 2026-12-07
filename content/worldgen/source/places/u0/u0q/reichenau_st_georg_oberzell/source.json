@@ -1,0 +1,53 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.reichenau_st_georg_oberzell",
+  "kind": "static-structure",
+  "title": "St. Georg, Reichenau-Oberzell",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.reichenau_st_georg_oberzell",
+        "output": "assets/places/u0/u0q/reichenau_st_georg_oberzell/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b99c2cc7481358de9b3c7b5ac1204b7a090d99c1af233dd25ec973c1542569e3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "reichenau_st_georg_oberzell",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "church",
+        "path": "models/church.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

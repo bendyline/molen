@@ -1,0 +1,401 @@
+{
+  "id": "tartu_old_observatory",
+  "planId": "tartu_old_observatory",
+  "title": "Tartu Old Observatory",
+  "assetId": "molen.worldgen.structure.tartu_old_observatory",
+  "category": "historic",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/30234436",
+  "referenceCoordinate": {
+    "longitude": 26.72009512782097,
+    "latitude": 58.378808620791695
+  },
+  "visualBrief": "The current exterior of Tartu Old Observatory, the Dorpat station on the Struve Geodetic Arc. Pale lime render, terra-cotta wing roofs and dark revolving chamber are distinguished by the warm timber gallery and pale sash windows.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/ud/ud7/tartu_old_observatory/models/observatory.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1187/maps/",
+    "https://muuseum.ut.ee/en/old-observatory",
+    "https://unesco.nl/werelderfgoed/geodetische-boog-van-struve",
+    "https://pacobellido.naukas.com/2020/11/28/el-antiguo-observatorio-astronomico-de-dorpat-estonia/",
+    "https://www.openstreetmap.org/way/30234436",
+    "https://muuseum.ut.ee/et/sisu/selgus-tartu-tahetorni-ideekonkursi-voitja"
+  ],
+  "geographicProposal": {
+    "id": "tartu-old-observatory",
+    "title": "Tartu Old Observatory",
+    "asset": "molen.worldgen.structure.tartu_old_observatory",
+    "anchor": [
+      26.72009512782097,
+      58.378808620791695
+    ],
+    "heading": -0.013157135622076897,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 62.9937744140625,
+    "bounds": [
+      26.71978427037318,
+      58.378707687114144,
+      26.720405985268755,
+      58.378909554180474
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -16.593563234617797,
+          -5.809251185103584
+        ],
+        [
+          -4.227429951376413,
+          -5.971963466993079
+        ],
+        [
+          -4.270682583236036,
+          -9.259163451013437
+        ],
+        [
+          4.184177031824287,
+          -9.21385117463651
+        ],
+        [
+          4.2253700145839135,
+          -6.0831845204391675
+        ],
+        [
+          16.12396294913633,
+          -6.0831845204391675
+        ],
+        [
+          16.261959441347994,
+          4.404548768607574
+        ],
+        [
+          4.208892823340095,
+          4.563141752223557
+        ],
+        [
+          4.270682297467281,
+          9.25914173258833
+        ],
+        [
+          -4.184177317421496,
+          9.213829451552128
+        ],
+        [
+          -4.248026440673185,
+          4.361296139501856
+        ],
+        [
+          -16.614159724380187,
+          4.524008421397477
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "The current connected observatory outline from the standard Protomaps archive. Both clipped instances use the same mapped owner."
+    },
+    "source": "https://www.openstreetmap.org/way/30234436",
+    "note": "East–west wings follow the mapped axis. Only the observatory shell is replaced. Its masonry base is seated on stock Terrarium grade.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:9f24ec40ca6aa5f49ee6f089de58a5868f226bd9467cce1a9310bf51dcc79e00"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "render": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.86
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.89
+      },
+      "painted": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.87
+      },
+      "zinc": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.69,
+        "metallic": 0.18
+      },
+      "windows": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.4,
+        "metallic": 0.08
+      }
+    },
+    "errorMeters": 0.8,
+    "module": "content/worldgen/source/places/ud/ud7/tartu_old_observatory/models/observatory.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.89
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.87
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.18
+          },
+          "windows": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.4,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 0.38
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.89
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.87
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.18
+          },
+          "windows": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.4,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.89
+          },
+          "painted": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.87
+          },
+          "zinc": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.18
+          },
+          "windows": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.4,
+            "metallic": 0.08
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        7,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "oblique",
+      "position": [
+        22,
+        10.4,
+        33
+      ],
+      "lookAt": [
+        0,
+        6.9,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "reverse",
+      "position": [
+        -20,
+        5.6,
+        -35
+      ],
+      "lookAt": [
+        0,
+        6.4,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entry",
+      "position": [
+        3,
+        3.4,
+        -17
+      ],
+      "lookAt": [
+        0,
+        5.2,
+        -4.3
+      ],
+      "fov": 50
+    },
+    {
+      "name": "closeup",
+      "position": [
+        -10,
+        12.4,
+        22
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The current twelve-sided outline and 18 m map height come from the Protomaps archive. The distribution of height between pavilions, chamber and flagstaff is interpreted from daylight views.",
+    "The 2024 University of Tartu exterior photograph supersedes the saturated ochre shown in older images. The older views assist with the arrangement of the wings and the timber gallery.",
+    "Windows, mountings, balcony rails and the rear entry are exterior approximations. The moving chamber and scientific interiors are outside this scope.",
+    "Only the connected observatory footprint is replaced, including the clipped southern projection in the second tile. Other buildings and paths retain their stock map representations. No terrain override is applied."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.899999618530273,
+      -1.5959032773971558,
+      -9.753999710083008
+    ],
+    "max": [
+      16.6200008392334,
+      18,
+      9.758999824523926
+    ]
+  },
+  "size": [
+    33.52000045776367,
+    19.595903277397156,
+    19.512999534606934
+  ],
+  "mesh": {
+    "triangles": 4870,
+    "vertices": 9878,
+    "materials": 6,
+    "bytes": 417856,
+    "sha256": "sha256:9a45bacf2affd47e67aafd86dbbc626bda73d3828ac126506fa1d2e87b4ac50c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

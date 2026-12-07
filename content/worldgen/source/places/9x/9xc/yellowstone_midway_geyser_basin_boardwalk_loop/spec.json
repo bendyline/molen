@@ -1,0 +1,224 @@
+{
+  "id": "yellowstone_midway_geyser_basin_boardwalk_loop",
+  "planId": "yellowstone_midway_geyser_basin_boardwalk_loop",
+  "assetId": "molen.worldgen.structure.yellowstone_midway_geyser_basin_boardwalk_loop",
+  "title": "Midway Geyser Basin boardwalk loop",
+  "category": "bridge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/810365905",
+  "referenceCoordinate": {
+    "longitude": -110.83769828081131,
+    "latitude": 44.52593919526858
+  },
+  "visualBrief": "The weathered timber deck, fascia, low curb and supports on the single mapped one-way loop in Midway Geyser Basin.",
+  "referencePages": [
+    "https://whc.unesco.org/en/list/28/",
+    "https://www.nps.gov/yell/learn/news/21015.htm",
+    "https://www.openstreetmap.org/way/810365905"
+  ],
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/9x/9xc/yellowstone_midway_geyser_basin_boardwalk_loop/models/boardwalk.mjs",
+    "export": "buildMaster"
+  },
+  "geographicProposal": {
+    "id": "yellowstone-midway-geyser-basin-boardwalk-loop",
+    "title": "Midway Geyser Basin boardwalk loop",
+    "asset": "molen.worldgen.structure.yellowstone_midway_geyser_basin_boardwalk_loop",
+    "anchor": [
+      -110.83769828081131,
+      44.52593919526858
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 2212,
+    "bounds": [
+      -110.83870704130081,
+      44.525240086968104,
+      -110.83668952032181,
+      44.5266382951788
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "replaceRoads": {
+      "length": 160.11721333116293,
+      "width": 155.64782603643835,
+      "bridgeFeatureIds": [
+        35185182454737
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/810365905",
+    "note": "Only the loop bridge way is replaced. The separately mapped approach and all other roads retain their identities and stock surfaces.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7ad6b0198596d069d4ecacd0283c710cb5c17bb28a4ee26c65f1b569ba3c095c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "deck": {
+        "slot": "foundation",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "support": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      }
+    },
+    "errorMeters": 0.25,
+    "level": "skyline",
+    "module": "content/worldgen/source/places/9x/9xc/yellowstone_midway_geyser_basin_boardwalk_loop/models/boardwalk.mjs",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "deck": {
+            "slot": "foundation",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "support": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "deck": {
+            "slot": "foundation",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "support": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "deck": {
+            "slot": "foundation",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "support": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "whole-loop",
+      "position": [
+        -147,
+        130,
+        183
+      ],
+      "lookAt": [
+        -2,
+        2,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "name": "native-approach-join",
+      "position": [
+        42.866016482934356,
+        7.5,
+        -56.83889918355271
+      ],
+      "lookAt": [
+        30.866016482934356,
+        3.353034888735692,
+        -61.83889918355271
+      ],
+      "fov": 48
+    },
+    {
+      "name": "weathered-planks-and-curb",
+      "position": [
+        10,
+        8,
+        72
+      ],
+      "lookAt": [
+        4,
+        3,
+        54
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.2,
+    "scale": 1,
+    "focus": {
+      "center": [
+        30.866016482934356,
+        2.5,
+        -61.83889918355271
+      ]
+    }
+  },
+  "limitations": [
+    "The loop follows the named archived footway/bridge centerline. Width, pale gray weathered wood, open sides and the low curb come from the daylight photo. Board spacing and elevated support framing are approximate.",
+    "The unmapped physical deck elevations are fitted to the stock Terrarium grade. The two near-join ramps ease to the native approach height, which sits 2.81 m above the local rendered ground. The approach bridge retains its stock concrete rails.",
+    "Only the loop’s existing procedural bridge is substituted. Other pathways, pools, terrain and landcover are independent."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -78.27764129638672,
+      0.10768222063779831,
+      -76.05085754394531
+    ],
+    "max": [
+      78.27360534667969,
+      3.99410080909729,
+      76.06988525390625
+    ]
+  },
+  "size": [
+    156.5512466430664,
+    3.8864185884594917,
+    152.12074279785156
+  ],
+  "mesh": {
+    "triangles": 17354,
+    "vertices": 34708,
+    "materials": 2,
+    "bytes": 1459728,
+    "sha256": "sha256:d07d0e66ea30db424bccc3a4e63d06838a438c0866ecd1d465c6045614044965"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

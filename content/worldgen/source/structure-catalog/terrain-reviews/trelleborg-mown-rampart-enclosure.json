@@ -1,0 +1,109 @@
+{
+  "format": "molen/world-heritage-terrain-review@1",
+  "targetId": "trelleborg_mown_enclosure_landcover",
+  "unescoId": "1660",
+  "componentId": "1660-004",
+  "status": "reviewed",
+  "coverage": "partial",
+  "reviewedOn": "2026-12-07",
+  "scope": "The living mown turf within the exact mapped Trelleborg ring owner, its open vista and documented contrast with the surrounding park vegetation.",
+  "references": [
+    "https://whc.unesco.org/en/list/1660/maps/",
+    "https://www.openstreetmap.org/way/77767243",
+    "https://commons.wikimedia.org/wiki/File:Trelleborg_airphoto.JPG",
+    "https://commons.wikimedia.org/wiki/File:Trelleborg_(Slagelse_Kommune).1.111031.ajb.jpg",
+    "https://en.natmus.dk/fileadmin/user_upload/Editor/ManagementPlan_Web_lille.pdf#page=43",
+    "https://build.protomaps.com/20261205.pmtiles",
+    "https://whc.unesco.org/en/list/1660/"
+  ],
+  "sources": {
+    "vectorArchive": "https://build.protomaps.com/20261205.pmtiles",
+    "terrain": "Mapzen Terrarium z15",
+    "landcover": "content/earth/terrain/landcover-patches.json",
+    "patchId": "trelleborg-mown-rampart-enclosure",
+    "patchHash": "sha256:3932253f73eb4b2a4cfa88bc9f6daaf4ffb95a8485d16ba807344a4f047e4bf6"
+  },
+  "authoredFeatures": [
+    {
+      "targetId": "trelleborg_turf_rampart",
+      "placementId": "trelleborg-turf-rampart",
+      "anchor": [
+        11.265264451503754,
+        55.394032517847876
+      ],
+      "review": "content/worldgen/source/places/u3/u3b/trelleborg_turf_rampart/placement-report.json",
+      "sourceHash": "sha256:8618fcabe2bd49f27eb83e9a85183e6b624a7f0f975d355804de5428b4acce5c"
+    }
+  ],
+  "views": [
+    {
+      "name": "aerial",
+      "sha256": "sha256:ed71e597ad0d580cd505e9e59d10ae456ed85ed931b326d312c489c47081feae",
+      "eye": [
+        11.261942802980736,
+        55.39295452481037,
+        215
+      ],
+      "lookAt": [
+        11.265264451503754,
+        55.39410438300528,
+        2
+      ],
+      "renderer": "World Explorer using the installed rampart and canonical mown enclosure definition in the stock tile review"
+    },
+    {
+      "name": "east-gate",
+      "sha256": "sha256:69a89fe740a0c9d150bfcc3bfa5ac72cf60092312953b8e1d6634107a9686add",
+      "eye": [
+        11.26694109313918,
+        55.393888787141144,
+        8
+      ],
+      "lookAt": [
+        11.264884834529692,
+        55.3941582817876,
+        2
+      ],
+      "renderer": "World Explorer using the installed rampart and canonical mown enclosure definition in the stock tile review"
+    },
+    {
+      "name": "south-gate",
+      "sha256": "sha256:3f5dd6bf1966eec9433da0f19e342699bbab450ca651a4d2be1f6ee4d0d5578e",
+      "eye": [
+        11.264979738773208,
+        55.39310724227774,
+        6
+      ],
+      "lookAt": [
+        11.265264451503754,
+        55.39412234927422,
+        2
+      ],
+      "renderer": "World Explorer using the installed rampart and canonical mown enclosure definition in the stock tile review"
+    },
+    {
+      "name": "steps-contact",
+      "sha256": "sha256:5c364d787c824733d9f13fe5803f7e165863d3399b45299bb36d2954a7b3c669",
+      "eye": [
+        11.266102772321467,
+        55.394059467297204,
+        4
+      ],
+      "lookAt": [
+        11.266371667678092,
+        55.394131332405635,
+        3.5
+      ],
+      "renderer": "World Explorer using the installed rampart and canonical mown enclosure definition in the stock tile review"
+    }
+  ],
+  "observations": [
+    "The exact 22-point mapped enclosure separates the weathered olive mown turf from the surrounding park. The open center and clear gate openings in daylight photos are visible in the installed views.",
+    "The terrain elevation source and mapped visitor routes remain intact. The companion rampart model provides the standing earthen crest, gate cheeks and stairs.",
+    "The terrain report records 28 clear gate centerline rays. The mown-cover trial changes 72 nearby procedural plant variants at retained transforms and removes two small border flower patches."
+  ],
+  "limitations": [
+    "Only the present-day mown cover inside the named Trelleborg owner was reviewed. The old moat, outer enclosure, house-plan marks, reconstructed longhouse and other ring fortresses retain separate scopes.",
+    "The map renderer still makes procedural vegetation choices at the nearby tile boundaries. The eight measured shared transportation lists were byte-equal."
+  ]
+}

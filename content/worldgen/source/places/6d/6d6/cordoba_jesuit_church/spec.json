@@ -1,0 +1,425 @@
+{
+  "id": "cordoba_jesuit_church",
+  "planId": "cordoba_jesuit_church",
+  "title": "Iglesia de la Compañía de Jesús, Córdoba",
+  "assetId": "molen.worldgen.structure.cordoba_jesuit_church",
+  "category": "historic",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/219439829",
+  "componentId": "995-001",
+  "referenceCoordinate": {
+    "longitude": -64.18677315115929,
+    "latitude": -31.417890149110082
+  },
+  "visualBrief": "The standing Jesuit church at the corner of Caseros and Obispo Trejo in Córdoba, with pale rubble masonry, twin belfries, terracotta roofs, and the polygonal crossing cap.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/6d/6d6/cordoba_jesuit_church/models/church.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/995/",
+    "https://whc.unesco.org/en/list/0995/maps/",
+    "https://turismo.cordoba.gob.ar/iglesia-de-la-compania-de-jesus/",
+    "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/templo-y-colegio-de-la-compania-de-jesus-0",
+    "https://www.openstreetmap.org/way/219439829",
+    "https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Compa%C3%B1%C3%ADa_de_Jes%C3%BAs_2009-05-19.jpg",
+    "https://portierraporlatierra.blogspot.com/2020/04/la-manzana-jesuitica.html",
+    "https://enamoratedecordoba.com.ar/contenido/2436/cordoba-capital-iglesia-de-la-compania-de-jesus",
+    "https://www.lavoz.com.ar/espacio-de-marca/iglesia-de-compania-de-jesus-un-verdadero-patrimonio-cordobes/"
+  ],
+  "geographicProposal": {
+    "id": "cordoba-jesuit-church",
+    "title": "Iglesia de la Compañía de Jesús, Córdoba",
+    "asset": "molen.worldgen.structure.cordoba_jesuit_church",
+    "anchor": [
+      -64.18677315115929,
+      -31.417890149110082
+    ],
+    "heading": -1.9163519073694903,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 405.8445125216145,
+    "bounds": [
+      -64.18713640397263,
+      -31.418117716738116,
+      -64.18640721613693,
+      -31.41766143679316
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/219439829",
+    "mapIdentity": {
+      "names": [
+        "Iglesia de la Compañía de Jesús"
+      ],
+      "maxDistance": 16
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          13.955519527584539,
+          28.421667385013333
+        ],
+        [
+          -13.19311039215239,
+          28.987463629653917
+        ],
+        [
+          -13.921932671754021,
+          -28.7045736699873
+        ],
+        [
+          13.159568881648305,
+          -28.7045736699873
+        ]
+      ],
+      "minimumCoverage": 0.94,
+      "basis": "Exact named Jesuit church footprint. Adjacent college, university and other Jesuit Block polygons are independent."
+    },
+    "note": "Model negative Z faces Obispo Trejo y Sanabria. Positive Z follows the church nave inland. Caseros runs along the north side.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:eba60ec72ea5313ea155284f51ca9ae4d92c49dbea6d7e8d100a03579b62ea7f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.97
+      },
+      "stucco": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "brick": {
+        "slot": "trim",
+        "graph": "brick",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "window": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.71
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.86
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0.18
+      }
+    },
+    "errorMeters": 0.7,
+    "module": "content/worldgen/source/places/6d/6d6/cordoba_jesuit_church/models/church.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.71
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.71
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.105
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.97
+          },
+          "stucco": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "brick": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "window": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.71
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.031
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        10,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "oblique",
+      "position": [
+        30,
+        38,
+        -53
+      ],
+      "lookAt": [
+        0,
+        14,
+        -4
+      ],
+      "fov": 54
+    },
+    {
+      "name": "reverse",
+      "position": [
+        -39,
+        42,
+        47
+      ],
+      "lookAt": [
+        0,
+        11,
+        1
+      ],
+      "fov": 54
+    },
+    {
+      "name": "front",
+      "position": [
+        2,
+        8,
+        -42
+      ],
+      "lookAt": [
+        0,
+        14,
+        -28.7
+      ],
+      "fov": 83
+    },
+    {
+      "name": "closeup",
+      "position": [
+        10.4,
+        11,
+        -36.9
+      ],
+      "lookAt": [
+        0.4,
+        12,
+        -28.73
+      ],
+      "fov": 71
+    }
+  ],
+  "limitations": [
+    "Stock Protomaps geometry supplies the exact exterior footprint and street axis. Tower, opening and roof heights use proportions from ordinary street and aerial photographs.",
+    "This scope includes the standing exterior of the named church, including the crossing and attached parts within its polygon. The closed doors represent the exterior condition. Interior chapels and collections require a separate scope.",
+    "The enclosed forecourt and its fence, the neighboring Old Rectorate, the college, and the other estancias remain independent.",
+    "The pale grey rubble, warmer belfries, terracotta roofs, brick trim and dark recesses use shared material graphs and modeled detail."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.92955207824707,
+      -1.310288906097412,
+      -29.149574279785156
+    ],
+    "max": [
+      14.068140029907227,
+      34.220001220703125,
+      28.987462997436523
+    ]
+  },
+  "size": [
+    27.997692108154297,
+    35.53029012680054,
+    58.13703727722168
+  ],
+  "mesh": {
+    "triangles": 5747,
+    "vertices": 11687,
+    "materials": 8,
+    "bytes": 494456,
+    "sha256": "sha256:8bfaa4ff5f95fced1b3077c3f2c5981eeae8ae99a7b75afe9a2c53ed6abc0dea"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

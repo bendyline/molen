@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.yellowstone_grand_prismatic_spring",
+  "kind": "static-structure",
+  "title": "Grand Prismatic Spring, Yellowstone",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.yellowstone_grand_prismatic_spring",
+        "output": "assets/places/9x/9xc/yellowstone_grand_prismatic_spring/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:62f29bbed254a751663e9ed2c2247913243f18fb54aa7fb6b24a94165bd5233f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "yellowstone_grand_prismatic_spring",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "spring",
+        "path": "models/spring.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "id": "mogao_cave_96_nine_story_pavilion",
+  "planId": "mogao_cave_96_nine_story_pavilion",
+  "title": "Nine-Story Pavilion, Mogao Cave 96",
+  "assetId": "molen.worldgen.structure.mogao_cave_96_nine_story_pavilion",
+  "category": "religious",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/1308425685",
+  "referenceCoordinate": {
+    "longitude": 94.80393692851067,
+    "latitude": 40.0373018076596
+  },
+  "visualBrief": "The standing east-facing timber facade of Mogao Cave96 has seven visible gray-green ceramic eave bands, subdued red columns, galleries and brackets, and pale warm plaster shoulders against the cliff. Its exact named and numbered map shell establishes placement; the immediate rear return tapers into stock terrain within that footprint.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wp/wp5/mogao_cave_96_nine_story_pavilion/models/pavilion.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/440/",
+    "https://www.dha.ac.cn/info/1425/3648.htm",
+    "https://www.openstreetmap.org/way/1308425685",
+    "https://commons.wikimedia.org/wiki/File:Jiucenglou_of_Mogao_Caves.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mogao_Cave_96_(28439101838).jpg"
+  ],
+  "geographicProposal": {
+    "id": "mogao-cave-96-nine-story-pavilion",
+    "title": "Nine-Story Pavilion, Mogao Cave 96",
+    "asset": "molen.worldgen.structure.mogao_cave_96_nine_story_pavilion",
+    "anchor": [
+      94.80393692851067,
+      40.0373018076596
+    ],
+    "heading": 1.6239377356207518,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1351.85282890692,
+    "bounds": [
+      94.80357176895141,
+      40.037142968514544,
+      94.8039936340332,
+      40.037448325375564
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "九层楼",
+        "Nine-Story Pavilion"
+      ],
+      "maxDistance": 25
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          10.786213017372177,
+          -26.32499494467411
+        ],
+        [
+          10.759499463026751,
+          4.0433822756646975e-7
+        ],
+        [
+          -10.759484277443004,
+          4.0433822767749206e-7
+        ],
+        [
+          -10.744913248676086,
+          -26.096715463716027
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Only exact named OSM way1308425685, address96. Adjacent caves and separately mapped buildings remain stock."
+    },
+    "source": "https://www.openstreetmap.org/way/1308425685",
+    "note": "The exact named shell supplies the east facade edge, width and signed axis. Heights and setbacks follow daylight photographs. The rear return reaches stock west-edge samples within this footprint; the shallow entrance cap preserves surrounding paths and slopes.",
+    "groundCutout": {
+      "outline": [
+        [
+          -10.59,
+          -0.08
+        ],
+        [
+          10.59,
+          -0.08
+        ],
+        [
+          10.59,
+          -5.31
+        ],
+        [
+          -10.59,
+          -5.31
+        ]
+      ],
+      "basis": "The photographed open entrance gallery is wholly inside the exact mapped Cave96 shell; remove only the DEM-smoothed slope from beneath this authored apron. The visible .45m floor closes the opening and no public path or adjacent cliff terrain is removed.",
+      "minHeight": 0.3,
+      "preservePaving": true
+    },
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6f5dfb89695ebfee293c3ea8a4946533475f3cc0a72e2c5f7391ae4bb513999e"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "timber": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.88
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.97
+      },
+      "rock": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.99
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.75,
+        "metallic": 0.5
+      }
+    },
+    "errorMeters": 0.55,
+    "module": "content/worldgen/source/places/wp/wp5/mogao_cave_96_nine_story_pavilion/models/pavilion.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.88
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.75,
+            "metallic": 0.5
+          }
+        },
+        "errorMeters": 0.22
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.88
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.75,
+            "metallic": 0.5
+          }
+        },
+        "errorMeters": 0.075
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.88
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.99
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.75,
+            "metallic": 0.5
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        17,
+        -6
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-front-seven-eaves",
+      "position": [
+        0,
+        5,
+        48
+      ],
+      "lookAt": [
+        0,
+        17,
+        -4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "east-gallery-and-cliff-return",
+      "position": [
+        28,
+        12,
+        43
+      ],
+      "lookAt": [
+        0,
+        16,
+        -5
+      ],
+      "fov": 48
+    },
+    {
+      "name": "entry-and-apron",
+      "position": [
+        7,
+        2.1,
+        13
+      ],
+      "lookAt": [
+        0,
+        2.2,
+        -3
+      ],
+      "fov": 45
+    },
+    {
+      "name": "upper-gallery-and-rolled-tile",
+      "position": [
+        10,
+        18,
+        24
+      ],
+      "lookAt": [
+        0,
+        19,
+        -5
+      ],
+      "fov": 43
+    },
+    {
+      "name": "west-terrain-attachment",
+      "position": [
+        -42,
+        37,
+        -62
+      ],
+      "lookAt": [
+        0,
+        18,
+        -8
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Plan width and axis use the exact named Cave96 shell. Seven visible eave bands, height and gallery recession are proportional exterior interpretations of the recorded daylight photos, not a measured survey.",
+    "The independently named and numbered stock-map shell supplies the 21.5m facade width, east-facing axis and 26.2m attachment limit. The 35.3m finial and all gallery heights are proportional exterior interpretations, not measurements.",
+    "Seven projecting eave bands are visible in the ordinary reference views. The historical Nine-Story Pavilion name is retained; the model does not invent additional visible roof bands.",
+    "The immediate rear attachment tapers within the exact building outline to nine unchanged Terrarium west-edge samples. This is a bounded viewer transition, not a reconstruction of the broader Mogao cliff or its unmeasured geological profile.",
+    "Only the buried entrance apron receives a shallow terrain cap inside the mapped shell. Its 0.45m paving surface closes the opening above the 0.30m cap; outside terrain, independent buildings and public paths remain stock.",
+    "Separate numbered caves, the giant Maitreya and other carved interiors, temporary banners, incense vessels and loose visitor barriers remain outside this exterior scope. Brackets and rolled ceramic tile are simplified by distance."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.825911521911621,
+      -0.6000000238418579,
+      -26.030000686645508
+    ],
+    "max": [
+      10.825911521911621,
+      35.29999923706055,
+      0.054999999701976776
+    ]
+  },
+  "size": [
+    21.651823043823242,
+    35.899999260902405,
+    26.085000686347485
+  ],
+  "mesh": {
+    "triangles": 27496,
+    "vertices": 53522,
+    "materials": 5,
+    "bytes": 2260152,
+    "sha256": "sha256:557c5b96c4714ce487e6bc983ce7af33dc8356901f96c3eaeedd220e6035f0b6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

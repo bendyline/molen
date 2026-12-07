@@ -1,0 +1,394 @@
+{
+  "id": "volklingen_gas_blower_hall",
+  "planId": "volklingen_gas_blower_hall",
+  "title": "Völklingen Gas Blowing Engine Hall",
+  "assetId": "molen.worldgen.structure.volklingen_gas_blower_hall",
+  "category": "industrial-blower-hall",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 6.846829354763031,
+    "latitude": 49.24724146071911
+  },
+  "visualBrief": "The model represents the standing exterior of Völklingen Gas Blowing Engine Hall, within UNESCO 687. It includes the directly connected wings in the exact named owner, the phased roof profile, shallow skylights, tall round-arched and circular windows, rectangular later bays, permanent curved air intake and restrained roof fittings. Adjacent blast furnaces, pipe networks, pump house, water tower and the overall ironworks remain separate.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u0u/volklingen_gas_blower_hall/models/building.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/687/",
+    "https://voelklinger-huette.org/public/en/weltkulturerbe/orte-und-schauplaetze/geblaesehalle/",
+    "https://www.openstreetmap.org/way/88216043",
+    "https://ivhev.de/index.php/virtueller-rundgang-geblaesehalle",
+    "https://commons.wikimedia.org/wiki/File:20210711_Blasting_hall_of_V%C3%B6lklingen_Ironworks.jpg",
+    "https://commons.wikimedia.org/wiki/File:20260425_Ore_shed_V%C3%B6lklingen_Ironworks_07.jpg"
+  ],
+  "geographicProposal": {
+    "id": "volklingen-gas-blower-hall",
+    "title": "Völklingen Gas Blowing Engine Hall",
+    "asset": "molen.worldgen.structure.volklingen_gas_blower_hall",
+    "anchor": [
+      6.846829354763031,
+      49.24724146071911
+    ],
+    "heading": 2.1404803689922307,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 186.26232576706388,
+    "status": "preview",
+    "minLevel": 14,
+    "bounds": [
+      6.845529354763031,
+      49.24614146071911,
+      6.848129354763031,
+      49.24834146071911
+    ],
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          77.71321969728017,
+          5.335078381540026
+        ],
+        [
+          77.53943401978236,
+          13.556642790084034
+        ],
+        [
+          79.64738992465,
+          13.518023750030029
+        ],
+        [
+          79.56049708534431,
+          17.62880595387627
+        ],
+        [
+          38.83993819062586,
+          17.239397305727493
+        ],
+        [
+          38.949358802039,
+          5.5045730539328375
+        ],
+        [
+          -50.35931553492593,
+          6.167533231224688
+        ],
+        [
+          -50.537392219347836,
+          25.959790971529436
+        ],
+        [
+          -73.67877888505609,
+          25.95120896346951
+        ],
+        [
+          -73.76245346875997,
+          3.6766051839322103
+        ],
+        [
+          -71.71349887271862,
+          3.368725619442049
+        ],
+        [
+          -72.41078708519596,
+          -28.789134018588058
+        ],
+        [
+          69.24814078911675,
+          -28.789134018588094
+        ],
+        [
+          77.66280039579301,
+          -18.07556881093244
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Exact separately named gas blower hall footprint way88216043. Adjacent furnace, water tower, pump house and site routes remain stock."
+    },
+    "source": "https://www.openstreetmap.org/way/88216043",
+    "note": "Standing exterior of the independently named gas blowing engine hall, OSM way88216043/Q100729465. The phased brick/concrete hall, arched and oculus glazing, curved air intake and two directly connected low wings use this one footprint. Adjacent furnaces, pipe trestles, water tower, pump house, roads and public plaza remain stock. Heights and concealed rear details are photo-proportioned; no operating machinery or event artwork is reconstructed.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:59053fd23bc8cee61f1739dad4dc692cd982e653c88c403b62e2811a4cf0281a"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.93
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.91
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82,
+        "metallic": 0.28
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.86,
+        "metallic": 0.15
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.38,
+        "metallic": 0.12
+      }
+    },
+    "errorMeters": 1.2,
+    "module": "content/worldgen/source/places/u0/u0u/volklingen_gas_blower_hall/models/building.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.28
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86,
+            "metallic": 0.15
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.55
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.28
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86,
+            "metallic": 0.15
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.91
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.28
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86,
+            "metallic": 0.15
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.06
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northeast-public-front",
+      "position": [
+        105,
+        48,
+        110
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "arched-facade-and-intake",
+      "position": [
+        -2,
+        8,
+        40
+      ],
+      "lookAt": [
+        8,
+        10,
+        4
+      ],
+      "fov": 58
+    },
+    {
+      "name": "northwest-connected-wing",
+      "position": [
+        96,
+        8,
+        32
+      ],
+      "lookAt": [
+        50,
+        5,
+        12
+      ],
+      "fov": 54
+    },
+    {
+      "name": "roof-phases-and-rear",
+      "position": [
+        -105,
+        52,
+        -100
+      ],
+      "lookAt": [
+        -5,
+        9,
+        -5
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The model represents the standing exterior of Völklingen Gas Blowing Engine Hall, within UNESCO 687. It includes the directly connected wings in the exact named owner, the phased roof profile, shallow skylights, tall round-arched and circular windows, rectangular later bays, permanent curved air intake and restrained roof fittings. Adjacent blast furnaces, pipe networks, pump house, water tower and the overall ironworks remain separate.",
+    "The museum dates the hall 1900–1938, with extensions in 1904, 1907 and 1913 and a reinforced-concrete extension in 1938. Their different skylight forms remain visible. Footprint and long axis come from standard map data; roof/eave heights, extension transitions, window counts and simplified concealed rear details are photo-proportioned, not a measured construction survey.",
+    "Exterior colors follow the ordinary 2021 and 2026 daylight views: weathered gray-buff brick, muted gray concrete, dark gray-brown steel and roofing, rusty brown curved intake, subdued gray-green glazing. No bright blue gas-holder color is transferred from the separate background structure. Five shared metric surface graphs and explicit local glass preserve this distinction. No photographic texture or temporary exhibition banner is embedded.",
+    "The origin is the sampled stock Terrarium 186.262326m datum. The model foundation extends toY=-2m to meet the measured185.54–188.06m footprint ground range. No terrain grade, ground cutout or road replacement is used. Public routes, square surfaces, and other mapped owners retain their original geometry. Door heights are approximate visual contact rather than surveyed thresholds.",
+    "Engine interiors, moving equipment, temporary art/scaffolding, precise rivets and all off-footprint pipe trestles are outside this exterior scope. The large foreground pipe networks in the 2014 reference are recorded as separate context, not invented onto this owner.",
+    "Standing exterior of the independently named gas blowing engine hall, OSM way88216043/Q100729465. The phased brick/concrete hall, arched and oculus glazing, curved air intake and two directly connected low wings use this one footprint. Adjacent furnaces, pipe trestles, water tower, pump house, roads and public plaza remain stock. Heights and concealed rear details are photo-proportioned; no operating machinery or event artwork is reconstructed."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -73.92479705810547,
+      -2,
+      -29.09000015258789
+    ],
+    "max": [
+      79.80693817138672,
+      21.799999237060547,
+      26.18000030517578
+    ]
+  },
+  "size": [
+    153.7317352294922,
+    23.799999237060547,
+    55.27000045776367
+  ],
+  "mesh": {
+    "triangles": 11344,
+    "vertices": 23716,
+    "materials": 6,
+    "bytes": 993636,
+    "sha256": "sha256:15b26cb3aa3f4fce7487007dee63258e57ae9a20c821a0da4112cb786c601cac"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

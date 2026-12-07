@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kwiaton_saint_paraskeva_tserkva",
+  "kind": "static-structure",
+  "title": "Saint Paraskeva Tserkva, Kwiatoń",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json",
+      "site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kwiaton_saint_paraskeva_tserkva",
+        "output": "assets/places/u2/u2z/kwiaton_saint_paraskeva_tserkva/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:79bcfb1fad736659d253e47a76d6f13264d7fb3d4447fd54290db2c8d3f73bf0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kwiaton_saint_paraskeva_tserkva",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "church",
+        "path": "models/church.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

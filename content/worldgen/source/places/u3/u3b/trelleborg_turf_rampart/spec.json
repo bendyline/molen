@@ -1,0 +1,281 @@
+{
+  "id": "trelleborg_turf_rampart",
+  "planId": "trelleborg_turf_rampart",
+  "title": "Trelleborg turf rampart and gates",
+  "assetId": "molen.worldgen.structure.trelleborg_turf_rampart",
+  "category": "landscape",
+  "wikidataId": "Q2303857",
+  "unescoId": "1660",
+  "componentId": "1660-004",
+  "mapFeatureIds": [
+    "way/77767243"
+  ],
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.265264451503754,
+    "latitude": 55.394032517847876
+  },
+  "visualBrief": "Current Trelleborg main turf rampart: four open gate cuts, stone-lined gate cheeks, and four existing mapped timber stair runs. Interior longhouse foundation markers, separate reconstructed longhouse, museum, outer ward, moat/water and other four UNESCO fortresses are excluded.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u3b/trelleborg_turf_rampart/models/rampart.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Trelleborg_airphoto.JPG",
+    "https://commons.wikimedia.org/wiki/File:Trelleborg_(Slagelse_Kommune).1.111031.ajb.jpg",
+    "https://en.natmus.dk/fileadmin/user_upload/Editor/ManagementPlan_Web_lille.pdf#page=43",
+    "https://www.openstreetmap.org/way/77767243",
+    "https://build.protomaps.com/20261205.pmtiles",
+    "https://whc.unesco.org/en/list/1660/"
+  ],
+  "geographicProposal": {
+    "id": "trelleborg-turf-rampart",
+    "title": "Trelleborg turf rampart and gates",
+    "asset": "molen.worldgen.structure.trelleborg_turf_rampart",
+    "anchor": [
+      11.265264451503754,
+      55.394032517847876
+    ],
+    "heading": 0,
+    "datum": "sea-level",
+    "elevation": -3,
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "bounds": [
+      11.2638,
+      55.3931,
+      11.26673,
+      55.395
+    ],
+    "source": "https://www.openstreetmap.org/way/77767243",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:692299d5235b7afa1601964fd370d5477f3f6267ea3e590b51f8c56738a47d40"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "turf": {
+        "slot": "wall",
+        "graph": "earth_rammed",
+        "roughness": 1
+      },
+      "soil": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 1
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.96
+      }
+    },
+    "errorMeters": 0.8,
+    "module": "content/worldgen/source/places/u3/u3b/trelleborg_turf_rampart/models/rampart.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "turf": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "turf": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "turf": {
+            "slot": "wall",
+            "graph": "earth_rammed",
+            "roughness": 1
+          },
+          "soil": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 1
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.96
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5,
+        -10
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "ring-aerial",
+      "position": [
+        -185,
+        163,
+        100
+      ],
+      "lookAt": [
+        0,
+        5,
+        -10
+      ],
+      "fov": 46
+    },
+    {
+      "name": "east-gate",
+      "position": [
+        106,
+        11,
+        16
+      ],
+      "lookAt": [
+        -24,
+        5,
+        -14
+      ],
+      "fov": 48
+    },
+    {
+      "name": "south-gate",
+      "position": [
+        -18,
+        9,
+        103
+      ],
+      "lookAt": [
+        0,
+        5,
+        -10
+      ],
+      "fov": 48
+    },
+    {
+      "name": "mapped-timber-stair",
+      "position": [
+        53,
+        7,
+        -3
+      ],
+      "lookAt": [
+        70,
+        6.5,
+        -11
+      ],
+      "fov": 46
+    },
+    {
+      "name": "far-silhouette",
+      "position": [
+        -275,
+        173,
+        205
+      ],
+      "lookAt": [
+        0,
+        5,
+        -10
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "Horizontal ring radii 66–89 m, crest 75–78 m, and maximum rise about 3.15 m are a current medium-fi reconstruction from ordinary photographs, official 136 m inner diameter / 18 m historic rampart width, exact boundary and mapped stair/gate positions. They are not survey measurements.",
+    "Ground follows an immutable 5 m sampling of standard Terrarium; stock raster smooths away the rampart. No DEM, water, road profile or neighboring building is replaced. Gates retain original mapped path geometry and levels.",
+    "The map attraction point lies about 11.70 m south of the crossing-path junction; the source ring is centred on that junction rather than moving the owner coordinate.",
+    "Shared earth_rammed with olive tints approximates short dry turf; its subtle sediment texture and geometric flat crown simplify the photographed fine vegetation and rounded turf shoulders. Stone cheek finish is regular compared with coarse photographed boulders.",
+    "The exact-owner mown patch changes 72 procedural plant variants outside the owner while preserving their byte-identical transforms, and removes two small flower patches just outside the boundary. This procedural population coupling is recorded, not described as unchanged outside vegetation.",
+    "Stock synthetic white ditch banks/concrete paths and generic bridge remain. Interior 16-house stone traces and reconstructed longhouse are separate unmodeled components, so the wider UNESCO property is not complete."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "groundContactReviewed": true,
+  "groundContactBasis": "Stock-fitted open-bottom landscape skin; native Y is absolute sampled ground minus−3m. Model datum−3m is a coordinate offset, not a claim of excavated foundations. Shared exact mown-owner patch is required context.",
+  "actualBounds": {
+    "min": [
+      -89,
+      1.9240734577178955,
+      -100.70057678222656
+    ],
+    "max": [
+      89,
+      8.364350318908691,
+      77.29942321777344
+    ]
+  },
+  "size": [
+    178,
+    6.440276861190796,
+    178
+  ],
+  "mesh": {
+    "triangles": 11304,
+    "vertices": 32800,
+    "materials": 3,
+    "bytes": 1318860,
+    "sha256": "sha256:8618fcabe2bd49f27eb83e9a85183e6b624a7f0f975d355804de5428b4acce5c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "id": "knossos_throne_room",
+  "planId": "knossos_throne_room",
+  "assetId": "molen.worldgen.structure.knossos_throne_room",
+  "title": "Knossos Throne Room",
+  "category": "archaeological-standing-enclosure",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/1214873666",
+  "referenceCoordinate": {
+    "longitude": 25.162988305091858,
+    "latitude": 35.29807934224472
+  },
+  "visualBrief": "Present standing roofed Throne Room enclosure, four-bay east entrance and directly visible antechamber/throne chamber. Includes pale beam reconstruction, upper roof/lightwell, shallow benches, gypsum throne, low basin and simplified fresco motifs. Independent stepped portico, Central Court, routes and other ruins stay stock.",
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1733/",
+    "https://www.heraklion.gr/en/ourplace/knossos/knossos.html",
+    "https://www.openstreetmap.org/way/1214873666",
+    "https://commons.wikimedia.org/wiki/File:Knossos_Throne-Room_20230604_110919.jpg",
+    "https://commons.wikimedia.org/wiki/File:Knossos_Tourists_R01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Throne_room,_Knosos,_144456.jpg"
+  ],
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/sw3/knossos_throne_room/models/throne-room.mjs",
+    "export": "buildMaster"
+  },
+  "geographicProposal": {
+    "id": "knossos-throne-room",
+    "title": "Knossos Throne Room",
+    "asset": "molen.worldgen.structure.knossos_throne_room",
+    "anchor": [
+      25.162988305091858,
+      35.29807934224472
+    ],
+    "heading": 1.4056476494146999,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 96.12,
+    "bounds": [
+      25.16285783882141,
+      35.2979800874099,
+      25.163118771362303,
+      35.298178597069956
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          4.446924375236093,
+          6.670384695887511
+        ],
+        [
+          -4.446922134876139,
+          6.670384695887512
+        ],
+        [
+          -4.446922134646478,
+          -6.670385069319114
+        ],
+        [
+          4.446924375542309,
+          -6.6703850688597885
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Independent mapped Throne Room roof containing the named ruins POI and southwest roof part; adjacent stepped portico and all paths remain stock."
+    },
+    "source": "https://www.openstreetmap.org/way/1214873666",
+    "note": "Present roofed Throne Room and directly visible antechamber, gypsum throne, benches, basin and medium-fi fresco motifs. Floor opening is contained under the roof; surrounding court, paths and stepped portico remain stock.",
+    "groundCutout": {
+      "outline": [
+        [
+          -4.09,
+          -6.23
+        ],
+        [
+          4.09,
+          -6.23
+        ],
+        [
+          4.09,
+          6.23
+        ],
+        [
+          -4.09,
+          6.23
+        ]
+      ],
+      "minHeight": -1.04,
+      "preservePaving": true,
+      "basis": "Roof-covered room floor and lustral basin observed in daylight; only the interior below the mapped roof is opened. Outside court and routes are preserved."
+    },
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:23db26a71fe1ba46cd05a85d0051a7f0ba010a03f17f113d349fc1fb00ad9763"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.9
+      },
+      "concrete": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.87
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.85
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.8
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.7
+      }
+    },
+    "errorMeters": 0.35,
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sw/sw3/knossos_throne_room/models/throne-room.mjs",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "concrete": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "concrete": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.9
+          },
+          "concrete": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.87
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.85
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.7
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-bays",
+      "position": [
+        9,
+        4,
+        20
+      ],
+      "lookAt": [
+        0,
+        2.5,
+        3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "roof-and-lightwell",
+      "position": [
+        12,
+        11,
+        16
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "throne-fresco",
+      "position": [
+        0.8,
+        1.65,
+        -0.38
+      ],
+      "lookAt": [
+        3.7,
+        1.3,
+        -3.4
+      ],
+      "fov": 70
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -1.1,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.5,
+        0
+      ]
+    }
+  },
+  "limitations": [
+    "Height, upper reconstruction profiles, room subdivision and sculpture are photo-derived medium-fi geometry rather than a measured archaeological survey. Fresco griffins and papyrus are low-frequency colored geometry, not exact painted reproductions.",
+    "The exact stock roof is8.894×13.341m. Ground rises approximately1.1m westward; a wholly roof-covered opening replaces coarse terrain only inside the enclosed rooms with matching floor/basin geometry. The96.12m datum matches the stock east doorway; it is not an archaeological elevation survey.",
+    "The eastern approach remains stock, including minor ground variation between the four bays. Adjacent ruins may still render as generic stock buildings; they are deliberately not replaced by this asset. No visitors, temporary rope barriers, canopy or surrounding archaeological paving reconstruction."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -4.474999904632568,
+      -1.100000023841858,
+      -6.699999809265137
+    ],
+    "max": [
+      4.474999904632568,
+      7.300000190734863,
+      6.699999809265137
+    ]
+  },
+  "size": [
+    8.949999809265137,
+    8.400000214576721,
+    13.399999618530273
+  ],
+  "mesh": {
+    "triangles": 8075,
+    "vertices": 16217,
+    "materials": 4,
+    "bytes": 683616,
+    "sha256": "sha256:ed2c36a8a952b2870c12fe1134ba7f255541e5582223113947b559b700e573f3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

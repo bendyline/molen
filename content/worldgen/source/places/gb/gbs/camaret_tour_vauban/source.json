@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.camaret_tour_vauban",
+  "kind": "static-structure",
+  "title": "Tour Vauban, Camaret-sur-Mer",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.camaret_tour_vauban",
+        "output": "assets/places/gb/gbs/camaret_tour_vauban/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:fef03f70c328090fd53fdd563d8ea3c619266242af9fc1491563130ccde9c83b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "camaret_tour_vauban",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "tower",
+        "path": "models/tower.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

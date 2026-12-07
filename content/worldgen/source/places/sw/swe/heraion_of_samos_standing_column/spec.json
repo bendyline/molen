@@ -1,0 +1,261 @@
+{
+  "id": "heraion_of_samos_standing_column",
+  "planId": "heraion_of_samos_standing_column",
+  "title": "Heraion of Samos Standing Column",
+  "assetId": "molen.worldgen.structure.heraion_of_samos_standing_column",
+  "category": "monument",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "node/4426181072",
+  "referenceCoordinate": {
+    "longitude": 26.885926723480225,
+    "latitude": 37.67174336034829
+  },
+  "visualBrief": "The surviving pale marble shaft at the Heraion of Samos, with unequal drum courses, a visible mid/lower missing wedge, eroded edges and compact exposed support courses.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/swe/heraion_of_samos_standing_column/models/column.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/595/",
+    "https://whc.unesco.org/en/list/595/maps/",
+    "https://www.openstreetmap.org/node/4426181072",
+    "https://commons.wikimedia.org/wiki/File:HeraionSamos.jpg",
+    "https://commons.wikimedia.org/wiki/File:Heraion_of_Samos_(Greece),_the_only_standing_column.jpg"
+  ],
+  "geographicProposal": {
+    "id": "heraion-of-samos-standing-column",
+    "title": "Heraion of Samos Standing Column",
+    "asset": "molen.worldgen.structure.heraion_of_samos_standing_column",
+    "anchor": [
+      26.885926723480225,
+      37.67174336034829
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 5.017333984375,
+    "bounds": [
+      26.885901723480224,
+      37.67172336034829,
+      26.885951723480225,
+      37.67176336034829
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Pillar"
+      ],
+      "maxDistance": 3
+    },
+    "source": "https://www.openstreetmap.org/node/4426181072",
+    "note": "The named stock Pillar point fixes the column center. Its shaft is rotationally symmetric; heading zero is a neutral convention. The localized drum damage and small support-course axis are photo reconstructed, not surveyed compass features. Only the standing shaft and nearest support courses are modeled; stock paths, wider temple remains and terrain are untouched.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:86f918a23802e9c331037d404088d98426874afba1ba593f31ccdc048c674ebf"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.87
+      },
+      "masonry": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 0.25,
+    "module": "content/worldgen/source/places/sw/swe/heraion_of_samos_standing_column/models/column.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.87
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.87
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.045
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.87
+          },
+          "masonry": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.018
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "standing-shaft-and-spall",
+      "position": [
+        6,
+        6,
+        14
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "opposite-side",
+      "position": [
+        -9,
+        6,
+        -13
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "nearest-support-contact",
+      "position": [
+        3.6,
+        2.5,
+        5
+      ],
+      "lookAt": [
+        0,
+        1.6,
+        0
+      ],
+      "fov": 47
+    },
+    {
+      "name": "broken-drum-wedge",
+      "position": [
+        -3,
+        6,
+        4
+      ],
+      "lookAt": [
+        0,
+        5.2,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "upper-drum-profile",
+      "position": [
+        3,
+        10,
+        6
+      ],
+      "lookAt": [
+        0,
+        8.7,
+        0
+      ],
+      "fov": 44
+    }
+  ],
+  "limitations": [
+    "The model represents the single standing broken drum shaft and nearest support courses of the Heraion of Samos, component 595-002. It does not reconstruct the lost capital, adjoining colonnades or wider temple remains.",
+    "The exact named Pillar point in the December 5 Protomaps archive supplies the center. No mapped building owner is replaced. The nearest mapped footway is 10.17 metres away and all stock roads, the independent building and terrain are retained.",
+    "The approximately ten-metre exposed height, drum proportions, pale marble and major mid/lower wedge are reconstructed from the two ordinary daylight photographs. Individual cracks and inscription marks are simplified; the base courses are a compact representation of the nearest exposed support, not a survey of surrounding rubble.",
+    "The named stock Pillar point fixes the column center. Its shaft is rotationally symmetric; heading zero is a neutral convention. The localized drum damage and small support-course axis are photo reconstructed, not surveyed compass features.",
+    "Five foundation samples span 0.0524 metre on the stock Terrarium surface. The model uses the central 5.0173 metre sample as an approximate absolute datum, with the lowest support extending 0.32 metre below it. No grade, cutout or paving is added.",
+    "Two existing shared surfaces provide marble and fine raw limestone. Small muted tint differences distinguish drum courses and the support. The localized missing wedge is geometry retained at all four levels; no reference image pixels are used.",
+    "The native proof uses current production semantic renderers and StructureModelLibrary over a bounded cached map/Terrarium crop. Its plain review ground does not model the archaeological site landscape or constitute a full streaming World Explorer screenshot."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1.4149999618530273,
+      -0.3199999928474426,
+      -1.309999942779541
+    ],
+    "max": [
+      1.4149999618530273,
+      10.282898902893066,
+      1.309999942779541
+    ]
+  },
+  "size": [
+    2.8299999237060547,
+    10.602898895740509,
+    2.619999885559082
+  ],
+  "mesh": {
+    "triangles": 4504,
+    "vertices": 8224,
+    "materials": 2,
+    "bytes": 352116,
+    "sha256": "sha256:1dc11e2fb6116aa750130d681c0424bd165e47ed703ce3e9c140ba5df03a7704"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

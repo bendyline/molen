@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ait_ben_haddou_hilltop_agadir",
+  "kind": "static-structure",
+  "title": "Hilltop Agadir, Aït-Ben-Haddou",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ait_ben_haddou_hilltop_agadir",
+        "output": "assets/places/ev/evd/ait_ben_haddou_hilltop_agadir/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6e3f0f175833f7b5840454b288d00ed846c714412600ba37b03dd88f98d6f05c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ait_ben_haddou_hilltop_agadir",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "agadir",
+        "path": "models/agadir.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 {
   "format": "molen/earth-landcover-patches@1",
   "colors": {
+    "trelleborg_turf": "#a2ab78",
     "orellan_viewpoint_sparse_scrub": "#858167",
     "las_valinas_conglomerate": "#b66f47",
     "elvas_santa_luzia_straw": "#a89b71",
@@ -18,7 +19,10 @@
     "san_nicola_grove_understory": "#777c56",
     "saaz_hop_soil": "#74634f",
     "saaz_bare_training_soil": "#a28d72",
-    "picket_tidal_sandstone": "#63483d"
+    "picket_tidal_sandstone": "#63483d",
+    "menga-earth": "#b8ae92",
+    "tiebele_nankongo_compacted_earth": "#ae8d70",
+    "hedeby_rampart_turf": "#8a986a"
   },
   "nativePalettes": [
     {
@@ -130,9 +134,170 @@
       "detail": [0, 0],
       "reference": "https://www.nationaltrust.org.uk/holidays/dorset/downhouse-farm-cottage",
       "basis": "The already reviewed daylight view from Seatown shows russet shingle beneath gray lower beds. This exact beach fragment is independent of the approved Golden Cap cliff model."
+    },
+    {
+      "id": "durmitor-black-lake-east-shingle",
+      "featureId": 35184936417523,
+      "class": "beach",
+      "bounds": [19.0715, 43.134, 19.105, 43.1575],
+      "color": "#b3aa96",
+      "detail": [0.24, 0.045],
+      "reference": "https://commons.wikimedia.org/wiki/File:Crno_jezero_-_1.jpg",
+      "basis": "The east visitor shore is mixed pale stone, warm gravel and muted brown sediment in July daylight. Fit only the stock beach at the lower basin."
+    },
+    {
+      "id": "durmitor-black-lake-west-forest-floor",
+      "featureId": 52776564560199,
+      "class": "forest",
+      "bounds": [19.0715, 43.134, 19.105, 43.1575],
+      "color": "#394d3e",
+      "detail": [0.13, 0.02],
+      "reference": "https://commons.wikimedia.org/wiki/File:Crno_jezero_-_1.jpg",
+      "basis": "The mapped conifer belt behind the two basins reads deep pine-green. Use a cool, dark forest floor while preserving the native polygon and the existing vegetation placement."
+    },
+    {
+      "id": "durmitor-black-lake-north-forest-floor",
+      "featureId": 52776566189604,
+      "class": "forest",
+      "bounds": [19.0715, 43.134, 19.105, 43.1575],
+      "color": "#3c513f",
+      "detail": [0.13, 0.02],
+      "reference": "https://commons.wikimedia.org/wiki/File:Crno_jezero_-_1.jpg",
+      "basis": "The forest on the north shore reads cool and mottled in daylight. Use a muted forest floor within the mapped stand."
+    },
+    {
+      "id": "parnidis-dune-exposed-sand",
+      "featureId": 52776562106681,
+      "class": "sand",
+      "bounds": [20.981, 55.278, 21.004, 55.3],
+      "color": "#d1c39a",
+      "detail": [0.23, 0.045],
+      "reference": "https://commons.wikimedia.org/wiki/File:The_Dune_of_Parnidis_(9614124069).jpg",
+      "basis": "Pale cream and warm tan in the facing daylight view. Keep the visible turf, forest and lagoon as separate stock features."
+    },
+    {
+      "id": "parnidis-dune-fringing-forest",
+      "featureId": 52776568949790,
+      "class": "forest",
+      "bounds": [20.98, 55.286, 21.003, 55.302],
+      "color": "#3f5544",
+      "detail": [0.15, 0.026],
+      "reference": "https://commons.wikimedia.org/wiki/File:Parnidis_dune_(9617364162).jpg",
+      "basis": "Cool dark green fringe behind the pale far shore dune. Limit this color to the mapped forest near the dune."
+    },
+    {
+      "id": "cradle-north-dolerite",
+      "featureId": 52776567491416,
+      "class": "bare_rock",
+      "bounds": [145.9487571987915, -41.68672231904942, 145.95885011817933, -41.676033204304694],
+      "color": "#666a70",
+      "detail": [0.24, 0.14],
+      "reference": "https://commons.wikimedia.org/wiki/File:Cradle_Mountain_over_Dove_Lake,_Tasmania.jpg",
+      "basis": "The two gray crags and saddle flank in the photo."
+    },
+    {
+      "id": "cradle-south-summit-dolerite",
+      "featureId": 52776567491410,
+      "class": "bare_rock",
+      "bounds": [145.9500553879547, -41.688308718038094, 145.95536324645997, -41.68657816017159],
+      "color": "#6a6d72",
+      "detail": [0.24, 0.14],
+      "reference": "https://commons.wikimedia.org/wiki/File:Cradle_Mountain_over_Dove_Lake,_Tasmania.jpg",
+      "basis": "The short mapped arc just south of the summit formations."
+    },
+    {
+      "id": "little-horn-dolerite",
+      "featureId": 52776567491413,
+      "class": "bare_rock",
+      "bounds": [145.95912125442504, -41.67668223053368, 145.9633133139801, -41.674935339834214],
+      "color": "#686b70",
+      "detail": [0.24, 0.14],
+      "reference": "https://commons.wikimedia.org/wiki/File:Cradle_Mountain_over_Dove_Lake,_Tasmania.jpg",
+      "basis": "The smaller northeastern exposed-rock ridge on the Little Horn shoulder."
+    },
+    {
+      "id": "marions-lookout-dolerite",
+      "featureId": 35185045363717,
+      "class": "bare_rock",
+      "bounds": [145.94813492630004, -41.672995931026506, 145.95643613006592, -41.65583591319122],
+      "color": "#747671",
+      "detail": [0.24, 0.14],
+      "reference": "https://commons.wikimedia.org/wiki/File:Cradle_Mountain_over_Dove_Lake,_Tasmania.jpg",
+      "basis": "The exposed ridge to the west of Dove Lake, which frames the north-shore view."
+    },
+    {
+      "id": "crater-lake-upper-rock",
+      "featureId": 35185045363697,
+      "class": "bare_rock",
+      "bounds": [145.9218492779541, -41.679615091931815, 145.94757411148072, -41.66750623198858],
+      "color": "#72746f",
+      "detail": [0.24, 0.14],
+      "reference": "https://commons.wikimedia.org/wiki/File:Cradle_Mountain_over_Dove_Lake,_Tasmania.jpg",
+      "basis": "Nearby exposed rock on the higher western side; use the same weathered dolerite family."
+    },
+    {
+      "id": "cradle-west-ridge-dolerite",
+      "featureId": 52776567494319,
+      "class": "bare_rock",
+      "bounds": [145.9218, -41.696, 145.9476, -41.676],
+      "color": "#717370",
+      "detail": [0.24, 0.14],
+      "reference": "https://commons.wikimedia.org/wiki/File:Cradle_Mountain_over_Dove_Lake,_Tasmania.jpg",
+      "basis": "The exposed rock below the western high ridge. Limit the swatch to the immediate crest context."
+    },
+    {
+      "id": "rodway-upper-ledge",
+      "featureId": 52776567494639,
+      "class": "bare_rock",
+      "bounds": [145.9653439793396, -41.68863720990965, 145.97493264343262, -41.68244371776335],
+      "color": "#717571",
+      "detail": [0.24, 0.14],
+      "reference": "https://commons.wikimedia.org/wiki/File:Cradle_Mountain_over_Dove_Lake,_Tasmania.jpg",
+      "basis": "A mapped gray ledge on the eastern backdrop."
+    },
+    {
+      "id": "rodway-upper-face",
+      "featureId": 52776567494640,
+      "class": "bare_rock",
+      "bounds": [145.9687128338623, -41.68559258683189, 145.98100516464234, -41.67563252601113],
+      "color": "#6f7371",
+      "detail": [0.24, 0.14],
+      "reference": "https://commons.wikimedia.org/wiki/File:Cradle_Mountain_over_Dove_Lake,_Tasmania.jpg",
+      "basis": "The mapped eastern rock face near Rodway Peak."
     }
   ],
   "patches": [
+    {
+      "id": "trelleborg-mown-rampart-enclosure",
+      "cover": "trelleborg_turf",
+      "outline": [
+        [11.266747, 55.3941704],
+        [11.2666424, 55.3944154],
+        [11.2664152, 55.3946319],
+        [11.2660858, 55.3948008],
+        [11.2656833, 55.3949071],
+        [11.2652436, 55.3949412],
+        [11.2648057, 55.3949003],
+        [11.2644085, 55.3947878],
+        [11.2640873, 55.3946139],
+        [11.2638706, 55.3943939],
+        [11.2637778, 55.3941474],
+        [11.263817, 55.3938963],
+        [11.2639848, 55.3936629],
+        [11.2642662, 55.393468],
+        [11.2646363, 55.3933289],
+        [11.2650621, 55.3932579],
+        [11.2655059, 55.3932613],
+        [11.2659282, 55.3933389],
+        [11.2662915, 55.3934837],
+        [11.2665634, 55.3936829],
+        [11.2667199, 55.3939188],
+        [11.266747, 55.3941704]
+      ],
+      "vegetation": {
+        "kind": "authored"
+      }
+    },
     {
       "id": "orellan-viewpoint-open-rim",
       "cover": "orellan_viewpoint_sparse_scrub",
@@ -3600,6 +3765,96 @@
       },
       "reference": "https://www.gorjeanul.ro/actualitate/pulsul-zilei/interventie-de-urgenta-la-banca-de-piatra-de-langa-poarta-sarutului/",
       "basis": "Bounded photo-derived gravel immediately beneath and in front of the independently placed south Gate of the Kiss bench. Approximate pad width 1.59 m and depth 1.68 m. Native routes, trees outside this small pad, bare terrain and the independent gate/Alley remain unchanged."
+    },
+    {
+      "id": "antequera-menga-authored-mound",
+      "cover": "menga-earth",
+      "outline": [
+        [-4.54855764292451, 37.024259341680484],
+        [-4.548515016806758, 37.024287270906484],
+        [-4.54846638501983, 37.024308024187],
+        [-4.548413616456023, 37.024320803991216],
+        [-4.548358738981652, 37.02432511920252],
+        [-4.54830386150728, 37.024320803991216],
+        [-4.548251092943474, 37.024308024187],
+        [-4.548202461156545, 37.024287270906484],
+        [-4.548159835038794, 37.024259341680484],
+        [-4.54812485268802, 37.024225309806255],
+        [-4.548098858456345, 37.02418648310241],
+        [-4.548082851287517, 37.02414435365128],
+        [-4.548077446328052, 37.02410054045997],
+        [-4.548082851287516, 37.02405672724334],
+        [-4.5480988584563455, 37.024014597720246],
+        [-4.54812485268802, 37.0239757709087],
+        [-4.548159835038794, 37.02394173890745],
+        [-4.548202461156546, 37.02391380955441],
+        [-4.548251092943474, 37.023893056166216],
+        [-4.54830386150728, 37.023880276290036],
+        [-4.548358738981652, 37.02387596105344],
+        [-4.548413616456023, 37.023880276290036],
+        [-4.54846638501983, 37.023893056166216],
+        [-4.548515016806759, 37.02391380955441],
+        [-4.54855764292451, 37.02394173890745],
+        [-4.548592625275283, 37.0239757709087],
+        [-4.548618619506959, 37.024014597720246],
+        [-4.5486346266757876, 37.02405672724334],
+        [-4.5486400316352515, 37.02410054045997],
+        [-4.5486346266757876, 37.02414435365128],
+        [-4.548618619506958, 37.02418648310241],
+        [-4.548592625275283, 37.024225309806255]
+      ],
+      "overlapClasses": ["grass", "grassland", "park", "garden", "nature_reserve"],
+      "vegetation": {
+        "kind": "authored"
+      }
+    },
+    {
+      "id": "tiebele-nankongo-covered-court-earth",
+      "cover": "tiebele_nankongo_compacted_earth",
+      "outline": [
+        [-0.9616853649419829, 11.089283721086897],
+        [-0.9616701398915599, 11.089232495556972],
+        [-0.9617043248532501, 11.089222711106036],
+        [-0.9617195499036733, 11.089273936637666]
+      ],
+      "overlapClasses": ["residential"],
+      "vegetation": {
+        "kind": "authored"
+      },
+      "reference": "https://commons.wikimedia.org/wiki/File:Entry_of_the_court.jpg",
+      "basis": "Compacted earthen ground beneath the Nankongo canopy. Keep ornamental World Viewer plant scatter out of the sheltered floor using only the modeled roof footprint. Track, outside court and mapped trees remain independent."
+    },
+    {
+      "id": "hedeby-northern-ringwall-turf-90201399",
+      "cover": "hedeby_rampart_turf",
+      "outline": [
+        [9.565550799999999, 54.494479199999994],
+        [9.565241000000002, 54.49447570000002],
+        [9.5649359, 54.49441639999999],
+        [9.5646682, 54.49433130000001],
+        [9.5638841, 54.4941721],
+        [9.5634522, 54.49403989999999],
+        [9.5632607, 54.49398179999999],
+        [9.5631648, 54.493908799999986],
+        [9.5632296, 54.493858499999995],
+        [9.563411800000003, 54.49379249999999],
+        [9.5636445, 54.493856900000004],
+        [9.5641696, 54.49400549999999],
+        [9.5646851, 54.49410739999999],
+        [9.5653066, 54.494234999999996],
+        [9.565650700000003, 54.494274400000016],
+        [9.566062500000001, 54.4942692],
+        [9.5663385, 54.4942823],
+        [9.566416, 54.4943676],
+        [9.5663423, 54.49444129999999],
+        [9.5661703, 54.49446269999999],
+        [9.5659204, 54.49446029999999],
+        [9.565550799999999, 54.494479199999994]
+      ],
+      "overlapClasses": ["farmland", "nature_reserve"],
+      "vegetation": {
+        "kind": "authored"
+      }
     }
   ]
 }

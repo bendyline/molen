@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kaunas_central_post_office",
+  "kind": "static-structure",
+  "title": "Kaunas Central Post Office",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kaunas_central_post_office",
+        "output": "assets/places/u9/u9b/kaunas_central_post_office/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:320b02a226bad6eb9e63cda3ffa75ab13f81f103719012274cbf6d4623c385d6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kaunas_central_post_office",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "outline-data",
+        "path": "models/outline-data.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "id": "genoa_palazzo_doria_tursi",
+  "planId": "genoa_palazzo_doria_tursi",
+  "title": "Palazzo Doria-Tursi, Genoa",
+  "assetId": "molen.worldgen.structure.genoa_palazzo_doria_tursi",
+  "category": "historic",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "relation/1524216",
+  "referenceCoordinate": {
+    "longitude": 8.932696804404259,
+    "latitude": 44.41152078509043
+  },
+  "visualBrief": "The rose limestone, pale marble and dark slate of Palazzo Doria-Tursi, with its municipal portal and two-tier courtyard loggias climbing above Via Garibaldi.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/spy/genoa_palazzo_doria_tursi/models/palazzo.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1211/",
+    "https://whc.unesco.org/uploads/nominations/1211.pdf#page=11",
+    "https://www.visitgenoa.it/en/palazzo-tursi",
+    "https://www.comune.genova.it/vivere-il-comune/luoghi/architettura-residenziale/palazzi/palazzo-tursi",
+    "https://www.openstreetmap.org/relation/1524216"
+  ],
+  "geographicProposal": {
+    "id": "genoa-palazzo-doria-tursi",
+    "title": "Palazzo Doria-Tursi, Genoa",
+    "asset": "molen.worldgen.structure.genoa_palazzo_doria_tursi",
+    "anchor": [
+      8.932696804404259,
+      44.41152078509043
+    ],
+    "heading": 2.828691425714367,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 31.740127099043548,
+    "bounds": [
+      8.932323105575561,
+      44.41117750392639,
+      8.933071844337464,
+      44.41186885569723
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/relation/1524216",
+    "mapIdentity": {
+      "names": [
+        "Palazzo Doria-Tursi"
+      ],
+      "maxDistance": 28
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -19.076939763872538,
+          -31.769004229773927
+        ],
+        [
+          19.032220166245594,
+          -31.769004229773927
+        ],
+        [
+          19.139653976486397,
+          32.30929506757323
+        ],
+        [
+          9.828723749201568,
+          32.631596493511346
+        ],
+        [
+          9.912283379728967,
+          30.81119026435026
+        ],
+        [
+          -9.849569170095284,
+          30.703756453107374
+        ],
+        [
+          -9.795852264488177,
+          32.25557815885043
+        ],
+        [
+          -19.100813945642226,
+          31.903434001352124
+        ]
+      ],
+      "minimumCoverage": 0.96,
+      "basis": "Exact outline of the named building in the stock PMTiles archive."
+    },
+    "groundCutout": {
+      "outline": [
+        [
+          -8.03,
+          -11.86
+        ],
+        [
+          8.02,
+          -11.86
+        ],
+        [
+          8.02,
+          12.47
+        ],
+        [
+          -8.03,
+          12.47
+        ]
+      ],
+      "preservePaving": true,
+      "basis": "The mapped interior court and stair are open to the sky. Cut the generalized hillside raster inside the photographed level courtyard and the immediately surrounding covered arcades and leave the street, garden and surrounding paving intact."
+    },
+    "note": "Model positive Z points uphill, away from the Via Garibaldi frontage. The short staircase and courtyard grades are proportional reconstructions.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:58d40209db9c2191648ab0616d5639f87dd95367f2b0247e0f8d19f504d5083d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.84
+      },
+      "slate": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.89
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.54
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82
+      }
+    },
+    "errorMeters": 0.7,
+    "module": "content/worldgen/source/places/sp/spy/genoa_palazzo_doria_tursi/models/palazzo.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.89
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.54
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.89
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.54
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          }
+        },
+        "errorMeters": 0.105
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.84
+          },
+          "slate": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.89
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.54
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82
+          }
+        },
+        "errorMeters": 0.031
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        12,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "oblique",
+      "position": [
+        -29,
+        42,
+        -58
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 57
+    },
+    {
+      "name": "reverse",
+      "position": [
+        37,
+        47,
+        56
+      ],
+      "lookAt": [
+        0,
+        15,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "front",
+      "position": [
+        4,
+        6,
+        -36.4
+      ],
+      "lookAt": [
+        0,
+        9,
+        -31.3
+      ],
+      "fov": 96
+    },
+    {
+      "name": "closeup",
+      "position": [
+        3.7,
+        9,
+        -8
+      ],
+      "lookAt": [
+        0,
+        14,
+        10
+      ],
+      "fov": 75
+    }
+  ],
+  "limitations": [
+    "The single named stock map polygon supplies the placement outline and open courtyard. Upper massing and elevations are estimated from exterior daylight photographs.",
+    "The standing exterior, portico, court stair and gallery façades are modeled. Museum rooms, collections, independent gardens and neighboring palazzi are outside this scope.",
+    "Stock Terrarium slopes through the courtyard. The reversible terrain opening stays inside the palace footprint and includes only the courtyard and immediately adjoining private arcades."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -19.18000030517578,
+      -0.550000011920929,
+      -32.42594909667969
+    ],
+    "max": [
+      19.18000030517578,
+      26.139999389648438,
+      32.150001525878906
+    ]
+  },
+  "size": [
+    38.36000061035156,
+    26.689999401569366,
+    64.5759506225586
+  ],
+  "mesh": {
+    "triangles": 11800,
+    "vertices": 23760,
+    "materials": 7,
+    "bytes": 1001244,
+    "sha256": "sha256:e7620663aca7d1989f4125dc04d09c49ff032102c6b33ba2a4ea5e273283cefa"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}
