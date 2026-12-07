@@ -17,6 +17,7 @@ export interface LiveryVisual {
 }
 
 type Ring = readonly (readonly [number, number])[];
+const ascending = (a: number, b: number): number => a - b;
 
 /**
  * Paint one flat-colored shape (outer ring plus holes, even-odd) into an RGBA buffer region,
@@ -79,7 +80,7 @@ function paintShape(
         if ((y0 <= y && y1 > y) || (y1 <= y && y0 > y))
           crossings.push(x0 + ((y - y0) * (x1 - x0)) / (y1 - y0));
       }
-      crossings.sort((a, b) => a - b);
+      crossings.sort(ascending);
       for (let k = 0; k + 1 < crossings.length; k += 2) {
         const a = Math.max(c0, crossings[k] as number) - c0,
           b = Math.min(c1, crossings[k + 1] as number) - c0;
@@ -98,53 +99,70 @@ function paintShape(
     for (let i = 0; i < cw; i++) {
       const a = Math.min(1, coverage[i] as number);
       if (a <= 0) continue;
+      // Written out per channel: a helper made here would be a new function for every texel.
       const o = ((ry + row) * stride + rx + c0 + i) * 4,
         dstA = (bytes[o + 3] as number) / 255,
-        outA = a + dstA * (1 - a);
-      const mix = (src: number, dst: number): number =>
-        Math.round((src * a + dst * dstA * (1 - a)) / outA);
-      bytes[o] = mix(red, bytes[o] as number);
-      bytes[o + 1] = mix(green, bytes[o + 1] as number);
-      bytes[o + 2] = mix(blue, bytes[o + 2] as number);
+        rest = 1 - a,
+        outA = a + dstA * rest;
+      bytes[o] = Math.round((red * a + (bytes[o] as number) * dstA * rest) / outA);
+      bytes[o + 1] = Math.round((green * a + (bytes[o + 1] as number) * dstA * rest) / outA);
+      bytes[o + 2] = Math.round((blue * a + (bytes[o + 2] as number) * dstA * rest) / outA);
       bytes[o + 3] = Math.round(outA * 255);
     }
   }
 }
 
-/** Spread edge colors into transparent texels so mipmaps do not fringe artwork with black. */
+/**
+ * Spread edge colors into transparent texels so mipmaps do not fringe artwork with black.
+ *
+ * It runs when a vehicle is built, on the frame's own thread, over an atlas of millions of
+ * texels, so it makes no object per texel: one byte a texel records the pass that filled it.
+ * A texel is filled from the neighbors that were filled before its pass began, and a filled
+ * texel is never written again, so reading the colors in place gives what a copy taken at the
+ * start of each pass would. An earlier form took that copy and built a list of four offsets
+ * for every transparent texel: boarding an aircraft allocated about 150 MB that way in a
+ * second, which a phone's page had no room for.
+ */
 function dilate(bytes: Uint8Array, width: number, height: number, passes = 3): void {
-  for (let pass = 0; pass < passes; pass++) {
-    const source = bytes.slice();
-    for (let y = 0; y < height; y++)
-      for (let x = 0; x < width; x++) {
-        const o = (y * width + x) * 4;
-        if ((source[o + 3] as number) > 0 || (source[o] as number) > 0) continue;
+  const texels = width * height,
+    filled = new Uint8Array(texels);
+  for (let i = 0, o = 0; i < texels; i++, o += 4)
+    if ((bytes[o + 3] as number) > 0 || (bytes[o] as number) > 0) filled[i] = 1;
+  for (let pass = 1; pass <= passes; pass++) {
+    let any = false;
+    for (let y = 0, i = 0; y < height; y++)
+      for (let x = 0; x < width; x++, i++) {
+        if (filled[i]) continue;
         let r = 0,
           g = 0,
           b = 0,
           n = 0;
-        for (const [dx, dy] of [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
-        ] as const) {
-          const nx = x + dx,
-            ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
-          const q = (ny * width + nx) * 4;
-          if ((source[q + 3] as number) === 0 && (source[q] as number) === 0) continue;
-          r += source[q] as number;
-          g += source[q + 1] as number;
-          b += source[q + 2] as number;
+        // Right, left, up, down: a neighbor counts when an earlier pass (or the art) filled it.
+        for (let side = 0; side < 4; side++) {
+          let j = -1;
+          if (side === 0) j = x + 1 < width ? i + 1 : -1;
+          else if (side === 1) j = x > 0 ? i - 1 : -1;
+          else if (side === 2) j = y + 1 < height ? i + width : -1;
+          else j = y > 0 ? i - width : -1;
+          if (j < 0) continue;
+          const from = filled[j] as number;
+          if (from === 0 || from > pass) continue;
+          const q = j * 4;
+          r += bytes[q] as number;
+          g += bytes[q + 1] as number;
+          b += bytes[q + 2] as number;
           n++;
         }
         if (!n) continue;
-        // Alpha stays 0; a nonzero color marks the texel as filled for the next pass.
+        // Alpha stays 0; the color is what the mipmaps blend toward.
+        const o = i * 4;
         bytes[o] = Math.max(1, Math.round(r / n));
         bytes[o + 1] = Math.round(g / n);
         bytes[o + 2] = Math.round(b / n);
+        filled[i] = pass + 1;
+        any = true;
       }
+    if (!any) break;
   }
 }
 
@@ -474,28 +492,48 @@ function liftOffSurface(decal: THREE.BufferGeometry): void {
     );
 }
 
-/** Extract just a slot's triangles, including material arrays with geometry groups. */
+/**
+ * Extract just a slot's triangles, including material arrays with geometry groups.
+ *
+ * It is asked for every mesh of a slot and again for every marking on it, so it reads the
+ * authored geometry in place (through its index when it has one) and writes two arrays of the
+ * exact size. It does not copy the whole geometry un-indexed first, nor collect in lists that
+ * grow.
+ */
 function surfaceGeometry(mesh: THREE.Mesh, names: Set<string>): THREE.BufferGeometry {
-  const source = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+  const source = mesh.geometry,
+    index = source.index,
+    p = source.getAttribute('position'),
+    n = source.getAttribute('normal') as THREE.BufferAttribute | undefined;
+  const drawn = index ? index.count : p.count;
   const materials = materialsOf(mesh),
     groups = Array.isArray(mesh.material)
       ? source.groups
-      : [{ start: 0, count: source.getAttribute('position').count, materialIndex: 0 }];
-  const positions: number[] = [],
-    normals: number[] = [];
-  const p = source.getAttribute('position'),
-    n = source.getAttribute('normal');
+      : [{ start: 0, count: drawn, materialIndex: 0 }];
+  let count = 0;
+  for (const group of groups)
+    if (names.has(materials[group.materialIndex ?? 0]?.name ?? ''))
+      count += Math.max(0, Math.min(drawn, group.start + group.count) - group.start);
+  const positions = new Float32Array(count * 3),
+    normals = n ? new Float32Array(count * 3) : undefined;
+  let o = 0;
   for (const group of groups) {
     if (!names.has(materials[group.materialIndex ?? 0]?.name ?? '')) continue;
-    for (let i = group.start; i < Math.min(p.count, group.start + group.count); i++) {
-      positions.push(p.getX(i), p.getY(i), p.getZ(i));
-      if (n) normals.push(n.getX(i), n.getY(i), n.getZ(i));
+    for (let i = group.start; i < Math.min(drawn, group.start + group.count); i++, o += 3) {
+      const vertex = index ? index.getX(i) : i;
+      positions[o] = p.getX(vertex);
+      positions[o + 1] = p.getY(vertex);
+      positions[o + 2] = p.getZ(vertex);
+      if (n && normals) {
+        normals[o] = n.getX(vertex);
+        normals[o + 1] = n.getY(vertex);
+        normals[o + 2] = n.getZ(vertex);
+      }
     }
   }
-  source.dispose();
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  if (normals.length) geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  if (normals?.length) geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
   else geometry.computeVertexNormals();
   return geometry;
 }

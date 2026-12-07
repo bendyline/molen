@@ -375,6 +375,36 @@ describe('mountEarthView', () => {
     await expect(view.whenIdle()).resolves.toBeUndefined();
   });
 
+  it('leaves a disposed handle an empty shell that still answers', async () => {
+    // Every method of the handle is a function made in the view's scope, and one such function
+    // keeps all of it. A host that goes on holding the handle must not hold the view.
+    const { view } = await mount();
+    await pump(20);
+    await settle(view);
+    const parts = [new WeakRef(view.input), new WeakRef(view.controls), new WeakRef(view.walker)];
+    const camera = view.getCamera();
+    const members = Object.keys(view);
+    view.dispose();
+    await collectGarbage();
+    expect(parts.filter((part) => part.deref() !== undefined)).toHaveLength(0);
+    // The same object with the same members. It answers what a host asks of a view that is gone.
+    expect(Object.keys(view)).toEqual(members);
+    expect(view.getCamera()).toEqual(camera);
+    expect(view.stats().displayedTiles).toBe(0);
+    expect(view.readiness()).toMatchObject({ ready: false, viewer: false });
+    expect(view.mode).toBe('orbit');
+    await expect(view.prefetch([])).resolves.toEqual({ requested: 0, warmed: 0, failed: 0 });
+    // The view's own objects are stand-ins that do nothing, and so is every other method.
+    expect(parts.some((part) => part.deref() === view.walker)).toBe(false);
+    expect(view.walker.place({ latitude: 47.6, longitude: -122.33 })).toBeUndefined();
+    expect(view.vehicles.list()).toEqual([]);
+    expect(view.actors.list()).toEqual([]);
+    expect(view.cacheStats()).toBeDefined();
+    expect(view.setMode('walk')).toBeUndefined();
+    expect(view.mode).toBe('orbit');
+    view.dispose();
+  });
+
   it('lets go of its terrain when disposed partway through a level change', async () => {
     // A level change is applied a step per frame, each step holding the stack it changes.
     const view = await mountEarthView({

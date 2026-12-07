@@ -228,6 +228,7 @@ import {
   type EarthDioramas,
   EarthLandmarkScenes,
 } from './dioramas';
+import { leaveDisposedShell } from './disposed-shell';
 import { createEarthFleet, type EarthFleetOptions } from './fleet';
 import { FrameWaiters } from './frame-waiters';
 import { composeEarthGroundGrading } from './ground-grading';
@@ -1616,8 +1617,49 @@ export interface EarthView {
   setQuality(quality: 'auto' | EarthFixedQuality): void;
   /** The quality asked for, at mount or by `setQuality` (`stats().qualityLevel` is the level). */
   readonly quality: 'auto' | EarthFixedQuality;
+  /**
+   * Stop the view and release everything it holds: the GPU context, workers, listeners, sounds,
+   * and what it streamed. The handle is left an empty shell, so a host that goes on holding it (a
+   * callback made while the view was current, a dev tool) holds nothing of the view:
+   *
+   * - `stats()`, `readiness()` and `getCamera()` go on answering, with nothing streamed, not
+   *   ready, and the last camera; `whenIdle()` resolves; `prefetch()` and `findBuildings()`
+   *   resolve with nothing;
+   * - every other method does nothing and returns `undefined`;
+   * - a property that was plain data (`mode`, `quality`, `credits`, `viewInsets`) keeps its last
+   *   value;
+   * - one that was an object of the view's (`viewer`, `walker`, `vehicles`, `console`,
+   *   `recorder`) is an inert stand-in for it, with the same member names: methods that do
+   *   nothing (one that returns a list returns an empty list), plain values as they were,
+   *   anything deeper `undefined`. Cleanup that runs after the view has gone therefore does
+   *   nothing; it does not throw.
+   *
+   * Take what is wanted from those objects (a recorder's clip) before disposing. An object or
+   * function the view gave out earlier (an unsubscribe function, `view.viewer`) is not emptied: a
+   * host that keeps one keeps what it reaches.
+   */
   dispose(): void;
 }
+
+/**
+ * The methods of a view and of its objects (`vehicles`, `actors`, `rides`, `portals`,
+ * `dioramas`, `overrides`, `airfields`, `stage`) that return a list. On a disposed view each
+ * goes on returning an empty one (disposed-shell.ts). A method added later that returns a list
+ * belongs here, or a host reading it from a view that has gone gets `undefined`.
+ */
+const DISPOSED_VIEW_LISTS: readonly string[] = [
+  'list',
+  'liveries',
+  'buildings',
+  'runways',
+  'aerodromes',
+  'lint',
+  'scenes',
+  'playing',
+  'mounts',
+  'frames',
+  'solids',
+];
 
 /** Distance bands (meters) an export checks the terrain's coverage over before a frame. */
 const EXPORT_COVERAGE_EDGES: readonly number[] = [500, 2_000, 8_000];
@@ -1960,6 +2002,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     signal?.removeEventListener('abort', forwardAbort);
   });
   let disposed = false;
+  // The handle given to the host, from when there is one until it is disposed.
+  let handle: EarthView | undefined;
   const disposeAll = (): void => {
     disposed = true;
     while (disposers.length > 0) {
@@ -1968,6 +2012,27 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       } catch (error) {
         report(error, 'dispose');
       }
+    }
+    // The host may go on holding the handle (a callback made while the view was current, a
+    // dev tool). Its methods were made in this scope and would keep all of it, so the handle is
+    // left an empty shell that answers what a disposed view is asked (disposed-shell.ts).
+    const left = handle;
+    handle = undefined;
+    if (left === undefined) return;
+    try {
+      leaveDisposedShell(left, {
+        returns: {
+          stats: left.stats(),
+          readiness: left.readiness(),
+          getCamera: left.getCamera(),
+          cacheStats: left.cacheStats(),
+          interactable: left.interactable(),
+        },
+        resolves: { prefetch: { requested: 0, warmed: 0, failed: 0 }, findBuildings: [] },
+        lists: DISPOSED_VIEW_LISTS,
+      });
+    } catch (error) {
+      report(error, 'dispose');
     }
   };
   const recorder =
@@ -7060,7 +7125,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       });
       return current.prefetcher.enqueue(positions, prefetchSignal);
     };
-    return {
+    const view: EarthView = {
       viewer,
       input,
       controls,
@@ -7542,6 +7607,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       },
       dispose: disposeAll,
     };
+    handle = view;
+    return view;
   } catch (error) {
     disposeAll();
     throw error;

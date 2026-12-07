@@ -277,6 +277,128 @@ it('rasterizes holes even-odd and anti-aliases shape edges', () => {
   texture.dispose();
 });
 
+it('bleeds edge colors three texels into the transparent surround, pass by pass', () => {
+  // The straightforward form: each pass reads a copy taken when the pass began.
+  const reference = (bytes: Uint8Array, width: number, height: number): void => {
+    for (let pass = 0; pass < 3; pass++) {
+      const source = bytes.slice();
+      const filled = (o: number): boolean =>
+        (source[o + 3] as number) > 0 || (source[o] as number) > 0;
+      for (let y = 0; y < height; y++)
+        for (let x = 0; x < width; x++) {
+          const o = (y * width + x) * 4;
+          if (filled(o)) continue;
+          const sum = [0, 0, 0];
+          let n = 0;
+          for (const [dx, dy] of [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+          ] as const) {
+            const nx = x + dx,
+              ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+            const q = (ny * width + nx) * 4;
+            if (!filled(q)) continue;
+            for (let c = 0; c < 3; c++) sum[c] = (sum[c] as number) + (source[q + c] as number);
+            n++;
+          }
+          if (!n) continue;
+          bytes[o] = Math.max(1, Math.round((sum[0] as number) / n));
+          bytes[o + 1] = Math.round((sum[1] as number) / n);
+          bytes[o + 2] = Math.round((sum[2] as number) / n);
+        }
+    }
+  };
+  const size = 48;
+  const box = (x0: number, y0: number, x1: number, y1: number): [number, number][] => [
+    [x0 / size, y0 / size],
+    [x1 / size, y0 / size],
+    [x1 / size, y1 / size],
+    [x0 / size, y1 / size],
+  ];
+  // Two colors a few texels apart, a hole, a shape against the border, and edges off the texel
+  // grid. Edges run along the axes so that every texel the art touches keeps some alpha: the
+  // check below takes alpha 0 to mean "not painted".
+  const texture = liveryGraphicTexture(
+    {
+      shapes: [
+        { color: '#2040c0', points: box(5.4, 6.25, 30.6, 40.5), holes: [box(14, 16, 20, 24)] },
+        { color: '#e0a010', points: box(33, 0, 48, 12.5) },
+      ],
+    },
+    size,
+  );
+  const painted = texture.image.data as Uint8Array;
+  // What was painted before the bleed: only artwork has alpha, the bleed leaves alpha at 0.
+  const expected = painted.slice();
+  for (let o = 0; o < expected.length; o += 4)
+    if (expected[o + 3] === 0) expected.fill(0, o, o + 4);
+  let bled = 0;
+  for (let o = 0; o < painted.length; o += 4)
+    if (painted[o + 3] === 0 && (painted[o] as number) > 0) bled++;
+  expect(bled).toBeGreaterThan(200);
+  reference(expected, size, size);
+  expect(Array.from(painted)).toEqual(Array.from(expected));
+  texture.dispose();
+});
+
+it('takes a marking surface from an indexed, quantized mesh by its material groups', () => {
+  // As glTF mesh quantization stores it: normalized 16-bit positions and 8-bit normals, drawn
+  // through an index, with one material per box face.
+  const box = new THREE.BoxGeometry(2, 2, 2);
+  const position = box.getAttribute('position'),
+    normal = box.getAttribute('normal');
+  const quantized = new THREE.BufferGeometry();
+  quantized.setAttribute(
+    'position',
+    new THREE.BufferAttribute(
+      Int16Array.from(position.array, (value) => Math.round(value * 32767)),
+      3,
+      true,
+    ),
+  );
+  quantized.setAttribute(
+    'normal',
+    new THREE.BufferAttribute(
+      Int8Array.from(normal.array, (value) => Math.round(value * 127)),
+      3,
+      true,
+    ),
+  );
+  quantized.setIndex(box.index);
+  for (const group of box.groups) quantized.addGroup(group.start, group.count, group.materialIndex);
+  const paint = new THREE.MeshStandardMaterial({ color: '#909090' }),
+    other = new THREE.MeshStandardMaterial({ color: '#404040' });
+  paint.name = 'paint';
+  other.name = 'other';
+  // Box faces in group order: +x, -x, +y, -y, +z, -z. Only +x and +y are paint.
+  const mesh = new THREE.Mesh(quantized, [paint, other, paint, other, other, other]);
+  const root = new THREE.Group().add(mesh);
+  const visual = applyLivery(root, {
+    ...data,
+    // The slot's bounds are the two painted faces: x and y reach 1, z spans the box.
+    anchors: {
+      side: {
+        slot: 'body',
+        position: [1, 0.5, 0.5],
+        size: [0.5, 0.5, 0.1],
+        rotation: [0, Math.PI / 2, 0],
+      },
+    },
+  });
+  expect(visual.warnings).toEqual([]);
+  const decal = mesh.children[0] as THREE.Mesh;
+  const p = decal.geometry.getAttribute('position');
+  expect(p.count).toBeGreaterThan(0);
+  // Every vertex of the marking lies on the +x face, lifted 2 mm off it.
+  for (let i = 0; i < p.count; i++) expect(p.getX(i)).toBeCloseTo(1.002, 3);
+  expect(mesh.geometry).toBe(quantized);
+  visual.dispose();
+  expect(mesh.children).toHaveLength(0);
+});
+
 it('paints zones over a slot with exact plane splits and restores the authored geometry', () => {
   const { root, mesh, material } = fixture();
   const original = mesh.geometry;

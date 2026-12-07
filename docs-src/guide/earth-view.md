@@ -2072,6 +2072,23 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   that manual pause. Pass `pauseWhenInactive: false` for a host that manages activity itself.
   Resources stay loaded for quick resume; GPU memory is retained. `dispose()` releases the GPU
   context, workers and listeners. Mounting is abortable through `signal`.
+- A disposed view's handle is an empty shell. A host often goes on holding one without meaning
+  to: a component that stays mounted while its view is replaced holds the old view in every
+  callback made while it was current. The handle's methods are functions made inside the view,
+  and one of them would keep all of it, so `dispose()` empties the handle in place. It is the
+  same object afterwards. `stats()`, `readiness()` and `getCamera()` go on answering (nothing
+  streamed, not ready, the last camera), `whenIdle()` resolves, and `prefetch()` and
+  `findBuildings()` resolve with nothing. Every other method does nothing and returns
+  `undefined`. Properties that were plain data (`mode`, `quality`, `credits`) keep their last
+  value. The view's own objects (`viewer`, `walker`, `vehicles`, `console`, `recorder`) are
+  left as inert stand-ins with the same member names: their methods do nothing, their plain
+  values stay, and anything deeper reads as `undefined`. A method that returns a list
+  (`vehicles.list()`, `actors.list()`, `airfields.runways()`) goes on returning an empty one.
+  So cleanup that runs after the view has gone (`view.vehicles.remove(id)`) does nothing where
+  it would otherwise throw; take a recorder's clip before disposing. What the view gave out earlier is not emptied, so let go of
+  unsubscribe functions and of objects taken from the view when it goes.
+  The reason and the measurements are in
+  [The Earth view in WebKit](webkit-memory.md#a-disposed-view-is-freed).
 
 ## Sound
 

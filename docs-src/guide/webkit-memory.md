@@ -289,6 +289,9 @@ These have no cost and are not gated:
   (`resolveStylePackDocuments(…, { assets: 'listed' })`); see "The first load" below.
 - **Vehicle types are read as needed** (`withTypeCatalog()`): a flight reads its own aircraft's
   definition and an ambient one, not all 54. That was the 16 MB document above.
+- **A vehicle's markings are painted without garbage** (`livery.ts` in the client package).
+  Boarding an aircraft used to cost a phone's page 400 to 640 MB for a second or two; see "A
+  vehicle built on the page's thread" below.
 
 A Galaxy S26 measured about 60 frames a second over Seattle before the first two, and 93 and 83
 after (single runs of two later builds, on a cool phone; the same phone read 39 when hot after two
@@ -327,6 +330,49 @@ On the phone the page also falls to 255 MB between one World and the next, where
 after the first World and 466 MB after the second: each view left about 165 MB behind it for good,
 on top of what it held until the next one was built.
 
+#### A handle the host still holds
+
+That was a view whose host had let go of it. A host often has not. Until 7 December 2026 a view
+replaced while its host's component stayed mounted (Qualla after a far jump, or a change of
+quality that remounts) was never freed while that component lived, and the next view loaded on
+top of it. Hook-based components do this by construction: an effect or callback keeps the scope
+of the render it was made in, a render's scope has the current view in it, and any callback
+whose dependencies have not changed since is still the one made then. Qualla's heap showed
+seven references to the disposed handle at once, most of them effect callbacks.
+
+One reference to the handle is enough to keep everything. A view is one function's scope, every
+method of its handle is a function made in that scope, and a function keeps the whole scope it
+was made in. So `dispose()` now empties the handle in place (`disposed-shell.ts` in the earth
+package): every method is replaced by a module-level function, every property by plain data,
+and each of the view's own objects (its walker, its vehicles) by an inert stand-in with the
+same member names, so that a host's late cleanup does nothing and does not throw. The handle
+goes on answering `stats()`, `readiness()`, `getCamera()` and `whenIdle()` as a disposed view
+did before, and a method that returns a list goes on returning an empty one; the
+[Earth view guide](earth-view.md) has the list. The stand-ins were not in the first version:
+a host's code called `view.vehicles.list().flatMap(…)` on a view that had gone, which used to
+give an empty list and then threw.
+
+| The view just disposed, during a far jump's pause | Before | After |
+| --- | --- | --- |
+| Page's JavaScript heap (WebKit on a Mac, Qualla's production build) | 264 MiB | 109 MiB |
+| Marker canvases alive | 145 | 3 |
+| Decoded sounds alive | 7, 40 MiB | 1 |
+| Array buffers alive | 2,227, 75 MiB | 204, 14 MiB |
+
+On an iPhone 14 Pro Max, the sequence that ended a page twice (on foot in Seattle, a jump to
+Noida on foot, then an aircraft boarded there):
+
+| | Before | After |
+| --- | --- | --- |
+| Lowest during the jump | 1,004 MB | 391, 789 and 896 MB (three runs) |
+| On foot in Noida after the jump | 1,285 to 1,345 MB | 790 to 1,190 MB |
+| Highest in the flight that followed | 1,527 MB, page ended after 50 s | 1,175, 1,237 and 1,270 MB |
+
+What it does not cover: an object or a function the view gave out before it was disposed (an
+unsubscribe function, `view.viewer`, a recorder) was made in the same scope, and a host that
+keeps one keeps the view. The emptied handle is checked the same way as above, in a minified
+host build: the shell's functions are module-level declarations for the reason given next.
+
 Two things to know when changing this:
 
 - **A function that lives as long as the page must be declared at module level and passed by
@@ -341,6 +387,50 @@ Two things to know when changing this:
   preview (whose materials and geometry are its own, disposed with it), are not covered: a host
   that draws the engine's shared materials with a renderer of its own keeps that renderer for as
   long as those materials live.
+
+### A vehicle built on the page's thread
+
+A vehicle's model is dressed on the page's thread when it is boarded: its paint, and an atlas
+of its markings that is painted, bled at the edges and projected onto the skin. Until
+7 December 2026 that cost a phone's page 400 to 640 MB for a second or two when an aircraft was
+boarded (690, then 1,245, then 918 MB in one trace on an iPhone 14 Pro Max). It took a page on
+foot in a dense city from 1,325 to 1,450 MB eight seconds before that page was ended.
+
+The cause was one loop. The bleed that spreads the artwork's edge colors into the transparent
+texels around it (so that mipmaps do not fringe a marking with black) ran three passes over the
+whole atlas, about 2.4 million texels for a P-51. Each pass took a copy of the atlas, and for
+every transparent texel it built a list of four neighbor offsets and walked it with an iterator:
+five small arrays and an iterator, several million times. Nothing kept them, and collections ran
+during the call (they show in the trace), but the heap grew all the same: in the two seconds
+after boarding the page's thread touched 283 MB of new pages, 155 MB of them for those lists
+and 30 MB for the atlas copies. The thread was busy for 1.7 of those 2.3 seconds, most of it
+allocating.
+
+The bleed now keeps one byte a texel (which pass filled it) and makes no object per texel. Its
+output is the same, byte for byte. Two smaller things went with it: the rasterizer made a
+function for every texel it covered, and taking a slot's surface copied the whole mesh un-indexed
+and then collected its vertices in growing lists, once for every marking.
+
+| Boarding an aircraft over Seattle, looked down on | Before | After |
+| --- | --- | --- |
+| iPhone 14 Pro Max, page before, at its highest, settled | 690, 1,245, 918 MB | 611, 802, 790 MB |
+| JavaScript allocated in the 5 s after (Chromium's sampling profile) | 322 MB | 129 MB |
+| Of that, the livery | 228 MB | 37 MB |
+
+Dressing the P-51 now takes 57 ms of the page's thread on a desktop (Chromium).
+
+What to take from it:
+
+- **Code that runs once per texel or per vertex on the page's thread must not make an object
+  there.** A literal list in a loop header, a `for...of` over it, a helper function declared
+  inside the loop and a `slice()` of the buffer each look free and are not. Garbage made in
+  bulk inside one call is new memory to the system while it lasts, and on a phone the page is
+  ended for it whether or not the collector would have given it back a second later.
+- **It did not show on a desktop.** Desktop WebKit rose 49 MB over the same boarding (read every
+  3 ms), and the iOS Simulator showed nothing. The page's own counts (worker data, WebGL memory,
+  canvases) were small because none of it was any of those. How it was found is under
+  "Measuring": a system trace on the phone for the kind of allocation, then Chromium's
+  allocation profile for the function.
 
 ## Memory WebKit holds and does not use
 
@@ -521,6 +611,23 @@ What to read:
 - **On a phone**: kill reports are in the device's crash logs. A `JetsamEvent` naming
   `com.apple.WebKit.WebContent` with `highwater` is the limit; a `cpu_resource` report gives the
   page's footprint and its maximum (one read 1,518 MB shortly before a kill).
+- **On a phone, what a moment allocates**: a system trace. `xcrun xctrace record --device <id>
+  --template 'Activity Monitor' --instrument 'Virtual Memory Trace' --instrument 'Time Profiler'
+  --all-processes` gives the page's footprint each second, every page it takes new (zero fill)
+  with the stack that touched it, and where its threads spend their time. Start the recording
+  with the phone at rest and launch the app after: the tracer does not connect while the view is
+  running, and a recording over Wi-Fi drops, so use the cable. The stacks are addresses in the
+  system's shared cache. To name them, find the cache's slide for that boot (a return address
+  must follow a call instruction, which settles it from a handful of frames) and resolve against
+  the symbols Xcode keeps for the device (`~/Library/Developer/Xcode/iOS DeviceSupport`) with
+  `atos`. JavaScript frames have no names there, but the runtime's do, and they say what kind of
+  allocation it is: `operationNewArrayWithSize` and `operationNewArrayBuffer` are arrays being
+  made (here, array literals), `operationNewArrayIterator` a `for...of` over one, and
+  `typedArrayViewProtoFuncSlice` a typed array's `slice()`.
+- **Which function allocates**: Chromium's sampling allocation profiler over the same moment
+  (`HeapProfiler.startSampling` through a CDP session, with `includeObjectsCollectedByMinorGC`
+  and `includeObjectsCollectedByMajorGC` so that short-lived objects count). A host's production
+  build keeps function names. Read it as a ranking (see the pitfall about boxed numbers below).
 
 - **A `WKWebView` of your own, for anything Playwright's build and the Simulator cannot show.**
   A dozen lines of Swift on a Mac (an `NSApplication`, a `WKWebView`, `callAsyncJavaScript`)
@@ -554,7 +661,14 @@ Pitfalls met:
 - **The collector log's "before" figure is heap capacity**, not live data.
 - **iOS Simulator's Safari enforces no page limit** (a page stood at 2.2 GB and lived). It shows
   behavior, not where a phone gives up.
-- **Xcode's `xctrace` could not attach** to the page process on the device.
+- **Xcode's `xctrace` cannot attach to the page process on the device**, and cannot start while
+  the view is running. Recording every process from before the app launches works (above).
+- **What desktop WebKit's graphics process does is not what a phone's does.** On a Mac, WebKit's
+  Metal backend gives every WebGL buffer under 16 KB a Metal buffer of 131,072 bytes: boarding an
+  aircraft made 3,830 of them, 478 MB, in the graphics process. Padding small uploads to 16 KB
+  took that to 145 MB on the Mac and changed nothing on the phone (see "What did not work").
+  Several such leads from the Mac's graphics process came to nothing on the device. When a
+  phone and a desktop disagree, get the evidence from the phone.
 
 ## What did not work
 
@@ -567,6 +681,8 @@ Pitfalls met:
 | Forcing a collection by allocating | It collects; the footprint does not fall |
 | Stopping frames | Nothing is released |
 | The low-memory profile on a phone with memory to spare (Galaxy S26) | The same memory (2.2 to 3.1 GB), and worse hitches (0.7 s against 0.27 s) |
+| Padding WebGL buffer uploads under 16 KB to 16 KB in WebKit | On a Mac the graphics process's Metal buffers at boarding fell from 478 to 145 MB (above). On the phone the boarding peak was unchanged. Taken out |
+| Coarser far ground on foot under memory pressure (`maxScreenSpaceError` raised in steps at the lowest level) | Nothing changed on show: a walker's selection is bounded by `maxSelectedTiles`. Taken out |
 | Fewer selected tiles when a view at its lowest level is over the budget (three quarters a step: 16, 12, 9, 7) | In a car in the middle of Seattle, standing, one step took what was on show from 1.58 to 0.74 of the budget. Played on the phone it was worse than nothing: the tile count is how deep the ground refines where the viewer stands, so the walker's own tile lost its buildings and roads; every step rebuilt the view, bare for half a minute (4 tiles on show, 36 loading); and the page still stood at 1,363 MB in a car, at 12 to 19 frames a second. Taken out the same day. What a view gives up for memory has to be far ground, never the ground under the viewer, and must not be a rebuild |
 
 ## Limits and open work
@@ -618,7 +734,23 @@ Pitfalls met:
   - It is not WebGL's buffers and textures, canvases, markers, data still held from the worker,
     or the page's JavaScript objects as desktop WebKit counts them (the heap by class grew 62 MiB
     over the same flight), and neither the iOS Simulator nor desktop WebKit reproduces it. What
-    it is needs a memory breakdown from the phone itself (Safari's Web Inspector on the page).
+    it is needs evidence from the phone itself. The system trace under "Measuring" gives it
+    (every new page with the stack that touched it) and has not been pointed at a flight yet.
+- **Street level in a dense city is too heavy for the phone, and the view has no answer to it.**
+  At one place in Seattle the page held, after an app's release: 584 to 695 MB looked down on,
+  880 to 980 MB on foot, 1,093 MB in a car, 913 to 934 MB flying. On foot in Noida it stood at
+  1,320 MB, 216 MB from the limit, and boarding an aircraft from there ended the page. (What
+  boarding added is fixed, see "A vehicle built on the page's thread"; the standing weight is
+  not.) The view reports its ground at 1.36 to 1.41 of the host's memory budget on foot and in
+  a car, at its lowest level, where the memory guard has nothing left to lower. Coarser far
+  ground does not help there: a walker's selection is bounded by `maxSelectedTiles`, not by
+  `maxScreenSpaceError` (tried, three steps of 1.4 on the error changed nothing on show), and
+  fewer tiles takes detail from the ground next to the walker.
+- **Building a vehicle still makes garbage on the page's thread.** About 130 MB by Chromium's
+  count in the five seconds after boarding an aircraft: three.js building shader source for the
+  aircraft's programs (about 22 MB), the marking projection (three.js's `DecalGeometry` makes
+  three objects for every vertex facing the projector, for every marking), and the frame's own
+  work. The phone's page rises by the aircraft's weight and no more, so none of it is urgent.
 - **The arrival is the highest moment.** A view loading its first ground peaked at 1,225 to
   1,250 MB on the phone in every run, about 500 MB over where it settles a minute later, and a
   view built again peaks as high.
