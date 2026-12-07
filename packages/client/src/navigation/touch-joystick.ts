@@ -7,6 +7,7 @@
 import type { InputMap } from '../input';
 import { NAVIGATION_ACTIONS } from './input-source';
 import { preventTextSelection } from './no-select';
+import { holdPointer } from './pointer-hold';
 
 export interface TouchStickOptions {
   /** Knob travel radius in CSS pixels (default 56). */
@@ -139,7 +140,9 @@ const ACTIONS = NAVIGATION_ACTIONS;
 
 /**
  * Add a movement stick to `container` (bottom-left by default styling). The stick captures its
- * own pointer, so the rest of the canvas keeps handling look/zoom gestures.
+ * own pointer, so the rest of the canvas keeps handling look/zoom gestures. It lets go when the
+ * page is hidden or loses focus, or when touch events show its thumb has left the screen, since a
+ * lift then may never reach the page. A new press always takes it over.
  */
 export function createTouchJoystick(
   container: HTMLElement,
@@ -190,16 +193,6 @@ export function createTouchJoystick(
   setAppearance(options.appearance ?? 'circles');
 
   let run = options.run === true;
-  let pointer: number | undefined;
-  const reset = (): void => {
-    const captured = pointer;
-    pointer = undefined;
-    if (captured !== undefined && root.hasPointerCapture(captured))
-      root.releasePointerCapture(captured);
-    stick.release();
-    input.clearVirtual(source);
-    knob.style.transform = '';
-  };
   const publish = (): void => {
     const { forward, right } = stick.axes({ run });
     input.setVirtual(source, ACTIONS.forward, Math.max(0, forward));
@@ -214,44 +207,32 @@ export function createTouchJoystick(
     const rect = root.getBoundingClientRect();
     return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
   };
-  const onDown = (event: PointerEvent): void => {
-    if (pointer !== undefined) return;
-    event.preventDefault();
-    event.stopPropagation();
-    options.focusTarget?.focus({ preventScroll: true });
-    pointer = event.pointerId;
-    root.setPointerCapture(event.pointerId);
-    const { x, y } = center();
-    stick.press(x, y);
-    stick.drag(event.clientX, event.clientY);
-    publish();
-  };
-  const onMove = (event: PointerEvent): void => {
-    if (event.pointerId !== pointer) return;
-    event.stopPropagation();
-    stick.drag(event.clientX, event.clientY);
-    publish();
-  };
-  const onUp = (event: PointerEvent): void => {
-    if (event.pointerId !== pointer) return;
-    event.stopPropagation();
-    reset();
-  };
-  root.addEventListener('pointerdown', onDown);
-  root.addEventListener('pointermove', onMove);
-  root.addEventListener('pointerup', onUp);
-  root.addEventListener('pointercancel', onUp);
-  root.addEventListener('lostpointercapture', onUp);
-  document.defaultView?.addEventListener('blur', reset);
+  // One thumb at a time, let go on any end of it, including the page being hidden under it.
+  const hold = holdPointer(root, {
+    focusTarget: options.focusTarget,
+    down(event) {
+      const { x, y } = center();
+      stick.press(x, y);
+      stick.drag(event.clientX, event.clientY);
+      publish();
+    },
+    move(event) {
+      stick.drag(event.clientX, event.clientY);
+      publish();
+    },
+    up() {
+      stick.release();
+      input.clearVirtual(source);
+      knob.style.transform = '';
+    },
+  });
 
   return {
     element: root,
     stick,
     setVisible(visible: boolean): void {
       root.style.display = visible ? '' : 'none';
-      if (!visible) {
-        reset();
-      }
+      if (!visible) hold.end();
     },
     setAppearance,
     setRun(next: boolean): void {
@@ -261,13 +242,7 @@ export function createTouchJoystick(
       if (stick.active) publish();
     },
     dispose(): void {
-      root.removeEventListener('pointerdown', onDown);
-      root.removeEventListener('pointermove', onMove);
-      root.removeEventListener('pointerup', onUp);
-      root.removeEventListener('pointercancel', onUp);
-      root.removeEventListener('lostpointercapture', onUp);
-      document.defaultView?.removeEventListener('blur', reset);
-      reset();
+      hold.dispose();
       root.remove();
     },
   };

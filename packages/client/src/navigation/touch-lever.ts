@@ -5,6 +5,7 @@
 // values; the host draws the control (the vehicle console draws the vehicle's own lever in 3D).
 
 import { preventTextSelection } from './no-select';
+import { holdPointer, type PointerHoldHandlers } from './pointer-hold';
 
 export interface TouchLeverOptions {
   /** Screen axis the thumb moves along: `'y'` (up is more, the default) or `'x'` (right is more). */
@@ -111,16 +112,14 @@ export interface TouchLeverZoneOptions extends Omit<TouchLeverOptions, 'travel'>
   active?(active: boolean): void;
 }
 
-/** One pointer at a time: capture it, stop it from reaching the canvas, release it on any end. */
+/**
+ * One pointer at a time: capture it, stop it from reaching the canvas, release it on any end,
+ * including a lift the page never hears (pointer-hold.ts).
+ */
 function bindZone(
   container: HTMLElement,
   className: string,
-  handlers: {
-    focusTarget?: Pick<HTMLElement, 'focus'> | undefined;
-    down(event: PointerEvent): void;
-    move(event: PointerEvent): void;
-    up(): void;
-  },
+  handlers: PointerHoldHandlers,
 ): TouchZone {
   const document = container.ownerDocument;
   const element = document.createElement('div');
@@ -134,39 +133,7 @@ function bindZone(
   });
   preventTextSelection(element);
   container.append(element);
-  let pointer: number | undefined;
-  const end = (): void => {
-    const captured = pointer;
-    if (captured === undefined) return;
-    pointer = undefined;
-    if (element.hasPointerCapture(captured)) element.releasePointerCapture(captured);
-    handlers.up();
-  };
-  const onDown = (event: PointerEvent): void => {
-    if (pointer !== undefined) return;
-    event.preventDefault();
-    event.stopPropagation();
-    handlers.focusTarget?.focus({ preventScroll: true });
-    pointer = event.pointerId;
-    element.setPointerCapture(event.pointerId);
-    handlers.down(event);
-  };
-  const onMove = (event: PointerEvent): void => {
-    if (event.pointerId !== pointer) return;
-    event.stopPropagation();
-    handlers.move(event);
-  };
-  const onUp = (event: PointerEvent): void => {
-    if (event.pointerId !== pointer) return;
-    event.stopPropagation();
-    end();
-  };
-  element.addEventListener('pointerdown', onDown);
-  element.addEventListener('pointermove', onMove);
-  element.addEventListener('pointerup', onUp);
-  element.addEventListener('pointercancel', onUp);
-  element.addEventListener('lostpointercapture', onUp);
-  document.defaultView?.addEventListener('blur', end);
+  const hold = holdPointer(element, handlers);
   return {
     element,
     place(rect) {
@@ -179,16 +146,10 @@ function bindZone(
     },
     setVisible(visible) {
       element.style.display = visible ? '' : 'none';
-      if (!visible) end();
+      if (!visible) hold.end();
     },
     dispose() {
-      end();
-      element.removeEventListener('pointerdown', onDown);
-      element.removeEventListener('pointermove', onMove);
-      element.removeEventListener('pointerup', onUp);
-      element.removeEventListener('pointercancel', onUp);
-      element.removeEventListener('lostpointercapture', onUp);
-      document.defaultView?.removeEventListener('blur', end);
+      hold.dispose();
       element.remove();
     },
   };

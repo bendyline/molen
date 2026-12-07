@@ -429,6 +429,7 @@ export {
   type TerrainRouteShieldLibrary,
   terrainRouteShieldLibrarySchema,
 } from './route-shields';
+export { setScratchPoolBytes } from './scratch';
 export {
   createTerrainSemanticDecoderWorker,
   installTerrainSemanticDecoderWorker,
@@ -471,4 +472,3 @@ export {
   terrainWaterShoreDepth,
   terrainWaterShores,
 } from './water-depth';
-export { setScratchPoolBytes } from './scratch';

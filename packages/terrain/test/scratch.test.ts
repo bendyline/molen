@@ -6,8 +6,8 @@ import {
   releaseScratch,
   SCRATCH_POOL_BYTES,
   scratchPoolStats,
-  takeScratch,
   setScratchPoolBytes,
+  takeScratch,
 } from '../src/scratch';
 import { weldVertices } from '../src/weld-vertices';
 

@@ -879,8 +879,7 @@ export function terrainTunnelCuttingDepthsFor(
           const t = ((x - ax) * sx + (z - az) * sz) / (span * span);
           if (t < -1e-6 || t > 1 + 1e-6) continue;
           if (Math.hypot(ax + sx * t - x, az + sz * t - z) > 0.35) continue;
-          if (lineLength > 0 && Math.abs(lx * sx + lz * sz) / (lineLength * span) < 0.94)
-            continue;
+          if (lineLength > 0 && Math.abs(lx * sx + lz * sz) / (lineLength * span) < 0.94) continue;
           const along = (distances[k - 1] as number) + Math.max(0, Math.min(1, t)) * span;
           if (along < trough - 1e-6) continue;
           const depth = cutting.depth - cutting.grade * along;

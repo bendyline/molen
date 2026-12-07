@@ -7,6 +7,7 @@ import {
 } from '../src/navigation/input-source';
 import { NavigationPointer } from '../src/navigation/pointer';
 import { createTouchJoystick, TouchStick } from '../src/navigation/touch-joystick';
+import { createTouchButtonZone } from '../src/navigation/touch-lever';
 
 type Listener = (event: never) => void;
 
@@ -663,6 +664,113 @@ describe('virtual inputs and the touch stick', () => {
     expect(map.value(A.forward)).toBe(0);
     joystick.dispose();
   });
+
+  it('lets go of a thumb whose lift the page never hears, and never refuses a new press', () => {
+    const { container, created, document } = joystickHarness();
+    const map = new InputMap({ bindings: {} });
+    const joystick = createTouchJoystick(container as never, map);
+    const [element, knob] = created as [FakeElement, FakeElement];
+    const thumb = (type: string, id: number, up: number, pointerType = 'touch'): void =>
+      element.emit(
+        type,
+        pointer(id, 72, 72 - up, {
+          pointerType,
+          preventDefault: () => {},
+          stopPropagation: () => {},
+        }),
+      );
+    const walking = (): boolean => map.value(A.forward) > 0;
+    const elsewhere = new FakeElement();
+
+    // The thumb came up while the page was not listening: pressing again takes the stick.
+    thumb('pointerdown', 1, 0);
+    thumb('pointermove', 1, 40);
+    expect(walking()).toBe(true);
+    thumb('pointerdown', 2, 0);
+    expect(walking()).toBe(false);
+    expect(joystick.stick.active).toBe(true);
+    thumb('pointermove', 2, 40);
+    expect(walking()).toBe(true);
+    // The old thumb's events no longer count.
+    thumb('pointerup', 1, 0);
+    thumb('pointermove', 1, 0);
+    expect(walking()).toBe(true);
+
+    // Another finger looking around: the thumb on the stick is still on the screen.
+    document.emit('touchstart', onScreen(element, elsewhere));
+    document.emit('touchend', onScreen(element));
+    expect(walking()).toBe(true);
+    // A touch event without it: it lifted unheard, and any touch anywhere frees the stick.
+    document.emit('touchstart', onScreen(elsewhere));
+    expect(walking()).toBe(false);
+    expect(joystick.stick.active).toBe(false);
+    expect(knob.style.transform).toBe('');
+
+    // The page hidden under a held thumb (an app taking its web view off screen for a moment).
+    thumb('pointerdown', 3, 0);
+    thumb('pointermove', 3, 40);
+    expect(knob.style.transform).not.toBe('');
+    document.visibilityState = 'hidden';
+    document.emit('visibilitychange', {});
+    expect(walking()).toBe(false);
+    expect(knob.style.transform).toBe('');
+    document.visibilityState = 'visible';
+    document.emit('visibilitychange', {});
+
+    // The window losing focus under a held thumb.
+    thumb('pointerdown', 4, 0);
+    thumb('pointermove', 4, 40);
+    document.defaultView.emit('blur', {});
+    expect(walking()).toBe(false);
+
+    // A mouse is not in touch events' lists, so they never end its drag.
+    thumb('pointerdown', 5, 0, 'mouse');
+    thumb('pointermove', 5, 40, 'mouse');
+    document.emit('touchstart', onScreen(elsewhere));
+    expect(walking()).toBe(true);
+    thumb('pointerup', 5, 40, 'mouse');
+    expect(walking()).toBe(false);
+
+    // The page and window are watched only while a thumb is down.
+    expect(document.count()).toBe(0);
+    expect(document.defaultView.count()).toBe(0);
+    joystick.dispose();
+    expect(element.count()).toBe(0);
+  });
+
+  it('frees a console pedal held when the page was hidden, and takes a new press over', () => {
+    const { container, created, document } = joystickHarness();
+    const events: string[] = [];
+    const zone = createTouchButtonZone(container as never, {
+      press: () => events.push('press'),
+      release: () => events.push('release'),
+    });
+    const element = created[0] as FakeElement;
+    const thumb = (type: string, id: number): void =>
+      element.emit(
+        type,
+        pointer(id, 10, 10, {
+          pointerType: 'touch',
+          preventDefault: () => {},
+          stopPropagation: () => {},
+        }),
+      );
+    thumb('pointerdown', 1);
+    document.visibilityState = 'hidden';
+    document.emit('visibilitychange', {});
+    expect(events).toEqual(['press', 'release']);
+    document.visibilityState = 'visible';
+    thumb('pointerdown', 2);
+    thumb('pointerdown', 3);
+    expect(events).toEqual(['press', 'release', 'press', 'release', 'press']);
+    thumb('pointerup', 2);
+    expect(events.at(-1)).toBe('press');
+    thumb('pointerup', 3);
+    expect(events.at(-1)).toBe('release');
+    zone.dispose();
+    expect(element.count()).toBe(0);
+    expect(document.count()).toBe(0);
+  });
 });
 
 /** A DOM element just big enough for `createTouchJoystick`. */
@@ -674,22 +782,39 @@ class FakeElement extends FakeSurface {
   append(...children: FakeElement[]): void {
     this.children.push(...children);
   }
+  contains(node: unknown): boolean {
+    return node === this || this.children.some((child) => child.contains(node));
+  }
   remove(): void {}
   override getBoundingClientRect() {
     return { left: 0, top: 0, width: 144, height: 144 };
   }
 }
 
-/** A container whose document makes `FakeElement`s, listing them in `created`. */
-function joystickHarness(): { container: FakeElement; created: FakeElement[] } {
-  const created: FakeElement[] = [];
-  const container = new FakeElement();
-  container.ownerDocument = {
-    createElement: () => {
-      const element = new FakeElement();
-      created.push(element);
-      return element;
-    },
-  } as never;
-  return { container, created };
+/** A document that makes `FakeElement`s (listed in `created`), can be hidden, and has a window. */
+class FakeDocument extends FakeSurface {
+  visibilityState: 'visible' | 'hidden' = 'visible';
+  readonly defaultView = new FakeSurface();
+  readonly created: FakeElement[] = [];
+  createElement(): FakeElement {
+    const element = new FakeElement();
+    element.ownerDocument = this as never;
+    this.created.push(element);
+    return element;
+  }
 }
+
+/** A container in a `FakeDocument`, whose elements are listed in `created`. */
+function joystickHarness(): {
+  container: FakeElement;
+  created: FakeElement[];
+  document: FakeDocument;
+} {
+  const document = new FakeDocument();
+  const container = new FakeElement();
+  container.ownerDocument = document as never;
+  return { container, created: document.created, document };
+}
+
+/** A touch event's list of the touches on the screen, by the element each landed on. */
+const onScreen = (...targets: unknown[]) => ({ touches: targets.map((target) => ({ target })) });

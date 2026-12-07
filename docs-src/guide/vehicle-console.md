@@ -134,7 +134,10 @@ for (const button of view.console?.buttons ?? []) {
   pedals, the handbrake and the anchor work while held (`nav-jump`, `nav-sprint`).
 
 Each control captures its own pointer, so the stick and the throttle work at the same time. The
-zones refocus the canvas when touched, so keys keep working on a device with both.
+zones refocus the canvas when touched, so keys keep working on a device with both. A control lets
+go of its thumb when the page is hidden or loses focus, or when touch events show the thumb has
+left the screen, because a lift then may never reach the page. A new press on a control always
+takes it over, so no control can stay stuck.
 
 A held pedal or a long drag never selects anything. The console, its controls and the canvas turn
 off text selection and iOS's long-press callout ("Copy | Look Up | Translate"). Text that the host

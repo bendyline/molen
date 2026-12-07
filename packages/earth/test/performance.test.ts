@@ -10,6 +10,7 @@ import {
   earthFixedPixelRatio,
   earthFixedPreset,
   earthInitialQualityLevel,
+  earthLowMemoryAdmission,
   earthMemoryBudget,
   earthPerformanceTier,
   earthPixelRatio,
@@ -17,7 +18,6 @@ import {
   earthTerrainBudget,
   earthTerrainCacheBudget,
   earthWorldgenCacheBytes,
-  earthLowMemoryAdmission,
 } from '../src/client/performance';
 
 const MIB = 1024 * 1024;

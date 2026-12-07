@@ -21,10 +21,10 @@ import {
   type OpenTerrainPackageSemantics,
   type OpenTerrainPackageSemanticsOptions,
   openTerrainPackageSemantics,
+  scaledTileCache,
   type TerrainPackageSemanticSource,
   terrainPackageArchiveSourceLocation,
   terrainPyramidDescriptorFromPackage,
-  scaledTileCache,
 } from './package-client';
 import type { TerrainPackageDescriptor } from './package-types';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayer } from './pyramid-stream';
